@@ -1,0 +1,66 @@
+# Réseaux et portails nationaux — lot 2 (portails, annuaires, cartographies).
+# Créé le 2026-10-02 : portail ouvert, catalogue interrogé par son API publique.
+# Pas de personnalité juridique propre : plateforme du ministère.
+id: organisme-open-data-esr
+nom: "Plateforme open data de l'enseignement supérieur et de la recherche"
+nom_complet: "Plateforme des données ouvertes du ministère de l'Enseignement supérieur, de la Recherche et de l'Espace (data.enseignementsup-recherche.gouv.fr)"
+sigle: null
+type: organisme
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: "Ministère de l'Enseignement supérieur, de la Recherche et de l'Espace"
+rattachement: null
+nature: "Plateforme de données ouvertes du ministère"
+ville: []
+site_web: "https://data.enseignementsup-recherche.gouv.fr/"
+page_utile: "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-structures-de-transfert-et-de-valorisation/map/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Portail de données ouvertes et cartographies"
+  - "Public : chercheurs, établissements, entreprises, journalistes, grand public"
+mission: "La plateforme publie les jeux de données ouverts du ministère sur l'enseignement supérieur, la recherche et l'innovation, consultables, cartographiables et accessibles par API."
+ecosysteme: "Jeux de données utiles à la valorisation lus dans le catalogue : « Structures de transfert et de valorisation » (avec carte), « Répertoire national des structures de recherche — RNSR », « Structures de recherche publiques actives », « Demandes de brevets » et « Familles de brevets », « Lauréats du concours d'innovation i-PhD », « Lauréats i-Lab », « Insertion professionnelle des diplômés de doctorat — Enquête IP Doc ». Les mêmes données alimentent scanR (fiche organisme-scanr)."
+voies_valorisation:
+  - "Jeux de données téléchargeables (licence ouverte Etalab)"
+  - "Cartes interactives, dont celle des structures de transfert et de valorisation"
+  - "Accès par API"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Jeux de données publiés sur la plateforme"
+    valeur: 217
+    annee: 2026
+    unite: "jeux de données"
+    source: "https://data.enseignementsup-recherche.gouv.fr/pages/home/"
+sources:
+  - url: https://data.enseignementsup-recherche.gouv.fr/pages/home/
+    titre: "data.enseignementsup-recherche.gouv.fr — Accueil"
+    consulte_le: 2026-10-02
+  - url: https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-structures-de-transfert-et-de-valorisation/
+    titre: "Jeu de données « Structures de transfert et de valorisation »"
+    consulte_le: 2026-10-02
+  - url: https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets
+    titre: "Catalogue des jeux de données (API publique de la plateforme)"
+    consulte_le: 2026-10-02
+  - url: https://www.data.gouv.fr/datasets/structures-de-transfert-et-de-valorisation-mesr
+    titre: "data.gouv.fr — Structures de transfert et de valorisation (MESR)"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-10-02 (lot 2 animation, rubrique du prompt : portail-cartographie). Justification : seule cartographie officielle des structures de transfert trouvée, et source ouverte des référentiels RNSR, brevets et lauréats i-PhD / i-Lab. ATTENTION À LA FRAÎCHEUR : la description du jeu « Structures de transfert et de valorisation » indique qu'il recense les incubateurs publics, PFT, CRT, CDT, SATT, IRT, PEPITE et instituts Carnot « en activité au 1er janvier 2014 » ; ses métadonnées affichent une modification le 2017-06-01 et 263 enregistrements (API, 2026-10-02). Cette carte est donc historique et ne doit pas être présentée comme à jour. Le nombre de 217 jeux de données est celui affiché sur la page d'accueil le 2026-10-02. Mission reformulée à partir de la page d'accueil (titre de la plateforme et rubriques « Explorez tous les jeux de données », « Créez vos cartes », « Utilisez les API »). Mentions légales : renvoi vers celles du site du ministère. Logo non repris : l'en-tête affiche le bloc-marque du ministère, pas une marque propre à la plateforme. Le titre du ministère est celui qu'affiche la plateforme (« Enseignement supérieur, de la Recherche et de l'Espace »)."
+note_publique: "Attention : la carte des structures de transfert recense celles en activité au 1er janvier 2014, avec une dernière modification en juin 2017 : elle est historique."

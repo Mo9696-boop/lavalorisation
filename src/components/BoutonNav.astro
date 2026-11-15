@@ -1,0 +1,310 @@
+---
+/**
+ * Le bouton de navigation d'un niveau à l'autre : catégorie ou sous-catégorie.
+ *
+ * Un seul composant pour les deux niveaux, volontairement — c'est ce qui fait
+ * que descendre dans l'arborescence se ressent comme un même geste répété, au
+ * lieu de trois interfaces différentes à apprendre.
+ *
+ * Le compte est affiché quand il est connu. Il sert d'avertissement honnête :
+ * un bouton qui ne mène à rien le dit avant d'être pressé (« À venir », en
+ * pointillé).
+ *
+ * La barre est à l'encre : une branche n'est pas un stade. Seuls les boutons
+ * qui mènent à un stade (/financement/par-stade) prennent la couleur de ce
+ * stade, toujours avec son numéro et son nom.
+ *
+ * `vt` nomme le titre et la barre pour la transition entre pages : le titre du
+ * bouton pressé devient le titre de la page suivante, sa barre son soulignement.
+ */
+import { compteEnClair } from '../lib/architecture';
+
+interface Props {
+  href: string;
+  titre: string;
+  chapo: string;
+  /** Nombre d'organisations derrière ce bouton. null = ce n'est pas une grille. */
+  compte?: number | null;
+  /**
+   * Les types réunis derrière ce bouton, qui donnent son mot au compte :
+   * « 13 SATT » plutôt que « 13 fiches ». Sans eux, on retombe sur le mot
+   * générique — c'est le cas des boutons qui mènent à une page de texte.
+   */
+  types?: string[];
+  /** Rien derrière ce bouton pour l'instant : pointillés et « À venir ». */
+  vide?: boolean;
+  /** Le bouton mène à un stade : sa couleur, son numéro, son nom. */
+  stade?: { n: number; nom: string } | null;
+  /** Nom de transition (vt-<slug>), partagé avec le titre de la page cible. */
+  vt?: string | null;
+  /**
+   * Le compte déjà dit en clair, quand ce ne sont pas des organisations
+   * (« 17 métiers · 6 familles »). Prioritaire sur `compte`.
+   */
+  mesure?: string | null;
+  /** La grande porte d'une section d'accueil : titre et marges plus amples. */
+  grand?: boolean;
+  /**
+   * La couleur d'un groupe de l'Écosystème (lib/ecosysteme-visuel.ts) : la
+   * barre la prend, le fond en garde une touche. Jamais une couleur de stade.
+   */
+  couleur?: string | null;
+  /** Le dessin d'une famille (contenu SVG, viewBox 64), posé devant le titre. */
+  picto?: string | null;
+}
+const {
+  href,
+  titre,
+  chapo,
+  compte = null,
+  types = [],
+  vide = false,
+  stade = null,
+  vt = null,
+  mesure = null,
+  grand = false,
+  couleur = null,
+  picto = null,
+} = Astro.props;
+
+const teinte = stade
+  ? `--barre: var(--stade-${stade.n}); --barre-sur: var(--stade-${stade.n}-sur)`
+  : couleur
+    ? `--barre: ${couleur}; --teinte: ${couleur}`
+    : undefined;
+---
+
+<a
+  class:list={[
+    'bouton-nav',
+    vide ? 'bouton-nav--vide' : 'presse presse--haut',
+    { 'bouton-nav--grand': grand, 'bouton-nav--teinte': couleur && !vide, 'bouton-nav--picto': picto },
+  ]}
+  href={href}
+  style={teinte}
+>
+  <span
+    class="bouton-nav__barre"
+    aria-hidden="true"
+    style={vt ? `view-transition-name: ${vt}-trait` : undefined}
+  ></span>
+  <span class="bouton-nav__corps">
+    {picto && <svg class="bouton-nav__picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false" set:html={picto} />}
+    <span class="bouton-nav__titre" style={vt ? `view-transition-name: ${vt}` : undefined}
+      >{titre}</span
+    >
+    <span class="bouton-nav__chapo">{chapo}</span>
+    {vide && <span class="bouton-nav__avenir">À venir</span>}
+    {
+      !vide && stade && (
+        <span class="pastille-stade bouton-nav__stade">
+          <span class="rang">{String(stade.n).padStart(2, '0')}</span>
+          {stade.nom}
+        </span>
+      )
+    }
+    {
+      !vide && !stade && (mesure || compte !== null) && (
+        <span class="bouton-nav__mesure">
+          <span class="etiquette etiquette--compte bouton-nav__compte">
+            {mesure ?? compteEnClair(types, compte ?? 0)}
+          </span>
+        </span>
+      )
+    }
+  </span>
+  <span class="bouton-nav__fleche" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h13M13 6l6 6-6 6" />
+    </svg>
+  </span>
+</a>
+
+<style>
+  /* Groupe de l'Écosystème : une touche de sa couleur sur le papier, et son
+     compte écrit dans cette couleur. Le texte reste à l'encre, lisible. */
+  .bouton-nav--teinte {
+    background: color-mix(in srgb, var(--teinte) 9%, var(--n-0));
+  }
+  .bouton-nav--teinte .bouton-nav__compte {
+    border-color: var(--teinte);
+    color: color-mix(in srgb, var(--teinte) 75%, var(--encre));
+  }
+  .bouton-nav--teinte:hover .bouton-nav__titre,
+  .bouton-nav--teinte:focus-visible .bouton-nav__titre {
+    color: color-mix(in srgb, var(--teinte) 80%, var(--encre));
+  }
+  /* Le dessin d'une famille, au trait d'encre ; ses détails dans la couleur. */
+  .bouton-nav__picto {
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--e-2);
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bouton-nav__picto :global(circle) {
+    fill: color-mix(in srgb, var(--teinte, transparent) 9%, var(--n-0));
+  }
+  .bouton-nav__picto :global(.b) {
+    stroke: var(--teinte, var(--lv-bleu));
+  }
+  .bouton-nav__picto :global(.p) {
+    stroke: var(--teinte, var(--lv-bleu));
+    fill: var(--teinte, var(--lv-bleu));
+  }
+  .bouton-nav__picto :global(.l) {
+    stroke-width: 1;
+  }
+  .bouton-nav {
+    --barre: var(--encre-2);
+    --barre-sur: var(--encre-2-sur);
+    display: grid;
+    /* minmax(0, 1fr) : un long compte ne peut plus pousser la flèche hors du
+       bouton sur téléphone. */
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-4);
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  /* La barre dit « on descend d'un cran ici », sans coloriser tout le
+     bouton — le texte reste sur le papier, donc lisible. */
+  .bouton-nav__barre {
+    align-self: stretch;
+    background: var(--barre);
+    border-right: var(--trait) solid var(--encre);
+  }
+  .bouton-nav__corps {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--e-2);
+    min-width: 0;
+    padding: var(--e-5) 0;
+  }
+  .bouton-nav__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+    width: fit-content;
+    max-width: 100%;
+  }
+  .bouton-nav__chapo {
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 52ch;
+  }
+  .bouton-nav__mesure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    width: 100%;
+    margin-top: var(--e-1);
+  }
+  .bouton-nav__compte {
+    align-self: start;
+    max-width: 100%;
+  }
+  .bouton-nav__stade {
+    margin-top: var(--e-1);
+    background: var(--barre);
+    color: var(--barre-sur);
+  }
+  .bouton-nav__fleche {
+    display: grid;
+    place-items: center;
+    padding-right: var(--e-5);
+    color: var(--encre);
+  }
+
+  /* La porte honnête : rien derrière pour l'instant. Pas d'ombre, donc pas de
+     pression — elle ne promet pas un contenu qui n'existe pas. */
+  .bouton-nav--vide {
+    background: transparent;
+    border: var(--trait) dashed var(--encre-3);
+    border-radius: var(--r-brut);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .bouton-nav--vide:hover,
+  .bouton-nav--vide:focus-visible {
+    background: var(--n-100);
+  }
+  .bouton-nav--vide:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .bouton-nav--vide .bouton-nav__barre {
+    background: transparent;
+    border-right: var(--trait) dashed var(--encre-3);
+  }
+  .bouton-nav--vide .bouton-nav__fleche {
+    color: var(--texte-3);
+  }
+  .bouton-nav__avenir {
+    display: inline-flex;
+    align-items: center;
+    margin-top: var(--e-1);
+    padding: 2px var(--e-2);
+    border: var(--trait) dashed var(--encre-3);
+    border-radius: var(--r-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+
+  /* La grande porte : même bouton, en plus ample — c'est une entrée de
+     section, pas une ligne de liste. */
+  .bouton-nav--grand {
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+  }
+  .bouton-nav--grand .bouton-nav__corps {
+    gap: var(--e-3);
+    padding: var(--e-8) 0;
+  }
+  .bouton-nav--grand .bouton-nav__titre {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    letter-spacing: -0.03em;
+  }
+  .bouton-nav--grand .bouton-nav__chapo {
+    font-size: var(--t-md);
+  }
+  .bouton-nav--grand .bouton-nav__fleche {
+    padding-right: var(--e-8);
+  }
+  .bouton-nav--grand .bouton-nav__fleche svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  @media (max-width: 40rem) {
+    .bouton-nav--grand .bouton-nav__corps {
+      padding: var(--e-6) 0;
+    }
+    .bouton-nav--grand .bouton-nav__fleche {
+      padding-right: var(--e-4);
+    }
+    .bouton-nav {
+      gap: var(--e-3);
+    }
+    /* Un long compte (« 11 structures de transfert nationales ») passe à la
+       ligne au lieu d'élargir la colonne. */
+    .bouton-nav__compte {
+      white-space: normal;
+    }
+    .bouton-nav__fleche {
+      padding-right: var(--e-3);
+    }
+  }
+</style>

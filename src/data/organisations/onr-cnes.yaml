@@ -1,0 +1,75 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - identifiant onr-cnes-tech renomme onr-cnes : le nom « CNES Tech » n'est pas confirme
+#  - source « https://a2d83cac » retiree : adresse invalide
+id: onr-cnes
+nom: "CNES — fonction de valorisation et de transfert"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Centre national d'études spatiales (CNES) — EPIC"
+nature: null
+ville:
+  - "Paris"
+  - "Toulouse"
+site_web: "https://cnes.fr/entreprises"
+page_utile: "https://cnes.fr/entreprises/brevets-logiciels"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Technologies spatiales valorisables hors du spatial : mécanique et énergie, électronique et traitement d’images, optique et radar, télécommunications et navigation, biologie et chimie, satellites, lanceurs et ballons"
+mission: "Accompagne les entreprises et les collectivités par l'offre « Connect by CNES » (idéation, incubation, accélération, expertise technique, financement) et leur donne accès à un portefeuille de plusieurs centaines de brevets et de plusieurs dizaines de logiciels."
+ecosysteme: "Le CNES contribue à l'ESA BIC Sud France, qui incube depuis 2013 des start-up utilisant des technologies spatiales (CNESmag n°66, 2015)."
+voies_valorisation:
+  - "Brevets et logiciels accessibles aux entreprises"
+  - "Incubation et accélération (Connect by CNES)"
+  - "Expertise technique"
+  - "Financement"
+stades:
+  - "maturation"
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+  - url: "https://cnes.fr/sites/default/files/2024-07/cnesmag-66-innovation-fr.pdf"
+    titre: "CNESmag n°66, dossier « Innovation » (octobre 2015)"
+    consulte_le: 2026-10-03
+  - url: "https://cnes.fr/entreprises"
+    titre: "CNES, « Entreprises » — offre Connect by CNES"
+    consulte_le: 2026-10-03
+  - url: "https://cnes.fr/entreprises/brevets-logiciels"
+    titre: "CNES, « Accéder à des brevets et logiciels »"
+    consulte_le: 2026-10-03
+  - url: "https://cnes.fr/mentions-legales"
+    titre: "CNES, mentions légales (adresses de Paris et de Toulouse)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Cette fiche décrit l’offre du CNES aux entreprises, présentée sous le nom « Connect by CNES ». Adresses du CNES : 2 place Maurice Quentin, 75001 Paris ; 18 avenue Édouard Belin, 31401 Toulouse (mentions légales)."
+note_publique: "La fiche décrit l’offre du CNES aux entreprises, « Connect by CNES ». Adresses du CNES : 2 place Maurice Quentin, Paris ; 18 avenue Édouard Belin, Toulouse."

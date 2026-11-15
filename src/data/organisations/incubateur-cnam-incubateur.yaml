@@ -1,0 +1,56 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-cnam-incubateur"
+nom: "Cnam Incubateur"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Conservatoire national des arts et métiers (Cnam)"
+rattachement: null
+nature: "Service interne d'un établissement public d'enseignement supérieur et de recherche"
+ville:
+  - "Paris"
+site_web: "https://www.cnam-incubateur.fr/"
+page_utile: "https://www.cnam-incubateur.fr/rejoignez-le-cnam-incubateur-873765.kjsp"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne pendant douze mois des porteurs de projets innovants, y compris des projets issus des laboratoires du Cnam."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "2. Incubateurs universitaires"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.cnam-incubateur.fr/"
+    titre: "Site officiel — Cnam Incubateur"
+    consulte_le: 2026-10-03
+  - url: "https://www.cnam-incubateur.fr/rejoignez-le-cnam-incubateur-873765.kjsp"
+    titre: "Cnam Incubateur — Rejoignez le Cnam Incubateur"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Service du Cnam, sans personnalité juridique propre : pas de SIREN (celui du Cnam n'est pas le sien). Critères d'entrée larges (« projet innovant et à impact »), mais les projets des laboratoires sont explicitement éligibles, d'où le rangement ici. Adresse précise non trouvée sur les pages consultées."
+note_publique: "Service du Cnam, sans personnalité juridique propre. Critères d’entrée larges (« projet innovant et à impact »), mais les projets des laboratoires sont explicitement éligibles."

@@ -1,0 +1,61 @@
+# Financeurs de la recherche (complements theses et fondations), fiche creee le 2026-10-08.
+# Verifie le 2026-10-08 : site officiel (appels a projets, mentions legales) et, si le SIREN est publie, registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-arc
+nom: Fondation ARC
+nom_complet: Fondation ARC pour la recherche sur le cancer
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '752064949'
+siret: '75206494900015'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 9 rue Guy Môquet, BP 90003, 94803 Villejuif Cedex
+chef_de_file: null
+rattachement: null
+nature: Fondation ; catégorie juridique 9300 au répertoire SIRENE
+ville:
+- Villejuif
+site_web: https://www.fondation-arc.org/
+page_utile: https://www.fondation-arc.org/appels-a-projets/
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Recherche sur le cancer, de la recherche fondamentale à la recherche clinique
+- Appels à projets pour équipes, post-doctorants et doctorants
+- Prix scientifiques
+mission: La Fondation ARC finance la recherche française sur le cancer par des appels à projets ouverts aux laboratoires publics,
+  aux jeunes chercheurs et aux équipes, ainsi que par des prix. Ses ressources proviennent de la générosité de ses donateurs
+  et testateurs.
+ecosysteme: Mène avec la Fondation pour la Recherche Médicale un appel conjoint pour les quatrièmes années de thèse en cancérologie.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- cancer
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/
+  titre: Fondation ARC — Appels à projets
+  consulte_le: '2026-10-08'
+- url: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+  titre: 'Fondation ARC — Projets Fondation ARC 2026 (pied de page : SIRET et adresse)'
+  consulte_le: '2026-10-08'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=752064949
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION ARC POUR LA RECHERCHE SUR LE CANCER, SIREN 752064949, actif
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-10-08'
+statut_donnees: incomplet
+tier: 1
+notes: SIRET et adresse lus en pied de page du site, identiques au registre. Date de création laissée vide (non lue sur le
+  site).

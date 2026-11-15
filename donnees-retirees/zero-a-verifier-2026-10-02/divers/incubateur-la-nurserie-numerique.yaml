@@ -1,0 +1,55 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-nurserie-numerique"
+nom: "La Nurserie numérique de Malestroit"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Bretagne"
+departement: null
+adresse: null
+chef_de_file: "Ville de Malestroit"
+rattachement: null
+nature: null
+ville:
+  - "Malestroit"
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Digital startup incubation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://france3-regions.franceinfo.fr/bretagne/2015/01/30/malestroit-56-nurserie-numerique-pour-projets-innovants-644015.html"
+    titre: "France 3 Bretagne — Malestroit : nurserie numérique pour projets innovants (2015)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "a-verifier"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le site lanurserienumerique.com ne répond plus (nom de domaine introuvable) ; seules traces : presse de 2015-2017 et une page Facebook. Dispositif lancé en 2014 par la ville de Malestroit (Morbihan). Activité actuelle non confirmée : statut laissé actif faute de preuve de fermeture, données à vérifier."

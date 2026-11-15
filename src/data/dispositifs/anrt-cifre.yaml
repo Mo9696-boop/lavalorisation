@@ -1,0 +1,67 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: anrt-cifre
+nom: Cifre
+nom_complet: Convention industrielle de formation par la recherche
+categorie: subvention
+niveau: national
+operateur: organisme-anrt
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- laboratoire
+- startup
+- pme
+- eti
+- grande-entreprise
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Employeur de droit français recrutant un diplômé de niveau master ; thèse encadrée par un laboratoire rattaché à une école
+  doctorale.
+calendrier:
+  type: continu
+  note: Dépôt en ligne toute l'année auprès de l'ANRT ; un comité examine les demandes chaque mois.
+site_web: https://www.anrt.asso.fr
+page_officielle: https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844
+statut: actif
+sources:
+- url: https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844
+  document: null
+  titre: Le dispositif Cifre — ANRT
+  consulte_le: '2026-11-12'
+- url: https://www.anrt.asso.fr/sites/default/files/2026-03/Cifre_2026.pdf
+  document: null
+  titre: Les dispositifs Cifre (mars 2026) — ANRT
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANRT
+financeurs_noms:
+- Ministère chargé de l'enseignement supérieur et de la recherche
+resume: Subvention annuelle de 14 000 € à l'employeur qui recrute un doctorant en thèse partenariale.
+region: null
+conditions:
+- Employeur de droit français
+- Doctorant titulaire d'un master ou équivalent
+- Ouvert à toute nationalité, sans condition d'âge
+- Doctorant embauché par l'employeur pour ce projet depuis 9 mois au plus
+- Laboratoire rattaché à une école doctorale
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Demande déposée auprès de l'ANRT, instruction toute l'année
+    delai: null
+  - etape: comite
+    libelle: Comité d'évaluation et de suivi (CES), réuni une fois par mois
+    delai: null
+  audition: null
+  source: https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844
+  consulte_le: '2026-10-22'

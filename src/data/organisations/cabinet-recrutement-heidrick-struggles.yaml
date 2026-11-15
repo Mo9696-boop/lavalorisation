@@ -1,0 +1,28 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-heidrick-struggles
+nom: "Heidrick & Struggles"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes de dirigeants, avec un bureau à Paris. Son pôle Santé et sciences de la vie recrute des équipes de direction pour la pharmacie, les biotechs, les technologies médicales, les outils des sciences de la vie et les services de santé."
+ville:
+  - Paris
+region: null
+site_web: "https://www.heidrick.com/en"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/heidrick-&-struggles"
+sources:
+  - url: "https://www.heidrick.com/en/industries/healthcare-life-sciences"
+    titre: "Healthcare & Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://www.heidrick.com/en/offices/paris"
+    titre: "Bureau de Paris"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Healthcare & Life Sciences lue, avec ses sous-pages Biopharmaceuticals, Disruptive Healthcare, Health Tech, Healthcare Services, Life Sciences Tools & Services, Medical Technology. Bureau de Paris : 40 rue de Courcelles, 75008. Aucune page d'offres publique pour les candidats (le lien Workday concerne les postes chez Heidrick), d'où offres_url null. Logo : l'emblème « H&S » de l'en-tête. Aucune mention des docteurs."

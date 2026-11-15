@@ -1,0 +1,59 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-helioparc
+nom: Hélioparc
+nom_complet: Hélioparc Pau-Pyrénées
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "342762457"
+date_creation: "1987-07-01"
+siret: "34276245700014"
+remplace_par: null
+region: Nouvelle-Aquitaine
+departement: "64"
+adresse: HELIOPARC PAU PYRENEES 2 AVENUE DU PRESIDENT PIERRE ANGOT, 64000 PAU
+chef_de_file: null
+rattachement: null
+nature: Société anonyme d'économie mixte (catégorie juridique 5515 au répertoire SIRENE)
+ville:
+  - Pau
+site_web: https://www.helioparc.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/342762457
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Technopole de Pau qui accompagne start-up, TPE-PME et filiales de groupes (incubateur, pépinière, services aux entreprises).
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 4. Deeptech / technologie de rupture
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.helioparc.fr/
+    titre: Site officiel — Hélioparc
+    consulte_le: "2026-10-03"
+  - url: https://www.helioparc.fr/mentions-legales
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/342762457
+    titre: Annuaire des Entreprises (INSEE/INPI) — HELIOPARC PAU-PYRENEES, SIREN 342762457, actif
+    consulte_le: "2026-10-03"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "SIREN, SIRET du siège, adresse, ville, région, département et date de création repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). Société d'économie mixte selon le registre. Mission reformulée d'après la présentation du site officiel."
+note_publique: "Société d’économie mixte selon le registre."

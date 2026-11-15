@@ -1,0 +1,69 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-paris-saclay
+nom: "SATT Paris-Saclay"
+nom_complet: "SATT PARIS SACLAY"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "803858430"
+siret: "80385843000025"
+date_creation: "2014-08-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "91"
+adresse: "Immeuble Cèdre, 86 rue de Paris, 91400 Orsay, France"
+ville:
+  - "Orsay"
+site_web: "https://satt-paris-saclay.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/803858430"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Cluster Paris-Saclay"
+mission: "Finance la maturation des travaux des laboratoires de l’Université Paris-Saclay et d’IP Paris, gère leur propriété intellectuelle, les transfère à l’industrie et aide à créer des start-up deeptech."
+ecosysteme: "Acteur commun à l’Université Paris-Saclay et à l’Institut Polytechnique de Paris ; actionnaires : Université Paris-Saclay, CNRS, Institut Polytechnique de Paris et Bpifrance."
+voies_valorisation:
+  - "Prestations aux chercheurs"
+  - "Maturation"
+  - "Propriété intellectuelle"
+  - "Transfert industriel"
+  - "Création de start-up deeptech"
+  - "Prestations aux entreprises et scouting technologique"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://satt-paris-saclay.fr/essentiel/"
+    titre: "L’essentiel — SATT Paris-Saclay"
+    consulte_le: 2026-10-03
+  - url: "https://satt-paris-saclay.fr/mentions-legales/"
+    titre: "Mentions légales — SATT Paris-Saclay"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/803858430"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SATT PARIS SACLAY"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: null

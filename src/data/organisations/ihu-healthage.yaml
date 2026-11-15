@@ -1,0 +1,74 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+id: ihu-healthage
+nom: "IHU HealthAge"
+nom_complet: "Prévention, vieillissement en santé et Geroscience"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: null
+chef_de_file: "Fondation pour la prévention, l’action en santé et pour la longévité"
+rattachement: null
+nature: null
+ville:
+  - "Toulouse"
+site_web: "https://ihuhealthage.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Vieillissement en bonne santé ; géroscience ; prévention"
+mission: "Préserver les fonctions des personnes âgées et retarder la dépendance, grâce à un essai de prévention à grande échelle fondé sur le programme ICOPE de l’OMS, qui doit aussi permettre de valider des pistes issues de la biologie du vieillissement."
+ecosysteme: "Trois fondateurs : CHU de Toulouse, Université Toulouse III – Paul Sabatier, Inserm. Collaboration avec l’Université de Zurich. S’appuie sur le Gérontopôle du CHU de Toulouse, centre collaborateur de l’OMS, et sur le programme ICOPE de l’OMS ; étude socio-économique menée avec la Toulouse School of Economics."
+voies_valorisation:
+  - "Essais cliniques"
+  - "Biomarqueurs"
+  - "Traitements en gérontologie"
+  - "Partenariats industriels"
+stades: []
+domaines: []
+effectif: null
+label: "IHU émergent — troisième appel IHU (France 2030), sélection 2023"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), décembre 2023 – décembre 2033"
+    valeur: 10000000
+    annee: 2023
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0011"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0011"
+    titre: "ANR, fiche du projet 23-IAHU-0011 (HealthAge)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.utoulouse.fr/la-recherche/ihu-toulouse-cree-son-institut-dedie-a-la-prevention-au-vieillissement-en-sante-et-aux-gerosciences"
+    titre: "Université de Toulouse, « IHU : Toulouse crée son institut dédié à la prévention, au vieillissement en santé et aux gérosciences » (16 mai 2023)"
+    consulte_le: 2026-10-03
+  - url: "https://www.utoulouse.fr/la-recherche/un-institut-hospitalo-universitaire-unique-dedie-au-vieillissement-a-toulouse"
+    titre: "Université de Toulouse, lancement officiel de l’IHU HealthAge"
+    consulte_le: 2026-10-03
+  - url: "https://web.archive.org/web/20240411114711/https://www.univ-tlse3.fr/medias/fichier/dp-ihu-healthage_1712301275629-pdf"
+    titre: "Dossier de presse du lancement de l’IHU HealthAge (2 avril 2024, copie archivée)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Établissement coordinateur désigné par l’ANR : Fondation pour la prévention, l’action en santé et pour la longévité, dite Fondation Pastel, fondation hospitalière sous l’égide de laquelle l’IHU est placé (dossier de presse du 2 avril 2024). Label « IHU émergent » : dotation de l’ANR de 10 M€ sur dix ans, par tranches de 5 ans (dossier de presse du 2 avril 2024)."
+note_publique: "Placé sous l’égide de la Fondation Pastel, coordinateur désigné par l’ANR. Label « IHU émergent » : dotation de l’ANR de 10 M€ sur dix ans, par tranches de 5 ans."

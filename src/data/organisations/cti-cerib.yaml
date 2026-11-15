@@ -1,0 +1,57 @@
+# Centre technique industriel (CTI) — liste DGE des CTI liés à l'industrie.
+# Vérifié le 2026-09-28 : liste DGE, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: cti-cerib
+nom: "CERIB"
+nom_complet: "Centre de recherches des industries du béton"
+sigle: "CERIB"
+type: critt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "775682784"
+siret: "77568278400027"
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: null
+adresse: "Rue des Longs Réages, 28230 Épernon"
+chef_de_file: null
+rattachement: null
+nature: "Centre technique industriel (CTI) ; catégorie juridique 8470 au répertoire SIRENE"
+ville:
+  - "Épernon"
+site_web: "https://www.cerib.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/775682784"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - industrialisation
+domaines: []
+effectif: null
+label: "Centre technique industriel (CTI)"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/secteurs-dactivite/industrie/les-centres-techniques-industriels-cti
+    titre: "DGE — Les Centres techniques industriels (CTI), liste des CTI liés à l’industrie (publiée le 16 juillet 2024)"
+    consulte_le: 2026-09-28
+  - url: https://reseau-cti.com/les-cti/annuaire-des-cti-et-cpde/
+    titre: "Réseau CTI — Annuaire des CTI et CPDE"
+    consulte_le: 2026-09-28
+  - url: https://www.cerib.com/
+    titre: "Site officiel — CERIB"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/775682784
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Fiche créée le 2026-09-28. Nom complet repris de la liste DGE. Siège, SIREN et SIRET repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). Date de création laissée vide : le registre affiche une date conventionnelle, pas la date de création du centre. Département non renseigné (le déduire du code postal serait une inférence). Rangé sous le type `critt` : c’est ce type qu’affiche la sous-catégorie « CRITT et centres techniques industriels » de /ecosysteme ; aucun type `cti` n’existe dans le schéma."

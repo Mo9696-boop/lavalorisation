@@ -1,0 +1,52 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-avance-innovation
+nom: Avance innovation
+nom_complet: Avance innovation classique (Bpifrance)
+categorie: avance-recuperable
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Avance remboursable en cas de succès pour un projet d'innovation de rupture ou très incertain.
+region: null
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines: []
+montant_min: null
+montant_max: 3000000
+taux_financement: 70
+duree_mois: 36
+eligibilite: >-
+  PME, ou ETI de moins de 2 000 salariés, immatriculée en France ; aucune dépense engagée avant le dépôt de la demande n'est
+  retenue.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/avance-innovation-classique
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/avance-innovation-classique
+  document: null
+  titre: Avance innovation classique — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+conditions:
+- PME, ou ETI de 2 000 ETP au plus
+- Entreprise immatriculée en France
+- Aucune dépense engagée avant le dépôt de la demande

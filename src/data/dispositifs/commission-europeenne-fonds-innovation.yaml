@@ -1,0 +1,54 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires).
+id: commission-europeenne-fonds-innovation
+nom: Fonds Innovation
+nom_complet: Fonds Innovation (Innovation Fund)
+categorie: subvention
+niveau: europeen
+operateur: financeur-commission-europeenne
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- pme
+domaines:
+- bas-carbone
+- net zéro
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Porteurs de projets de démonstration de technologies bas-carbone et net zéro innovantes, sélectionnés par appels à propositions.
+calendrier:
+  type: vagues
+  prochain_appel: décembre 2026
+  note: >-
+    Appels annuels, ouverts en général en fin d'année ; aucun appel ouvert au 8 octobre 2026, cinq appels annoncés pour décembre
+    2026.
+echeances:
+- type: ouverture
+  date: '2026-12-01'
+  precision: mois
+  libelle: >-
+    5 appels annoncés, dont l'appel Net-Zero Technologies, deux enchères et deux nouveaux appels (PME, secteur maritime)
+  source: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals_en
+site_web: https://climate.ec.europa.eu
+page_officielle: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund_en
+statut: clos
+sources:
+- url: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund_en
+  titre: Innovation Fund — Commission européenne, DG Action pour le climat
+  consulte_le: '2026-11-07'
+- url: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals_en
+  titre: Innovation Fund — Calls for proposals — Commission européenne
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Commission européenne (DG Clima)
+financeurs_noms:
+- Recettes du système d'échange de quotas d'émission de l'UE
+resume: Finance la démonstration de technologies bas-carbone innovantes grâce aux recettes du marché carbone européen.
+region: null

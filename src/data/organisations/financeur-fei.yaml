@@ -1,0 +1,53 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-fei"
+nom: "FEI"
+nom_complet: "Fonds européen d'investissement (European Investment Fund)"
+sigle: "FEI"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: null
+siret: null
+date_creation: "1994"
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "Organisme de l'Union européenne, membre du Groupe BEI"
+ville: []
+site_web: "https://www.eif.org/"
+page_utile: "https://www.eif.org/about-us/we-are-the-eif"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Financement des PME et ETI européennes"
+  - "Investissement en fonds propres via des fonds et intermédiaires"
+  - "Garanties et financement par la dette, mandats InvestEU"
+mission: "Depuis 1994, le FEI est le bras financier de l'Union européenne pour les PME et les ETI ; membre du Groupe BEI, il se consacre aux instruments financiers qui rendent le financement des entreprises plus accessible, du démarrage au changement d'échelle."
+ecosysteme: "Membre du Groupe BEI avec la Banque européenne d'investissement. Ses fonds propres transitent par des fonds et intermédiaires partenaires."
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.eif.org/"
+    titre: "European Investment Fund — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.eif.org/about-us/we-are-the-eif"
+    titre: "EIF — We are the EIF"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "incomplet"
+tier: 1
+notes: "Union européenne."

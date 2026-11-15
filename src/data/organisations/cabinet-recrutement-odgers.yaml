@@ -1,0 +1,31 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-odgers
+nom: "Odgers"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes, avec un bureau à Paris. Son pôle Sciences de la vie recrute des dirigeants, en poste permanent ou en transition, pour la biopharmacie, le diagnostic, les services pharmaceutiques et les dispositifs médicaux, de la jeune pousse au groupe international."
+ville:
+  - Paris
+region: null
+site_web: "https://www.odgers.com/en-fr/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/odgers-france"
+sources:
+  - url: "https://www.odgers.com/en-fr/expertise/industries/healthcare-life-sciences/life-sciences/"
+    titre: "Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://www.odgers.com/en-fr/about-us/locations/"
+    titre: "Locations (Paris)"
+    consulte_le: 2026-10-18
+  - url: "https://www.odgers.com/en-fr/opportunities/"
+    titre: "Opportunities"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Nom affiché sur le site : « Odgers » (le site parle encore de « Odgers Berndtson's Scale Up Collective » ; nom demandé : Odgers Berndtson). Page Life Sciences : « global Life Sciences Practice specialises in senior appointments … biopharma, diagnostics, pharma services and medical devices … permanent and interim basis » ; « spin-outs and seed-stage organisations ». Bureau de Paris : 40 rue La Pérouse, 75116. La page Opportunities (France) demande d'envoyer un CV par courriel et ne liste aucune offre le 2026-10-18 (son lien « Explore opportunities » renvoie vers elle-même), d'où offres_url null. Logo non repris : celui du site n'existe qu'en blanc. Aucune mention des docteurs."

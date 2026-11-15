@@ -1,0 +1,80 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: eit-rawmaterials-kava-upscaling
+nom: EIT RawMaterials — KAVA Upscaling
+nom_complet: EIT RawMaterials, KIC Added-Value Activity (KAVA) Call 14 — Upscaling
+categorie: subvention
+niveau: europeen
+operateur: null
+financeurs: []
+operateur_nom: EIT RawMaterials
+financeurs_noms:
+- Institut européen d'innovation et de technologie (EIT)
+resume: Finance le passage à l'échelle de projets d'innovation sur les matières premières, menés en consortium.
+region: null
+stades:
+- industrialisation
+beneficiaires:
+- laboratoire
+- etablissement
+- pme
+- eti
+- grande-entreprise
+domaines:
+- matières premières
+montant_min: 500000
+montant_max: 2500000
+taux_financement: null
+duree_mois: 30
+eligibilite: >-
+  Consortium d'au moins deux pays, alliant éducation, recherche ou industrie, avec un partenaire d'EIT RawMaterials ; cofinancement
+  d'au moins 50 % du budget.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel 14, ouvert le 19 juin 2026 ; dernière date de dépôt le 16 octobre 2026 à 13 h, passée. La page n'annonce pas d'appel
+    suivant.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-06-19'
+  precision: jour
+  libelle: Appel 14
+  source: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
+- type: cloture
+  date: '2026-10-16'
+  precision: jour
+  libelle: dernière date de dépôt
+  source: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
+- type: cloture
+  date: '2026-06-24'
+  precision: jour
+  libelle: Date de dépôt intermédiaire (13 h CET)
+  source: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
+taux_reussite: null
+delai_decision: null
+site_web: https://eitrawmaterials.eu
+page_officielle: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
+statut: actif
+sources:
+- url: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
+  document: null
+  titre: KIC Added-Value Activity (KAVA) Call 14 – Upscaling — EIT
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Consortium d'au moins deux partenaires de pays différents éligibles à Horizon Europe
+- Au moins deux côtés parmi éducation, recherche et industrie
+- Au moins un partenaire membre d'EIT RawMaterials ; les autres s'engagent à adhérer s'ils sont retenus
+- Cofinancement d'au moins 50 % du budget total
+- Plan de pérennité financière (redevances ou capital)
+selection:
+  etapes:
+  - etape: dossier
+    libelle: proposition déposée sur la plateforme SeedBook
+    delai: null
+  audition: null
+  source: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
+  consulte_le: '2026-10-22'

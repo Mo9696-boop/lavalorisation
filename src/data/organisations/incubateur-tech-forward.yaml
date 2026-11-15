@@ -1,0 +1,57 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+# Fiche créée le 2026-09-29 en remplacement de incubateur-eurecom-entrepreneurship (intitulé qui ne désignait pas une structure).
+id: "incubateur-tech-forward"
+nom: "Tech Forward"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: null
+adresse: null
+chef_de_file: "EDHEC Business School, EURECOM et IMT"
+rattachement: null
+nature: "Incubateur commun à trois écoles (EDHEC Business School, EURECOM, IMT)"
+ville:
+  - "Sophia Antipolis"
+site_web: "https://www.eurecom.fr/en/research/results-research/tech-forward-incubator"
+page_utile: "https://www.eurecom.fr/fr/news/tech-forward-le-nouvel-incubateur-powered-edhec-eurecom-imt"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur commun à l'EDHEC, EURECOM et l'IMT qui accompagne des start-up technologiques à Sophia Antipolis jusqu'à leur lancement."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "incubation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.eurecom.fr/en/research/results-research/tech-forward-incubator"
+    titre: "EURECOM — Tech Forward incubator"
+    consulte_le: 2026-10-03
+  - url: "https://www.eurecom.fr/fr/news/tech-forward-le-nouvel-incubateur-powered-edhec-eurecom-imt"
+    titre: "EURECOM — Tech Forward, le nouvel incubateur powered by EDHEC, EURECOM & IMT"
+    consulte_le: 2026-09-29
+  - url: "https://www.edhec.edu/en/news/techforward/new/incubator/edhec/eurecom/imt"
+    titre: "EDHEC — Lancement de Tech Forward"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Créé début 2023 par EDHEC Business School, EURECOM et l'IMT ; installé au Business Pôle de Sophia Antipolis, avec des appels à candidatures tous les six mois (page EURECOM). Il accompagne des start-up technologiques sans être réservé aux projets issus de la recherche : rangé parmi les autres incubateurs. Pas de SIREN : celui du GIE EURECOM (383181575) n'est pas celui de l'incubateur."
+note_publique: "Créé début 2023 par EDHEC Business School, EURECOM et l’IMT, au Business Pôle de Sophia Antipolis ; appels à candidatures tous les six mois."

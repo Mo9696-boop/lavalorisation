@@ -1,0 +1,60 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-alter-incub-occitanie"
+nom: "Alter'Incub Occitanie"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: null
+chef_de_file: "Unions régionales des Scop Occitanie Méditerranée (Montpellier) et Occitanie Pyrénées (Ramonville-Saint-Agne)"
+rattachement: null
+nature: null
+ville:
+  - "Montpellier"
+  - "Ramonville-Saint-Agne"
+site_web: "https://www.alterincub.coop/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateurs Alter'Incub d'Occitanie, qui accompagnent des projets d'entreprise d'innovation sociale et environnementale."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "4. Deeptech / technologies de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.alterincub.coop/"
+    titre: "Site officiel — Alter'Incub (pages Occitanie Méditerranée et Occitanie Pyrénées)"
+    consulte_le: 2026-10-03
+  - url: "https://www.alterincub.coop/mentions-legales"
+    titre: "Mentions légales — Alter'Incub (adresses des URSCOP Occitanie Méditerranée et Pyrénées)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le réseau compte deux incubateurs en Occitanie (Méditerranée, Pyrénées), portés chacun par l'URSCOP correspondante ; aucun SIREN propre. Villes = adresses des URSCOP données par les mentions légales."
+note_publique: "Deux incubateurs en Occitanie (Méditerranée, Pyrénées), portés chacun par l’Union régionale des Scop correspondante ; aucun SIREN propre."

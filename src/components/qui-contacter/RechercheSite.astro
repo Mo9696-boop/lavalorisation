@@ -1,0 +1,70 @@
+---
+/**
+ * « Chercher dans LaValorisation.com » : la recherche du site (/recherche,
+ * Pagefind), pré-remplie par l'outil avec un terme tiré des réponses (la
+ * région, le stade, la famille de métiers…). Un formulaire ordinaire : il
+ * marche aussi sans JavaScript.
+ */
+interface Props {
+  /** « outil » : le champ que le script pré-remplit. */
+  cle: string;
+  terme?: string;
+}
+const { cle, terme = '' } = Astro.props;
+---
+
+<form class="qc-site" action="/recherche" method="get" role="search">
+  <label class="qc-site__titre" for={`qc-site-${cle}`}>Chercher dans LaValorisation.com</label>
+  <div class="qc-site__ligne">
+    <input
+      id={`qc-site-${cle}`}
+      class="saisie"
+      type="search"
+      name="q"
+      value={terme}
+      placeholder="Une région, une structure, un mot (SATT, brevet…)"
+      autocomplete="off"
+      data-recherche-q={cle}
+    />
+    <button type="submit" class="bouton bouton--primaire">Chercher</button>
+  </div>
+  <p class="qc-site__note">Les pages vérifiées du site : fiches, listes, aides, ressources.</p>
+</form>
+
+<style>
+  .qc-site {
+    display: grid;
+    gap: var(--e-2);
+    max-width: 44rem;
+    padding: var(--e-5);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+  }
+  .qc-site__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .qc-site__ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .qc-site__ligne .saisie {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .qc-site__ligne .bouton {
+    min-height: 44px;
+  }
+  .qc-site__note {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

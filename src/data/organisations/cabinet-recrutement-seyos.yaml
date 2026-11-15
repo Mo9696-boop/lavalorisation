@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-seyos
+nom: "Seyos"
+nom_complet: "Seyos"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "numerique-donnees"
+mission: "Cabinet de recrutement informatique. Il recrute par chasse de têtes des profils tech, data, intelligence artificielle, cybersécurité et cloud pour des start-up, des PME, des grands groupes et des organismes publics."
+ville:
+  - "Nantes"
+  - "Biarritz"
+region: "Pays de la Loire"
+site_web: "https://www.seyos.fr/"
+offres_url: "https://www.seyos.fr/offres/"
+linkedin: "https://www.linkedin.com/company/seyos-recrutement-it/"
+sources:
+  - url: "https://www.seyos.fr/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.seyos.fr/offres/"
+    titre: "Offres"
+    consulte_le: 2026-10-18
+  - url: "https://www.seyos.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: complet
+notes: "Siège 10 rue François-Joseph Talma 44000 Nantes (mentions légales). Accueil : Nantes et Biarritz comme villes de base, sans adresse pour Biarritz. Page offres : 83 offres CDI en France (Versailles, Paris, Nantes, Lyon) le 2026-10-18."

@@ -1,0 +1,64 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Fiche fusionnée le 2026-10-08 avec le doublon region-provence-alpes-cote-d-azur-projets-innovation (retiré).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: region-sud-france-2030-projets-innovation
+nom: France 2030 régionalisé — Projets d'innovation (Région Sud)
+nom_complet: France 2030 régionalisé — Projets d'innovation (Région Sud Provence-Alpes-Côte d'Azur)
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- financeur-region-provence-alpes-cote-d-azur
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: 75000
+montant_max: 500000
+taux_financement: 50
+duree_mois: 24
+eligibilite: PME et ETI immatriculées en Provence-Alpes-Côte d'Azur ; 50 % des dépenses pour une PME, 25 % pour une ETI.
+calendrier:
+  type: date-limite
+  note: La page officielle donne deux dates de fin différentes (30 septembre et 31 décembre 2026) ; la Région peut préciser laquelle s'applique.
+site_web: https://www.maregionsud.fr
+page_officielle: https://www.maregionsud.fr/vos-aides/detail/pia4-regionalise-projets-dinnovation
+statut: clos
+sources:
+- url: https://www.maregionsud.fr/vos-aides/detail/pia4-regionalise-projets-dinnovation
+  titre: France 2030 régionalisé - Projets d'innovation — Région Sud
+  consulte_le: '2026-10-23'
+- url: https://innovationavenir-provencealpescotedazur.fr/projets-d-innovation/
+  titre: Projets d'Innovation — France 2030 — Provence-Alpes-Côte d'Azur
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Sud
+resume: Aide mixte de 75 000 à 500 000 € pour la faisabilité ou la pré-industrialisation d'une innovation.
+region: Provence-Alpes-Côte d'Azur
+conditions:
+- Entreprise implantée en Provence-Alpes-Côte d'Azur
+- Fonds propres au moins égaux à l'aide demandée
+- Aucune dépense avant le dépôt du dossier
+- Projets collaboratifs labellisés par les pôles exclus
+- 'Faisabilité : 75 000 à 200 000 €, 18 mois au plus, 2/3 subvention et 1/3 avance remboursable'
+- 'Développement : 1/3 subvention et 2/3 avance remboursable'
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en ligne sur la plateforme Bpifrance
+    delai: null
+  - etape: comite
+    libelle: Comité de sélection régional (audition possible, notamment au-delà de 400 000 €)
+    delai: null
+  audition: null
+  source: https://innovationavenir-provencealpescotedazur.fr/projets-d-innovation/
+  consulte_le: '2026-10-22'

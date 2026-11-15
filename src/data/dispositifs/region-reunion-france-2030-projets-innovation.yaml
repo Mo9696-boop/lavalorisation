@@ -1,0 +1,50 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: region-reunion-france-2030-projets-innovation
+nom: Projets d'innovation (France 2030 régionalisé La Réunion)
+nom_complet: France 2030 régionalisé — Projets d'innovation à La Réunion
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+  - financeur-region-reunion
+stades:
+  - creation-amorcage
+  - industrialisation
+beneficiaires:
+  - startup
+  - pme
+  - eti
+domaines: []
+montant_min: 50000
+montant_max: 200000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Entreprise individuelle, PME ou ETI implantée à La Réunion, éventuellement en création ; projet de 100 000 à 400 000 €
+  de dépenses.
+calendrier:
+  type: date-limite
+  note: Dépôt en ligne sur la plateforme Bpifrance ; la date de clôture de l'appel figure sur la page officielle.
+echeances:
+- type: cloture
+  date: '2027-09-30'
+  precision: jour
+  libelle: 'Clôture de l''appel (17 h)'
+  source: https://france2030.regionreunion.com/projets-davenir-innovation/
+site_web: https://france2030.regionreunion.com
+page_officielle: https://france2030.regionreunion.com/projets-davenir-innovation/
+statut: actif
+sources:
+  - url: https://france2030.regionreunion.com/projets-davenir-innovation/
+    titre: Projets d'Avenir Innovation — France 2030 — La Réunion
+    consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+  - État (France 2030)
+  - Région Réunion
+resume: Subventions ou avances de 50 000 à 200 000 € pour un projet d'innovation réunionnais.
+region: La Réunion

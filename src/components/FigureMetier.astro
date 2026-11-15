@@ -1,0 +1,734 @@
+---
+/**
+ * La figure d’un métier : une petite scène au trait qui montre son geste
+ * principal (repérer, protéger, signer, transférer…).
+ *
+ * Même grammaire que les figures des Bases (Bases.astro) : un dessin à
+ * l’encre, UN seul accent bleu, quelques mots en mono, et un petit mouvement
+ * joué une fois. Le dessin écrit ici est l’IMAGE FINALE : sans script, en
+ * mouvement réduit ou avant l’entrée dans l’écran, la figure est complète.
+ * Chaque élément qui bouge porte `data-a` (le nom du mouvement, voir
+ * src/scripts/figures-metier.ts), et au besoin `data-t` (retard, ms),
+ * `data-d` (durée, ms), `data-dx` / `data-dy` (point de départ, en unités du
+ * dessin).
+ *
+ * Les étiquettes ne sont pas des faits : ce sont des mots du dessin, repris
+ * de la phrase de mission du métier (src/lib/metiers.ts) chaque fois que
+ * c’est possible. La figure est décorative (`aria-hidden`) ; la légende, elle,
+ * est lue.
+ *
+ * Deux tailles :
+ *   grand  l’en-tête de la page du métier — étiquettes, légende et mouvement ;
+ *   petit  une vignette dans une liste — le dessin seul, trait épaissi,
+ *          immobile (une liste ne s’anime pas : DESIGN.md, « Mouvement »).
+ *
+ * Un métier sans figure fait échouer le build : ajouter un métier dans
+ * src/lib/metiers.ts demande d’ajouter sa scène ici.
+ */
+import { TOUS_LES_METIERS } from '../lib/metiers';
+
+interface Props {
+  slug: string;
+  taille?: 'grand' | 'petit';
+}
+const { slug, taille = 'grand' } = Astro.props;
+
+/*
+ * Ce que montre chaque figure, en une phrase : la légende sous la grande
+ * figure. Une paraphrase de la mission du métier, pas une information de plus.
+ */
+const GESTES: Record<string, string> = {
+  'detection-innovation': 'Repérer, parmi les résultats de recherche, celui qui a du potentiel.',
+  'sensibilisation-valorisation': 'Former les personnels de recherche à la valorisation.',
+  'juriste-contrat-pi': "Rédiger un contrat clause par clause, jusqu’à la signature.",
+  'ingenieur-brevet-pi': 'Protéger une invention par un dépôt.',
+  'gestionnaire-pi': 'Tenir le portefeuille de titres et leurs échéances.',
+  'conseil-propriete-industrielle': "Défendre les droits de propriété industrielle d’un client.",
+  'contrats-partenariaux-industriels': "Réunir l’équipe de recherche et l’entreprise dans un même contrat.",
+  'montage-projets-anr': 'Assembler, pièce par pièce, le dossier d’un projet collaboratif.',
+  'montage-projets-europeens': 'Monter une candidature à un programme européen.',
+  'partenariat-valorisation': 'Jeter un pont entre le laboratoire et l’entreprise.',
+  maturation: "Faire mûrir une innovation, étape par étape, jusqu’au transfert.",
+  'transfert-de-technologie': 'Faire passer une technologie du laboratoire vers un acteur économique.',
+  'exploitation-licensing': 'Une licence part, les redevances reviennent.',
+  'developpement-partenariats': 'Identifier les partenaires industriels, puis construire la relation.',
+  'etudes-marketing-veille': "Balayer le marché et la concurrence autour d’une technologie.",
+  'accompagnement-entrepreneuriat':
+    "Accompagner le porteur de projet jusqu’à la création de sa société.",
+  'gestion-participations': "Suivre la part de l’établissement dans une start-up.",
+};
+
+/* Le contrôle du build : une scène par métier, ni plus ni moins. */
+const manquants = TOUS_LES_METIERS.filter((m) => !GESTES[m.slug]).map((m) => m.slug);
+if (manquants.length)
+  throw new Error(`FigureMetier : aucune figure pour ${manquants.join(', ')} (src/components/FigureMetier.astro)`);
+
+const geste = GESTES[slug];
+if (!geste) throw new Error(`FigureMetier : métier inconnu « ${slug} »`);
+
+/* ---------------- Géométrie calculée ---------------- */
+
+/** Une étoile à cinq branches, pointe en haut. */
+function etoile(cx: number, cy: number, r: number, ri = r * 0.45): string {
+  const pts: string[] = [];
+  for (let k = 0; k < 10; k++) {
+    const rayon = k % 2 === 0 ? r : ri;
+    const a = -Math.PI / 2 + (k * Math.PI) / 5;
+    pts.push(`${(cx + rayon * Math.cos(a)).toFixed(2)} ${(cy + rayon * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts.join('L')}Z`;
+}
+
+/* Projets européens : douze étoiles en cercle, posées dans l’ordre d’une horloge. */
+const ETOILES = Array.from({ length: 12 }, (_, k) => {
+  const a = -Math.PI / 2 + (k * Math.PI) / 6;
+  return { d: etoile(80 + 31 * Math.cos(a), 44 + 31 * Math.sin(a), 4.4), k };
+});
+
+/* Détection : 4 × 2 fiches de laboratoire ; celle de (68, 40) est la trouvée. */
+const FICHES = [12, 40]
+  .flatMap((y) => [8, 38, 68, 98].map((x) => ({ x, y })))
+  .filter((f) => !(f.x === 68 && f.y === 40));
+
+/* Gestionnaire PI : trois dossiers en éventail, du fond vers l’avant. */
+const dossier = (x: number, y: number) => `M${x} ${y}h14l4 5h26v30h-44z`;
+const DOSSIERS = [
+  { x: 26, y: 18 },
+  { x: 17, y: 31 },
+  { x: 8, y: 44 },
+];
+
+/* Développement des partenariats : trois sites industriels. */
+const usine = (x: number, y: number) =>
+  `M${x} ${y + 18}V${y + 6}l7.5-6v6l7.5-6v6l7.5-6v6l7.5-6V${y + 18}Z`;
+const USINES = [10, 38, 66];
+
+/*
+ * Veille : la radar balaie de la gauche (180°) jusqu’à 50°. Chaque point
+ * s’allume quand le faisceau le franchit : son retard est calculé depuis son
+ * angle, pas écrit à la main.
+ */
+const RADAR = { cx: 80, cy: 84, r: 72, de: 180, a: 50, t0: 200, duree: 1600 };
+const angleDe = (x: number, y: number) => (Math.atan2(RADAR.cy - y, x - RADAR.cx) * 180) / Math.PI;
+const retardRadar = (x: number, y: number) =>
+  Math.round(RADAR.t0 + ((RADAR.de - angleDe(x, y)) / (RADAR.de - RADAR.a)) * RADAR.duree * 0.92);
+const CONCURRENTS = [
+  { x: 40, y: 62 },
+  { x: 56, y: 40 },
+  { x: 100, y: 54 },
+  { x: 118, y: 68 },
+  { x: 136, y: 52 },
+].map((p) => ({ ...p, t: retardRadar(p.x, p.y) }));
+const CIBLE = { x: 112, y: 34, t: retardRadar(112, 34) };
+const pointRadar = (deg: number) => {
+  const r = (deg * Math.PI) / 180;
+  return `${(RADAR.cx + RADAR.r * Math.cos(r)).toFixed(1)} ${(RADAR.cy - RADAR.r * Math.sin(r)).toFixed(1)}`;
+};
+const FAISCEAU = `M${RADAR.cx} ${RADAR.cy}L${pointRadar(RADAR.a)}`;
+const SILLAGE = `M${RADAR.cx} ${RADAR.cy}L${pointRadar(RADAR.a + 28)}A${RADAR.r} ${RADAR.r} 0 0 1 ${pointRadar(RADAR.a)}Z`;
+
+/* Une personne en buste : tête et épaules. */
+const tete = (x: number, y: number, r = 5) => ({ cx: x, cy: y, r });
+const epaules = (x: number, y: number, l = 9, h = 13) => `M${x - l} ${y}c0-${h * 0.7} ${l * 0.45}-${h} ${l}-${h}s${l} ${h * 0.3} ${l} ${h}`;
+
+const grand = taille === 'grand';
+---
+
+<figure class:list={['fig-metier', `fig-metier--${taille}`]} data-fig-metier={slug}>
+  <svg
+    class="fig-metier__svg"
+    viewBox="0 0 160 96"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {
+      slug === 'detection-innovation' && (
+        <>
+          {FICHES.map((f, k) => (
+            <path
+              class:list={[{ 'fig-fin': k % 2 === 1 }]}
+              d={`M${f.x} ${f.y}h24v18h-24zM${f.x + 4} ${f.y + 6}h16M${f.x + 4} ${f.y + 11}h11`}
+            />
+          ))}
+          <rect class="fig-zone" x="68" y="40" width="24" height="18" rx="1.5" data-a="apparait" data-t="1600" />
+          <path class="fig-bleu" d="M68 40h24v18h-24zM72 46h16M72 51h11" data-a="allume" data-t="1600" />
+          <g data-a="cherche" data-d="1700">
+            <circle class="fig-epais" cx="80" cy="49" r="14" />
+            <path class="fig-epais" d="M90 59L101 70" />
+          </g>
+          {grand && (
+            <>
+              <text x="8" y="90">résultats</text>
+              <text x="152" y="90" text-anchor="end" class="fig-txt-bleu" data-a="apparait" data-t="1700">
+                à potentiel
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'sensibilisation-valorisation' && (
+        <>
+          <path d="M8 12h52v34h-52zM34 46v8" />
+          <path class="fig-fin" d="M14 22h30M14 30h38M14 38h22" data-a="masque" data-t="100" />
+          <circle {...tete(74, 26, 5.5)} />
+          <path d="M65 62c0-20 4-28 9-28s9 8 9 28M68 40L58 31" />
+          <path class="fig-bleu" pathLength="1" d="M86 25c3 2 3 6 0 8M91 22c5 4 5 10 0 14" data-a="trait" data-t="300" data-d="400" />
+          {[104, 124, 144].map((x, k) => (
+            <>
+              <circle {...tete(x, 54)} />
+              <path d={epaules(x, 76)} />
+              <circle class="fig-point-bleu" cx={x} cy="54" r="5" data-a="pousse" data-t={String(700 + k * 320)} />
+            </>
+          ))}
+          {grand && (
+            <>
+              <text x="8" y="90">formation</text>
+              <text x="152" y="90" text-anchor="end" class="fig-txt-bleu">personnels</text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'juriste-contrat-pi' && (
+        <>
+          <path d="M36 6h62l10 10v76h-72zM98 6v10h10" />
+          {[24, 38, 52, 66].map((y, k) => (
+            <>
+              <path class="fig-fin" d={`M44 ${y - 4}h8v8h-8z`} />
+              <path class="fig-fin" d={`M58 ${y}h40`} data-a="masque" data-t={String(150 + k * 350)} />
+              <path
+                class="fig-bleu fig-coche"
+                pathLength="1"
+                d={`M44.5 ${y - 1}l3.2 3.6l6.3-8.4`}
+                data-a="trait"
+                data-t={String(450 + k * 350)}
+                data-d="300"
+              />
+            </>
+          ))}
+          <path
+            pathLength="1"
+            d="M46 84c3-6 6-6 7 0s5 3 8-2 5 2 9 0 7-1 12 0 8 0 12-1"
+            data-a="trait"
+            data-t="1900"
+            data-d="500"
+          />
+          {grand && (
+            <>
+              <text x="112" y="20">contrat</text>
+              <text x="112" y="88">signature</text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'ingenieur-brevet-pi' && (
+        <>
+          <path d="M22 8h56l10 10v70h-66zM78 8v10h10" />
+          <path class="fig-fin" d="M30 26h40M30 36h48M30 46h44M30 56h30" />
+          <g data-a="tampon" data-t="600">
+            <circle class="fig-papier fig-bleu" cx="84" cy="66" r="17" />
+            <circle class="fig-bleu fig-fin" cx="84" cy="66" r="12" />
+            <path class="fig-bleu fig-coche" d="M77.5 66.5l4.5 4.5l9-10" />
+          </g>
+          {grand && (
+            <>
+              <text x="96" y="18">invention</text>
+              <text x="106" y="70" class="fig-txt-bleu" data-a="apparait" data-t="1300">
+                dépôt
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'gestionnaire-pi' && (
+        <>
+          {DOSSIERS.map((d, k) => (
+            <path class="fig-papier" d={dossier(d.x, d.y)} data-a="arrive" data-dy="-10" data-t={String(k * 200)} />
+          ))}
+          <path pathLength="1" d="M82 74h70" data-a="trait" data-t="500" />
+          <path class="fig-fin" d="M90 70v8M106 70v8M122 70v8M138 70v8" data-a="apparait" data-t="900" />
+          <path
+            class="fig-bleu"
+            d="M114 42h16v16h-16zM114 47h16M118 39v5M126 39v5"
+            data-a="pousse"
+            data-t="1250"
+          />
+          <path class="fig-bleu fig-fin" d="M122 58v12" data-a="apparait" data-t="1450" />
+          <circle class="fig-point-bleu" cx="122" cy="74" r="3.6" data-a="pousse" data-t="1500" />
+          {grand && (
+            <>
+              <text x="30" y="92" text-anchor="middle">titres</text>
+              <text x="117" y="92" text-anchor="middle" class="fig-txt-bleu">échéances</text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'conseil-propriete-industrielle' && (
+        <>
+          <circle {...tete(24, 40, 6)} />
+          <path d={epaules(24, 68, 12, 18)} />
+          <path class="fig-guide" d="M42 52H56" />
+          <path
+            class="fig-zone"
+            d="M88 12L114 21V44C114 63 103 76 88 84C73 76 62 63 62 44V21Z"
+            data-a="apparait"
+            data-t="900"
+          />
+          <path
+            pathLength="1"
+            class="fig-epais"
+            d="M88 12L114 21V44C114 63 103 76 88 84C73 76 62 63 62 44V21Z"
+            data-a="trait"
+            data-d="800"
+          />
+          <path class="fig-bleu fig-coche" pathLength="1" d="M76 46l8 8l15-17" data-a="trait" data-t="800" data-d="400" />
+          {grand && (
+            <>
+              <text x="24" y="88" text-anchor="middle">client</text>
+              <text x="122" y="30">droits</text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'contrats-partenariaux-industriels' && (
+        <>
+          <g data-a="glisse" data-dx="-22" data-d="800">
+            <path class="fig-papier" d="M30 16h44v56h-44z" />
+            <path class="fig-fin" d="M36 28h30M36 36h26M36 44h30M36 52h18" />
+            {grand && (
+              <text x="52" y="10" text-anchor="middle">
+                recherche
+              </text>
+            )}
+          </g>
+          <g data-a="glisse" data-dx="22" data-d="800">
+            <path class="fig-papier" d="M86 16h44v56h-44z" />
+            <path class="fig-fin" d="M92 28h30M92 36h26M92 44h30M92 52h18" />
+            {grand && (
+              <text x="108" y="10" text-anchor="middle">
+                entreprise
+              </text>
+            )}
+          </g>
+          <path
+            class="fig-bleu fig-epais"
+            pathLength="1"
+            d="M38 64c8-6 12 2 18-2s10-3 16 0 12 2 18-1 12-2 18 1 10 1 14 0"
+            data-a="trait"
+            data-t="850"
+            data-d="700"
+          />
+          {grand && (
+            <text x="80" y="88" text-anchor="middle" class="fig-txt-bleu">
+              contrat commun
+            </text>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'montage-projets-anr' && (
+        <>
+          <path class="fig-fin" d="M52 50V30h44v20" data-a="arrive" data-dy="-24" data-t="0" data-d="600" />
+          <path class="fig-fin" d="M58 50V24h44v26" data-a="arrive" data-dy="-24" data-t="350" data-d="600" />
+          <g data-a="arrive" data-dy="-24" data-t="700" data-d="600">
+            <path d="M64 50V18h44v32" />
+            <path class="fig-fin" d="M70 26h30M70 33h22M70 40h26" />
+          </g>
+          <path class="fig-papier fig-epais" d="M36 50H124L116 86H44Z" />
+          <path class="fig-bleu fig-coche" pathLength="1" d="M108 58l4 4l8-9" data-a="trait" data-t="1400" data-d="350" />
+          {grand && (
+            <text x="80" y="74" text-anchor="middle" class="fig-txt-bleu">
+              dossier
+            </text>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'montage-projets-europeens' && (
+        <>
+          <g class="fig-bleu" data-a="apparait">
+            <path class="fig-papier" d="M71 31h18v26h-18z" />
+            <path class="fig-fin" d="M75 38h10M75 44h10M75 50h6" />
+          </g>
+          {ETOILES.map((e) => (
+            <path class="fig-plein" d={e.d} data-a="pousse" data-t={String(200 + e.k * 110)} />
+          ))}
+          {grand && (
+            <text x="80" y="93" text-anchor="middle">
+              candidature
+            </text>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'partenariat-valorisation' && (
+        <>
+          <path d="M8 40L30 28L52 40ZM10 40V66H50V40" />
+          <path class="fig-fin" d="M18 44V62M30 44V62M42 44V62" />
+          <path d="M108 66V44l11-8v8l11-8v8l11-8v8l11-8V66ZM144 37V22h6v17" />
+          <path d="M50 66H110" class="fig-fin" />
+          <path class="fig-bleu fig-epais" pathLength="1" d="M50 60C64 36 96 36 110 60" data-a="trait" data-t="200" data-d="700" />
+          <path class="fig-bleu fig-fin" d="M50 60H110M66 60V47M80 60V43M94 60V47" data-a="apparait" data-t="800" />
+          <circle class="fig-point" cx="100" cy="55" r="3.2" data-a="glisse" data-dx="-44" data-t="1100" data-d="900" />
+          {grand && (
+            <>
+              <text x="30" y="82" text-anchor="middle">
+                laboratoire
+              </text>
+              <text x="130" y="82" text-anchor="middle">
+                entreprise
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'maturation' && (
+        <>
+          <path pathLength="1" d="M8 84H48V68H88V52H128V36H152" data-a="trait" data-d="700" />
+          <g data-a="monte" data-t="450">
+            <path class="fig-fin" d="M28 84V76M28 79c-4 0-6-2-6-5c4 0 6 2 6 5M28 79c4 0 6-2 6-5c-4 0-6 2-6 5" />
+          </g>
+          <g data-a="monte" data-t="900">
+            <path d="M68 68V54M68 59c-6 0-9-3-9-7c6 0 9 3 9 7M68 59c6 0 9-3 9-7c-6 0-9 3-9 7" />
+          </g>
+          <g data-a="monte" data-t="1350">
+            <path class="fig-bleu fig-epais" d="M108 52V30M108 41c-8 0-12-4-12-9c8 0 12 4 12 9M108 41c8 0 12-4 12-9c-8 0-12 4-12 9" />
+            <circle class="fig-point-bleu" cx="108" cy="27" r="3.4" />
+          </g>
+          {grand && (
+            <>
+              <text x="8" y="94">recherche</text>
+              <text x="152" y="94" text-anchor="end" class="fig-txt-bleu">
+                transfert
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'transfert-de-technologie' && (
+        <>
+          <path class="fig-guide fig-tirets" d="M80 8V84" />
+          <path class="fig-guide" d="M28 40h22v22h-22zM28 40l8-8h22l-8 8M50 40l8-8v22l-8 8" />
+          <path pathLength="1" d="M42 74H118M112 68l6 6-6 6" data-a="trait" data-d="600" />
+          <g data-a="glisse" data-dx="-76" data-t="250" data-d="1300">
+            <path class="fig-bleu fig-papier fig-epais" d="M104 40h22v22h-22zM104 40l8-8h22l-8 8M126 40l8-8v22l-8 8" />
+          </g>
+          {grand && (
+            <>
+              <text x="40" y="93" text-anchor="middle">
+                laboratoire
+              </text>
+              <text x="118" y="93" text-anchor="middle" class="fig-txt-bleu">
+                marché
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'exploitation-licensing' && (
+        <>
+          <path d="M8 34L25 24L42 34ZM10 34V58H40V34" />
+          <path class="fig-fin" d="M18 38V54M25 38V54M32 38V54" />
+          <path d="M118 58V40l8.5-7v7l8.5-7v7l8.5-7v7l8.5-7V58Z" />
+          <path pathLength="1" d="M46 40H112M106 35l6 5-6 5" data-a="trait" data-d="500" />
+          <g data-a="glisse" data-dx="-48" data-t="150" data-d="800">
+            <circle class="fig-epais" cx="90" cy="28" r="5" />
+            <path class="fig-epais" d="M95 28H110M106 28v4M110 28v4" />
+          </g>
+          <path class="fig-bleu" pathLength="1" d="M114 54H48M54 49l-6 5 6 5" data-a="trait" data-t="800" data-d="500" />
+          {[0, 1, 2].map((k) => (
+            <ellipse
+              class="fig-papier fig-bleu"
+              cx="25"
+              cy={String(84 - k * 5)}
+              rx="8"
+              ry="2.6"
+              data-a="arrive"
+              data-dx="92"
+              data-dy="-26"
+              data-t={String(1000 + k * 450)}
+              data-d="600"
+            />
+          ))}
+          {grand && (
+            <>
+              <text x="62" y="31" text-anchor="middle">
+                licence
+              </text>
+              <text x="80" y="70" text-anchor="middle" class="fig-txt-bleu">
+                redevances
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'developpement-partenariats' && (
+        <>
+          <path d="M8 48L26 38L44 48ZM10 48V68H42V48" />
+          <path class="fig-fin" d="M18 52V64M26 52V64M34 52V64" />
+          {USINES.map((y, k) => (
+            <>
+              <path
+                class="fig-guide"
+                pathLength="1"
+                d={`M46 58L116 ${y + 12}`}
+                data-a="trait"
+                data-t={String(150 + k * 220)}
+                data-d="450"
+              />
+              <path class:list={[{ 'fig-bleu fig-epais': k === 1 }]} d={usine(118, y)} />
+            </>
+          ))}
+          <path class="fig-bleu fig-epais" pathLength="1" d="M46 56L116 48M46 60L116 52" data-a="trait" data-t="1000" data-d="700" />
+          {grand && (
+            <text x="152" y="94" text-anchor="end" class="fig-txt-bleu">
+              partenaires
+            </text>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'etudes-marketing-veille' && (
+        <>
+          <path class="fig-guide" d="M56 84A24 24 0 0 1 104 84M32 84A48 48 0 0 1 128 84" />
+          <path d="M8 84A72 72 0 0 1 152 84M8 84H152" />
+          <g
+            data-a="tourne"
+            data-d={String(RADAR.duree)}
+            data-t={String(RADAR.t0)}
+            style={`transform-box: view-box; transform-origin: ${RADAR.cx}px ${RADAR.cy}px`}
+          >
+            <path class="fig-zone" d={SILLAGE} />
+            <path class="fig-bleu fig-epais" d={FAISCEAU} />
+          </g>
+          {CONCURRENTS.map((p) => (
+            <circle class="fig-point" cx={p.x} cy={p.y} r="2.8" data-a="allume" data-t={String(p.t)} />
+          ))}
+          <circle class="fig-point-bleu" cx={CIBLE.x} cy={CIBLE.y} r="3.8" data-a="pousse" data-t={String(CIBLE.t)} />
+          <circle class="fig-point-bleu" cx={RADAR.cx} cy={RADAR.cy} r="3.4" />
+          {grand && (
+            <>
+              <text x="152" y="8" text-anchor="end">concurrence</text>
+              <text x="80" y="95" text-anchor="middle" class="fig-txt-bleu">
+                technologie
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'accompagnement-entrepreneuriat' && (
+        <>
+          <path class="fig-guide fig-tirets" d="M8 86C40 86 44 62 72 60S106 40 124 38" />
+          <path d="M126 40V22L139 12L152 22V40ZM135 40V31h8v9" />
+          <g data-a="glisse" data-dx="-84" data-dy="40" data-t="300" data-d="1500">
+            <circle class="fig-bleu" cx="94" cy="40" r="3.6" />
+            <path class="fig-bleu" d={epaules(94, 55, 6, 10)} />
+          </g>
+          <g data-a="glisse" data-dx="-84" data-dy="40" data-t="150" data-d="1500">
+            <circle cx="112" cy="31" r="3.6" />
+            <path d={epaules(112, 46, 6, 10)} />
+          </g>
+          {grand && (
+            <>
+              <text x="8" y="76">projet</text>
+              <text x="139" y="52" text-anchor="middle">
+                société
+              </text>
+              <text x="80" y="76" class="fig-txt-bleu">
+                accompagnement
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+
+    {
+      slug === 'gestion-participations' && (
+        <>
+          <path d="M8 38L24 28L40 38ZM10 38V60H38V38" />
+          <path class="fig-fin" d="M17 42V56M24 42V56M31 42V56" />
+          <circle cx="102" cy="46" r="30" />
+          <path class="fig-fin" d="M102 46V16M102 46L128 61M102 46L76 61" />
+          <g data-a="glisse" data-dx="-34" data-t="300" data-d="1000">
+            <path class="fig-zone" d="M102 46L76 31A30 30 0 0 0 76 61Z" />
+            <path class="fig-bleu fig-epais" d="M102 46L76 31A30 30 0 0 0 76 61Z" />
+          </g>
+          {grand && (
+            <>
+              <text x="102" y="92" text-anchor="middle">
+                start-up
+              </text>
+              <text x="60" y="26" text-anchor="middle" class="fig-txt-bleu">
+                part
+              </text>
+            </>
+          )}
+        </>
+      )
+    }
+  </svg>
+  {grand && <figcaption class="fig-metier__legende">{geste}</figcaption>}
+</figure>
+
+<style>
+  .fig-metier {
+    margin: 0;
+    color: var(--encre);
+  }
+  .fig-metier__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /*
+   * L'épaisseur du trait est fixée en PIXELS À L'ÉCRAN, pas en unités du
+   * dessin : la grande figure et la vignette ont le même trait que les
+   * figures des Bases (~1,8 px), quelle que soit leur taille. `--echelle` =
+   * largeur affichée / 160.
+   */
+  .fig-metier--grand {
+    --echelle: 1.5;
+    width: 15rem;
+    max-width: 100%;
+  }
+  .fig-metier--petit {
+    --echelle: 0.45;
+    width: 72px;
+    flex-shrink: 0;
+  }
+  .fig-metier__svg :where(path, circle, rect, ellipse) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: calc(1.8px / var(--echelle));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .fig-metier__svg .fig-fin {
+    stroke-width: calc(1.3px / var(--echelle));
+  }
+  .fig-metier__svg .fig-epais,
+  .fig-metier__svg .fig-coche {
+    stroke-width: calc(2.4px / var(--echelle));
+  }
+  .fig-metier__svg .fig-bleu {
+    color: var(--lv-bleu);
+  }
+  .fig-metier__svg .fig-guide {
+    stroke: var(--encre-3);
+    stroke-width: calc(1.3px / var(--echelle));
+  }
+  .fig-metier__svg .fig-tirets {
+    stroke-dasharray: 3 3;
+  }
+  .fig-metier__svg .fig-papier {
+    fill: var(--n-0);
+  }
+  .fig-metier__svg .fig-zone {
+    fill: color-mix(in srgb, var(--lv-bleu) 16%, transparent);
+    stroke: none;
+  }
+  .fig-metier__svg .fig-plein,
+  .fig-metier__svg .fig-point {
+    fill: var(--encre);
+    stroke: none;
+  }
+  .fig-metier__svg .fig-point-bleu {
+    fill: var(--lv-bleu);
+    stroke: none;
+  }
+  .fig-metier__svg text {
+    font-family: var(--f-donnee);
+    font-size: 8.5px;
+    fill: var(--texte-2);
+  }
+  .fig-metier__svg text.fig-txt-bleu {
+    font-weight: 600;
+    fill: var(--lv-bleu-texte, var(--lv-bleu));
+  }
+  /* Vignette : un pictogramme, donc moins de détail — les traits fins et les
+     guides s'effacent pour qu'il ne devienne pas boueux. */
+  .fig-metier--petit .fig-guide {
+    stroke: var(--encre-4);
+  }
+  .fig-metier--petit .fig-fin {
+    stroke-width: calc(1.2px / var(--echelle));
+  }
+
+  /* Le mouvement : l'origine des transformations est la boîte du dessin. */
+  .fig-metier__svg [data-a] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .fig-metier__svg [data-a='monte'] {
+    transform-origin: 50% 100%;
+  }
+  .fig-metier__svg [data-a='masque'] {
+    transform-origin: 0 50%;
+  }
+
+  .fig-metier__legende {
+    margin-top: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 15rem;
+  }
+  /* Téléphone : le schéma et sa légende prennent toute la largeur, pas de
+     vide à droite (2026-10-15). */
+  @media (max-width: 40rem) {
+    .fig-metier--grand {
+      width: 100%;
+    }
+    .fig-metier__legende {
+      max-width: none;
+    }
+  }
+</style>
+
+<script>
+  import { animerFiguresMetier } from '../scripts/figures-metier';
+  animerFiguresMetier();
+</script>

@@ -1,0 +1,68 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-nice
+nom: "CHU Nice"
+nom_complet: null
+sigle: null
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "260600705"
+siret: "26060070500040"
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "06"
+adresse: "4 AVENUE REINE VICTORIA 06000 NICE"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Nice"
+site_web: "https://www.chu-nice.fr/"
+page_utile: "https://www.chu-nice.fr/recherche/delegation-de-la-recherche-clinique-et-de-linnovation-nos-missions/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chu-nice/"
+    titre: "CHU Nice — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-nice.fr/"
+    titre: "Site officiel — CHU Nice"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-nice.fr/recherche/delegation-de-la-recherche-clinique-et-de-linnovation-nos-missions/"
+    titre: "Délégation de la recherche clinique et de l’innovation : nos missions — CHU de Nice"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-nice.fr/mentions-legales/"
+    titre: "Mentions légales — CHU de Nice (siège : 4, avenue Reine Victoria, Nice)"
+    consulte_le: 2026-09-28
+  - url: "https://finess.esante.gouv.fr/recherche"
+    titre: "FINESS (répertoire national des établissements sanitaires et sociaux), recherche par n° FINESS 060785011 — « CTRE HOSPITALIER UNIVERSITAIRE DE NICE », SIREN 260 600 705, 4 avenue Reine Victoria"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/260600705"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "SIREN retenu le 2026-09-28 : le répertoire officiel FINESS rattache l’entité juridique « Ctre hospitalier universitaire de Nice » (FINESS 060785011) au SIREN 260 600 705, et les mentions légales du site placent le siège du CHU au 4, avenue Reine Victoria, adresse du siège au registre. Libellé au registre : « CENTRE HOSPITALIER REGIONAL » (enseigne du siège : « CHR Hôpital Cimiez »). Les mentions légales ne publient pas de numéro. nom_complet laissé vide : le site n’écrit que « CHU de Nice »."
+note_publique: "Au registre, le CHU de Nice porte le libellé « Centre hospitalier régional » (enseigne du siège : CHR Hôpital Cimiez)."

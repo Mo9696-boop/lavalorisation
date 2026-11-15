@@ -1,0 +1,20 @@
+{
+ "genere_le": "2026-10-03",
+ "note": "Lot divers (consigne zero a verifier) : aucun logo ajoute ni modifie. Aucune des 12 fiches retirees n'avait de logo dans public/logos (elles figuraient seulement dans la liste 'refuses' de scripts/logos-provenance.json, entrees devenues sans objet). Logos des fiches gardees inchanges (incubateur-hall-24, incubateur-les-premieres-normandie, incubateur-nwx, organisme-afpc, organisme-les-france, organisme-reseau-satt, organisme-retis, pepite-corse, pepite-guyane, pepite-paca-est). A fusionner dans scripts/logos-provenance.json.",
+ "logos": {},
+ "retires": [],
+ "refuses_obsoletes": [
+  "critt-agroalimentaire",
+  "critt-materiaux",
+  "incubateur-boost10x",
+  "incubateur-diagora-incub",
+  "incubateur-hemera",
+  "incubateur-la-cavalerie-pole-capital",
+  "incubateur-la-fabrique-rennes",
+  "incubateur-la-nurserie-numerique",
+  "incubateur-les-premieres-guadeloupe",
+  "incubateur-nfactory-invest",
+  "incubateur-scal-e-nov",
+  "incubateur-skema-ventures"
+ ]
+}

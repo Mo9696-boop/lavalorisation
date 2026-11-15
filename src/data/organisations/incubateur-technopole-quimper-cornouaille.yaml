@@ -1,0 +1,58 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-technopole-quimper-cornouaille
+nom: Technopole Quimper-Cornouaille
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "345349849"
+date_creation: "1988-05-16"
+siret: "34534984900041"
+remplace_par: null
+region: Bretagne
+departement: "29"
+adresse: 2 RUE FRANCOIS BRIANT DE LAUBRIERE, 29000 QUIMPER
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Quimper
+site_web: https://tech-quimper.bzh/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/345349849
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Technopole de Cornouaille qui aide à créer et développer des entreprises, oriente vers les aides européennes, anime le coworking La Cantine Quimper et porte la French Tech Brest Bretagne Ouest."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 9. Foodtech / agritech / agriculture / nutrition
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://tech-quimper.bzh/
+    titre: Site officiel — Technopole Quimper-Cornouaille
+    consulte_le: "2026-10-03"
+  - url: https://tech-quimper.bzh/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/345349849
+    titre: Annuaire des Entreprises (INSEE/INPI) — TECHNOPOLE QUIMPER CORNOUAILLE, SIREN 345349849, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Nom précédent dans la fiche : « Technopole Quimper Cornouaille ». Mission reformulée d'après la présentation du site officiel. SIREN retenu par le nom exact au registre. Historique : Fusion du 2026-09-28 : la fiche en double incubateur-quimper-cornouaille-technopole decrivait la meme organisation (meme site officiel ; la cartographie la citait sous plusieurs rubriques). Ses domaines et sources ont été réunis ici ; l’ancienne adresse redirige vers cette fiche."

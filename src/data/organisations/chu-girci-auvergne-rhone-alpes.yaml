@@ -1,0 +1,64 @@
+# Nom relevé d'abord dans le document transmis « cartographie_valorisation_recherche_france.pdf »,
+# puis vérifié le 2026-09-28 sur la page du ministère de la Santé (DGOS) qui liste
+# les 7 GIRCI, et sur le site du GIRCI AURA (présentation, mentions légales).
+#
+# Règle zéro : pas de SIREN — aucune personne morale propre au GIRCI AURA n'a été
+# trouvée au registre, et son site est édité par les Hospices Civils de Lyon.
+id: chu-girci-auvergne-rhone-alpes
+nom: "GIRCI Auvergne-Rhône-Alpes"
+nom_complet: "Groupement Interrégional de Recherche Clinique et d'Innovation Auvergne-Rhône-Alpes"
+sigle: "GIRCI AURA"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: "2012"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: "3 quai des Célestins, 69002 Lyon"
+ville:
+  - "Lyon"
+site_web: "https://www.girci-aura.fr/"
+page_utile: "https://www.girci-aura.fr/page-girci-presentation.php"
+email: "girci-aura@chu-lyon.fr"
+telephone: "04 72 40 68 52"
+linkedin: null
+perimetre:
+  - "Auvergne-Rhône-Alpes"
+mission: null
+ecosysteme: "Selon son site, le GIRCI AURA réunit 4 CHU et 2 centres de lutte contre le cancer de la région : CHU de Clermont-Ferrand, CHU de Grenoble, CHU de Saint-Étienne, Hospices Civils de Lyon, Centre Jean Perrin et Centre Léon Bérard."
+voies_valorisation: []
+# Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
+# recherche appliquée en santé.
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+  - url: https://www.girci-aura.fr/
+    titre: "Site officiel — GIRCI AURA"
+    consulte_le: 2026-09-28
+  - url: "https://sante.gouv.fr/systeme-de-sante/innovation-et-recherche/l-innovation-et-la-recherche-clinique/article/groupements-interregionaux-pour-la-recherche-clinique-et-l-innovation-girci"
+    titre: "Groupements interrégionaux pour la recherche clinique et l’innovation (GIRCI) — ministère de la Santé, DGOS (mise à jour 12.05.25)"
+    consulte_le: 2026-09-28
+  - url: "https://www.girci-aura.fr/page-girci-presentation.php"
+    titre: "Présentation — GIRCI AURA"
+    consulte_le: 2026-09-28
+  - url: "https://www.girci-aura.fr/page-mentionslegales.php"
+    titre: "Mentions légales — GIRCI AURA"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Le site du GIRCI AURA est édité par les Hospices Civils de Lyon, à l'adresse de leur siège ; aucune entité propre au GIRCI n'a été trouvée au registre, d'où l'absence de SIREN. Date de création : le site indique que CHU et CLCC de la région se sont réunis en GIRCI AURA « depuis l'année 2012 »."
+note_publique: "Le site du GIRCI AURA est édité par les Hospices Civils de Lyon ; aucune entité propre au GIRCI n’a été trouvée au registre. CHU et CLCC de la région s’y réunissent depuis 2012."

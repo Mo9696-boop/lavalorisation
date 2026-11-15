@@ -1,0 +1,43 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: region-normandie-maturation
+nom: Prématuration, maturation et valorisation de la recherche
+nom_complet: Prématuration, maturation et valorisation de la recherche (Région Normandie)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-normandie
+financeurs:
+  - financeur-region-normandie
+stades:
+  - maturation
+beneficiaires:
+  - etablissement
+  - laboratoire
+domaines: []
+montant_min: 80000
+montant_max: 150000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Région Normandie : projets TRL 4 à 6 de laboratoires d'établissements d'enseignement supérieur ou de recherche, sur 18
+  à 24 mois ; avis d'une SATT ; domaines S3.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.normandie.fr
+page_officielle: https://www.normandie.fr/prematuration-maturation-et-valorisation-de-la-recherche
+statut: actif
+sources:
+  - url: https://www.normandie.fr/prematuration-maturation-et-valorisation-de-la-recherche
+    document: null
+    titre: Prématuration, maturation et valorisation de la recherche — Région Normandie
+    consulte_le: '2026-10-23'
+derniere_verification: '2026-11-07'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Normandie
+financeurs_noms:
+  - Région Normandie
+  - Union européenne (FEDER)
+resume: Subvention régionale pour mûrir un projet de laboratoire jusqu'au transfert ou à la start-up.
+region: Normandie

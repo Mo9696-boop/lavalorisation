@@ -1,0 +1,53 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-n7-enseeiht-toulouse-inp"
+nom: "NSTART by N7"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: null
+chef_de_file: "Toulouse INP-ENSEEIHT"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Toulouse"
+site_web: "https://www.enseeiht.fr/"
+page_utile: "https://www.enseeiht.fr/fr/innovation-entrepreneuriat/incubateur.html"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne les étudiants et jeunes diplômés de l'ENSEEIHT dans la transformation de leurs idées en start-up, avec un accès aux laboratoires de l'école."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseeiht.fr/fr/innovation-entrepreneuriat/incubateur.html"
+    titre: "ENSEEIHT — L'incubateur NSTART"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de l'ENSEEIHT (Toulouse INP), destiné aux étudiants et jeunes diplômés de l'école : rangé parmi les autres incubateurs, faute d'être dédié aux start-up issues de la recherche. Adresse non renseignée. Pas de personnalité juridique propre."
+note_publique: "Incubateur de l’ENSEEIHT (Toulouse INP), destiné aux étudiants et jeunes diplômés de l’école. Pas de personnalité juridique propre."

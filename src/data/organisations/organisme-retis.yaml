@@ -1,0 +1,64 @@
+# Réseau professionnel national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « Qui sommes-nous », mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-retis"
+nom: "RETIS"
+nom_complet: "Retis"
+sigle: null
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "429720204"
+siret: "42972020400065"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "c/o Hélioparc, 2 avenue du Président Pierre Angot, 64000 Pau"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (mentions légales du site) ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Pau"
+site_web: "https://www.retis-innovation.fr/"
+page_utile: "https://www.retis-innovation.fr/annuaire/"
+email: null
+telephone: null
+linkedin: "https://www.linkedin.com/company/retis-innovation/"
+perimetre:
+  - "Membres : technopoles, centres européens d'entreprise et d'innovation (EU|BIC), incubateurs de la recherche publique, pôles de compétitivité, incubateurs privés, collectivités, partenaires privés"
+mission: "Réseau français des technopoles, centres européens d’entreprise et d’innovation, incubateurs et pôles de compétitivité : formation des membres, labels Technopole et EU|BIC, annuaire ; représente en France les réseaux EBN et IASP."
+ecosysteme: "Créé sous le nom de France Technopole, puis FTEI (France Technopole Entreprises Innovation), le réseau a rassemblé les technopoles, puis les EU|BIC et les incubateurs publics, y compris outre-mer. Il représente en France, depuis 2014, les réseaux européen EBN et international IASP."
+voies_valorisation:
+  - "Professionnalisation des membres (partage d'expériences, bonnes pratiques)"
+  - "Labels et accréditations reconnus par RETIS, EBN ou l'État (label Technopole, label EU|BIC, incubateur de la recherche publique, pôle de compétitivité)"
+  - "Promotion des membres et des écosystèmes territoriaux"
+  - "Contribution aux politiques publiques d'innovation"
+  - "Expérimentation de programmes pilotes"
+  - "Annuaire des membres"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.retis-innovation.fr/"
+    titre: "Site officiel — RETIS"
+    consulte_le: "2026-10-02"
+  - url: "https://www.retis-innovation.fr/qui-sommes-nous/"
+    titre: "RETIS — Qui sommes-nous"
+    consulte_le: "2026-10-02"
+  - url: "https://www.retis-innovation.fr/mentions-legales/"
+    titre: "RETIS — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/429720204"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau d'une partie des technopoles et incubateurs recensés sur le site. SIREN publié dans les mentions légales, identique au registre ; siège au registre conforme à l'adresse des mentions légales (Technopole Hélioparc, Pau)."
+note_publique: "Tête de réseau d’une partie des technopoles et incubateurs recensés sur le site."

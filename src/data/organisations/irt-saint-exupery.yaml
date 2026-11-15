@@ -1,0 +1,59 @@
+# Institut de Recherche Technologique — liste FIT (8 IRT).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: irt-saint-exupery
+nom: "IRT Saint-Exupéry"
+nom_complet: "IRT Antoine de Saint Exupéry"
+sigle: null
+type: irt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "793007048"
+siret: "79300704800044"
+date_creation: "2013-03-23"
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: "Bâtiment B612, 3 rue Tarfaya, CS 34436, 31400 Toulouse"
+chef_de_file: null
+rattachement: null
+nature: "Fondation de coopération scientifique créée par décret du 21 mars 2013 (mentions légales du site ; catégorie juridique 9300)"
+ville:
+  - "Toulouse"
+site_web: "https://www.irt-saintexupery.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/793007048"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines:
+  - "aéronautique, espace et systèmes embarqués"
+effectif: null
+label: "Institut de recherche technologique (IRT), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.irt-saintexupery.com/
+    titre: "Site officiel — IRT Saint-Exupéry"
+    consulte_le: 2026-09-28
+  - url: https://www.irt-saintexupery.com/credits-legal-notice/
+    titre: "Mentions légales du site officiel"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/793007048
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). Les mentions légales confirment le SIREN 793 007 048 ; elles citent aussi un SIRET 79300704800010 (ancien établissement) : on retient le SIRET du siège actuel au registre."

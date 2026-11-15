@@ -1,0 +1,101 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, echeance, selection).
+id: fondation-vaincre-alzheimer-jeunes-chercheurs
+nom: Subvention Jeunes Chercheurs Vaincre Alzheimer
+nom_complet: Subvention Jeunes Chercheurs — Fondation Vaincre Alzheimer
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-vaincre-alzheimer
+financeurs:
+- financeur-fondation-vaincre-alzheimer
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- postdoc
+domaines:
+- maladie d'Alzheimer
+montant_min: null
+montant_max: 50000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Post-doctorants ou ATER jusqu'à 10 ans après le doctorat, ou jeunes médecins de 40 ans au plus faisant de la recherche clinique.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; pour 2026, lettres d'intention closes le 30 janvier et dossiers complets le 17 juin 2026.
+echeances:
+- type: resultats
+  date: '2026-12-01'
+  precision: mois
+  libelle: 'Édition 2026 : sélection des lauréats'
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+- type: ouverture
+  date: '2026-01-02'
+  precision: jour
+  libelle: 'Édition 2026 : lettres d''intention'
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+- type: cloture
+  date: '2026-01-30'
+  precision: jour
+  libelle: 'Édition 2026 : lettres d''intention (13 h CET)'
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+- type: cloture
+  date: '2026-06-17'
+  precision: jour
+  libelle: 'Édition 2026 : candidatures complètes (13 h CET)'
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+delai_decision:
+  mois: 6
+  libelle: >-
+    Édition 2026 : sélection des lauréats annoncée pour décembre 2026, soit environ 6 mois après la clôture des candidatures
+    complètes (17 juin 2026).
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+  consulte_le: '2026-10-08'
+site_web: https://www.vaincrealzheimer.org
+page_officielle: https://www.vaincrealzheimer.org/appel-candidature/
+statut: clos
+sources:
+- url: https://www.vaincrealzheimer.org/appel-candidature/
+  document: null
+  titre: Appel à candidature projets de recherche — Fondation Vaincre Alzheimer
+  consulte_le: '2026-11-12'
+- url: https://www.vaincrealzheimer.org/wp-content/uploads/2026/01/FVA-Funding-Guidelines-2026-VF.pdf
+  document: null
+  titre: FVA Funding Guidelines 2026 — Fondation Vaincre Alzheimer
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation Vaincre Alzheimer
+financeurs_noms:
+- Fondation Vaincre Alzheimer
+resume: Jusqu'à 50 000 € sur deux ans pour l'étude pilote d'un jeune chercheur sur Alzheimer.
+region: null
+depenses:
+- fonctionnement
+- equipement
+conditions:
+- Au plus 10 ans après le doctorat (postdoc, ATER ou IR)
+- Ou nouveau CR/MCU au plus 2 ans après le concours
+- Ou jeune médecin de 40 ans au plus en recherche clinique
+- Laboratoire expérimenté sur la maladie d'Alzheimer
+- Dossier rédigé en anglais
+- Subvention versée à l'institution, pas à la personne
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Lettre d'intention
+    delai: null
+  - etape: preselection
+    libelle: Présélection des lettres d'intention (début mai 2026)
+    delai: null
+  - etape: dossier
+    libelle: Évaluation des candidatures complètes (juillet à octobre 2026)
+    delai: null
+  - etape: resultats
+    libelle: Sélection des lauréats (décembre 2026)
+    delai: null
+  audition: null
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+  consulte_le: '2026-10-22'

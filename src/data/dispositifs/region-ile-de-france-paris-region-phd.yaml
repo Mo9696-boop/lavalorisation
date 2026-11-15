@@ -1,0 +1,55 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance).
+id: region-ile-de-france-paris-region-phd
+nom: Paris Region PhD
+nom_complet: Paris Region PhD
+categorie: bourse
+niveau: regional
+operateur: financeur-region-ile-de-france
+financeurs:
+- financeur-region-ile-de-france
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- etablissement
+domaines: []
+montant_min: 100000
+montant_max: 120000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Master 2, première inscription en école doctorale francilienne ; projet co-construit avec un partenaire socio-économique.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 23 mars 2026.
+site_web: https://www.iledefrance.fr
+page_officielle: https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2026
+statut: clos
+sources:
+- url: https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2026
+  document: null
+  titre: Paris Region PhD 2026 — Région Île-de-France
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Île-de-France
+financeurs_noms:
+- Région Île-de-France
+resume: Cofinance des allocations doctorales de 36 mois avec un partenaire socio-économique, sur le numérique.
+region: Île-de-France
+echeances:
+- type: cloture
+  date: '2026-03-23'
+  precision: jour
+  libelle: Paris Region PhD 2026
+  source: https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2026
+depenses:
+- salaire-doctorant
+conditions:
+- Master 2 ou équivalent, sans doctorat
+- Première année de doctorat dans une école doctorale francilienne à la rentrée 2026-2027
+- Début de la thèse en janvier 2027 au plus tard
+- Dossier déposé par le directeur de thèse
+- 'Entreprise partenaire : au moins 20 000 € sur 3 ans'

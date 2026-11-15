@@ -1,0 +1,31 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-boyden
+nom: "Boyden"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes et de management de transition, avec un bureau à Paris. Son pôle Pharma et biotech, dirigé par un associé du bureau France, recrute des dirigeants et des responsables scientifiques, de la R&D et des affaires médicales à la direction générale."
+ville:
+  - Paris
+region: null
+site_web: "https://www.boyden.com/france/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/boyden/"
+sources:
+  - url: "https://www.boyden.com/france/"
+    titre: "Boyden France"
+    consulte_le: 2026-10-18
+  - url: "https://www.boyden.com/healthcare-and-life-sciences/"
+    titre: "Healthcare & Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://www.boyden.com/pharma-and-biotech/"
+    titre: "Pharma & Biotech Executive Search"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Pharma & Biotech lue dans le navigateur (texte chargé par script) : recrutement « from R&D and medical affairs to commercialization and C-suite roles » ; Eric Aubert y est présenté comme Managing Partner France et Global Sector Leader Pharma & Biotech. Adresse lue sur la page France : 57 rue Pierre Charron, Paris. La page « Candidates » propose une inscription dans la base de données (formulaire), sans liste d'offres, d'où offres_url null. Logo : SVG de l'en-tête, intégré à la feuille de style officielle (https://www.boyden.com/css/web.css). Aucune mention des docteurs."

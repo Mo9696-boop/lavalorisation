@@ -1,0 +1,85 @@
+# Ressources — lot E du 2026-10-23.
+id: crossref
+titre: "Crossref Metadata Search"
+type: outil
+organisme: "Crossref"
+url: "https://search.crossref.org/"
+langue: en
+section: ressources
+resume: "Moteur qui interroge les métadonnées déposées chez Crossref : articles, livres, normes, jeux de données. Il sert à retrouver une référence et son DOI, ou à chercher les publications liées à un financeur."
+stades:
+  - recherche
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Quel est le DOI de cette référence ?"
+etapes:
+  - geste: taper
+    titre: Coller la référence telle quelle
+    cible: null
+    saisie: Barré-Sinoussi 1983 Isolation of a T-lymphotropic retrovirus from a patient at risk for acquired immune deficiency syndrome
+    resultat: 'En tête : l’article de Science du 20 mai 1983, type « Journal Article ».'
+    adresse: null
+  - geste: lire
+    titre: Vérifier auteurs et revue
+    cible: null
+    saisie: null
+    resultat: F. Barré-Sinoussi, J. C. Chermann… L. Montagnier ; revue Science.
+    adresse: null
+  - geste: lire
+    titre: Relever le DOI
+    cible: null
+    saisie: null
+    resultat: https://doi.org/10.1126/science.6189183
+    adresse: null
+  - geste: cliquer
+    titre: Compléter volume et pages
+    cible: Metadata as JSON
+    saisie: null
+    resultat: Volume 220, numéro 4599, pages 868-871 ; cité 5 252 fois selon Crossref.
+    adresse: null
+cas_usage:
+  - "Retrouver le DOI d’une référence incomplète"
+  - "Lister les publications liées à un financeur"
+  - "Vérifier la date de publication d’un article"
+forces:
+  - "Métadonnées ouvertes, réutilisables sans restriction"
+  - "Recherche par financeur (Funding Data)"
+  - "API REST gratuite"
+limites:
+  - "Métadonnées seulement, pas de texte intégral"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 185000000
+    unite: null
+    libelle: "notices de métadonnées au minimum"
+    source: "https://www.crossref.org/services/metadata-retrieval/"
+    consulte_le: 2026-10-23
+liens:
+  - hal
+  - scanr
+organisation: null
+logo: null
+sources:
+  - url: "https://search.crossref.org/"
+    document: null
+    titre: "Crossref Metadata Search — accueil"
+    consulte_le: 2026-10-23
+  - url: "https://www.crossref.org/services/metadata-retrieval/"
+    document: null
+    titre: "Crossref — Metadata Retrieval"
+    consulte_le: 2026-10-23
+  - url: "https://search.crossref.org/search/works?q=Barr%C3%A9-Sinoussi+1983+Isolation+of+a+T-lymphotropic+retrovirus+from+a+patient+at+risk+for+acquired+immune+deficiency+syndrome&from_ui=yes"
+    document: null
+    titre: Crossref Metadata Search — résultats « Barré-Sinoussi 1983 Isolation of a T-lymphotropic retrovirus… »
+    consulte_le: 2026-10-23
+  - url: "https://api.crossref.org/works/10.1126/science.6189183"
+    document: null
+    titre: Crossref — métadonnées JSON du DOI 10.1126/science.6189183
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

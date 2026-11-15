@@ -1,0 +1,68 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (selection).
+id: fondation-pour-la-recherche-sur-le-cerveau-appel-a-projets
+nom: Appel à projets transversal sur le cerveau
+nom_complet: Appel à projets de recherche transversale sur le cerveau
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-recherche-cerveau
+financeurs:
+- financeur-fondation-recherche-cerveau
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- neurosciences
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Projets touchant à la fois maladies neurologiques, psychiatriques et troubles du neurodéveloppement ; thème 2026 : « Les
+  équilibres du cerveau ».
+calendrier:
+  type: vagues
+  note: 'Appel annuel en deux phases : lettre d''intention, puis dossier détaillé pour environ un tiers des candidats.'
+site_web: https://www.frcneurodon.org
+page_officielle: https://www.frcneurodon.org/informer-sur-la-recherche/appels-a-projet-en-cours/fonctionnement-calendrier/
+statut: clos
+sources:
+- url: https://www.frcneurodon.org/informer-sur-la-recherche/appels-a-projet-en-cours/fonctionnement-calendrier/
+  document: null
+  titre: Fonctionnement & calendrier — Fondation pour la Recherche sur le Cerveau
+  consulte_le: '2026-11-12'
+- url: >-
+    https://www.frcneurodon.org/informer-sur-la-recherche/appels-a-projet-en-cours/lappel-a-projets-2026-de-la-fondation-les-equilibres-du-cerveau/
+  document: null
+  titre: 'L''Appel à Projets 2026 de la Fondation : « Les équilibres du cerveau » — FRC'
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche sur le Cerveau
+financeurs_noms:
+- Fondation pour la Recherche sur le Cerveau
+resume: Projets de recherche transversale sur le cerveau, sur une thématique fixée chaque année.
+region: null
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: lettre d'intention
+    delai: null
+  - etape: preselection
+    libelle: environ un tiers des candidatures retenu
+    delai: null
+  - etape: dossier
+    libelle: dossier détaillé (deux mois accordés)
+    delai: 2 mois
+  - etape: comite
+    libelle: sélection finale par le Conseil scientifique
+    delai: null
+  - etape: resultats
+    libelle: validation par le Conseil d'administration
+    delai: null
+  audition: null
+  source: https://www.frcneurodon.org/informer-sur-la-recherche/appels-a-projet-en-cours/fonctionnement-calendrier/
+  consulte_le: '2026-10-22'

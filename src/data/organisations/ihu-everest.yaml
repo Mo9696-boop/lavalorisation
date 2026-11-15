@@ -1,0 +1,75 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - batiment : livraison au printemps 2028 selon le site de l'institut (le document disait 2026)
+id: ihu-everest
+nom: "IHU EVEREST"
+nom_complet: "Institut d’hépatologie de Lyon"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: null
+chef_de_file: "Université Claude Bernard Lyon 1"
+rattachement: null
+nature: null
+ville:
+  - "Lyon"
+site_web: "https://www.ihu-hepatolyon.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Hépatologie : maladies chroniques du foie, cancer du foie, transplantation"
+mission: "Contribuer à guérir les maladies chroniques du foie par la médecine de précision et des thérapies innovantes, en réunissant recherche fondamentale, clinique et sciences sociales."
+ecosysteme: "Partenaires du projet déclarés à l’ANR : Hospices Civils de Lyon, Inserm, Centre Léon Bérard, CNRS, Université Lumière Lyon 2, INRAE. L’Institut d’hépatologie de Lyon avait été créé en avril 2022 par les Hospices Civils de Lyon, l’Université Claude Bernard Lyon 1, le Centre Léon Bérard et l’Inserm."
+voies_valorisation:
+  - "Nouvelles cibles thérapeutiques"
+  - "Biomarqueurs"
+  - "Technologies de préservation d’organes"
+  - "Partenariats industriels"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — troisième appel IHU (France 2030), sélection 2023 ; projet « Le centre français de recherche intégrée en hépatologie »"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), mai 2024 – avril 2034"
+    valeur: 20000000
+    annee: 2024
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0008"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0008"
+    titre: "ANR, fiche du projet 23-IAHU-0008 (EVEREST)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://lyonbiopole.com/wp-content/uploads/2023/05/LInstitut-dhepatologie-lyonnais-labellise-IHU-par-lEtat-Lyon-promue-capitale-francaise-de-la-filiere-hepatique-1.pdf"
+    titre: "Communiqué du 17 mai 2023, « L’Institut d’hépatologie lyonnais labellisé IHU par l’État »"
+    consulte_le: 2026-10-03
+  - url: "https://anrs.fr/wp-content/uploads/2024/01/lyon-hepatology-institute-synopsis-2024.pdf"
+    titre: "Lyon Hepatology Institute, synopsis 2024"
+    consulte_le: 2026-10-03
+  - url: "https://www.ihu-hepatolyon.fr/"
+    titre: "Site de l’Institut d’hépatologie de Lyon"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Établissement coordinateur désigné par l’ANR : Université Claude Bernard Lyon 1. Un bâtiment dédié à l’IHU est en construction sur le site de l’hôpital de la Croix-Rousse, avec une livraison annoncée au printemps 2028 (site de l’institut)."
+note_publique: "Établissement coordinateur désigné par l’ANR : Université Claude Bernard Lyon 1. Un bâtiment dédié est en construction à l’hôpital de la Croix-Rousse, livraison annoncée au printemps 2028."

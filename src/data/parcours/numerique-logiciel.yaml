@@ -1,0 +1,25 @@
+# Parcours type — ILLUSTRATION ÉDITORIALE, pas une règle : chaque projet est différent.
+# Voir l’en-tête de sante-biotech.yaml pour les règles vérifiées au build.
+id: numerique-logiciel
+titre: Numérique, logiciel
+pictogramme: numerique
+ordre: 3
+etapes:
+  - stade: recherche
+    dispositif: anr-aapg
+    pourquoi: Le projet de recherche d’où naît le logiciel.
+  - stade: detection-protection
+    dispositif: inpi-prediagnostic-pi
+    pourquoi: Un premier point gratuit sur la propriété intellectuelle.
+  - stade: maturation
+    dispositif: bpifrance-subvention-innovation
+    pourquoi: Une partie de la R&D financée pendant la maturation.
+  - stade: incubation
+    dispositif: inria-startup-studio
+    pourquoi: Un an rémunéré pour créer la start-up numérique.
+  - stade: creation-amorcage
+    dispositif: bpifrance-oc-french-tech-seed
+    pourquoi: Complète la première levée auprès d’investisseurs privés.
+  - stade: industrialisation
+    dispositif: bpifrance-large-venture
+    pourquoi: Des fonds propres pour la scale-up en hypercroissance.

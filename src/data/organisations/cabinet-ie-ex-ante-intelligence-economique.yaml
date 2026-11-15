@@ -1,0 +1,57 @@
+# Lot C du 2026-10-23 — cabinet de veille stratégique et d'intelligence économique pour PME et ETI.
+# Vérifié le 2026-10-23 : site officiel ouvert (présentation, mentions légales), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-ex-ante-intelligence-economique
+nom: "Ex Ante Intelligence Économique"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "525041364"
+siret: "52504136400049"
+date_creation: "2010-09-21"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "75 AVENUE PARMENTIER 75011 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SARL, société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.ex-ante-intelligence-economique.fr/"
+page_utile: "https://www.ex-ante-intelligence-economique.fr/cabinet-de-veille-strategique/"
+email: "contact@ex-ante-ie.fr"
+telephone: null
+linkedin: null
+perimetre:
+  - "Veille technologique et innovation"
+  - "Études concurrentielles"
+  - "Due diligence"
+mission: "Cabinet de veille et d'intelligence économique pour PME et ETI : veille technologique (dépôts de brevets, investissements R&D), études concurrentielles et due diligence."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.ex-ante-intelligence-economique.fr/cabinet-de-veille-strategique/
+    titre: "Site officiel — Ex Ante Intelligence, cabinet de veille stratégique"
+    consulte_le: 2026-10-23
+  - url: https://www.ex-ante-intelligence-economique.fr/mentions-legales/
+    titre: "Mentions légales du site — Ex Ante Intelligence Économique"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/525041364
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: complet
+tier: 3
+notes: "Mentions légales : SARL immatriculée au RCS de Paris, SIREN 525 041 364, siège 75 avenue Parmentier, 75011 Paris, concordant avec le registre. La veille technologique et innovation couvre dépôts de brevets, investissements R&D, nouvelles technologies et recrutements stratégiques ; le cabinet ne fait pas de recherche d'antériorité. Les pages lues ne citent ni secteurs ni clients précis."

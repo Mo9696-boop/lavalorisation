@@ -1,0 +1,178 @@
+---
+/**
+ * L’explication pour un débutant complet, en tête des pages des rubriques
+ * Carrière, Écosystème et Conseil (autrefois titrée « C’est quoi ? »).
+ *
+ * Deux à quatre phrases très courtes, UN schéma au trait (slot `schema`),
+ * au besoin une rangée « En 3 points », et la source en petit. Aucun cadre :
+ * l’explication se lit comme un paragraphe de livre, pas comme une carte de
+ * plus dans une vitrine (retour du propriétaire, 2026-10-09).
+ *
+ * Règle zéro : chaque phrase passée ici doit se lire sur la source citée
+ * dessous. Le composant ne fabrique aucun texte.
+ */
+import Icone from '../Icone.astro';
+import TexteLie from '../TexteLie.astro';
+import type { NomIcone } from '../../lib/icones';
+
+interface Props {
+  phrases: string[];
+  points?: { icone: NomIcone; texte: string }[];
+  sources?: { titre: string; url: string; court?: string }[];
+  /** Identifiant du titre, unique dans la page. */
+  id?: string;
+  /** Le schéma prend toute la largeur, sous le texte (une carte à six familles). */
+  large?: boolean;
+  /** Sans schéma : le texte s'étale sur deux colonnes dès 60rem, pour remplir
+      la largeur sans allonger les lignes (familles de l'Écosystème). */
+  colonnes?: boolean;
+}
+const { phrases, points = [], sources = [], id = 'cest-quoi', large = false, colonnes = false } = Astro.props;
+const hote = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+/* Sans schéma (catégories d’Écosystème), le texte prend toute la largeur. */
+const avecSchema = Astro.slots.has('schema');
+---
+
+<section class:list={['cq', { 'cq--large': large || !avecSchema, 'cq--colonnes': colonnes && !avecSchema }]} aria-labelledby={id}>
+  <div class="cq__texte">
+    {/* Pas de titre visible : la page commence directement par la
+        définition (retour du propriétaire, 2026-10-13 : on ne dit pas
+        « c’est quoi »). Le titre reste pour les lecteurs d’écran. */}
+    <h2 class="sr-only" id={id}>En bref</h2>
+    {phrases.map((p) => <p class="cq__phrase"><TexteLie texte={p} /></p>)}
+  </div>
+  {
+    avecSchema && (
+      <div class="cq__schema">
+        <slot name="schema" />
+      </div>
+    )
+  }
+  {
+    points.length > 0 && (
+      <ul class="cq__points" aria-label="En 3 points">
+        {points.map((pt) => (
+          <li>
+            <span class="cq__icone">
+              <Icone nom={pt.icone} taille={22} />
+            </span>
+            <span>{pt.texte}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    sources.length > 0 && (
+      <p class="cq__source">
+        Source{sources.length > 1 ? 's' : ''} :{' '}
+        {sources.map((s, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={s.url} rel="noopener" title={s.titre}>{s.court ?? hote(s.url)}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .cq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-6);
+    margin: 0 0 var(--e-12);
+  }
+  @media (min-width: 60rem) {
+    .cq {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      column-gap: var(--e-12);
+      align-items: center;
+    }
+    .cq__points,
+    .cq__source,
+    .cq--large .cq__texte,
+    .cq--large .cq__schema {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Le même espace entre toutes les lignes, d'une phrase à l'autre comme à
+     l'intérieur d'une phrase (demande du propriétaire, 2026-10-15) : chaque
+     phrase commence sur une nouvelle ligne, sans blanc de plus. */
+  .cq__phrase {
+    margin: 0;
+    max-width: 52ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte);
+  }
+  @media (min-width: 60rem) {
+    .cq--colonnes .cq__texte {
+      columns: 2;
+      column-gap: var(--e-12);
+    }
+    .cq--colonnes .cq__phrase {
+      max-width: none;
+      break-inside: avoid;
+    }
+  }
+  /* À côté d'un schéma, le texte va jusqu'au bord de sa colonne : plus de
+     vide entre les mots et le dessin (retour du propriétaire, 2026-10-14). */
+  @media (min-width: 60rem) {
+    .cq:not(.cq--large) .cq__phrase {
+      max-width: none;
+    }
+  }
+  .cq__phrase:last-child {
+    margin-bottom: 0;
+  }
+  .cq__schema {
+    min-width: 0;
+  }
+  .cq__points {
+    list-style: none;
+    margin: 0;
+    padding: var(--e-5) 0 0;
+    border-top: 1px solid var(--filet);
+    /* Chaque point à sa largeur, alignés à gauche comme le texte : trois
+       tiers égaux tombaient sous rien du bloc à deux colonnes au-dessus. */
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3) var(--e-12);
+  }
+  @media (min-width: 40rem) {
+    .cq__points {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+  .cq__points li {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    line-height: var(--i-titre);
+  }
+  .cq__icone {
+    color: var(--lv-bleu);
+  }
+  .cq__source {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  /* Les sources en bleu (demande du propriétaire, 2026-10-14) : on voit
+     d'un coup d'œil d'où vient chaque phrase. */
+  .cq__source a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .cq__source a:hover {
+    color: var(--primaire-texte);
+  }
+</style>

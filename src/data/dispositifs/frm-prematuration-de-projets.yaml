@@ -1,0 +1,89 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, delai_decision, depenses, duree_mois, echeance, selection).
+id: frm-prematuration-de-projets
+nom: Prématuration de projets FRM
+nom_complet: Appel à projets « Prématuration de projets FRM »
+categorie: subvention
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- detection-protection
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- santé
+montant_min: 100000
+montant_max: 100000
+taux_financement: null
+duree_mois: 18
+eligibilite: >-
+  Projets issus des appels Équipes FRM ou des axes prioritaires FRM ; une seule demande Prématuration ou Maturation par équipe.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 30 avril 2026.
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/AO_Prematuration_2026_b37d950ce0.pdf
+  document: null
+  titre: Appel d'offres Prématuration de projets FRM 2026 — FRM
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Valide une preuve de concept (TRL 2 à 3) avant valorisation, pour des projets soutenus par la FRM.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-03-31'
+  precision: jour
+  libelle: Édition 2026
+  source: https://www.frm.org/uploads/AO_Prematuration_2026_b37d950ce0.pdf
+- type: cloture
+  date: '2026-04-30'
+  precision: jour
+  libelle: Édition 2026
+  source: https://www.frm.org/uploads/AO_Prematuration_2026_b37d950ce0.pdf
+- type: resultats
+  date: '2026-07-01'
+  precision: mois
+  libelle: 'Édition 2026 : sélection des demandes'
+  source: https://www.frm.org/uploads/AO_Prematuration_2026_b37d950ce0.pdf
+delai_decision:
+  mois: 3
+  libelle: entre la clôture (30 avril 2026) et la sélection (juillet 2026)
+  source: https://www.frm.org/uploads/AO_Prematuration_2026_b37d950ce0.pdf
+  consulte_le: '2026-10-22'
+depenses:
+- equipement
+- fonctionnement
+- mobilite
+conditions:
+- Équipe labellisée Équipe FRM entre 2019 et 2025, ou financée par un axe prioritaire FRM
+- Projet dans la continuité du projet FRM déjà soutenu
+- Laboratoire en France rattaché à un organisme public de recherche ou d'enseignement supérieur
+- Une seule demande Prématuration ou Maturation par équipe
+- Contrat couvrant toute la durée du projet pour un demandeur non statutaire
+- Frais de propriété intellectuelle non pris en charge
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Demande sur financements-chercheurs.frm.org
+    delai: null
+  - etape: comite
+    libelle: Comité de scientifiques et d'experts socio-économiques
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/AO_Prematuration_2026_b37d950ce0.pdf
+  consulte_le: '2026-10-22'

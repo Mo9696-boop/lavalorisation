@@ -1,0 +1,62 @@
+# Filiale de valorisation de l'Université Claude Bernard Lyon 1 — Lyon Ingénierie Projets (LIP).
+# Ajoutée le 2026-11-06 à la demande du propriétaire. Vérifiée sur : le site de l'Université Lyon 1
+# (deux pages), le site d'EZUS Lyon (qui-sommes-nous) et le registre (recherche-entreprises.api.gouv.fr).
+# Le site propre de LIP (lip-lyon1.fr, lien donné par l'université) répondait « 502 » le 2026-11-06 :
+# site_web laissé vide tant qu'il ne répond pas.
+# Règle zéro : une valeur non prouvée reste null.
+id: filiale-lyon-ingenierie-projets
+nom: "Lyon Ingénierie Projets"
+nom_complet: "Lyon Ingénierie Projets"
+sigle: "LIP"
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "493298210"
+siret: "49329821000011"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "43 boulevard du 11 Novembre 1918, 69100 Villeurbanne"
+chef_de_file: null
+rattachement: "Université Claude Bernard Lyon 1"
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE), filiale de valorisation"
+ville:
+  - "Villeurbanne"
+site_web: null
+page_utile: "https://www.univ-lyon1.fr/en/research/innovation-and-partnerships"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Filiale de valorisation de l’Université Claude Bernard Lyon 1, chargée de l’ingénierie de projets : elle prépare et gère les projets de recherche que porte EZUS Lyon, l’autre filiale de l’université."
+ecosysteme: "L’université présente ses deux filiales, Lyon Ingénierie Projets et EZUS Lyon, comme l’appui des laboratoires qui répondent à un appel national ou international de recherche contractuelle, ou qui veulent renforcer leurs liens avec les entreprises. EZUS Lyon assure la gestion juridique, administrative et financière des contrats."
+voies_valorisation:
+  - "Ingénierie de projets de recherche"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.univ-lyon1.fr/entreprise-partenaire"
+    titre: "Université Claude Bernard Lyon 1 — « les filiales de valorisation de l’Université : Lyon Ingénierie Projets, et EZUS Lyon1 »"
+    consulte_le: 2026-11-06
+  - url: "https://www.univ-lyon1.fr/en/research/innovation-and-partnerships"
+    titre: "Université Claude Bernard Lyon 1 — Innovation and partnerships, rubrique « Project engineering » (deux filiales, appels nationaux et internationaux de recherche contractuelle)"
+    consulte_le: 2026-11-06
+  - url: "https://ezuslyon.fr/qui-sommes-nous/"
+    titre: "EZUS Lyon — Qui sommes-nous (« Lyon Ingénierie Projets (LIP) — qui prépare et gère les projets que nous portons »)"
+    consulte_le: 2026-11-06
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/493298210"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LYON INGENIERIE PROJETS, SIREN 493298210, actif, enseigne « LYON 1 INGENIERIE »"
+    consulte_le: 2026-11-06
+derniere_verification: 2026-11-06
+statut_donnees: incomplet
+tier: 1
+notes: "SIREN, SIRET du siège, catégorie juridique 5710, adresse, activité 72.19Z, état actif et enseigne « LYON 1 INGENIERIE » lus au registre (recherche-entreprises.api.gouv.fr, 2026-11-06). Date de création laissée vide : le registre donne une immatriculation (2007-01-01). Non repris faute de source officielle lue : part du capital détenue par l’université, participation des Hospices Civils de Lyon et effectif (annuaires tiers seulement). Chiffre d’affaires du registre non repris (fiche sans chiffres financiers, comme les autres filiales). Site lip-lyon1.fr en erreur 502 le 2026-11-06 : à relire et à porter en site_web quand il répond."
+note_publique: "Société par actions simplifiée, filiale de valorisation de l’Université Claude Bernard Lyon 1, à la même adresse qu’EZUS Lyon."

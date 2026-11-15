@@ -1,0 +1,36 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-adoc-talent-management
+nom: "Adoc Talent Management"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: specialiste-docteurs
+cible_docteurs: true
+secteurs_recrutement: []
+mission: "Cabinet de recrutement spécialisé dans les docteurs (PhD), créé en 2008 : il recrute pour des entreprises, des organismes publics et des associations, et propose aussi formation et accompagnement de carrière aux docteurs et doctorants."
+ville:
+  - Paris
+region: "Île-de-France"
+site_web: "https://www.adoc-tm.com/"
+offres_url: "https://adoc-tm.breezy.hr/?&department=France#positions"
+linkedin: "https://www.linkedin.com/company/adoc-talent-management/"
+sources:
+  - url: "https://www.adoc-tm.com/"
+    titre: "Recrutement de PhDs (accueil)"
+    consulte_le: 2026-10-18
+  - url: "https://www.adoc-tm.com/candidat"
+    titre: "Espace candidat"
+    consulte_le: 2026-10-18
+  - url: "https://adoc-tm.breezy.hr/?&department=France#positions"
+    titre: "Offres d'emploi France"
+    consulte_le: 2026-10-18
+  - url: "https://www.adoc-tm.com/contact"
+    titre: "Contact"
+    consulte_le: 2026-10-18
+  - url: "https://www.adoc-tm.com/cgu"
+    titre: "CGU"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Accueil : cabinet spécialisé dans les PhD depuis 2008 (executive search, stratégie RH, formation et coaching carrière). Page d'offres (Breezy, filtre France) consultée le 2026-10-18 : 12 annonces en France (Paris, Amiens, Toulouse, Cergy), dont une candidature spontanée. Adresse à Paris (21 rue du Faubourg Saint-Antoine, 75011) lue sur la page Contact ; bureaux aussi à Montréal et en Belgique. Raison sociale non trouvée (CGU et RGPD ne la donnent pas). Aucun secteur nommé sur les pages lues, d'où secteurs vides. LinkedIn lié depuis l'accueil."

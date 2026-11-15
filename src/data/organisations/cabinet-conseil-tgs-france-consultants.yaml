@@ -1,0 +1,64 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-tgs-france-consultants
+nom: "TGS France Consultants"
+nom_complet: "TGS France Consultants"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "399802677"
+siret: "39980267700050"
+date_creation: "1995"
+remplace_par: null
+region: "Pays de la Loire"
+departement: "49"
+adresse: "Parc d'activités Angers-Beaucouzé, 1 rue du Tertre, 49070 Beaucouzé"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Beaucouzé"
+site_web: "https://www.tgs-france.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/399802677"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Financement de projets innovants"
+  - "Crédit d’impôt recherche"
+  - "Innovation en santé"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / financement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 89"
+    consulte_le: 2026-09-14
+  - url: https://www.tgs-france.fr/
+    titre: "Site officiel — TGS France Consultants"
+    consulte_le: 2026-10-03
+  - url: https://www.tgs-france.fr/mentions-legales/
+    titre: "Site officiel — TGS France Consultants, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://www.tgs-france.fr/?s=cr%C3%A9dit+imp%C3%B4t+recherche
+    titre: "Site officiel — TGS France, recherche « crédit impôt recherche »"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/399802677
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 399802677, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Le site est édité par Groupe TGS France (même adresse, Beaucouzé). Le SIREN est celui de la société TGS FRANCE CONSULTANTS inscrite au registre à cette adresse."
+note_publique: "Le site est édité par Groupe TGS France ; le SIREN est celui de TGS France Consultants, à la même adresse."

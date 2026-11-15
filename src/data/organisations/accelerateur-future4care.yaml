@@ -1,0 +1,58 @@
+# Accélérateur santé — Future4Care.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "accelerateur-future4care"
+nom: "Future4Care"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "893086272"
+siret: "89308627200034"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "6-8 6 RUE JEAN ANTOINE DE BAIF 75013 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://future4care.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Programme d’accompagnement pour start-up et scale-up de la santé numérique, avec bureaux au Watt-Biopark (Paris 13e), formations et rencontres avec les industriels de santé partenaires."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "santé numérique (healthtech)"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://future4care.com/"
+    titre: "Site officiel — Future4Care"
+    consulte_le: 2026-09-29
+  - url: "https://future4care.com/legal-notices"
+    titre: "Mentions légales — Future4Care"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/893086272"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Incubators »"
+    consulte_le: 2026-09-02
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Site officiel ouvert le 2026-09-29 (actualités datées de 2026). SIREN repris des mentions légales (RCS Paris 893 086 272) ; siège identique au registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). Date de création laissée vide (le registre donne une immatriculation, pas une fondation)."

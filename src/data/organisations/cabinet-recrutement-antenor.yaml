@@ -1,0 +1,36 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-antenor
+nom: "Antenor"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - chimie-materiaux
+mission: "Cabinet de recrutement et de chasse de têtes créé en 1994, à Boulogne-Billancourt et près de Nantes. Son pôle Science de la vie recrute cadres, experts et dirigeants pour laboratoires, biotechs, CRO, medtechs, diagnostic, cosmétique et chimie, de la R&D à la mise sur le marché."
+ville:
+  - Boulogne-Billancourt
+  - Sucé-sur-Erdre
+region: null
+site_web: "https://www.antenor.fr/"
+offres_url: "https://offres.antenor.fr/offres-emploi/science-de-la-vie"
+linkedin: "https://www.linkedin.com/company/antenor/"
+sources:
+  - url: "https://www.antenor.fr/"
+    titre: "Accueil Antenor"
+    consulte_le: 2026-10-18
+  - url: "https://www.antenor.fr/science-de-la-vie/"
+    titre: "Science de la vie"
+    consulte_le: 2026-10-18
+  - url: "https://www.antenor.fr/qui-sommes-nous/"
+    titre: "Qui sommes-nous ?"
+    consulte_le: 2026-10-18
+  - url: "https://offres.antenor.fr/offres-emploi/science-de-la-vie"
+    titre: "Offres Science de la vie"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Accueil : « Conseil en recrutement et chasse de tête », cadres et experts ; expertises : Science de la vie, Soin, Agro-nutrition, Défense. Page Science de la vie : santé humaine et animale, biotechs, CRO/CDMO, chimie pharmaceutique, medtech et diagnostic, cosmétique et chimie ; métiers de la R&D à la production, qualité, IT et e-santé. Qui sommes-nous : depuis 1994, entité du Groupe Partnaire (groupe qui fait aussi de l'intérim ; Antenor lui-même fait du recrutement par approche directe). Adresses : 95-97 rue de Bellevue, 92100 Boulogne-Billancourt ; Atelier Tierdam, 121 impasse la Baumondière, 44240 Sucé-sur-Erdre. Page d'offres Science de la vie : 10 offres le 2026-10-18 (vétérinaire responsable, pharmacien adjoint assurance qualité, directeur médical…), sur 54 offres au total. Famille : cabinet de chasse de têtes multisecteur (Science de la vie, Soin, Agro-nutrition, Défense) dont la science de la vie est un pôle, d'où departement-grand-cabinet plutôt que scientifique-rd ; offres_url pointe vers la page d'offres de ce pôle. Aucune mention des docteurs."

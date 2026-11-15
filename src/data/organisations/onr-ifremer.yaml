@@ -1,0 +1,71 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - nom : Direction du partenariat et du transfert pour l'innovation (organigramme Ifremer de juin 2024) ; le document donnait « Direction de la Valorisation », d'apres un communique de 2008
+#  - ville Plouzane (le document disait Issy-les-Moulineaux) : mentions legales ifremer.fr
+#  - site officiel : la page du document repond 404, remplacee par « Innover avec l'Ifremer »
+#  - communique de 2008 retire : sa seule adresse etait un serveur de recette
+id: onr-ifremer
+nom: "Ifremer — Direction du partenariat et du transfert pour l’innovation"
+nom_complet: "Direction du partenariat et du transfert pour l’innovation (DI)"
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Institut français de recherche pour l'exploitation de la mer (Ifremer) — EPIC"
+nature: "Service interne (direction de l'Ifremer, sans personnalité morale propre)"
+ville:
+  - "Plouzané"
+site_web: "https://www.ifremer.fr/fr/innover-avec-l-ifremer"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Sciences et technologies marines : ressources vivantes, environnement littoral, recherches océaniques, ingénierie et technologies sous-marines"
+mission: "Développe la collaboration de l'Ifremer avec les entreprises : programmes de recherche, co-développement de solutions, transfert d'innovations et création de start-up."
+ecosysteme: "Campus de recherche Ifremer–CNRS du port de Brégaillon, à La Seyne-sur-Mer, présenté comme le plus grand port scientifique d'Europe en longueur de quai et appelé à accueillir entreprises, start-up et le pôle de compétitivité Mer Méditerranée (dossier de presse de 2024). L'Ifremer renvoie aussi à l'Institut Carnot MERS."
+voies_valorisation:
+  - "Brevets"
+  - "Accords de valorisation et de transfert"
+  - "Co-développement de solutions avec les entreprises"
+  - "Création de start-up"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.ifremer.fr/sites/default/files/2024-10/dossierpresse_la-seyne-plus-grand-port-scientifique-europe_24-10-2024-1.pdf"
+    titre: "Dossier de presse Ifremer, campus de Brégaillon (2024)"
+    consulte_le: 2026-10-03
+  - url: "https://www.ifremer.fr/sites/default/files/2024-06/organigramme-di-06-2024.pdf"
+    titre: "Organigramme de la Direction du partenariat et du transfert pour l’innovation, juin 2024 — Ifremer"
+    consulte_le: 2026-10-03
+  - url: "https://www.ifremer.fr/fr/innover-avec-l-ifremer"
+    titre: "Innover avec l'Ifremer — Ifremer"
+    consulte_le: 2026-10-03
+  - url: "https://www.ifremer.fr/en/credits-and-legal-information"
+    titre: "Mentions légales (adresse du siège) — Ifremer"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "La valorisation de l'Ifremer relève de la Direction du partenariat et du transfert pour l’innovation (organigramme de juin 2024). Le siège de l'Ifremer est à Plouzané, 1625 route de Sainte-Anne."
+note_publique: "La valorisation relève de la Direction du partenariat et du transfert pour l’innovation. Siège de l’Ifremer à Plouzané, 1625 route de Sainte-Anne."

@@ -1,0 +1,69 @@
+# Financeurs de la recherche (fondations), fiche creee le 2026-10-12.
+# Verifie le 2026-10-12 : site officiel (appel a candidatures, mentions legales) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-vaincre-alzheimer
+nom: Fondation Vaincre Alzheimer
+nom_complet: Fondation Vaincre Alzheimer
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '483041315'
+siret: null
+date_creation: '2005'
+remplace_par: null
+region: National
+departement: null
+adresse: 164 rue de Vaugirard, 75015 Paris
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+- Paris
+site_web: https://www.vaincrealzheimer.org/
+page_utile: https://www.vaincrealzheimer.org/appel-candidature/
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Subvention Recherche
+- Allocation doctorale
+- Subvention Jeunes Chercheurs
+- Subvention transfrontalière et franco-internationale
+- Subvention de fin de thèse
+- Programme Impact Alzheimer (appel commun avec l'association France Alzheimer, 2026)
+mission: La Fondation Vaincre Alzheimer finance la recherche sur la maladie d'Alzheimer et les maladies apparentées par un
+  appel à candidatures annuel ; les subventions, versées aux établissements de recherche, couvrent des projets, des salaires
+  de doctorants et des études pilotes de jeunes chercheurs.
+ecosysteme: Subventions franco-internationales menées avec l'association allemande AFI, l'association néerlandaise Alzheimer
+  Nederland et la fondation américaine BrightFocus Foundation ; Programme Impact Alzheimer mené avec l'association France
+  Alzheimer.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- santé
+- maladie d'Alzheimer
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.vaincrealzheimer.org/appel-candidature/
+  titre: 'Fondation Vaincre Alzheimer — Appel à candidature projets de recherche (pied de page : adresse, SIRET)'
+  consulte_le: '2026-10-12'
+- url: https://www.vaincrealzheimer.org/mentions/
+  titre: Fondation Vaincre Alzheimer — Mentions légales (éditeur, catégorie juridique, SIRET, adresse ; « Créée en 2005 »)
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=483041315
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION VAINCRE ALZHEIMER, SIREN 483041315, actif
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: SIREN identique sur le site (début du SIRET) et au registre. SIRET laissé vide, les sources divergent (site
+  48304131500043, registre siège 48304131500050). Nature laissée vide, les sources divergent (le site se dit fondation
+  reconnue d'utilité publique mais affiche en mentions légales la catégorie 9220 « Association déclarée » ; le registre
+  indique 9300). Année de création lue sur le site (2005), cohérente avec le registre (2005-03-23).

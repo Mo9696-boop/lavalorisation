@@ -1,0 +1,58 @@
+# Programme corporate — Orange Fab France.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-orange-fab-france"
+nom: "Orange Fab France"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: "Orange SA (mentions légales du groupe)"
+rattachement: null
+nature: "Programme d’accélération du groupe Orange, sans personnalité juridique propre trouvée"
+ville: []
+site_web: "https://orangefabfrance.fr/fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Programme d’Orange qui aide des start-up à travailler avec le groupe : six mois en moyenne, deux appels à projets par an, Demo Day à Paris."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "13. Incubateurs / programmes corporate"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://orangefabfrance.fr/fr/"
+    titre: "Site officiel — Orange Fab France"
+    consulte_le: 2026-09-29
+  - url: "https://www.orange.com/fr/Mentions-legales"
+    titre: "Mentions légales — Orange (lien du site Orange Fab France)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/380129866"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — Orange"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Ancien site_web (hellofuture.orange.com) remplacé : le site du programme est orangefabfrance.fr (actualités datées de juillet 2026, consulté le 2026-09-29). Programme sans entité propre : le site renvoie aux mentions légales du groupe Orange (SIREN d’Orange : 380129866, non porté en `siren`). Région et ville laissées vides : le site cite seulement un Demo Day à Paris."
+note_publique: "Programme sans entité propre du groupe Orange, d’où l’absence de SIREN."

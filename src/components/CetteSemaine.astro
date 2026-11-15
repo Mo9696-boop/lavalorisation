@@ -1,0 +1,231 @@
+---
+/**
+ * « Cette semaine » (lot B, 2026-10-23) : les appels qui viennent d'ouvrir
+ * (7 derniers jours) et ceux qui ferment bientôt (14 prochains jours).
+ *
+ * Calculé dans le navigateur, à la date du visiteur, sur les dates publiées
+ * au jour près (jamais une date au mois près, jamais une étape 2 réservée aux
+ * présélectionnés). Rien cette semaine : le bloc ne s'affiche pas.
+ * Un bouton copie la liste en texte (pour la publication de la semaine).
+ */
+import { nomDispositif, tousLesDispositifs, urlDispositif } from '../lib/financement';
+import { compacter } from '../lib/echeances';
+
+const index = (await tousLesDispositifs())
+  .filter((d) => d.statut !== 'suspendu')
+  .map((d) => ({
+    n: nomDispositif(d),
+    u: urlDispositif(d.id),
+    e: d.echeances.map(compacter),
+  }))
+  .filter((x) => x.e.length > 0);
+---
+
+<details class="semaine" data-semaine hidden>
+  <summary class="semaine__ligne">
+    <span class="semaine__titre">Cette semaine</span>
+    <span class="semaine__resume" data-semaine-resume></span>
+    <span class="semaine__ouvrir" aria-hidden="true"></span>
+  </summary>
+  <div class="semaine__corps">
+  <div class="semaine__colonnes">
+    <div class="semaine__col" data-col="ouvert">
+      <h3 class="semaine__sous">Viennent d’ouvrir <span data-n></span></h3>
+      <ul class="semaine__liste" data-liste></ul>
+    </div>
+    <div class="semaine__col" data-col="ferme">
+      <h3 class="semaine__sous">Ferment dans les 14 jours <span data-n></span></h3>
+      <ul class="semaine__liste" data-liste></ul>
+    </div>
+  </div>
+  <div class="semaine__pied">
+    <p class="semaine__note">Dates publiées par les financeurs : relisez-les sur leur page officielle avant de déposer.</p>
+    <button type="button" class="bouton bouton--discret semaine__copier" data-semaine-copier>Copier la liste</button>
+  </div>
+  </div>
+  <script is:inline type="application/json" data-semaine-index set:html={JSON.stringify(index)} />
+</details>
+
+<script>
+  import { decompacter } from '../lib/echeances';
+  document.querySelectorAll<HTMLElement>('[data-semaine]').forEach((s) => {
+    const index = JSON.parse(s.querySelector('[data-semaine-index]')?.textContent ?? '[]') as { n: string; u: string; e: Parameters<typeof decompacter>[0][] }[];
+    const iso = (d: Date) => d.toLocaleDateString('sv');
+    const auj = new Date();
+    const decaler = (j: number) => {
+      const d = new Date(auj);
+      d.setDate(d.getDate() + j);
+      return iso(d);
+    };
+    const a = iso(auj);
+    const ilYa7 = decaler(-7);
+    const dans14 = decaler(14);
+    const dateFr = (x: string) => new Date(`${x}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    type Ligne = { n: string; u: string; date: string };
+    const ouverts: Ligne[] = [];
+    const fermes: Ligne[] = [];
+    for (const x of index) {
+      const dates = x.e.map(decompacter).filter((e) => e.precision === 'jour' && !e.etape2);
+      const o = dates.filter((e) => e.type === 'ouverture' && e.date >= ilYa7 && e.date <= a).sort((p, q) => q.date.localeCompare(p.date))[0];
+      const c = dates.filter((e) => e.type === 'cloture' && e.date >= a && e.date <= dans14).sort((p, q) => p.date.localeCompare(q.date))[0];
+      if (o) ouverts.push({ n: x.n, u: x.u, date: o.date });
+      if (c) fermes.push({ n: x.n, u: x.u, date: c.date });
+    }
+    ouverts.sort((p, q) => q.date.localeCompare(p.date));
+    fermes.sort((p, q) => p.date.localeCompare(q.date));
+    const remplir = (col: string, l: Ligne[], prefixe: string) => {
+      const c = s.querySelector<HTMLElement>(`[data-col="${col}"]`)!;
+      c.hidden = l.length === 0;
+      c.querySelector('[data-n]')!.textContent = `(${l.length})`;
+      c.querySelector('[data-liste]')!.replaceChildren(
+        ...l.map((x) => {
+          const li = document.createElement('li');
+          const lien = document.createElement('a');
+          lien.href = x.u;
+          lien.textContent = x.n;
+          const d = document.createElement('span');
+          d.className = 'semaine__date';
+          d.textContent = `${prefixe} ${dateFr(x.date)}`;
+          li.append(lien, d);
+          return li;
+        }),
+      );
+    };
+    remplir('ouvert', ouverts, 'ouvert le');
+    remplir('ferme', fermes, 'date limite le');
+    s.hidden = ouverts.length + fermes.length === 0;
+    /* Le bouton de l'accueil (index.astro) affiche le même compte. */
+    if (fermes.length) {
+      document.querySelectorAll('[data-fermes-titre]').forEach((t) => {
+        t.textContent = `${fermes.length} appel${fermes.length > 1 ? 's ferment' : ' ferme'} dans les 14 jours`;
+      });
+    }
+    const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;
+    s.querySelector('[data-semaine-resume]')!.textContent = [
+      ouverts.length ? pluriel(ouverts.length, 'appel vient d’ouvrir', 'appels viennent d’ouvrir') : '',
+      fermes.length ? pluriel(fermes.length, 'appel ferme dans les 14 jours', 'appels ferment dans les 14 jours') : '',
+    ].filter(Boolean).join(' · ');
+    s.querySelector('[data-semaine-copier]')?.addEventListener('click', async (ev) => {
+      const b = ev.currentTarget as HTMLButtonElement;
+      const texte = [
+        ...(ouverts.length ? ['Viennent d’ouvrir :', ...ouverts.map((x) => `→ ${x.n} (ouvert le ${dateFr(x.date)}) https://lavalorisation.com${x.u}`)] : []),
+        ...(fermes.length ? ['', 'Ferment dans les 14 jours :', ...fermes.map((x) => `→ ${x.n} (date limite le ${dateFr(x.date)}) https://lavalorisation.com${x.u}`)] : []),
+      ].join('\n').trim();
+      try {
+        await navigator.clipboard.writeText(texte);
+        b.textContent = 'Liste copiée';
+        setTimeout(() => (b.textContent = 'Copier la liste'), 2000);
+      } catch {
+        /* Presse-papiers refusé : rien à faire. */
+      }
+    });
+  });
+</script>
+
+<style>
+  .semaine {
+    margin: var(--e-6) 0;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+  }
+  .semaine[hidden],
+  .semaine__col[hidden] {
+    display: none;
+  }
+  .semaine__ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+    padding: var(--e-3) var(--e-5);
+    cursor: pointer;
+    list-style: none;
+  }
+  .semaine__ligne::-webkit-details-marker {
+    display: none;
+  }
+  .semaine__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+  }
+  .semaine__resume {
+    flex: 1 1 16rem;
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .semaine__ouvrir {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .semaine__ouvrir::after {
+    content: 'Voir la liste ▾';
+  }
+  .semaine[open] .semaine__ouvrir::after {
+    content: 'Fermer ▴';
+  }
+  .semaine__corps {
+    padding: var(--e-2) var(--e-5) var(--e-5);
+    border-top: 1px solid var(--filet);
+  }
+  .semaine__pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    margin-top: var(--e-4);
+  }
+  .semaine__colonnes {
+    display: grid;
+    gap: var(--e-6);
+  }
+  @media (min-width: 50rem) {
+    .semaine__colonnes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .semaine__sous {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+  }
+  .semaine__sous span {
+    font-family: var(--f-donnee);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .semaine__liste {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .semaine__liste :global(li) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--e-2);
+    border-bottom: 1px solid var(--filet);
+  }
+  .semaine__liste :global(a) {
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .semaine__liste :global(.semaine__date) {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .semaine__note {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

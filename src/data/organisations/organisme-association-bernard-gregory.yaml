@@ -1,0 +1,80 @@
+# Réseaux et portails nationaux — lot 2 (orientation et carrière des docteurs).
+# Créé le 2026-10-02 : site officiel ouvert (accueil, « L'ABG », équipe,
+# mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: organisme-association-bernard-gregory
+nom: "ABG"
+nom_complet: "Association Bernard Gregory"
+sigle: "ABG"
+type: organisme
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "322548314"
+siret: "32254831400036"
+date_creation: "1980"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "239 rue Saint-Martin, 75003 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (mentions légales)"
+ville:
+  - "Paris"
+site_web: "https://www.abg.asso.fr/fr/"
+page_utile: "https://www.abg.asso.fr/fr/candidatOffres"
+email: null
+telephone: "+33 (0)1 42 74 27 40"
+linkedin: null
+perimetre:
+  - "Orientation et carrière des docteurs"
+  - "Public : masters et ingénieurs, doctorants, docteurs"
+  - "Public : entreprises, collectivités, associations"
+  - "Public : établissements d'enseignement supérieur et de recherche"
+mission: "Aide les docteurs à trouver un emploi hors de la recherche académique (offres, CVthèque, formations) et propose aux entreprises des services de recrutement de docteurs ; créée en 1980."
+ecosysteme: "L'association anime des réseaux d'entreprises, de docteurs et d'établissements d'enseignement supérieur et de recherche. Son conseil d'administration compte, selon ses statuts, de dix-huit à trente-quatre membres (entreprises, établissements, associations). Le référentiel de compétences DocPro est présenté comme porté par l'ABG, France Universités et le Medef."
+voies_valorisation:
+  - "Offres d'emploi, de thèse et de stage, en France et à l'international"
+  - "CVthèque de docteurs"
+  - "Catalogue et agenda de formations pour doctorants et docteurs"
+  - "Accompagnement individuel et outils en ligne"
+  - "Services de recrutement et événements pour les entreprises"
+  - "Référentiel de compétences DocPro"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction:
+  - nom: "Vincent Mignotte"
+    fonction: "Directeur de la publication (mentions légales)"
+    source: "https://www.abg.asso.fr/fr/article/49/49-fr-mentions-legales"
+  - nom: "Chantal Vernis"
+    fonction: "Direction (page « L'équipe »)"
+    source: "https://www.abg.asso.fr/fr/article/2761"
+sources:
+  - url: https://www.abg.asso.fr/fr/
+    titre: "ABG — Accueil"
+    consulte_le: 2026-10-02
+  - url: https://www.abg.asso.fr/fr/article/118/abg
+    titre: "ABG — L'ABG (présentation)"
+    consulte_le: 2026-10-02
+  - url: https://www.abg.asso.fr/fr/article/2761
+    titre: "ABG — L'équipe"
+    consulte_le: 2026-10-02
+  - url: https://www.abg.asso.fr/fr/article/49/49-fr-mentions-legales
+    titre: "ABG — Mentions légales"
+    consulte_le: 2026-10-02
+  - url: https://www.abg.asso.fr/fr/article/2529/fr-docpro-le-referentiel-de-competences-dedie-aux-docteurs-fait-peau-neuve-2529
+    titre: "ABG — DocPro, le référentiel de compétences dédié aux docteurs"
+    consulte_le: 2026-10-02
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/322548314
+    titre: "Annuaire des Entreprises — Bernard Gregory"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-10-02 (lot 2 animation, rubrique du prompt : orientation-carriere). Justification : opérateur national de référence pour l'insertion des docteurs hors du monde académique (offres, CVthèque, formations), dont les entreprises et établissements de la valorisation sont adhérents ou recruteurs. SIRET du siège et adresse lus dans les mentions légales et confirmés au registre (recherche-entreprises.api.gouv.fr, 2026-10-02 ; nom au registre « BERNARD GREGORY », date de création au registre 1980-06-25, région Île-de-France). Année de création 1980 reprise de la page de présentation. E-mail publié sous forme masquée (« abg[arobase]abg.asso.fr ») : non reproduit. Effectif non renseigné : le registre ne donne qu'une tranche. Les chiffres clés existent dans une infographie « L'ABG en chiffres » (PDF) non ouverte : non repris. La page « L'équipe » ne précise pas l'intitulé exact de la fonction de direction ; il est repris tel qu'affiché. Nom de la présidence non lu sur le site."
+note_publique: "Opérateur national de l’insertion des docteurs hors du monde académique (offres, CVthèque, formations), créé en 1980."

@@ -1,0 +1,77 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: registre-europeen-brevets
+titre: "Registre européen des brevets"
+type: outil
+organisme: "Office européen des brevets (OEB)"
+url: "https://register.epo.org/regviewer?lng=fr"
+langue: fr
+section: ressources
+resume: "Le registre officiel de l’OEB : pour chaque demande de brevet européen, son statut juridique, ses déposants, son historique de procédure. On y vérifie si un brevet est délivré, retiré ou en cours."
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+famille: brevets-pi
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+  - "Chercheur"
+acces: libre
+langues:
+  - fr
+  - en
+question: "Où en est la procédure de ce brevet européen ?"
+etapes:
+  - geste: taper
+    titre: "Chercher par déposant et titre"
+    cible: "Smart search"
+    saisie: "pa=cnrs and ti=sodium"
+    resultat: "Après « Rechercher » : demandes avec titre, numéros, demandeur, CIB."
+  - geste: cliquer
+    titre: "Ouvrir un dossier"
+    cible: "MATIERE ACTIVE SACRIFICIELLE D'ELECTRODE POSITIVE POUR ELEMENT ELECTROCHIMIQUE SODIUM-ION"
+    saisie: null
+    resultat: "Statut « La demande est réputée retirée », demandeurs SAFT, ENSICAEN, Caen, CNRS."
+  - geste: cliquer
+    titre: "Retracer la procédure"
+    cible: "EP Historique des événements"
+    saisie: null
+    resultat: "Tableau daté des événements, avec leur publication au Bulletin le cas échéant."
+  - geste: alerter
+    titre: "Surveiller un dossier"
+    cible: "Veille du Registre (alertes par courrier électronique)"
+    saisie: null
+    resultat: "Page « Se connecter à la Veille du Registre » : un compte est nécessaire."
+cas_usage:
+  - "Vérifier le statut d’un brevet avant une licence"
+  - "Repérer les copropriétaires d’une demande"
+  - "Suivre l’examen d’une demande déposée par son labo"
+forces:
+  - "Source officielle du statut juridique européen"
+  - "Interface en français, consultation sans compte"
+  - "Lien direct vers Espacenet"
+limites:
+  - "Syntaxe de recherche par identifiants de champ"
+  - "Centré sur les demandes traitées par l’OEB"
+  - "Alertes e-mail réservées aux comptes"
+chiffres: []
+liens:
+  - google-patents
+  - data-inpi
+  - reseau-satt
+organisation: null
+logo: ressource-registre-europeen-brevets.svg
+sources:
+  - url: "https://register.epo.org/regviewer?lng=fr"
+    document: null
+    titre: "Registre européen des brevets — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://register.epo.org/smartSearch?searchMode=smart&query=pa%3Dcnrs+and+ti%3Dsodium&lng=fr"
+    document: null
+    titre: "Registre européen des brevets — résultats « pa=cnrs and ti=sodium »"
+    consulte_le: 2026-10-09
+  - url: "https://register.epo.org/application?number=EP19734036&lng=fr&tab=main"
+    document: null
+    titre: "Registre européen des brevets — dossier EP19734036"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

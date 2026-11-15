@@ -1,0 +1,71 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+id: anrs-mie-aap-emergences-prfi
+nom: AAP Émergences PRFI
+nom_complet: Appel à projets Émergences PRFI 2026
+categorie: subvention
+niveau: national
+operateur: financeur-anrs-mie
+financeurs:
+- financeur-anrs-mie
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+domaines:
+- maladies infectieuses
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Projet co-porté par une équipe de recherche en France et une équipe d'un pays à revenu faible ou intermédiaire ;
+  maladies infectieuses émergentes et ré-émergentes.
+calendrier:
+  type: date-limite
+  note: Appel annuel, lancé pour la cinquième année consécutive ; dépôt sur la plateforme Apogée de l'ANRS MIE.
+echeances:
+  - type: ouverture
+    date: '2026-10-19'
+    precision: jour
+    libelle: Édition 2026
+    source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-emergences-prfi-2026/
+  - type: cloture
+    date: '2027-01-07'
+    precision: jour
+    libelle: Édition 2026 (23 h 59, heure de Paris)
+    source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-emergences-prfi-2026/
+  - type: resultats
+    date: '2027-06-01'
+    precision: mois
+    libelle: Édition 2026
+    source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-emergences-prfi-2026/
+delai_decision:
+  mois: 5
+  libelle: "Édition 2026 : clôture le 7 janvier 2027, résultats annoncés en juin 2027."
+  source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-emergences-prfi-2026/
+  consulte_le: '2026-10-28'
+site_web: https://anrs.fr
+page_officielle: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-emergences-prfi-2026/
+statut: actif
+sources:
+- url: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-emergences-prfi-2026/
+  document: null
+  titre: Appel à projets Émergences PRFI 2026 — ANRS MIE
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANRS Maladies infectieuses émergentes
+financeurs_noms:
+- ANRS Maladies infectieuses émergentes
+resume: Projets de recherche franco-internationaux sur les maladies infectieuses émergentes avec un pays à revenu faible ou intermédiaire.
+region: null
+depenses:
+- salaire-doctorant
+- salaire-postdoc
+conditions:
+- Deux équipes co-porteuses, l'une en France, l'autre dans un pays à revenu faible ou intermédiaire (Banque mondiale)
+- D'autres équipes, françaises ou étrangères, peuvent être partenaires
+- Allocation doctorale ou postdoctorale possible, non nominative et intégrée au projet
+- Les allocations seules, sans projet, ne sont pas éligibles
+- Projet de 36 mois au plus

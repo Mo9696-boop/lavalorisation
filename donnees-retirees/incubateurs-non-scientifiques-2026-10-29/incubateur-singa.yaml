@@ -1,0 +1,69 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-singa"
+nom: "SINGA"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "889894192"
+siret: "88989419200026"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "75"
+adresse: "8 RUE DE SREBRENICA 75020 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Bordeaux"
+  - "Lille"
+  - "Lyon"
+  - "Marseille"
+  - "Nantes"
+  - "Paris"
+  - "Strasbourg"
+  - "Toulouse"
+site_web: "https://wearesinga.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Personnes nouvelles arrivantes"
+mission: "Mouvement associatif qui crée des liens entre personnes nouvellement arrivées et société d'accueil, notamment par l'accompagnement de projets entrepreneuriaux."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "14. Publics spécifiques : femmes / étudiants / chercheurs / diversité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://wearesinga.org/"
+    titre: "Site officiel — SINGA"
+    consulte_le: 2026-10-03
+  - url: "https://wearesinga.org/mentions-legales/"
+    titre: "SINGA — Mentions légales (site propriété de SINGA Global, association loi 1901, 8 rue Srebrenica 75020 Paris)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/889894192"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SINGA GLOBAL"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le site wearesinga.org appartient à SINGA Global (association, Paris 20e), conforme au registre ; l'adresse de Roubaix relevée auparavant est celle de l'hébergeur OVH. Aucune entité « SINGA France » distincte n'a été trouvée au registre : l'ancienne fiche incubateur-singa-france, qui pointait vers le même site, est fusionnée ici le 2026-10-01. Des associations locales existent (ex. SINGA Paris, SIREN 793267949 ; SINGA Lille, SIREN 884606823). Villes françaises listées sur le site. Libellé au registre : « SINGA GLOBAL »."
+note_publique: "Le site appartient à SINGA Global (Paris 20e) ; des associations locales existent, comme SINGA Paris et SINGA Lille."

@@ -1,0 +1,70 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: inca-plbio
+nom: PLBIO
+nom_complet: Projets libres de recherche « Biologie et sciences du cancer » (PLBIO)
+categorie: subvention
+niveau: national
+operateur: financeur-inca
+financeurs:
+- financeur-inca
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 48
+eligibilite: Projets associant au moins deux équipes d'unités de recherche ou d'organismes différents.
+calendrier:
+  type: date-limite
+  note: 'Édition 2027 : lettres d''intention jusqu''au 3 novembre 2026 (16 h), projets présélectionnés jusqu''au 23 mars 2027.'
+echeances:
+- type: cloture
+  date: '2026-11-03'
+  precision: jour
+  libelle: 'Lettres d''intention (16 h)'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/plbio2027
+- type: resultats
+  date: '2027-02-01'
+  precision: mois
+  libelle: 'Résultats de la présélection'
+  source: https://www.cancer.fr/content/download/144898/file/AAP-PLBIO-2027.pdf?version=2
+- type: cloture
+  date: '2027-03-23'
+  precision: jour
+  libelle: 'Projets présélectionnés (16 h)'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/plbio2027
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: 'Résultats'
+  source: https://www.cancer.fr/content/download/144898/file/AAP-PLBIO-2027.pdf?version=2
+taux_reussite:
+  valeur: 21
+  perimetre: 'Édition 2021 : 55 projets sélectionnés sur 258 présentés (taux de sélection publié par l''INCa : 21,3 %) ; dernier taux publié, les éditions suivantes n''indiquant que le nombre de projets retenus.'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/nos-actions-de-recherche/recherche-fondamentale/le-plbio
+  consulte_le: '2026-10-08'
+delai_decision:
+  mois: 4
+  libelle: 'Édition 2027 : clôture des projets présélectionnés le 23 mars 2027, résultats annoncés pour juillet 2027, soit environ 4 mois.'
+  source: https://www.cancer.fr/content/download/144898/file/AAP-PLBIO-2027.pdf?version=2
+  consulte_le: '2026-10-08'
+site_web: https://www.cancer.fr
+page_officielle: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/plbio2027
+statut: actif
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/plbio2027
+  document: null
+  titre: Appel à projets PLBIO 2027 — Institut national du cancer
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Institut national du cancer
+financeurs_noms:
+- Institut national du cancer
+resume: Projets libres de recherche fondamentale sur le cancer, sur 48 mois.
+region: null

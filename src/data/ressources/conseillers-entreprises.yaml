@@ -1,0 +1,68 @@
+# Ressources gratuites — lot du 2026-10-09. Aucun formulaire n’a été envoyé
+# pendant la vérification : l’étape « contacter » s’arrête à l’écran du formulaire.
+id: conseillers-entreprises
+titre: "Service public Conseillers entreprises"
+type: outil
+organisme: "Services du Premier ministre et ministère du Travail"
+url: "https://conseillers-entreprises.service-public.gouv.fr/"
+langue: fr
+section: ressources
+resume: "Service public qui met une jeune entreprise en relation avec le bon conseiller public, rappel sous cinq jours, notamment pour un projet d’innovation : aides, crédits d’impôt CIR et CII, statut JEI, propriété intellectuelle."
+stades:
+  - creation-amorcage
+  - industrialisation
+famille: financement
+publics:
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+question: "Quel conseiller public peut aider ma jeune entreprise ?"
+etapes:
+  - geste: cliquer
+    titre: "Choisir un thème"
+    cible: "Financer vos investissements"
+    saisie: null
+    resultat: "Sous-thèmes, dont « Réaliser un projet d’innovation »."
+  - geste: cliquer
+    titre: "Choisir son besoin"
+    cible: "Réaliser un projet d’innovation"
+    saisie: null
+    resultat: "Aides aux produits innovants, CII et CIR, statut JEI, propriété intellectuelle."
+  - geste: contacter
+    titre: "Remplir la demande de rappel"
+    cible: "Vos coordonnées"
+    saisie: null
+    resultat: "Formulaire en 3 étapes ; rappel annoncé sous 5 jours en moyenne."
+cas_usage:
+  - "Comprendre le statut de jeune entreprise innovante"
+  - "Être orienté vers les aides PI de l’INPI"
+  - "Monter un plan de financement de la start-up"
+forces:
+  - "Un seul formulaire, le bon conseiller rappelle"
+  - "Plus de 40 partenaires publics"
+  - "Échange humain, par téléphone"
+limites:
+  - "Réservé aux entreprises, pas aux laboratoires"
+  - "Pas de réponse immédiate en ligne"
+chiffres: []
+liens:
+  - aides-entreprises
+  - bpifrance-creation
+  - data-inpi
+organisation: null
+logo: ressource-conseillers-entreprises.png
+sources:
+  - url: "https://conseillers-entreprises.service-public.gouv.fr/"
+    document: null
+    titre: "Service Public Conseillers entreprises — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://conseillers-entreprises.service-public.gouv.fr/aide-entreprise/accueil/theme/financement-projets"
+    document: null
+    titre: "Service Public Conseillers entreprises — Financer vos investissements"
+    consulte_le: 2026-10-09
+  - url: "https://conseillers-entreprises.service-public.gouv.fr/aide-entreprise/accueil/demande/projet-innovation"
+    document: null
+    titre: "Service Public Conseillers entreprises — Réaliser un projet d’innovation"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,66 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-valutec
+nom: "VALUTEC"
+nom_complet: "VALUTEC"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "421721382"
+siret: "42172138200016"
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: "59"
+adresse: "Université de Valenciennes, Mont Houy, 59300 Aulnoy-lez-Valenciennes, France"
+chef_de_file: null
+rattachement: "Université Polytechnique Hauts-de-France"
+nature: "SA, filiale de valorisation"
+ville:
+  - "Aulnoy-lez-Valenciennes"
+site_web: "https://www.valutec.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagner les entreprises dans leurs projets de recherche, développement et innovation, en s’appuyant sur les laboratoires de l’UPHF et en exploitant le Centre de transfert en transports terrestres (C3T)."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.valutec.fr/mentions-legales/"
+    titre: "Mentions légales — VALUTEC SA"
+    consulte_le: 2026-10-03
+  - url: "https://esr-islabel.adc.education.fr/ficheStructures/valutec"
+    titre: "Fiche structure VALUTEC — labels du ministère de l’Enseignement supérieur et de la Recherche"
+    consulte_le: 2026-10-03
+  - url: "https://www.uphf.fr/actualites/centre-dinnovation-dessais-technologiques-valutec-en-route-vers-nouvel-avenir"
+    titre: "Valutec en route vers un nouvel avenir — UPHF"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/421721382"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — VALUTEC"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022. Centre de ressources technologiques (CRT) labellisé depuis 2008."
+note_publique: "Membre fondateur du réseau RENAFI (2022). Centre de ressources technologiques (CRT) labellisé depuis 2008."

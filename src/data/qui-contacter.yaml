@@ -1,0 +1,918 @@
+# « Qui contacter ? » — /qui-contacter
+#
+# Toute la logique de l'outil et tous ses textes vivent ici. Le schéma est
+# dans src/content.config.ts (collection `quiContacter`) ; les renvois sont
+# vérifiés au build par src/lib/qui-contacter.ts, qui fait échouer la
+# construction si un id d'organisation, un type, une liste, une ressource,
+# une page ou un mot des Bases n'existe pas.
+#
+# Écriture :
+#   - un texte peut être une simple chaîne, ou { texte, si } : il ne s'affiche
+#     que si les réponses correspondent (« si: { etablissement: universite } »,
+#     ou une liste de valeurs) ;
+#   - [[SATT]] lie un mot à sa définition dans « Les bases » (accueil) ;
+#     [[texte affiché|Intitulé exact du mot]] quand la forme diffère ;
+#   - {region} est remplacé par la région choisie, {en_region} par la région
+#     avec sa préposition (« en Bretagne », « dans le Grand Est »), {secteur}
+#     par le secteur choisi ;
+#   - {premier:satt} nomme la première structure de ce type montrée dans les
+#     listes de la région, {tous:satt} toutes (trois au plus) ; un texte dont
+#     la structure manque n'est pas montré.
+#
+# Règle du propriétaire : rien d'inventé. Les structures affichées viennent
+# des fiches de src/data/organisations (sources et date de vérification) ;
+# les textes ci-dessous orientent (« peut », « souvent »), ils n'affirment ni
+# droit, ni propriété, ni éligibilité.
+
+intro: "Dites où vous en êtes en deux à quatre questions. L'outil vous indique quel type de structure contacter, pourquoi, quoi préparer, et où trouver son contact officiel."
+precaution: "Le bon contact dépend aussi de votre employeur, de votre établissement et de vos partenaires : l'outil vous oriente, il ne décide pas à votre place."
+mail_erreur: "contact@lavalorisation.com"
+
+# Sites officiels constatés hors service : l'outil ne les montre pas ; la
+# page_utile de la fiche les remplace (sinon, la fiche s'affiche sans lien
+# extérieur). Retirer la ligne quand le site revient.
+liens_hors_service:
+  - { url: "https://xylofutur.fr/", constate_le: "2026-10-19", etat: "Page « Site en maintenance » à la place du site (aussi sur www.xylofutur.fr)" }
+
+
+# Les délégations et centres régionaux des organismes nationaux de recherche :
+# le premier contact, en région, d'un laboratoire qui dépend de l'un d'eux.
+# Chaque ligne vient de la page officielle de l'organisme, ouverte le
+# 2026-10-19 (`source`) ; les régions et le périmètre sont ceux qu'elle écrit.
+# CNRS Alpes et CNRS Côte d'Azur : leur page nomme des départements (Drôme,
+# Isère, Savoie, Haute-Savoie ; Alpes-Maritimes, Var), rangés ici dans leur
+# région. Inria : site illisible par un robot le 2026-10-19, non repris.
+# Aucun nom de personne, aucune adresse électronique.
+delegations:
+  # CNRS — liste : https://cnrs.fr/fr/delegations-regionales-du-cnrs
+  - { organisme: CNRS, nom: "CNRS Île-de-France Villejuif", service: null, regions: ["Île-de-France"], perimetre: "Paris, Seine-Saint-Denis, Val-de-Marne et Seine-et-Marne", url: "https://www.iledefrance-villejuif.cnrs.fr/fr/innovation", source: "https://www.iledefrance-villejuif.cnrs.fr/", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Paris-Centre", service: "Service partenariat et valorisation", regions: ["Île-de-France"], perimetre: "Surtout Paris intra-muros ; aussi Seine-Saint-Denis, Val-de-Marne, Seine-et-Marne et Essonne", url: "https://www.paris-centre.cnrs.fr/fr/innovation", source: "https://www.paris-centre.cnrs.fr", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Île-de-France Gif-sur-Yvette", service: "Service partenariat et valorisation", regions: ["Île-de-France"], perimetre: "Essonne et Yvelines", url: "https://www.iledefrance-gif.cnrs.fr/fr/innovation", source: "https://www.iledefrance-gif.cnrs.fr/fr/la-delegation-regionale-cnrs-ile-de-france-gif-sur-yvette", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Île-de-France Meudon", service: "Service partenariat et valorisation", regions: ["Île-de-France"], perimetre: "Paris, Hauts-de-Seine, Val-d'Oise et Seine-Saint-Denis", url: "https://www.iledefrance-meudon.cnrs.fr/fr/innovation", source: "https://www.iledefrance-meudon.cnrs.fr/", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Paris-Normandie", service: null, regions: ["Normandie"], perimetre: "Laboratoires en Normandie, en outre-mer et à l'étranger ; bureaux à Paris et à Caen", url: "https://www.paris-normandie.cnrs.fr/fr/innovation", source: "https://www.paris-normandie.cnrs.fr/", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Centre-Est", service: "Service partenariat et valorisation", regions: ["Grand Est", "Bourgogne-Franche-Comté"], perimetre: "Grand Est (hors Alsace) et Bourgogne-Franche-Comté", url: "https://www.centre-est.cnrs.fr/fr/le-cnrs-en-centre-est", source: "https://www.centre-est.cnrs.fr/fr/le-cnrs-en-centre-est", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Alsace", service: "Service partenariat et valorisation", regions: ["Grand Est"], perimetre: "Alsace : Strasbourg et Mulhouse", url: "https://www.alsace.cnrs.fr/fr/la-delegation-alsace", source: "https://cnrs.fr/fr/delegations-regionales-du-cnrs", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Centre Limousin Poitou-Charentes", service: "Service partenariat et valorisation", regions: ["Centre-Val de Loire", "Nouvelle-Aquitaine"], perimetre: "Centre-Val de Loire et nord de la Nouvelle-Aquitaine : Orléans, Tours, Nançay, Limoges, Poitiers", url: "https://www.centre-limousin-poitou-charente.cnrs.fr/fr/delegation-centre-limousin-poitou-charente", source: "https://www.centre-limousin-poitou-charente.cnrs.fr/fr/delegation-centre-limousin-poitou-charente", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Bretagne et Pays de la Loire", service: "Service partenariat et valorisation", regions: ["Bretagne", "Pays de la Loire"], perimetre: null, url: "https://www.bretagne-pays-de-la-loire.cnrs.fr/fr/delegation-bretagne-et-pays-de-loire", source: "https://www.bretagne-pays-de-la-loire.cnrs.fr/fr/delegation-bretagne-et-pays-de-loire", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Hauts-de-France", service: "Service partenariat et valorisation", regions: ["Hauts-de-France"], perimetre: null, url: "https://www.hauts-de-france.cnrs.fr/fr/delegation-regionale-hauts-de-france", source: "https://www.hauts-de-france.cnrs.fr/fr/delegation-regionale-hauts-de-france", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Rhône Auvergne", service: "Service partenariat et valorisation", regions: ["Auvergne-Rhône-Alpes"], perimetre: "Rhône, Ain, Ardèche, Loire et tous les départements d'Auvergne", url: "https://www.rhone-auvergne.cnrs.fr/fr/delegation-rhone-auvergne", source: "https://www.rhone-auvergne.cnrs.fr/fr/delegation-rhone-auvergne", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Alpes", service: "Service partenariat et valorisation", regions: ["Auvergne-Rhône-Alpes"], perimetre: "Drôme, Isère, Savoie et Haute-Savoie", url: "https://www.alpes.cnrs.fr/fr/innovation", source: "https://www.alpes.cnrs.fr/fr/la-delegation", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Provence et Corse", service: "Service partenariat et valorisation", regions: ["Provence-Alpes-Côte d'Azur", "Corse"], perimetre: "Alpes-de-Haute-Provence, Bouches-du-Rhône, Hautes-Alpes, Vaucluse, et la Corse", url: "https://www.provence-corse.cnrs.fr/fr/delegation-provence-et-corse", source: "https://www.provence-corse.cnrs.fr/fr/delegation-provence-et-corse", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Côte d'Azur", service: "Service partenariat et valorisation", regions: ["Provence-Alpes-Côte d'Azur"], perimetre: "Alpes-Maritimes et Var", url: "https://www.cote-azur.cnrs.fr/fr/la-delegation", source: "https://www.cote-azur.cnrs.fr/fr/la-delegation", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Occitanie Est", service: "Service partenariat et valorisation", regions: ["Occitanie"], perimetre: "Gard, Hérault et Pyrénées-Orientales", url: "https://www.occitanie-est.cnrs.fr/fr/la-delegation", source: "https://www.occitanie-est.cnrs.fr/fr/la-delegation", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Occitanie Ouest", service: "Service partenariat et valorisation", regions: ["Occitanie"], perimetre: "Ariège, Aveyron, Haute-Garonne, Gers, Hautes-Pyrénées, Lot, Tarn, Tarn-et-Garonne", url: "https://www.occitanie-ouest.cnrs.fr/fr/la-delegation", source: "https://www.occitanie-ouest.cnrs.fr/fr/la-delegation", consulte_le: "2026-10-19" }
+  - { organisme: CNRS, nom: "CNRS Aquitaine", service: "Service partenariat et valorisation", regions: ["Nouvelle-Aquitaine"], perimetre: null, url: "https://www.aquitaine.cnrs.fr/fr/linnovation-au-cnrs-en-aquitaine", source: "https://www.aquitaine.cnrs.fr/fr/le-cnrs-en-aquitaine", consulte_le: "2026-10-19" }
+  # Inserm — liste : https://www.inserm.fr/delegation/
+  - { organisme: Inserm, nom: "Inserm Grand Ouest", service: null, regions: ["Pays de la Loire", "Bretagne", "Centre-Val de Loire"], perimetre: "Nantes, Angers, Rennes, Brest, Tours et Orléans", url: "https://www.inserm.fr/delegation/grand-ouest/", source: "https://www.inserm.fr/delegation/grand-ouest/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Est", service: null, regions: ["Grand Est", "Bourgogne-Franche-Comté"], perimetre: "Besançon, Dijon, Nancy, Reims et Strasbourg", url: "https://www.inserm.fr/delegation/est/", source: "https://www.inserm.fr/delegation/est/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Nord-Ouest", service: null, regions: ["Hauts-de-France", "Normandie"], perimetre: "Amiens, Lille, Caen et Rouen", url: "https://www.inserm.fr/delegation/nord-ouest/", source: "https://www.inserm.fr/delegation/nord-ouest/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm PACA et Corse", service: null, regions: ["Provence-Alpes-Côte d'Azur", "Corse"], perimetre: null, url: "https://www.inserm.fr/delegation/paca-et-corse/", source: "https://www.inserm.fr/delegation/paca-et-corse/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Occitanie Pyrénées", service: null, regions: ["Occitanie"], perimetre: "Toulouse", url: "https://www.inserm.fr/delegation/occitanie-pyrenees/", source: "https://www.inserm.fr/delegation/occitanie-pyrenees/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Occitanie Méditerranée", service: null, regions: ["Occitanie", "La Réunion"], perimetre: "Surtout Montpellier ; aussi Nîmes et La Réunion", url: "https://www.inserm.fr/delegation/occitanie-mediterranee/", source: "https://www.inserm.fr/delegation/occitanie-mediterranee/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Auvergne-Rhône-Alpes", service: null, regions: ["Auvergne-Rhône-Alpes"], perimetre: "Lyon, Saint-Étienne, Clermont-Ferrand et Grenoble", url: "https://www.inserm.fr/delegation/auvergne-rhone-alpes/", source: "https://www.inserm.fr/delegation/auvergne-rhone-alpes/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Nouvelle-Aquitaine", service: null, regions: ["Nouvelle-Aquitaine"], perimetre: "Bordeaux, Limoges et Poitiers", url: "https://www.inserm.fr/delegation/nouvelle-aquitaine/", source: "https://www.inserm.fr/delegation/nouvelle-aquitaine/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Paris Île-de-France Centre Est", service: null, regions: ["Île-de-France"], perimetre: "Paris (centre et est) et Val-de-Marne", url: "https://www.inserm.fr/delegation/idf-est/", source: "https://www.inserm.fr/delegation/idf-est/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Paris Centre et Nord", service: null, regions: ["Île-de-France"], perimetre: "Paris et sa proche périphérie", url: "https://www.inserm.fr/delegation/idf-nord/", source: "https://www.inserm.fr/delegation/idf-nord/", consulte_le: "2026-10-19" }
+  - { organisme: Inserm, nom: "Inserm Paris Île-de-France Sud", service: null, regions: ["Île-de-France"], perimetre: "Ouest et sud de l'Île-de-France", url: "https://www.inserm.fr/delegation/idf-sud/", source: "https://www.inserm.fr/delegation/idf-sud/", consulte_le: "2026-10-19" }
+  # INRAE — liste : https://www.inrae.fr/centres
+  - { organisme: INRAE, nom: "INRAE Antilles-Guyane", service: null, regions: ["Guadeloupe", "Guyane"], perimetre: "Guadeloupe et Guyane", url: "https://www.inrae.fr/centres/antilles-guyane", source: "https://www.inrae.fr/centres/antilles-guyane", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Bourgogne-Franche-Comté", service: null, regions: ["Bourgogne-Franche-Comté"], perimetre: null, url: "https://www.inrae.fr/centres/bourgogne-franche-comte/partenariats-bourgogne-franche-comte", source: "https://www.inrae.fr/centres/bourgogne-franche-comte", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Bretagne-Normandie", service: null, regions: ["Bretagne", "Normandie"], perimetre: null, url: "https://www.inrae.fr/centres/bretagne-normandie/partenaires-du-centre-bretagne-normandie", source: "https://www.inrae.fr/centres", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Clermont-Auvergne-Rhône-Alpes", service: null, regions: ["Auvergne-Rhône-Alpes"], perimetre: "L'Auvergne, du Bourbonnais à Aurillac", url: "https://www.inrae.fr/centres/clermont-auvergne-rhone-alpes/partenariat-valorisation-scientifique-du-centre-clermont-auvergne-rhone-alpes", source: "https://www.inrae.fr/centres/clermont-auvergne-rhone-alpes", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Lyon-Grenoble Auvergne-Rhône-Alpes", service: null, regions: ["Auvergne-Rhône-Alpes"], perimetre: "Métropoles de Lyon et de Grenoble, et Haute-Savoie", url: "https://www.inrae.fr/centres/lyon-grenoble-auvergne-rhone-alpes/partenariats-valorisation-scientifique-du-centre-lyon-grenoble-auvergne-rhone-alpes", source: "https://www.inrae.fr/centres/lyon-grenoble-auvergne-rhone-alpes", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Corse", service: null, regions: ["Corse"], perimetre: "San Giuliano et Corte", url: "https://www.inrae.fr/centres/corse/partenaires-du-centre-corse", source: "https://www.inrae.fr/centres/corse", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Grand Est - Colmar", service: null, regions: ["Grand Est"], perimetre: "Colmar", url: "https://www.inrae.fr/centres/grand-est-colmar/partenariats-du-centre-grand-est-colmar", source: "https://www.inrae.fr/centres", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Grand Est - Nancy", service: null, regions: ["Grand Est"], perimetre: null, url: "https://www.inrae.fr/centres/grand-est-nancy/partenariats-du-centre-grand-est-nancy", source: "https://www.inrae.fr/centres/grand-est-nancy", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Hauts-de-France", service: null, regions: ["Hauts-de-France"], perimetre: null, url: "https://www.inrae.fr/centres/hauts-de-france/nos-partenariats-hauts-france", source: "https://www.inrae.fr/centres/hauts-de-france", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Île-de-France - Jouy-en-Josas - Antony", service: null, regions: ["Île-de-France"], perimetre: "Jouy-en-Josas et Antony", url: "https://www.inrae.fr/centres/ile-france-jouy-josas-antony", source: "https://www.inrae.fr/centres", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Île-de-France - Versailles-Saclay", service: null, regions: ["Île-de-France"], perimetre: "Surtout Versailles et Palaiseau", url: "https://www.inrae.fr/centres/ile-france-versailles-saclay", source: "https://www.inrae.fr/centres", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Nouvelle-Aquitaine Bordeaux", service: null, regions: ["Nouvelle-Aquitaine"], perimetre: "Gironde, Landes, Pyrénées-Atlantiques, Lot-et-Garonne", url: "https://www.inrae.fr/centres/nouvelle-aquitaine-bordeaux/partenariats-du-centre-inrae-nouvelle-aquitaine-bordeaux", source: "https://www.inrae.fr/centres/nouvelle-aquitaine-bordeaux", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Nouvelle-Aquitaine Poitiers", service: null, regions: ["Nouvelle-Aquitaine"], perimetre: "Poitou et Charentes", url: "https://www.inrae.fr/centres/nouvelle-aquitaine-poitiers/partenariats-du-centre-nouvelle-aquitaine-poitiers", source: "https://www.inrae.fr/centres/nouvelle-aquitaine-poitiers", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Occitanie-Montpellier", service: null, regions: ["Occitanie"], perimetre: "Montpellier", url: "https://www.inrae.fr/centres/occitanie-montpellier", source: "https://www.inrae.fr/centres", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Occitanie-Toulouse", service: null, regions: ["Occitanie"], perimetre: "Toulouse", url: "https://www.inrae.fr/centres/occitanie-toulouse/partenaires-du-centre-inrae-occitanie-toulouse", source: "https://www.inrae.fr/centres/occitanie-toulouse", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Pays de la Loire", service: null, regions: ["Pays de la Loire"], perimetre: "Angers-Beaucouzé et Nantes", url: "https://www.inrae.fr/centres/pays-loire", source: "https://www.inrae.fr/centres/pays-loire", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Provence-Alpes-Côte d'Azur", service: null, regions: ["Provence-Alpes-Côte d'Azur"], perimetre: null, url: "https://www.inrae.fr/centres/provence-alpes-cote-dazur/partenariats-du-centre-provence-alpes-cote-dazur", source: "https://www.inrae.fr/centres/provence-alpes-cote-dazur", consulte_le: "2026-10-19" }
+  - { organisme: INRAE, nom: "INRAE Val de Loire", service: null, regions: ["Centre-Val de Loire"], perimetre: "Orléans, Tours, Nogent-sur-Vernisson et Bourges", url: "https://www.inrae.fr/centres/val-de-loire/partenariats-du-centre-val-loire", source: "https://www.inrae.fr/centres/val-de-loire/partenariats-du-centre-val-loire", consulte_le: "2026-10-19" }
+  # CEA — pages « CEA Tech en région »
+  - { organisme: CEA, nom: "CEA Tech en Pays de la Loire", service: null, regions: ["Pays de la Loire"], perimetre: "Nantes-Bouguenais", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-pays-de-la-loire.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-pays-de-la-loire.aspx", consulte_le: "2026-10-19" }
+  - { organisme: CEA, nom: "CEA Tech en Bretagne", service: null, regions: ["Bretagne"], perimetre: "Quimper", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-bretagne.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-bretagne.aspx", consulte_le: "2026-10-19" }
+  - { organisme: CEA, nom: "CEA Tech en Grand Est", service: null, regions: ["Grand Est"], perimetre: "Metz", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-grand-est.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-grand-est.aspx", consulte_le: "2026-10-19" }
+  - { organisme: CEA, nom: "CEA Tech en Hauts-de-France", service: null, regions: ["Hauts-de-France"], perimetre: "Lille", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-hauts-de-france.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-hauts-de-france.aspx", consulte_le: "2026-10-19" }
+  - { organisme: CEA, nom: "CEA Tech en Nouvelle-Aquitaine", service: null, regions: ["Nouvelle-Aquitaine"], perimetre: "Pessac", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-nouvelle-aquitaine.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-nouvelle-aquitaine.aspx", consulte_le: "2026-10-19" }
+  - { organisme: CEA, nom: "CEA Tech en Occitanie Pyrénées-Méditerranée", service: null, regions: ["Occitanie"], perimetre: "Labège et Montpellier", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-occitanie-pyrenees-mediterranee.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-occitanie-pyrenees-mediterranee.aspx", consulte_le: "2026-10-19" }
+  - { organisme: CEA, nom: "CEA Tech en Région Sud", service: null, regions: ["Provence-Alpes-Côte d'Azur"], perimetre: "Cadarache, et une antenne à Nice", url: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-provence-alpes-cote-azur.aspx", source: "https://www.cea.fr/cea-tech/Pages/en-regions/prtt-provence-alpes-cote-azur.aspx", consulte_le: "2026-10-19" }
+  # IRD — liste : https://www.ird.fr/index.php/lird-en-outre-mer
+  - { organisme: IRD, nom: "IRD La Réunion", service: null, regions: ["La Réunion", "Mayotte"], perimetre: "La Réunion, avec des extensions à Mayotte", url: "https://www.ird.fr/la-reunion", source: "https://www.ird.fr/index.php/lird-en-outre-mer", consulte_le: "2026-10-19" }
+  - { organisme: IRD, nom: "IRD Guyane", service: null, regions: ["Guyane"], perimetre: null, url: "https://www.ird.fr/guyane", source: "https://www.ird.fr/index.php/lird-en-outre-mer", consulte_le: "2026-10-19" }
+  # Cirad — liste : https://www.cirad.fr/dans-le-monde/nos-directions-regionales
+  - { organisme: Cirad, nom: "Cirad Réunion, Mayotte et océan Indien", service: null, regions: ["La Réunion", "Mayotte"], perimetre: null, url: "https://www.cirad.fr/dans-le-monde/nos-directions-regionales/reunion-mayotte-et-ocean-indien/", source: "https://www.cirad.fr/dans-le-monde/nos-directions-regionales/reunion-mayotte-et-ocean-indien/", consulte_le: "2026-10-19" }
+  - { organisme: Cirad, nom: "Cirad Antilles, Guyane et zone caraïbe", service: null, regions: ["Guadeloupe", "Martinique", "Guyane"], perimetre: null, url: "https://www.cirad.fr/dans-le-monde/nos-directions-regionales/antilles-guyane-et-zone-caraibe", source: "https://www.cirad.fr/dans-le-monde/nos-directions-regionales/antilles-guyane-et-zone-caraibe", consulte_le: "2026-10-19" }
+
+questions:
+  - cle: statut
+    legende: "Vous êtes"
+    options:
+      - { cle: chercheur, libelle: "Chercheur ou chercheuse (enseignement-recherche, postdoc compris)" }
+      - { cle: doctorant, libelle: "Doctorant ou doctorante" }
+      - { cle: clinicien, libelle: "Clinicien ou clinicienne" }
+      - { cle: autre, libelle: "Ingénieur ou ingénieure, technicien ou technicienne, ou autre" }
+  - cle: etablissement
+    legende: "Votre laboratoire dépend surtout"
+    options:
+      - { cle: universite, libelle: "D'une université ou d'une école" }
+      - { cle: organisme, libelle: "D'un organisme national de recherche", aide: "CNRS, Inserm, INRAE, CEA, Inria…" }
+      - { cle: hopital, libelle: "D'un hôpital ou d'un CHU" }
+      - { cle: autre, libelle: "D'un autre établissement, ou je ne sais pas" }
+  - cle: besoin
+    legende: "Ce que vous cherchez"
+    options:
+      - { cle: etude, libelle: "Faire réaliser une étude ou des essais" }
+      - { cle: codev, libelle: "Développer quelque chose avec une équipe de recherche" }
+      - { cle: equipement, libelle: "Accéder à un équipement ou à une expertise" }
+      - { cle: partenariat, libelle: "Construire un partenariat dans la durée" }
+  - cle: quoi
+    legende: "Vous cherchez"
+    options:
+      - { cle: licence, libelle: "Une technologie à exploiter" }
+      - { cle: partenaire, libelle: "Une équipe pour un projet de recherche" }
+      - { cle: experts, libelle: "Des experts sur un sujet" }
+  # Une fiche (institut Carnot, pôle de compétitivité) est rangée dans un
+  # secteur quand un de ses `domaines` s'écrit EXACTEMENT comme un libellé de
+  # `domaines` ci-dessous (sans tenir compte des majuscules). `mots_cles` :
+  # des mots ENTIERS, jamais une partie de mot. Les catégories numérotées
+  # (« 8. Industrie / … ») sont ignorées. `types` : un type rangé d'office
+  # (un ITE est un institut pour la transition énergétique). `fiches` : une
+  # surcharge par fiche, justifiée par la fiche elle-même.
+  # Volontairement rangés dans aucun secteur : « Sécurité-Sûreté », « Industrie
+  # de la sécurité », « Industriels de la mer », « Économie circulaire »,
+  # « Défense », « Finance », « Ingénierie », « Filière équine »… : trop larges
+  # ou sans secteur évident ; ces fiches restent montrées quand le visiteur
+  # choisit « Plusieurs secteurs, ou un autre ».
+  - cle: secteur
+    legende: "Votre secteur"
+    options:
+      - cle: sante
+        libelle: "Santé et biotechnologies"
+        domaines: ["Santé", "Médicaments", "Technologies pour la santé"]
+      - cle: numerique
+        libelle: "Numérique et électronique"
+        domaines: ["Numérique", "Électronique", "Électronique-Hyperfréquences", "Industrie électronique Infrastructures numériques", "Outils logiciels", "Usages numériques et média / Services", "Photonique-Laser", "Systèmes embarqués"]
+      - cle: energie
+        libelle: "Énergie et environnement"
+        domaines: ["Énergie", "Systèmes énergétiques", "Environnement", "Environnement : protection et surveillance, risques naturels et climatiques, dépollution", "Eau", "Décarbonation", "Nucléaire", "Nucléaire civil", "Transformation et valorisation déchets", "Géoressources"]
+        types: [ite]
+        # Team² : « Pôle de compétitivité de l'innovation pour l'économie
+        # circulaire (recyclage, réemploi) » (champ `mission` de sa fiche).
+        fiches: [pole-team2]
+      - cle: materiaux
+        libelle: "Matériaux, chimie et procédés"
+        domaines: ["Chimie", "Chimie et matériaux", "Matériaux", "Manufacturing", "Industrie du Futur", "Procédés et technologies", "Performance de production", "Céramiques", "Textile", "Emballage", "Bois", "Cosmétique", "Parfumerie Cosmétique"]
+        # Polymeris : « Pôle de compétitivité des caoutchoucs, plastiques et
+        # composites » (champ `mission` de sa fiche, d'après la fiche DGE et
+        # son site) ; ses domaines DGE ne nomment que ses marchés.
+        fiches: [pole-polymeris]
+      - cle: transports
+        libelle: "Transports, aéronautique et espace"
+        domaines: ["Aéronautique", "Aéronautique Spatial", "Espace", "Automobile et mobilité", "Mobilité et transports", "Ferroviaire", "Naval", "Drones"]
+      - cle: agri
+        libelle: "Agriculture et alimentation"
+        domaines: ["Agriculture", "Agriculture Élevage Aquaculture", "Agro-ressources", "Agroalimentaire", "Alimentation", "Aquaculture", "Pêche", "Bioéconomie"]
+      - cle: autre
+        libelle: "Plusieurs secteurs, ou un autre"
+  - cle: region
+    legende: "Votre région"
+    source: region
+  - cle: stade
+    legende: "Votre projet en est à"
+    source: stade
+  - cle: famille
+    legende: "Ce qui vous attire"
+    source: famille_metier
+
+situations:
+  # ------------------------------------------------------------------ A
+  - cle: invention
+    choix: "J'ai un résultat de recherche ou une invention"
+    resume: "Un résultat, un prototype ou un logiciel qui pourrait servir hors du laboratoire : vers quel service vous tourner en premier."
+    questions: [statut, etablissement, region]
+    defaut: { statut: chercheur, etablissement: universite }
+    recherche: "SATT"
+    chercher_etablissement: true
+    # « Votre première action » : des étapes concrètes. {premier:type} et
+    # {tous:type} nomment les structures de la région montrées plus bas ;
+    # une étape dont la structure manque n'est pas montrée.
+    action:
+      - { si: { statut: doctorant }, texte: "Parlez-en d'abord à votre direction de thèse : elle peut vous présenter au service qui gère les inventions." }
+      - { si: { etablissement: universite }, texte: "Écrivez au service de valorisation de votre université ou de votre école, avant toute publication, présentation ou mise en ligne. Son nom varie (valorisation, innovation, partenariats) : la recherche « Où trouver le contact » trouve sa page sur le site de votre établissement." }
+      - { si: { etablissement: organisme }, texte: "Écrivez au service de transfert de l'organisme dont dépend votre laboratoire, avant toute publication, présentation ou mise en ligne. Au CNRS, le premier contact est le service partenariat et valorisation de votre délégation régionale." }
+      - { si: { etablissement: organisme }, texte: "Les relais régionaux des organismes {en_region} : {tous:delegation}. Écrivez à celui de votre organisme : son lien, plus bas, mène à sa page officielle." }
+      - { si: { etablissement: hopital }, texte: "Écrivez à la direction de la recherche et de l'innovation de votre hôpital (la DRCI dans les CHU), avant toute publication ou présentation." }
+      - { si: { etablissement: autre }, texte: "Demandez à la direction de votre laboratoire quel service gère les inventions, puis écrivez-lui avant toute publication, présentation ou mise en ligne." }
+      - { si: { statut: clinicien }, texte: "Dans ce premier message, dites si vous travaillez aussi dans un laboratoire universitaire : les deux établissements peuvent être concernés." }
+      - { si: { etablissement: [universite, organisme, autre] }, texte: "Ensuite, une SATT peut faire mûrir et transférer l'invention. Celles qui couvrent votre région : {tous:satt}. Demandez au service laquelle travaille avec votre établissement." }
+      - { si: { etablissement: universite }, texte: "Un pôle universitaire d'innovation réunit les acteurs de l'innovation d'un site ; ceux de votre région : {tous:pui}. Si votre université fait partie de l'un d'eux, il peut aussi vous orienter." }
+      - "Joignez à votre message la description du résultat et la liste des personnes qui y ont contribué (voir « Avant de le contacter »)."
+      - "Avant de breveter, regardez ce qui existe déjà : tapez quelques mots-clés dans Espacenet (lien plus bas) et notez les brevets proches. Le service vous dira ce qu'ils changent pour votre [[état de la technique|État de la technique]]."
+    message:
+      - si: { etablissement: universite }
+        a: "Le service de valorisation (ou de l'innovation, des partenariats) de [nom de votre université ou école]"
+        objet: "Résultat de recherche à examiner avant publication : [titre court]"
+        lignes: &lignes-invention
+          - "Bonjour,"
+          - { si: { statut: [chercheur, autre] }, texte: "Je suis [fonction] au laboratoire [nom et sigle du laboratoire]." }
+          - { si: { statut: doctorant }, texte: "Je suis doctorant ou doctorante au laboratoire [nom et sigle du laboratoire]. Ma direction de thèse ([nom]) est informée de cette démarche." }
+          - { si: { statut: clinicien }, texte: "Je suis [fonction] dans le service [nom du service] de [nom de l'hôpital], et je travaille aussi au laboratoire [nom du laboratoire, s'il y en a un]." }
+          - { si: { etablissement: organisme }, texte: "Mon laboratoire est une unité [sigle, par exemple UMR 1234] rattachée à [établissements]." }
+          - "Nos travaux ont abouti à un résultat qui pourrait servir hors du laboratoire : [ce qu'il fait, en deux lignes]."
+          - "Il n'a pas encore été publié, présenté ni mis en ligne. [Sinon : indiquez quand et où.]"
+          - "Ont contribué : [noms et établissements]. Le projet est lié à [financement ou contrat, s'il y en a]."
+          - "Pourriez-vous me dire comment vous le signaler, et si une protection est à étudier ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+      - si: { etablissement: organisme }
+        a: "Le service de transfert de [organisme] (au CNRS : le service partenariat et valorisation de votre délégation régionale)"
+        objet: "Résultat de recherche à examiner avant publication : [titre court]"
+        lignes: *lignes-invention
+      - si: { etablissement: hopital }
+        a: "La direction de la recherche et de l'innovation (DRCI) de [nom de l'hôpital]"
+        objet: "Résultat de recherche à examiner avant publication : [titre court]"
+        lignes: *lignes-invention
+      - si: { etablissement: autre }
+        a: "Le service de la recherche ou des partenariats de [nom de votre établissement]"
+        objet: "Résultat de recherche à examiner avant publication : [titre court]"
+        lignes: *lignes-invention
+    interlocuteur:
+      - { si: { etablissement: universite }, texte: "Le service de valorisation de votre université ou de votre école" }
+      - { si: { etablissement: organisme }, texte: "Le service ou la filiale de transfert de l'organisme dont dépend votre laboratoire" }
+      - { si: { etablissement: hopital }, texte: "La direction de la recherche et de l'innovation de votre hôpital" }
+      - { si: { etablissement: autre }, texte: "Le service de la recherche ou des partenariats de votre établissement" }
+    precision:
+      - { si: { etablissement: universite }, texte: "Son nom change d'un établissement à l'autre : direction de la valorisation, de l'innovation, des partenariats ou de la recherche. Selon les sites, ce rôle est partagé avec une [[SATT]]." }
+      - { si: { etablissement: organisme }, texte: "Si votre laboratoire est une [[unité mixte|Unité mixte de recherche (UMR)]], il dépend de plusieurs établissements à la fois : les établissements désignent un seul gestionnaire pour les résultats qu'ils possèdent ensemble (le [[mandataire unique|Mandataire unique]])." }
+      - { si: { etablissement: hopital }, texte: "Dans les CHU, elle est souvent appelée DRCI : délégation ou direction de la recherche clinique et de l'innovation." }
+      - { si: { etablissement: autre }, texte: "Si vous ne savez pas lequel, demandez à la direction de votre laboratoire : elle le connaît souvent." }
+    pourquoi:
+      # CPI R611-12 (inventions des agents publics), L113-9 (logiciels des salariés et agents).
+      - "La loi fixe à qui appartiennent les inventions et les logiciels des salariés et des agents publics : le plus souvent, à l'employeur. Le [[service de valorisation|Service de valorisation]] de votre établissement vous dira comment ces règles s'appliquent à vous, et quelle suite donner."
+      - { si: { statut: doctorant }, texte: "En thèse, parlez-en aussi à votre direction de thèse : elle peut vous présenter à ce service." }
+      - { si: { statut: clinicien }, texte: "Si vous travaillez à la fois à l'hôpital et dans un laboratoire universitaire, dites-le dès le premier échange : les deux établissements peuvent être concernés." }
+    rappel:
+      # CPI R611-14, L611-7 (signalement à l'employeur), L611-11 et L611-13 (nouveauté) ; INPI, inpi.fr/node/166.
+      - "Si votre résultat pourrait être protégé, parlez-en à ce service avant de le publier, de le présenter ou de mettre du code en ligne. Si vous êtes salarié ou agent public, la loi vous demande de signaler toute invention à votre employeur : ce service vous dira comment, avec une [[déclaration d'invention|Déclaration d'invention]]. Une invention publiée, présentée ou mise en ligne avant le dépôt d'une demande de brevet n'est plus nouvelle, même si c'est vous qui l'avez rendue publique : elle ne peut plus être brevetée."
+    peut_faire:
+      - "Vous aider à remplir une [[déclaration d'invention|Déclaration d'invention]]."
+      - "Étudier avec vous si le résultat peut être protégé, et comment : [[brevet|Brevet]], logiciel, [[savoir-faire|Savoir-faire (Know-how)]]."
+      - "Chercher une entreprise intéressée, ou vous orienter vers la [[SATT]] ou l'[[incubateur|Incubation]] de votre site."
+      - "Monter un projet de [[maturation|Maturation]] quand la technologie n'est pas encore prête."
+    avant:
+      - "Décrivez en quelques lignes ce que fait votre résultat et à quoi il pourrait servir."
+      - "Listez les personnes qui y ont contribué, avec leur établissement."
+      - "Rassemblez les contrats liés au projet : financement, collaboration, accord de confidentialité."
+      - "Notez ce que vous avez déjà publié, présenté ou mis en ligne sur le sujet (article, poster, code), avec les dates."
+      - { si: { statut: doctorant }, texte: "Prévenez votre direction de thèse de la démarche." }
+    groupes:
+      - titre: "Les hôpitaux et groupements de recherche clinique de votre région"
+        si: { etablissement: hopital }
+        intro: "Le lien mène, quand elle existe, à la page recherche et innovation de chaque hôpital ou groupement."
+        types: [chu]
+        filtres: [region]
+        lien: page_utile
+        mention: ville
+        liste: structures-hospitalieres
+        vide: "Le site ne recense pas d'hôpital ni de groupement de recherche clinique pour cette région."
+      - titre: "Les structures de transfert des organismes nationaux"
+        si: { etablissement: organisme }
+        intro: "Le service national de chaque organisme : il couvre toute la France, quelle que soit la ville de son siège. Dans certains organismes, le premier contact est le relais régional (liste ci-dessus) : au CNRS, le service partenariat et valorisation de votre délégation."
+        types: [onr]
+        filtres: []
+        lien: site_web
+        liste: filiales-et-services-nationaux
+        vide: "Aucune structure recensée."
+      - titre: "La SATT de votre région"
+        intro: "Créées par les universités et organismes d'un territoire pour détecter, protéger, faire mûrir et transférer leurs inventions."
+        types: [satt]
+        filtres: [region]
+        lien: site_web
+        mention: perimetre
+        liste: satt
+        vide: "Le site ne recense pas de SATT pour cette région."
+      - titre: "Le pôle universitaire d'innovation de votre région"
+        intro: "Un [[PUI|PUI (Pôle universitaire d’innovation)]] réunit les acteurs de l'innovation d'un site universitaire. Si votre établissement en fait partie, il peut vous orienter."
+        types: [pui]
+        filtres: [region]
+        lien: site_web
+        mention: chef_de_file
+        liste: pui
+        vide: "Le site ne recense pas de PUI pour cette région."
+      - titre: "Les filiales de valorisation d'établissements de votre région"
+        si: { etablissement: universite }
+        intro: "Certaines universités et écoles confient leurs contrats et leur valorisation à une filiale. Regardez à quel établissement chacune est rattachée."
+        types: [filiale-valorisation]
+        filtres: [region]
+        lien: site_web
+        mention: rattachement
+        liste: filiales-de-valorisation
+        vide: "Le site ne recense pas de filiale de valorisation pour cette région."
+    groupe_delegations:
+      titre: "Les délégations et centres régionaux des organismes, dans votre région"
+      si: { etablissement: organisme }
+      intro: "Le relais régional de chaque organisme. Au CNRS, chaque délégation a un service partenariat et valorisation. Le périmètre indiqué est celui qu'écrit la page officielle."
+      vide: "Le site ne recense pas de délégation ni de centre régional d'organisme pour cette région."
+    ou_trouver:
+      - organisation: organisme-reseau-curie
+        champ: site_web
+        texte: "Le Réseau C.U.R.I.E., l'association des professionnels de la valorisation de la recherche publique."
+      - organisation: organisme-reseau-satt
+        champ: page_utile
+        texte: "Le site du Réseau SATT, qui présente les 13 SATT."
+      - ressource: espacenet
+        texte: "Espacenet : les brevets publiés dans le monde, pour voir ce qui existe déjà avant de breveter."
+      - organisation: acteur-public-ie-inpi-veille
+        champ: page_utile
+        texte: "L'INPI : recherches de brevets proches d'une invention et veille sur les nouveautés, faites pour vous."
+    autres_pistes:
+      - liste: incubateurs-de-la-recherche-publique
+        texte: "Si vous pensez créer une entreprise : les incubateurs de la recherche publique."
+      - liste: pepite
+        si: { statut: doctorant }
+        texte: "Les Pépite accompagnent les étudiants qui créent leur entreprise."
+      - page: /financement/programmes-des-organismes
+        si: { etablissement: organisme }
+        texte: "Les programmes de votre organisme pour ses chercheurs (CNRS, Inserm, INRAE, Inria, CEA) : prématuration, maturation, logiciels libres, création de start-up."
+    depend:
+      - "Votre employeur et l'établissement qui héberge votre laboratoire : ce ne sont pas toujours les mêmes, et chacun peut avoir son mot à dire."
+      - "Les contrats déjà signés autour du projet (financement, partenariat avec une entreprise) peuvent prévoir qui exploite les résultats."
+      # CPI L611-7 et L611-7-1 (inventions de mission ; personnes accueillies sans contrat de travail).
+      - { si: { statut: doctorant }, texte: "En thèse, tout dépend de votre contrat. Avec un contrat doctoral ou une [[CIFRE]], vous êtes salarié : vos inventions de mission reviennent à votre employeur. Sans contrat de travail, si un organisme de recherche vous accueille par une convention, des règles proches s'appliquent : ses droits passent avant les vôtres." }
+      # INPI ; CPI L611-10 (logiciel « en tant que tel » exclu du brevet), L113-9.
+      - "En principe, un logiciel est protégé par le droit d'auteur, pas par un brevet (voir [[Logiciel et dépôt APP]]) ; il ne peut être breveté que s'il apporte une contribution technique. Les droits sur un logiciel écrit dans le cadre de votre travail reviennent à votre employeur : c'est lui qui décide de sa diffusion, y compris sous licence libre."
+
+  # ------------------------------------------------------------------ A2
+  # Lot C (2026-10-28) : la recherche d'antériorité, avant de breveter.
+  - cle: anteriorite
+    choix: "Avant de breveter, je vérifie ce qui existe déjà"
+    resume: "Un résultat que vous pensez protéger : comment chercher les brevets proches, et à qui montrer ce que vous trouvez."
+    questions: [statut, etablissement]
+    defaut: { statut: chercheur, etablissement: universite }
+    recherche: "antériorité"
+    action:
+      - "Tapez quelques mots-clés, en français et en anglais, dans Espacenet (lien plus bas). Notez les brevets les plus proches de votre résultat et leur date."
+      - "Refaites la recherche dans Google Patents : une case permet d'y ajouter les articles scientifiques proches."
+      - "Pour les brevets français et leur statut juridique, vérifiez dans DATA INPI."
+      - { si: { statut: doctorant }, texte: "Montrez ces résultats à votre direction de thèse : elle peut vous présenter au service qui gère les inventions." }
+      - { si: { etablissement: universite }, texte: "Envoyez la liste des brevets trouvés au service de valorisation de votre université ou de votre école : il vous dira ce qu'ils changent pour votre [[état de la technique|État de la technique]]." }
+      - { si: { etablissement: organisme }, texte: "Envoyez la liste des brevets trouvés au service de transfert de l'organisme dont dépend votre laboratoire : il vous dira ce qu'ils changent pour votre [[état de la technique|État de la technique]]." }
+      - { si: { etablissement: hopital }, texte: "Envoyez la liste des brevets trouvés à la direction de la recherche et de l'innovation de votre hôpital (la DRCI dans les CHU)." }
+      - { si: { etablissement: autre }, texte: "Demandez à la direction de votre laboratoire quel service gère les inventions, puis envoyez-lui la liste des brevets trouvés." }
+      - "Pour une recherche plus complète, l'INPI cherche pour vous les brevets proches d'une invention (lien plus bas)."
+    message:
+      - a: "Le service qui gère les inventions de votre établissement (valorisation, transfert ou DRCI)"
+        objet: "Brevets proches d'un résultat avant publication : [titre court]"
+        lignes:
+          - "Bonjour,"
+          - "Je suis [fonction] au laboratoire [nom et sigle du laboratoire]."
+          - "Avant de publier un résultat, j'ai cherché les brevets proches dans Espacenet et Google Patents. Voici les plus proches : [références et dates]."
+          - "Le résultat, en deux lignes : [ce qu'il fait]. Il n'a pas encore été publié, présenté ni mis en ligne."
+          - "Pourriez-vous me dire ce que ces brevets changent, et si une protection est à étudier ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+    interlocuteur:
+      - { si: { etablissement: universite }, texte: "Le service de valorisation de votre université ou de votre école" }
+      - { si: { etablissement: organisme }, texte: "Le service ou la filiale de transfert de l'organisme dont dépend votre laboratoire" }
+      - { si: { etablissement: hopital }, texte: "La direction de la recherche et de l'innovation de votre hôpital" }
+      - { si: { etablissement: autre }, texte: "Le service de la recherche ou des partenariats de votre établissement" }
+    precision:
+      - "Votre recherche donne une première idée. C'est le service qui gère les inventions qui dit si elle suffit, ou s'il faut une recherche faite par des spécialistes."
+    pourquoi:
+      # CPI L611-10 et L611-11 : brevetable si nouveau ; tout ce qui a été rendu public avant le dépôt compte.
+      - "Un brevet n'est accordé qu'à une invention nouvelle : tout ce qui a été rendu public avant le dépôt compte, brevets comme articles. Chercher d'abord évite de préparer un dépôt pour une invention qui existe déjà."
+    rappel:
+      # CPI L611-11 (nouveauté) ; INPI.
+      - "Ne publiez, ne présentez et ne mettez rien en ligne avant d'en avoir parlé à ce service : une invention rendue publique avant le dépôt d'une demande de brevet n'est plus nouvelle, même si c'est vous qui l'avez rendue publique."
+    peut_faire:
+      - "Lire avec vous les brevets trouvés et vous dire s'ils remettent en cause votre résultat."
+      - "Faire faire, si besoin, une recherche plus complète par des spécialistes."
+      - "Étudier ensuite si le résultat peut être protégé, et comment."
+    avant:
+      - "Décrivez votre résultat en trois lignes, avec les mots qu'emploierait un industriel."
+      - "Listez 5 à 10 mots-clés, en français et en anglais."
+      - "Notez ce que vous avez déjà publié, présenté ou mis en ligne sur le sujet, avec les dates."
+    groupes: []
+    ou_trouver:
+      - ressource: espacenet
+        texte: "Espacenet : la base gratuite de l'Office européen des brevets, pour voir ce qui existe avant de déposer."
+      - ressource: google-patents
+        texte: "Google Patents : le texte intégral des brevets, et les articles scientifiques proches dans la même recherche."
+      - ressource: data-inpi
+        texte: "DATA INPI : les brevets français, en français, avec leur statut juridique."
+      - organisation: acteur-public-ie-inpi-veille
+        champ: page_utile
+        texte: "L'INPI : recherches de brevets proches d'une invention et veille sur les nouveautés, faites pour vous."
+    autres_pistes:
+      - situation: invention
+        texte: "Si votre résultat semble nouveau : le parcours « J'ai un résultat de recherche ou une invention »."
+      - liste: acteurs-et-cabinets
+        texte: "Les cabinets qui font des recherches d'antériorité et des veilles brevets."
+    depend:
+      - "Une recherche faite seul ne remplace pas l'examen de l'office des brevets : c'est lui qui décide, au dépôt, si l'invention est nouvelle."
+
+  # ------------------------------------------------------------------ B
+  - cle: collaborer
+    choix: "Je veux collaborer avec un laboratoire"
+    resume: "Une entreprise ou une structure qui veut travailler avec la recherche publique : étude, développement commun, équipement, partenariat."
+    questions: [besoin, secteur, region]
+    defaut: { besoin: codev, secteur: autre }
+    recherche: "Carnot"
+    chercher_etablissement: true
+    action:
+      - "Si vous connaissez déjà une équipe : écrivez à son ou sa responsable, et demandez le contact du service des partenariats de son établissement. C'est lui qui prépare et signe le contrat."
+      - { si: { besoin: etude }, texte: "Sinon, décrivez l'étude ou les essais voulus en une page (objectif, budget, délai), puis envoyez-la à un CRITT ou centre technique de votre région : {tous:critt}." }
+      - { si: { besoin: etude }, texte: "Si l'étude demande un laboratoire universitaire : certaines filiales de valorisation de votre région gèrent les contrats de leur établissement ({tous:filiale-valorisation})." }
+      - { si: { besoin: equipement }, texte: "Sinon, listez les essais ou les mesures voulus, avec le nombre d'échantillons, puis envoyez la liste à un CRITT ou centre technique de votre région : {tous:critt}." }
+      - { si: { besoin: [codev, partenariat], secteur: [sante, numerique, energie, materiaux, transports, agri] }, texte: "Sinon, repérez une équipe dans un institut Carnot du secteur « {secteur} » {en_region}, par exemple {premier:carnot} : le lien plus bas mène à sa page sur le site du Réseau des Carnot." }
+      - { si: { besoin: [codev, partenariat], secteur: autre }, texte: "Sinon, repérez une équipe dans un institut Carnot {en_region}, par exemple {premier:carnot} : le lien plus bas mène à sa page sur le site du Réseau des Carnot." }
+      - { si: { besoin: [etude, equipement], secteur: [sante, numerique, energie, materiaux, transports, agri] }, texte: "Pour un sujet de recherche plus large, un institut Carnot du secteur « {secteur} » {en_region} est aussi un point de départ : {premier:carnot}." }
+      - { si: { besoin: [codev, partenariat] }, texte: "Pour monter un projet collaboratif de R&D, contactez un pôle de compétitivité de votre région : {tous:pole-competitivite}." }
+      - { si: { besoin: [codev, partenariat] }, texte: "Pour un programme mené avec l'industrie sur un même lieu, contactez l'IRT ou l'ITE de votre région : {tous:irt|ite}." }
+      - { si: { besoin: partenariat }, texte: "Pour une thèse en entreprise, demandez au service des partenariats comment monter une [[CIFRE]]." }
+    message:
+      - si: { besoin: etude }
+        a: "Le service des partenariats de [établissement du laboratoire], ou la structure choisie plus haut"
+        objet: "Demande d'étude ou d'essais : [sujet]"
+        lignes: &lignes-collaborer
+          - "Bonjour,"
+          - { si: { secteur: [sante, numerique, energie, materiaux, transports, agri] }, texte: "Je représente [nom de l'entreprise ou de la structure], qui travaille dans le secteur « {secteur} », {en_region}." }
+          - { si: { secteur: autre }, texte: "Je représente [nom de l'entreprise ou de la structure], basée {en_region}, qui travaille sur [votre activité]." }
+          - { si: { besoin: etude }, texte: "Nous cherchons à faire réaliser [l'étude ou les essais voulus], pour [l'objectif]." }
+          - { si: { besoin: codev }, texte: "Nous voulons développer avec une équipe de recherche [ce que vous voulez développer]. Nous apporterions [vos moyens : équipe, données, financement, terrain d'essai]." }
+          - { si: { besoin: equipement }, texte: "Nous avons besoin de [l'essai, la mesure ou l'équipement], pour [nombre] échantillons." }
+          - { si: { besoin: partenariat }, texte: "Nous souhaitons construire un partenariat de recherche sur [durée] autour de [thème], et nous étudions la possibilité d'une thèse en entreprise (CIFRE)." }
+          - "Budget envisagé : [montant approximatif]. Calendrier : [date de début, durée]."
+          - "Résultat attendu : [rapport, mesures, prototype, licence]."
+          - "Pourriez-vous m'indiquer l'équipe ou la personne à contacter, et les étapes pour établir un contrat ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+      - si: { besoin: codev }
+        a: "Le service des partenariats de [établissement du laboratoire], ou l'institut Carnot choisi plus haut"
+        objet: "Projet de développement commun : [sujet]"
+        lignes: *lignes-collaborer
+      - si: { besoin: equipement }
+        a: "Le CRITT ou le centre technique choisi plus haut, ou le service des partenariats de [établissement du laboratoire]"
+        objet: "Accès à un équipement ou à une expertise : [type d'essai]"
+        lignes: *lignes-collaborer
+      - si: { besoin: partenariat }
+        a: "Le service des partenariats de [établissement du laboratoire], ou l'institut Carnot choisi plus haut"
+        objet: "Partenariat de recherche : [thème]"
+        lignes: *lignes-collaborer
+    interlocuteur:
+      - "Le service des partenariats de l'établissement dont dépend le laboratoire"
+    precision:
+      - "C'est lui qui gère les contrats avec les entreprises (voir [[service de valorisation|Service de valorisation]]). Si vous ne connaissez pas encore d'équipe, les structures ci-dessous peuvent vous orienter."
+    pourquoi:
+      - "Le contrat avec une entreprise est géré par l'établissement du laboratoire, en général par ce service."
+      # Guide du ministère (MESRE), mars 2026.
+      - { si: { besoin: etude }, texte: "Pour un essai, une analyse ou une étude que vous définissez et payez entièrement, c'est en général une [[prestation de recherche|Prestation de recherche]] ; pour une recherche définie à l'avance mais au résultat incertain, l'établissement peut proposer un contrat de développement." }
+      - { si: { besoin: codev }, texte: "Pour développer ensemble, chacun apporte ses moyens : c'est un [[contrat de collaboration de recherche|Contrat de collaboration de recherche]], qui fixe à l'avance qui possède les résultats." }
+      - { si: { besoin: equipement }, texte: "Pour un essai, une mesure ou un équipement, les CRITT et les [[centres techniques industriels|CTI (Centre technique industriel)]] font de l'appui technologique et des essais pour les entreprises." }
+      - { si: { besoin: partenariat }, texte: "Pour travailler dans la durée, les [[instituts Carnot|Institut Carnot]] mènent beaucoup de recherche avec des entreprises, et les [[IRT|IRT (Institut de recherche technologique)]] réunissent industrie et recherche publique sur des programmes cofinancés." }
+    peut_faire:
+      - "Vous mettre en relation avec une équipe qui travaille sur votre sujet."
+      - "Préparer le contrat : objet, budget, calendrier, propriété des résultats, [[confidentialité|Accord de Confidentialité (NDA)]]."
+      - "Vous signaler les aides publiques qui peuvent payer une partie du projet."
+      - { si: { besoin: partenariat }, texte: "Monter avec vous une thèse en entreprise ([[CIFRE]])." }
+    avant:
+      - "Décrivez votre besoin en une page, sans dévoiler ce qui doit rester confidentiel."
+      - "Indiquez le budget et le calendrier envisagés, même approximatifs."
+      - "Dites ce que vous attendez à la fin : un rapport, des mesures, un prototype, une licence."
+      - "Préparez votre position sur la propriété des résultats : elle sera discutée dans le contrat."
+      - { si: { besoin: equipement }, texte: "Listez les essais ou les mesures voulus, avec le nombre d'échantillons." }
+    groupes:
+      - titre: "Les instituts Carnot de votre secteur"
+        titre_sans_secteur: "Les instituts Carnot de votre région"
+        intro: "Des laboratoires publics labellisés pour leur recherche avec les entreprises. Chacun est rangé dans la région de la ville indiquée sur sa fiche ; le lien mène à sa page sur le site du Réseau des Carnot."
+        types: [carnot]
+        filtres: [secteur, region]
+        lien: page_utile
+        mention: domaines
+        liste: instituts-carnot
+        vide: "Le site ne recense pas d'institut Carnot de ce secteur dans cette région."
+        vide_sans_secteur: "Le site ne recense pas d'institut Carnot dans cette région."
+        ailleurs: "Instituts Carnot de ce secteur dans d'autres régions"
+      - titre: "Les CRITT et centres techniques de votre région"
+        si: { besoin: [etude, equipement] }
+        intro: "Les centres régionaux d'innovation et de transfert de technologie (CRITT) et les centres techniques : appui technologique, essais et transfert vers les entreprises, surtout les PME."
+        types: [critt]
+        filtres: [region]
+        lien: site_web
+        mention: ville
+        liste: critt-et-centres-techniques
+        vide: "Le site ne recense pas de CRITT ou de centre technique pour cette région."
+      - titre: "Les filiales de valorisation de votre région"
+        si: { besoin: etude }
+        intro: "Certaines gèrent les contrats de [[recherche contractuelle|Recherche Contractuelle & Partenariale]] de leur établissement."
+        types: [filiale-valorisation]
+        filtres: [region]
+        lien: site_web
+        mention: rattachement
+        liste: filiales-de-valorisation
+        vide: "Le site ne recense pas de filiale de valorisation pour cette région."
+      - titre: "Les IRT et ITE de votre région"
+        si: { besoin: [codev, partenariat] }
+        intro: "Des instituts où industrie et recherche publique travaillent sur un même lieu : les [[IRT|IRT (Institut de recherche technologique)]] et les [[ITE|ITE (Institut pour la transition énergétique)]]."
+        types: [irt, ite]
+        filtres: [region]
+        lien: site_web
+        mention: domaines
+        liste: irt-et-ite
+        vide: "Le site ne recense pas d'IRT ni d'ITE pour cette région."
+      - titre: "Les pôles de compétitivité de votre région"
+        si: { besoin: [codev, partenariat] }
+        intro: "Les [[pôles de compétitivité|Pôle de compétitivité]] aident à monter des projets collaboratifs de R&D entre laboratoires et entreprises."
+        types: [pole-competitivite]
+        filtres: [region, secteur]
+        lien: site_web
+        mention: domaines
+        liste: technopoles-et-poles
+        vide: "Le site ne recense pas de pôle de compétitivité pour cette région dans ce secteur."
+        vide_sans_secteur: "Le site ne recense pas de pôle de compétitivité pour cette région."
+    ou_trouver:
+      - organisation: organisme-association-des-instituts-carnot
+        champ: page_utile
+        texte: "Le Réseau des Carnot, qui oriente les entreprises vers un institut."
+      - organisation: organisme-plug-in-labs
+        champ: site_web
+        texte: "Plug in labs : un annuaire des compétences et des plateformes techniques des laboratoires, déployé dans certains territoires."
+      - ressource: scanr
+        texte: "scanR : les laboratoires qui publient sur votre sujet, et leurs établissements."
+    autres_pistes:
+      - page: /financement/trouver
+        texte: "Les aides qui peuvent payer une partie du projet : Trouver mon financement."
+      - situation: technologie
+        texte: "Vous cherchez plutôt une technologie déjà développée : le parcours « Je cherche une technologie »."
+    depend:
+      - "L'établissement du laboratoire : chaque université ou organisme a ses propres règles de contrat."
+      - "La taille de votre structure : les aides publiques ne sont pas les mêmes pour une start-up, une PME ou un grand groupe."
+      - "Ce que vous voulez faire des résultats : les exploiter seul, les partager, ou obtenir une licence."
+
+  # ------------------------------------------------------------------ C
+  - cle: technologie
+    choix: "Je cherche une technologie ou une expertise scientifique"
+    resume: "Une technologie à exploiter, une équipe pour un projet ou des experts sur un sujet : où chercher dans la recherche publique."
+    questions: [quoi, secteur, region]
+    # Une technologie à exploiter : le secteur ne change rien au résultat
+    # (SATT par région, structures nationales) : la question n'est pas posée.
+    sauter: { secteur: { quoi: licence } }
+    defaut: { quoi: licence }
+    recherche: "transfert de technologie"
+    action:
+      - { si: { quoi: licence }, texte: "Cherchez d'abord les brevets proches de votre besoin dans Google Patents (lien plus bas), avec quelques mots-clés en français et en anglais : chaque brevet indique son titulaire." }
+      - { si: { quoi: licence }, texte: "Si le titulaire est une université ou un organisme public, écrivez à la structure qui gère ses technologies : la SATT de son site, ou la structure de transfert de l'organisme (listes plus bas)." }
+      - { si: { quoi: licence }, texte: "Sans brevet repéré, écrivez à une SATT qui couvre votre région : {tous:satt}. Décrivez le problème à résoudre et votre marché, sans détail confidentiel." }
+      - { si: { quoi: licence }, texte: "Demandez un accord de confidentialité avant d'entrer dans les détails." }
+      - { si: { quoi: [licence, partenaire] }, texte: "Pour savoir qui travaille déjà sur ce marché, regardez les services publics d'[[intelligence économique|Intelligence économique]] et les cabinets de veille (lien plus bas)." }
+      - { si: { quoi: partenaire, secteur: [sante, numerique, energie, materiaux, transports, agri] }, texte: "Repérez une équipe dans un institut Carnot du secteur « {secteur} » {en_region}, par exemple {premier:carnot}, ou dans la liste plus bas." }
+      - { si: { quoi: partenaire, secteur: autre }, texte: "Repérez une équipe dans un institut Carnot {en_region}, par exemple {premier:carnot}, ou dans la liste plus bas." }
+      - { si: { quoi: partenaire }, texte: "Pour monter le projet avec plusieurs partenaires, contactez un pôle de compétitivité de votre région : {tous:pole-competitivite}." }
+      - { si: { quoi: partenaire }, texte: "Une fois l'équipe trouvée, demandez-lui le contact du service des partenariats de son établissement : c'est lui qui prépare le contrat." }
+      - { si: { quoi: experts }, texte: "Cherchez votre sujet dans scanR, HAL et theses.fr (liens plus bas), avec quelques mots-clés en français et en anglais." }
+      - { si: { quoi: experts }, texte: "Notez les deux ou trois laboratoires qui reviennent le plus, et l'établissement de chacun." }
+      - { si: { quoi: experts }, texte: "Écrivez au chercheur ou à la chercheuse qui publie sur le sujet. Pour une expertise payée, le contrat passera par le service des partenariats de son établissement." }
+      - { si: { quoi: experts, secteur: [sante, numerique, energie, materiaux, transports, agri] }, texte: "Un institut Carnot du secteur « {secteur} » {en_region} est aussi un point de départ : {tous:carnot}." }
+      - { si: { quoi: experts, secteur: autre }, texte: "Les instituts Carnot {en_region} sont aussi un point de départ : {tous:carnot}." }
+    message:
+      - si: { quoi: licence }
+        a: "La SATT ou la structure de transfert qui gère la technologie"
+        objet: "Intérêt pour une technologie : [brevet ou domaine]"
+        lignes:
+          - "Bonjour,"
+          - "Je représente [nom de l'entreprise], basée {en_region}, qui travaille sur [votre activité]."
+          - "Nous cherchons une technologie pour [le problème à résoudre]. [Si vous l'avez repérée : numéro du brevet ou titre de l'offre.]"
+          - "Marché visé : [marché]. Calendrier : [quand vous voulez l'exploiter]."
+          - "Cette technologie est-elle disponible ? Pouvons-nous en parler sous accord de confidentialité ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+      - si: { quoi: partenaire }
+        a: "[Nom de l'institut Carnot ou du laboratoire], ou le service des partenariats de son établissement"
+        objet: "Recherche d'une équipe pour un projet : [sujet]"
+        lignes:
+          - "Bonjour,"
+          - { si: { secteur: [sante, numerique, energie, materiaux, transports, agri] }, texte: "Je représente [nom de l'entreprise ou de la structure], qui travaille dans le secteur « {secteur} », {en_region}." }
+          - { si: { secteur: autre }, texte: "Je représente [nom de l'entreprise ou de la structure], basée {en_region}, qui travaille sur [votre activité]." }
+          - "Nous préparons un projet de recherche sur [sujet], avec [partenaires déjà engagés, s'il y en a]. Il nous manque une équipe compétente en [compétence recherchée]."
+          - "Calendrier : [date de début, durée]. Financement envisagé : [appel visé ou fonds propres]."
+          - "Une de vos équipes travaille-t-elle sur ce sujet ? Pouvons-nous organiser un premier échange ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+      - si: { quoi: experts }
+        a: "[Nom du chercheur ou de la chercheuse], [laboratoire]"
+        objet: "Demande d'échange sur [sujet]"
+        lignes:
+          - "Bonjour,"
+          - "J'ai lu votre [article, thèse ou communication : titre et année], sur [sujet]."
+          - "Je travaille chez [nom de l'entreprise ou de la structure], {en_region}. Nous cherchons un avis d'expert sur [question précise], pour [votre but]."
+          - "Accepteriez-vous un échange de 30 minutes ? Si une expertise est possible ensuite, je passerai par le service des partenariats de votre établissement."
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+    interlocuteur:
+      - { si: { quoi: licence }, texte: "La [[SATT]] ou la structure de transfert qui gère la technologie" }
+      - { si: { quoi: partenaire }, texte: "Un institut Carnot, ou le service des partenariats d'un établissement" }
+      - { si: { quoi: experts }, texte: "Les équipes qui publient sur votre sujet, repérées dans les bases publiques" }
+    precision:
+      - { si: { quoi: licence }, texte: "Les SATT et les structures de transfert des organismes nationaux proposent des technologies issues des laboratoires publics, le plus souvent sous [[licence|Licence d'Exploitation]]." }
+      - { si: { quoi: [partenaire, experts] }, texte: "Une fois l'équipe repérée, le contrat passe par le service des partenariats de son établissement." }
+    pourquoi:
+      - { si: { quoi: licence }, texte: "Une technologie publique n'est pas toujours disponible : elle peut être déjà concédée, encore en [[maturation|Maturation]], ou réservée à un partenaire. Seule la structure qui la gère peut vous le dire." }
+      - { si: { quoi: partenaire }, texte: "Les [[instituts Carnot|Institut Carnot]] mènent beaucoup de recherche en partenariat avec des entreprises : c'est un bon point de départ quand vous n'avez pas encore d'équipe en tête." }
+      - { si: { quoi: experts }, texte: "Les publications, les thèses et les brevets montrent qui travaille sur quoi, et dans quel laboratoire." }
+    peut_faire:
+      - { si: { quoi: licence }, texte: "Vous présenter les technologies disponibles dans votre domaine." }
+      - { si: { quoi: licence }, texte: "Organiser un premier échange sous [[accord de confidentialité|Accord de Confidentialité (NDA)]]." }
+      - { si: { quoi: licence }, texte: "Négocier une [[option de licence|Option de licence]], puis une licence." }
+      - { si: { quoi: partenaire }, texte: "Vous orienter vers l'équipe compétente." }
+      - { si: { quoi: partenaire }, texte: "Préparer un [[contrat de collaboration|Contrat de collaboration de recherche]] ou une [[prestation de recherche|Prestation de recherche]]." }
+      - { si: { quoi: experts }, texte: "scanR, HAL et theses.fr se consultent librement : on y cherche par mots-clés, puis on remonte au laboratoire." }
+      - { si: { quoi: experts }, texte: "Le service des partenariats du laboratoire peut ensuite organiser une expertise ou une prestation." }
+    avant:
+      - "Décrivez le problème à résoudre plutôt que la solution imaginée."
+      - "Préparez quelques mots-clés, en français et en anglais."
+      - "Prévoyez un accord de confidentialité avant d'entrer dans les détails."
+      - { si: { quoi: licence }, texte: "Indiquez le marché visé et votre calendrier : cela aide la structure à voir si une licence est possible." }
+    groupes:
+      - titre: "La SATT de votre région"
+        si: { quoi: licence }
+        intro: "Une technologie peut venir de n'importe quelle région : la liste complète des SATT est en lien."
+        types: [satt]
+        filtres: [region]
+        lien: site_web
+        mention: perimetre
+        liste: satt
+        vide: "Le site ne recense pas de SATT pour cette région."
+      - titre: "Les structures de transfert des organismes nationaux"
+        si: { quoi: licence }
+        intro: "Une par organisme, pour toute la France."
+        types: [onr]
+        filtres: []
+        lien: site_web
+        liste: filiales-et-services-nationaux
+        vide: "Aucune structure recensée."
+      - titre: "Les instituts Carnot de votre secteur"
+        si: { quoi: [partenaire, experts] }
+        titre_sans_secteur: "Les instituts Carnot de votre région"
+        intro: "Chacun est rangé dans la région de la ville indiquée sur sa fiche ; le lien mène à sa page sur le site du Réseau des Carnot."
+        types: [carnot]
+        filtres: [secteur, region]
+        lien: page_utile
+        mention: domaines
+        liste: instituts-carnot
+        vide: "Le site ne recense pas d'institut Carnot de ce secteur dans cette région."
+        vide_sans_secteur: "Le site ne recense pas d'institut Carnot dans cette région."
+        ailleurs: "Instituts Carnot de ce secteur dans d'autres régions"
+      - titre: "Les pôles de compétitivité de votre région"
+        si: { quoi: partenaire }
+        intro: "Les [[pôles de compétitivité|Pôle de compétitivité]] aident à monter des projets collaboratifs de R&D entre laboratoires et entreprises."
+        types: [pole-competitivite]
+        filtres: [region, secteur]
+        lien: site_web
+        mention: domaines
+        liste: technopoles-et-poles
+        vide: "Le site ne recense pas de pôle de compétitivité pour cette région dans ce secteur."
+        vide_sans_secteur: "Le site ne recense pas de pôle de compétitivité pour cette région."
+    ou_trouver:
+      - organisation: organisme-reseau-satt
+        champ: site_web
+        si: { quoi: licence }
+        texte: "Le Réseau SATT : les 13 SATT et l'accès des entreprises aux technologies de la recherche publique."
+      - ressource: google-patents
+        si: { quoi: [licence, experts] }
+        texte: "Google Patents : des brevets de nombreux offices (France, Europe, États-Unis, Chine…), souvent en texte intégral."
+      - ressource: scanr
+        texte: "scanR : les laboratoires et les entreprises qui travaillent sur votre sujet."
+      - ressource: hal
+        si: { quoi: [partenaire, experts] }
+        texte: "HAL : les articles, thèses et communications déposés par les chercheurs en France."
+      - ressource: theses-fr
+        si: { quoi: experts }
+        texte: "theses.fr : les thèses françaises, soutenues ou en préparation, et leurs laboratoires."
+      - organisation: organisme-association-des-instituts-carnot
+        champ: page_utile
+        si: { quoi: partenaire }
+        texte: "Le Réseau des Carnot, qui oriente les entreprises vers un institut."
+    autres_pistes:
+      - situation: collaborer
+        texte: "Pour ensuite travailler avec l'équipe : le parcours « Je veux collaborer avec un laboratoire »."
+      - liste: acteurs-et-cabinets
+        si: { quoi: [licence, partenaire] }
+        texte: "Intelligence économique et veille : qui travaille déjà sur ce marché, les services publics et les cabinets."
+    depend:
+      - "Quand plusieurs établissements publics possèdent un résultat, un seul gestionnaire négocie au nom de tous (voir [[mandataire unique|Mandataire unique]]). Avec une entreprise copropriétaire, c'est leur contrat qui règle la question."
+      - "Les conditions d'une licence ou d'un contrat se négocient au cas par cas, selon le projet."
+
+  # ------------------------------------------------------------------ C2
+  # Lot C (2026-10-28) : qui travaille déjà sur ce marché.
+  - cle: marche
+    choix: "Je veux savoir qui travaille déjà sur ce marché"
+    resume: "Avant de chercher un partenaire ou de créer une entreprise : repérer les sociétés du secteur, et les services publics qui aident à faire de la veille."
+    questions: [region]
+    recherche: "intelligence économique"
+    action:
+      - "Cherchez les sociétés du secteur dans Pappers (lien plus bas) : sa recherche avancée dresse une liste de sociétés par critères."
+      - "Vérifiez chaque société retenue dans l'Annuaire des entreprises : activité, établissements et informations légales officielles."
+      - "Pour les comptes ou les statuts d'une société, passez par Infogreffe, le site des greffes des tribunaux de commerce."
+      - "Pour une veille dans la durée, contactez un service public d'[[intelligence économique|Intelligence économique]] de votre région (liste plus bas)."
+    message:
+      - a: "Le service d'intelligence économique de [CCI ou Région]"
+        objet: "Veille sur le marché de [secteur] : demande d'information"
+        lignes:
+          - "Bonjour,"
+          - "Je suis [fonction] au laboratoire [nom du laboratoire] (ou : je porte un projet de [type de projet])."
+          - "Je souhaite savoir qui travaille déjà sur le marché de [secteur ou technologie] : entreprises, concurrents, partenaires possibles."
+          - "Proposez-vous une formation ou un accompagnement à la veille pour ce type de besoin ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [téléphone]"
+    interlocuteur:
+      - "Un service public d'intelligence économique de votre région, puis, si besoin, un cabinet de veille"
+    precision:
+      - "La [[veille technologique|Veille technologique]] suit dans la durée les brevets, les publications et les entreprises d'un domaine."
+    pourquoi:
+      - "Savoir qui est déjà sur le marché aide à choisir un partenaire, à situer la valeur d'une technologie et à ne pas refaire ce qui existe."
+    peut_faire:
+      - "Les services publics d'intelligence économique forment à la veille et guident les entreprises pour surveiller leur marché."
+      - "Le délégué de l'État dans votre région (DISSE) conseille les entreprises sur leur sécurité économique."
+    avant:
+      - "Écrivez en une phrase le marché visé : le produit, ses clients, le pays."
+      - "Listez les entreprises que vous connaissez déjà, et les mots-clés du domaine."
+    groupes:
+      - titre: "Les services publics d'intelligence économique de votre région"
+        intro: "Formations, outils et accompagnement à la veille, proposés par une CCI ou une Région."
+        types: [acteur-public-ie]
+        filtres: [region]
+        lien: page_utile
+        liste: acteurs-et-cabinets
+        vide: "Le site ne recense pas de service régional d'intelligence économique pour cette région. Le délégué de l'État (DISSE, lien plus bas) couvre chaque région."
+    ou_trouver:
+      - ressource: pappers
+        texte: "Pappers : les données publiques des sociétés françaises, et des listes de sociétés par critères."
+      - ressource: annuaire-entreprises
+        texte: "L'Annuaire des entreprises : les informations légales officielles d'une société."
+      - ressource: infogreffe
+        texte: "Infogreffe : les documents officiels d'une société, comptes et statuts."
+      - organisation: acteur-public-ie-disse
+        champ: page_utile
+        texte: "L'annuaire des délégués de l'État à l'information stratégique et à la sécurité économiques, région par région."
+    autres_pistes:
+      - liste: acteurs-et-cabinets
+        texte: "Les services publics et les cabinets de veille et d'intelligence économique du site."
+      - situation: technologie
+        texte: "Pour chercher une technologie ou une équipe : le parcours « Je cherche une technologie ou une expertise scientifique »."
+    depend:
+      - "Les bases d'entreprises ne montrent que ce qui est public : les projets en cours d'une société n'y figurent pas."
+
+  # ------------------------------------------------------------------ D
+  - cle: financer
+    choix: "Je veux financer ou faire mûrir un projet"
+    resume: "Votre projet a besoin d'argent pour avancer : les aides prévues à son stade, et qui les gère."
+    questions: [stade]
+    defaut: { stade: maturation }
+    recherche: "financement"
+    special: financement
+    action:
+      - { si: { stade: tous }, texte: "Situez d'abord votre projet sur l'échelle [[TRL|TRL (Technology Readiness Level)]] : elle dit à quel stade il en est. Revenez ensuite choisir ce stade." }
+      - "Ouvrez le moteur « Trouver mon financement » avec le bouton qui correspond à qui porte la demande (plus haut) : il est déjà réglé sur votre stade."
+      - "Pour chaque aide qui vous concerne, notez la date limite et ouvrez sa page officielle : elle dit qui peut la demander."
+      - { si: { stade: [recherche, detection-protection, maturation] }, texte: "Si le projet vient d'un laboratoire public, présentez-le d'abord au service de valorisation de votre établissement : plusieurs aides passent par lui." }
+      - { si: { stade: [detection-protection, maturation] }, texte: "Demandez-lui aussi si la [[SATT]] de votre site peut financer la [[maturation|Maturation]] du projet." }
+      - { si: { stade: [incubation, creation-amorcage] }, texte: "Contactez un incubateur de la recherche publique (lien plus bas) : il accompagne les start-up issues des laboratoires." }
+      - { si: { stade: [creation-amorcage, industrialisation] }, texte: "Regardez aussi l'offre de Bpifrance (lien plus bas), qui se présente comme accompagnant les entreprises de l'amorçage jusqu'à la cotation en bourse." }
+    message:
+      - si: { stade: [recherche, detection-protection, maturation] }
+        a: "Le service de valorisation de [nom de votre établissement]"
+        objet: "Financer la suite d'un projet : [titre]"
+        lignes:
+          - "Bonjour,"
+          - "Je travaille au laboratoire [nom et sigle] sur [projet]. Le projet en est à [stade ou TRL] : [ce qui est déjà démontré]."
+          - "Pour avancer, il faudrait [ce qui manque : prototype, essais, étude de marché], pour environ [montant] sur [durée]."
+          - "Quelles aides sont possibles à ce stade, par votre service ou par la SATT de notre site ? J'ai repéré [nom de l'aide, si c'est le cas]."
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+      - si: { stade: [incubation, creation-amorcage] }
+        a: "[Nom de l'incubateur de la recherche publique]"
+        objet: "Projet de création d'entreprise issu de [laboratoire]"
+        lignes:
+          - "Bonjour,"
+          - "Je prépare la création d'une entreprise à partir des travaux de [laboratoire] sur [technologie]. [Le service de valorisation de mon établissement est informé / n'est pas encore informé.]"
+          - "Le projet en est à [ce qui est fait : prototype, premiers clients, équipe]. Il nous faudrait [besoin principal : accompagnement, financement, locaux]."
+          - "Pourriez-vous me dire si le projet peut entrer dans votre programme, et quelles sont les prochaines dates de sélection ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [fonction], [téléphone]"
+    interlocuteur:
+      - "Le financeur qui correspond au stade de votre projet"
+    precision:
+      - "Le moteur « Trouver mon financement » du site, réglé sur votre stade, montre les aides et l'organisme qui gère chacune."
+    pourquoi:
+      - "Chaque aide vise un stade précis du projet. Partir du stade évite de lire des appels qui ne vous concernent pas."
+      - { si: { stade: [detection-protection, maturation] }, texte: "À ce stade, les [[SATT]] financent souvent la [[maturation|Maturation]] des projets issus des laboratoires publics." }
+    peut_faire:
+      - "Le moteur montre les aides ouvertes maintenant, celles dont l'ouverture est annoncée, et celles qui sont closes."
+      - "Pour chaque aide : qui peut la demander, le montant publié et la date limite, avec un lien vers la page officielle."
+      - "La page du stade explique ce qu'il finance et qui finance."
+    avant:
+      - "Situez votre projet sur l'échelle [[TRL|TRL (Technology Readiness Level)]]."
+      - "Notez qui portera la demande : vous, votre laboratoire, votre établissement ou une entreprise."
+      - "Repérez les dates limites dans le calendrier des appels : certaines aides n'ouvrent qu'une ou deux fois par an."
+    groupes: []
+    ou_trouver:
+      - page: /financement/calendrier
+        texte: "Le calendrier des appels : les dates limites et les ouvertures annoncées."
+      - page: /financement/parcours
+        texte: "Les parcours types : quels financements s'enchaînent, du laboratoire au marché."
+    autres_pistes:
+      - liste: satt
+        si: { stade: [detection-protection, maturation] }
+        texte: "Les SATT, qui financent la maturation des inventions des laboratoires publics."
+      - liste: incubateurs-de-la-recherche-publique
+        si: { stade: [incubation, creation-amorcage] }
+        texte: "Les incubateurs de la recherche publique, pour les start-up issues des laboratoires."
+      - organisation: organisme-bpifrance
+        si: { stade: [creation-amorcage, industrialisation] }
+        texte: "Bpifrance, qui se présente comme accompagnant les entreprises de l'amorçage jusqu'à la cotation en bourse."
+    depend:
+      - "Qui porte le projet : un chercheur, un laboratoire, une start-up ou une PME n'ont pas accès aux mêmes aides."
+      - "Votre région : en plus des aides nationales et européennes, chaque région a ses propres aides."
+
+  # ------------------------------------------------------------------ E
+  - cle: metiers
+    choix: "Je découvre les métiers de la valorisation"
+    resume: "Vous aimeriez travailler entre la recherche et l'entreprise : les métiers, leurs familles, et où trouver les offres."
+    questions: [famille]
+    defaut: { famille: tout }
+    recherche: "métier"
+    special: metiers
+    action:
+      - { si: { famille: tout }, texte: "Parcourez les six familles de métiers plus haut, retenez celle qui vous ressemble le plus, puis ouvrez ses fiches." }
+      - { si: { famille: [sensibilisation-detection, juridique-pi, ingenierie-projets, transfert-technologie, developpement-commercial, accompagnement-entrepreneuriat] }, texte: "Ouvrez les fiches des métiers de cette famille, plus haut, et gardez-en deux qui vous attirent." }
+      - "Sur Valodeck (lien plus bas), repérez trois offres de ces métiers et notez les compétences qu'elles demandent."
+      - "Comparez ces compétences avec votre parcours : notez celles que vous avez déjà, et celles qui vous manquent."
+      - "Écrivez à une personne qui exerce un de ces métiers, par exemple au service de valorisation de votre université, pour un échange de 20 minutes."
+    message:
+      - a: "[Prénom Nom], [poste] à [service de valorisation, SATT, incubateur ou entreprise]"
+        objet: "Demande d'échange sur le métier de [métier]"
+        lignes:
+          - "Bonjour,"
+          - "Je suis [votre situation : doctorant ou doctorante, docteur, chercheur ou chercheuse…] en [discipline]. Je m'intéresse au métier de [métier], que vous exercez."
+          - "Accepteriez-vous un échange de 20 minutes, pour me parler de votre quotidien et de ce qui vous a permis d'entrer dans ce métier ?"
+          - "Bien cordialement,"
+          - "[Prénom Nom], [téléphone]"
+    interlocuteur:
+      - "Les fiches métiers du site, puis les bourses d'offres de la filière"
+    precision:
+      - "Un [[chargé de valorisation|Chargé de valorisation]] fait le lien entre laboratoires et entreprises. Le métier se décline en plusieurs familles."
+    pourquoi:
+      - "Le référentiel du Réseau C.U.R.I.E. range les métiers de la valorisation en six familles. Chaque fiche du site dit ce que fait le métier au quotidien et comment y entrer."
+    peut_faire:
+      - "Les fiches métiers : missions, compétences, formations d'accès et employeurs, avec leurs sources."
+      - "Valodeck, la plateforme du Réseau C.U.R.I.E., réunit des offres d'emploi de la valorisation de la recherche publique."
+      - "Les cabinets de recrutement du site placent des docteurs et des profils scientifiques en entreprise."
+    avant:
+      - "Relisez votre parcours : quelles tâches de votre recherche ressemblent à celles du métier visé ?"
+      - "Repérez trois offres qui vous attirent et notez les compétences qu'elles demandent."
+      - "Préparez une phrase qui dit ce que vous apportez à une équipe de valorisation ou à une entreprise."
+    groupes: []
+    ou_trouver:
+      - ressource: valodeck
+        texte: "Valodeck : les offres d'emploi de la valorisation de la recherche."
+      - organisation: organisme-association-bernard-gregory
+        champ: page_utile
+        texte: "ABG (Association Bernard Gregory) : offres d'emploi pour docteurs, stages de master ou d'ingénieur et sujets de thèse."
+      - ressource: euraxess
+        texte: "EURAXESS : les postes de la recherche en Europe."
+      - organisation: organisme-apec
+        champ: page_utile
+        texte: "Apec : sa page « Comment valoriser votre doctorat »."
+      - page: /carriere/cabinets-de-recrutement
+        texte: "Les cabinets de recrutement qui placent des docteurs, sur ce site."
+    autres_pistes:
+      - ressource: reseau-curie
+        texte: "La présentation des métiers par le Réseau C.U.R.I.E., qui forme aussi les professionnels du secteur."
+      - page: /cvlab
+        texte: "CVLab : voir la valeur de son expertise de chercheur et trouver sa voie."
+    depend:
+      - "Votre diplôme et votre expérience : chaque fiche donne les niveaux d'accès publiés par ses sources."
+      - "Le type d'employeur : université, SATT, organisme de recherche, entreprise ou cabinet."
+
+  # ------------------------------------------------------------------ F
+  - cle: je-ne-sais-pas
+    choix: "Je ne sais pas encore"
+    resume: "Les sept parcours de l'outil, en une phrase chacun : prenez celui qui vous ressemble."
+    questions: []
+    defaut: {}
+    recherche: "valorisation"
+    special: carte
+    interlocuteur: []
+    precision: []
+    pourquoi: []
+    peut_faire: []
+    avant: []
+    groupes: []
+    ou_trouver: []
+    autres_pistes: []
+    depend: []

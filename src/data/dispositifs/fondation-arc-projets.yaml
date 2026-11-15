@@ -1,0 +1,77 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, montant_min, selection).
+id: fondation-arc-projets
+nom: Projets Fondation ARC
+nom_complet: Appel à projets « Projets Fondation ARC »
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- cancer
+montant_min: 35000
+montant_max: 70000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Tout laboratoire de recherche publique ; dépôt selon l'ancienneté du porteur après la thèse (PJA1, PJA2, PJA3).
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 9 septembre 2026, résultats annoncés mi-décembre 2026.
+echeances:
+- type: resultats
+  date: '2026-12-01'
+  precision: mois
+  libelle: Édition 2026, résultats mi-décembre
+  source: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+- type: cloture
+  date: '2026-09-09'
+  precision: jour
+  libelle: Édition 2026
+  source: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+delai_decision:
+  mois: 3
+  libelle: 'Édition 2026 : clôture le 9 septembre 2026, résultats mi-décembre 2026.'
+  source: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+  consulte_le: '2026-10-08'
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+  document: null
+  titre: Projets Fondation ARC 2026 — Fondation ARC
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+resume: 'Projets exploratoires en cancérologie : nouvelles pistes, preuve de concept ou résultats préliminaires.'
+region: null
+depenses:
+- fonctionnement
+- equipement
+- mobilite
+conditions:
+- Laboratoire de recherche publique
+- 'Dépôt selon l''ancienneté après la thèse : PJA1 (1 à 10 ans), PJA2 (11 à 20 ans), PJA3 (plus de 20 ans)'
+- 'Petits équipements et fonctionnement : 30 000 € au plus ; missions : 2 000 € par an au plus'
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dossier sur appelsaprojets.fondation-arc.org
+    delai: null
+  - etape: comite
+    libelle: Expertise par les Commissions nationales et le Conseil scientifique
+    delai: null
+  audition: null
+  source: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+  consulte_le: '2026-10-22'

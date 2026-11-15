@@ -1,0 +1,434 @@
+---
+/**
+ * /recherche — chercher dans tout le site.
+ *
+ * L'index est construit par Pagefind APRÈS le build (`pagefind --site dist`) :
+ * seules les zones marquées `data-pagefind-body` sont indexées. On interroge
+ * son API JavaScript (`/pagefind/pagefind.js`, import dynamique) plutôt que
+ * son interface toute faite, pour garder le papier, l'encre et les trois
+ * familles du site.
+ *
+ * La requête vit dans l'adresse (`/recherche?q=satt`) : un lien copié rouvre
+ * la même recherche. Sans JavaScript, le formulaire envoie quand même `?q=`
+ * (GET) ; il ne manque alors que la liste.
+ *
+ * En dev, l'index n'existe pas : la page le dit en une phrase neutre.
+ */
+import SectionPage from '../layouts/SectionPage.astro';
+---
+
+<SectionPage
+  titre="Rechercher dans le site"
+  description="Tapez un nom ou un mot : un organisme, une aide, un métier, un sigle. La recherche parcourt toutes les pages du site."
+  gabarit={false}
+>
+  <div class="recherche" data-pagefind-ignore="all">
+    <form class="recherche__form" role="search" action="/recherche" method="get">
+      <label class="recherche__libelle" for="recherche-q">Mot, sigle ou nom</label>
+      <div class="recherche__ligne">
+        <input
+          id="recherche-q"
+          class="saisie recherche__saisie"
+          type="search"
+          name="q"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          placeholder="SATT, CIFRE, Occitanie…"
+        />
+        <button class="bouton bouton--primaire recherche__bouton" type="submit">Chercher</button>
+      </div>
+    </form>
+
+    <p class="recherche__etat" role="status" aria-live="polite" data-etat></p>
+
+    <nav class="recherche__sommaire" aria-label="Résultats par section" data-sommaire hidden></nav>
+
+    <div class="recherche__resultats" data-resultats></div>
+  </div>
+</SectionPage>
+
+<script>
+  type Donnee = {
+    url: string;
+    excerpt: string;
+    meta: Record<string, string | undefined>;
+  };
+  type Pagefind = {
+    options: (o: Record<string, unknown>) => Promise<void>;
+    init: () => Promise<void>;
+    search: (q: string) => Promise<{ results: { id: string; data: () => Promise<Donnee> }[] } | null>;
+  };
+
+  /* Au-delà, on dit combien de pages correspondent sans toutes les charger. */
+  const AFFICHES = 60;
+
+  /*
+   * Les sections du site. La section d'une page vient
+   * de son méta `section` quand la page le pose (fiches d'organisation, de
+   * dispositif, de métier), sinon du premier segment de son adresse.
+   */
+  const SECTIONS: { cle: string; nom: string }[] = [
+    { cle: 'ecosysteme', nom: 'Écosystème' },
+    { cle: 'financement', nom: 'Financement' },
+    { cle: 'carriere', nom: 'Carrière et orientation' },
+    { cle: 'conseil', nom: 'Conseil' },
+    { cle: 'ressources', nom: 'Ressources' },
+    { cle: 'outils', nom: 'Outils' },
+    { cle: 'newsletters', nom: 'Newsletter' },
+    { cle: 'cvlab', nom: 'CVLab' },
+    { cle: 'autres', nom: 'Autres pages' },
+  ];
+  const PAR_NOM = new Map(SECTIONS.map((s) => [s.nom, s.cle]));
+  const PAR_SEGMENT: Record<string, string> = {
+    ecosysteme: 'ecosysteme',
+    organisation: 'ecosysteme',
+    financement: 'financement',
+    carriere: 'carriere',
+    'academie-industrie': 'carriere',
+    conseil: 'conseil',
+    ressources: 'ressources',
+    outils: 'outils',
+    newsletters: 'newsletters',
+    cvlab: 'cvlab',
+  };
+
+  function sectionDe(d: Donnee): string {
+    const meta = d.meta.section;
+    if (meta && PAR_NOM.has(meta)) return PAR_NOM.get(meta)!;
+    const segment = new URL(lienDe(d.url), location.origin).pathname.split('/').filter(Boolean)[0] ?? '';
+    return PAR_SEGMENT[segment] ?? 'autres';
+  }
+
+  /* Le <title> porte « — LaValorisation.com » : inutile dans une liste du site. */
+  const titreDe = (d: Donnee) =>
+    (d.meta.title ?? d.url).replace(/\s+—\s+LaValorisation\.fr$/, '').trim();
+
+  /* Les adresses du site n'ont ni / final (trailingSlash: 'never') ni
+     .html (build.format 'file' : Pagefind indexe financement.html, la page
+     vit à /financement). */
+  const lienDe = (url: string) =>
+    url
+      .replace(/\/index\.html(?=$|[?#])/, '/')
+      .replace(/\.html(?=$|[?#])/, '')
+      .replace(/(.)\/(?=$|[?#])/, '$1');
+
+  /* Adresse lisible : sans le / final, sans .html. */
+  const cheminDe = (url: string) =>
+    decodeURI(new URL(lienDe(url), location.origin).pathname);
+
+  const formulaire = document.querySelector<HTMLFormElement>('.recherche__form')!;
+  const champ = document.querySelector<HTMLInputElement>('#recherche-q')!;
+  const etat = document.querySelector<HTMLElement>('[data-etat]')!;
+  const sommaire = document.querySelector<HTMLElement>('[data-sommaire]')!;
+  const zone = document.querySelector<HTMLElement>('[data-resultats]')!;
+
+  const echapper = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  const pluriel = (n: number, un: string, plusieurs: string) =>
+    `${n.toLocaleString('fr-FR')} ${n > 1 ? plusieurs : un}`;
+
+  let pagefind: Pagefind | null = null;
+  let indisponible = false;
+
+  async function charger(): Promise<Pagefind | null> {
+    if (pagefind || indisponible) return pagefind;
+    try {
+      /* Chemin construit à l'exécution : Vite ne doit pas tenter de le résoudre
+         au build, le fichier n'existe qu'après le passage de Pagefind. */
+      const chemin = '/pagefind/pagefind.js';
+      const pf = (await import(/* @vite-ignore */ chemin)) as Pagefind;
+      await pf.options({ excerptLength: 28 });
+      await pf.init();
+      pagefind = pf;
+    } catch {
+      indisponible = true;
+    }
+    return pagefind;
+  }
+
+  /*
+   * « startup » et « start-up » : Pagefind découpe le mot à trait d'union,
+   * mais ne le recolle pas. On cherche donc aussi la forme voisine et on
+   * fusionne, sans doublon.
+   */
+  function variantes(q: string): string[] {
+    const v = new Set([q]);
+    v.add(q.replace(/\b(start|spin|scale)[-\s]?(up|off)s?\b/gi, '$1-$2'));
+    v.add(q.replace(/\b(start|spin|scale)[-\s]?(up|off)s?\b/gi, '$1$2'));
+    return [...v];
+  }
+
+  let jeton = 0;
+
+  async function chercher(q: string) {
+    const ici = ++jeton;
+    const propre = q.trim();
+
+    if (!propre) {
+      etat.textContent = '';
+      sommaire.hidden = true;
+      sommaire.innerHTML = '';
+      zone.innerHTML = '';
+      return;
+    }
+
+    const pf = await charger();
+    if (ici !== jeton) return;
+    if (!pf) {
+      etat.textContent = 'La recherche fonctionne sur le site publié.';
+      sommaire.hidden = true;
+      zone.innerHTML = '';
+      return;
+    }
+
+    const reponses = await Promise.all(variantes(propre).map((v) => pf.search(v)));
+    if (ici !== jeton) return;
+
+    const vus = new Set<string>();
+    const tous = reponses.flatMap((r) => r?.results ?? []).filter((r) => {
+      if (vus.has(r.id)) return false;
+      vus.add(r.id);
+      return true;
+    });
+
+    if (tous.length === 0) {
+      etat.textContent = `Aucune page ne contient « ${propre} ». Essayez un mot plus court, un sigle ou un nom de région.`;
+      sommaire.hidden = true;
+      sommaire.innerHTML = '';
+      zone.innerHTML = '';
+      return;
+    }
+
+    const donnees = await Promise.all(tous.slice(0, AFFICHES).map((r) => r.data()));
+    if (ici !== jeton) return;
+
+    /*
+     * Regroupement par section. Les groupes suivent la pertinence : celui qui
+     * contient la meilleure page vient en premier (une Map garde l'ordre
+     * d'insertion, et les résultats arrivent du plus au moins pertinent).
+     */
+    const groupes = new Map<string, Donnee[]>();
+    for (const d of donnees) {
+      const cle = sectionDe(d);
+      if (!groupes.has(cle)) groupes.set(cle, []);
+      groupes.get(cle)!.push(d);
+    }
+    const ordonnes = [...groupes.keys()].map((cle) => SECTIONS.find((s) => s.cle === cle)!);
+
+    etat.textContent =
+      tous.length > AFFICHES
+        ? `${pluriel(tous.length, 'page', 'pages')} pour « ${propre} » : les ${AFFICHES} plus pertinentes ci-dessous.`
+        : `${pluriel(tous.length, 'page', 'pages')} pour « ${propre} ».`;
+
+    if (ordonnes.length > 1) {
+      sommaire.innerHTML = `<ul>${ordonnes
+        .map(
+          (s) =>
+            `<li><a href="#r-${s.cle}">${echapper(s.nom)}</a> <span class="donnee">${groupes.get(s.cle)!.length}</span></li>`,
+        )
+        .join('')}</ul>`;
+      sommaire.hidden = false;
+    } else {
+      sommaire.hidden = true;
+      sommaire.innerHTML = '';
+    }
+
+    /* L'extrait vient de l'index du site : Pagefind l'échappe et n'y ajoute que <mark>. */
+    zone.innerHTML = ordonnes
+      .map((s) => {
+        const liste = groupes.get(s.cle)!;
+        return `<section class="groupe" id="r-${s.cle}" aria-labelledby="t-${s.cle}">
+          <h2 class="groupe__titre" id="t-${s.cle}">${echapper(s.nom)} <span class="donnee groupe__compte">${liste.length}</span></h2>
+          <ol class="groupe__liste">${liste
+            .map(
+              (d) => `<li class="resultat">
+                <a class="resultat__titre" href="${echapper(lienDe(d.url))}">${echapper(titreDe(d))}</a>
+                <span class="resultat__chemin donnee">${echapper(cheminDe(d.url))}</span>
+                <p class="resultat__extrait">${d.excerpt}</p>
+              </li>`,
+            )
+            .join('')}</ol>
+        </section>`;
+      })
+      .join('');
+  }
+
+  /* L'adresse suit la requête, sans empiler l'historique à chaque lettre. */
+  function noterDansLAdresse(q: string) {
+    const url = new URL(location.href);
+    if (q.trim()) url.searchParams.set('q', q.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }
+
+  let minuterie: number | undefined;
+  champ.addEventListener('input', () => {
+    clearTimeout(minuterie);
+    minuterie = window.setTimeout(() => {
+      noterDansLAdresse(champ.value);
+      chercher(champ.value);
+    }, 180);
+  });
+
+  formulaire.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearTimeout(minuterie);
+    noterDansLAdresse(champ.value);
+    chercher(champ.value);
+  });
+
+  const depart = new URLSearchParams(location.search).get('q') ?? '';
+  champ.value = depart;
+  if (depart) chercher(depart);
+  else champ.focus();
+  /* Précharger l'index pendant que le visiteur tape. */
+  charger();
+</script>
+
+<style>
+  .recherche {
+    max-width: 52rem;
+  }
+  .recherche__form {
+    display: grid;
+    gap: var(--e-2);
+  }
+  .recherche__libelle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .recherche__ligne {
+    display: flex;
+    gap: var(--e-2);
+  }
+  .recherche__saisie {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--t-lg);
+    padding: var(--e-3) var(--e-4);
+    border-color: var(--encre);
+    border-width: var(--trait);
+  }
+  .recherche__bouton {
+    flex-shrink: 0;
+    font-size: var(--t-base);
+    padding-inline: var(--e-5);
+  }
+  .recherche__etat {
+    margin: var(--e-5) 0 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    color: var(--texte-2);
+  }
+  .recherche__etat:empty {
+    display: none;
+  }
+
+  /* Le sommaire : une ligne de liens vers chaque groupe, avec son compte. */
+  .recherche__sommaire :global(ul) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-5);
+    list-style: none;
+    margin: var(--e-4) 0 0;
+    padding: var(--e-3) 0;
+    border-block: 1px solid var(--filet);
+  }
+  .recherche__sommaire :global(li) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--e-2);
+  }
+  .recherche__sommaire :global(a) {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--primaire-texte);
+  }
+  .recherche__sommaire :global(.donnee) {
+    color: var(--texte-3);
+  }
+
+  .recherche__resultats :global(.groupe) {
+    margin-top: var(--e-10);
+  }
+  .recherche__resultats :global(.groupe__titre) {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0;
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .recherche__resultats :global(.groupe__compte) {
+    font-size: var(--t-sm);
+    font-weight: 400;
+    color: var(--texte-3);
+  }
+  .recherche__resultats :global(.groupe__liste) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .recherche__resultats :global(.resultat) {
+    display: grid;
+    gap: var(--e-1);
+    padding: var(--e-4) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .recherche__resultats :global(.resultat__titre) {
+    justify-self: start;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 600;
+    line-height: var(--i-titre);
+    color: var(--primaire-texte);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .recherche__resultats :global(.resultat__titre:hover) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .recherche__resultats :global(.resultat__chemin) {
+    font-size: var(--t-xs);
+    color: var(--texte-3);
+    overflow-wrap: anywhere;
+  }
+  .recherche__resultats :global(.resultat__extrait) {
+    margin: var(--e-1) 0 0;
+    max-width: var(--mesure-prose);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  .recherche__resultats :global(mark) {
+    background: var(--encre-lavis);
+    color: var(--texte);
+    font-weight: 600;
+    padding: 0 1px;
+  }
+
+  @media (width <= 40rem) {
+    .recherche__ligne {
+      flex-direction: column;
+    }
+    .recherche__bouton {
+      justify-content: center;
+      min-height: 44px;
+    }
+    .recherche__resultats :global(.groupe) {
+      margin-top: var(--e-8);
+    }
+  }
+</style>

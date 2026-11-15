@@ -1,0 +1,60 @@
+# Fiche établie le 2026-09-28 à partir de la page du ministère de la Santé (DGOS)
+# qui liste les 7 GIRCI, et du site officiel du GIRCI Île-de-France (fonctionnement,
+# composition, mentions légales).
+#
+# Règle zéro : pas de SIREN ni d'adresse — ni le site ni le registre ne donnent
+# d'entité juridique ou de siège propres au GIRCI IDF.
+id: chu-girci-ile-de-france
+nom: "GIRCI Île-de-France"
+nom_complet: null
+sigle: "GIRCI IDF"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+ville: []
+site_web: "https://girci-idf.fr/"
+page_utile: "https://girci-idf.fr/fonctionnement/"
+email: "contact@girci-idf.fr"
+telephone: null
+linkedin: null
+perimetre:
+  - "Île-de-France"
+mission: null
+ecosysteme: "Selon son site, ses membres fondateurs sont l'AP-HP, deux centres de lutte contre le cancer (Gustave Roussy, Institut Curie), six établissements privés d'intérêt collectif et neuf centres hospitaliers ; il compte désormais plus de 30 membres."
+voies_valorisation: []
+# Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
+# recherche appliquée en santé.
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://sante.gouv.fr/systeme-de-sante/innovation-et-recherche/l-innovation-et-la-recherche-clinique/article/groupements-interregionaux-pour-la-recherche-clinique-et-l-innovation-girci"
+    titre: "Groupements interrégionaux pour la recherche clinique et l’innovation (GIRCI) — ministère de la Santé, DGOS (mise à jour 12.05.25)"
+    consulte_le: 2026-09-28
+  - url: "https://girci-idf.fr/"
+    titre: "Site officiel — GIRCI Île-de-France"
+    consulte_le: 2026-09-28
+  - url: "https://girci-idf.fr/fonctionnement/"
+    titre: "Fonctionnement — GIRCI IDF"
+    consulte_le: 2026-09-28
+  - url: "https://girci-idf.fr/composition/"
+    titre: "Composition — GIRCI IDF"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Le site souligne que le GIRCI IDF a un territoire régional, et non interrégional comme les six autres GIRCI."
+note_publique: "Le GIRCI Île-de-France a un territoire régional, et non interrégional comme les six autres GIRCI."

@@ -1,0 +1,55 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-cavalerie-pole-capital"
+nom: "La Cavalerie (Pôle Capital)"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: null
+chef_de_file: "Pôle Capital"
+rattachement: null
+nature: null
+ville:
+  - "Strasbourg"
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Startup incubation, Strasbourg"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "4. Deeptech / technologies de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.lechotouristique.com/article/un-incubateur-ouvre-a-strasbourg"
+    titre: "L'Écho touristique — Un incubateur ouvre à Strasbourg (article de presse non daté sur la page consultée)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "a-verifier"
+tier: 3
+notes: "Vérifié le 2026-10-01 sans succès : aucun site officiel trouvé (polecapital.fr et pole-capital.fr ne répondent pas) ; seule trace, un article de presse décrivant l'ouverture de « La Cavalerie », incubateur de Pôle Capital au 24 rue du 22 Novembre à Strasbourg. Aucune entité correspondante identifiée avec certitude au registre (des sociétés « POLE CAPITAL VENTURE » existent). Activité actuelle non confirmée : statut laissé actif faute de preuve de fermeture, données à vérifier."

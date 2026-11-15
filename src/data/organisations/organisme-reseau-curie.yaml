@@ -1,0 +1,79 @@
+# Réseau professionnel national (lot 1 animation, 2026-10-02).
+# Vérifié le 2026-10-02 : site officiel ouvert (accueil, « Nos actions », adhésion, mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "organisme-reseau-curie"
+nom: "Réseau C.U.R.I.E."
+nom_complet: "Association Réseau C.U.R.I.E."
+sigle: null
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "393702956"
+siret: "39370295600086"
+date_creation: "1991-03-29"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "28 rue Vignon, 75009 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (mentions légales du site) ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.curie.asso.fr/"
+page_utile: "https://www.curie.asso.fr/reseau-curie/les-membres/le-qui-fait-quoi-de-la-valorisation"
+email: null
+telephone: "01 42 05 44 15"
+linkedin: "https://www.linkedin.com/company/r-seau-c-u-r-i-e-"
+perimetre:
+  - "Public : professionnels de la valorisation de la recherche publique"
+  - "Membres : organismes de recherche, universités, CHU, grandes écoles, filiales de valorisation, acteurs de l'innovation (conseils en propriété industrielle, institutionnels, entreprises)"
+mission: "Association de 210 membres (universités, organismes, CHU, filiales) qui forme les professionnels de la valorisation, organise le congrès C.U.R.I.E., publie une enquête nationale et gère le cahier de laboratoire national."
+ecosysteme: "Le réseau indique 210 membres : établissements qui produisent la recherche publique et ont une mission de valorisation (organismes de recherche, universités, CHU, grandes écoles), filiales de valorisation, et acteurs de l'innovation (conseils en propriété industrielle, institutionnels, entreprises). Il siège, avec le Réseau SATT, au comité des associations nationales (NAAC) de l'association européenne ASTP."
+voies_valorisation:
+  - "Formations (catalogue, formations en intra, validation des acquis de l'expérience)"
+  - "Congrès C.U.R.I.E., École d'hiver de la valo, Knowledge Transfer International Symposium, événements digitaux"
+  - "Cahier de laboratoire national"
+  - "Enquête nationale sur les indicateurs de la valorisation"
+  - "Annuaire « Le qui fait quoi de la valorisation »"
+  - "Offres d'emploi (plateforme Valodeck)"
+  - "Programme Les Innopreneurs (formation des chercheurs à l'entrepreneuriat)"
+  - "Plateforme Getinlabs (offres de technologies et de compétences)"
+  - "Accompagnement des pôles universitaires d'innovation (PUI)"
+  - "Outils de sensibilisation des chercheurs (guide pratique, kit chercheur, MOOC)"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.curie.asso.fr/"
+    titre: "Site officiel — Réseau C.U.R.I.E."
+    consulte_le: "2026-10-02"
+  - url: "https://www.curie.asso.fr/reseau-curie/qui-sommes-nous/nos-actions"
+    titre: "Réseau C.U.R.I.E. — Nos actions"
+    consulte_le: "2026-10-02"
+  - url: "https://www.curie.asso.fr/reseau-curie/les-membres/adherer-au-reseau-curie"
+    titre: "Réseau C.U.R.I.E. — Adhérer au Réseau C.U.R.I.E."
+    consulte_le: "2026-10-02"
+  - url: "https://www.curie.asso.fr/node/21"
+    titre: "Réseau C.U.R.I.E. — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://astp4kt.eu/about/naac"
+    titre: "ASTP — National Associations Advisory Committee (NAAC)"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/393702956"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: "2026-09-04"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Fiche reprise le 2026-10-02 (lot 1 animation) : elle ne portait que le nom. SIREN, SIRET, adresse du siège et date de création repris du registre (recherche-entreprises.api.gouv.fr) ; la date est celle de l'inscription au répertoire SIRENE, le site dit seulement « depuis plus de 30 ans ». Écart d'adresse : les mentions légales indiquent un siège social « c/o AMUE, 103 bd Saint-Michel, 75005 Paris » et une adresse postale 28 rue Vignon ; le registre place le siège au 28 rue Vignon, retenu ici. Le SIRET des mentions légales est identique à celui du registre. Chiffres non repris en `chiffres` faute d'année : 210 membres (page « Nos actions ») et « plus de 3000 professionnels » (page d'adhésion, cotisation 2026 de 700 € HT). Direction (bureau, administrateurs, équipe) publiée sur le site mais non reprise. Département non renseigné (le déduire du code postal serait une inférence). Logo déjà présent dans public/logos, inchangé."
+note_publique: "Actif depuis plus de 30 ans selon son site ; la date de création affichée est celle de l’inscription au répertoire SIRENE."

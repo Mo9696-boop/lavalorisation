@@ -1,0 +1,50 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: bpifrance-garantie-innovation
+nom: Garantie Innovation
+nom_complet: Garantie Innovation
+categorie: garantie
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  TPE et PME immatriculées en France ; garantie de prêts bancaires d'au moins 2 ans finançant un projet d'innovation, quotité
+  générale de 60 %.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/garantie-innovation
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/garantie-innovation
+  titre: Garantie Innovation — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: >-
+  Garantit les prêts bancaires qui financent l'innovation, l'investissement immatériel et le besoin en fonds de roulement.
+region: null
+depenses:
+- investissement
+conditions:
+- TPE ou PME immatriculée en France
+- Prêt bancaire d'au moins 2 ans
+- Quotité garantie de 60 % dans le cas général
+- Entreprises en difficulté exclues

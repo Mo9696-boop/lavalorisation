@@ -1,0 +1,66 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-euratechnologies"
+nom: "EuraTechnologies"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "538862277"
+siret: "53886227700018"
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: "59"
+adresse: "165 AVENUE DE BRETAGNE 59000 LILLE"
+chef_de_file: null
+rattachement: null
+nature: "Société anonyme d'économie mixte à conseil d'administration (catégorie juridique 5515 au répertoire SIRENE)"
+ville:
+  - "Lille"
+  - "Roubaix"
+site_web: "https://www.euratechnologies.com/"
+page_utile: "https://www.euratechnologies.com/sites"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Pôle d'innovation créé en 2009 par la Métropole européenne de Lille, la Région Hauts-de-France et la Ville de Lille, qui incube et accélère des entrepreneurs de la tech sur plusieurs campus de la région."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.euratechnologies.com/"
+    titre: "Site officiel — EuraTechnologies"
+    consulte_le: 2026-10-03
+  - url: "https://www.euratechnologies.com/legal-notice"
+    titre: "EuraTechnologies — Mentions légales (SIRET 538 862 277 00018, 165 avenue de Bretagne 59000 Lille)"
+    consulte_le: 2026-10-01
+  - url: "https://www.euratechnologies.com/sites"
+    titre: "EuraTechnologies — Nos sites (dont le campus Blanchemaille à Roubaix)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/538862277"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — EURATECHNOLOGIES"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIRET donné par les mentions légales, conforme au registre (SAEM, active). Le site indique cinq campus en Hauts-de-France ; le campus Blanchemaille de Roubaix (incubateur et accélérateur e-commerce, RetailTech, PropTech) en fait partie : l'ancienne fiche incubateur-blanchemaille-by-euratechnologies est fusionnée ici le 2026-10-01. Libellé au registre : « EURATECHNOLOGIES »."
+note_publique: "Cinq campus en Hauts-de-France, dont Blanchemaille à Roubaix (incubateur et accélérateur e-commerce, RetailTech, PropTech)."

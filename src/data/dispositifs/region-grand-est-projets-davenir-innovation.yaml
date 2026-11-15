@@ -1,0 +1,71 @@
+# Fusion des lots lot-2, lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: region-grand-est-projets-davenir-innovation
+nom: Projets d'Avenir Innovation
+nom_complet: Projets d'Avenir Innovation – France 2030 – Grand Est
+categorie: subvention
+niveau: regional
+operateur: null
+financeurs:
+- financeur-region-grand-est
+stades:
+- detection-protection
+- maturation
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- startup
+domaines: []
+montant_min: 75000
+montant_max: 500000
+taux_financement: 50
+duree_mois: 24
+eligibilite: >-
+  PME et ETI implantées en Grand Est ; la phase de faisabilité couvre notamment les études juridiques et de propriété intellectuelle.
+calendrier:
+  type: date-limite
+  note: >-
+    L'appel à projets présenté sur la page est clos ; une éventuelle nouvelle édition sera annoncée sur la page officielle.
+site_web: https://www.grandest.fr
+page_officielle: https://innovationavenir.grandest.fr/projets-davenir-innovation/
+statut: clos
+sources:
+- url: https://innovationavenir.grandest.fr/projets-davenir-innovation/
+  document: null
+  titre: Projets d'Avenir Innovation – France 2030 – Grand Est
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Grand Est et État
+financeurs_noms:
+- Région Grand Est
+- État (France 2030)
+resume: Appel France 2030 finançant la faisabilité, études de PI comprises, puis le développement des PME et ETI.
+region: Grand Est
+echeances:
+- type: cloture
+  date: '2026-09-30'
+  precision: jour
+  libelle: Appel à projets Projets d'Avenir Innovation
+  source: https://innovationavenir.grandest.fr/projets-davenir-innovation/
+conditions:
+- PME ou ETI immatriculée au RCS
+- À jour des obligations fiscales, sociales et environnementales
+- Pas d'entreprise en difficulté
+- Aucune dépense avant la date de dépôt
+- Un projet sur un seul des deux volets
+- Projets collaboratifs labellisés par les pôles exclus
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Instruction par Bpifrance
+    delai: null
+  - etape: comite
+    libelle: Comité territorial (État, Région)
+    delai: null
+  audition: null
+  source: https://innovationavenir.grandest.fr/projets-davenir-innovation/
+  consulte_le: '2026-10-22'

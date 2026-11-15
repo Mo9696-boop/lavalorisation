@@ -1,0 +1,56 @@
+# Accélérateur biotech — Gene.iO, programme de Genopole.
+# Vérifié le 2026-10-29 : page officielle du programme (genopole.fr) et page de candidature 2026 (genopole.agorize.com, plateforme de Genopole), ouvertes.
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "accelerateur-genopole-gene-io"
+nom: "Gene.iO"
+nom_complet: "Gene.iO, l’accélérateur deeptech de Genopole"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "91"
+adresse: null
+chef_de_file: "Genopole"
+rattachement: null
+nature: "Programme d’accélération de Genopole, sans personnalité juridique propre"
+ville:
+  - "Évry-Courcouronnes"
+site_web: "https://www.genopole.fr/offres/programme-gene-io/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accélérateur d’un an pour les start-up deeptech et biotech de la santé, de la biotech industrielle et de la bioéconomie : audit, mentor, prêt à taux zéro de 20 000 € et accès aux plateformes technologiques de Genopole."
+ecosysteme: "Gene.iO fait suite au programme Shaker de Genopole, qui aide en six mois à passer de l’idée à la start-up biotech. Après un audit, l’accompagnement porte sur le développement commercial, l’accès au marché et l’international, la levée de fonds et la préparation de l’industrialisation."
+voies_valorisation: []
+stades: []
+domaines:
+  - "biotechnologies (santé, biotech industrielle, bioéconomie)"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.genopole.fr/offres/programme-gene-io/"
+    titre: "Genopole — Programme Gene.iO (programme d’un an ; coût 7 500 € ; prêt à taux zéro de 20 000 € sans prise de participation ; appel n° 6 clos le 17 août 2026, démarrage le 15 octobre 2026)"
+    consulte_le: 2026-10-29
+  - url: "https://www.genopole.fr/offres/programme-shaker/"
+    titre: "Genopole — Programme Shaker (« De l’idée à la startup biotech en 6 mois ! » ; la start-up « devient alors éligible au dispositif Gene.iO »)"
+    consulte_le: 2026-10-29
+  - url: "https://genopole.agorize.com/fr/challenges/gene-io-2026"
+    titre: "Genopole — Page de candidature Gene.iO 2026"
+    consulte_le: 2026-10-29
+derniere_verification: 2026-10-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Ajouté le 2026-10-29 (recherche des accélérateurs scientifiques). Programme sans entité propre, conduit par Genopole (groupement d’intérêt public, Évry-Courcouronnes) : SIREN du GIP non porté, le registre n’ayant pas pu être lu. Adresse laissée vide (la page renvoie à un plan d’accès sans adresse). Fiche de Genopole : biocluster-genopole. Nombre de plateformes retiré de la mission : 24 sur la page Gene.iO, 23 sur l’accueil de genopole.fr (2026-10-29)."
+note_publique: "Programme de Genopole, à Évry-Courcouronnes, sans entité propre, d’où l’absence de SIREN. Le programme coûte 7 500 € et Genopole n’entre pas au capital."

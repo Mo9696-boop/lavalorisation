@@ -1,0 +1,58 @@
+# Centre technique industriel (CTI) — liste DGE des CTI liés à l'industrie.
+# Vérifié le 2026-09-28 : liste DGE, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: cti-cticm
+nom: "CTICM"
+nom_complet: "Centre technique industriel de la construction métallique"
+sigle: "CTICM"
+type: critt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "775728785"
+siret: "77572878500053"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "Immeuble Le Sérience, avenue Carnot, 91300 Massy"
+chef_de_file: null
+rattachement: null
+nature: "Centre technique industriel (CTI) ; catégorie juridique 8470 au répertoire SIRENE"
+ville:
+  - "Massy"
+site_web: "https://www.cticm.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/775728785"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - industrialisation
+domaines: []
+effectif: null
+label: "Centre technique industriel (CTI)"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/secteurs-dactivite/industrie/les-centres-techniques-industriels-cti
+    titre: "DGE — Les Centres techniques industriels (CTI), liste des CTI liés à l’industrie (publiée le 16 juillet 2024)"
+    consulte_le: 2026-09-28
+  - url: https://reseau-cti.com/les-cti/annuaire-des-cti-et-cpde/
+    titre: "Réseau CTI — Annuaire des CTI et CPDE"
+    consulte_le: 2026-09-28
+  - url: https://www.cticm.com/
+    titre: "Site officiel — CTICM"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/775728785
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Nom complet repris de la liste DGE. Siège, SIREN et SIRET repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). Date de création laissée vide : le registre affiche une date conventionnelle, pas la date de création du centre. Rangé sous le type `critt` : c’est ce type qu’affiche la sous-catégorie « CRITT et centres techniques industriels » de /ecosysteme. L’annuaire du Réseau CTI indique aussi une implantation à Saint-Aubin (Espace technologique de L’Orme des Merisiers)."
+note_publique: "L’annuaire du Réseau CTI indique aussi une implantation à Saint-Aubin (Espace technologique de L’Orme des Merisiers)."

@@ -1,0 +1,84 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-22 : page officielle lue ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: anr-rch-patrimoine-climat
+nom: Partenariat européen RCH
+nom_complet: >-
+  Fondations pour un patrimoine culturel résilient face au climat — Évaluation et analyse de l'impact et des risques, prévention
+  des dommages et des pertes (partenariat européen RCH)
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+- pme
+domaines:
+- patrimoine culturel
+- climat
+montant_min: null
+montant_max: 350000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Trois à sept partenaires financés d'au moins trois pays, deux au plus par pays ; l'ANR ne finance que les partenaires français.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel transnational en deux étapes, propositions complètes sur invitation ; l'ANR finance jusqu'à 250 000 euros par partenaire
+    français, 350 000 euros s'il coordonne, pour 24 à 36 mois.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-26'
+  precision: jour
+  libelle: Appel 2027 (date indicative)
+  source: >-
+    https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+- type: cloture
+  date: '2027-01-11'
+  precision: jour
+  libelle: Étape 1 (pré-proposition, date indicative)
+  source: >-
+    https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+taux_reussite: null
+delai_decision: null
+site_web: https://www.heritageresearch-hub.eu/european-partnership-for-resilient-cultural-heritage/
+page_officielle: >-
+  https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+statut: actif
+sources:
+- url: >-
+    https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+  document: null
+  titre: Partenariat européen RCH, patrimoine culturel résilient face au climat — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- Union européenne (Horizon Europe)
+resume: Projets européens de recherche pour protéger le patrimoine culturel face au changement climatique.
+region: null
+conditions:
+- De 3 à 7 partenaires financés, d'au moins 3 pays
+- Au plus 2 partenaires financés par pays
+- L'ANR ne finance que les partenaires français
+- Pré-propositions et propositions rédigées en anglais
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: pré-proposition
+    delai: null
+  - etape: dossier
+    libelle: proposition détaillée, sur invitation seulement
+    delai: null
+  audition: null
+  source: >-
+    https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+  consulte_le: '2026-10-22'

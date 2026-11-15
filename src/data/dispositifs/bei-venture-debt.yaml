@@ -1,0 +1,49 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bei-venture-debt
+nom: Venture debt BEI
+nom_complet: Venture debt — Banque européenne d'investissement
+categorie: pret
+niveau: europeen
+operateur: financeur-bei
+financeurs:
+- financeur-bei
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines:
+- sciences de la vie
+- deeptech
+- cleantech
+montant_min: 10000000
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  PME et mid-caps très innovantes ayant levé auprès d'investisseurs professionnels, au stade commercial, avec des investissements
+  situés dans l'UE.
+calendrier:
+  type: continu
+  note: Produit permanent, sans appel daté.
+site_web: https://www.eib.org
+page_officielle: https://www.eib.org/en/products/equity/venture-debt/index
+statut: actif
+sources:
+- url: https://www.eib.org/en/products/equity/venture-debt/index
+  titre: Venture debt — European Investment Bank
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Banque européenne d'investissement
+financeurs_noms:
+- Banque européenne d'investissement
+resume: Dette à risque, généralement de 10 à 50 M€, pour les entreprises innovantes déjà financées en capital-risque.
+region: null
+conditions:
+- Entreprise ayant levé des fonds propres auprès d'investisseurs professionnels
+- Modèle économique et plan d'affaires durables
+- Projet au stade commercial (le stade pré-commercial peut être accepté)

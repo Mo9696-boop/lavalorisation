@@ -1,0 +1,43 @@
+accroche: "Repérer un résultat valorisable, vérifier qu'il est protégeable, puis le protéger avant de le divulguer."
+# Plage TRL : lecture éditoriale de LaValorisation (ce que le stade est), pas une règle officielle.
+trl:
+  de: 2
+  a: 4
+  pourquoi: "On repère un résultat formulé et prouvé, et on le protège avant sa validation en laboratoire."
+  lecture_editoriale: true
+sortie: "Une invention déclarée, évaluée et protégée, avec une stratégie de propriété intellectuelle."
+chiffres_cles:
+  - { valeur: 4650, unite: "brevets", libelle: "Brevets prioritaires déposés par les SATT depuis 2012", source: "https://www.satt.fr/resultats-satt-1er-janvier-2026/", annee: 2026 }
+  - { valeur: 5000, unite: "€", libelle: "Financement INPI maximum cumulé du Pass PI", source: "https://www.inpi.fr/nos-solutions/financer-sa-propriete-intellectuelle/pass-pi", annee: 2026 }
+  - { valeur: 50, unite: "%", libelle: "Réduction des principales redevances brevet INPI", source: "https://www.inpi.fr/ressources/propriete-intellectuelle/tarifs-procedures-et-prestations-de-linpi", annee: 2026 }
+  - { valeur: 75, unite: "%", libelle: "Remboursement maximal des dépôts, Fonds PME EUIPO", source: "https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026", annee: 2026 }
+  - { valeur: 150000, unite: "€", libelle: "Montant d'une ERC Proof of Concept", source: "https://erc.europa.eu/apply-grant/proof-concept", annee: 2026 }
+acteurs:
+  - { famille: "SATT", role: "Protègent les inventions des laboratoires publics", exemples: [organisme-reseau-satt] }
+  - { famille: "INPI", role: "Diagnostics gratuits et prise en charge de prestations PI", exemples: [inpi-prediagnostic-pi, inpi-pass-pi, inpi-programme-start-up] }
+  - { famille: "Bpifrance", role: "Diagnostic stratégie PI subventionné pour les entreprises", exemples: [organisme-bpifrance, bpifrance-diag-strategie-pi] }
+  - { famille: "Régions", role: "Aides à l'innovation incluant les dépenses de PI", exemples: [region-ile-de-france-innovup, region-bourgogne-franche-comte-fri, region-pays-de-la-loire-acces-recherche] }
+  - { famille: "Union européenne", role: "Remboursement des dépôts, preuve de concept, conseil gratuit", exemples: [euipo-fonds-pme, erc-proof-of-concept, commission-europeenne-european-ip-helpdesk] }
+points_attention:
+  - { texte: "La réduction de 50 % des redevances brevet se demande au moment du dépôt.", source: "https://www.inpi.fr/ressources/propriete-intellectuelle/tarifs-procedures-et-prestations-de-linpi" }
+  - { texte: "FRI Bourgogne-Franche-Comté : déposer le dossier avant d'engager l'action.", source: "https://www.bourgognefranchecomte.fr/node/386" }
+  - { texte: "Pass PI : trois prestations au plus, 10 000 € de coûts cumulés maximum.", source: "https://www.inpi.fr/nos-solutions/financer-sa-propriete-intellectuelle/pass-pi" }
+  - { texte: "Fonds PME 2026 : chèques IP Scan et marques épuisés, chèque brevets encore ouvert.", source: "https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026" }
+suite: "Une invention protégée peut entrer en maturation : la SATT investit alors pour transformer le résultat de recherche en futur produit."
+liens_utiles:
+  - { titre: "Chercheurs — Réseau SATT", url: "https://www.satt.fr/chercheurs/" }
+  - { titre: "Pass PI — INPI", url: "https://www.inpi.fr/nos-solutions/financer-sa-propriete-intellectuelle/pass-pi" }
+  - { titre: "Tarifs des procédures et prestations de l'INPI", url: "https://www.inpi.fr/ressources/propriete-intellectuelle/tarifs-procedures-et-prestations-de-linpi" }
+  - { titre: "Diag Stratégie Propriété Intellectuelle — Bpifrance", url: "https://diaginno.bpifrance.fr/produit/diagnostic-strategie-pi/" }
+  - { titre: "Fonds pour les PME 2026 — EUIPO", url: "https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026" }
+  - { titre: "European IP Helpdesk", url: "https://intellectual-property-helpdesk.ec.europa.eu/index_en" }
+sources:
+  - { url: "https://www.satt.fr/resultats-satt-1er-janvier-2026/", titre: "Les résultats des SATT au 1er janvier 2026 — Réseau SATT", consulte_le: 2026-10-05 }
+  - { url: "https://www.satt.fr/chercheurs/", titre: "Chercheurs — Réseau SATT", consulte_le: 2026-10-05 }
+  - { url: "https://www.inpi.fr/nos-solutions/financer-sa-propriete-intellectuelle/pass-pi", titre: "Pass PI — INPI", consulte_le: 2026-10-05 }
+  - { url: "https://www.inpi.fr/ressources/propriete-intellectuelle/tarifs-procedures-et-prestations-de-linpi", titre: "Tarifs des procédures et prestations de l'INPI", consulte_le: 2026-10-05 }
+  - { url: "https://www.bourgognefranchecomte.fr/node/386", titre: "Fonds régional d'aide à l'innovation (FRI) — Région Bourgogne-Franche-Comté", consulte_le: 2026-10-05 }
+  - { url: "https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026", titre: "Fonds pour les PME 2026 — EUIPO", consulte_le: 2026-10-05 }
+  - { url: "https://erc.europa.eu/apply-grant/proof-concept", titre: "Proof of Concept Grant — European Research Council", consulte_le: 2026-10-05 }
+  - { url: "https://intellectual-property-helpdesk.ec.europa.eu/index_en", titre: "European IP Helpdesk — Commission européenne", consulte_le: 2026-10-05 }
+  - { url: "https://diaginno.bpifrance.fr/produit/diagnostic-strategie-pi/", titre: "Diag Stratégie PI — Bpifrance", consulte_le: 2026-10-05 }

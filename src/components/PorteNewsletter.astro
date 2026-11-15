@@ -1,0 +1,214 @@
+---
+/**
+ * La grande porte d’une newsletter : le geste de BoutonNav (barre à l’encre,
+ * ombre dure, flèche), avec en plus une mosaïque de quatre de ses
+ * illustrations — on reconnaît la newsletter avant d’avoir lu son nom.
+ *
+ * Utilisée sur /newsletters et sur la page d’accueil. `vt` relie le nom au
+ * titre de la page de la newsletter (transition entre pages).
+ */
+import { compteArticles, dimensions, urlNewsletter, type Newsletter } from '../lib/newsletters';
+
+interface Props {
+  newsletter: Newsletter;
+  /** Sur fond encre (page d’accueil) : rien ne change, sauf l’ombre. */
+  surEncre?: boolean;
+  /** Niveau du titre dans la page (h2 sur /newsletters, h3 à l’accueil). */
+  niveau?: 'h2' | 'h3';
+  /** Accueil : version courte, trois portes côte à côte (mosaïque au-dessus). */
+  compact?: boolean;
+  /** Première porte visible à l'arrivée : ses images se chargent tout de suite. */
+  prioritaire?: boolean;
+}
+const { newsletter: n, surEncre = false, niveau = 'h2', compact = false, prioritaire = false } = Astro.props;
+const Titre = niveau;
+const mosaique = n.articles.slice(0, 4);
+---
+
+<a
+  class:list={['porte-nl', 'presse', 'presse--haut', { 'porte-nl--sur-encre': surEncre, 'porte-nl--compact': compact }]}
+  href={urlNewsletter(n)}
+>
+  <span class="porte-nl__barre" aria-hidden="true" style={`view-transition-name: vt-nl-${n.id}-trait`}></span>
+  <span class:list={['porte-nl__mosaique', `porte-nl__mosaique--${mosaique.length}`]} aria-hidden="true">
+    {
+      mosaique.map((a) => {
+        const d = dimensions(a.image);
+        return <img src={a.image} alt="" width={d.largeur} height={d.hauteur} loading={prioritaire ? 'eager' : 'lazy'} decoding="async" />;
+      })
+    }
+  </span>
+  <span class="porte-nl__corps">
+    <Titre
+      class="porte-nl__nom"
+      style={`view-transition-name: vt-nl-${n.id}`}
+      lang={n.langue_nom === 'fr' ? undefined : n.langue_nom}
+    >
+      {n.nom}
+    </Titre>
+    {n.accroche && <span class="porte-nl__accroche">{n.accroche}</span>}
+    <span class="etiquette etiquette--compte porte-nl__compte">{compteArticles(n.articles.length)}</span>
+  </span>
+  <span class="porte-nl__fleche" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h13M13 6l6 6-6 6" />
+    </svg>
+  </span>
+</a>
+
+<style>
+  .porte-nl {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 4fr) minmax(0, 7fr) auto;
+    align-items: center;
+    gap: var(--e-6);
+    overflow: hidden;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .porte-nl--sur-encre {
+    box-shadow: 8px 8px 0 0 var(--n-400);
+  }
+  .porte-nl--sur-encre:hover,
+  .porte-nl--sur-encre:focus-visible {
+    box-shadow: 4px 4px 0 0 var(--n-400);
+  }
+  .porte-nl__barre {
+    align-self: stretch;
+    background: var(--encre-2);
+    border-right: var(--trait) solid var(--encre);
+  }
+
+  /* La mosaïque : 2 × 2, chaque vignette entière (contain sur le papier). */
+  .porte-nl__mosaique {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-2);
+    padding-block: var(--e-4);
+  }
+  .porte-nl__mosaique--1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .porte-nl__mosaique img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--n-50);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+  }
+
+  .porte-nl__corps {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--e-3);
+    min-width: 0;
+    padding-block: var(--e-4);
+  }
+  .porte-nl__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: var(--i-titre);
+    width: fit-content;
+    max-width: 100%;
+  }
+  .porte-nl__accroche {
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 44ch;
+  }
+  .porte-nl__compte {
+    margin-top: var(--e-1);
+  }
+  .porte-nl__fleche {
+    display: grid;
+    place-items: center;
+    padding-right: var(--e-8);
+    color: var(--encre);
+  }
+
+  /* Téléphone et tablette étroite : la mosaïque passe au-dessus du texte. */
+  @media (max-width: 48rem) {
+    .porte-nl {
+      grid-template-columns: 10px minmax(0, 1fr) auto;
+      grid-template-areas:
+        'barre mosaique mosaique'
+        'barre corps fleche';
+      gap: 0 var(--e-4);
+    }
+    .porte-nl__barre {
+      grid-area: barre;
+    }
+    .porte-nl__mosaique {
+      grid-area: mosaique;
+      padding: var(--e-4) var(--e-4) 0 0;
+    }
+    .porte-nl__corps {
+      grid-area: corps;
+      padding-block: var(--e-4) var(--e-5);
+    }
+    .porte-nl__fleche {
+      grid-area: fleche;
+      padding-right: var(--e-4);
+    }
+    .porte-nl__nom {
+      font-size: var(--t-xl);
+    }
+    .porte-nl__compte {
+      white-space: normal;
+    }
+  }
+  /* Version courte (accueil) : barre en haut, mosaïque, puis le texte. */
+  .porte-nl--compact {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'barre barre'
+      'mosaique mosaique'
+      'corps fleche';
+    grid-template-rows: auto auto 1fr;
+    gap: 0 var(--e-3);
+    align-items: start;
+    height: 100%;
+  }
+  .porte-nl--compact .porte-nl__barre {
+    grid-area: barre;
+    height: 10px;
+    border-right: 0;
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .porte-nl--compact .porte-nl__mosaique {
+    grid-area: mosaique;
+    gap: var(--e-1);
+    padding: var(--e-4) var(--e-4) 0;
+  }
+  .porte-nl--compact .porte-nl__corps {
+    grid-area: corps;
+    align-self: stretch;
+    gap: var(--e-2);
+    padding: var(--e-4) 0 var(--e-5) var(--e-4);
+  }
+  .porte-nl--compact .porte-nl__nom {
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  }
+  .porte-nl--compact .porte-nl__accroche {
+    font-size: var(--t-sm);
+  }
+  /* Le compte d'articles calé en bas, à la hauteur de la flèche, sur les
+     trois portes, quelle que soit la longueur du nom ou de l'accroche. */
+  .porte-nl--compact .porte-nl__compte {
+    margin-top: auto;
+  }
+  .porte-nl--compact .porte-nl__fleche {
+    grid-area: fleche;
+    align-self: end;
+    padding: 0 var(--e-4) var(--e-5) 0;
+  }
+</style>

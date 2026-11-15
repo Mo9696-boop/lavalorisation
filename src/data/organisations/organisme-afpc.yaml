@@ -1,0 +1,65 @@
+# Réseau national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « À propos », gouvernance, mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-afpc"
+nom: "AFPC"
+nom_complet: "Association française des pôles de compétitivité"
+sigle: "AFPC"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "802547125"
+siret: "80254712500038"
+date_creation: "2013-12-16"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "17 rue de l'Amiral Hamelin, 75016 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.afpc.eu/fr"
+page_utile: "https://www.afpc.eu/fr/les-poles"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Membres : pôles de compétitivité"
+mission: "L'AFPC porte la voix des pôles de compétitivité français et défend leurs intérêts auprès des pouvoirs publics nationaux et européens, développe leur action au niveau européen et facilite les échanges de bonnes pratiques entre pôles."
+ecosysteme: "Créée le 16 décembre 2013 avec le soutien de la Caisse des Dépôts et Consignations et de la DGE. Le site annonce 53 pôles membres (chiffre non daté). Trois commissions permanentes : France, Europe, PME. Les pôles de compétitivité ont leurs propres fiches sur le site."
+voies_valorisation:
+  - "Représentation des pôles auprès de l'État, des Régions et de la Commission européenne"
+  - "Accès des pôles et de leurs membres aux programmes européens"
+  - "Échanges de bonnes pratiques entre pôles"
+  - "Soutien aux PME des pôles"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.afpc.eu/fr"
+    titre: "Site officiel — AFPC"
+    consulte_le: "2026-10-02"
+  - url: "https://www.afpc.eu/fr/a-propos"
+    titre: "AFPC — À propos"
+    consulte_le: "2026-10-02"
+  - url: "https://www.afpc.eu/fr/la-gouvernance"
+    titre: "AFPC — La gouvernance"
+    consulte_le: "2026-10-02"
+  - url: "https://www.afpc.eu/fr/pages/legales-mentions"
+    titre: "AFPC — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/802547125"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau des pôles de compétitivité (fiches de type pole-competitivite). SIREN, SIRET et siège : registre (Annuaire des Entreprises), dénomination « Association française des pôles de compétitivité ». Date de création : page « À propos » du site."
+note_publique: "Tête de réseau des pôles de compétitivité, qui ont chacun leur fiche."

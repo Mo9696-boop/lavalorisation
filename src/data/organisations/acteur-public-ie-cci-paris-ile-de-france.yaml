@@ -1,0 +1,58 @@
+# Lot C du 2026-10-23 — offre d'intelligence économique et de veille de la CCI Paris Île-de-France.
+# Vérifié le 2026-10-23 sur le site officiel (entreprises.cci-paris-idf.fr) et au registre (recherche-entreprises.api.gouv.fr).
+id: acteur-public-ie-cci-paris-ile-de-france
+nom: "CCI Paris Île-de-France — intelligence économique"
+nom_complet: "Chambre de commerce et d'industrie de région Paris Île-de-France"
+sigle: "CCI Paris Île-de-France"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "130017270"
+siret: "13001727000054"
+date_creation: "2013-01-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "11 RUE LEON JOUHAUX 75010 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Chambre de commerce et d'industrie de région, établissement public (catégorie juridique 7381 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.entreprises.cci-paris-idf.fr/"
+page_utile: "https://www.entreprises.cci-paris-idf.fr/dossiers/intelligence-economique-anticiper-et-securiser-son-marche"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Formation en ligne gratuite à l'intelligence économique"
+  - "Veille économique"
+  - "Accès à l'information stratégique internationale"
+  - "Sécurité économique et e-réputation"
+mission: "La CCI Paris Île-de-France forme gratuitement en ligne à l'intelligence économique et à la veille, et guide les entreprises pour surveiller leurs marchés et protéger leurs informations."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.cci-paris-idf.fr/dossiers/intelligence-economique-anticiper-et-securiser-son-marche
+    titre: "CCI Paris Île-de-France — Intelligence économique : anticiper et sécuriser son marché"
+    consulte_le: 2026-10-23
+  - url: https://www.entreprises.cci-paris-idf.fr/offres/formation-intelligence-economique
+    titre: "CCI Paris Île-de-France — Formation à l'intelligence économique"
+    consulte_le: 2026-10-23
+  - url: https://recherche-entreprises.api.gouv.fr/search?q=chambre%20de%20commerce%20et%20d%27industrie%20de%20region%20paris%20ile%20de%20france
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — CHAMBRE DE COMMERCE ET D INDUSTRIE DE REGION PARIS ILE DE FRANCE (CCIR), SIREN 130017270, actif"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Formation : 6 heures sur 3 semaines, en ligne, gratuite sur inscription, quatre sessions par an (dernière session 2026 annoncée du 30 novembre au 18 décembre). Elle a été produite pour le Centre du commerce international (ITC) et vise un contexte international. Les rubriques veille, information stratégique, sécurité économique et e-réputation sont des fiches pratiques et services du dossier ; leurs tarifs ne sont pas affichés. Identité, SIRET, siège et date d'immatriculation repris du registre."

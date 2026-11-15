@@ -1,0 +1,61 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-bordeaux
+nom: "CHU Bordeaux"
+nom_complet: "Centre Hospitalier Universitaire de Bordeaux"
+sigle: null
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "263305823"
+siret: "26330582300019"
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "33"
+adresse: "12 RUE DUBERNAT 33400 TALENCE"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Bordeaux"
+site_web: "https://www.chu-bordeaux.fr/"
+page_utile: "https://www.chu-bordeaux.fr/Professionnels-recherche/Recherche-clinique-et-Innovation/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chu-bordeaux/"
+    titre: "CHU Bordeaux — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-bordeaux.fr/"
+    titre: "Site officiel — CHU Bordeaux"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-bordeaux.fr/Professionnels-recherche/Recherche-clinique-et-Innovation/"
+    titre: "Recherche clinique et Innovation — CHU de Bordeaux"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/263305823"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Siège au registre : Talence. Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE BORDEAUX »."

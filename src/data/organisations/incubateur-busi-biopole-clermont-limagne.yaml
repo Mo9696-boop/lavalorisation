@@ -1,0 +1,64 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-busi-biopole-clermont-limagne"
+nom: "BUSI"
+nom_complet: "BUSI by Clermont Auvergne Innovation"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: null
+chef_de_file: "Clermont Auvergne Innovation (filiale de valorisation de l’Université Clermont Auvergne)"
+rattachement: null
+nature: "Activité d'incubation d'une filiale de valorisation universitaire depuis 2021"
+ville: []
+site_web: "https://www.clermontauvergneinnovation.com/"
+page_utile: "https://www.clermontauvergneinnovation.com/entrepreneur/incubation/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne, au sein de Clermont Auvergne Innovation, des projets de création d'entreprises innovantes issus ou liés à la recherche, sur six à vingt-quatre mois."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.uca.fr/recherche/valorisation-et-innovation/les-partenaires-institutionnels/incubateur-busi"
+    titre: "Université Clermont Auvergne — Incubateur BUSI"
+    consulte_le: 2026-09-29
+  - url: "https://leconnecteur.org/actualites/busi-lincubateur-auvergnat-dentreprises-innovantes-rejoint-clermont-auvergne-innovation/"
+    titre: "Le Connecteur — BUSI rejoint Clermont Auvergne Innovation (communiqué, 6 janvier 2021)"
+    consulte_le: 2026-09-29
+  - url: "https://www.clermontauvergneinnovation.com/entrepreneur/incubation/"
+    titre: "Clermont Auvergne Innovation — Incubation"
+    consulte_le: 2026-09-29
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Créé en 1999 à l'initiative de l'Université d'Auvergne, de l'Université Blaise-Pascal, de la Sofimac et du Centre Jean Perrin, parmi les premiers incubateurs labellisés par le ministère (UCA, communiqué de 2021). Le 1er janvier 2021, ses activités ont été transférées à Clermont Auvergne Innovation (communiqué publié par Le Connecteur) ; RETIS le compte toujours parmi les incubateurs de la recherche publique sous le nom « BUSI By Clermont Auvergne Innovation » (2023). La page d'incubation actuelle de la filiale ne reprend pas le nom BUSI. L'ancien domaine busi.fr n'est plus celui de l'incubateur (page générique sans éditeur identifié). Ville non renseignée : les sources donnent des adresses différentes (Clermont-Ferrand, Saint-Beauzire, Aubière pour le siège de la filiale). Un ancien SIREN BUSI (428083273) est fermé au registre depuis 2003. Distinct du Biopôle Clermont-Limagne (fiche incubateur-biopole-clermont-limagne, syndicat mixte qui hébergeait l'incubateur). Le 2026-09-29, la pseudo-fiche incubateur-food-inov-clermont-ecosystem a été retirée : aucune structure « Food'Inov » n'a été trouvée."
+note_publique: "Créé en 1999, parmi les premiers incubateurs labellisés par le ministère. Depuis le 1er janvier 2021, ses activités sont transférées à Clermont Auvergne Innovation."

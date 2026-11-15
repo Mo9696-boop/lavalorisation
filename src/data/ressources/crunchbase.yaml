@@ -1,0 +1,50 @@
+# Ressources — lot E du 2026-10-23.
+id: crunchbase
+titre: "Crunchbase"
+type: outil
+organisme: "Crunchbase"
+url: "https://www.crunchbase.com/"
+langue: en
+section: ressources
+resume: "Base mondiale de données sur les entreprises privées : levées de fonds, investisseurs, dirigeants, concurrents. Utile pour situer une start-up issue de la recherche face à ses concurrents et repérer les fonds qui investissent dans son domaine."
+stades:
+  - incubation
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Start-up"
+  - "Chargé de valorisation"
+  - "Investisseur"
+acces: freemium
+langues:
+  - en
+question: "Qui finance les concurrents de ma future start-up ?"
+etapes: []
+sans_etapes: blocage
+cas_usage:
+  - "Cartographier les concurrents d’un projet de création"
+  - "Repérer les investisseurs actifs dans un secteur"
+  - "Suivre les levées d’une start-up essaimée"
+forces:
+  - "Compte gratuit : fiches et recherche"
+  - "Levées de fonds, investisseurs et entreprises similaires"
+limites:
+  - "Interface en anglais"
+  - "Compte gratuit limité ; prévisions et exports payants"
+chiffres: []
+liens:
+  - bpifrance-le-lab
+  - annuaire-entreprises
+organisation: null
+logo: null
+sources:
+  - url: "https://www.crunchbase.com/"
+    document: null
+    titre: "Crunchbase — accueil"
+    consulte_le: 2026-10-23
+  - url: "https://www.crunchbase.com/buy/select-product"
+    document: null
+    titre: "Crunchbase — offres et FAQ (compte gratuit)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

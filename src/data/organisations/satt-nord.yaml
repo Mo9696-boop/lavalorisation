@@ -1,0 +1,71 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-nord
+nom: "SATT Nord"
+nom_complet: "SATT NORD"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "753847011"
+siret: "75384701100057"
+date_creation: "2012-07-26"
+remplace_par: null
+region: "Hauts-de-France / Grand Est"
+departement: "59"
+adresse: "Immeuble Central, 16 rue de Tournai, 59800 Lille, France"
+ville:
+  - "Lille"
+site_web: "https://sattnord.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/753847011"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Hauts-de-France"
+  - "Champagne-Ardenne"
+mission: "Détecte et évalue les inventions des établissements de recherche des Hauts-de-France et de Champagne-Ardenne, les protège, finance leur maturation, parfois avec une entreprise, puis les cède par licence ou start-up."
+ecosysteme: "Établissements de recherche actionnaires des Hauts-de-France et de Champagne-Ardenne."
+voies_valorisation:
+  - "Détection"
+  - "Évaluation"
+  - "Propriété intellectuelle"
+  - "Maturation"
+  - "Co-maturation avec les entreprises"
+  - "Licences"
+  - "Création d’entreprise et de start-up"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://sattnord.fr/qui-sommes-nous-2/"
+    titre: "Qui sommes-nous — SATT Nord"
+    consulte_le: 2026-10-03
+  - url: "https://sattnord.fr/qui-sommes-nous-2/missions/"
+    titre: "Missions — SATT Nord"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/753847011"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SATT NORD"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: null

@@ -1,0 +1,52 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-avance-cir
+nom: Avance+ CIR
+nom_complet: Avance+ CIR — mobilisation du crédit d'impôt recherche (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Avance de trésorerie sur la créance de crédit d'impôt recherche, sans attendre son remboursement par l'État.
+region: null
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines: []
+montant_min: 100000
+montant_max: null
+taux_financement: 80
+duree_mois: 12
+eligibilite: >-
+  Entreprise détenant une créance de CIR non imputée sur l'impôt, dépenses validées par un expert indépendant ; avance jusqu'à
+  80 % de la créance cédée.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/avance-cir
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/avance-cir
+  document: null
+  titre: Avance+ CIR — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Créance de CIR non imputée sur l'impôt sur les sociétés
+- Dépenses validées par un expert indépendant
+- Créance de CIR cédée à Bpifrance

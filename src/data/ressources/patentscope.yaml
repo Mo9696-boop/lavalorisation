@@ -1,0 +1,46 @@
+# Ressources — lot E du 2026-10-23.
+id: patentscope
+titre: "PATENTSCOPE"
+type: outil
+organisme: "Organisation mondiale de la propriété intellectuelle (OMPI)"
+url: "https://patentscope.wipo.int/"
+langue: en
+section: ressources
+resume: "Base de brevets de l’OMPI : les demandes internationales PCT en texte intégral dès leur publication, plus les brevets d’offices nationaux et régionaux. Recherche par mots, classification ou composé chimique, avec traduction intégrée."
+stades:
+  - recherche
+  - detection-protection
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - multi
+question: "Une demande internationale PCT existe-t-elle déjà sur ce sujet ?"
+etapes: []
+sans_etapes: blocage
+cas_usage:
+  - "Lire une demande PCT le jour de sa publication"
+  - "Chercher un composé chimique dans les brevets"
+  - "Traduire un brevet rédigé dans une autre langue"
+forces:
+  - "Demandes PCT en texte intégral dès publication"
+  - "Recherche par structure chimique"
+  - "Traduction WIPO Translate, guides et webinaires gratuits"
+limites:
+  - "Couverture variable selon les offices nationaux"
+  - "Interface en anglais par défaut"
+chiffres: []
+liens:
+  - google-patents
+  - academie-ompi
+  - registre-europeen-brevets
+organisation: null
+logo: null
+sources:
+  - url: "https://www.wipo.int/en/web/patentscope"
+    document: null
+    titre: "OMPI — PATENTSCOPE, page de présentation"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

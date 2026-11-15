@@ -1,0 +1,84 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: fondation-arc-prix-de-these-oberling-haguenau
+nom: Prix de thèse Oberling-Haguenau
+nom_complet: Prix de thèse Oberling-Haguenau Fondation ARC
+categorie: bourse
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+stades:
+- recherche
+beneficiaires:
+- chercheur
+domaines:
+- cancer
+montant_min: null
+montant_max: 5000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Thèse en cancérologie soutenue en France entre le 1er septembre 2024 et le 31 août 2026, avec un article en premier auteur.
+calendrier:
+  type: date-limite
+  note: Prix annuel ; l'édition 2026 a clos le 26 octobre 2026 à midi, résultats annoncés en décembre 2026.
+echeances:
+- type: cloture
+  date: '2026-10-26'
+  precision: jour
+  libelle: Édition 2026 (à midi)
+  source: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+- type: resultats
+  date: '2026-12-01'
+  precision: mois
+  libelle: Édition 2026
+  source: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+- type: ouverture
+  date: '2026-09-07'
+  precision: jour
+  libelle: 4e édition, lancement
+  source: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+delai_decision:
+  mois: 2
+  libelle: 'Édition 2026 : clôture le 26 octobre 2026, résultats en décembre 2026.'
+  source: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+  consulte_le: '2026-10-08'
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+  document: null
+  titre: 4e Prix de thèse Oberling-Haguenau Fondation ARC — Fondation ARC
+  consulte_le: '2026-11-12'
+- url: https://www.fondation-arc.org/appels-a-projets/
+  document: null
+  titre: Appels à projets — Fondation ARC
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+resume: Prix de 5 000 € récompensant un jeune docteur en cancérologie.
+region: null
+conditions:
+- Thèse en cancérologie réalisée en France
+- Thèse soutenue entre le 1er septembre 2024 et le 31 août 2026
+- Un article original en premier auteur ou premier co-auteur, publié ou accepté au 26 octobre 2026
+selection:
+  etapes:
+  - etape: dossier
+    libelle: CV, lettre de motivation, résumé des travaux de thèse, lettre de recommandation du directeur de thèse
+    delai: null
+  - etape: comite
+    libelle: Jury composé des membres du Conseil scientifique de la Fondation ARC
+    delai: null
+  - etape: resultats
+    libelle: Résultats en décembre 2026
+    delai: null
+  audition: null
+  source: https://www.fondation-arc.org/appels-a-projets/4e-prix-de-these-oberling-haguenau-fondation-arc/
+  consulte_le: '2026-10-22'

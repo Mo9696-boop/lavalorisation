@@ -1,0 +1,59 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: aid-theses-classiques
+nom: Thèses AID classiques
+nom_complet: Appel à projets Thèses AID classiques
+categorie: bourse
+niveau: national
+operateur: financeur-aid
+financeurs:
+- financeur-aid
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Étudiants ressortissants de l'UE, du Royaume-Uni ou de la Suisse ; le directeur de thèse cherche un cofinanceur.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; résultats de l'édition 2026 publiés le 7 juillet 2026.
+site_web: https://www.defense.gouv.fr/aid/
+page_officielle: https://www.defense.gouv.fr/aid/theses-aid-classiques-2026
+statut: clos
+sources:
+- url: https://www.defense.gouv.fr/aid/theses-aid-classiques-2026
+  document: null
+  titre: Thèses AID classiques 2026 — Ministère des Armées
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence de l'innovation de défense
+financeurs_noms:
+- Agence de l'innovation de défense
+resume: Cofinance une centaine de thèses par an sur des sujets d'intérêt défense.
+region: null
+echeances:
+- type: resultats
+  date: '2026-07-07'
+  precision: jour
+  libelle: Résultats de l'appel 2026
+  source: https://www.defense.gouv.fr/aid/theses-aid-classiques-2026
+conditions:
+- Étudiant ressortissant de l'Union européenne, du Royaume-Uni ou de la Suisse
+- Thèse qui ne commence pas avant le 1er octobre 2026
+- Le directeur de thèse trouve un cofinanceur qui complète l'aide AID
+selection:
+  etapes:
+  - etape: dossier
+    libelle: une seule phase, dossier de candidature complet
+    delai: null
+  audition: null
+  source: https://www.defense.gouv.fr/aid/theses-aid-classiques-2026
+  consulte_le: '2026-10-22'

@@ -1,0 +1,34 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18, lot A).
+id: cabinet-recrutement-life-science-hires
+nom: "Life Science Hires"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet de recrutement en sciences de la vie (pharma, biotech, dispositifs médicaux, diagnostic), rattaché à Hires Group. Son équipe France recrute en R&D, développement et opérations cliniques, affaires médicales et réglementaires, production et qualité. Il propose aussi l'externalisation du recrutement (RPO)."
+ville:
+  - Mérignac
+region: null
+site_web: "https://hires.group/fr/life-science-hires/"
+offres_url: "https://hires.group/fr/life-science-hires/life-science-jobs/"
+linkedin: "https://www.linkedin.com/company/life-science-hires/"
+sources:
+  - url: "https://hires.group/fr/life-science-hires/"
+    titre: "Life Science Hires (accueil, bureaux)"
+    consulte_le: 2026-10-18
+  - url: "https://hires.group/fr/life-science-hires/pharmaceuticals-biotech/"
+    titre: "Pharmaceutique & Biotech : profils recrutés"
+    consulte_le: 2026-10-18
+  - url: "https://hires.group/fr/life-science-hires/lsh-about-us/"
+    titre: "Notre histoire"
+    consulte_le: 2026-10-18
+  - url: "https://hires.group/fr/life-science-hires/life-science-jobs/"
+    titre: "Offres d'emploi en Life Sciences"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Accueil lu : siège à Exeter (Royaume-Uni), agence au 3 rue du Golf, Parc Innolin, 33700 Mérignac ; équipe dédiée à la France. Page Pharmaceutique & Biotech : profils R&D (drug discovery, développement et opérations cliniques, affaires médicales, pharmacovigilance, affaires réglementaires), commercial et stratégie, production et qualité. Page d'offres (chargée en JavaScript, lue dans le navigateur le 2026-10-18) : 3 annonces, dont 2 en France (Saclay, Gidy) et 1 poste interne à Exeter. Raison sociale non lue. Aucune mention des docteurs. Logo : seule une version blanche existe sur le site, donc pas de logo."

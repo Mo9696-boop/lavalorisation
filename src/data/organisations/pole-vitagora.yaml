@@ -1,0 +1,66 @@
+# Pôle de compétitivité — annuaire DGE des pôles labellisés (phase V, 2023-2026).
+# Vérifié le 2026-09-29 : fiche DGE, site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+id: pole-vitagora
+nom: Vitagora
+nom_complet: Vitagora Pôle
+sigle: null
+type: pole-competitivite
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "487507121"
+date_creation: "2005-11-21"
+siret: "48750712100043"
+remplace_par: null
+region: Bourgogne-Franche-Comté
+departement: "21"
+adresse: 16 RUE DE L'HOPITAL, 21000 DIJON
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Dijon
+site_web: https://www.vitagora.com/
+page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/vitagora
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - Bourgogne-Franche-Comté
+  - Île-de-France
+mission: Pôle de compétitivité agroalimentaire de Bourgogne-Franche-Comté et d'Île-de-France.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - Agriculture
+  - Agroalimentaire
+effectif: null
+label: Pôle de compétitivité labellisé par l'État et les Régions pour la phase V (2023-2026)
+label_valide_jusqu_a: "2026"
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/vitagora
+    titre: "DGE — Annuaire des pôles de compétitivité : fiche Vitagora"
+    consulte_le: "2026-09-29"
+  - url: https://www.entreprises.gouv.fr/priorites-et-actions/autonomie-strategique/soutenir-linnovation-dans-les-secteurs-strategiques-de-5
+    titre: DGE — Présentation des pôles de compétitivité (52 pôles labellisés ; page mise à jour le 27 juillet 2026)
+    consulte_le: "2026-09-29"
+  - url: https://presse.economie.gouv.fr/715-bruno-le-maire-roland-lescure-et-carole-delga-annoncent-la-labellisation-de-55-poles-de-competitivite-pour-la-phase-v-2023-2026/
+    titre: Communiqué de presse n°715 du 27 mars 2023 — labellisation de 55 pôles de compétitivité pour la phase V (2023-2026)
+    consulte_le: "2026-09-29"
+  - url: https://www.vitagora.com/
+    titre: Site officiel — Vitagora
+    consulte_le: "2026-09-29"
+  - url: https://www.vitagora.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/487507121
+    titre: Annuaire des Entreprises (INSEE/INPI) — VITAGORA, SIREN 487507121, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Régions d'intervention (périmètre) et domaines repris de la fiche DGE ; pôle présent dans l'annuaire DGE des 52 pôles labellisés. Fin de label : 2026, fin de la phase V. Mission reformulée d'après la présentation du site officiel et de la fiche DGE."

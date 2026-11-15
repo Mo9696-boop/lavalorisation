@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-georgia-agro-innovation"
+nom: "GEORGIA"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: null
+adresse: null
+chef_de_file: "Chambre d'agriculture du Cher, CCI du Cher et Crédit Agricole Centre Loire"
+rattachement: null
+nature: null
+ville:
+  - "Bourges"
+site_web: "https://georgia-agro-innovation.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Projets agro-innovants"
+mission: "Dispositif d'accompagnement des projets agricoles et agroalimentaires innovants dans le Cher, avec outils, formations et soutien personnalisé."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "9. Foodtech / agritech / agriculture / nutrition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://georgia-agro-innovation.fr/"
+    titre: "Site officiel — GEORGIA"
+    consulte_le: 2026-10-03
+  - url: "https://georgia-agro-innovation.fr/a-propos/"
+    titre: "GEORGIA — À propos (initiative de la Chambre d'agriculture du Cher, de la CCI du Cher et du Crédit Agricole Centre Loire ; 8 allée Samuel Paty, 18000 Bourges)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Initiative partenariale sans personnalité juridique propre identifiée : SIREN laissé vide, porteurs indiqués."
+note_publique: "Initiative partenariale sans personnalité juridique propre identifiée."

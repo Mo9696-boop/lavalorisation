@@ -1,0 +1,342 @@
+---
+/**
+ * Fig. 1 — le dessin de la page d'accueil.
+ *
+ * Un dessin au crayon qui se construit : le chercheur pipette à gauche, un
+ * tracé part de sa main, traverse la page et se relève en une ville. Il est
+ * présenté comme une FIGURE, avec sa légende et son axe : sous le dessin, une
+ * barre en six stades va de « Laboratoire » à « Marché » (les deux mots du
+ * titre de la section 03) et se remplit au rythme de la vidéo.
+ *
+ * Décisions à retenir :
+ *
+ *  1. L'état de repos est l'image FINALE, barre pleine. C'est ce que voient
+ *     les visiteurs sans JavaScript, en mouvement réduit, avec l'économiseur
+ *     de données, ou quand le navigateur refuse la lecture (iPhone en mode
+ *     économie d'énergie). Une vidéo n'est affichée que sous `html.mouvement`.
+ *  2. La lecture démarre quand la figure entre dans l'écran (observateur
+ *     partagé, src/scripts/mouvement.ts), pas sur une minuterie. Elle ne
+ *     tourne pas en boucle : le dessin se construit une fois et reste.
+ *  3. La légende porte « Pause » et « Rejouer », toujours disponibles (la
+ *     séquence dure plus de 5 s : WCAG 2.2.2). « Rejouer » est un geste
+ *     délibéré : il lit le dessin même en mouvement réduit.
+ *  4. La barre suit l'horloge de la vidéo (`currentTime / duration`) : aucun
+ *     seuil calé à la main, rien à reprendre si la vidéo est refaite.
+ *  5. Contrainte de fondu : aucun transform, filter, z-index, container-type ni
+ *     will-change sur un ANCÊTRE de `.parcours__dessin` (voir systeme.css).
+ */
+import { STADES } from '../content.config';
+
+const FIN = '/media/parcours-valorisation-fin.jpg';
+const VIDEO = '/media/parcours-valorisation.mp4';
+
+const description =
+  'Dessin au crayon : un chercheur prélève à la pipette dans un laboratoire ; de son geste part un tracé qui traverse la page et se relève en une ville, figurant le passage de la recherche au marché.';
+
+const nombreStades = STADES.length;
+---
+
+<figure class="parcours">
+  <div class="parcours__dessin">
+    <!-- Sans JavaScript et en mouvement réduit : l'image finale seule. -->
+    <img class="parcours__fixe" src={FIN} alt={description} width="1176" height="726" />
+    <!--
+      `muted` et `playsinline` : sans eux, les navigateurs mobiles refusent la
+      lecture automatique ou passent en plein écran. `preload="none"` : 328 Ko
+      chargés seulement si la lecture a lieu. L'affiche est la dernière image,
+      donc tant que rien ne joue, la vidéo montre le dessin terminé.
+    -->
+    <video
+      class="parcours__video"
+      src={VIDEO}
+      poster={FIN}
+      muted
+      playsinline
+      preload="none"
+      aria-label={description}
+      width="1176"
+      height="726"></video>
+  </div>
+
+  <div class="parcours__axe">
+    <div
+      class="parcours__barre"
+      data-stade-groupe
+      role="img"
+      style={`--n:${nombreStades}`}
+      aria-label={`Barre en ${nombreStades} stades, du laboratoire au marché, qui se remplit au fil du dessin`}
+    >
+      {
+        STADES.map((_, i) => (
+          <span class="parcours__seg" data-stade={i + 1} style={`--i:${i}; --c:var(--stade-${i + 1})`}>
+            <i />
+          </span>
+        ))
+      }
+    </div>
+    <div class="parcours__bouts" aria-hidden="true">
+      <span>Laboratoire</span>
+      <span>Marché</span>
+    </div>
+  </div>
+
+  <figcaption class="parcours__legende">
+    <!-- Sans JavaScript, des boutons morts seraient pire que pas de boutons :
+         ils ne sortent de `hidden` que dans le script. -->
+    <span class="parcours__commandes" hidden>
+      <button type="button" class="parcours__btn" data-action="pause" aria-pressed="false" disabled>
+        Pause
+      </button>
+      <span aria-hidden="true">/</span>
+      <button type="button" class="parcours__btn" data-action="rejouer">Rejouer</button>
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  import { mouvementPermis, quandVisible } from '../scripts/mouvement';
+
+  const economie = Boolean(
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
+  );
+
+  for (const figure of document.querySelectorAll<HTMLElement>('.parcours')) {
+    const v = figure.querySelector<HTMLVideoElement>('.parcours__video');
+    const barre = figure.querySelector<HTMLElement>('.parcours__barre');
+    const commandes = figure.querySelector<HTMLElement>('.parcours__commandes');
+    const bPause = figure.querySelector<HTMLButtonElement>('[data-action="pause"]');
+    const bRejouer = figure.querySelector<HTMLButtonElement>('[data-action="rejouer"]');
+    if (!v || !barre || !commandes || !bPause || !bRejouer) continue;
+    const video = v;
+    commandes.hidden = false;
+
+    let image = 0;
+
+    function avance(x: number) {
+      barre!.style.setProperty('--avance', Math.max(0, Math.min(1, x)).toFixed(4));
+    }
+
+    /* La barre lit l'horloge de la vidéo à chaque image, tant qu'elle joue. */
+    function suivre() {
+      image = 0;
+      if (video.duration) avance(video.currentTime / video.duration);
+      if (!video.paused && !video.ended) image = requestAnimationFrame(suivre);
+    }
+
+    function etat() {
+      const actif = figure.classList.contains('parcours--video') && !video.ended;
+      bPause!.disabled = !actif;
+      bPause!.setAttribute('aria-pressed', String(actif && video.paused));
+    }
+
+    /* Retour à l'état de repos : dessin terminé, barre pleine. */
+    function finale() {
+      video.pause();
+      if (image) cancelAnimationFrame(image);
+      image = 0;
+      figure.classList.remove('parcours--video');
+      avance(1);
+      etat();
+    }
+
+    function lire() {
+      figure.classList.add('parcours--video');
+      avance(0);
+      try {
+        video.currentTime = 0;
+      } catch {
+        /* métadonnées pas encore chargées : la lecture part de zéro */
+      }
+      /* Lecture refusée (réglage, économie d'énergie) : image finale. */
+      video.play().catch(finale);
+      etat();
+    }
+
+    video.addEventListener('play', () => {
+      if (!image) image = requestAnimationFrame(suivre);
+      etat();
+    });
+    video.addEventListener('pause', () => {
+      suivre();
+      etat();
+    });
+    video.addEventListener('ended', () => {
+      avance(1);
+      etat();
+    });
+
+    bRejouer.addEventListener('click', lire);
+    bPause.addEventListener('click', () => {
+      if (!figure.classList.contains('parcours--video') || video.ended) return;
+      if (video.paused) video.play().catch(finale);
+      else video.pause();
+    });
+
+    /* Lecture automatique : seulement si le mouvement est accepté, sans
+       économie de données, et quand la figure devient visible. */
+    if (mouvementPermis() && !economie) {
+      quandVisible(figure, () => {
+        if (mouvementPermis()) lire();
+      });
+    }
+  }
+</script>
+
+<style>
+  .parcours {
+    margin: 0;
+  }
+
+  /*
+   * Le dessin se fond dans le papier.
+   *
+   * `multiply` : le blanc du papier du dessin devient transparent, seul le
+   * graphite subsiste, et la trame de points du héros se voit à travers. Le
+   * filtre précède le fondu : la vidéo est compressée en 4:2:0, ses blancs ne
+   * sont pas tout à fait blancs, et sans ce coup de contraste le fondu
+   * laissait un voile gris sur le beige.
+   */
+  .parcours__dessin {
+    mix-blend-mode: multiply;
+    filter: contrast(1.22) brightness(1.08) saturate(0);
+    line-height: 0;
+  }
+
+  .parcours__video,
+  .parcours__fixe {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Le ratio est réservé d'avance : `preload="none"` bloque les
+       métadonnées, la boîte ne doit pas s'effondrer en attendant (CLS). */
+    aspect-ratio: 1176 / 726;
+  }
+  /* Repos : l'image finale. La vidéo n'est montrée que lorsqu'elle joue (ou
+     a joué) : classe posée par le script. */
+  .parcours__video {
+    display: none;
+  }
+  .parcours--video .parcours__video {
+    display: block;
+  }
+  .parcours--video .parcours__fixe {
+    display: none;
+  }
+
+  /*
+   * Repli : sans fondu, le dessin reviendrait sur son fond blanc au milieu du
+   * beige. On lui redonne alors son cadre, un état correct plutôt qu'un
+   * accident.
+   */
+  @supports not (mix-blend-mode: multiply) {
+    .parcours__dessin {
+      filter: none;
+      background: #fff;
+      border: var(--trait) solid var(--encre);
+      border-radius: var(--r-brut);
+      overflow: hidden;
+    }
+  }
+
+  /* --- L'axe : six stades, de Laboratoire à Marché ------------------- */
+  .parcours__axe {
+    margin-top: var(--e-3);
+  }
+  /* `--avance` vaut 1 au repos : barre pleine sans JavaScript. */
+  .parcours__barre {
+    --avance: 1;
+    display: flex;
+    gap: 2px;
+    height: 6px;
+  }
+  .parcours__seg {
+    flex: 1 1 0;
+    background: var(--encre-lavis);
+    overflow: hidden;
+  }
+  /* Chaque segment se remplit à son tour : le premier sur le premier sixième
+     de la vidéo (1 / --n), le deuxième sur le suivant, etc. */
+  .parcours__seg > i {
+    display: block;
+    height: 100%;
+    background: var(--c);
+    transform-origin: left center;
+    transform: scaleX(clamp(0, calc(var(--avance) * var(--n) - var(--i)), 1));
+  }
+  .parcours__bouts {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-3);
+    margin-top: var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+
+  /* --- La légende ------------------------------------------------------ */
+  .parcours__legende {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0 var(--e-3);
+    margin-top: var(--e-2);
+    padding-top: var(--e-1);
+    border-top: 1px solid var(--encre-4);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-2);
+  }
+  .parcours__commandes {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-inline-end: calc(var(--e-2) * -1);
+  }
+  .parcours__commandes[hidden] {
+    display: none;
+  }
+  .parcours__btn {
+    min-height: 32px;
+    padding: var(--e-1) var(--e-2);
+    border: 0;
+    border-radius: var(--r-1);
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition:
+      background-color var(--d-court) var(--courbe),
+      color var(--d-court) var(--courbe);
+  }
+  .parcours__btn:hover {
+    background: var(--n-100);
+  }
+  .parcours__btn:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 1px;
+  }
+  .parcours__btn[aria-pressed='true'] {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+    text-decoration: none;
+  }
+  .parcours__btn:disabled {
+    color: var(--texte-3);
+    text-decoration: none;
+    background: transparent;
+    cursor: default;
+  }
+  @media (pointer: coarse) {
+    .parcours__btn {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+</style>

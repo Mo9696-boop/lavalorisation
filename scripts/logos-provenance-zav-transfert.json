@@ -1,0 +1,19 @@
+{
+ "genere_le": "2026-10-03",
+ "note": "Lot transfert (consigne zero a verifier) : un logo remplace. public/logos/filiale-valutec.png venait de valutec.com, site d'une societe americaine homonyme (Valu Tec, Inc., Fort Wayne, Indiana) sans lien avec VALUTEC SA (UPHF). Le nouveau logo vient du site officiel valutec.fr (en-tete), verifie a l'oeil le 2026-10-03. Ancien fichier deplace dans donnees-retirees/zero-a-verifier-2026-10-02/transfert/. Aucune fiche retiree. A fusionner dans scripts/logos-provenance.json (remplace l'entree filiale-valutec).",
+ "logos": {
+  "filiale-valutec": {
+   "source": "https://www.valutec.fr/wp-content/uploads/2018/05/valutec-actu-2.png",
+   "fichier": "public/logos/filiale-valutec.png",
+   "note": "logo de l'en-tete de valutec.fr (alt 'Valutec, centre d'innovation et d'essais technologiques'), 580x160"
+  }
+ },
+ "retires": [
+  {
+   "id": "filiale-valutec",
+   "ancien_source": "https://valutec.com/wp-content/uploads/2018Valutec.png",
+   "deplace_vers": "donnees-retirees/zero-a-verifier-2026-10-02/transfert/filiale-valutec-ancien-logo-valu-tec-inc.png",
+   "raison": "logo d'une autre entreprise (Valu Tec, Inc., Etats-Unis)"
+  }
+ ]
+}

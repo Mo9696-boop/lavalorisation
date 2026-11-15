@@ -1,0 +1,107 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: ligue-contre-le-cancer-equipes-labellisees
+nom: Équipes labellisées
+nom_complet: Équipes labellisées Ligue contre le cancer
+categorie: subvention
+niveau: national
+operateur: financeur-ligue-contre-le-cancer
+financeurs:
+- financeur-ligue-contre-le-cancer
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Équipes de recherche sur le cancer ; labellisation de 5 ans pour une première fois, de 3 ans pour un renouvellement.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel en deux étapes ; pour l'édition 2026, lettres d'intention closes le 16 février et dossiers complets le 8
+    septembre 2026.
+echeances:
+- type: resultats
+  date: '2026-12-18'
+  precision: jour
+  libelle: 'Édition 2026 : résultats officiels'
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+- type: ouverture
+  date: '2026-01-02'
+  precision: jour
+  libelle: Édition 2026, ouverture de l'appel
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+- type: cloture
+  date: '2026-02-16'
+  precision: jour
+  libelle: Édition 2026, lettres d'intention
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+- type: resultats
+  date: '2026-05-22'
+  precision: jour
+  libelle: Édition 2026, résultats des lettres d'intention
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+- type: cloture
+  date: '2026-09-08'
+  precision: jour
+  libelle: Édition 2026, dossiers complets
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+delai_decision:
+  mois: 3
+  libelle: >-
+    Édition 2026 : clôture des dossiers complets le 8 septembre 2026, résultats officiels le 18 décembre 2026, soit environ
+    3 mois.
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.ligue-cancer.net
+page_officielle: https://www.ligue-cancer.net/espace-chercheur
+statut: clos
+sources:
+- url: https://www.ligue-cancer.net/espace-chercheur
+  document: null
+  titre: Espace chercheur — Ligue contre le cancer
+  consulte_le: '2026-11-12'
+- url: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+  document: null
+  titre: Appel à projets 2026 — Équipes labellisées 2027 — Ligue contre le cancer
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Ligue nationale contre le cancer
+financeurs_noms:
+- Ligue nationale contre le cancer
+resume: Soutien financier fort et pluriannuel à des équipes de haut niveau en cancérologie.
+region: null
+depenses:
+- fonctionnement
+- salaire-ingenieur
+conditions:
+- Porteur chercheur statutaire, enseignant-chercheur ou praticien hospitalier en cancérologie
+- Au moins 70 % du temps de recherche du porteur consacré au projet
+- Laboratoire situé en France, reconnu par un organisme de tutelle
+- Labellisation de 5 ans la première fois, de 3 ans pour un renouvellement
+- Pas d'autre financement de fonctionnement par une association ou une fondation
+- Gros équipement non financé
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: lettre d'intention
+    delai: null
+  - etape: preselection
+    libelle: sélection des lettres d'intention
+    delai: null
+  - etape: dossier
+    libelle: dossier complet
+    delai: null
+  - etape: resultats
+    libelle: résultats officiels
+    delai: null
+  audition: null
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+  consulte_le: '2026-10-22'

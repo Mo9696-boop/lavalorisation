@@ -1,0 +1,38 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-real-staffing
+nom: "Real"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - ingenierie-industrie
+mission: "Cabinet de recrutement spécialisé dans les sciences de la vie, membre du groupe SThree, avec un bureau à Paris. Il recrute pour la pharmacie, les biotechnologies et les dispositifs médicaux (affaires réglementaires, assurance qualité, validation, ingénierie, production), en CDI ou CDD et en missions freelance."
+ville:
+  - Paris
+region: null
+site_web: "https://www.realstaffing.com/fr-fr/"
+offres_url: "https://www.realstaffing.com/fr-fr/recherchez-un-emploi/toutes-les-offres/"
+linkedin: "https://www.linkedin.com/company/real-staffing-group"
+sources:
+  - url: "https://www.realstaffing.com/fr-fr/"
+    titre: "Accueil Real France"
+    consulte_le: 2026-10-18
+  - url: "https://www.realstaffing.com/fr-fr/a-propos/"
+    titre: "À propos"
+    consulte_le: 2026-10-18
+  - url: "https://www.realstaffing.com/fr-fr/specialisations/industrie-pharmaceutique-et-biotech/"
+    titre: "Industrie pharmaceutique et biotechnologie"
+    consulte_le: 2026-10-18
+  - url: "https://www.realstaffing.com/fr-fr/recherchez-un-emploi/toutes-les-offres/"
+    titre: "Toutes les offres"
+    consulte_le: 2026-10-18
+  - url: "https://www.realstaffing.com/fr-fr/contactez-nous/nos-bureaux/"
+    titre: "Nos bureaux"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Nom affiché sur le site : « Real » (anciennement Real Staffing, adresse realstaffing.com). Spécialisations lues : pharmaceutique et biotech, dispositifs médicaux et diagnostic, QHSE, construction industrielle. Page « Toutes les offres » du site France le 2026-10-18 : offres en France (Strasbourg, Chartres, Paris, Marseille, Valenciennes, Honfleur…), en majorité des missions freelance ou consulting, quelques CDI ; plusieurs offres hors sciences de la vie (informatique, logistique). Bureau France : 32 boulevard Haussmann, 75009 Paris (page Nos bureaux). Le site parle de CDI / CDD ou freelance : pas une agence d'intérim. LinkedIn lié depuis le site. Aucune mention des docteurs."

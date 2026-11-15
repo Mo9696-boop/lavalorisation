@@ -1,0 +1,59 @@
+# Village by CA — Châteauroux (site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-village-by-ca-chateauroux"
+nom: "Village by CA Châteauroux"
+nom_complet: "VILLAGE BY CA CHATEAUROUX"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "853149987"
+siret: "85314998700010"
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: "36"
+adresse: "68 AVENUE PIERRE DE COUBERTIN 36000 CHATEAUROUX"
+chef_de_file: null
+rattachement: "Crédit Agricole Centre Ouest ; réseau Le Village by CA"
+nature: "SAS (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Châteauroux"
+site_web: "https://chateauroux.levillagebyca.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Village by CA du Crédit Agricole Centre Ouest, à la Cité du numérique de Châteauroux : héberge et suit des start-up et les met en relation avec les entreprises du territoire."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://chateauroux.levillagebyca.com/"
+    titre: "Site officiel — Village by CA Châteauroux"
+    consulte_le: 2026-09-29
+  - url: "https://chateauroux.levillagebyca.com/mentions-legales/"
+    titre: "Mentions légales — Village by CA Châteauroux"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/853149987"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN repris des mentions légales (853 149 987 RCS Châteauroux) et confirmé au registre (2026-09-29). Le site se présente aussi comme « Village by CA Centre-Ouest », porté par la Caisse régionale du Crédit Agricole Centre Ouest."
+note_publique: "Se présente aussi comme « Village by CA Centre-Ouest », porté par la Caisse régionale du Crédit Agricole Centre Ouest."

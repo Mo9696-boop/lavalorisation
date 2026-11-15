@@ -1,0 +1,1284 @@
+---
+/**
+ * La fiche d'une organisation — le dernier niveau.
+ *
+ * Une fiche ne prétend jamais savoir. Elle n'affiche que ce qui est établi : un
+ * champ inconnu n'apparaît pas du tout, plutôt que d'être comblé par une valeur
+ * devinée ou signalé par une mention d'attente. Ce qui reste à trouver se lit
+ * dans les données (les champs à null), pas à l'écran.
+ *
+ * La fiche existe même quand presque tout est vide, pour deux raisons : elle
+ * porte le lien sortant vers l'organisation, et elle porte ses sources — donc
+ * de quoi vérifier soi-même.
+ *
+ * Elle se lit comme une fiche technique, pas comme un formulaire : des lignes
+ * séparées d'un filet, en trois groupes (Identité · Implantation · Registre).
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Statut from '../../components/Statut.astro';
+import TexteLie from '../../components/TexteLie.astro';
+import MiniEchelle from '../../components/MiniEchelle.astro';
+import { compterParTypes, estLogoSombre, logoDe, monogrammeDe, organisationsActives } from '../../lib/organisations';
+import {
+  adresseLisible,
+  dateLongue,
+  enumerationSansDoublons,
+  labelLisible,
+  sansDoublons,
+  texteLisible,
+} from '../../lib/fiche-orga';
+import { LIBELLES_TYPE, toutesLesSousCategories, urlCategorie } from '../../lib/architecture';
+import Icone from '../../components/Icone.astro';
+import {
+  CATEGORIES,
+  dispositifsDeOrganisation,
+  fourchette,
+  nomDispositif,
+  partsMontant,
+  statutDe,
+  urlDispositif,
+} from '../../lib/financement';
+import { compacter } from '../../lib/echeances';
+import { nomFamilleRecrutement, secteursLisibles } from '../../lib/recrutement';
+
+export async function getStaticPaths() {
+  const organisations = await getCollection('organisations');
+  return organisations.map((o) => ({ params: { id: o.data.id }, props: { o: o.data } }));
+}
+
+const { o } = Astro.props;
+const nom = o.nom ?? o.nom_complet ?? o.id;
+const logo = logoDe(o.id);
+const libelleType = LIBELLES_TYPE[o.type]?.fiche ?? o.type;
+/*
+ * Deux fiches peuvent porter le même nom (le Cetim est à la fois institut
+ * Carnot et centre technique ; l'Institut du Cerveau, Carnot et IHU) : leur
+ * titre d'onglet et de partage précise alors le type, pour les distinguer.
+ */
+const homonyme = (await organisationsActives()).some(
+  (x) => x.data.id !== o.id && (x.data.nom ?? x.data.nom_complet ?? x.data.id) === nom,
+);
+const titrePage = homonyme ? `${nom} (${libelleType})` : nom;
+
+/* Retrouver la branche d'où vient cette organisation, pour le fil d'Ariane.
+   Déduit du type : la fiche n'a pas à répéter son emplacement. La branche ne
+   donne plus de couleur : une branche n'est pas un stade (DESIGN.md). */
+const branche = toutesLesSousCategories().find((b) => b.sous.types.includes(o.type)) ?? null;
+/* Le fil suit les adresses RÉELLES : quand une catégorie à une seule porte
+   montre directement sa liste (/conseil, /ecosysteme/organismes-nationaux),
+   deux crans partagent une adresse et le fil n'en garde qu'un. */
+const filBranche: { href: string; label: string }[] = [];
+if (branche) {
+  for (const c of [
+    { href: `/${branche.menu.slug}`, label: branche.menu.titre },
+    { href: urlCategorie(branche.menu, branche.categorie), label: branche.categorie.titre },
+    { href: `/${branche.chemin}`, label: branche.sous.titre },
+  ]) {
+    if (filBranche.some((x) => x.href === c.href || x.label === c.label)) continue;
+    filBranche.push(c);
+  }
+}
+
+/* Un financeur (ou Bpifrance) se range sous Financement › Opérateurs et
+   financeurs, et sa fiche liste les dispositifs qu'il opère ou finance. */
+const estFinanceur = ['financeur', 'investisseur'].includes(o.type) || o.id === 'organisme-bpifrance';
+
+/*
+ * « Voir aussi » (étape 2, 2026-10-11) : jusqu'à trois structures du même
+ * type dans la même région, puis le lien vers la liste entière. Une simple
+ * liste de liens, pas de tuiles. Même périmètre que les listes : actives.
+ */
+const voisines =
+  !estFinanceur && branche && o.region
+    ? (await organisationsActives())
+        .filter((x) => x.data.type === o.type && x.data.region === o.region && x.data.id !== o.id)
+        .map((x) => ({
+          id: x.data.id,
+          nom: x.data.nom ?? x.data.nom_complet ?? x.data.id,
+          ville: x.data.ville.length ? x.data.ville.join(' · ') : null,
+        }))
+        .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+        .slice(0, 3)
+    : [];
+const compteBranche = branche ? await compterParTypes(branche.sous.types) : 0;
+
+const liesDispositifs = await dispositifsDeOrganisation(o.id);
+/* Un dispositif à la fois opéré et financé ne s'affiche qu'une fois, avec
+   ses deux rôles. */
+const lignesDispositifs = sansDoublons(
+  [...liesDispositifs.opere, ...liesDispositifs.finance].map((d) => ({
+    d,
+    role: [
+      liesDispositifs.opere.some((x) => x.id === d.id) && 'opère',
+      liesDispositifs.finance.some((x) => x.id === d.id) && 'finance',
+    ]
+      .filter(Boolean)
+      .join(' et '),
+  })),
+  ({ d }) => d.id,
+);
+
+/* Une organisation absorbée ou fermée le dit, avec le lien vers celle qui
+   la remplace quand la fiche existe. */
+const successeur = o.remplace_par
+  ? ((await getCollection('organisations')).find((x) => x.data.id === o.remplace_par)?.data ?? null)
+  : null;
+
+/*
+ * Les champs affichés, en trois groupes. Un champ inconnu est retiré de la
+ * liste, pas affiché vide ; un groupe sans champ disparaît.
+ *
+ * Le nom complet n'apparaît que s'il APPREND quelque chose : identique au
+ * titre de la page, il répéterait ce qu'on vient de lire en grand.
+ *
+ * `copie` : le numéro se copie d'un geste (SIREN, SIRET), parce qu'on le
+ * recopie presque toujours dans un registre.
+ */
+type Champ = { label: string; valeur: string | null; copie?: boolean };
+const GROUPES: { titre: string; champs: Champ[] }[] = [
+  {
+    titre: 'Identité',
+    champs: [
+      { label: 'Type', valeur: libelleType },
+      { label: 'Nom complet', valeur: o.nom_complet !== nom ? o.nom_complet : null },
+      { label: 'Création', valeur: dateLongue(o.date_creation) },
+      { label: 'Nature', valeur: texteLisible(o.nature) },
+      { label: 'Chef de file', valeur: o.chef_de_file },
+      { label: 'Rattachement', valeur: o.rattachement },
+      {
+        label: 'Périmètre',
+        valeur: o.perimetre.length ? sansDoublons(o.perimetre.map((p) => texteLisible(p)!)).join(' · ') : null,
+      },
+      { label: 'Label', valeur: labelLisible(o) },
+      { label: 'Famille', valeur: nomFamilleRecrutement(o.famille_recrutement) },
+      { label: 'Secteurs', valeur: secteursLisibles(o.secteurs_recrutement) },
+      { label: 'Docteurs', valeur: o.cible_docteurs === true ? 'Vise explicitement les docteurs' : null },
+    ],
+  },
+  {
+    titre: 'Implantation',
+    champs: [
+      { label: 'Ville', valeur: o.ville.length ? sansDoublons(o.ville).join(' · ') : null },
+      { label: 'Région', valeur: o.region },
+      { label: 'Siège social', valeur: adresseLisible(o.adresse) },
+    ],
+  },
+  {
+    titre: 'Registre',
+    champs: [
+      { label: 'SIREN', valeur: o.siren, copie: true },
+      { label: 'SIRET du siège', valeur: o.siret, copie: true },
+    ],
+  },
+]
+  .map((g) => ({ ...g, champs: g.champs.filter((c) => c.valeur !== null) }))
+  .filter((g) => g.champs.length > 0);
+
+const stades = o.stades ?? [];
+/* Les sources affichées sont les sources PUBLIQUES (une page web). Les
+   documents de travail internes du site (cartographies .docx, .xlsx, .pdf
+   portant un champ `document`) restent dans les données mais ne sont pas
+   montrés aux visiteurs. */
+const sources = sansDoublons(
+  (o.sources ?? []).filter((s) => !s.document),
+  (s) => s.url ?? s.titre,
+);
+/* La date commune à toutes les sources, quand il y en a plusieurs et une seule date. */
+const datesSources = [...new Set(sources.map((s) => String(s.consulte_le)))];
+const dateUnique = sources.length > 1 && datesSources.length === 1 ? sources[0].consulte_le : null;
+const voies = sansDoublons((o.voies_valorisation ?? []).map((v) => texteLisible(v)!));
+const chiffres = sansDoublons(o.chiffres ?? [], (c) => `${c.indicateur}|${c.annee}|${c.valeur}`);
+/* Un chiffre en euros s'écrit comme partout sur le site : « 50 M€ », pas
+   « 50 000 000 € ». */
+const chiffreAffiche = (c: (typeof chiffres)[number]) => {
+  if (c.unite?.trim() === '€') {
+    const [n, s] = partsMontant(c.valeur);
+    return { valeur: n, unite: s };
+  }
+  return { valeur: c.valeur.toLocaleString('fr-FR'), unite: c.unite };
+};
+const mission = texteLisible(o.mission);
+const ecosysteme = enumerationSansDoublons(texteLisible(o.ecosysteme));
+/* Les notes de travail (`notes`) restent internes ; seule la note publique,
+   écrite pour le lecteur, s'affiche. */
+const notePublique = texteLisible(o.note_publique);
+const hoteDe = (url: string) => new URL(url).hostname;
+---
+
+<Base titre={titrePage} description={`${libelleType} — fiche de référence sur LaValorisation.com.`}>
+  <div
+    class="fiche-orga"
+    data-pagefind-body
+    data-pagefind-meta={`section:${estFinanceur ? 'Financement' : (branche?.menu.titre ?? 'Écosystème')}`}
+  >
+    <header class="tete bandeau">
+      <div class="enveloppe tete__contenu">
+        <nav class="fil" aria-label="Fil d'Ariane" data-pagefind-ignore="all">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            {
+              estFinanceur && (
+                <>
+                  <li>
+                    <a href="/financement">Financement</a>
+                  </li>
+                  <li>
+                    <a href="/financement/operateurs">Opérateurs et financeurs</a>
+                  </li>
+                </>
+              )
+            }
+            {!estFinanceur &&
+              filBranche.map((c) => (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ))}
+            <li aria-current="page">{nom}</li>
+          </ol>
+        </nav>
+
+        <div class="identite">
+          <span class:list={['identite__plaque', logo && 'identite__plaque--logo', estLogoSombre(logo) && 'plaque-sombre']}>
+            {
+              logo ? (
+                <img src={logo} alt="" />
+              ) : (
+                <span class="identite__monogramme" aria-hidden="true">
+                  {monogrammeDe(nom)}
+                </span>
+              )
+            }
+          </span>
+          <div class="identite__texte">
+            <h1 class="identite__nom">{nom}</h1>
+            <p class="identite__type">{libelleType}</p>
+          </div>
+        </div>
+
+        {/* La fraîcheur d'abord : on sait ce que vaut la fiche avant de la lire. */}
+        <div class="fraicheur" data-pagefind-ignore="all">
+          <Statut
+            derniereVerification={o.derniere_verification}
+            tier={o.tier}
+            statutDonnees={o.statut_donnees}
+          />
+          <svg
+            class="fraicheur__trait"
+            viewBox="0 0 200 10"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              data-trace
+              d="M2 6.5c30-3 60 2 92-.8 34-3 68 2.2 104-.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        {/* Sur téléphone, l'action évidente remonte ici, sous le nom : les
+            offres d'emploi pour un cabinet de recrutement, sinon le site. */}
+        {
+          o.offres_url && (
+            <a
+              class="presse lien-sortant lien-sortant--premier lien-sortant--tete"
+              data-pagefind-ignore="all"
+              href={o.offres_url}
+              target="_blank"
+              rel="noopener"
+            >
+              <span>Voir les offres d’emploi<span class="sr-only"> (nouvel onglet)</span></span>
+              <span class="lien-sortant__hote">{hoteDe(o.offres_url)}</span>
+            </a>
+          )
+        }
+        {
+          !o.offres_url && o.site_web && (
+            <a
+              class="presse lien-sortant lien-sortant--premier lien-sortant--tete"
+              data-pagefind-ignore="all"
+              href={o.site_web}
+              rel="noopener"
+            >
+              <span>Visiter le site officiel</span>
+              <span class="lien-sortant__hote">{hoteDe(o.site_web)}</span>
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="enveloppe corps">
+      <div class="colonnes">
+        <section class="principal" aria-labelledby="t-fiche">
+          {/*
+            La mission d'abord, avant la fiche technique : un visiteur qui
+            arrive ici veut d'abord savoir à quoi sert cette structure, pas son
+            SIREN. Le texte est celui de l'organisation elle-même — le site ne
+            paraphrase pas, parce qu'une paraphrase glisse vers le jugement.
+          */}
+          {mission && <p class="mission">{mission}</p>}
+
+          {
+            o.statut !== 'active' && (
+              <p class="disparue">
+                {o.statut === 'fusionnee' ? 'Structure absorbée' : 'Structure fermée'}
+                {successeur && (
+                  <>
+                    {o.statut === 'fusionnee' ? ' par ' : ' ; voir '}
+                    <a href={`/organisation/${successeur.id}`}>
+                      {successeur.nom ?? successeur.nom_complet ?? successeur.id}
+                    </a>
+                  </>
+                )}
+                .
+              </p>
+            )
+          }
+
+          {
+            lignesDispositifs.length > 0 && (
+              <>
+                <h2 class="titre-bloc">Dispositifs</h2>
+                <p class="dispositifs__compte">
+                  {liesDispositifs.opere.length > 0 && `${liesDispositifs.opere.length} opéré${liesDispositifs.opere.length > 1 ? 's' : ''}`}
+                  {liesDispositifs.opere.length > 0 && liesDispositifs.finance.length > 0 && ' · '}
+                  {liesDispositifs.finance.length > 0 && `${liesDispositifs.finance.length} financé${liesDispositifs.finance.length > 1 ? 's' : ''}`}
+                </p>
+                <ul class="dispositifs">
+                  {lignesDispositifs.map(({ d, role }) => (
+                    <li>
+                      <a class="dispositif" href={urlDispositif(d.id)}>
+                        <span class="dispositif__picto" title={CATEGORIES[d.categorie].nom}>
+                          <Icone nom={CATEGORIES[d.categorie].icone} taille={20} />
+                        </span>
+                        <span class="dispositif__nom">{nomDispositif(d)}</span>
+                        <span class="dispositif__meta">
+                          {role}
+                          {fourchette(d.montant_min, d.montant_max) && ` · ${fourchette(d.montant_min, d.montant_max)}`}
+                        </span>
+                        {/* Le statut déduit des dates, comme partout (et non le mot
+                            brut de la fiche) ; recalculé à la date du visiteur. */}
+                        <span
+                          class="dispositif__statut"
+                          data-statut-ligne={JSON.stringify([d.statut, d.echeances.map(compacter), d.calendrier.prochain_appel ?? null, d.calendrier.type === 'vagues' ? 1 : 0])}
+                          hidden={!statutDe(d)}
+                        >
+                          {statutDe(d)?.texte}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+
+          <h2 class="titre-bloc" id="t-fiche">Les faits</h2>
+          {
+            GROUPES.map((g) => (
+              <>
+                <h3 class="groupe-champs">{g.titre}</h3>
+                <dl class="lignes">
+                  {g.champs.map(({ label, valeur, copie }) => (
+                    <div class="ligne">
+                      <dt>{label}</dt>
+                      {copie ? (
+                        <dd class="ligne__numero">
+                          <span class="ligne__valeur">{valeur}</span>
+                          <button
+                            type="button"
+                            class="copier"
+                            data-copie={valeur}
+                            aria-label={`Copier le ${label}`}
+                          >
+                            <span class="copier__a">copier</span>
+                            <span class="copier__b" aria-hidden="true">
+                              copié
+                            </span>
+                          </button>
+                        </dd>
+                      ) : (
+                        <dd>{typeof valeur === 'string' ? <TexteLie texte={valeur} sauf={o.id} /> : valeur}</dd>
+                      )}
+                    </div>
+                  ))}
+                </dl>
+              </>
+            ))
+          }
+          <p class="sr-only" aria-live="polite" id="copie-annonce"></p>
+
+          {
+            stades.length > 0 && (
+              <>
+                <h2 class="titre-bloc">Stades du parcours</h2>
+                <MiniEchelle actifs={stades} />
+              </>
+            )
+          }
+
+          {
+            voies.length > 0 && (
+              <>
+                <h2 class="titre-bloc">Voies de valorisation</h2>
+                <ul class="voies">
+                  {voies.map((v) => (
+                    <li>{v}</li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+
+          {
+            chiffres.length > 0 && (
+              <>
+                <h2 class="titre-bloc">Chiffres</h2>
+                {/* Chaque chiffre porte SA source, pas celle de la fiche : c'est
+                    la seule facon de pouvoir le contredire sans tout rejeter. */}
+                <ul class="chiffres">
+                  {chiffres.map((c) => (
+                    <li class="chiffre">
+                      <span class="chiffre__valeur">
+                        {chiffreAffiche(c).valeur}
+                        {chiffreAffiche(c).unite && <span class="chiffre__unite">{chiffreAffiche(c).unite}</span>}
+                      </span>
+                      <span class="chiffre__quoi">{c.indicateur}</span>
+                      <a class="chiffre__source" href={c.source} rel="noopener">
+                        source&nbsp;{c.annee}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+
+          {
+            ecosysteme && (
+              <>
+                <h2 class="titre-bloc">Écosystème</h2>
+                <p class="prose">{ecosysteme}</p>
+              </>
+            )
+          }
+        </section>
+
+        <aside class="lateral" aria-label="Liens et sources" data-pagefind-ignore="all">
+          {
+            (o.site_web || o.page_utile || o.offres_url) && (
+              <>
+                <h2 class:list={['titre-bloc', !o.page_utile && 'y-aller--seul']}>Y aller</h2>
+                <div class="pile-liens">
+                  {o.offres_url && (
+                    <a
+                      class="presse lien-sortant lien-sortant--premier lien-sortant--cote"
+                      href={o.offres_url}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <span>Voir les offres d’emploi<span class="sr-only"> (nouvel onglet)</span></span>
+                      <span class="lien-sortant__hote">{hoteDe(o.offres_url)}</span>
+                    </a>
+                  )}
+                  {/* Le site de l'organisation d'abord : c'est ce que le visiteur
+                      cherche en arrivant ici, et la page de registre ne vient
+                      qu'ensuite, pour qui veut vérifier. */}
+                  {o.site_web && (
+                    <a
+                      class="presse lien-sortant lien-sortant--premier lien-sortant--cote"
+                      href={o.site_web}
+                      rel="noopener"
+                    >
+                      <span>Visiter le site officiel</span>
+                      <span class="lien-sortant__hote">{hoteDe(o.site_web)}</span>
+                    </a>
+                  )}
+                  {o.page_utile && (
+                    <a class="presse lien-sortant" href={o.page_utile} rel="noopener">
+                      <span>Page utile</span>
+                      <span class="lien-sortant__hote">{hoteDe(o.page_utile)}</span>
+                    </a>
+                  )}
+                </div>
+              </>
+            )
+          }
+
+          {
+            sources.length > 0 && (
+              <>
+                <h2 class="titre-bloc">Sources</h2>
+                {/* Une seule date pour toutes les sources : dite une fois, pas à chaque ligne. */}
+                {dateUnique && <p class="sources__date">Toutes consultées le {dateLongue(dateUnique)}</p>}
+                <ul class="sources">
+                  {sources.map((s) => (
+                    <li>
+                      {s.url ? (
+                        <a href={s.url} rel="noopener">
+                          {texteLisible(s.titre)}
+                        </a>
+                      ) : (
+                        <span>{texteLisible(s.titre)}</span>
+                      )}
+                      {!dateUnique && <span class="sources__date">consulté le {dateLongue(s.consulte_le)}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+
+          <p class="verif">
+            {
+              o.derniere_verification
+                ? `Dernière vérification : ${dateLongue(o.derniere_verification)}.`
+                : 'Cette fiche n’a jamais été confirmée sur la source primaire de l’organisation.'
+            }
+          </p>
+        </aside>
+      </div>
+
+      {notePublique && <p class="notes"><TexteLie texte={notePublique} sauf={o.id} /></p>}
+
+      {
+        !estFinanceur && branche && (
+          <section class="voir-aussi" aria-labelledby="t-voir-aussi" data-pagefind-ignore="all">
+            <h2 class="titre-bloc" id="t-voir-aussi">Voir aussi</h2>
+            {voisines.length > 0 && (
+              <ul class="voir-aussi__liste">
+                {voisines.map((v) => (
+                  <li>
+                    <a href={`/organisation/${v.id}`}>{v.nom}</a>
+                    {v.ville && <span class="voir-aussi__ville">{v.ville}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="voir-aussi__tout">
+              <a href={`/${branche.chemin}`}>
+                {`Toute la liste : ${branche.sous.titre} (${compteBranche})`}
+              </a>
+            </p>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { decompacter, statutEnClair } from '../../lib/echeances';
+  document.querySelectorAll<HTMLElement>('[data-statut-ligne]').forEach((el) => {
+    try {
+      const [statut, ech, prochain, vagues] = JSON.parse(el.dataset.statutLigne!);
+      const s = statutEnClair({ statut, echeances: ech.map(decompacter), prochainAppel: prochain, vagues: vagues === 1 }, new Date());
+      el.textContent = s?.texte ?? '';
+      el.hidden = !s;
+    } catch {
+      /* Données illisibles : on garde le rendu du build. */
+    }
+  });
+</script>
+
+<script>
+  /* Copier le SIREN ou le SIRET : « copié » s'affiche un instant (fondu de
+     --d-court), et l'annonce est lue par les lecteurs d'écran. Si le
+     navigateur refuse la copie, le numéro est sélectionné pour Ctrl+C. */
+  const annonce = document.getElementById('copie-annonce');
+  document.querySelectorAll<HTMLButtonElement>('.copier').forEach((bouton) => {
+    let minuterie = 0;
+    bouton.addEventListener('click', async () => {
+      const valeur = bouton.dataset.copie ?? '';
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(valeur);
+        ok = true;
+      } catch {
+        const cible = bouton.previousElementSibling;
+        if (cible) getSelection()?.selectAllChildren(cible);
+      }
+      bouton.classList.toggle('est-copie', ok);
+      if (annonce) annonce.textContent = ok ? `${valeur} copié` : 'Numéro sélectionné';
+      clearTimeout(minuterie);
+      minuterie = window.setTimeout(() => bouton.classList.remove('est-copie'), 1600);
+    });
+  });
+</script>
+
+<style>
+  .dispositifs__compte {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .dispositifs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--filet);
+  }
+  .dispositifs > li {
+    border-bottom: 1px solid var(--filet);
+  }
+  .dispositif {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 48px;
+    padding: var(--e-2);
+    color: var(--texte);
+    text-decoration: none;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .dispositif:hover {
+    background: var(--surface-alt);
+  }
+  .dispositif:hover .dispositif__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dispositif:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  .dispositif__picto {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+  }
+  .dispositif__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .dispositif__meta {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+    text-align: right;
+  }
+  /* Le statut, sous le nom (« Ouvre le 14 décembre 2026 »). */
+  .dispositif__statut {
+    grid-column: 2 / -1;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte);
+  }
+  @media (max-width: 40rem) {
+    .dispositif {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .dispositif__meta,
+    .dispositif__statut {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+  .tete {
+    background: var(--n-50);
+    padding-block: var(--e-6) var(--e-8);
+    border-top: none;
+  }
+  .tete__contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--e-5);
+    min-width: 0;
+  }
+
+  /* ---------------- Fil d'Ariane (même règle que SectionPage) ------------ */
+  .fil {
+    max-width: 100%;
+  }
+  .fil ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--e-2);
+    row-gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-2);
+  }
+  .fil li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* inline-flex : l'espace de mise en page autour du lien disparaît, le
+     « / » reste collé au cran. */
+  .fil li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .fil li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--e-2);
+    color: var(--n-400);
+  }
+  .fil a {
+    color: var(--texte-2);
+    text-decoration: none;
+  }
+  .fil a:hover {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+  }
+  .fil [aria-current='page'] {
+    color: var(--texte);
+    font-weight: 600;
+  }
+  @media (pointer: coarse) {
+    .fil a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 40rem) {
+    .fil [aria-current='page'] {
+      display: none;
+    }
+    /* Au moins 24 px de haut sur téléphone, même hors écran tactile détecté. */
+    .fil a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+    }
+  }
+
+  /* ---------------- Voir aussi ---------------- */
+  .voir-aussi {
+    margin-top: var(--e-10);
+    padding-top: var(--e-2);
+    border-top: 1px solid var(--encre-4);
+    max-width: 48rem;
+  }
+  .voir-aussi .titre-bloc {
+    margin-top: var(--e-4);
+  }
+  .voir-aussi__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .voir-aussi__liste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--e-3);
+    padding: var(--e-1) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .voir-aussi a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    color: var(--primaire-texte);
+    text-decoration: none;
+  }
+  .voir-aussi a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .voir-aussi__ville {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .voir-aussi__tout {
+    margin: var(--e-3) 0 0;
+  }
+  .voir-aussi__tout a {
+    font-size: var(--t-sm);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------------- Identité ---------------- */
+  .identite {
+    display: flex;
+    align-items: center;
+    gap: var(--e-5);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .identite__texte {
+    min-width: 0;
+  }
+  .identite__plaque {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-100);
+    overflow: hidden;
+  }
+  .identite__plaque--logo {
+    background: #fff;
+  }
+  .identite__plaque img {
+    max-width: 78%;
+    max-height: 78%;
+    object-fit: contain;
+  }
+  .identite__monogramme {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-xl);
+    color: var(--encre-2);
+  }
+  .identite__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(1.5rem, 6vw, var(--t-2xl));
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .identite__type {
+    margin: var(--e-1) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  @media (max-width: 40rem) {
+    .identite {
+      gap: var(--e-3);
+    }
+    .identite__plaque {
+      width: 56px;
+    }
+    .identite__monogramme {
+      font-size: var(--t-base);
+    }
+  }
+
+  /* La fraîcheur, avec le seul trait de crayon de l'en-tête. */
+  .fraicheur {
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .fraicheur__trait {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(100%, 11rem);
+    height: 8px;
+    color: var(--encre-1);
+    overflow: visible;
+  }
+
+  /* ---------------- Corps ---------------- */
+  .corps {
+    padding-block: var(--e-10) var(--e-16);
+  }
+  .colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--e-10);
+  }
+  .principal,
+  .lateral {
+    min-width: 0;
+  }
+  @media (max-width: 60rem) {
+    .colonnes {
+      /* minmax(0, 1fr), jamais 1fr : une colonne « 1fr » s'élargit jusqu'au
+         plus long mot insécable (un nom de fichier source), et toute la page
+         glissait de côté sur téléphone. */
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-8);
+    }
+  }
+
+  .titre-bloc {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: var(--e-8) 0 var(--e-4);
+  }
+  .principal > .titre-bloc:first-child,
+  .principal > .mission + .titre-bloc,
+  .lateral > .titre-bloc:first-child {
+    margin-top: 0;
+  }
+
+  /* ---------------- La fiche technique ---------------- */
+  .groupe-champs {
+    margin: var(--e-6) 0 0;
+    padding-bottom: var(--e-2);
+    border-bottom: 1.5px solid var(--encre);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .titre-bloc + .groupe-champs {
+    margin-top: 0;
+  }
+  .lignes {
+    margin: 0;
+  }
+  .ligne {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--e-4);
+    align-items: baseline;
+    padding: var(--e-3) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .ligne dt {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+  }
+  .ligne dd {
+    margin: 0;
+    min-width: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 40rem) {
+    .ligne {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: var(--e-3);
+    }
+    .ligne dd {
+      font-size: var(--t-sm);
+    }
+  }
+  .ligne__numero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-2);
+  }
+  .ligne__valeur {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Le bouton copier : « copier » et « copié » occupent la même case ; l'un
+     s'efface pendant que l'autre apparaît. */
+  .copier {
+    display: inline-grid;
+    align-items: center;
+    min-height: 32px;
+    min-width: 5.5rem;
+    padding: 0 var(--e-2);
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    color: var(--texte);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--d-court) var(--courbe),
+      color var(--d-court) var(--courbe),
+      border-color var(--d-court) var(--courbe);
+  }
+  .copier:hover {
+    border-color: var(--encre);
+  }
+  @media (pointer: coarse) {
+    .copier {
+      min-height: 44px;
+    }
+  }
+  .copier > span {
+    grid-area: 1 / 1;
+    text-align: center;
+    transition: opacity var(--d-court) var(--courbe);
+  }
+  .copier__b {
+    opacity: 0;
+  }
+  .copier.est-copie {
+    background: var(--encre-1);
+    border-color: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .copier.est-copie .copier__a {
+    opacity: 0;
+  }
+  .copier.est-copie .copier__b {
+    opacity: 1;
+  }
+  /* Sans script, le bouton ne ferait rien : il n'est pas montré. */
+  :global(html:not(.js)) .copier {
+    display: none;
+  }
+
+  /*
+   * La mission : en sérif et plus grande que le reste, parce que c'est la
+   * seule phrase de la page qui se LIT plutôt qu'elle ne se consulte.
+   */
+  .mission {
+    margin: 0 0 var(--e-8);
+    max-width: 62ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-prose);
+    color: var(--texte);
+  }
+
+  .prose {
+    margin: 0;
+    max-width: 72ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+
+  /* Mention d'absence (« Aucune source enregistrée ») : signalée aussi par la
+     casse mono, la couleur seule ne suffirait pas. */
+  .absent {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texte-2);
+  }
+
+  /*
+   * Deux colonnes dès qu'il y a la place : ces entrées sont courtes. Le tiret
+   * en marge remplace la puce ronde du navigateur — même geste que les traits
+   * dessinés ailleurs sur le site.
+   */
+  .voies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--e-2) var(--e-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .voies li {
+    position: relative;
+    padding-left: var(--e-5);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+  }
+  .voies li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 12px;
+    height: 2px;
+    background: var(--encre-2);
+  }
+
+  /*
+   * Un chiffre se lit en un coup d'oeil : la valeur d'abord, grande et en
+   * chasse fixe, l'intitule ensuite.
+   */
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--e-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .chiffre {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    padding-top: var(--e-2);
+    border-top: 1px solid var(--encre-4);
+  }
+  .chiffre__valeur {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--texte);
+  }
+  .chiffre__unite {
+    margin-left: 0.15em;
+    font-size: var(--t-lg);
+  }
+  .chiffre__quoi {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .chiffre__source {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-2);
+    text-decoration: none;
+  }
+  .chiffre__source:hover,
+  .chiffre__source:focus-visible {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+  }
+
+  /* ---------------- Liens sortants ---------------- */
+  .pile-liens {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+  .lien-sortant {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--e-3) var(--e-4);
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-base);
+    overflow-wrap: anywhere;
+  }
+  /* Le seul lien plein de la page : il n'y a qu'une action évidente ici,
+     aller voir l'organisation chez elle. À l'encre, comme tout ce qui n'est
+     pas un stade. */
+  .lien-sortant--premier {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .lien-sortant--premier .lien-sortant__hote {
+    color: inherit;
+    opacity: 0.8;
+  }
+  .lien-sortant__hote {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    color: var(--texte-2);
+  }
+  /* Un seul exemplaire visible à la fois : dans l'en-tête sur téléphone,
+     dans la colonne sur grand écran. */
+  .lien-sortant--tete {
+    display: none;
+  }
+  @media (max-width: 48rem) {
+    .lien-sortant--tete {
+      display: flex;
+      align-self: stretch;
+      margin-right: 4px;
+    }
+    .lien-sortant--cote,
+    .y-aller--seul {
+      display: none;
+    }
+    .y-aller--seul + .pile-liens {
+      display: none;
+    }
+  }
+
+  /* ---------------- Sources ---------------- */
+  .sources {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+  .sources li {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    /* Un nom de fichier source ne se coupe pas de lui-même : sans cette
+       règle, il élargissait toute la page sur téléphone. */
+    overflow-wrap: anywhere;
+  }
+  /* Cibles tactiles d'au moins 24 px (WCAG 2.5.8) : un titre de source
+     court tenait sur une ligne de 18 px. */
+  .sources a {
+    display: inline-block;
+    min-height: 24px;
+    padding-block: 2px;
+  }
+  .sources__date {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  .verif {
+    margin-top: var(--e-6);
+    padding: var(--e-3) 0 0;
+    border-top: 1px solid var(--encre-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+
+  .disparue {
+    margin: 0 0 var(--e-8);
+    padding: var(--e-3) var(--e-4);
+    border: 1px solid var(--encre-4);
+    border-radius: var(--r-2);
+    background: var(--n-50);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+  }
+  .notes {
+    margin: var(--e-10) 0 0;
+    max-width: 72ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+</style>

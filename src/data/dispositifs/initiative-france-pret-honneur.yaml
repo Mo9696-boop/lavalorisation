@@ -1,0 +1,62 @@
+# Fusion des lots lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: initiative-france-pret-honneur
+nom: Prêt d'honneur Initiative
+nom_complet: Prêt d'honneur Initiative France
+categorie: pret
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires: []
+domaines: []
+montant_min: 3000
+montant_max: 50000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Personne qui crée, reprend ou développe une entreprise en France ; prêt personnel à taux zéro, sans garantie, accordé par
+  un comité local.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.initiative-france.fr
+page_officielle: https://www.initiative-france.fr/nos-solutions/financement-le-pret-d-honneur.html
+statut: actif
+sources:
+- url: https://www.initiative-france.fr/nos-solutions/financement-le-pret-d-honneur.html
+  document: null
+  titre: Le prêt d'honneur — Initiative France
+  consulte_le: '2026-11-12'
+- url: https://bpifrance-creation.fr/encyclopedie/financements/financement-fonds-propres/pret-dhonneur
+  titre: Prêt d'honneur — Bpifrance Création
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Initiative France (associations locales)
+financeurs_noms:
+- Initiative France
+resume: Prêt personnel à taux zéro qui renforce l'apport du créateur et facilite le prêt bancaire.
+region: null
+depenses:
+- creation-entreprise
+conditions:
+- Prêt à la personne, pas à l'entreprise
+- Taux zéro, sans garantie demandée
+selection:
+  etapes:
+  - etape: dossier
+    libelle: plusieurs rendez-vous avec le chargé de mission
+    delai: null
+  - etape: audition
+    libelle: présentation du projet devant le comité d'agrément
+    delai: null
+  - etape: comite
+    libelle: décision du comité d'agrément
+    delai: null
+  audition: true
+  source: https://www.initiative-france.fr/nos-solutions/financement-le-pret-d-honneur.html
+  consulte_le: '2026-10-22'

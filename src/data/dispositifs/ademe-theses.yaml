@@ -1,0 +1,41 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: ademe-theses
+nom: Programme Thèses ADEME
+nom_complet: Appel à projets Thèses ADEME
+categorie: bourse
+niveau: national
+operateur: financeur-ademe
+financeurs:
+- financeur-ademe
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- laboratoire
+domaines:
+- transition écologique
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Master éligible à une école doctorale, maîtrise du français ; laboratoire rattaché à un établissement public
+  de recherche français.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 2 mars 2026 (16 h).
+site_web: https://www.ademe.fr
+page_officielle: https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/appel-projets-theses-edition-2026
+statut: clos
+sources:
+- url: https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/appel-projets-theses-edition-2026
+  document: null
+  titre: Appel à projets Thèses – Édition 2026 — ADEME
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ADEME
+financeurs_noms:
+- ADEME
+resume: Finance des thèses accompagnant la transition écologique ; le doctorant est salarié de l'ADEME.
+region: null

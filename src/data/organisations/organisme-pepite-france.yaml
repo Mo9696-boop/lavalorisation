@@ -1,0 +1,57 @@
+# Fiche vérifiée le 2026-09-29 (lot 3 incubateurs) puis le 2026-10-02 (lot 1 animation) : site officiel et mentions légales ouverts.
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+# Fiche créée le 2026-09-29 en remplacement de incubateur-pepite-france : Pépite France est un réseau national, pas un incubateur.
+id: "organisme-pepite-france"
+nom: "Pépite France"
+nom_complet: null
+sigle: null
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "Réseau national des Pépite (pôles étudiants pour l'innovation, le transfert et l'entrepreneuriat) ; site édité par la Fondation FNEGE"
+ville: []
+site_web: "https://www.pepite-france.fr/"
+page_utile: "https://www.pepite-france.fr/trouver-mon-pepite-pepite-france/"
+email: "contactpepite@fnege.fr"
+telephone: "01 44 29 93 60"
+linkedin: null
+perimetre:
+  - "Public : étudiants et jeunes diplômés porteurs d'un projet de création ou de reprise d'entreprise"
+  - "Membres : les Pépite répartis sur le territoire, outre-mer compris"
+mission: "Tête de réseau des Pépite, lancée en 2014 par le ministère de l’Enseignement supérieur : ils forment et suivent les étudiants qui créent une entreprise et donnent accès au statut d’étudiant-entrepreneur."
+ecosysteme: "Le réseau met en relation les projets de création d'entreprise des étudiants et jeunes diplômés avec les entreprises et les structures d'accompagnement et de financement. Les Pépite régionaux ont leurs propres fiches sur le site (type pepite)."
+voies_valorisation:
+  - "Accès au statut national d'étudiant-entrepreneur (SNEE) via les Pépite"
+  - "Sensibilisation, formation et accompagnement à l'entrepreneuriat (par les Pépite)"
+  - "Mise en relation avec entreprises, structures d'accompagnement et financeurs"
+  - "Annuaire « Trouver mon Pépite »"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.pepite-france.fr/"
+    titre: "Site officiel — Pépite France"
+    consulte_le: "2026-10-02"
+  - url: "https://www.pepite-france.fr/mentions-legales-pepite-france/"
+    titre: "Pépite France — Mentions légales"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Revérifiée le 2026-10-02 : texte « Qui sommes-nous ? » de l'accueil et mentions légales inchangés. Le site est édité par la Fondation FNEGE (reconnue d'utilité publique, SIRET 784 855 553 00029, 2 avenue Hoche, 75008 Paris, selon les mentions légales) ; la structure qui porte juridiquement le réseau n'est pas indiquée, d'où l'absence de SIREN propre. L'e-mail et le téléphone sont ceux que donnent les mentions légales comme contact (adresse @fnege.fr). Le site recensait 31 Pépite, dont plusieurs outre-mer, à la consultation du 2026-09-29 ; ce compte n'a pas été retrouvé dans le texte statique de l'accueil le 2026-10-02. Le SNEE est un statut ministériel (snee.enseignementsup-recherche.gouv.fr), non délivré par Pépite France elle-même. Remplace la fiche incubateur-pepite-france, dont l'adresse redirige ici. Logo déjà présent, inchangé."
+note_publique: "Le site est édité par la Fondation FNEGE ; la structure qui porte juridiquement le réseau n’est pas indiquée. Le statut d’étudiant-entrepreneur (SNEE) est délivré par le ministère."

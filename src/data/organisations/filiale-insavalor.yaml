@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-insavalor
+nom: "INSAVALOR"
+nom_complet: "INSAVALOR"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "345038244"
+siret: "34503824400017"
+date_creation: "1988-05-13"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "66 boulevard Niels Bohr, 69100 Villeurbanne, France"
+chef_de_file: null
+rattachement: "INSA Lyon et INSA Toulouse"
+nature: "Société anonyme à directoire, filiale de valorisation"
+ville:
+  - "Villeurbanne"
+site_web: "https://www.insavalor.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "R&D et valorisation, formation continue et hébergement d’entreprises ; gestion des contrats industriels de l’INSA Lyon et de l’INSA Toulouse."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.insavalor.fr/fr/carte-didentite"
+    titre: "Carte d’identité — INSAVALOR"
+    consulte_le: 2026-10-03
+  - url: "https://www.insavalor.fr/fr/mentions-legales"
+    titre: "Mentions légales — INSAVALOR"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/345038244"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INSAVALOR"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."
+note_publique: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."

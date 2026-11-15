@@ -1,0 +1,70 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: eic-step-scale-up
+nom: STEP Scale Up
+nom_complet: EIC STEP Scale Up
+categorie: equity
+niveau: europeen
+operateur: financeur-eic
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines:
+- deeptech
+- cleantech
+- biotechnologies
+montant_min: 10000000
+montant_max: 30000000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  PME ou petite mid-cap (moins de 500 salariés) de l'UE ou pays associé ; tour de 50 à 150 M€ avec 20 % pré-engagés par un
+  investisseur qualifié.
+calendrier:
+  type: continu
+  note: Candidatures possibles à tout moment sur le portail Funding & Tenders.
+site_web: https://eic.ec.europa.eu
+page_officielle: https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en
+statut: actif
+sources:
+- url: https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en
+  titre: STEP Scale Up — European Innovation Council
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Conseil européen de l'innovation (EIC)
+financeurs_noms:
+- Union européenne
+resume: Investit 10 à 30 M€ en fonds propres dans les grands tours de scale-up deeptech européens.
+region: null
+depenses:
+- investissement
+conditions:
+- PME ou petite mid-cap de moins de 500 salariés
+- Établie dans un État membre de l'UE ou un pays associé éligible (hors Royaume-Uni)
+- Tour de financement visé de 50 à 150 M€
+- Pré-engagement d'un investisseur qualifié couvrant au moins 20 % du tour
+- Tour d'au moins 3 à 5 fois l'investissement EIC
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Plan d'affaires, pitch-deck, pré-engagement d'investisseur, plan financier, analyse FTO, CV
+    delai: null
+  - etape: eligibilite
+    libelle: Vérification de l'éligibilité ; invitation à l'entretien sous 4 à 6 semaines
+    delai: null
+  - etape: audition
+    libelle: Entretien devant un jury de six membres au plus
+    delai: null
+  - etape: resultats
+    libelle: Résultat de l'entretien sous 2 semaines
+    delai: null
+  audition: true
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en
+  consulte_le: '2026-10-22'

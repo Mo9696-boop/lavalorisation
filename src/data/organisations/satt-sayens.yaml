@@ -1,0 +1,73 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-sayens
+nom: "Sayens"
+nom_complet: "SATT SAYENS"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "501704969"
+siret: "50170496900051"
+date_creation: "2007-12-21"
+remplace_par: null
+region: "Grand Est / Bourgogne-Franche-Comté"
+departement: "21"
+adresse: "Maison Régionale de l’Innovation, 64 rue Sully, 21000 Dijon, France"
+ville:
+  - "Dijon"
+site_web: "https://www.sayens.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/501704969"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Lorraine et Sud Champagne (Troyes)"
+  - "Bourgogne-Franche-Comté"
+mission: "Protège les résultats des 140 laboratoires publics de ses actionnaires en Bourgogne-Franche-Comté, en Lorraine et à Troyes, finance leur maturation et les cède par licence ou via une start-up."
+ecosysteme: "6 500 chercheurs, 4 000 doctorants et 140 laboratoires de recherche publique de ses actionnaires : Institut Agro Dijon, CNRS, SUPMICROTECH-ENSMM, Inserm, Université Bourgogne Europe, Université Marie et Louis Pasteur, Université de Lorraine, UTBM et Université de technologie de Troyes."
+voies_valorisation:
+  - "Propriété intellectuelle"
+  - "Gestion de projet"
+  - "Marketing"
+  - "Business development"
+  - "Maturation"
+  - "Transfert"
+  - "Licences"
+  - "Création de start-up"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://www.sayens.fr/qui-sommes-nous/"
+    titre: "Qui sommes-nous — Sayens"
+    consulte_le: 2026-10-03
+  - url: "https://www.sayens.fr/nos-missions/"
+    titre: "Nos missions — Sayens"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/501704969"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SATT SAYENS"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "La personne morale est immatriculée depuis le 21 décembre 2007 (registre SIRENE). Sayens date son activité de SATT de novembre 2013."
+note_publique: "La personne morale est immatriculée depuis le 21 décembre 2007 ; Sayens date son activité de SATT de novembre 2013."

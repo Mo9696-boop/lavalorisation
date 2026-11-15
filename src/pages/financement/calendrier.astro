@@ -1,0 +1,26 @@
+---
+/**
+ * /financement/calendrier — l’agenda des appels, mois par mois.
+ *
+ * Douze mois à partir du mois de construction ; les dates passées
+ * disparaissent dans le navigateur. Tout est dans Calendrier.astro.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import Calendrier from '../../components/Calendrier.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+const cat = menu.categories.find((c) => c.slug === 'calendrier')!;
+---
+
+<SectionPage
+  titre={cat.titre}
+  description="Beaucoup d’aides demandent de déposer un dossier avant une date limite. Ce calendrier réunit ces dates, mois par mois : dépôt, ouverture, résultats. Chaque date vient de la page officielle du financeur."
+  fil={[{ href: '/financement', label: menu.titre }]}
+  vt="vt-calendrier"
+  gabarit={false}
+>
+  <div data-pagefind-body>
+    <Calendrier />
+  </div>
+</SectionPage>

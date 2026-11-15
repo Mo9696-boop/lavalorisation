@@ -1,0 +1,45 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-approach-people
+nom: "Approach People Recruitment"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - ingenierie-industrie
+  - numerique-donnees
+mission: "Cabinet de recrutement international et multilingue créé en 2000, avec dix bureaux en France. Ses pôles santé et sciences de la vie (pharma, biotech, medtech, R&D, recherche clinique, affaires réglementaires), ingénierie et digital/IT recrutent pour des entreprises en France et en Europe."
+ville:
+  - Paris
+  - Lyon
+  - Marseille
+  - Lille
+  - Nice
+  - Strasbourg
+  - Toulouse
+  - Montpellier
+  - Nantes
+  - Bordeaux
+region: null
+site_web: "https://www.approachpeople.com/fr"
+offres_url: "https://www.approachpeople.com/fr/recherche-emploi?ajax_filter=true&lang=fr&sector_cat=life-sciences-fr"
+linkedin: "https://www.linkedin.com/company/approach-people-recruitment/"
+sources:
+  - url: "https://www.approachpeople.com/fr"
+    titre: "Accueil Approach People (FR)"
+    consulte_le: 2026-10-18
+  - url: "https://www.approachpeople.com/fr/entreprises/recrutement-sante"
+    titre: "Recrutement santé et sciences de la vie"
+    consulte_le: 2026-10-18
+  - url: "https://www.approachpeople.com/fr/recherche-emploi"
+    titre: "Recherche d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.approachpeople.com/fr/recherche-emploi?ajax_filter=true&lang=fr&sector_cat=life-sciences-fr"
+    titre: "Offres Life sciences"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Pôles lus sur l'accueil : Digital/IT, Santé (life sciences), Ingénierie, plus commercial, finance, luxe, etc. Recherche officielle filtrée Life sciences le 2026-10-18 : 51 offres, surtout en France (Troyes, Paris, Lyon, Grenoble, Bordeaux…), mais beaucoup en orthopédie, cosmétique et commerce. Autres filtres sur la même URL de base : sector_cat=ingenierie et sector_cat=digital-informatique. Le lien « life-sciences-fr-jobs » de la page santé renvoie une erreur 404. 10 villes françaises lues sur l'accueil ; siège non indiqué. Page « à propos » introuvable (404). Aucune mention des docteurs."

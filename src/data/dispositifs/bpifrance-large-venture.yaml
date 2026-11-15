@@ -1,0 +1,51 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-large-venture
+nom: Large Venture
+nom_complet: Fonds Large Venture
+categorie: equity
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines:
+- tech
+- biotechnologies
+- écotechnologies
+montant_min: 10000000
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Sociétés tech principalement établies en France, ayant déjà levé auprès d'investisseurs professionnels ; tours de plus de
+  20 M€, en co-investissement.
+calendrier:
+  type: continu
+  note: Fonds d'investissement sans appel à candidatures daté.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/nos-solutions/investissement/investissement-expertise/large-venture
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/nos-solutions/investissement/investissement-expertise/large-venture
+  titre: Large Venture — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Investit au moins 10 M€ en fonds propres dans les scale-ups tech en hypercroissance.
+region: null
+conditions:
+- Tour de financement de plus de 20 M€
+- Société ayant déjà levé auprès d'investisseurs professionnels ou en Bourse
+- Société principalement établie en France
+- Investissement minoritaire, en co-investissement

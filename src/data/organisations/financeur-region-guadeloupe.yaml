@@ -1,0 +1,58 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-guadeloupe"
+nom: "Région Guadeloupe"
+nom_complet: "Conseil régional de la Guadeloupe"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "239710015"
+siret: "23971001500029"
+date_creation: null
+remplace_par: null
+region: "Guadeloupe"
+departement: null
+adresse: "Avenue Paul Lacave, lieu-dit Petit-Paris, 97100 Basse-Terre"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Basse-Terre"
+site_web: "https://www.regionguadeloupe.fr/"
+page_utile: "https://www.regionguadeloupe.fr/Recherche-et-innovation"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Schéma régional de développement économique, d'innovation et d'internationalisation (SRDEII) 2023-2028"
+  - "Recherche et innovation au service des défis climatiques et énergétiques"
+mission: "Finance la R&D des entreprises guadeloupéennes (aide ARRDI, chèque innovation) et le recrutement de docteurs ; son service Recherche et Innovation conseille les porteurs de projet."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.regionguadeloupe.fr/"
+    titre: "Région Guadeloupe — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.regionguadeloupe.fr/Mentions-legales"
+    titre: "Région Guadeloupe — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.regionguadeloupe.fr/Recherche-et-innovation"
+    titre: "Région Guadeloupe — Recherche et innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=239710015"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — CONSEIL REGIONAL DE LA GUADELOUPE, SIREN 239710015, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre (dénomination « Conseil régional de la Guadeloupe ») : adresse du siège (avenue Paul Lacave, Petit-Paris, Basse-Terre) identique à celle de l'éditeur « Région Guadeloupe » dans les mentions légales."

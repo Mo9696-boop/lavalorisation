@@ -1,0 +1,953 @@
+---
+/**
+ * « Incubateurs » — l'annuaire par zone, replié.
+ *
+ * Deux cent soixante-six structures : trop pour une liste, trop pour un
+ * alphabet. Le rangement suit donc la question qu'on se pose vraiment en
+ * premier — qui fait ça près de chez moi — et le thème devient un filtre, pas
+ * une rubrique (voir src/lib/incubateurs.ts pour le pourquoi).
+ *
+ * Tout descend des fiches (`src/data/organisations/incubateur-*`) : les noms,
+ * les adresses, les effectifs des zones, et jusqu'aux puces de thème et à leurs
+ * comptes. Le gabarit ne connaît aucune structure en particulier.
+ *
+ * Ce qui n'est PAS affiché, et ne doit pas l'être : la colonne « Vérification »
+ * de la cartographie, et `statut_donnees`. Toutes deux affirment un contrôle
+ * que ce site n'a pas refait lui-même ; un badge « vérifié » serait exactement
+ * la caution qui manque.
+ */
+import { getCollection } from 'astro:content';
+import { ZONES, THEMES, zoneDe, themeDe } from '../lib/incubateurs';
+
+const sansAccent = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+
+/** L'hôte seul : l'URL entière déborderait sur les adresses à rallonge. */
+function hoteDe(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Le document dont proviennent ces structures. C'est LUI qui définit
+ * l'annuaire, et non `type: incubateur`.
+ *
+ * Seize de ces structures existaient déjà sur le site sous un type plus précis
+ * — Linksium et Pulsalys sont des SATT, douze sont des PEPITE, Impulse est un
+ * PUI, H7 un accélérateur. Leur créer une seconde fiche « incubateur » aurait
+ * donné deux pages concurrentes pour le même organisme. Elles gardent donc leur
+ * type, et c'est la provenance qui les fait entrer ici.
+ */
+const CARTOGRAPHIE = 'cartographie_incubateurs_france_master_v2_2026.docx';
+
+const structures = (await getCollection('organisations'))
+  .filter(
+    (o) =>
+      o.data.statut === 'active' &&
+      o.data.sources.some((s) => s.document === CARTOGRAPHIE),
+  )
+  .map((o) => ({
+    id: o.data.id,
+    type: o.data.type,
+    nom: o.data.nom ?? o.data.nom_complet ?? o.data.id,
+    site: o.data.site_web,
+    region: o.data.region,
+    /* Les titres de tableau d'origine ; ils deviennent des thèmes plus bas. */
+    familles: o.data.domaines,
+    positionnement: o.data.perimetre,
+  }))
+  .sort((a, b) => sansAccent(a.nom).localeCompare(sansAccent(b.nom), 'fr'));
+
+/*
+ * Répartition. Une zone ou un thème inconnu FAIT TOMBER LE BUILD : une fiche
+ * qui disparaît en silence de l'annuaire est invisible aussi bien pour le
+ * lecteur que pour celui qui l'a écrite.
+ */
+type Structure = (typeof structures)[number] & { themes: string[] };
+
+const membres = new Map<string, Structure[]>();
+for (const z of ZONES) membres.set(z.cle, []);
+
+const compteTheme = new Map<string, number>();
+
+for (const s of structures) {
+  if (!s.region) throw new Error(`Incubateur sans zone : ${s.id}. Renseignez « region ».`);
+  const zone = zoneDe(s.region);
+  if (!zone) {
+    throw new Error(
+      `Zone « ${s.region} » (fiche ${s.id}) rattachée à aucun groupe. ` +
+        `Ajoutez-la dans src/lib/incubateurs.ts.`,
+    );
+  }
+  /*
+   * `domaines` peut contenir autre chose que des titres de la cartographie :
+   * les seize fiches préexistantes portent aussi le descriptif que leur source
+   * d'origine leur donnait. Ces intitulés-là sont ignorés, pas refusés.
+   */
+  const themes: string[] = [];
+  for (const f of s.familles) {
+    const theme = themeDe(f);
+    if (!theme) continue;
+    /* Une structure listée deux fois sous le même thème ne le compte qu'une. */
+    if (!themes.includes(theme.cle)) {
+      themes.push(theme.cle);
+      compteTheme.set(theme.cle, (compteTheme.get(theme.cle) ?? 0) + 1);
+    }
+  }
+  /*
+   * En revanche, une structure issue de la cartographie SANS aucun thème
+   * reconnu trahit une faute de frappe dans un titre de tableau : elle
+   * disparaîtrait de tous les filtres sans que rien ne le signale.
+   */
+  if (themes.length === 0) {
+    throw new Error(
+      `Aucun thème reconnu pour ${s.id}, alors que sa fiche cite la cartographie. ` +
+        `Vérifiez « domaines » contre src/lib/incubateurs.ts.`,
+    );
+  }
+  membres.get(zone.cle)!.push({ ...s, themes });
+}
+
+/* Une zone sans membre ne s'affiche pas ; un thème que personne ne porte non
+   plus. Aucune puce ne peut donc annoncer un compte que les fiches ne
+   soutiennent pas. */
+const groupes = ZONES.map((z) => ({ ...z, membres: membres.get(z.cle)! })).filter(
+  (g) => g.membres.length > 0,
+);
+
+const themesActifs = THEMES.filter((t) => (compteTheme.get(t.cle) ?? 0) > 0).map((t) => ({
+  ...t,
+  compte: compteTheme.get(t.cle)!,
+}));
+
+const total = structures.length;
+/* Le menu et l’accueil comptent la CATÉGORIE (incubateurs, accélérateurs,
+   technopôles) ; ici on compte la CARTOGRAPHIE, qui inclut aussi des PEPITE et
+   des SATT. Les deux chiffres sont justes : le libellé dit lequel est lequel. */
+/* Les deux types d'incubateurs comptent : ceux de la recherche publique
+   (`incubateur`) et les autres (`incubateur-autre` : écoles, ESS, privés). */
+const dontIncubateurs = structures.filter(
+  (s) => s.type === 'incubateur' || s.type === 'incubateur-autre',
+).length;
+
+/*
+ * La barre derrière chaque zone : sa longueur est l'effectif de la zone
+ * rapporté à la plus grande (barre entière = la zone la plus fournie). Calculé
+ * ici au build ; le script ne fait que le recalculer sous filtre.
+ */
+const plusGrande = Math.max(0, ...groupes.map((g) => g.membres.length));
+const part = (n: number) => (plusGrande ? (n / plusGrande).toFixed(4) : '0');
+
+---
+<section
+  class="incubateurs trame"
+  id="incubateurs"
+  data-section-nav="incubateurs"
+  aria-labelledby="incubateurs-titre"
+>
+  <div class="enveloppe">
+    <h2 id="incubateurs-titre" class="incubateurs__titre">
+      <span class="incubateurs__mot"
+        >Incubateurs<svg
+          class="incubateurs__trait"
+          viewBox="0 0 200 12"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <!-- Le seul geste d'arrivée de la section. Sans `vector-effect` :
+               combiné à `pathLength`, il coupait le trait en deux tirets. -->
+          <path
+            data-trace
+            pathLength="1"
+            d="M3 8.2c34-3.6 68 2.4 101.6-1.2 31.2-3.3 62.5 3.1 92.4-0.6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+    </h2>
+
+    <p class="incubateurs__chapo">
+      Un incubateur accompagne les porteurs de projet dans les premières étapes de la création
+      d'entreprise : accompagnement, hébergement, mise en réseau et, parfois, accès à des
+      financements.
+    </p>
+
+    <p class="incubateurs__contenu">
+      Cette section les recense par territoire, avec les autres structures d'accompagnement de
+      l'innovation en France.
+    </p>
+
+    <p class="incubateurs__compte">
+      <span class="incubateurs__compte-chiffre">{total}</span>
+      <span class="incubateurs__compte-libelle etiquette--compte">structures d’accompagnement recensées, dont {dontIncubateurs} incubateurs</span>
+    </p>
+
+    <!--
+      Recherche et puces n'existent que si le script tourne : sans lui, ni
+      l'un ni l'autre ne filtrerait quoi que ce soit.
+    -->
+    <div class="incubateurs__outils" hidden>
+      <div class="incubateurs__chercher">
+        <label class="incubateurs__label" for="incubateurs-recherche">
+          Rechercher un incubateur dans toutes les zones
+        </label>
+        <input
+          type="search"
+          id="incubateurs-recherche"
+          class="incubateurs__saisie"
+          placeholder="Rechercher un incubateur, un thème…"
+          autocomplete="off"
+        />
+      </div>
+
+      <div
+        class="incubateurs__puces"
+        role="group"
+        aria-label="Filtrer par thème"
+        data-fin="true"
+      >
+        <button
+          type="button"
+          class="incubateurs__puce etiquette--compte"
+          data-theme="tous"
+          aria-pressed="true"
+        >
+          Tous <span class="incubateurs__puce-compte">{total}</span>
+        </button>
+        {
+          themesActifs.map((t) => (
+            <button
+              type="button"
+              class="incubateurs__puce etiquette--compte"
+              data-theme={t.cle}
+              aria-pressed="false"
+            >
+              {t.label} <span class="incubateurs__puce-compte">{t.compte}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="incubateurs__resultat etiquette--compte" aria-live="polite" hidden></p>
+    </div>
+
+    <!-- La figure : une barre pâle derrière chaque zone, proportionnelle à son
+         effectif. Complète sans script ; sous filtre, les barres suivent les
+         nouveaux comptes. -->
+    <p class="incubateurs__legende etiquette--compte">
+      Fig. — Structures par zone ·
+      <span class="incubateurs__legende-cle"
+        >barre entière = <b data-plus-grande>{plusGrande}</b></span
+      >
+    </p>
+
+    <div class="incubateurs__zones">
+      {
+        groupes.map((g) => (
+          <div class="incubateurs__pli depli" data-ouvert="true">
+            <div class="depli__corps">
+              <div class="incubateurs__zone" data-zone={g.cle} data-ouvert="false">
+                <h3 class="incubateurs__zone-tete">
+                  <button
+                    type="button"
+                    class="incubateurs__zone-bouton"
+                    aria-expanded="false"
+                    aria-controls={`incubateurs-volet-${g.cle}`}
+                  >
+                    <span class="incubateurs__piste">
+                      <span
+                        class="incubateurs__barre"
+                        aria-hidden="true"
+                        style={`--part:${part(g.membres.length)}`}
+                      />
+                      <span class="incubateurs__zone-nom">{g.nom}</span>
+                    </span>
+                    <span class="incubateurs__zone-compte etiquette--compte">
+                      <span class="incubateurs__zone-chiffre" data-compte>
+                        {g.membres.length}
+                      </span>
+                      <span class="incubateurs__zone-unite">
+                        {g.membres.length > 1 ? ' structures' : ' structure'}
+                      </span>
+                    </span>
+                    <svg
+                      class="incubateurs__chevron"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M3.4 6.1c2.1 1.9 4 3.7 5.6 5.3 1.8-1.8 3.7-3.6 5.6-5.3"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </h3>
+
+                <div class="depli" id={`incubateurs-volet-${g.cle}`}>
+                  <div class="depli__corps">
+                    <ul class="incubateurs__liste">
+                      {g.membres.map((s) => (
+                        <li
+                          class="incubateurs__structure"
+                          data-themes={s.themes.join(' ')}
+                          data-recherche={sansAccent(
+                            [
+                              s.nom,
+                              s.region ?? '',
+                              ...s.themes.map(
+                                (c) => THEMES.find((t) => t.cle === c)?.label ?? c,
+                              ),
+                              ...s.positionnement,
+                            ].join(' '),
+                          )}
+                        >
+                          {s.site ? (
+                            <a class="incubateurs__lien" href={s.site} rel="noopener">
+                              <span class="incubateurs__nom">{s.nom}</span>
+                              <span class="incubateurs__hote">
+                                {hoteDe(s.site)}
+                                <span class="incubateurs__sortie" aria-hidden="true">
+                                  {' '}
+                                  ↗
+                                </span>
+                              </span>
+                            </a>
+                          ) : (
+                            <span class="incubateurs__lien incubateurs__lien--inerte">
+                              <span class="incubateurs__nom">{s.nom}</span>
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="incubateurs__vide" hidden>
+      Aucun incubateur ne correspond — essayez un autre mot ou un autre thème.
+    </p>
+
+  </div>
+</section>
+
+<style>
+  .incubateurs {
+    position: relative;
+    padding-block: var(--e-16);
+    background: var(--fond);
+    /*
+     * Une seule teinte pour toute la section, et une teinte d'ENCRE : les
+     * couleurs de stade sont réservées aux stades (DESIGN.md), et une région
+     * n'en est pas un. Quinze zones voudraient quinze couleurs : ce serait un
+     * arc-en-ciel qui n'expliquerait rien.
+     */
+    --teinte: var(--encre-1);
+    --teinte-sur: var(--encre-1-sur);
+  }
+
+  /* ---------------- En-tête ---------------- */
+  .incubateurs__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+  }
+  /* `position: relative` SANS `z-index` (voir la note du héros). */
+  .incubateurs__mot {
+    position: relative;
+    display: inline-block;
+  }
+  /* Le tracé lui-même (état de départ, durée) vient de la primitive
+     [data-trace] de systeme.css. */
+  .incubateurs__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    color: var(--lv-bleu);
+  }
+  .incubateurs__chapo {
+    margin: var(--e-8) 0 0;
+    max-width: 46ch;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: var(--i-titre);
+    letter-spacing: -0.015em;
+    color: var(--lv-bleu);
+  }
+  .incubateurs__contenu {
+    margin: var(--e-4) 0 0;
+    max-width: 62ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  /*
+   * Le compte est une DONNEE, pas une phrase. Le noyer dans le chapo obligeait
+   * a ecrire « 266 structures rangees par zone, ouvrez la votre » — une
+   * formule qui aurait pu servir a n'importe quel annuaire. Isole, le chiffre
+   * se lit d'un coup d'oeil.
+   */
+  .incubateurs__compte {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: var(--e-5) 0 0;
+  }
+  .incubateurs__compte-chiffre {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xl);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--texte);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Taille : `.etiquette--compte` (12 px au moins), jamais redéfinie ici. */
+  .incubateurs__compte-libelle,
+  .incubateurs__resultat {
+    font-family: var(--f-donnee);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Recherche et thèmes ---------------- */
+  .incubateurs__outils {
+    margin-top: var(--e-8);
+  }
+  .incubateurs__outils[hidden] {
+    display: none;
+  }
+  .incubateurs__chercher {
+    max-width: 28rem;
+  }
+  .incubateurs__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .incubateurs__saisie {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-3) var(--e-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    color: var(--texte);
+    background: var(--n-0);
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+  }
+  .incubateurs__saisie:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+
+  /* À la souris et sur grand écran, les puces passent à la ligne : toutes
+     visibles, toutes atteignables. Le défilement latéral est réservé au
+     doigt et aux petits écrans (plus bas). */
+  .incubateurs__puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin-top: var(--e-4);
+  }
+  .incubateurs__puce {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    padding: var(--e-2) var(--e-4);
+    font-family: var(--f-donnee);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texte);
+    background: var(--n-0);
+    border: 1.5px solid var(--encre);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--d-court) var(--courbe),
+      color var(--d-court) var(--courbe);
+  }
+  .incubateurs__puce:hover {
+    background: var(--n-100);
+  }
+  .incubateurs__puce[aria-pressed='true'] {
+    background: var(--teinte);
+    border-color: var(--teinte);
+    color: var(--teinte-sur);
+  }
+  .incubateurs__puce:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .incubateurs__puce-compte {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.75;
+  }
+
+  .incubateurs__resultat {
+    margin: var(--e-3) 0 0;
+  }
+  .incubateurs__resultat[hidden] {
+    display: none;
+  }
+
+  /* ---------------- La figure ---------------- */
+  .incubateurs__legende,
+  .incubateurs__legende[hidden] {
+    display: none;
+  }
+  .incubateurs__legende-cle {
+    white-space: nowrap;
+  }
+  .incubateurs__legende b {
+    font-weight: 600;
+    color: var(--texte);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------------- Les zones ---------------- */
+  .incubateurs__zones {
+    margin-top: var(--e-3);
+    border-top: 1px solid var(--filet);
+  }
+  .incubateurs__zone {
+    border-bottom: 1px solid var(--filet);
+  }
+  .incubateurs__zone-tete {
+    margin: 0;
+    font: inherit;
+  }
+  .incubateurs__zone-bouton {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-2) var(--e-3) var(--e-2) 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--texte);
+    font-family: var(--f-titre);
+  }
+  .incubateurs__zone-bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  /* La piste porte la barre et le nom : la barre entière = la zone la plus
+     fournie parmi celles affichées. */
+  .incubateurs__piste {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--e-2) var(--e-4);
+  }
+  .incubateurs__barre {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-1);
+    background: color-mix(in srgb, var(--teinte) 10%, transparent);
+    transform-origin: left center;
+    transform: scaleX(var(--part, 1));
+    pointer-events: none;
+    /* Immobile au repos : elle ne bouge que quand les comptes changent. */
+    transition:
+      transform var(--d-long) var(--courbe),
+      background-color var(--d-court) var(--courbe);
+  }
+  .incubateurs__zone-bouton:hover .incubateurs__barre,
+  .incubateurs__zone[data-ouvert='true'] .incubateurs__barre {
+    background: color-mix(in srgb, var(--teinte) 16%, transparent);
+  }
+  .incubateurs__zone-nom {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(1.0625rem, 1.8vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .incubateurs__zone-compte {
+    flex-shrink: 0;
+    min-width: 3ch;
+    text-align: right;
+    font-family: var(--f-donnee);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texte-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .incubateurs__chevron {
+    flex-shrink: 0;
+    color: var(--texte-2);
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .incubateurs__zone[data-ouvert='true'] .incubateurs__chevron {
+    transform: rotate(180deg);
+  }
+  /* Le repli d'une zone vidée par le filtre et le volet de chaque zone : la
+     primitive `.depli` de systeme.css. Une zone vide se replie au lieu de
+     disparaître d'un coup. */
+
+  /* ---------------- Les structures ---------------- */
+  .incubateurs__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--e-1) var(--e-4);
+    margin: 0;
+    padding: 0 var(--e-3) var(--e-6) var(--e-2);
+    list-style: none;
+  }
+  .incubateurs__structure[hidden] {
+    display: none;
+  }
+  .incubateurs__lien {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: var(--e-2) var(--e-3);
+    border-radius: var(--r-2);
+    text-decoration: none;
+    color: var(--texte);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .incubateurs__lien:hover {
+    background: color-mix(in srgb, var(--teinte) 7%, transparent);
+  }
+  .incubateurs__lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .incubateurs__lien--inerte {
+    cursor: default;
+  }
+  .incubateurs__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-dense);
+    letter-spacing: -0.01em;
+  }
+  .incubateurs__lien:hover .incubateurs__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .incubateurs__hote {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    line-height: var(--i-dense);
+    /* `--texte-2`, jamais `--texte-3` : mesuré à 4,13:1 sur le fond crème en
+       11 px, sous le seuil AA de 4,5:1. */
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  .incubateurs__sortie {
+    color: var(--texte-2);
+  }
+
+  .incubateurs__vide {
+    margin: var(--e-8) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    color: var(--texte-2);
+  }
+  .incubateurs__vide[hidden] {
+    display: none;
+  }
+
+  /* ---------------- Téléphone ---------------- */
+  @media (max-width: 60rem) {
+    .incubateurs {
+      padding-block: var(--e-12);
+    }
+    .incubateurs__zone-bouton {
+      gap: var(--e-3);
+      padding-inline-end: var(--e-2);
+    }
+    .incubateurs__piste {
+      padding-inline: var(--e-3);
+    }
+    .incubateurs__zone-unite {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .incubateurs__liste {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 var(--e-2) var(--e-5) var(--e-2);
+    }
+  }
+
+  /*
+   * Au doigt, ou sur un écran étroit, seize puces feraient six lignes : elles
+   * défilent à l'horizontale, DANS leur colonne, avec un fondu au bord tant
+   * qu'il reste des puces à voir (le script pose `data-fin`). Pas de marge
+   * négative pour aller chercher le bord de l'écran : la rangée ressortait
+   * alors plus large que la fenêtre. Le petit rembourrage garde visible le
+   * contour de focus, que le défilement couperait.
+   */
+  @media (pointer: coarse), (max-width: 40rem) {
+    .incubateurs__puces {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      padding: 5px 3px;
+      margin-top: calc(var(--e-4) - 5px);
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    }
+    .incubateurs__puces::-webkit-scrollbar {
+      display: none;
+    }
+    .incubateurs__puces[data-fin='true'] {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .incubateurs__puce {
+      scroll-snap-align: start;
+    }
+  }
+
+  /* ---------------- Mouvement refusé ---------------- */
+  /* Les jetons se réduisent d'eux-mêmes ; restent les gestes qui DÉPLACENT :
+     la barre prend sa nouvelle longueur d'un coup, le chevron aussi. */
+  @media (prefers-reduced-motion: reduce) {
+    .incubateurs__barre {
+      transition: background-color var(--d-court) var(--courbe);
+    }
+    .incubateurs__chevron {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.incubateurs');
+  if (section) {
+    const zones = Array.from(section.querySelectorAll<HTMLElement>('.incubateurs__zone'));
+    const boutons = zones.map(
+      (z) => z.querySelector<HTMLButtonElement>('.incubateurs__zone-bouton')!,
+    );
+    /* Le repli qui enveloppe chaque zone (primitive `.depli`). */
+    const plis = zones.map((z) => z.closest<HTMLElement>('.incubateurs__pli')!);
+    const barres = zones.map((z) => z.querySelector<HTMLElement>('.incubateurs__barre'));
+    const structures = zones.map((z) =>
+      Array.from(z.querySelectorAll<HTMLElement>('.incubateurs__structure')),
+    );
+    const outils = section.querySelector<HTMLElement>('.incubateurs__outils');
+    const saisie = section.querySelector<HTMLInputElement>('.incubateurs__saisie');
+    const rangee = section.querySelector<HTMLElement>('.incubateurs__puces');
+    /*
+     * Les puces sont visées par `.incubateurs__puce[data-theme]`, jamais par le
+     * seul attribut : les STRUCTURES portent elles aussi `data-themes`, et un
+     * sélecteur nu ramasserait deux cent soixante-six lignes comme autant de
+     * puces.
+     */
+    const puces = Array.from(
+      section.querySelectorAll<HTMLButtonElement>('.incubateurs__puce[data-theme]'),
+    );
+    const resultat = section.querySelector<HTMLElement>('.incubateurs__resultat');
+    const vide = section.querySelector<HTMLElement>('.incubateurs__vide');
+    const legende = section.querySelector<HTMLElement>('.incubateurs__legende');
+    const plusGrande = section.querySelector<HTMLElement>('[data-plus-grande]');
+
+    if (outils) outils.hidden = false;
+
+    const sansAccent = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase();
+
+    /* L'unité suit le chiffre : « 1 structure », jamais « 1 structures ». Elle
+       est masquée à l'œil sur téléphone mais reste lue à voix haute. */
+    function ecrireCompte(zone: HTMLElement, n: number) {
+      const chiffre = zone.querySelector<HTMLElement>('[data-compte]');
+      if (chiffre) chiffre.textContent = String(n);
+      const unite = zone.querySelector<HTMLElement>('.incubateurs__zone-unite');
+      if (unite) unite.textContent = n > 1 ? ' structures' : ' structure';
+    }
+
+    function ouvrir(zone: HTMLElement, ouvert: boolean) {
+      zone.dataset.ouvert = String(ouvert);
+      zone
+        .querySelector<HTMLButtonElement>('.incubateurs__zone-bouton')
+        ?.setAttribute('aria-expanded', String(ouvert));
+    }
+
+    const estPlie = (i: number) => plis[i].dataset.ouvert === 'false';
+
+    function themesActifs() {
+      return puces
+        .filter((p) => p.dataset.theme !== 'tous' && p.getAttribute('aria-pressed') === 'true')
+        .map((p) => p.dataset.theme!);
+    }
+
+    /** Une seule zone ouverte à la fois : la page garde sa hauteur. */
+    function basculer(cible: HTMLElement) {
+      const etait = cible.dataset.ouvert === 'true';
+      for (const z of zones) ouvrir(z, z === cible ? !etait : false);
+    }
+
+    function appliquer() {
+      const q = sansAccent(saisie?.value.trim() ?? '');
+      const themes = themesActifs();
+      const actif = q !== '' || themes.length > 0;
+
+      const comptes = zones.map((z, i) => {
+        let n = 0;
+        for (const s of structures[i]) {
+          const sesThemes = (s.dataset.themes ?? '').split(' ').filter(Boolean);
+          const correspond =
+            (q === '' || (s.dataset.recherche ?? '').includes(q)) &&
+            /* Multi-sélection en OU : une structure relevant de plusieurs
+               thèmes doit apparaître sous chacune des puces choisies. */
+            (themes.length === 0 || themes.some((t) => sesThemes.includes(t)));
+          s.hidden = !correspond;
+          if (correspond) n += 1;
+        }
+        ecrireCompte(z, n);
+        return n;
+      });
+      const trouves = comptes.reduce((a, b) => a + b, 0);
+      const max = Math.max(0, ...comptes);
+
+      /*
+       * Les barres prennent les nouveaux comptes (rapportés à la plus grande
+       * zone restante), les zones vidées se replient. AUCUNE zone ne s'ouvre
+       * d'elle-même — ouvrir toutes les zones concernées faisait grandir la
+       * section de 900 px d'un coup ; le visiteur ouvre celle qu'il veut.
+       * Seule exception : quand une recherche ne laisse qu'une zone, elle
+       * s'ouvre (la hauteur ne bouge alors que d'une zone).
+       */
+      zones.forEach((z, i) => {
+        barres[i]?.style.setProperty('--part', max ? (comptes[i] / max).toFixed(4) : '0');
+        const plie = comptes[i] === 0;
+        plis[i].dataset.ouvert = String(!plie);
+        if (plie && z.dataset.ouvert === 'true') ouvrir(z, false);
+      });
+      const restantes = zones.filter((_, i) => comptes[i] > 0);
+      if (actif && restantes.length === 1) {
+        for (const z of zones) ouvrir(z, z === restantes[0]);
+      }
+
+      if (plusGrande) plusGrande.textContent = String(max);
+      if (legende) legende.hidden = trouves === 0;
+
+      if (resultat) {
+        resultat.hidden = !actif;
+        resultat.textContent = actif
+          ? `${trouves} structure${trouves > 1 ? 's' : ''} trouvée${trouves > 1 ? 's' : ''}`
+          : '';
+      }
+      if (vide) vide.hidden = !actif || trouves > 0;
+    }
+
+    boutons.forEach((bouton, i) => {
+      bouton.addEventListener('click', () => basculer(zones[i]));
+
+      bouton.addEventListener('keydown', (e) => {
+        /* Les flèches circulent entre les en-têtes VISIBLES : une zone
+           repliée par le filtre n'est plus atteignable. */
+        const visibles = boutons.filter((_, j) => !estPlie(j));
+        const position = visibles.indexOf(bouton);
+        if (position === -1) return;
+        const destinations: Record<string, number> = {
+          ArrowDown: position + 1,
+          ArrowUp: position - 1,
+          Home: 0,
+          End: visibles.length - 1,
+        };
+        const cible = destinations[e.key];
+        if (cible === undefined) return;
+        e.preventDefault();
+        visibles[(cible + visibles.length) % visibles.length].focus();
+      });
+    });
+
+    for (const p of puces) {
+      p.addEventListener('click', () => {
+        if (p.dataset.theme === 'tous') {
+          for (const autre of puces) autre.setAttribute('aria-pressed', String(autre === p));
+        } else {
+          p.setAttribute('aria-pressed', String(p.getAttribute('aria-pressed') !== 'true'));
+          /* « Tous » se rallume dès qu'aucun thème n'est retenu : une barre
+             sans aucune puce active laisserait croire à un filtre. */
+          const encore = themesActifs().length > 0;
+          puces.find((x) => x.dataset.theme === 'tous')?.setAttribute('aria-pressed', String(!encore));
+        }
+        appliquer();
+      });
+    }
+
+    saisie?.addEventListener('input', appliquer);
+
+    /* Le fondu du bord ne dure que tant qu'il reste des puces à faire défiler
+       (et n'existe pas quand les puces passent à la ligne). */
+    if (rangee) {
+      const marquerFin = () => {
+        rangee.dataset.fin = String(
+          rangee.scrollLeft + rangee.clientWidth >= rangee.scrollWidth - 2,
+        );
+      };
+      rangee.addEventListener('scroll', marquerFin, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(marquerFin).observe(rangee);
+      marquerFin();
+    }
+  }
+</script>

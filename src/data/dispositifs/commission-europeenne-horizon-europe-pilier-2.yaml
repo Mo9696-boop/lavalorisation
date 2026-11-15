@@ -1,0 +1,56 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+id: commission-europeenne-horizon-europe-pilier-2
+nom: "Horizon Europe — pilier 2 (projets collaboratifs)"
+nom_complet: "Horizon Europe, pilier 2 « Problématiques mondiales et compétitivité industrielle européenne » (clusters)"
+categorie: subvention
+niveau: europeen
+operateur: "financeur-commission-europeenne"
+financeurs:
+  - "financeur-commission-europeenne"
+operateur_nom: "Commission européenne"
+financeurs_noms:
+  - "Union européenne (Horizon Europe)"
+resume: "Finance des projets collaboratifs de recherche et d'innovation dans six clusters thématiques européens."
+region: null
+stades:
+  - "recherche"
+  - "maturation"
+  - "industrialisation"
+beneficiaires:
+  - "laboratoire"
+  - "etablissement"
+  - "pme"
+  - "eti"
+  - "grande-entreprise"
+domaines:
+  - "santé"
+  - "numérique et industrie"
+  - "climat et énergie"
+  - "alimentation"
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: "Entités juridiques de l'Union européenne et des pays associés ; clusters santé, culture, sécurité civile, numérique-industrie-espace, climat-énergie-mobilité, alimentation-bioéconomie."
+calendrier:
+  type: "vagues"
+  note: "Appels fixés par les programmes de travail et publiés sur le portail Funding & Tenders de la Commission."
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://research-and-innovation.ec.europa.eu
+page_officielle: https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en
+statut: actif
+sources:
+  - url: https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en
+    document: null
+    titre: "Horizon Europe — Commission européenne"
+    consulte_le: '2026-11-12'
+  - url: https://www.bpifrance.fr/catalogue-offres/horizon-europe
+    document: null
+    titre: "Horizon Europe — Bpifrance"
+    consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1

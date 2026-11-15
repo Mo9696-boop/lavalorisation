@@ -1,0 +1,195 @@
+---
+/**
+ * /a-propos — qui fait LaValorisation.com.
+ *
+ * Texte du propriétaire (12 octobre 2026, deuxième version), repris mot pour mot : seules la
+ * typographie (espaces avant ? : ;, apostrophes) et les liens internes sont
+ * ajoutés. Une seule colonne de lecture, centrée dans la page (demande du
+ * propriétaire). Sans photo.
+ */
+import SectionPage from '../layouts/SectionPage.astro';
+
+const LINKEDIN = 'https://www.linkedin.com/in/mohamad-alhajj/';
+/* Le portfolio du propriétaire, relié à son nom (choix « B », 2026-10-18). */
+const PORTFOLIO = 'https://mo-alhajj.live';
+---
+
+<SectionPage
+  titre="À propos"
+  description="Mohamad Al Hajj, docteur en oncologie, à l’origine de LaValorisation.com."
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <article class="apropos">
+      <p>
+        Je m’appelle
+        <a class="apropos__portfolio" href={PORTFOLIO} target="_blank" rel="noopener"
+          ><strong>Mohamad Al Hajj</strong>
+          <span class="apropos__badge">portfolio <span aria-hidden="true">↗</span></span><span
+            class="sr-only"> (nouvel onglet)</span
+          ></a
+        >, et je suis à l’origine de ce site. Je suis
+        libanais, docteur en oncologie, et je suis arrivé en France en 2021 pour réaliser ma thèse
+        de doctorat.
+      </p>
+      <p>
+        Après plusieurs années consacrées à la recherche scientifique, je me suis intéressé à ce qui
+        se passe au-delà du laboratoire&nbsp;: comment les découvertes sont-elles valorisées&nbsp;?
+        Qui accompagne les chercheurs&nbsp;? Comment un projet scientifique peut-il aboutir à une
+        application concrète&nbsp;?
+      </p>
+      <p>
+        En explorant ces questions, j’ai découvert l’écosystème français de la valorisation et du
+        transfert de technologie. J’ai aussi constaté qu’il n’était pas toujours facile de s’y
+        retrouver lorsqu’on vient du monde académique.
+      </p>
+      <p>
+        C’est ce qui m’a donné envie de créer <a href="/">LaValorisation.com</a>, un projet
+        personnel et indépendant qui rassemble des informations sur les acteurs de la valorisation,
+        les cabinets de conseil, les financements, les métiers et les ressources utiles pour mieux
+        comprendre cet écosystème. Les informations sont issues de sources officielles, et le site
+        continuera à s’enrichir et à être mis à jour au fil de mes recherches.
+      </p>
+      <p>Cette démarche se prolonge avec mes autres initiatives&nbsp;:</p>
+      <ul class="apropos__projets">
+        <li>
+          <a href="/cvlab"><strong>CVLab</strong></a>, consacré aux parcours professionnels des
+          doctorants, postdoctorants et chercheurs, à leurs compétences et aux possibilités au-delà
+          du monde académique.
+        </li>
+        <li>
+          <a href="/newsletters"><strong>Mes newsletters</strong></a>&nbsp;:
+          <em>La Valorisation</em>, <em lang="en">Academia to Industry: How to Win</em> et
+          <em>La Valorisation&nbsp;: l’Atelier</em>, où je partage des ressources et des réflexions
+          sur la valorisation et le transfert de technologie.
+        </li>
+      </ul>
+      <p>
+        Ces projets me permettent d’approfondir mes connaissances tout en partageant mes découvertes
+        avec celles et ceux qui s’intéressent à ces sujets.
+      </p>
+
+      <h2 class="titre-bloc">Ce que je recherche</h2>
+      <p>
+        Je suis actuellement à la recherche d’une opportunité professionnelle dans la valorisation
+        de la recherche, le transfert de technologie ou l’innovation en santé et en sciences de la
+        vie.
+      </p>
+      <p>
+        Mon parcours scientifique et mes initiatives personnelles m’ont permis d’aborder cet
+        écosystème sous différents angles. Je souhaite maintenant rejoindre une équipe, apprendre
+        auprès de professionnels du secteur et contribuer à des projets concrets. Je suis ouvert aux
+        opportunités en CDD, CDI, stage ou sous une autre forme de collaboration adaptée à mon
+        profil.
+      </p>
+
+      <h2 class="titre-bloc">Faisons évoluer le site ensemble</h2>
+      <p>
+        LaValorisation.com est un projet en constante évolution. De nouvelles informations viendront
+        enrichir le site, et les contenus existants seront régulièrement actualisés.
+      </p>
+      <p>
+        Vos idées sont les bienvenues. Vous connaissez une structure qui manque au répertoire, une
+        ressource intéressante ou une façon d’améliorer le site&nbsp;? Vous travaillez dans la
+        recherche ou l’innovation et souhaitez échanger sur ces sujets&nbsp;? N’hésitez pas à me
+        contacter.
+      </p>
+      <p>
+        Je développe ce projet de manière indépendante, et les échanges avec d’autres personnes sont
+        aussi une façon de l’améliorer et de le faire grandir.
+      </p>
+
+      <div class="apropos__contact">
+        <a class="bouton bouton--primaire" href={LINKEDIN} target="_blank" rel="noopener">
+          Me contacter sur LinkedIn<span class="sr-only"> (nouvel onglet)</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</SectionPage>
+
+<style>
+  /* Une colonne de lecture, centrée dans la page. */
+  .apropos {
+    max-width: 72ch;
+    margin-inline: auto;
+    padding-block: var(--e-10) var(--e-16);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .apropos p {
+    margin: 0 0 var(--e-4);
+  }
+  .apropos .titre-bloc {
+    margin: var(--e-12) 0 var(--e-4);
+  }
+  .apropos a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+
+  /* Le nom, relié au portfolio : surligné en bleu clair, suivi d'un badge
+     penché qui se redresse au survol (même pression que les boutons). Le
+     badge peut passer seul à la ligne sur téléphone ; le nom, jamais coupé. */
+  .apropos .apropos__portfolio {
+    color: inherit;
+    text-decoration: none;
+  }
+  .apropos__portfolio strong {
+    white-space: nowrap;
+    padding: 0 2px;
+    background: linear-gradient(transparent 62%, #cfdcf7 62%);
+  }
+  .apropos__badge {
+    display: inline-block;
+    margin-left: var(--e-2);
+    padding: 2px 10px 2px 9px;
+    border: var(--trait) solid var(--encre);
+    border-radius: 999px;
+    background: var(--n-0);
+    box-shadow: 2px 2px 0 0 var(--encre);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--primaire-texte);
+    transform: rotate(-3deg) translateY(-2px);
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .apropos__portfolio:hover .apropos__badge,
+  .apropos__portfolio:focus-visible .apropos__badge {
+    transform: rotate(0) translate(2px, 0);
+    box-shadow: 0 0 0 0 var(--encre);
+  }
+
+  .apropos__projets {
+    display: grid;
+    gap: var(--e-4);
+    margin: 0 0 var(--e-6);
+    padding: 0;
+    list-style: none;
+  }
+  .apropos__projets li {
+    padding-left: var(--e-4);
+    border-left: var(--trait) solid var(--encre);
+  }
+
+  .apropos__contact {
+    margin-top: var(--e-12);
+    padding-top: var(--e-6);
+    border-top: var(--trait) solid var(--encre);
+  }
+  .apropos__contact .bouton {
+    min-height: 44px;
+    margin-top: var(--e-2);
+    color: #fff;
+    text-decoration: none;
+  }
+</style>

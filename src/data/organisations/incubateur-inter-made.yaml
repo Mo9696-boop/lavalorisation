@@ -1,0 +1,56 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-inter-made"
+nom: "Inter-Made"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Marseille"
+site_web: null
+page_utile: "https://entrepreneurship.kedge.edu/notre-accompagnement/incubateur-agrifoodtech"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Co-porte avec KEDGE Entrepreneurship le programme d'incubation AgriFoodTech, lancé en 2024 pour l'agriculture et l'alimentation durable en région Sud, sur le campus de Marseille-Luminy."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "7. Greentech / climat / énergie / transition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://entrepreneurship.kedge.edu/notre-accompagnement/incubateur-agrifoodtech"
+    titre: "KEDGE Entrepreneurship — Incubateur AgriFoodTech (programme développé avec Inter-Made)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Programme AgriFoodTech développé en 2024 par KEDGE Entrepreneurship et Inter-Made ; deuxième appel à projets ouvert pour une promotion au printemps 2026 (page KEDGE, lue le 2026-10-03)."
+note_publique: "Programme AgriFoodTech développé en 2024 avec KEDGE Entrepreneurship ; deuxième appel à projets pour une promotion au printemps 2026."

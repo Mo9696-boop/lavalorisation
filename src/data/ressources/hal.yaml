@@ -1,0 +1,80 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: hal
+titre: "HAL — archive ouverte"
+type: dataset
+organisme: "CCSD"
+url: "https://hal.science/"
+langue: fr
+section: ressources
+resume: "L’archive ouverte nationale où les chercheurs déposent articles, thèses et communications. Pour la valorisation, elle sert à dater une divulgation et à repérer qui travaille sur un sujet en France."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - fr
+  - en
+question: "Qui publie ou brevète déjà sur ce sujet en France ?"
+etapes:
+  - geste: taper
+    titre: "Chercher un sujet"
+    cible: "Chercher un document, un auteur, un mot clef..."
+    saisie: "batterie sodium"
+    resultat: "Résultats triés par pertinence : thèses, articles, HDR…"
+  - geste: filtrer
+    titre: "Ne garder que les brevets"
+    cible: "Type de document"
+    saisie: "Brevet"
+    resultat: "Ne restent que les brevets déposés dans HAL, ici une demande WO."
+  - geste: cliquer
+    titre: "Ouvrir la notice"
+    cible: "Separator, process for manufacturing said separator and sodium ion batterie comprising said separator"
+    saisie: null
+    resultat: "Inventeurs, laboratoires d’affiliation, numéro de brevet, date de dépôt dans HAL."
+cas_usage:
+  - "Vérifier si un résultat a déjà été divulgué"
+  - "Identifier les laboratoires actifs sur une technologie"
+  - "Retrouver une thèse et son équipe d’accueil"
+forces:
+  - "Infrastructure publique soutenue par les organismes français"
+  - "Services associés : CV, collections, veille, identifiants"
+  - "Interrogeable aussi par une API publique"
+limites:
+  - "Couverture surtout française"
+  - "Toutes les notices n’ont pas de texte intégral"
+chiffres:
+  - valeur: 1693531
+    unite: null
+    libelle: "documents scientifiques"
+    source: "https://hal.science/"
+    consulte_le: 2026-10-09
+  - valeur: 4576921
+    unite: null
+    libelle: "références"
+    source: "https://hal.science/"
+    consulte_le: 2026-10-09
+liens:
+  - theses-fr
+  - scanr
+  - google-patents
+organisation: null
+logo: ressource-hal.svg
+sources:
+  - url: "https://hal.science/"
+    document: null
+    titre: "Archive ouverte HAL — accueil (compteurs, champ de recherche)"
+    consulte_le: 2026-10-09
+  - url: "https://hal.science/search/index/?q=batterie+sodium&rows=30&docType_s=PATENT"
+    document: null
+    titre: "HAL — « batterie sodium », filtre Type de document : Brevet"
+    consulte_le: 2026-10-09
+  - url: "https://hal.science/hal-04015383v1"
+    document: null
+    titre: "HAL — notice hal-04015383 (brevet WO2020183215A1)"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,61 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-grand-est"
+nom: "Région Grand Est"
+nom_complet: "Région Grand Est"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200052264"
+siret: "20005226400013"
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: "Maison de la Région, 1 place Adrien Zeller, 67000 Strasbourg"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Strasbourg"
+site_web: "https://www.grandest.fr/"
+page_utile: "https://www.grandest.fr/vos-aides-regionales/cheques-innovation/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "« Projets d'innovation – France 2030 Grand Est » : subventions et avances récupérables, avec l'État"
+  - "Chèques innovation : prestations de laboratoires ou plateformes des opérateurs de recherche du Grand Est"
+mission: "Avec l'État, la Région Grand Est soutient les projets de recherche, de développement et d'innovation des PME et ETI dans le cadre de France 2030, et finance par ses chèques innovation un premier projet d'innovation réalisé avec un laboratoire ou une plateforme de recherche régionale."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.grandest.fr/"
+    titre: "Région Grand Est — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.grandest.fr/mentions-legales/"
+    titre: "Région Grand Est — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://innovationavenir.grandest.fr/projets-davenir-innovation/"
+    titre: "Région Grand Est — Projets d'innovation – France 2030 Grand Est"
+    consulte_le: "2026-10-05"
+  - url: "https://www.grandest.fr/vos-aides-regionales/cheques-innovation/"
+    titre: "Région Grand Est — Chèques innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200052264"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION GRAND EST, SIREN 200052264, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

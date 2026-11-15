@@ -1,0 +1,67 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-les-premieres-guyane"
+nom: "Les Premières de Guyane"
+nom_complet: "L'Incubateur Pépinière au Féminin de Guyane"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "798847620"
+siret: "79884762000019"
+date_creation: null
+remplace_par: null
+region: "Guyane"
+departement: "973"
+adresse: "PK9 ROUTE DEGRAD SARAMACA 97310 KOUROU"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Kourou"
+site_web: "https://www.lespremieresdeguyane.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Femmes entrepreneures"
+mission: "Incubateur et pépinière pour les femmes qui créent une entreprise innovante en Guyane : accompagnement individuel, ateliers collectifs, bureaux et mise en réseau."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "15. Outre-mer / DROM-COM"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.lespremieres.com/"
+    titre: "Site officiel — Fédération Les Premières"
+    consulte_le: 2026-09-28
+  - url: "https://www.lespremieresdeguyane.com/"
+    titre: "Site officiel — Les Premières de Guyane"
+    consulte_le: 2026-10-03
+  - url: "https://www.lespremieresdeguyane.com/mentions-legales/"
+    titre: "Les Premières de Guyane — Mentions légales"
+    consulte_le: 2026-10-01
+  - url: "https://femme-entreprendre-guyane.com/"
+    titre: "Les Premières de Guyane — plateforme de candidature"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/798847620"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — L'INCUBATEUR PEPINIERE AU FEMININ DE GUYANE (LES PREMIERES GUYANE)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIREN rattaché par le sigle « LES PREMIERES GUYANE » porté au registre (association active, Kourou) ; les mentions légales ne donnent que le SIRET du prestataire web. Libellé au registre : « L'INCUBATEUR PEPINIERE AU FEMININ DE GUYANE (LES PREMIERES GUYANE) »."

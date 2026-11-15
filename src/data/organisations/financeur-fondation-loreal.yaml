@@ -1,0 +1,67 @@
+# Financeurs de la recherche (fondations), fiche creee le 2026-10-12.
+# Verifie le 2026-10-12 : site officiel (CGU, notre histoire, programme Jeunes Talents) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-loreal
+nom: Fondation L'Oréal
+nom_complet: Fondation d'entreprise L'Oréal
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '509859849'
+siret: '50985984900010'
+date_creation: '2007'
+remplace_par: null
+region: National
+departement: null
+adresse: 14 rue Royale, 75008 Paris
+chef_de_file: null
+rattachement: Groupe L'Oréal
+nature: null
+ville:
+- Paris
+site_web: https://www.fondationloreal.com/fr
+page_utile: https://www.fondationloreal.com/fr/nos-programmes-pour-les-femmes-et-la-science/prix-jeunes-talents-nationaux-et-regionaux
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Programme Pour les Femmes et la Science (avec l'UNESCO)
+- Prix Jeunes Talents nationaux et régionaux, dont le Prix France
+- Prix international L'Oréal-UNESCO
+- Beauté inclusive (hors recherche)
+mission: La Fondation L'Oréal récompense des chercheuses par le programme Pour les Femmes et la Science ; en France, le
+  Prix Jeunes Talents attribue chaque année des dotations à des doctorantes et à des post-doctorantes.
+ecosysteme: Programme Pour les Femmes et la Science mené avec l'UNESCO.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- sciences
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.fondationloreal.com/fr/cgu
+  titre: Fondation L'Oréal — Conditions générales d'utilisation (éditeur, siège social)
+  consulte_le: '2026-10-12'
+- url: https://www.fondationloreal.com/fr/fondation-loreal/notre-histoire
+  titre: Fondation L'Oréal — Notre histoire (création en 2007)
+  consulte_le: '2026-10-12'
+- url: https://www.fondationloreal.com/fr/nos-programmes-pour-les-femmes-et-la-science/prix-jeunes-talents-nationaux-et-regionaux
+  titre: Fondation L'Oréal — Prix Jeunes Talents nationaux et régionaux
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=509859849
+  titre: Registre (recherche-entreprises.api.gouv.fr) — L' OREAL FONDATION D' ENTREPRISE, SIREN 509859849, actif, siège 14
+    rue Royale
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: Adresse lue dans les CGU du site, identique au siège inscrit au registre ; SIREN et SIRET repris du registre (non
+  publiés sur le site). Nature laissée vide, les sources divergent (CGU « fondation d'entreprise régie par la loi n° 87-571 » ;
+  registre, catégorie juridique 9220, association déclarée). Rattachement au Groupe L'Oréal lu sur la page « Notre histoire ».
+  Année de création lue sur le site (2007), cohérente avec le registre (2007-10-01).

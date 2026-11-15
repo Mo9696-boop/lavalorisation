@@ -1,0 +1,44 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: region-occitanie-france-2030-projets-innovation
+nom: France 2030 régionalisé — Projets d'innovation (Occitanie)
+nom_complet: Appel à projets France 2030 régionalisé — Projets d'innovation (Occitanie)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-occitanie
+financeurs:
+- financeur-region-occitanie
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: PME et ETI dont l'établissement porteur est en Occitanie ; organismes de recherche et grands groupes exclus.
+calendrier:
+  type: null
+  note: Aucune date de clôture n'est indiquée sur la page officielle.
+site_web: https://www.laregion.fr
+page_officielle: https://www.laregion.fr/Appel-a-projets-France-2030-regionalise-Projets-d-innovation
+statut: actif
+sources:
+- url: https://www.laregion.fr/Appel-a-projets-France-2030-regionalise-Projets-d-innovation
+  titre: Appel à projets France 2030 régionalisé - Projets d'innovation — Région Occitanie
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Occitanie
+financeurs_noms:
+- État (France 2030)
+- Région Occitanie
+resume: Subventions et avances pour mettre sur le marché les produits innovants des PME et ETI d'Occitanie.
+region: Occitanie
+conditions:
+- Établissement porteur du projet situé en Occitanie
+- Capacité financière suffisante pour financer le projet

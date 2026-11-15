@@ -1,0 +1,42 @@
+# PEPITE — réseau national Pépite France. Revue le 2026-10-03 (consigne zéro « à vérifier », lot divers).
+id: pepite-guyane
+nom: "Pépite Guyane"
+nom_complet: null
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Guyane"
+departement: null
+ville: []
+site_web: "https://pepite-guyane.pepitizy.fr/fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+stades: 
+  - incubation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France (liste des Pépite)"
+    consulte_le: 2026-10-03
+  - url: https://pepite-guyane.pepitizy.fr/fr
+    titre: "Site officiel — Pépite Guyane (jeunes entrepreneurs de l'enseignement supérieur en Guyane)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: null

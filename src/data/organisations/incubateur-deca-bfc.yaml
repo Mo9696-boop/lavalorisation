@@ -1,0 +1,69 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-deca-bfc"
+nom: "DECA-BFC"
+nom_complet: "Dispositif d'entrepreneuriat académique de Bourgogne-Franche-Comté"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "833661499"
+siret: "83366149900016"
+date_creation: null
+remplace_par: null
+region: "Bourgogne-Franche-Comté"
+departement: "21"
+adresse: "PREMICE - MAISON REG. DE L'INNOVATION 64 A RUE SULLY 21000 DIJON"
+chef_de_file: null
+rattachement: "Partenaires cités par le site : Institut Agro Dijon, Université Marie & Louis Pasteur, UTBM, Université Bourgogne Europe, SupMicroTech-ENSMM, CNRS, Dijon métropole"
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Dijon"
+  - "Besançon"
+site_web: "https://deca-bfc.com/"
+page_utile: "https://deca-bfc.com/incubateur"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Start-up deeptech"
+mission: "Accompagne en Bourgogne-Franche-Comté des projets de création d’entreprises issus de la recherche publique ou liés à ses laboratoires."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+  - "4. Deeptech / technologie de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://deca-bfc.com/incubateur"
+    titre: "DECA-BFC — Incubateur"
+    consulte_le: 2026-10-01
+  - url: "https://www.tracesecritesnews.fr/actualite/tour-d-horizon-des-nounous-des-start-up-en-bourgogne-franche-comte-118788"
+    titre: "Traces Écrites News — Tour d’horizon des incubateurs de Bourgogne-Franche-Comté (14 mai 2018)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/833661499"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — DISPOSITIF D'ENTREPRENEURIAT ACADEMIQUE DE BOURGOGNE - FRANCHE-COMTE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Se présente comme « l'incubateur national de la recherche publique » en Bourgogne-Franche-Comté ; créé en novembre 2017 par des établissements d'enseignement supérieur de la région à l'initiative de l'État et de la Région. Il a remplacé l'incubateur dijonnais Prémice et l'incubateur bisontin hébergé à Temis (Traces Écrites News, 2018) ; le registre domicilie d'ailleurs l'association « PREMICE - Maison régionale de l'innovation ». Le 2026-10-01, la fiche incubateur-premice a été retirée et redirige ici. Sites multiples en région (Dijon, Besançon, Belfort, Chalon, Nevers…) selon la page incubateur. La page de mentions légales renvoie une erreur 404. Date de création laissée vide : le registre porte le 2017-11-23 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur."
+note_publique: "Créé en novembre 2017 à l’initiative de l’État et de la Région, il a remplacé l’incubateur dijonnais Prémice et l’incubateur bisontin hébergé à Temis. Sites à Dijon, Besançon, Belfort, Chalon, Nevers…"

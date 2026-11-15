@@ -1,0 +1,56 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-corse"
+nom: "Collectivité de Corse"
+nom_complet: "Collectivité de Corse"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200076958"
+siret: "20007695800012"
+date_creation: null
+remplace_par: null
+region: "Corse"
+departement: null
+adresse: "22 cours Grandval, 20000 Ajaccio"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale à statut particulier ; catégorie juridique 7229 au répertoire SIRENE"
+ville:
+  - "Ajaccio"
+site_web: "https://www.isula.corsica/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Territoire : Corse"
+  - "Agence de développement économique de la Corse (ADEC) parmi les agences et offices de la Collectivité"
+mission: null
+ecosysteme: "Le site de la Collectivité renvoie vers l'Agence de développement économique de la Corse (adec.corsica)."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.isula.corsica/"
+    titre: "Collectivité de Corse — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.isula.corsica/Menzione-legale_a35.html"
+    titre: "Collectivité de Corse — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200076958"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — COLLECTIVITE DE CORSE, SIREN 200076958, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "incomplet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. La Collectivité de Corse exerce les compétences d'une région."
+note_publique: "La Collectivité de Corse exerce les compétences d’une région."

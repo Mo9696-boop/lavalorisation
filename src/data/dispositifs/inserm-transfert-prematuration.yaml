@@ -1,0 +1,43 @@
+# Ajouté le 2026-10-22 (lot A : les programmes des organismes nationaux).
+# Page officielle lue ce jour ; rien d'autre que ce qu'elle écrit.
+id: inserm-transfert-prematuration
+nom: Prématuration Inserm
+nom_complet: 'Prématuration Inserm : financer une preuve de concept'
+categorie: subvention
+niveau: national
+operateur: service-inserm-transfert
+financeurs: []
+stades:
+- maturation
+beneficiaires:
+- chercheur
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: L'Inserm accorde une enveloppe de prématuration qui finance la preuve de concept de projets issus de ses laboratoires
+  ; Inserm Transfert la gère chaque année depuis 2009, en lien avec les SATT et les autres financeurs de prématuration. La
+  page ne publie ni montant, ni durée, ni critères détaillés.
+calendrier:
+  type: null
+  note: Enveloppe gérée chaque année ; aucune date n'est publiée.
+  prochain_appel: null
+echeances: []
+site_web: null
+page_officielle: https://www.inserm-transfert.fr/chercheurs/developper-mon-projet/
+statut: actif
+sources:
+- url: https://www.inserm-transfert.fr/chercheurs/developper-mon-projet/
+  document: null
+  titre: Développer mon projet — Inserm Transfert
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Inserm Transfert
+financeurs_noms:
+- Inserm
+resume: Finance la preuve de concept de projets issus des laboratoires Inserm.
+region: null

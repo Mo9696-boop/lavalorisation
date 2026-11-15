@@ -1,0 +1,97 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, echeance, selection).
+id: frm-postdoctorat-en-france
+nom: Post-doctorat en France
+nom_complet: Aide individuelle pour un stage postdoctoral en France
+categorie: bourse
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- postdoc
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Doctorat soutenu entre le 1er mars 2025 et le 31 décembre 2026, au moins une publication ; laboratoire d'accueil différent
+  de celui de thèse.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 20 mai 2026.
+delai_decision:
+  mois: 4
+  libelle: >-
+    Édition 2026 : clôture le 20 mai 2026, sélection par le Conseil scientifique le 25 septembre 2026, soit environ 4 mois.
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  consulte_le: '2026-10-22'
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  document: null
+  titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
+  consulte_le: '2026-10-22'
+- url: https://www.frm.org/uploads/2026_SPF_Notice_491e344f63.pdf
+  document: null
+  titre: Page officielle — Post-doctorat en France
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Finance 2 ou 3 ans de postdoctorat en biologie-santé dans un laboratoire en France.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-04-09'
+  precision: jour
+  libelle: Aides individuelles 2026, début de saisie (15 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+- type: cloture
+  date: '2026-05-20'
+  precision: jour
+  libelle: Aides individuelles 2026 (16 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+- type: resultats
+  date: '2026-09-25'
+  precision: jour
+  libelle: Sélection par le Conseil scientifique
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+depenses:
+- salaire-postdoc
+- mobilite
+conditions:
+- Doctorat soutenu entre le 1er mars 2025 et le 31 décembre 2026
+- Au moins une publication acceptée ou en révision liée à la thèse
+- Laboratoire d'accueil en France, différent du laboratoire de thèse
+- Encadrant différent du directeur ou codirecteur de thèse
+- CDD à temps plein débutant entre le 1er novembre 2026 et le 1er avril 2027
+- Une seule demande par équipe d'accueil
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Seules les demandes admissibles administrativement sont expertisées
+    delai: null
+  - etape: comite
+    libelle: Sélection par le Conseil scientifique de la FRM (25 septembre 2026)
+    delai: null
+  - etape: resultats
+    libelle: Décision communiquée par courriel dans le mois suivant le Conseil scientifique
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/2026_SPF_Notice_491e344f63.pdf
+  consulte_le: '2026-10-22'

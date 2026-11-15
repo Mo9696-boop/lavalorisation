@@ -1,0 +1,74 @@
+# Biocluster France 2030 — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - SIREN, SIRET, adresse, date et nature lus dans le registre (absents du document) ; ville : Evry-Courcouronnes (registre) ; site genother.org (cite par l'AFM-Telethon)
+id: biocluster-genother
+nom: "Genother"
+nom_complet: "Genother"
+sigle: null
+type: biocluster
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "928589001"
+siret: "92858900100017"
+date_creation: "2024-04-18"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "20 rue Henri Desbruères, 91000 Évry-Courcouronnes"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée"
+ville:
+  - "Évry-Courcouronnes"
+site_web: "https://www.genother.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Thérapie génique et cellulaire ; édition du génome ; thérapies à ARN ; bioproduction"
+mission: "Structurer autour d’Évry un écosystème de la thérapie génique, de la recherche à l’industrialisation : plateformes, bioproduction, soutien aux start-up et attraction d’industriels."
+ecosysteme: "Sept fondateurs : Généthon, Genopole, AP-HP, Inserm, Université d’Évry Paris-Saclay, Spark Therapeutics, Yposkesi."
+voies_valorisation:
+  - "Plateformes technologiques"
+  - "Bioproduction"
+  - "Création et financement de start-up"
+  - "Partenariats industriels"
+  - "Formation"
+stades: []
+domaines:
+  - "thérapie génique"
+effectif: null
+label: "Biocluster France 2030 — lauréat de l’AMI « Biocluster », labellisé le 16 mai 2023"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/928589001"
+    titre: "Annuaire des entreprises, fiche SIREN 928589001"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/genother-lexcellence-en-therapie-genique-labellise-biocluster"
+    titre: "AP-HP, « Genother, l’excellence en thérapie génique, labellisé Biocluster du Plan France 2030 » (22 mai 2023)"
+    consulte_le: 2026-09-26
+  - url: "https://www.genethon.fr/lancement-officiel-de-genother-biocluster-dexcellence-dans-le-domaine-de-la-therapie-genique/"
+    titre: "Généthon, « Lancement officiel de GenoTher »"
+    consulte_le: 2026-10-03
+  - url: "https://www.afm-telethon.fr/fr/actualites/lancement-officiel-de-genother-biocluster-dexcellence-dans-le-domaine-de-la-therapie"
+    titre: "AFM-Téléthon, « Lancement officiel de GenoTher »"
+    consulte_le: 2026-10-03
+  - url: "https://www.genother.org/"
+    titre: "Site de GenoTher"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 1
+notes: "Aussi écrit « GenoTher ». L’assemblée constitutive et le premier conseil d’administration de l’association se sont tenus le 25 mars 2024 (AFM-Téléthon, 30 avril 2024)."
+note_publique: "Aussi écrit « GenoTher ». L’assemblée constitutive de l’association s’est tenue le 25 mars 2024."

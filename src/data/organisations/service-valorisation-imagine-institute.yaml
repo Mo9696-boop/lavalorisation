@@ -1,0 +1,52 @@
+# Nom relevé d'abord dans un tableur transmis par le propriétaire du site ;
+# complété le 2026-09-24 d'après le document « Services de valorisation
+# intégrés en France », sources primaires ci-dessous.
+id: service-valorisation-imagine-institute
+nom: "Institut Imagine (Département Innovation et Valorisation)"
+nom_complet: "Département Innovation et Valorisation"
+sigle: null
+type: service-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+ville:
+  - "Paris"
+site_web: "https://www.institutimagine.org/fr/le-departement-innovation-et-valorisation-116"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Laboratoires de recherche et unités cliniques de l'Institut Imagine (maladies génétiques)"
+rattachement: "Institut Imagine (institut des maladies génétiques, hôpital Necker-Enfants malades)"
+nature: "Département interne de valorisation"
+mission: "Accompagner les chercheurs dans leurs projets d’innovations biomédicales, la mise en œuvre de partenariats de R&D avec l’industrie et la création de start-up."
+ecosysteme: "France Biotech, hébergée à l’Institut Imagine dans le cadre d’un accord de partenariat signé en 2018."
+voies_valorisation:
+  - "Partenariats de R&D avec l’industrie"
+  - "Création de start-up (dispositif Springboard)"
+stades: []
+domaines:
+  - "Maladies génétiques"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.institutimagine.org/fr/le-departement-innovation-et-valorisation-116"
+    titre: "Le Département Innovation et Valorisation — Institut Imagine"
+    consulte_le: 2026-10-03
+  - url: "https://www.institutimagine.org/fr/ils-sont-heberges-imagine-120"
+    titre: "Ils sont hébergés à Imagine"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: null

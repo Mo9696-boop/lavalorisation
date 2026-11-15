@@ -1,0 +1,87 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/contrats-partenariaux-industriels).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "contrats-partenariaux-industriels"
+metier: "Chargé·e de contrats partenariaux industriels"
+appellations:
+  - "Chargé·e de partenariat R&D"                  # source: [CURIE] p. 10
+  - "Ingénieur·e projets industriels"              # source: [CURIE] p. 10
+  - "Chef·fe de projet recherche collaborative"    # source: [CURIE] p. 10
+  - "Chargé·e de collaboration public-privé"       # source: [CURIE] p. 10
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de contrats partenariaux industriels"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B43"
+    intitule: "Chargé-e du partenariat et de la valorisation de la recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+missions:
+  - "Participer à la définition des modalités scientifiques, juridiques et financières des projets."                 # source: [CURIE] p. 10
+  - "Participer à la rédaction des propositions et négocier les contrats de recherche partenariale et accords de consortium."  # source: [CURIE] p. 10
+  - "Accompagner les personnels de recherche dans les démarches contractuelles et administratives."                  # source: [CURIE] p. 10
+  - "Assurer le suivi des projets et des accords-cadres avec les partenaires industriels."                           # source: [CURIE] p. 10
+  - "Représenter la structure dans des réseaux de R&D collaborative."                                               # source: [CURIE] p. 10
+competences:
+  - "Connaissance des dispositifs de collaboration public/privé."                                    # source: [CURIE] p. 10
+  - "Maîtrise des cadres juridiques (CIFRE, contrats de collaboration, licences)."                   # source: [CURIE] p. 10
+  - "Capacité à monter un projet de recherche partenariale (plan de travail, budget, planning)."     # source: [CURIE] p. 10
+  - "Connaissance des attentes et logiques industrielles (TRL, ROI, calendrier)."                    # source: [CURIE] p. 10
+  - "Compétences en rédaction et en gestion de projet."                                              # source: [CURIE] p. 10
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines : scientifique, juridique, conduite de projet, management de l’innovation (emploi-type J2B43)."  # source: [REFERENS] J2B43
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche (laboratoires)"   # source: [CURIE] p. 10 ; [REFERENS] J2B43
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+    titre: "REFERENS III – J2B43"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR (« Négocier des accords de partenariats »)"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel C.U.R.I.E. J2B43 (« Accompagner les
+  scientifiques dans le montage de leurs projets », « Négocier et rédiger des contrats
+  relevant du partenariat et de la valorisation ») en est l’équivalent le plus proche.
+  ROME : la seule fiche « partenariats de recherche » est H1221, propre à l’industrie
+  pharmaceutique (côté entreprise) ; non retenue comme fiche du métier. Aucune fiche APEC
+  ou ONISEP. Aucune enquête de rémunération publiée.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 10), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Ingénieur·e valorisation"   # source: [CURIE] p. 10
+    metier: null

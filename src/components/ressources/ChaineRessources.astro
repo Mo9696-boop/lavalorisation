@@ -1,0 +1,298 @@
+---
+/**
+ * La chaîne : comment les outils s’enchaînent le long du parcours.
+ *
+ * Les colonnes suivent l’ordre du parcours (lib/ressources.ts, FAMILLES) :
+ * on veille, on repère, on finance, on vérifie la règle, on s’entoure. Chaque
+ * colonne dit les stades que couvrent ses outils (champ `stades`).
+ *
+ * Pas de fils tracés : 54 courbes qui se croisent ne se lisent pas. Sous
+ * chaque colonne, une ligne dit vers quelles étapes ses outils mènent
+ * (« Mène à »). Au survol ou au focus d’un outil, ses voisins (champ `liens`
+ * des fiches, et lui seul) restent pleins, le reste s’estompe. Sans script,
+ * tout est déjà là : chaque fiche dit de toute façon « S’enchaîne avec ».
+ */
+import { famillesPeuplees, stadesDe, urlRessource } from '../../lib/ressources';
+
+const familles = await famillesPeuplees();
+const ids = new Set(familles.flatMap((f) => f.ressources.map((r) => r.id)));
+const nbFils = new Set(
+  familles.flatMap((f) =>
+    f.ressources.flatMap((r) => r.liens.filter((l) => ids.has(l) && l !== r.id).map((l) => [r.id, l].sort().join('|'))),
+  ),
+).size;
+
+const familleDeLOutil = new Map(familles.flatMap((f) => f.ressources.map((r) => [r.id, f.cle] as const)));
+const colonnes = familles.map((f) => {
+  const n = new Map<number, string>();
+  for (const r of f.ressources) for (const s of stadesDe(r)) n.set(s.n, s.nom);
+  /* Les autres étapes vers lesquelles renvoient les fiches de cette colonne,
+     dans l’ordre du parcours. */
+  const cibles = new Set(
+    f.ressources.flatMap((r) => r.liens.map((l) => familleDeLOutil.get(l)).filter((c) => c && c !== f.cle)),
+  );
+  const meneA = familles.filter((g) => cibles.has(g.cle)).map((g) => g.verbe);
+  return { ...f, stades: [...n.entries()].sort((a, b) => a[0] - b[0]), meneA };
+});
+---
+
+{
+  colonnes.length > 1 && (
+    <section class="chaine" aria-labelledby="chaine-titre" data-chaine>
+      <div class="enveloppe">
+        <h2 id="chaine-titre" class="chaine__titre">
+          Un outil mène à l’autre
+        </h2>
+        <p class="chaine__chapo">Du brevet au réseau : la chaîne des outils, dans l’ordre du parcours.</p>
+
+        <figure class="chaine__figure">
+          <div class="chaine__plan" data-plan>
+            <ol class="chaine__colonnes" style={`--n:${colonnes.length}`}>
+              {colonnes.map((c, i) => (
+                <li class="chaine__colonne">
+                  <div class="chaine__tete">
+                    <span class="chaine__rang donnee">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="chaine__verbe">{c.verbe}</span>
+                    <span class="chaine__famille">{c.titre}</span>
+                    {c.stades.length > 0 && (
+                      <span class="chaine__stades">
+                        <span class="sr-only">Stades : {c.stades.map(([, nom]) => nom).join(', ')}</span>
+                        {c.stades.map(([n]) => (
+                          <span aria-hidden="true" style={`background: var(--stade-${n}); color: var(--stade-${n}-sur)`}>
+                            {n}
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                  <ul class="chaine__outils">
+                    {c.ressources.map((r) => (
+                      <li>
+                        <a
+                          class="chaine__outil"
+                          href={urlRessource(r.id)}
+                          data-id={r.id}
+                          data-liens={r.liens.filter((l) => ids.has(l) && l !== r.id).join(' ')}
+                        >
+                          {r.titre}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  {c.meneA.length > 0 && (
+                    <p class="chaine__mene">
+                      <span>Mène à</span> {c.meneA.join(', ')}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figcaption class="chaine__legende donnee">
+            {`${ids.size} outils, ${nbFils} ${nbFils > 1 ? 'enchaînements' : 'enchaînement'}.`} Survolez un outil
+            pour voir ceux qui le suivent. Source : le champ « S’enchaîne avec » de chaque fiche.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  /* Survol ou focus d’un outil : lui et ses voisins restent pleins. */
+  for (const racine of document.querySelectorAll<HTMLElement>('[data-chaine]')) {
+    const plan = racine.querySelector<HTMLElement>('[data-plan]');
+    if (!plan) continue;
+    const outils = Array.from(racine.querySelectorAll<HTMLAnchorElement>('[data-id]'));
+    const voisinsDe = new Map<string, Set<string>>();
+    for (const o of outils) voisinsDe.set(o.dataset.id!, new Set([o.dataset.id!]));
+    for (const o of outils) {
+      for (const cible of (o.dataset.liens ?? '').split(' ').filter(Boolean)) {
+        voisinsDe.get(o.dataset.id!)?.add(cible);
+        voisinsDe.get(cible)?.add(o.dataset.id!);
+      }
+    }
+    function surligner(id: string | null) {
+      plan!.classList.toggle('chaine--focus', id !== null);
+      const v = id ? voisinsDe.get(id) : null;
+      for (const o of outils) {
+        o.classList.toggle('est-voisin', !!v?.has(o.dataset.id!));
+        o.classList.toggle('est-actif', o.dataset.id === id);
+      }
+    }
+    for (const o of outils) {
+      o.addEventListener('pointerenter', () => surligner(o.dataset.id!));
+      o.addEventListener('pointerleave', () => surligner(null));
+      o.addEventListener('focus', () => surligner(o.dataset.id!));
+      o.addEventListener('blur', () => surligner(null));
+    }
+  }
+</script>
+
+<style>
+  .chaine {
+    padding-block: var(--e-12) var(--e-16);
+    border-top: var(--trait) solid var(--encre);
+    background: var(--n-0);
+  }
+  .chaine__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+  }
+  .chaine__chapo {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-titre);
+    font-weight: 600;
+    font-size: var(--t-lg);
+    color: var(--texte-2);
+  }
+  .chaine__figure {
+    margin: var(--e-8) 0 0;
+  }
+  .chaine__plan {
+    position: relative;
+  }
+    .chaine__colonnes {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--e-8) var(--e-10);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  @media (min-width: 60rem) {
+    .chaine__colonnes {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      gap: var(--e-10);
+    }
+    /* La flèche entre deux colonnes : le parcours se lit de gauche à droite. */
+    .chaine__colonne + .chaine__colonne .chaine__tete::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--e-10) + 6px);
+      top: 1.1rem;
+      width: calc(var(--e-10) - 12px);
+      height: 2px;
+      background: var(--encre);
+    }
+    .chaine__colonne + .chaine__colonne .chaine__tete::after {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: calc(1.1rem - 4px);
+      border: 5px solid transparent;
+      border-left: 7px solid var(--encre);
+    }
+  }
+  .chaine__tete {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: var(--e-3);
+    margin-bottom: var(--e-3);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .chaine__rang {
+    color: var(--texte-3);
+  }
+  .chaine__verbe {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-xl);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .chaine__famille {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-2);
+  }
+  .chaine__stades {
+    display: flex;
+    gap: 2px;
+    margin-top: var(--e-1);
+  }
+  .chaine__stades > span {
+    min-width: 1.25rem;
+    text-align: center;
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    font-weight: 600;
+    border-radius: var(--r-1);
+  }
+  .chaine__outils {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+  @media (max-width: 60rem) {
+    .chaine__outils {
+      flex-flow: row wrap;
+    }
+  }
+  .chaine__outil {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: var(--e-1) var(--e-3);
+    background: var(--n-0);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    text-decoration: none;
+    transition:
+      opacity var(--d-court) var(--courbe),
+      background-color var(--d-court) var(--courbe),
+      color var(--d-court) var(--courbe);
+  }
+  .chaine__outil:hover,
+  .chaine__outil:focus-visible {
+    background: var(--ressources);
+    color: var(--ressources-sur);
+  }
+  .chaine--focus .chaine__outil:not(.est-voisin) {
+    opacity: 0.3;
+  }
+  .chaine__outil.est-actif {
+    background: var(--ressources);
+    color: var(--ressources-sur);
+  }
+  .chaine--focus .chaine__outil.est-voisin:not(.est-actif) {
+    outline: 2px solid var(--ressources);
+    outline-offset: 1px;
+  }
+  .chaine__mene {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.4;
+    color: var(--texte-2);
+  }
+  .chaine__mene span {
+    font-weight: 600;
+    color: var(--texte);
+  }
+  .chaine__legende {
+    margin-top: var(--e-6);
+    color: var(--texte-2);
+  }
+  @media (pointer: coarse) {
+    .chaine__outil {
+      min-height: 44px;
+    }
+  }
+</style>

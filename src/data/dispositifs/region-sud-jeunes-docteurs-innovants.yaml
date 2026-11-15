@@ -1,0 +1,69 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, selection).
+id: region-sud-jeunes-docteurs-innovants
+nom: Jeunes docteurs innovants
+nom_complet: Appel à projets « Jeunes docteurs innovants »
+categorie: subvention
+niveau: regional
+operateur: financeur-region-provence-alpes-cote-d-azur
+financeurs:
+- financeur-region-provence-alpes-cote-d-azur
+stades:
+- maturation
+- creation-amorcage
+beneficiaires:
+- etablissement
+- chercheur
+- postdoc
+domaines: []
+montant_min: null
+montant_max: 33750
+taux_financement: 75
+duree_mois: 12
+eligibilite: >-
+  Établissements ESR de la région ; docteur depuis moins de 3 ans formé en région ; projet TRL 2 ; salaire cofinancé.
+calendrier:
+  type: null
+  note: null
+echeances: []
+site_web: https://www.maregionsud.fr
+page_officielle: https://www.maregionsud.fr/vos-aides/detail/jeunes-docteurs-innovants
+statut: actif
+sources:
+- url: https://www.maregionsud.fr/vos-aides/detail/jeunes-docteurs-innovants
+  document: null
+  titre: Appel à projets pour soutenir les jeunes chercheurs post doctorants — Région Sud
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Provence-Alpes-Côte d'Azur
+financeurs_noms:
+- Région Provence-Alpes-Côte d'Azur
+resume: 'Finance un contrat post-doctoral de 12 mois pour valoriser ses travaux : start-up ou transfert.'
+region: Provence-Alpes-Côte d'Azur
+depenses:
+- salaire-postdoc
+conditions:
+- Thèse soutenue depuis moins de 3 ans
+- Doctorat fait dans un établissement de la région
+- Recrutement en contrat post-doctoral
+- Salaire du docteur cofinancé
+- Coûts autres que le salaire non pris en compte
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt par l'établissement
+    delai: null
+  - etape: preselection
+    libelle: Analyse technique et présélection par le comité de sélection
+    delai: null
+  - etape: audition
+    libelle: Présentation par le candidat, si audition demandée
+    delai: null
+  - etape: comite
+    libelle: Attribution par l'assemblée délibérante
+    delai: null
+  audition: null
+  source: https://www.maregionsud.fr/vos-aides/detail/jeunes-docteurs-innovants
+  consulte_le: '2026-10-22'

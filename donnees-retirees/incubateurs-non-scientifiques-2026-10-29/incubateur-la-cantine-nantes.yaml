@@ -1,0 +1,60 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-cantine-nantes"
+nom: "La Cantine x La French Tech Nantes"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "510377435"
+siret: "51037743500043"
+date_creation: null
+remplace_par: null
+region: "Pays de la Loire"
+departement: "44"
+adresse: "40 RUE LA TOUR D'AUVERGNE 44200 NANTES"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Nantes"
+site_web: "https://www.lacantine.co/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Association du réseau de l'innovation et de l'entrepreneuriat nantais, qui anime l'écosystème et propose programmes et services aux porteurs de projets, start-up et scale-up."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.lacantine.co/"
+    titre: "Site officiel — La Cantine x La French Tech Nantes"
+    consulte_le: 2026-10-03
+  - url: "https://www.lacantine.co/mentions-legales/"
+    titre: "La Cantine — Mentions légales (association, 40 rue de la Tour d'Auvergne 44200 Nantes, SIRET 510 377 435 00035)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/510377435"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LA CANTINE NANTES"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIREN donné par les mentions légales, conforme au registre (association active ; le siège du registre porte aujourd'hui le SIRET 510 377 435 00043). Libellé au registre : « LA CANTINE NANTES »."

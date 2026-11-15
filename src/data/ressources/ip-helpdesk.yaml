@@ -1,0 +1,71 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: ip-helpdesk
+titre: "European IP Helpdesk"
+type: guide
+organisme: "Commission européenne"
+url: "https://intellectual-property-helpdesk.ec.europa.eu/index_en"
+langue: en
+section: ressources
+resume: "Service de la Commission européenne qui répond gratuitement, en trois jours ouvrés au plus, aux questions de propriété intellectuelle des PME et des chercheurs engagés dans un projet de recherche financé par l’Union."
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Start-up"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Qui détient la PI produite dans mon projet européen ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir les ressources"
+    cible: "Resources & Tools"
+    saisie: null
+    resultat: "Rubriques : Getting started, IP in Business, IP in EU-funded Research Projects…"
+  - geste: cliquer
+    titre: "Lire la partie projets européens"
+    cible: "IP in EU-funded Research Projects"
+    saisie: null
+    resultat: "Présentation d’Horizon Europe et publications du Helpdesk sur la PI."
+  - geste: contacter
+    titre: "Poser sa question à un expert"
+    cible: "Ask us"
+    saisie: null
+    resultat: "Helpline : question écrite ou rendez-vous, par région du monde."
+  - geste: cliquer
+    titre: "Découvrir l’audit PI des projets"
+    cible: "Horizon IP Scan"
+    saisie: null
+    resultat: "Service gratuit pour start-up et PME des projets collaboratifs européens."
+cas_usage:
+  - "Préparer l’accord de consortium d’un projet Horizon"
+  - "Poser une question de PI avant une collaboration internationale"
+  - "Trouver un guide pratique sur la gestion de la PI"
+forces:
+  - "Réponse gratuite d’experts en trois jours ouvrés"
+  - "Ouvert aux chercheurs des projets financés par l’UE"
+  - "Bibliothèque de guides pratiques"
+limites:
+  - "En anglais"
+  - "Premier niveau de conseil, pas de représentation"
+chiffres: []
+liens:
+  - portail-financement-ue
+  - horizon-europe-pcn
+  - academie-ompi
+organisation: financeur-commission-europeenne
+logo: ressource-ip-helpdesk.svg
+sources:
+  - url: "https://intellectual-property-helpdesk.ec.europa.eu/index_en"
+    document: null
+    titre: "European IP Helpdesk — accueil (services gratuits)"
+    consulte_le: 2026-10-09
+  - url: "https://intellectual-property-helpdesk.ec.europa.eu/services/helpline-0_en"
+    document: null
+    titre: "European IP Helpdesk — Helpline"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

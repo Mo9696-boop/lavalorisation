@@ -1,0 +1,71 @@
+# Pôle de compétitivité — annuaire DGE des pôles labellisés (phase V, 2023-2026).
+# Vérifié le 2026-09-29 : fiche DGE, site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+id: incubateur-euramaterials
+nom: EuraMaterials
+nom_complet: null
+sigle: null
+type: pole-competitivite
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "851666016"
+date_creation: "2019-07-01"
+siret: "85166601600015"
+remplace_par: null
+region: Hauts-de-France
+departement: "59"
+adresse: 41 RUE DES METISSAGES, 59200 TOURCOING
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Tourcoing
+site_web: https://euramaterials.eu/
+page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/euramaterials
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - Hauts-de-France
+mission: Pôle de compétitivité des industries de transformation des matériaux, en Hauts-de-France.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - Matériaux
+  - Industrie du Futur
+  - Économie circulaire
+  - "8. Industrie / hardware / robotique / mobilité"
+effectif: null
+label: Pôle de compétitivité labellisé par l'État et les Régions pour la phase V (2023-2026)
+label_valide_jusqu_a: "2026"
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/euramaterials
+    titre: "DGE — Annuaire des pôles de compétitivité : fiche EuraMaterials"
+    consulte_le: "2026-09-29"
+  - url: https://www.entreprises.gouv.fr/priorites-et-actions/autonomie-strategique/soutenir-linnovation-dans-les-secteurs-strategiques-de-5
+    titre: DGE — Présentation des pôles de compétitivité (52 pôles labellisés ; page mise à jour le 27 juillet 2026)
+    consulte_le: "2026-09-29"
+  - url: https://presse.economie.gouv.fr/715-bruno-le-maire-roland-lescure-et-carole-delga-annoncent-la-labellisation-de-55-poles-de-competitivite-pour-la-phase-v-2023-2026/
+    titre: Communiqué de presse n°715 du 27 mars 2023 — labellisation de 55 pôles de compétitivité pour la phase V (2023-2026)
+    consulte_le: "2026-09-29"
+  - url: https://euramaterials.eu/
+    titre: Site officiel — EuraMaterials
+    consulte_le: "2026-09-29"
+  - url: https://euramaterials.eu/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/851666016
+    titre: Annuaire des Entreprises (INSEE/INPI) — EURAMATERIALS, SIREN 851666016, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 1
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Régions d'intervention (périmètre) et domaines repris de la fiche DGE ; pôle présent dans l'annuaire DGE des 52 pôles labellisés. Fin de label : 2026, fin de la phase V. Mission reformulée d'après la présentation du site officiel et de la fiche DGE. Labellisé en 2023 pour deux ans prolongeables ; présent dans l'annuaire DGE de 2026."
+note_publique: "Pôle labellisé en 2023 pour deux ans prolongeables ; il figure dans l’annuaire des pôles de la DGE en 2026."

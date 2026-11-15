@@ -1,0 +1,61 @@
+# Lot C du 2026-10-23 — cabinet d'intelligence stratégique et économique.
+# Vérifié le 2026-10-23 : site officiel ouvert (accueil, intelligence stratégique, mentions légales), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-adit
+nom: "Groupe ADIT"
+nom_complet: null
+sigle: "ADIT"
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "448747360"
+siret: "44874736000015"
+date_creation: "2003-05-30"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "27 B QUAI ANATOLE FRANCE 75007 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.groupe-adit.fr/"
+page_utile: "https://www.groupe-adit.fr/business/strategic-intelligence-business-ethics/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Intelligence concurrentielle"
+  - "Sécurisation d'investissements et d'acquisitions"
+  - "Veille des espaces numériques"
+  - "Conformité des tiers"
+mission: "Cabinet d'intelligence stratégique : analyse les stratégies et technologies des concurrents, repère les lacunes en R&D et sécurise investissements, acquisitions et partenaires."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.groupe-adit.fr/fr/
+    titre: "Site officiel — Groupe ADIT"
+    consulte_le: 2026-10-23
+  - url: https://www.groupe-adit.fr/business/strategic-intelligence-business-ethics/
+    titre: "Site officiel — Groupe ADIT, intelligence stratégique et éthique des affaires"
+    consulte_le: 2026-10-23
+  - url: https://www.groupe-adit.fr/legal-notices/
+    titre: "Mentions légales du site — Groupe ADIT"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/448747360
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Mentions légales : ADIT GROUP, SAS, RCS Paris 448 747 360, siège 27 bis quai Anatole France, 75007 Paris ; le registre enregistre la société sous le nom ADIT. Le site se décrit comme plateforme d'appui stratégique et opérationnel aux entreprises et aux États. Le lien avec la recherche passe par l'unité Competitive Intelligence (stratégies des concurrents, technologies clés, lacunes en R&D) ; les pages lues ne citent ni la santé ni les laboratoires publics. Contact non publié sur les pages lues."

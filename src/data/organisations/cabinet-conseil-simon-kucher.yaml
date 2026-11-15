@@ -1,0 +1,61 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-simon-kucher
+nom: "Simon-Kucher"
+nom_complet: "Simon-Kucher & Partners"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "428668313"
+siret: "42866831300045"
+date_creation: "1999-11-29"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "3 square Édouard VII, 75009 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.simon-kucher.com/fr/industries/sante-et-industrie-pharmaceutique"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/428668313"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Santé et industrie pharmaceutique"
+  - "Accès au marché"
+  - "Pricing"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Stratégie / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 86"
+    consulte_le: 2026-09-14
+  - url: https://www.simon-kucher.com/fr/industries/sante-et-industrie-pharmaceutique
+    titre: "Site officiel — Simon-Kucher"
+    consulte_le: 2026-10-03
+  - url: https://www.simon-kucher.com/en/legal-notice
+    titre: "Site officiel — Simon-Kucher, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/428668313
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 428668313, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Groupe international. SIREN de la société française SIMON-KUCHER & PARTNERS S.A.S.U., cité par son numéro de TVA (FR00428668313) dans les mentions légales du site."
+note_publique: "Groupe international ; le SIREN est celui de sa société française, Simon-Kucher & Partners."

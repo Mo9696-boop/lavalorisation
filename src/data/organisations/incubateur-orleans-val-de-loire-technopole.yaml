@@ -1,0 +1,58 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-orleans-val-de-loire-technopole
+nom: Technopole d'Orléans
+nom_complet: Orléans Val de Loire Technopole
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "348520776"
+date_creation: "1988-07-01"
+siret: "34852077600058"
+remplace_par: null
+region: Centre-Val de Loire
+departement: "45"
+adresse: LE LAB'O 1 AVENUE DU CHAMP DE MARS, 45100 ORLEANS
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Orléans
+site_web: https://www.tech-orleans.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/348520776
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Technopole qui accompagne la création et le développement d'entreprises innovantes.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.tech-orleans.fr/
+    titre: Site officiel — Technopole d'Orléans
+    consulte_le: "2026-10-03"
+  - url: https://www.tech-orleans.fr/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/348520776
+    titre: Annuaire des Entreprises (INSEE/INPI) — LA TECHNOPOLE D'ORLEANS, SIREN 348520776, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Nom précédent dans la fiche : « Orléans Val de Loire Technopole ». Mission reformulée d'après la présentation du site officiel. Mentions légales : éditeur « Technopole d'Orléans », Lab'O, 1 avenue du Champ de Mars ; registre « La Technopole d'Orléans », même adresse."
+note_publique: "Inscrite au registre sous le nom « La Technopole d’Orléans », au Lab’O, 1 avenue du Champ de Mars."

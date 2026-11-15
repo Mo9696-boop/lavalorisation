@@ -1,0 +1,97 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: erc-starting-grant
+nom: ERC Starting Grant
+nom_complet: ERC Starting Grant
+categorie: subvention
+niveau: europeen
+operateur: financeur-erc
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 1500000
+taux_financement: 100
+duree_mois: 60
+eligibilite: >-
+  Chercheur de toute nationalité, 0 à 10 ans après la soutenance de thèse, hébergé dans un État membre ou pays associé.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel ; l'appel 2027 (ERC-2027-StG) était ouvert du 22 juillet au 14 octobre 2026, avec des résultats finaux prévus
+    en août 2027.
+echeances:
+- type: ouverture
+  date: '2026-07-22'
+  precision: jour
+  libelle: Appel 2027 (ERC-2027-StG)
+  source: https://erc.europa.eu/apply-grant/starting-grant
+- type: cloture
+  date: '2026-10-14'
+  precision: jour
+  libelle: Appel 2027 (ERC-2027-StG)
+  source: https://erc.europa.eu/apply-grant/starting-grant
+- type: resultats
+  date: '2027-08-01'
+  precision: mois
+  libelle: Résultats finaux de l'appel 2027 (étape 2)
+  source: https://erc.europa.eu/timeframe-starting-grant-2027-evaluation
+taux_reussite:
+  valeur: 8.8
+  perimetre: 'Appel 2026 : 421 projets sélectionnés sur 4 807 propositions (taux publié par l''ERC : environ 8,8 %).'
+  source: https://erc.europa.eu/system/files/2026-09/erc-2026-stg-statistics.pdf
+  consulte_le: '2026-10-08'
+delai_decision:
+  mois: 10
+  libelle: >-
+    Appel 2027 : date limite le 14 octobre 2026, résultats finaux prévus en août 2027 selon le calendrier d'évaluation de
+    l'ERC.
+  source: https://erc.europa.eu/timeframe-starting-grant-2027-evaluation
+  consulte_le: '2026-10-22'
+site_web: https://erc.europa.eu
+page_officielle: https://erc.europa.eu/apply-grant/starting-grant
+statut: actif
+sources:
+- url: https://erc.europa.eu/apply-grant/starting-grant
+  document: null
+  titre: ERC Starting Grant — European Research Council
+  consulte_le: '2026-11-12'
+- url: https://erc.europa.eu/timeframe-starting-grant-2027-evaluation
+  document: null
+  titre: Timeframe for the Starting Grant 2027 evaluation — European Research Council
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de la recherche (ERC)
+financeurs_noms:
+- Union européenne — Horizon Europe
+resume: Projet de recherche exploratoire d'un jeune chercheur et de son équipe, sur cinq ans.
+region: null
+conditions:
+- Entre 0 et 10 ans après la soutenance de thèse (prolongations possibles pour congé parental, maladie, etc.)
+- Recherche menée dans une institution d'accueil d'un État membre de l'UE ou d'un pays associé
+- Un seul porteur, qui dépose au nom de l'institution d'accueil
+- Toute nationalité, tout domaine de recherche
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Vérification de l'éligibilité par l'ERC
+    delai: null
+  - etape: preselection
+    libelle: 'Étape 1 : évaluation par les panels ; invitations aux entretiens en février-mars 2027'
+    delai: null
+  - etape: audition
+    libelle: 'Étape 2 : entretiens de fin mai à mi-juin 2027'
+    delai: null
+  - etape: resultats
+    libelle: Résultats de l'étape 2 en août 2027, puis examen éthique
+    delai: null
+  audition: true
+  source: https://erc.europa.eu/timeframe-starting-grant-2027-evaluation
+  consulte_le: '2026-10-22'

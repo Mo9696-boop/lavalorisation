@@ -1,0 +1,57 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-telovalor
+nom: "TéloValor"
+nom_complet: "TéloValor"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "984588376"
+siret: "98458837600017"
+date_creation: "2023-12-11"
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "83"
+adresse: "Rue Alphonse Daudet, 83000 Toulon, France"
+chef_de_file: null
+rattachement: "Université de Toulon et TVT Innovation"
+nature: "SAS, filiale commune de valorisation"
+ville:
+  - "Toulon"
+site_web: null
+page_utile: "https://www.tvt.fr/enseignement-superieur-et-recherche"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Filiale créée fin 2023 par l’Université de Toulon et TVT Innovation pour valoriser les plateformes et savoir-faire de recherche de l’université."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.tvt.fr/enseignement-superieur-et-recherche"
+    titre: "Enseignement supérieur et recherche — TVT Innovation"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/984588376"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — TELOVALOR"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Filiale commune créée fin 2023 par l’Université de Toulon et TVT Innovation (source : TVT Innovation)."
+note_publique: "Filiale commune créée fin 2023 par l’Université de Toulon et TVT Innovation."

@@ -1,0 +1,88 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - rapport.ird.fr n'existe plus : chiffres 2018 sources sur la copie archivee du rapport 2018
+#  - « 69 » : 69 brevets en portefeuille en 2018 (rapport 2018), et non 69 familles en 2017
+#  - source 2017 retiree : sa copie archivee montre le rapport 2016 (71 familles), pas le chiffre cite
+#  - phrase sur le CVT Valorisation Sud retiree : seule source retrouvee, le rapport 2016, dit autre chose
+#  - chiffre « une centaine de brevets (2010) » ecarte : pas un nombre
+id: onr-ird
+nom: "IRD — Direction Innovation et Valorisation"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Institut de recherche pour le développement (IRD) — EPST"
+nature: "Service interne (direction de l'IRD, sans personnalité morale propre)"
+ville:
+  - "Marseille"
+site_web: "https://innovation.ird.fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche pour le développement"
+mission: "Propose des dispositifs de valorisation et d'accompagnement à l'innovation pour les chercheurs de l'IRD, de la détection de projets jusqu'au transfert vers les entreprises et à la création de start-up."
+ecosysteme: "Plateforme « IRD Innovation » d'appels à projets ; Trophées de l'innovation de l'IRD, destinés aux doctorants et jeunes chercheurs ; participation de l'IRD à 8 pôles universitaires d'innovation (Marseille, Nice, Grenoble, Montpellier, Clermont-Ferrand, Toulouse, Brest, La Réunion)."
+voies_valorisation:
+  - "Brevets"
+  - "Transfert de technologies"
+  - "Partenariats industriels"
+  - "Concours et trophées de l'innovation"
+  - "Accompagnement à l'entrepreneuriat"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Brevets en portefeuille"
+    valeur: 69
+    annee: 2018
+    unite: "brevets"
+    source: "https://web.archive.org/web/20231211022359/https://rapport.ird.fr/fr/partenariats-innovation/impact-recherche/valorisation-innovation.php"
+  - indicateur: "Contrats de valorisation signés"
+    valeur: 121
+    annee: 2018
+    unite: "contrats"
+    source: "https://web.archive.org/web/20231211022359/https://rapport.ird.fr/fr/partenariats-innovation/impact-recherche/valorisation-innovation.php"
+  - indicateur: "Montant des contrats de valorisation signés"
+    valeur: 5.5
+    annee: 2018
+    unite: "M€"
+    source: "https://web.archive.org/web/20231211022359/https://rapport.ird.fr/fr/partenariats-innovation/impact-recherche/valorisation-innovation.php"
+direction: []
+sources:
+  - url: "https://www.ird.fr/innovation-et-entrepreneuriat"
+    titre: "Innovation et entrepreneuriat"
+    consulte_le: 2026-10-03
+  - url: "https://web.archive.org/web/20231211022359/https://rapport.ird.fr/fr/partenariats-innovation/impact-recherche/valorisation-innovation.php"
+    titre: "Rapport d'activité 2018 de l'IRD, valorisation (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://innovation.ird.fr"
+    titre: "IRD Innovation"
+    consulte_le: 2026-10-03
+  - url: "https://www.ird.fr/mentions-legales"
+    titre: "IRD, mentions légales (siège à Marseille)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Le siège de l'IRD est à Marseille, 44 boulevard de Dunkerque (mentions légales)."
+note_publique: "Siège de l’IRD à Marseille, 44 boulevard de Dunkerque."

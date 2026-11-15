@@ -1,0 +1,41 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: initiative-auvergne-rhone-alpes-start-up-go-emergence
+nom: Start-up & Go Émergence
+nom_complet: Start-up & Go — volet Émergence
+categorie: subvention
+niveau: regional
+operateur: null
+financeurs:
+  - financeur-region-auvergne-rhone-alpes
+stades:
+  - incubation
+beneficiaires:
+  - startup
+domaines: []
+montant_min: null
+montant_max: 11000
+taux_financement: 80
+duree_mois: null
+eligibilite: >-
+  Projet innovant en Auvergne-Rhône-Alpes, société pas encore créée ; prestations de conseil ou d'études liées à
+  l'innovation.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.initiative-auvergnerhonealpes.fr
+page_officielle: https://www.initiative-auvergnerhonealpes.fr/innovation-en-auvergne-rhone-alpes.html
+statut: actif
+sources:
+  - url: https://www.initiative-auvergnerhonealpes.fr/innovation-en-auvergne-rhone-alpes.html
+    document: null
+    titre: Innovation et start-up en Auvergne-Rhône-Alpes — Initiative Auvergne-Rhône-Alpes
+    consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Initiative Auvergne-Rhône-Alpes
+financeurs_noms:
+  - Région Auvergne-Rhône-Alpes
+resume: Subvention ante-création pour des études ou conseils qui valident l'innovation du projet.
+region: Auvergne-Rhône-Alpes

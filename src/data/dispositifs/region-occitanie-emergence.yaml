@@ -1,0 +1,54 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+id: region-occitanie-emergence
+nom: EMERGENCE
+nom_complet: Appel à projets « EMERGENCE » (Région Occitanie)
+categorie: bourse
+niveau: regional
+operateur: financeur-region-occitanie
+financeurs:
+- financeur-region-occitanie
+stades:
+- recherche
+beneficiaires:
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 100000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Région Occitanie : établissements publics d'enseignement supérieur et de recherche, organismes de recherche, établissements
+  privés d'intérêt général évalués par le HCERES.
+calendrier:
+  type: date-limite
+  note: Appel annuel de cofinancement de bourses de thèse ; dépôt sur la plateforme « Mes Aides en Ligne ».
+echeances:
+- type: ouverture
+  date: '2026-09-01'
+  precision: jour
+  libelle: Édition 2027
+  source: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+- type: cloture
+  date: '2026-11-13'
+  precision: jour
+  libelle: Édition 2027
+  source: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+site_web: https://www.laregion.fr
+page_officielle: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+statut: actif
+sources:
+- url: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+  document: null
+  titre: Appel à projets « EMERGENCE » — Édition 2027 — Région Occitanie
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Occitanie
+financeurs_noms:
+- Région Occitanie
+resume: Cofinance des bourses de thèse sur des champs scientifiques nouveaux ou peu explorés, jusqu'à 100 000 €.
+region: Occitanie
+conditions:
+- Établissement d'enseignement supérieur ou de recherche, public ou privé évalué par le HCERES
+- Au plus 50 % des dépenses éligibles, plafonnées à 100 000 € par projet

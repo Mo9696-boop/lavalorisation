@@ -1,0 +1,1585 @@
+---
+/**
+ * « Trouver mon financement » — trois questions, trois clics.
+ *
+ *   1  Vous êtes             cinq profils, en grands pictogrammes
+ *   2  Votre projet en est à les six stades, avec leur plage TRL
+ *   3  Votre région          dix-huit régions, ou « Toute la France »
+ *
+ * Deux usages :
+ *   - sur /financement (`resultats` absent) : le dernier clic mène à
+ *     /financement/trouver?pour=…&stade=…&region=… ;
+ *   - sur /financement/trouver (`resultats`) : la liste se calcule sur place,
+ *     ouverts d'abord (groupés par type d'aide), puis ouverture annoncée
+ *     (chaque tuile écrit sa date), puis clos
+ *     (repliés) ; dans chaque groupe, la région du lecteur, puis la France,
+ *     puis l'Europe. Sous cinq résultats, un profil ou un stade voisin est
+ *     suggéré. L'adresse garde les choix : un lien copié rouvre la même liste.
+ *
+ * Le filtre tourne dans le navigateur, sur un index compact embarqué au build
+ * (lib/trouver.ts, EntreeIndex). Les tuiles sont rendues au build dans un
+ * <template> : le script ne fait que les choisir, les trier et les poser.
+ *
+ * Sans JavaScript : les boutons ne peuvent rien faire ; à leur place, les six
+ * portes des stades et la page Thèses (repli statique).
+ *
+ * Chaque choix affiche le nombre de dispositifs qu'il donnerait, compte tenu
+ * des choix précédents : on voit avant de cliquer si une porte est vide.
+ */
+import { getCollection } from 'astro:content';
+import Icone from './Icone.astro';
+import TuileDispositif from './TuileDispositif.astro';
+import { STADES } from '../content.config';
+import { NOMS_STADES } from '../lib/stades';
+import { echelleDe, estUneThese, nomDispositif, tousLesDispositifs, urlStade } from '../lib/financement';
+import {
+  FILTRE_CLOTURE,
+  FILTRE_DUREE,
+  FILTRE_MONTANT,
+  FILTRE_PAIE,
+  FILTRE_SELECTION,
+  PHRASES_STADES,
+  PROFILS,
+  REGIONS,
+  STATUTS_COURTS,
+  TOUTE_LA_FRANCE,
+  TOUS_LES_STADES,
+  pourProfil,
+  typeAideDe,
+  type EntreeIndex,
+} from '../lib/trouver';
+import { compacter } from '../lib/echeances';
+
+interface Props {
+  /** Afficher la liste sur place (page /financement/trouver). */
+  resultats?: boolean;
+}
+const { resultats = false } = Astro.props;
+
+const tous = await tousLesDispositifs();
+const index: EntreeIndex[] = tous.map((d) => ({
+  i: d.id,
+  b: d.beneficiaires,
+  s: d.stades,
+  n: d.niveau === 'regional' ? 'r' : d.niveau === 'national' ? 'n' : 'e',
+  r: d.region,
+  t: STATUTS_COURTS[d.statut],
+  e: d.echeances.map(compacter),
+  ...(d.calendrier.type === 'vagues' ? { v: 1 as const } : {}),
+  ...(estUneThese(d) ? { h: 1 as const } : {}),
+  g: typeAideDe(d.categorie),
+  ...(d.montant_max !== null ? { m: d.montant_max } : {}),
+  ...(d.duree_mois !== null ? { d: d.duree_mois } : {}),
+  ...(d.depenses.length ? { p: d.depenses } : {}),
+  ...(d.selection && d.selection.audition !== null ? { o: d.selection.audition ? (1 as const) : (0 as const) } : {}),
+  ...(d.calendrier.type === 'continu' ? { u: 1 as const } : {}),
+}));
+
+/* Les plages TRL : la lecture éditoriale de chaque stade (src/data/stades). */
+const contenus = await getCollection('stades');
+const stades = STADES.map((cle, i) => {
+  const t = contenus.find((c) => c.id === cle)?.data.trl ?? null;
+  return { cle, n: i + 1, nom: NOMS_STADES[cle], trl: t ? { de: t.de, a: t.a } : null };
+});
+
+/* Comptes de départ (aucun choix) : affichés tels quels sans script. */
+const parProfil = (cle: string) => index.filter((e) => pourProfil(cle, e)).length;
+
+const echelle = echelleDe(tous);
+const deux = (n: number) => String(n).padStart(2, '0');
+const uid = resultats ? 'tp' : 'th';
+---
+
+<section class="trouveur" data-trouveur data-mode={resultats ? 'page' : 'hub'} aria-labelledby={`${uid}-titre`}>
+  <div class="trouveur__cadre">
+    <header class="trouveur__tete">
+      <h2 class="trouveur__titre" id={`${uid}-titre`}>
+        <Icone nom="boussole" taille={34} />
+        <span>Trouver mon financement</span>
+      </h2>
+      <ol class="trouveur__fil" aria-label="Étapes">
+        {
+          ['Vous êtes', 'Votre projet', 'Votre région'].map((t, k) => (
+            <li>
+              <button type="button" class="trouveur__pas" data-aller={k} aria-current={k === 0 ? 'step' : undefined} disabled={k > 0}>
+                <span class="trouveur__pas-num" aria-hidden="true">{k + 1}</span>
+                <span class="trouveur__pas-texte">
+                  <span class="trouveur__pas-nom">{t}</span>
+                  <span class="trouveur__pas-choix" data-choix-de={k} />
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+    </header>
+
+    {/* ---------------- 1. Vous êtes ---------------- */}
+    <fieldset class="trouveur__panneau" data-etape="0">
+      <legend class="trouveur__question" tabindex="-1">Vous êtes</legend>
+      <div class="choix-grille choix-grille--profils">
+        {
+          PROFILS.map((p) => (
+            <button type="button" class="choix choix--profil" data-champ="pour" data-valeur={p.cle} aria-pressed="false">
+              <span class="choix__icone">
+                <Icone nom={p.icone} taille={44} />
+              </span>
+              <span class="choix__nom">{p.nom}</span>
+              <span class="choix__n" data-n>{parProfil(p.cle)}</span>
+            </button>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    {/* ---------------- 2. Votre projet ---------------- */}
+    <fieldset class="trouveur__panneau" data-etape="1" hidden>
+      <legend class="trouveur__question" tabindex="-1">Où en est votre projet&nbsp;?</legend>
+      <div class="choix-grille choix-grille--stades">
+        {
+          stades.map((s) => (
+            <button
+              type="button"
+              class="choix choix--stade"
+              data-champ="stade"
+              data-valeur={s.cle}
+              data-court={s.nom}
+              aria-pressed="false"
+              style={`--c: var(--stade-${s.n}); --c-sur: var(--stade-${s.n}-sur)`}
+            >
+              <span class="choix__bande">
+                <span class="choix__rang">{deux(s.n)}</span>
+                {s.trl && <span class="choix__trl">{s.trl.de === s.trl.a ? `TRL ${s.trl.de}` : `TRL ${s.trl.de}–${s.trl.a}`}</span>}
+              </span>
+              <span class="choix__nom">{PHRASES_STADES[s.cle] ?? s.nom}</span>
+              <span class="choix__aide">Stade {s.n} : {s.nom}</span>
+              <span class="choix__n" data-n />
+            </button>
+          ))
+        }
+        <button type="button" class="choix choix--neutre" data-champ="stade" data-valeur={TOUS_LES_STADES} aria-pressed="false">
+          <span class="choix__nom">Je ne sais pas</span>
+          <span class="choix__aide">Tous les stades</span>
+          <span class="choix__n" data-n />
+        </button>
+      </div>
+    </fieldset>
+
+    {/* ---------------- 3. Votre région ---------------- */}
+    <fieldset class="trouveur__panneau" data-etape="2" hidden>
+      <legend class="trouveur__question" tabindex="-1">Votre région</legend>
+      <div class="choix-grille choix-grille--regions">
+        <button type="button" class="choix choix--france" data-champ="region" data-valeur={TOUTE_LA_FRANCE} aria-pressed="false">
+          <span class="choix__nom">Toute la France</span>
+          <span class="choix__aide">Nationaux et européens</span>
+          <span class="choix__n" data-n />
+        </button>
+        {
+          REGIONS.map((r) => (
+            <button type="button" class="choix choix--region" data-champ="region" data-valeur={r} aria-pressed="false">
+              <span class="choix__nom">{r}</span>
+              <span class="choix__n" data-n />
+            </button>
+          ))
+        }
+      </div>
+      <p class="trouveur__note">Les dispositifs nationaux et européens sont toujours inclus.</p>
+    </fieldset>
+
+    {/* ---------------- Repli sans JavaScript ---------------- */}
+    <div class="trouveur__sansjs">
+      <p class="trouveur__question">Par stade</p>
+      <ul class="sansjs__liste">
+        {
+          stades.map((s) => (
+            <li>
+              <a class="sansjs__lien" href={urlStade(s.cle)} style={`--c: var(--stade-${s.n})`}>
+                <span class="sansjs__rang">{deux(s.n)}</span>
+                {s.nom}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="sansjs__lien sansjs__lien--theses" href="/financement/theses">
+            <Icone nom="doctorant" taille={20} />
+            Financer une thèse
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  {
+    resultats && (
+      <div class="resultats" data-resultats hidden>
+        <div class="resultats__tete">
+          <p class="resultats__compte" aria-live="polite">
+            <b data-total>0</b>
+            <span data-total-mot>dispositif pour vous</span>
+          </p>
+          <div class="resultats__actions">
+            <button type="button" class="bouton bouton--secondaire" data-copier>
+              Copier le lien
+            </button>
+            <button type="button" class="bouton bouton--secondaire" data-raz>
+              Recommencer
+            </button>
+          </div>
+        </div>
+
+        {/* ---------------- Affiner (lot B, 2026-10-22) ---------------- */}
+        <div class="affiner" data-affiner>
+          <p class="affiner__titre">Affiner la liste</p>
+          <div class="affiner__groupes">
+            {
+              [
+                { f: 'cloture', titre: 'Date limite', options: FILTRE_CLOTURE },
+                { f: 'montant', titre: 'Montant maximal', options: FILTRE_MONTANT },
+                { f: 'duree', titre: 'Durée', options: FILTRE_DUREE },
+                { f: 'paie', titre: 'Ce que je veux financer', options: FILTRE_PAIE },
+                { f: 'selection', titre: 'Sélection', options: FILTRE_SELECTION },
+              ].map((g) => (
+                <fieldset class="affiner__groupe">
+                  <legend>{g.titre}</legend>
+                  <div class="affiner__puces">
+                    {g.options.map((o) => (
+                      <button type="button" class="affiner__puce" data-f={g.f} data-v={o.cle} aria-pressed="false">
+                        {o.nom} <span class="affiner__n" data-n />
+                      </button>
+                    ))}
+                    {g.f === 'cloture' && (
+                      <label class="affiner__avant">
+                        <span>Je dépose avant le</span>
+                        <input type="date" class="saisie" data-avant />
+                      </label>
+                    )}
+                  </div>
+                </fieldset>
+              ))
+            }
+          </div>
+          <button type="button" class="bouton bouton--discret affiner__raz" data-raz-filtres hidden>Retirer les filtres</button>
+        </div>
+
+        <section class="groupe" data-groupe="ouvert" aria-labelledby="g-ouvert">
+          <h3 class="groupe__titre" id="g-ouvert">
+            <i class="groupe__puce groupe__puce--ouvert" aria-hidden="true" />
+            Ouverts maintenant <span class="groupe__n" data-n-groupe />
+          </h3>
+          <div data-liste data-par-type />
+        </section>
+        <section class="groupe" data-groupe="bientot" aria-labelledby="g-bientot">
+          <h3 class="groupe__titre" id="g-bientot">
+            <i class="groupe__puce groupe__puce--bientot" aria-hidden="true" />
+            Ouverture annoncée <span class="groupe__n" data-n-groupe />
+          </h3>
+          <ul class="grille-dispo" data-liste />
+        </section>
+        <section class="groupe groupe--inconnu" data-inconnu hidden aria-labelledby="g-inconnu">
+          <h3 class="groupe__titre" id="g-inconnu">
+            <i class="groupe__puce groupe__puce--clos" aria-hidden="true" />
+            Information non publiée par le financeur <span class="groupe__n" data-n-inconnu />
+          </h3>
+          <p class="groupe__note">
+            Ces aides ne publient pas <span data-inconnu-quoi>l’information filtrée</span>. Elles peuvent vous convenir : ouvrez leur page officielle pour le savoir.
+          </p>
+          <ul class="grille-dispo" data-liste-inconnu />
+        </section>
+
+        <section class="groupe groupe--clos" data-groupe="clos" aria-labelledby="g-clos">
+          <h3 class="groupe__titre">
+            <button type="button" class="groupe__bascule" id="g-clos" aria-expanded="false" aria-controls="g-clos-corps">
+              <i class="groupe__puce groupe__puce--clos" aria-hidden="true" />
+              Clos pour l'instant <span class="groupe__n" data-n-groupe />
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+          </h3>
+          <div class="depli" id="g-clos-corps">
+            <div class="depli__corps">
+              <ul class="grille-dispo" data-liste />
+            </div>
+          </div>
+        </section>
+
+        <div class="resultats__vide" data-vide hidden>
+          <p>Aucun dispositif recensé pour ces trois choix.</p>
+          <p>
+            <a href="/financement/par-stade">Voir tous les stades</a> ·{' '}
+            <a href="/financement/calendrier">Calendrier des appels</a>
+          </p>
+        </div>
+
+        <aside class="piste" data-piste hidden aria-labelledby="piste-titre">
+          <p class="piste__titre" id="piste-titre">Peu de résultats. Un profil ou un stade voisin en donne davantage :</p>
+          <ul class="piste__liste" data-piste-liste />
+        </aside>
+
+        {/* Comparer (lot B, 2026-10-23) : deux ou trois aides, côte à côte. */}
+        <div class="barre-comparer" data-barre-comparer hidden>
+          <p class="barre-comparer__texte"><b data-comparer-n>0</b> aide(s) choisie(s) · trois au plus</p>
+          <a class="bouton bouton--primaire" data-comparer-lien href="/financement/comparer">Comparer</a>
+          <button type="button" class="bouton bouton--discret" data-comparer-vider>Vider</button>
+        </div>
+
+        <template data-tuiles>
+          {tous.map((d) => (
+            <li data-id={d.id} data-nom={nomDispositif(d)} class="avec-comparer">
+              <TuileDispositif d={d} echelle={echelle} />
+              <button type="button" class="comparer-puce" data-comparer={d.id} aria-pressed="false">Comparer</button>
+            </li>
+          ))}
+        </template>
+      </div>
+    )
+  }
+
+  <script is:inline type="application/json" data-index set:html={JSON.stringify(index)} />
+</section>
+
+<script>
+  import {
+    PEU_DE_RESULTATS,
+    RANG_NIVEAU,
+    TOUTE_LA_FRANCE,
+    TOUS_LES_STADES,
+    STATUTS_LONGS,
+    TYPES_AIDE,
+    CLES_FILTRES,
+    pourProfil,
+    testerFiltre,
+    type CleFiltre,
+    type EntreeIndex,
+  } from '../lib/trouver';
+  import { comparerEtats, decompacter, etatDe, statutEnClair, type Etat } from '../lib/echeances';
+  import { mouvementPermis } from '../scripts/mouvement';
+  import { masquerDatesPassees } from '../scripts/dates-passees';
+
+  type Champ = 'pour' | 'stade' | 'region';
+  const CHAMPS: Champ[] = ['pour', 'stade', 'region'];
+  const RANG_ETAT_TRI: Record<Etat, number> = { ouvert: 0, bientot: 1, clos: 2 };
+  /* Les profils voisins, pour la suggestion « peu de résultats ». */
+  const VOISINS: Record<string, string[]> = {
+    doctorant: ['chercheur'],
+    postdoc: ['chercheur', 'doctorant'],
+    chercheur: ['laboratoire', 'doctorant'],
+    laboratoire: ['chercheur'],
+    startup: ['pme'],
+    pme: ['startup'],
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-trouveur]').forEach((racine) => {
+    const page = racine.dataset.mode === 'page';
+    const index = JSON.parse(racine.querySelector('[data-index]')?.textContent ?? '[]') as EntreeIndex[];
+    const panneaux = Array.from(racine.querySelectorAll<HTMLElement>('[data-etape]'));
+    const pas = Array.from(racine.querySelectorAll<HTMLButtonElement>('[data-aller]'));
+    const choix = Array.from(racine.querySelectorAll<HTMLButtonElement>('.choix[data-champ]'));
+    const etat: Record<Champ, string | null> = { pour: null, stade: null, region: null };
+
+    /* Le nom court d'un choix (le fil des étapes, les suggestions) : pour un
+       stade, son nom ; sinon le texte du bouton. */
+    const nomDe = (champ: Champ, v: string) => {
+      const b = racine.querySelector<HTMLElement>(`.choix[data-champ="${champ}"][data-valeur="${CSS.escape(v)}"]`);
+      return b?.dataset.court ?? b?.querySelector('.choix__nom')?.textContent ?? v;
+    };
+
+    /* ---------- Le filtre ---------- */
+    const passe = (e: EntreeIndex, c: Partial<Record<Champ, string | null>>) => {
+      if (c.pour && !pourProfil(c.pour, e)) return false;
+      if (c.stade && c.stade !== TOUS_LES_STADES && !e.s.includes(c.stade)) return false;
+      if (c.region) {
+        if (e.n === 'r' && (c.region === TOUTE_LA_FRANCE || e.r !== c.region)) return false;
+      }
+      return true;
+    };
+    const compter = (c: Partial<Record<Champ, string | null>>) => index.filter((e) => passe(e, c)).length;
+
+    /* Le nombre affiché sur chaque bouton : compte tenu des choix précédents. */
+    const majComptes = () => {
+      for (const b of choix) {
+        const champ = b.dataset.champ as Champ;
+        const k = CHAMPS.indexOf(champ);
+        const avant: Partial<Record<Champ, string | null>> = {};
+        CHAMPS.slice(0, k).forEach((x) => (avant[x] = etat[x]));
+        avant[champ] = b.dataset.valeur!;
+        const n = compter(avant);
+        const span = b.querySelector<HTMLElement>('[data-n]');
+        if (span) span.textContent = String(n);
+        b.classList.toggle('est-vide', n === 0);
+        b.setAttribute('aria-pressed', String(etat[champ] === b.dataset.valeur));
+      }
+    };
+
+    /* ---------- Les étapes ---------- */
+    let courante = 0;
+    const montrer = (k: number, focus = true) => {
+      const avant = courante;
+      courante = k;
+      panneaux.forEach((p, i) => (p.hidden = i !== k));
+      pas.forEach((b, i) => {
+        if (i === k) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+        /* On revient librement à une étape déjà franchie. */
+        b.disabled = i > 0 && !CHAMPS.slice(0, i).every((c) => etat[c]);
+        b.classList.toggle('est-fait', !!etat[CHAMPS[i]]);
+        const choisi = racine.querySelector<HTMLElement>(`[data-choix-de="${i}"]`);
+        const v = etat[CHAMPS[i]];
+        if (choisi) choisi.textContent = v ? nomDe(CHAMPS[i], v) : '';
+      });
+      const p = panneaux[k];
+      if (p && !p.hidden) {
+        /* Le panneau glisse dans le sens du trajet ; en mouvement réduit, un fondu. */
+        const sens = k >= avant ? 1 : -1;
+        p.animate?.(
+          mouvementPermis()
+            ? [{ opacity: 0, transform: `translateX(${12 * sens}px)` }, { opacity: 1, transform: 'none' }]
+            : [{ opacity: 0 }, { opacity: 1 }],
+          { duration: mouvementPermis() ? 250 : 150, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+        );
+        if (focus) p.querySelector<HTMLElement>('.trouveur__question')?.focus({ preventScroll: true });
+      }
+    };
+
+    /* ---------- L'adresse ---------- */
+    const requete = () => {
+      const q = new URLSearchParams();
+      CHAMPS.forEach((c) => etat[c] && q.set(c, etat[c]!));
+      /* Les filtres suivent les trois réponses dans l'adresse (un lien copié
+         rouvre la même liste affinée). */
+      CLES_FILTRES.forEach((k) => filtres[k] && q.set(k, filtres[k]!));
+      if (avant) q.set('avant', avant);
+      return q.toString();
+    };
+
+    /* ---------- La liste (page /financement/trouver) ---------- */
+    const res = racine.querySelector<HTMLElement>('[data-resultats]');
+    const gabarit = racine.querySelector<HTMLTemplateElement>('[data-tuiles]');
+    const tuiles = new Map<string, HTMLLIElement>();
+    Array.from(gabarit?.content.children ?? []).forEach((li) => {
+      if (li instanceof HTMLLIElement && li.dataset.id) tuiles.set(li.dataset.id, li);
+    });
+    const fini = () => CHAMPS.every((c) => etat[c]);
+
+    /* ---------- Affiner : montant, durée, date limite, dépenses, sélection ---------- */
+    const filtres: Record<CleFiltre, string | null> = { montant: null, duree: null, cloture: null, paie: null, selection: null };
+    let avant: string | null = null;
+    const puces = Array.from(racine.querySelectorAll<HTMLButtonElement>('.affiner__puce'));
+    const champAvant = racine.querySelector<HTMLInputElement>('[data-avant]');
+    const aujIso = () => new Date().toLocaleDateString('sv');
+    const QUOI: Record<CleFiltre, string> = {
+      montant: 'leur montant',
+      duree: 'leur durée',
+      cloture: 'de date limite',
+      paie: 'ce qu’elles financent',
+      selection: 'leur mode de sélection',
+    };
+    const actifs = (f = filtres, av = avant) => CLES_FILTRES.filter((k) => f[k] || (k === 'cloture' && av));
+    /* 'oui' : passe ; 'non' : exclue ; 'inconnu' : le financeur ne publie pas l'information. */
+    const classer = (e: EntreeIndex, f = filtres, av = avant): 'oui' | 'non' | 'inconnu' => {
+      let inconnu = false;
+      for (const k of actifs(f, av)) {
+        const r = testerFiltre(e, k, f[k] ?? '', aujIso(), k === 'cloture' && !f.cloture ? (av ?? undefined) : undefined);
+        if (r === 'non') return 'non';
+        if (r === 'inconnu') inconnu = true;
+      }
+      return inconnu ? 'inconnu' : 'oui';
+    };
+    const majFiltres = () => {
+      const base = index.filter((e) => passe(e, etat) && tuiles.has(e.i));
+      for (const b of puces) {
+        const k = b.dataset.f as CleFiltre;
+        const v = b.dataset.v!;
+        const essai = { ...filtres, [k]: v };
+        const n = base.filter((e) => classer(e, essai, k === 'cloture' ? null : avant) === 'oui').length;
+        const span = b.querySelector<HTMLElement>('[data-n]');
+        if (span) span.textContent = String(n);
+        b.setAttribute('aria-pressed', String(filtres[k] === v));
+        /* Une puce qui ne donnerait rien ne s'affiche pas (sauf si elle est choisie). */
+        b.hidden = n === 0 && filtres[k] !== v;
+      }
+      /* Un groupe dont aucune puce ne donne rien disparaît (la date limite garde son champ). */
+      racine.querySelectorAll<HTMLElement>('.affiner__groupe').forEach((g) => {
+        const visibles = g.querySelectorAll('.affiner__puce:not([hidden])').length;
+        g.hidden = visibles === 0 && !g.querySelector('[data-avant]');
+      });
+      if (champAvant) champAvant.value = avant ?? '';
+      const raz = racine.querySelector<HTMLElement>('[data-raz-filtres]');
+      if (raz) raz.hidden = actifs().length === 0;
+    };
+
+    const afficherListe = () => {
+      if (!res) return;
+      res.hidden = !fini();
+      if (!fini()) return;
+      const auj = new Date();
+      majFiltres();
+      const classes = new Map(index.map((e) => [e.i, classer(e)]));
+      const versTuile = (e: EntreeIndex) => {
+        const d = { statut: STATUTS_LONGS[e.t], echeances: e.e.map(decompacter), vagues: e.v === 1 };
+        const { etat: et, cle } = etatDe(d, auj);
+        const etat: Etat = et === 'ouvert' && statutEnClair(d, auj)?.genre === 'etape2' ? 'clos' : et;
+        return { e, etat, cle, nom: tuiles.get(e.i)?.dataset.nom ?? e.i };
+      };
+      /* L'information filtrée n'est pas publiée : à part, jamais cachée. */
+      const inconnus = index
+        .filter((e) => passe(e, etat) && tuiles.has(e.i) && classes.get(e.i) === 'inconnu')
+        .map(versTuile)
+        .sort((a, b) => RANG_ETAT_TRI[a.etat] - RANG_ETAT_TRI[b.etat] || comparerEtats(a, b) || a.nom.localeCompare(b.nom, 'fr'));
+      const secInc = res.querySelector<HTMLElement>('[data-inconnu]');
+      if (secInc) {
+        secInc.hidden = inconnus.length === 0;
+        secInc.querySelector<HTMLElement>('[data-liste-inconnu]')?.replaceChildren(...inconnus.map((t) => tuiles.get(t.e.i)!.cloneNode(true) as HTMLLIElement));
+        const n = secInc.querySelector<HTMLElement>('[data-n-inconnu]');
+        if (n) n.textContent = String(inconnus.length);
+        const quoi = secInc.querySelector<HTMLElement>('[data-inconnu-quoi]');
+        const manque = actifs().filter((k) => inconnus.some((t) => testerFiltre(t.e, k, filtres[k] ?? '', aujIso(), k === 'cloture' && !filtres.cloture ? (avant ?? undefined) : undefined) === 'inconnu'));
+        if (quoi) quoi.textContent = manque.map((k) => QUOI[k]).join(', ') || 'l’information filtrée';
+      }
+      const trouves = index
+        .filter((e) => passe(e, etat) && tuiles.has(e.i) && classes.get(e.i) === 'oui')
+        .map((e) => {
+          const d = { statut: STATUTS_LONGS[e.t], echeances: e.e.map(decompacter), vagues: e.v === 1 };
+          const { etat: et, cle } = etatDe(d, auj);
+          /* Ouvert, mais seule reste une étape 2 réservée aux présélectionnés :
+             rien n'est ouvert à un nouveau venu. */
+          const etat: Etat = et === 'ouvert' && statutEnClair(d, auj)?.genre === 'etape2' ? 'clos' : et;
+          return { e, etat, cle, nom: tuiles.get(e.i)?.dataset.nom ?? e.i };
+        })
+        /* La région du lecteur d'abord, puis la France, puis l'Europe. */
+        .sort(
+          (a, b) =>
+            RANG_ETAT_TRI[a.etat] - RANG_ETAT_TRI[b.etat] ||
+            RANG_NIVEAU[a.e.n] - RANG_NIVEAU[b.e.n] ||
+            comparerEtats(a, b) ||
+            a.nom.localeCompare(b.nom, 'fr'),
+        );
+      const groupes: Record<Etat, typeof trouves> = { ouvert: [], bientot: [], clos: [] };
+      trouves.forEach((t) => groupes[t.etat].push(t));
+      const cloner = (t: (typeof trouves)[number]) => tuiles.get(t.e.i)!.cloneNode(true) as HTMLLIElement;
+      (Object.keys(groupes) as Etat[]).forEach((g) => {
+        const sec = res.querySelector<HTMLElement>(`[data-groupe="${g}"]`)!;
+        const liste = sec.querySelector<HTMLElement>('[data-liste]')!;
+        if (liste.hasAttribute('data-par-type')) {
+          /* Ouverts : un sous-groupe par type d'aide. */
+          liste.replaceChildren(
+            ...TYPES_AIDE.flatMap((ty) => {
+              const ici = groupes[g].filter((t) => t.e.g === ty.cle);
+              if (!ici.length) return [];
+              const bloc = document.createElement('div');
+              bloc.className = 'sous-groupe';
+              const h = document.createElement('h4');
+              h.className = 'sous-groupe__titre';
+              h.append(ty.nom, ' ');
+              const n = document.createElement('span');
+              n.className = 'groupe__n';
+              n.textContent = String(ici.length);
+              h.append(n);
+              const ul = document.createElement('ul');
+              ul.className = 'grille-dispo';
+              ul.append(...ici.map(cloner));
+              bloc.append(h, ul);
+              return [bloc];
+            }),
+          );
+        } else liste.replaceChildren(...groupes[g].map(cloner));
+        sec.hidden = groupes[g].length === 0;
+        const n = sec.querySelector<HTMLElement>('[data-n-groupe]');
+        if (n) n.textContent = String(groupes[g].length);
+      });
+      masquerDatesPassees(res);
+      /* Les tuiles sont reclonées : leurs boutons « Comparer » reprennent l'état. */
+      majComparer();
+      const total = res.querySelector<HTMLElement>('[data-total]');
+      const mot = res.querySelector<HTMLElement>('[data-total-mot]');
+      if (total) total.textContent = String(trouves.length);
+      if (mot) mot.textContent = trouves.length > 1 ? 'dispositifs pour vous' : 'dispositif pour vous';
+      res.querySelector<HTMLElement>('[data-vide]')!.hidden = trouves.length > 0 || inconnus.length > 0;
+      pisteVoisine(trouves.length);
+      /* Le groupe des clos reste replié, sauf s'il est le seul. */
+      ouvrirClos(groupes.ouvert.length + groupes.bientot.length === 0);
+    };
+
+    /* Peu de résultats : un stade voisin, « tous les stades », un profil
+       voisin — seulement ceux qui en donnent davantage, trois au plus. */
+    function pisteVoisine(n: number) {
+      const piste = res?.querySelector<HTMLElement>('[data-piste]');
+      const ul = piste?.querySelector<HTMLUListElement>('[data-piste-liste]');
+      if (!piste || !ul) return;
+      const idees: { c: Record<Champ, string>; texte: string }[] = [];
+      const base = etat as Record<Champ, string>;
+      const stades = choix.filter((b) => b.dataset.champ === 'stade' && b.dataset.valeur !== TOUS_LES_STADES).map((b) => b.dataset.valeur!);
+      const k = stades.indexOf(base.stade);
+      if (k >= 0) {
+        for (const j of [k + 1, k - 1])
+          if (stades[j]) idees.push({ c: { ...base, stade: stades[j] }, texte: `Stade voisin : ${nomDe('stade', stades[j])}` });
+        idees.push({ c: { ...base, stade: TOUS_LES_STADES }, texte: 'Tous les stades' });
+      }
+      for (const v of VOISINS[base.pour] ?? [])
+        idees.push({ c: { ...base, pour: v }, texte: `Profil voisin : ${nomDe('pour', v)}` });
+      const retenues = idees
+        .map((x) => ({ ...x, n: compter(x.c) }))
+        .filter((x) => x.n > n)
+        .slice(0, 3);
+      piste.hidden = n >= PEU_DE_RESULTATS || retenues.length === 0;
+      ul.replaceChildren(
+        ...retenues.map((x) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `${location.pathname}?${new URLSearchParams(x.c).toString()}`;
+          a.textContent = x.texte;
+          const b = document.createElement('b');
+          b.textContent = ` · ${x.n} dispositif${x.n > 1 ? 's' : ''}`;
+          a.append(b);
+          li.append(a);
+          return li;
+        }),
+      );
+    }
+
+    function ouvrirClos(ouvert: boolean) {
+      const b = res?.querySelector<HTMLButtonElement>('.groupe__bascule');
+      const volet = res?.querySelector<HTMLElement>('#g-clos-corps');
+      b?.setAttribute('aria-expanded', String(ouvert));
+      if (volet) volet.dataset.ouvert = String(ouvert);
+    }
+
+    const ecrireAdresse = () => {
+      const q = requete();
+      history.replaceState(history.state, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+    };
+
+    /* ---------- Les clics ---------- */
+    choix.forEach((b) =>
+      b.addEventListener('click', () => {
+        const champ = b.dataset.champ as Champ;
+        const k = CHAMPS.indexOf(champ);
+        etat[champ] = b.dataset.valeur!;
+        /* Changer une réponse efface les suivantes : elles en dépendaient. */
+        CHAMPS.slice(k + 1).forEach((c) => (etat[c] = null));
+        majComptes();
+        if (k < CHAMPS.length - 1) {
+          montrer(k + 1);
+          if (page) {
+            afficherListe();
+            ecrireAdresse();
+          }
+          return;
+        }
+        if (!page) {
+          location.href = `/financement/trouver?${requete()}`;
+          return;
+        }
+        ecrireAdresse();
+        montrer(k, false);
+        racine.classList.add('est-complet');
+        afficherListe();
+        res?.querySelector<HTMLElement>('.resultats__compte')?.scrollIntoView({ block: 'nearest' });
+      }),
+    );
+    pas.forEach((b) =>
+      b.addEventListener('click', () => {
+        racine.classList.remove('est-complet');
+        montrer(Number(b.dataset.aller));
+      }),
+    );
+    racine.querySelector('[data-raz]')?.addEventListener('click', () => {
+      CHAMPS.forEach((c) => (etat[c] = null));
+      racine.classList.remove('est-complet');
+      majComptes();
+      afficherListe();
+      ecrireAdresse();
+      montrer(0);
+    });
+    const copier = racine.querySelector<HTMLButtonElement>('[data-copier]');
+    copier?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copier.textContent = 'Lien copié';
+        setTimeout(() => (copier.textContent = 'Copier le lien'), 2000);
+      } catch {
+        /* Presse-papiers refusé : l'adresse de la page reste le lien. */
+      }
+    });
+    /* Affiner : une puce par groupe ; recliquer la puce choisie l'enlève. */
+    puces.forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = b.dataset.f as CleFiltre;
+        filtres[k] = filtres[k] === b.dataset.v ? null : b.dataset.v!;
+        if (k === 'cloture' && filtres.cloture) avant = null;
+        afficherListe();
+        ecrireAdresse();
+      }),
+    );
+    champAvant?.addEventListener('change', () => {
+      avant = /^\d{4}-\d{2}-\d{2}$/.test(champAvant.value) ? champAvant.value : null;
+      if (avant) filtres.cloture = null;
+      afficherListe();
+      ecrireAdresse();
+    });
+    /* Comparer : trois aides au plus ; la barre du bas mène à la comparaison. */
+    const choisies: string[] = [];
+    const barre = racine.querySelector<HTMLElement>('[data-barre-comparer]');
+    const majComparer = () => {
+      racine.querySelectorAll<HTMLButtonElement>('[data-comparer]').forEach((b) => {
+        const dedans = choisies.includes(b.dataset.comparer!);
+        b.setAttribute('aria-pressed', String(dedans));
+        b.textContent = dedans ? 'Retirer de la comparaison' : 'Comparer';
+        b.disabled = !dedans && choisies.length >= 3;
+      });
+      if (!barre) return;
+      barre.hidden = choisies.length === 0;
+      const n = barre.querySelector<HTMLElement>('[data-comparer-n]');
+      if (n) n.textContent = String(choisies.length);
+      const lien = barre.querySelector<HTMLAnchorElement>('[data-comparer-lien]');
+      if (lien) {
+        lien.href = `/financement/comparer?ids=${choisies.join(',')}`;
+        lien.classList.toggle('est-inactif', choisies.length < 2);
+        lien.setAttribute('aria-disabled', String(choisies.length < 2));
+      }
+    };
+    res?.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-comparer]');
+      if (!b) return;
+      const id = b.dataset.comparer!;
+      const k = choisies.indexOf(id);
+      if (k >= 0) choisies.splice(k, 1);
+      else if (choisies.length < 3) choisies.push(id);
+      majComparer();
+    });
+    barre?.querySelector('[data-comparer-lien]')?.addEventListener('click', (ev) => {
+      if (choisies.length < 2) ev.preventDefault();
+    });
+    barre?.querySelector('[data-comparer-vider]')?.addEventListener('click', () => {
+      choisies.length = 0;
+      majComparer();
+    });
+    racine.querySelector('[data-raz-filtres]')?.addEventListener('click', () => {
+      CLES_FILTRES.forEach((k) => (filtres[k] = null));
+      avant = null;
+      afficherListe();
+      ecrireAdresse();
+    });
+    racine.querySelector<HTMLButtonElement>('.groupe__bascule')?.addEventListener('click', (e) => {
+      ouvrirClos((e.currentTarget as HTMLButtonElement).getAttribute('aria-expanded') !== 'true');
+    });
+
+    /* ---------- L'arrivée : ?pour=…&stade=…&region=… ---------- */
+    if (page) {
+      const p = new URLSearchParams(location.search);
+      const valide = (champ: Champ, v: string | null) =>
+        v !== null && choix.some((b) => b.dataset.champ === champ && b.dataset.valeur === v) ? v : null;
+      for (const c of CHAMPS) {
+        const v = valide(c, p.get(c));
+        if (!v) break;
+        etat[c] = v;
+      }
+      for (const k of CLES_FILTRES) {
+        const v = p.get(k);
+        if (v && puces.some((b) => b.dataset.f === k && b.dataset.v === v)) filtres[k] = v;
+      }
+      const av = p.get('avant');
+      if (av && /^\d{4}-\d{2}-\d{2}$/.test(av) && !filtres.cloture) avant = av;
+    }
+    majComptes();
+    const premiere = CHAMPS.findIndex((c) => !etat[c]);
+    if (premiere === -1) {
+      racine.classList.add('est-complet');
+      montrer(CHAMPS.length - 1, false);
+    } else montrer(premiere, false);
+    afficherListe();
+  });
+</script>
+
+<style>
+  .trouveur {
+    scroll-margin-top: var(--e-20);
+  }
+  .trouveur__cadre {
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-2);
+    padding: var(--e-6) var(--e-6) var(--e-8);
+  }
+  @media (max-width: 40rem) {
+    .trouveur__cadre {
+      padding: var(--e-4) var(--e-4) var(--e-6);
+      box-shadow: var(--dure-1);
+    }
+  }
+  .trouveur__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4) var(--e-8);
+    padding-bottom: var(--e-5);
+    margin-bottom: var(--e-6);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  /* Pleine page : le titre de la page le dit déjà ; le fil des étapes reste. */
+  .trouveur[data-mode='page'] .trouveur__titre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .trouveur__titre {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  /* Le fil des trois étapes : un numéro rond, le nom, et le choix fait. */
+  .trouveur__fil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :global(html:not(.js)) .trouveur__fil {
+    display: none;
+  }
+  .trouveur__pas {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    padding: var(--e-1) var(--e-3) var(--e-1) var(--e-1);
+    border: 1px solid var(--bordure-champ);
+    border-radius: 999px;
+    background: var(--n-0);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+  .trouveur__pas:disabled {
+    cursor: default;
+    color: var(--texte-3);
+    border-style: dashed;
+  }
+  .trouveur__pas:not(:disabled):hover {
+    background: var(--surface-alt);
+  }
+  .trouveur__pas:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .trouveur__pas-num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: var(--trait) solid currentColor;
+    border-radius: 50%;
+    font-family: var(--f-donnee);
+    font-weight: 600;
+  }
+  .trouveur__pas[aria-current='step'] .trouveur__pas-num,
+  .trouveur__pas.est-fait .trouveur__pas-num {
+    background: var(--encre-1);
+    border-color: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .trouveur__pas[aria-current='step'] {
+    border-color: var(--encre-1);
+    box-shadow: inset 0 0 0 1px var(--encre-1);
+  }
+  .trouveur__pas-texte {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .trouveur__pas-nom {
+    font-weight: 700;
+  }
+  .trouveur__pas-choix {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .trouveur__pas-choix:empty {
+    display: none;
+  }
+
+  /* ---------------- Les panneaux ---------------- */
+  .trouveur__panneau {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .trouveur__panneau[hidden] {
+    display: none;
+  }
+  :global(html:not(.js)) .trouveur__panneau {
+    display: none;
+  }
+  /* Choix faits, liste affichée : les panneaux se rangent, le fil les résume. */
+  .trouveur.est-complet .trouveur__panneau {
+    display: none;
+  }
+  .trouveur.est-complet .trouveur__tete {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .trouveur.est-complet .trouveur__cadre {
+    padding-bottom: var(--e-6);
+  }
+  .trouveur__question {
+    float: left;
+    width: 100%;
+    margin: 0 0 var(--e-5);
+    padding: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .trouveur__question:focus {
+    outline: none;
+  }
+  .trouveur__question:focus-visible {
+    outline: 2px solid var(--primaire);
+  }
+  .trouveur__question + * {
+    clear: both;
+  }
+  .trouveur__note {
+    margin: var(--e-4) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  .choix-grille {
+    display: grid;
+    gap: var(--e-3);
+  }
+  /* Six profils : deux lignes de trois, ou une ligne de six sur grand écran
+     (jamais un bouton seul sur sa ligne). */
+  .choix-grille--profils {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: 75rem) {
+    .choix-grille--profils {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .choix-grille--stades {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .choix-grille--regions {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  }
+
+  /* Un choix : un bouton franc, pressé au survol (la forme .presse du site). */
+  .choix {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+    color: var(--texte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe),
+      background-color var(--d-court) var(--courbe);
+  }
+  .choix:hover,
+  .choix:focus-visible {
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .choix:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .choix[aria-pressed='true'] {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .choix,
+    .choix:hover,
+    .choix:focus-visible {
+      transform: none;
+    }
+  }
+  .choix.est-vide {
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--texte-2);
+  }
+  .choix__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+  .choix__aide {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: inherit;
+    opacity: 0.8;
+  }
+  .choix__n {
+    margin-top: auto;
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .choix__n:empty {
+    display: none;
+  }
+  .choix__n::after {
+    content: ' dispositifs';
+    font-weight: 400;
+  }
+
+  /* Profils : le pictogramme en grand. */
+  .choix--profil {
+    min-height: 11rem;
+    padding: var(--e-5) var(--e-4) var(--e-4);
+  }
+  .choix__icone {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: var(--e-2);
+    border: var(--trait) solid currentColor;
+    border-radius: 50%;
+  }
+  @media (max-width: 40rem) {
+    .choix-grille--profils {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .choix--profil {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-items: center;
+      column-gap: var(--e-4);
+      row-gap: 0;
+      min-height: 0;
+      padding: var(--e-3) var(--e-4);
+    }
+    .choix--profil .choix__icone {
+      grid-row: 1 / 3;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0;
+    }
+    .choix--profil .choix__n {
+      margin: 0;
+    }
+  }
+
+  /* Stades : la bande de la couleur du stade, le rang, la plage TRL. */
+  .choix--stade {
+    padding: 0 0 var(--e-4);
+    overflow: hidden;
+  }
+  .choix--stade > :not(.choix__bande) {
+    margin-inline: var(--e-4);
+  }
+  .choix__bande {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-2);
+    padding: var(--e-2) var(--e-4);
+    background: var(--c);
+    color: var(--c-sur);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .choix__rang {
+    font-size: var(--t-sm);
+  }
+  .choix__regle {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 2px;
+    height: 8px;
+  }
+  .choix__regle i {
+    background: var(--encre-lavis);
+  }
+  .choix__regle i.est-dedans {
+    background: var(--c);
+  }
+  .choix--stade[aria-pressed='true'] .choix__regle i:not(.est-dedans) {
+    background: color-mix(in oklab, var(--encre-1-sur) 25%, transparent);
+  }
+  .choix--neutre {
+    border-style: dashed;
+    box-shadow: none;
+  }
+
+  /* Régions : des boutons plus bas, plus nombreux. */
+  .choix--region {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding: var(--e-3) var(--e-4);
+    box-shadow: none;
+    border-width: 1px;
+    border-color: var(--bordure-champ);
+  }
+  .choix--region .choix__nom {
+    font-size: var(--t-base);
+    font-weight: 700;
+  }
+  .choix--region .choix__n {
+    margin: 0;
+    font-size: var(--t-xs);
+    color: inherit;
+  }
+  .choix--region .choix__n::after {
+    content: '';
+  }
+  .choix--region:hover,
+  .choix--region:focus-visible {
+    transform: none;
+    background: var(--surface-alt);
+  }
+  .choix--region[aria-pressed='true'] {
+    background: var(--encre-1);
+  }
+  .choix--france {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--e-4);
+  }
+  .choix--france .choix__nom {
+    font-size: var(--t-xl);
+  }
+  .choix--france .choix__n {
+    margin-left: auto;
+  }
+
+  /* ---------------- Sans JavaScript ---------------- */
+  .trouveur__sansjs {
+    display: none;
+  }
+  :global(html:not(.js)) .trouveur__sansjs {
+    display: block;
+  }
+  .sansjs__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    clear: both;
+  }
+  .sansjs__lien {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 48px;
+    padding: var(--e-2) var(--e-3);
+    border: 1px solid var(--bordure-champ);
+    border-left: 8px solid var(--c, var(--encre-1));
+    border-radius: var(--r-2);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .sansjs__lien:hover {
+    background: var(--surface-alt);
+  }
+  .sansjs__rang {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  /* ---------------- La liste ---------------- */
+  .resultats {
+    margin-top: var(--e-10);
+  }
+  .resultats[hidden] {
+    display: none;
+  }
+  .resultats__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--e-4);
+    padding-bottom: var(--e-3);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .resultats__compte {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 700;
+  }
+  .resultats__compte b {
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .resultats__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  /* Comparer : une puce sous chaque tuile, une barre collée en bas de l'écran. */
+  .resultats :global(.avec-comparer) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .resultats :global(.comparer-puce) {
+    align-self: flex-start;
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--n-400);
+    border-radius: 999px;
+    background: var(--n-0);
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--texte);
+    cursor: pointer;
+  }
+  .resultats :global(.comparer-puce[aria-pressed='true']) {
+    border-color: var(--encre-1);
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .resultats :global(.comparer-puce:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .resultats :global(.comparer-puce:focus-visible) {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .barre-comparer {
+    position: sticky;
+    bottom: var(--e-3);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+    margin-top: var(--e-6);
+    padding: var(--e-3) var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+  }
+  .barre-comparer[hidden] {
+    display: none;
+  }
+  .barre-comparer__texte {
+    margin: 0;
+    flex: 1 1 12rem;
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .barre-comparer :global(.est-inactif) {
+    opacity: 0.5;
+  }
+  .resultats__actions .bouton {
+    min-height: 44px;
+  }
+  /* Affiner : des puces par groupe, une seule active par groupe. */
+  .affiner {
+    display: grid;
+    gap: var(--e-4);
+    margin-top: var(--e-6);
+    padding: var(--e-5);
+    border: 1px solid var(--n-400);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .affiner__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+  }
+  .affiner__groupes {
+    display: grid;
+    gap: var(--e-4);
+  }
+  .affiner__groupe {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .affiner__groupe[hidden],
+  .affiner__puce[hidden] {
+    display: none;
+  }
+  .affiner__groupe legend {
+    margin-bottom: var(--e-2);
+    padding: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .affiner__puces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2);
+  }
+  .affiner__puce {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 40px;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--n-400);
+    border-radius: 999px;
+    background: var(--n-0);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    color: var(--texte);
+    cursor: pointer;
+  }
+  .affiner__puce:hover {
+    border-color: var(--encre);
+  }
+  .affiner__puce:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .affiner__puce[aria-pressed='true'] {
+    border-color: var(--encre-1);
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .affiner__n {
+    font-family: var(--f-donnee);
+    font-weight: 500;
+    color: var(--primaire-texte);
+  }
+  .affiner__puce[aria-pressed='true'] .affiner__n {
+    color: inherit;
+  }
+  .affiner__avant {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+  }
+  .affiner__avant .saisie {
+    min-height: 40px;
+  }
+  .affiner__raz {
+    justify-self: start;
+  }
+  .affiner__raz[hidden] {
+    display: none;
+  }
+  .groupe__note {
+    margin: calc(-1 * var(--e-2)) 0 var(--e-4);
+    max-width: 66ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .groupe {
+    margin-top: var(--e-8);
+  }
+  .groupe[hidden] {
+    display: none;
+  }
+  .groupe__titre {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0 0 var(--e-4);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .groupe__n,
+  .resultats :global(.sous-groupe__titre .groupe__n) {
+    font-family: var(--f-donnee);
+    font-size: var(--t-base);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .groupe__puce {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border: var(--trait) solid var(--encre-1);
+  }
+  .groupe__puce--ouvert {
+    background: var(--encre-1);
+  }
+  .groupe__puce--bientot {
+    background: linear-gradient(90deg, var(--encre-1) 50%, transparent 50%);
+  }
+  .groupe__puce--clos {
+    border-color: var(--encre-3);
+  }
+  .groupe__bascule {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-2) 0;
+    border: 0;
+    border-top: 1px solid var(--filet);
+    background: none;
+    color: var(--texte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .groupe__bascule svg {
+    margin-left: auto;
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .groupe__bascule[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .groupe__bascule:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .groupe--clos .grille-dispo {
+    padding-top: var(--e-2);
+    padding-bottom: var(--e-2);
+  }
+  .grille-dispo,
+  .resultats :global(.sous-groupe .grille-dispo) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-5);
+  }
+  .grille-dispo > :global(li),
+  .resultats :global(.sous-groupe .grille-dispo > li) {
+    min-width: 0;
+  }
+  .resultats :global(.sous-groupe + .sous-groupe) {
+    margin-top: var(--e-6);
+  }
+  .resultats :global(.sous-groupe__titre) {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte);
+  }
+  .piste {
+    margin-top: var(--e-6);
+    padding: var(--e-4) var(--e-5);
+    border: var(--trait) dashed var(--n-400);
+    border-radius: var(--r-brut);
+    font-family: var(--f-texte);
+  }
+  .piste[hidden] {
+    display: none;
+  }
+  .piste__titre {
+    margin: 0 0 var(--e-2);
+  }
+  .piste__liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .piste__liste :global(a) {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--primaire-texte);
+  }
+  .piste__liste :global(b) {
+    margin-left: 0.25em;
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .resultats__vide {
+    margin-top: var(--e-6);
+    padding: var(--e-6);
+    border: var(--trait) dashed var(--n-400);
+    border-radius: var(--r-brut);
+    font-family: var(--f-texte);
+  }
+  .resultats__vide[hidden] {
+    display: none;
+  }
+  .resultats__vide p {
+    margin: 0 0 var(--e-2);
+  }
+  .resultats__vide a {
+    color: var(--primaire-texte);
+  }
+</style>

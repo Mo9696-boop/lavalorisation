@@ -1,0 +1,59 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-incubateur-centralesupelec"
+nom: "21st by CentraleSupélec"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "CentraleSupélec"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Gif-sur-Yvette"
+  - "Paris"
+site_web: "https://21st.centralesupelec.com/"
+page_utile: "https://21st.centralesupelec.com/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+  - "Industrie du futur"
+mission: "Accompagne l'entrepreneuriat deeptech de CentraleSupélec, de la maturation de technologies de laboratoire jusqu'à l'accélération de start-up."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://21st.centralesupelec.com/"
+    titre: "Site officiel — 21st by CentraleSupélec"
+    consulte_le: 2026-10-03
+  - url: "https://www.centralesupelec.fr/21st-centralesupelec-labellise-innovup-incubation-par-la-region-ile-de-france"
+    titre: "CentraleSupélec — 21st labellisé Innov’up Incubation par la Région Île-de-France"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Nom actuel du dispositif d'incubation de CentraleSupélec (anciennement « Incubateur CentraleSupélec » ; les anciennes pages /fr/lincubateur renvoient une erreur 404). Deux implantations selon le site : Gif-sur-Yvette et Station F à Paris. Pas de personnalité juridique propre."
+note_publique: "Deux implantations selon le site : Gif-sur-Yvette et Station F à Paris. Pas de personnalité juridique propre."

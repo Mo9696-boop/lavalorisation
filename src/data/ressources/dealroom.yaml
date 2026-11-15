@@ -1,0 +1,50 @@
+# Ressources — lot E du 2026-10-23.
+id: dealroom
+titre: "Dealroom"
+type: outil
+organisme: "Dealroom.co"
+url: "https://dealroom.co/"
+langue: en
+section: ressources
+resume: "Plateforme de données sur les start-up, leurs fondateurs, leurs levées et leurs investisseurs, avec des vues par secteur et par territoire. Utile pour repérer les fonds actifs dans un secteur avant une levée."
+stades:
+  - incubation
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Start-up"
+  - "Chargé de valorisation"
+  - "Investisseur"
+acces: payant
+langues:
+  - en
+question: "Quelles start-up et quels fonds sont actifs dans mon secteur ?"
+etapes: []
+sans_etapes: compte
+cas_usage:
+  - "Analyser un secteur avant une création"
+  - "Repérer des fonds pour un premier tour"
+  - "Comparer l’écosystème de plusieurs territoires"
+forces:
+  - "Recherche par secteur, territoire, investisseur et opération"
+  - "Vues par territoire pour comparer des écosystèmes"
+limites:
+  - "Payant ; essai gratuit de 3 jours"
+  - "Interface en anglais"
+chiffres: []
+liens:
+  - bpifrance-le-lab
+  - annuaire-entreprises
+organisation: null
+logo: null
+sources:
+  - url: "https://dealroom.co/"
+    document: null
+    titre: "Dealroom — accueil"
+    consulte_le: 2026-10-23
+  - url: "https://dealroom.co/pricing"
+    document: null
+    titre: "Dealroom — tarifs (pas d’offre gratuite, essai de 3 jours)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

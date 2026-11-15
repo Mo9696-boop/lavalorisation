@@ -1,0 +1,65 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-kedge-entrepreneurship"
+nom: "KEDGE Entrepreneurship"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine / Provence-Alpes-Côte d'Azur / Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "KEDGE Business School (association Groupe KEDGE Business School, SIREN 514005123, Talence)"
+rattachement: null
+nature: null
+ville:
+  - "Bordeaux"
+  - "Marseille"
+  - "Paris"
+site_web: "https://entrepreneurship.kedge.edu/"
+page_utile: "https://entrepreneurship.kedge.edu/notre-accompagnement/business-nursery"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Agrifoodtech"
+  - "CircularTech"
+mission: "Incubateur de KEDGE Business School, qui propose pré-incubation (Business Creator), incubation (Business Nursery) et accélération sur ses sites de Bordeaux, Marseille et Paris."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://entrepreneurship.kedge.edu/"
+    titre: "Site officiel — KEDGE Entrepreneurship"
+    consulte_le: 2026-10-03
+  - url: "https://entrepreneurship.kedge.edu/notre-accompagnement/business-nursery"
+    titre: "KEDGE Entrepreneurship — Business Nursery (incubation)"
+    consulte_le: 2026-10-01
+  - url: "https://kedge.edu/mentions-legales"
+    titre: "KEDGE — Mentions légales (siège Domaine de Raba, 680 cours de la Libération, 33405 Talence ; SIREN 514005123)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01 (page ouverte dans un navigateur). Un seul incubateur, « KEDGE Entrepreneurship », présent à Paris, Bordeaux et Marseille ; « Business Nursery » est le nom de son programme d'incubation. Les anciennes fiches incubateur-kedge-business-nursery-bordeaux et incubateur-kedge-entrepreneurship-marseille sont fusionnées ici le 2026-10-01. Programme de l'école : pas de SIREN propre, porteur indiqué."
+note_publique: "Un seul incubateur, présent à Paris, Bordeaux et Marseille ; « Business Nursery » est le nom de son programme d’incubation."

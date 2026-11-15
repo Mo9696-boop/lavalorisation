@@ -1,0 +1,2126 @@
+[
+  {
+    "id": "accelerateur-50-partners-sante",
+    "nom": "50 Partners Santé",
+    "type_actuel": "accelerateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-50-partners",
+    "raison": "Programme santé de 50 Partners, source unique sans site officiel : à fusionner dans la fiche 50 Partners.",
+    "type_applique": null
+  },
+  {
+    "id": "accelerateur-future4care",
+    "nom": "Future4Care",
+    "type_actuel": "accelerateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Accélérateur e-santé porté par des groupes privés : déjà au bon type.",
+    "type_applique": null
+  },
+  {
+    "id": "accelerateur-h7",
+    "nom": "H7",
+    "type_actuel": "accelerateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Hub lyonnais d'accélération : déjà au bon type.",
+    "type_applique": null
+  },
+  {
+    "id": "accelerateur-matrice",
+    "nom": "Matrice",
+    "type_actuel": "accelerateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-matris-matrice",
+    "raison": "Même structure que « Matris / Matrice » (fiche avec site officiel).",
+    "type_applique": null
+  },
+  {
+    "id": "accelerateur-station-f-health",
+    "nom": "Station F (Health)",
+    "type_actuel": "accelerateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-station-f",
+    "raison": "Programmes santé de Station F, pas une organisation distincte : à fusionner dans Station F.",
+    "type_applique": null
+  },
+  {
+    "id": "accelerateur-wilco",
+    "nom": "Wilco",
+    "type_actuel": "accelerateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Accélérateur (site officiel vérifié) : déjà au bon type.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-104factory",
+    "nom": "104factory",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé des industries culturelles et créatives.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-50-partners",
+    "nom": "50 Partners",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme d'accompagnement sélectif adossé à un fonds privé.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-7-technopoles-bretagne",
+    "nom": "7 Technopoles Bretagne",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Réseau régional des technopoles bretonnes.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-adecal-technopole",
+    "nom": "ADECAL-Technopole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole de Nouvelle-Calédonie.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-adim-agence-de-developpement-et-d-innovation-de-mayotte",
+    "nom": "ADIM / Agence de développement et d’innovation de Mayotte",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Agence régionale de développement (cas comparable à Grand Est Développement) : à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-aerospace-valley-ecosystem",
+    "nom": "Aerospace Valley ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Aerospace Valley, pôle de compétitivité, sans autre fiche : à recréer en pôle.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-agoranov",
+    "nom": "Agoranov",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-agri-sud-ouest-innovation-ecosystem",
+    "nom": "Agri Sud-Ouest Innovation ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Agri Sud-Ouest Innovation, pôle de compétitivité, sans autre fiche : à recréer en pôle.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-agrifoodtech-marseille-kedge-inter-made",
+    "nom": "AgriFoodTech Marseille – KEDGE / Inter-Made",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Programme d'une école de commerce (KEDGE) et d'un incubateur ESS (Inter-Made).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-agropole",
+    "nom": "Agropole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole agroalimentaire d'Agen.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-airbus-bizlab-startup-ecosystem-france",
+    "nom": "Airbus BizLab / startup ecosystem France",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Airbus BizLab, accélérateur corporate, sans autre fiche : à recréer en accélérateur.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-alter-incub",
+    "nom": "Alter’Incub",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau d'incubateurs de l'économie sociale et solidaire.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-alter-incub-grand-est",
+    "nom": "Alter’Incub Grand Est",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS (réseau Alter'Incub).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-alter-incub-occitanie",
+    "nom": "Alter’Incub Occitanie",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS (réseau Alter'Incub).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-angers-technopole",
+    "nom": "Angers Technopole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-antler-france",
+    "nom": "Antler France",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme sélectif privé de pré-amorçage.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-antropia-essec",
+    "nom": "Antropia ESSEC",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur social d'une école de commerce (ESSEC).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-atis",
+    "nom": "ATIS",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-atlanpole",
+    "nom": "Atlanpole",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Technopole ET incubateur de la recherche publique (thème 1 de la cartographie) : gardé ici, à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-atlanpole-biotherapies-ecosystem",
+    "nom": "Atlanpole Biotherapies ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Atlanpole Biotherapies, pôle de compétitivité santé, sans autre fiche : à recréer en pôle (voir recouvrement Santé).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-avise-reseau-national-des-incubateurs-ess",
+    "nom": "Avise – Réseau national des incubateurs ESS",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau national des incubateurs ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-b3-village-by-ca-vierzon",
+    "nom": "B3 Village by CA Vierzon",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-belle-de-mai",
+    "nom": "Belle de Mai",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre (Marseille).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-bge",
+    "nom": "BGE",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau associatif généraliste d'appui à la création.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-bic-montpellier",
+    "nom": "BIC Montpellier",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "BIC / CEEI.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-bio-incubateur-eurasante",
+    "nom": "Bio-Incubateur Eurasanté",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-eurasante",
+    "raison": "Même structure qu'Eurasanté (même site) : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-bioincubateur-ceei-biomedical",
+    "nom": "BioIncubateur / CEEI BioMedical",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-bic-montpellier",
+    "raison": "Incubateur biomédical du BIC de Montpellier (même site) : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-biopole-clermont-limagne",
+    "nom": "Biopôle Clermont-Limagne",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Parc technologique santé qui héberge l'incubateur BUSI.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-bivwak-by-bnp-paribas",
+    "nom": "Bivwak! by BNP Paribas",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme corporate (BNP Paribas).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-blanchemaille-by-euratechnologies",
+    "nom": "Blanchemaille by EuraTechnologies",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Site de EuraTechnologies dédié au commerce ; fusion avec EuraTechnologies possible.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-boost10x",
+    "nom": "Boost10x",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Programme mal identifié (cartographie seule) : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-bouygues-construction-innovation",
+    "nom": "Bouygues Construction Innovation",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme corporate.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-bouygues-telecom-initiatives",
+    "nom": "Bouygues Telecom Initiatives",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme corporate.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-bsb-entrepreneurial-garden",
+    "nom": "BSB Entrepreneurial Garden",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce (BSB).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-busi-biopole-clermont-limagne",
+    "nom": "BUSI / Biopôle Clermont-Limagne",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre d'Auvergne.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-capenergies-ecosystem",
+    "nom": "Capenergies ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Capenergies, pôle de compétitivité, sans autre fiche : à recréer en pôle.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-cara-mobility-ecosystem",
+    "nom": "CARA – mobility ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : CARA, pôle de compétitivité, sans autre fiche : à recréer en pôle.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-carburateur",
+    "nom": "Carburateur",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial généraliste (Marseille).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-castres-mazamet-technopole",
+    "nom": "Castres-Mazamet Technopole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-ceei-nice-cote-d-azur",
+    "nom": "CEEI Nice Côte d’Azur",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "CEEI.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-cetim-startup-industrial-ecosystem",
+    "nom": "CETIM – startup / industrial ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": "cti-cetim",
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : le CETIM, déjà fiche cti-cetim.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-climate-house-paris-et-co-urban-lab",
+    "nom": "Climate House / Paris&Co Urban Lab",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-paris-et-co",
+    "raison": "Programmes de Paris&Co : à fusionner (à confirmer).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-clu-ster-jura",
+    "nom": "Clu’ster Jura",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS (coopérative).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-cnam-incubateur",
+    "nom": "Cnam Incubateur",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé au Cnam, établissement public.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-creatis",
+    "nom": "Créatis",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur des industries culturelles.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-creativ-labz-universite-de-reims-champagne-ardenne",
+    "nom": "Creativ’Labz – Université de Reims Champagne-Ardenne",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à l'Université de Reims.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-creinnov-universite-de-lille",
+    "nom": "CréInnov – Université de Lille",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à l'Université de Lille.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-da-vinci-labs",
+    "nom": "Da Vinci Labs",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur deeptech d'Orléans, adossement inconnu : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-dauphine-psl-entrepreneurial-center",
+    "nom": "Dauphine PSL – Entrepreneurial Center",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-incubateur-paris-dauphine-d-incubator",
+    "raison": "Même dispositif que l'incubateur Paris Dauphine (même site) : à confirmer puis fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-deca-bfc",
+    "nom": "DECA-BFC",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre de Bourgogne-Franche-Comté.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-defstart",
+    "nom": "DEFSTART",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial défense (agglomération de Bourges).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-dev-up-centre-val-de-loire",
+    "nom": "Dev’Up Centre-Val de Loire",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Agence régionale de développement (cas comparable à Grand Est Développement) : à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-diagora-incub",
+    "nom": "Diagora Incub",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial généraliste (Labège).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-digital-league-ecosystem",
+    "nom": "Digital League ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Digital League, cluster numérique, sans autre fiche ; ni technopole ni pôle.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-edf-pulse-ecosystem",
+    "nom": "EDF Pulse ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : EDF Pulse, programme corporate, sans autre fiche : à recréer en accélérateur si voulu.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-emergys",
+    "nom": "Emergys",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre de Bretagne.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-engie-new-ventures-ecosystem",
+    "nom": "Engie New Ventures ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Engie New Ventures, fonds d'entreprise (investisseur), sans autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-ensta-paris-incubateur",
+    "nom": "ENSTA Paris – Incubateur",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-enstartups-ensta-bretagne",
+    "nom": "ENSTARTUPS – ENSTA Bretagne",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-entrepreneur-first-paris",
+    "nom": "Entrepreneur First Paris",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme sélectif privé.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-escp-business-school-incubator",
+    "nom": "ESCP Business School – Incubator",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-euralimentaire",
+    "nom": "Euralimentaire",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pôle d'excellence métropolitain (Lille), hors recherche publique.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-euramaterials",
+    "nom": "EuraMaterials",
+    "type_actuel": "incubateur",
+    "cible": "pole-competitivite",
+    "cible_id_fusion": null,
+    "raison": "Pôle de compétitivité matériaux (Hauts-de-France).",
+    "type_applique": "pole-competitivite"
+  },
+  {
+    "id": "incubateur-eurasante",
+    "nom": "Eurasanté",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Agence santé qui porte un bio-incubateur classé thème 1 par la cartographie : à trancher (voir recouvrement Santé).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-euratechnologies",
+    "nom": "EuraTechnologies",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pôle d'excellence numérique, hors recherche publique.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-eurecom-entrepreneurship",
+    "nom": "EURECOM – Entrepreneurship",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs (EURECOM).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-eurekatech",
+    "nom": "Eurekatech",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Adossement inconnu : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-eurodev-center",
+    "nom": "Eurodev Center",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pépinière territoriale (Longwy).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-food-inov-clermont-ecosystem",
+    "nom": "Food’Inov / Clermont ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": "incubateur-biopole-clermont-limagne",
+    "raison": "Pseudo-fiche « ecosystem » sur le site du Biopôle Clermont-Limagne : organisation réelle à confirmer.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-founders-future",
+    "nom": "Founders Future",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Startup studio privé.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-french-tech-antilles-ecosystem",
+    "nom": "French Tech Antilles ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Réalité : une communauté French Tech, pas un incubateur ; aucune autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-french-tech-guyane-ecosystem",
+    "nom": "French Tech Guyane ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Réalité : une communauté French Tech, pas un incubateur ; aucune autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-french-tech-polynesie-ecosystem",
+    "nom": "French Tech Polynésie ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Réalité : une communauté French Tech, pas un incubateur ; aucune autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-french-tech-rennes-saint-malo-ecosystem-le-poool",
+    "nom": "French Tech Rennes Saint-Malo ecosystem / Le Poool",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Le Poool (association French Tech), sans autre fiche : à recréer sous son nom.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-french-tech-tremplin-incubation",
+    "nom": "French Tech Tremplin Incubation",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Programme de la Mission French Tech, pas une organisation.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-georgia-agro-innovation",
+    "nom": "Georgia Agro-Innovation",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial agro (Bourges).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-grand-lyon-lyon-metropole-entrepreneurship-ecosystem",
+    "nom": "Grand Lyon / Lyon Métropole entrepreneurship ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». La Métropole n'est pas un incubateur ; aucune organisation réelle derrière.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-grand-nancy-innovation",
+    "nom": "Grand Nancy Innovation",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pépinière territoriale de la métropole.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-greentech-innovation-ecosystem",
+    "nom": "Greentech Innovation – ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Programme du ministère de la Transition écologique, pas une organisation.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-grenoble-alpes-innovation-giant",
+    "nom": "Grenoble Alpes Innovation / GIANT",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Campus d'innovation GIANT (partenariat d'établissements) : type à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-grenoble-angels-giant-entrepreneurship-ecosystem",
+    "nom": "Grenoble Angels / GIANT entrepreneurship ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Grenoble Angels, réseau de business angels (investisseur), sans autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-grenoble-ecole-management-incubator",
+    "nom": "Grenoble Ecole Management incubator",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-hall-24",
+    "nom": "Hall 24",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé (Rouen).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-helioparc",
+    "nom": "Hélioparc",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole de Pau.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-hemera",
+    "nom": "Héméra",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé (Bordeaux).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-i-phd-deeptech-ecosystem",
+    "nom": "i-PhD / Deeptech ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": "organisme-bpifrance",
+    "raison": "Pseudo-fiche « ecosystem ». i-PhD est un concours de Bpifrance, déjà fiche organisme-bpifrance.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-ilo21",
+    "nom": "Ilô21",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pépinière territoriale (Saint-Lô).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-impulse",
+    "nom": "Impulse",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre d'Aix-Marseille (distinct du PUI IMPULSE, pui-impulse : homonymie à signaler).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-imt-atlantique-incubateur",
+    "nom": "IMT Atlantique – Incubateur",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-inco",
+    "nom": "INCO",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS / impact.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-incuballiance",
+    "nom": "IncubAlliance",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre (Paris-Saclay).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-incubateur-arts-et-metiers",
+    "nom": "Incubateur Arts et Métiers",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-incubateur-au-feminin",
+    "nom": "Incubateur au Féminin",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé dédié aux femmes.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-incubateur-belle-de-mai-1024-deeptech",
+    "nom": "Incubateur Belle de Mai – 1024 Deeptech",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-belle-de-mai",
+    "raison": "Programme de l'incubateur Belle de Mai (même site) : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-incubateur-brest-business-school",
+    "nom": "Incubateur Brest Business School",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-incubateur-centralesupelec",
+    "nom": "Incubateur CentraleSupélec",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-incubateur-essec-ventures",
+    "nom": "Incubateur ESSEC Ventures",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-incubateur-hec-paris",
+    "nom": "Incubateur HEC Paris",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-incubateur-inside-em-normandie",
+    "nom": "Incubateur Inside – EM Normandie",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-incubateur-lorrain",
+    "nom": "Incubateur Lorrain",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre de Lorraine.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-incubateur-paris-dauphine-d-incubator",
+    "nom": "Incubateur Paris Dauphine – D-Incubator",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une université (Paris Dauphine-PSL).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-incubateur-universite-lyon-1-pole-entrepreneuriat",
+    "nom": "Incubateur Université Lyon 1 / Pôle Entrepreneuriat",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à l'Université Lyon 1.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-initium-universite-de-montpellier",
+    "nom": "INITIUM – Université de Montpellier",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à l'Université de Montpellier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-inizia",
+    "nom": "Inizia",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre de Corse.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-innovact",
+    "nom": "Innovact",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Adossement inconnu (Reims) : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-institut-de-la-vision-incubator",
+    "nom": "Institut de la Vision – incubator",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à un institut de recherche public (voir recouvrement Santé).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-institut-du-cerveau-incubation-ecosystem",
+    "nom": "Institut du Cerveau – incubation ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": "service-valorisation-institut-du-cerveau",
+    "raison": "Pseudo-fiche « ecosystem ». L'Institut du Cerveau a déjà ses fiches ; son incubateur réel (iPEPS) pourrait avoir la sienne.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-inter-made",
+    "nom": "Inter-Made",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-iot-valley",
+    "nom": "IoT Valley",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé numérique (Labège).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-iterra",
+    "nom": "iTerra",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial agri (hors recherche publique).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-katapult",
+    "nom": "Katapult",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS (Normandie).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-kedge-business-nursery-bordeaux",
+    "nom": "KEDGE Business Nursery Bordeaux",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-kedge-entrepreneurship",
+    "raison": "Incubateur KEDGE de Bordeaux, a priori le même que « KEDGE Entrepreneurship » (Nouvelle-Aquitaine) : à confirmer.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-kedge-entrepreneurship",
+    "nom": "KEDGE Entrepreneurship",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-kedge-entrepreneurship-marseille",
+    "nom": "KEDGE Entrepreneurship Marseille",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-kpsul",
+    "nom": "Kpsul",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Adossement inconnu (Normandie) : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-l-escalator",
+    "nom": "L’Escalator",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-cantine-nantes",
+    "nom": "La Cantine Nantes",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Lieu et incubateur numérique associatif.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-cavalerie-pole-capital",
+    "nom": "La Cavalerie – Pôle Capital",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé (Strasbourg).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-coque",
+    "nom": "La Coque",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur numérique (Marseille).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-fabrique-rennes",
+    "nom": "La Fabrique – Rennes",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur numérique généraliste.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-nurserie-numerique",
+    "nom": "La Nurserie Numérique",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur numérique généraliste.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-plaine-images",
+    "nom": "La Plaine Images",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pôle d'excellence industries créatives.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-poste-start-inpost-ecosystem",
+    "nom": "La Poste / Start inPost ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : Start'inPost, programme corporate de La Poste, sans autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-la-ruche",
+    "nom": "La Ruche",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau d'incubateurs ESS / impact.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-ruche-bordeaux",
+    "nom": "La Ruche Bordeaux",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS (réseau La Ruche).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-la-ruche-women-impact-programs",
+    "nom": "La Ruche – Women / impact programs",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-la-ruche",
+    "raison": "Programmes de La Ruche, pas une organisation : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-la-turbine",
+    "nom": "La Turbine",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-laval-mayenne-technopole",
+    "nom": "Laval Mayenne Technopole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-le-catalyseur",
+    "nom": "Le Catalyseur",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur innovation sociale / numérique.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-le-liberte-living-lab",
+    "nom": "Le Liberté Living-Lab",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Lieu d'innovation sociale.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-le-village-by-ca",
+    "nom": "Le Village by CA",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-le-village-by-ca-besancon",
+    "nom": "Le Village by CA Besançon",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-le-village-by-ca-champagne-bourgogne",
+    "nom": "Le Village by CA Champagne Bourgogne",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-le-village-by-ca-martinique",
+    "nom": "Le Village by CA Martinique",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-le-village-by-ca-paris",
+    "nom": "Le Village by CA Paris",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-le-village-by-ca-reunion",
+    "nom": "Le Village by CA Réunion",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-les-canaux",
+    "nom": "Les Canaux",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-les-ecossolies",
+    "nom": "Les Ecossolies",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-les-premieres",
+    "nom": "Les Premières",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau d'incubateurs dédiés aux femmes.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-les-premieres-guadeloupe",
+    "nom": "Les Premières Guadeloupe",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau Les Premières.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-les-premieres-guyane",
+    "nom": "Les Premières Guyane",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau Les Premières.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-les-premieres-normandie",
+    "nom": "Les Premières Normandie",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau Les Premières.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-les-premieres-occitanie",
+    "nom": "Les Premières Occitanie",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau Les Premières.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-linksium-health",
+    "nom": "Linksium – Health",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "satt-linksium",
+    "raison": "Programme santé de la SATT Linksium (même site) : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-live-for-good",
+    "nom": "Live for Good",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-lorient-technopole",
+    "nom": "Lorient Technopole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-lyon-startup-lyon-start-up",
+    "nom": "Lyon Startup / Lyon Start Up",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme d'accompagnement ; porteurs à vérifier (lien possible avec l'Université de Lyon).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-lyon-urban-data",
+    "nom": "Lyon Urban Data",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Living lab urbain (TUBA).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-m3-technopole-bordeaux-montesquieu",
+    "nom": "M3 Technopole Bordeaux Montesquieu",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-makesense",
+    "nom": "makesense",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS / impact.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-mame",
+    "nom": "MAME",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Lieu d'innovation territorial (Tours).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-marseille-innovation",
+    "nom": "Marseille Innovation",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "CEEI.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-matris-matrice",
+    "nom": "Matris / Matrice",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Studio d'innovation privé.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-mines-paris-psl",
+    "nom": "Mines Paris – PSL",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-mines-saint-etienne-team",
+    "nom": "Mines Saint-Étienne – TEAM",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-n7-enseeiht-toulouse-inp",
+    "nom": "N7 – ENSEEIHT / Toulouse INP",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-nantes-tech-atlanpole",
+    "nom": "Nantes Tech / Atlanpole",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": "incubateur-atlanpole",
+    "raison": "Communauté French Tech accolée à Atlanpole, déjà fiche incubateur-atlanpole.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-neoma-bs-incubateurs",
+    "nom": "NEOMA BS Incubateurs",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-neoma-business-school-startup-lab-reims",
+    "nom": "NEOMA Business School Startup Lab Reims",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-nfactory-invest",
+    "nom": "NFactory Invest",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé (Rouen).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-nokia-bell-labs-france-startup-ecosystem",
+    "nom": "Nokia Bell Labs France – startup ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Laboratoire d'entreprise, pas un incubateur ; aucune autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-normandie-incubation",
+    "nom": "Normandie Incubation",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre de Normandie.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-nubbo",
+    "nom": "Nubbo",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre (Occitanie Ouest).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-nwx",
+    "nom": "NWX",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau et incubateur numérique normand.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-orange-fab-france",
+    "nom": "Orange Fab France",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme corporate (Orange).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-orleans-val-de-loire-technopole",
+    "nom": "Orléans Val de Loire Technopole",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-paca-est",
+    "nom": "Incubateur Provence Côte d’Azur",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre (Provence Côte d'Azur).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-paris-biotech-sante",
+    "nom": "Paris Biotech Santé",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre santé (voir recouvrement Santé).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-paris-et-co",
+    "nom": "Paris&Co",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Agence d'innovation et incubateur généraliste.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-paris-saclay-innovation-ecosystem",
+    "nom": "Paris-Saclay Innovation ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Aucune organisation unique derrière (territoire) ; la SATT Paris-Saclay a déjà sa fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-paristech-entrepreneurs",
+    "nom": "ParisTech Entrepreneurs",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-telecom-paris-entrepreneurs",
+    "raison": "Ancien nom de l'incubateur de Télécom Paris : à confirmer puis fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-pc-up",
+    "nom": "PC’UP",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique (ESPCI).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-pepiniere-27",
+    "nom": "Pépinière 27",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pépinière privée.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-pepite-france",
+    "nom": "Pépite France",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Réseau national des PEPITE, pas un incubateur : à reclasser en « organisme » (Réseaux et portails) plutôt qu'à supprimer.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-premice",
+    "nom": "Prémice",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-deca-bfc",
+    "raison": "Ancien incubateur de Bourgogne, fondu dans DECA-BFC : à confirmer puis fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-psl-lab",
+    "nom": "PSL Lab",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une université (PSL).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-pulsalys-life-sciences",
+    "nom": "PULSALYS – Life Sciences",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "satt-pulsalys",
+    "raison": "Programme sciences de la vie de la SATT Pulsalys (même site) : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-pulse",
+    "nom": "PULSE",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau d'incubateurs ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-pulse-montreuil",
+    "nom": "PULSE Montreuil",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS (réseau PULSE).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-quest-for-change",
+    "nom": "Quest for Change",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Présenté comme incubateur de la recherche publique (Champagne-Ardenne) : à confirmer.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-ratp-capital-innovation-ecosystem",
+    "nom": "RATP Capital Innovation ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : RATP Capital Innovation, fonds d'entreprise (investisseur), sans autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-reseau-entreprendre",
+    "nom": "Réseau Entreprendre",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Réseau associatif généraliste d'appui à la création.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-rimbaud-tech",
+    "nom": "Rimbaud’Tech",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial des Ardennes, adossement inconnu : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-ronalpia",
+    "nom": "Ronalpia",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-scal-e-nov",
+    "nom": "Scal’E-Nov",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Nature et adossement inconnus : à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-schneider-electric-innovation-ecosystem",
+    "nom": "Schneider Electric Innovation ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Direction innovation d'un groupe, pas un incubateur ; aucune autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-schoolab",
+    "nom": "Schoolab",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Studio d'innovation privé.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-sciences-po-entrepreneurs",
+    "nom": "Sciences Po Entrepreneurs",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Grand établissement ni université au sens strict ni école d'ingénieurs : à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-semia",
+    "nom": "SEMIA",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Incubateur public loi Allègre d'Alsace.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-sensecube",
+    "nom": "SenseCube",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur impact (lié à makesense).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-shadok",
+    "nom": "Shadok",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Lieu culturel et numérique (Strasbourg).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-singa",
+    "nom": "SINGA",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur ESS pour entrepreneurs issus de la migration.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-singa-france",
+    "nom": "SINGA France",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-singa",
+    "raison": "Même organisation que SINGA (même site) : à fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-skema-ventures",
+    "nom": "SKEMA Ventures",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur d'école de commerce.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-sncf-574-invest-innovation-ecosystem",
+    "nom": "SNCF 574 Invest / innovation ecosystem",
+    "type_actuel": "incubateur",
+    "cible": "supprimer",
+    "cible_id_fusion": null,
+    "raison": "Pseudo-fiche « ecosystem ». Organisation réelle : 574 Invest, fonds d'entreprise (investisseur), sans autre fiche.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-sport-dans-la-ville-entrepreneurship",
+    "nom": "Sport dans la Ville – entrepreneurship",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Programme associatif d'insertion par l'entrepreneuriat.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-station-f",
+    "nom": "Station F",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Campus privé de start-up ; ses programmes relèvent des accélérateurs.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-station-f-founders-program",
+    "nom": "Station F – Founders Program",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme de Station F.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-team-mines-saint-etienne-gardanne",
+    "nom": "TEAM – Mines Saint-Étienne Gardanne",
+    "type_actuel": "incubateur",
+    "cible": "doublon",
+    "cible_id_fusion": "incubateur-mines-saint-etienne-team",
+    "raison": "Même incubateur TEAM, site de Gardanne : à confirmer puis fusionner.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-technopole-brest-iroise",
+    "nom": "Technopole Brest-Iroise",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-technopole-de-l-aube",
+    "nom": "Technopole de l’Aube",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-technopole-de-l-environnement-arbois-mediterranee",
+    "nom": "Technopole de l’Environnement Arbois-Méditerranée",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-technopole-de-la-reunion",
+    "nom": "Technopole de La Réunion",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Technopole ET incubateur de la recherche publique (thème 1 de la cartographie) : à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-technopole-grand-poitiers",
+    "nom": "Technopole Grand Poitiers",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Technopole classée thème 1 (recherche publique) par la cartographie : à trancher.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-technopole-quimper-cornouaille",
+    "nom": "Technopole Quimper Cornouaille",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-technowest",
+    "nom": "Technowest",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole.",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-telecom-paris-entrepreneurs",
+    "nom": "Télécom Paris Entrepreneurs",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-telecom-paris-imt-starter",
+    "nom": "Télécom Paris – IMT Starter",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à l'IMT ; IMT Starter relève plutôt de Télécom SudParis que de Télécom Paris : nom à vérifier.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-the-family",
+    "nom": "The Family",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme privé d'accompagnement de start-up.",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-the-place-by-cci-18",
+    "nom": "The Place by CCI 18",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur consulaire (CCI).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-the-place-by-cci-36",
+    "nom": "The Place by CCI 36",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur consulaire (CCI).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-thi-pi",
+    "nom": "Thi’Pi",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Lieu d'innovation territorial (Thionville).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-ticket-for-change",
+    "nom": "Ticket for Change",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Programme ESS / impact.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-transalley",
+    "nom": "Transalley",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole mobilité (Valenciennes).",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-tvt-innovation",
+    "nom": "TVT Innovation",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole (Toulon).",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-unitec",
+    "nom": "UNITEC",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole (Bordeaux).",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-universite-incubateur-sorbonne-paris-cite",
+    "nom": "Université incubateur Sorbonne Paris Cité",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une université.",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-via-innova",
+    "nom": "Via Innova",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Pépinière territoriale (Lunel).",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-village-by-ca-atlantique",
+    "nom": "Village by CA Atlantique",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-village-by-ca-chateauroux",
+    "nom": "Village by CA Châteauroux",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Village by CA (programme corporate).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-vinci-leonard",
+    "nom": "Vinci Leonard",
+    "type_actuel": "incubateur",
+    "cible": "accelerateur",
+    "cible_id_fusion": null,
+    "raison": "Programme corporate (Vinci).",
+    "type_applique": "accelerateur"
+  },
+  {
+    "id": "incubateur-vipe-vannes",
+    "nom": "VIPE Vannes",
+    "type_actuel": "incubateur",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Technopole (Vannes).",
+    "type_applique": "technopole"
+  },
+  {
+    "id": "incubateur-vivalley",
+    "nom": "Vivalley",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur territorial sport-santé, hors recherche publique.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-wacano",
+    "nom": "WACANO",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur privé.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-willa",
+    "nom": "Willa",
+    "type_actuel": "incubateur",
+    "cible": "autre-incubateur",
+    "cible_id_fusion": null,
+    "raison": "Incubateur dédié aux femmes.",
+    "type_applique": "incubateur-autre"
+  },
+  {
+    "id": "incubateur-x-up",
+    "nom": "X-UP",
+    "type_actuel": "incubateur",
+    "cible": "recherche-publique",
+    "cible_id_fusion": null,
+    "raison": "Adossé à une école d'ingénieurs publique (Polytechnique).",
+    "type_applique": null
+  },
+  {
+    "id": "incubateur-grand-e-nov",
+    "nom": "Grand Est Développement",
+    "type_actuel": "technopole",
+    "cible": "technopole",
+    "cible_id_fusion": null,
+    "raison": "Agence régionale de développement, gardée en technopole et signalée à part.",
+    "type_applique": null
+  },
+  {
+    "id": "technopole-axelera",
+    "nom": "Axelera",
+    "type_actuel": "technopole",
+    "cible": "pole-competitivite",
+    "cible_id_fusion": null,
+    "raison": "Pôle de compétitivité (chimie-environnement).",
+    "type_applique": "pole-competitivite"
+  },
+  {
+    "id": "technopole-lyonbiopole",
+    "nom": "Lyonbiopôle",
+    "type_actuel": "technopole",
+    "cible": "pole-competitivite",
+    "cible_id_fusion": null,
+    "raison": "Pôle de compétitivité santé (voir recouvrement Santé).",
+    "type_applique": "pole-competitivite"
+  },
+  {
+    "id": "technopole-systematic-paris-region",
+    "nom": "Systematic Paris-Region",
+    "type_actuel": "technopole",
+    "cible": "pole-competitivite",
+    "cible_id_fusion": null,
+    "raison": "Pôle de compétitivité numérique.",
+    "type_applique": "pole-competitivite"
+  }
+]

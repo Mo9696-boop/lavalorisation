@@ -1,0 +1,58 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales.
+id: cabinet-conseil-deloitte
+nom: "Deloitte"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.deloitte.com/fr/fr/Industries/life-sciences-health-care/about.html"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Pharma"
+  - "biotech"
+  - "santé"
+  - "transformation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Conseil / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 35"
+    consulte_le: 2026-09-14
+  - url: https://www.deloitte.com/fr/fr/Industries/life-sciences-health-care/about.html
+    titre: "Site officiel — Deloitte"
+    consulte_le: 2026-10-03
+  - url: https://www.deloitte.com/fr/fr/legal/legal.html
+    titre: "Mentions légales du site — Deloitte"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."
+note_publique: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."

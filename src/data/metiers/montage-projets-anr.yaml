@@ -1,0 +1,93 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/montage-projets-anr).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "montage-projets-anr"
+metier: "Chargé·e de montage de projets collaboratifs ANR"
+appellations:
+  - "Ingénieur·e projets ANR"                           # source: [CURIE] p. 11
+  - "Accompagnateur·rice montage AAP"                   # source: [CURIE] p. 11
+  - "Chef·fe de projet appels à projets nationaux"      # source: [CURIE] p. 11
+  - "Chargé·e de soutien aux projets compétitifs"       # source: [CURIE] p. 11
+  - "Chargé·e de projets ANR"                           # source: [CURIE] p. 11
+  - "Coordinateur·trice de projets de recherche"        # source: [CURIE] p. 11
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de montage de projets collaboratifs ANR"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B44"
+    intitule: "Chargé-e d’appui au projet de recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B44"
+  - organisme: "APEC"
+    code: null
+    intitule: "Consultant en management de l’innovation F/H (autre intitulé : « Consultant montage projets RDI »)"
+    url: "https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/consultant-en-management-de-linnovation.html"
+missions:
+  - "Assurer une veille sur les appels à projets et en informer les personnels de recherche."                   # source: [CURIE] p. 11
+  - "Aider à rédiger la partie non scientifique des dossiers : budget, plan de gestion, impacts, stratégie de valorisation."  # source: [CURIE] p. 11
+  - "Vérifier la conformité du projet avec les attendus de l’ANR et les exigences institutionnelles."          # source: [CURIE] p. 11
+  - "Coordonner les partenaires du consortium et évaluer les besoins de chacun."                               # source: [CURIE] p. 11
+  - "Préparer et négocier les conventions de subvention avec les financeurs, avec les services juridiques."   # source: [CURIE] p. 11
+  - "Gérer les aspects financiers des projets."                                                                # source: [CURIE] p. 11
+competences:
+  - "Bonne connaissance des appels à projets ANR et de leurs spécificités."      # source: [CURIE] p. 11
+  - "Connaissance des règles de financement de la recherche publique."           # source: [CURIE] p. 11
+  - "Maîtrise des outils de gestion financière et budgétaire."                   # source: [CURIE] p. 11
+  - "Compétences en gestion de projet."                                          # source: [CURIE] p. 11
+  - "Analyser des offres en approche coût complet ; élaborer et suivre un budget."  # source: [REFERENS] J2B44
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines : économie, finance, comptabilité, droit (emploi-type J2B44)."   # source: [REFERENS] J2B44
+formations_exemples: []
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche"   # source: [REFERENS] J2B44 ; [CURIE] p. 11 (« exigences institutionnelles »)
+  - "Cabinet de conseil en innovation (montage de projets RDI)"   # source: https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/consultant-en-management-de-linnovation.html
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B44"
+    titre: "REFERENS III – J2B44 Chargé-e d’appui au projet de recherche"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/consultant-en-management-de-linnovation.html"
+    titre: "APEC – Consultant en management de l’innovation F/H"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel C.U.R.I.E. REFERENS J2B44 (ancien
+  intitulé « Chargé des contrats de recherche ») cite le conseil au montage des dossiers et
+  les sessions d’information des financeurs « (Europe, ANR…) », mais centre la mission sur
+  le suivi et la justification des contrats après sélection. La fiche APEC concerne le
+  conseil privé aux entreprises ; elle n’est citée que pour l’appellation « Consultant
+  montage projets RDI ». Aucune fiche ROME ou ONISEP. Aucune formation diplômante trouvée
+  qui mène explicitement à ce métier. Aucune enquête de rémunération publiée.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 11), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de montage de projets européens"   # source: [CURIE] p. 11
+    metier: "montage-projets-europeens"
+  - libelle: "Chargé·e de sensibilisation à la valorisation"   # source: [CURIE] p. 11
+    metier: "sensibilisation-valorisation"

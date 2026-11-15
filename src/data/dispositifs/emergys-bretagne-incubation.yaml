@@ -1,0 +1,63 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: emergys-bretagne-incubation
+nom: Emergys Bretagne
+nom_complet: Incubateur Emergys Bretagne — financement des prestations externes
+categorie: subvention
+niveau: regional
+operateur: incubateur-emergys
+financeurs: []
+stades:
+- incubation
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: 25000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Porteur d'un projet de création d'entreprise innovante, notamment issu de la recherche publique, ou entreprise innovante
+  de moins d'un an, suivi par une technopole.
+calendrier:
+  type: null
+  note: null
+site_web: https://7technopoles-bretagne.bzh
+page_officielle: https://7technopoles-bretagne.bzh/rubrique/incuber/
+statut: actif
+sources:
+- url: https://7technopoles-bretagne.bzh/rubrique/incuber/
+  document: null
+  titre: Incuber — Les 7 Technopoles de Bretagne
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Les 7 Technopoles de Bretagne (Emergys Bretagne)
+financeurs_noms:
+- Région Bretagne
+- Ministère de l'Enseignement supérieur et de la Recherche
+resume: 'Finance les prestations externes des projets incubés : juridique, financier, marketing, technique.'
+region: Bretagne
+depenses:
+- prestations
+conditions:
+- Être accompagné par une technopole
+- Seuls les coûts externes sont financés
+- Au plus 10 000 € en comité local
+- Prestations techniques ou de prototypage seulement avant la création
+selection:
+  etapes:
+  - etape: preselection
+    libelle: proposition du projet par une technopole
+    delai: null
+  - etape: comite
+    libelle: sélection par un comité local (Région, Bpifrance) ou régional (État, Bpifrance, Région)
+    delai: null
+  - etape: dossier
+    libelle: dépôt d'un dossier auprès de l'association 7TB
+    delai: null
+  audition: null
+  source: https://7technopoles-bretagne.bzh/rubrique/incuber/
+  consulte_le: '2026-10-22'

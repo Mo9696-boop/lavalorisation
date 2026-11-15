@@ -1,0 +1,85 @@
+# Ressources gratuites — lot du 2026-10-08.
+id: data-inpi
+titre: "DATA INPI"
+type: outil
+organisme: "Institut national de la propriété industrielle (INPI)"
+url: "https://data.inpi.fr/"
+langue: fr
+section: ressources
+resume: "Portail public de l’INPI pour chercher en français dans les brevets, marques, dessins et modèles et entreprises françaises, avec le statut juridique de chaque titre et un export des résultats."
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+question: "Ce brevet français est‑il toujours en vigueur ?"
+etapes:
+  - geste: taper
+    titre: "Taper le numéro du brevet"
+    cible: "Nom, déposant, SIREN, dénomination, représentant..."
+    saisie: "FR3000000"
+    resultat: "Un onglet par base : Entreprises, Marques, Brevets (1), Dessins et modèles."
+  - geste: cliquer
+    titre: "Ouvrir la base Brevets"
+    cible: "Brevets"
+    saisie: null
+    resultat: "La liste : titre, publication, n° du brevet, déposants, inventeurs."
+  - geste: cliquer
+    titre: "Ouvrir la notice"
+    cible: "DISPOSITIF D’AVERTISSEMENT POUR VEHICULES LORSQUE LA CLE DE CONTACT EST EN POSITION DE BLOCAGE AVEC FEUX ALLUMES"
+    saisie: null
+    resultat: "La notice : dates, classification, titulaire, mandataire, annuités."
+  - geste: lire
+    titre: "Lire le statut en France"
+    cible: "STATUT EN FRANCE"
+    saisie: null
+    resultat: "Ici « Déchu » : déchéance constatée le 31/08/2017, le brevet n’est plus en vigueur."
+  - geste: filtrer
+    titre: "Chercher par sujet, puis affiner"
+    cible: "FILTRES"
+    saisie: "Nom déposants"
+    resultat: "Filtres : titre, déposants, inventeurs, date de publication, CIB, origine."
+cas_usage:
+  - "Vérifier le statut légal d’un brevet français"
+  - "Lister les dépôts d’un laboratoire ou d’une entreprise"
+  - "Contrôler une marque avant de nommer une start-up"
+forces:
+  - "Interface en français, sans compte pour chercher"
+  - "Brevets français depuis 1902, européens et internationaux depuis 1978"
+  - "Brevets, marques, modèles et entreprises au même endroit"
+limites:
+  - "Compte nécessaire pour alertes et recherches sauvegardées"
+  - "Export limité aux 500 premiers résultats"
+  - "Ne remplace pas une recherche d’antériorité professionnelle"
+chiffres: []
+liens:
+  - google-patents
+  - reseau-satt
+  - annuaire-entreprises
+organisation: organisme-data-inpi
+logo: null
+sources:
+  - url: "https://data.inpi.fr/"
+    document: null
+    titre: "DATA INPI — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://data.inpi.fr/search?advancedSearch=%7B%7D&displayStyle=List&filter=%7B%7D&nbResultsPerPage=20&order=asc&page=1&q=batterie%20sodium&sort=relevance&type=patents"
+    document: null
+    titre: "DATA INPI — résultats « batterie sodium », base Brevets"
+    consulte_le: 2026-10-08
+  - url: "https://data.inpi.fr/brevets/FR3000000"
+    document: null
+    titre: "DATA INPI — notice du brevet FR3000000 (statut en France)"
+    consulte_le: 2026-10-09
+  - url: "https://data.inpi.fr/faq"
+    document: null
+    titre: "DATA INPI — Foire aux questions (couverture des bases)"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

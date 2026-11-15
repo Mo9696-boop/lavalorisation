@@ -1,0 +1,120 @@
+---
+/**
+ * /financement/parcours — quatre parcours types, stade par stade.
+ *
+ * Une figure, presque pas de texte : la piste de ParcoursTypes.astro. Les
+ * parcours vivent dans src/data/parcours ; leurs maillons et leurs montants
+ * sont lus dans les fiches de dispositif, et le build échoue si un maillon ne
+ * correspond pas à sa fiche (src/lib/parcours.ts).
+ */
+import Base from '../../layouts/Base.astro';
+import FilAriane from '../../components/FilAriane.astro';
+import ParcoursTypes from '../../components/ParcoursTypes.astro';
+import Icone from '../../components/Icone.astro';
+import { tousLesParcours } from '../../lib/parcours';
+
+const liste = await tousLesParcours();
+const titre = 'Parcours types';
+const description =
+  'Quatre exemples d’enchaînement des financements, du laboratoire au marché : santé, deeptech industrielle, numérique, doctorant.';
+---
+
+<Base titre={titre} description={description}>
+  <article class="page-parcours" data-pagefind-body>
+    <header class="tete bandeau">
+      <div class="enveloppe">
+        <FilAriane crans={[{ href: '/financement', label: 'Financement' }]} courant={titre} />
+        <h1 class="tete__titre">
+          {titre}
+          <span class="tete__souligne" aria-hidden="true"></span>
+        </h1>
+        <p class="tete__accroche">Du laboratoire au marché : quels financements s’enchaînent.</p>
+        <p class="tete__compte"><b>{liste.length}</b> <span>exemples · 6 stades</span></p>
+      </div>
+    </header>
+
+    <div class="enveloppe corps">
+      <ParcoursTypes />
+
+      <nav class="suite" aria-label="Aller plus loin">
+        <a class="presse suite__lien" href="/financement/par-stade">
+          <Icone nom="boussole" taille={24} />
+          <span>Tous les dispositifs, par stade</span>
+          <Icone nom="fleche" taille={20} />
+        </a>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .tete {
+    background: var(--n-50);
+    padding-block: var(--e-6) var(--e-8);
+    border-top: none;
+  }
+  .tete__titre {
+    display: inline-block;
+    max-width: 100%;
+    margin: var(--e-6) 0 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.25rem, 7vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  /* Le soulignement : les six couleurs des stades, dans l'ordre. */
+  .tete__souligne {
+    display: block;
+    height: 8px;
+    margin-top: var(--e-2);
+    background: linear-gradient(
+      to right,
+      var(--stade-1) 0 16.66%,
+      var(--stade-2) 0 33.33%,
+      var(--stade-3) 0 50%,
+      var(--stade-4) 0 66.66%,
+      var(--stade-5) 0 83.33%,
+      var(--stade-6) 0
+    );
+  }
+  .tete__accroche {
+    margin: var(--e-5) 0 var(--e-4);
+    max-width: 52ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-interface);
+  }
+  .tete__compte {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-2);
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    color: var(--texte-2);
+  }
+  .tete__compte b {
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    color: var(--texte);
+  }
+  .corps {
+    padding-block: var(--e-10) var(--e-16);
+  }
+  .suite {
+    margin-top: var(--e-12);
+  }
+  .suite__lien {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-3);
+    max-width: 100%;
+    padding: var(--e-4) var(--e-5);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+  }
+</style>

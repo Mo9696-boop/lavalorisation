@@ -1,0 +1,57 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-hall-24"
+nom: "Hall 24"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: "76"
+adresse: "24 rue Pavée, 76100 Rouen"
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Rouen"
+site_web: "https://www.hall-24.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur et espace de coworking de plus de 1 000 m² à Rouen, qui propose aussi domiciliation et start-up studio."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.hall-24.com/"
+    titre: "Site officiel — Hall 24 (Incubateur & Coworking à Rouen)"
+    consulte_le: 2026-10-03
+  - url: "https://www.hall-24.com/mentions-legales/"
+    titre: "Hall 24 — Mentions légales (adresse : 24 rue Pavée, 76100 Rouen)"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: null

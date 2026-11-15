@@ -1,0 +1,64 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: cnrs-prematuration
+nom: Prématuration CNRS
+nom_complet: Programme de prématuration du CNRS
+categorie: subvention
+niveau: national
+operateur: service-cnrs-innovation
+financeurs: []
+stades:
+- detection-protection
+- maturation
+beneficiaires:
+- chercheur
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Projets de recherche du CNRS, détectés puis sélectionnés par un comité d'experts externes.
+calendrier:
+  type: vagues
+  note: >-
+    Trois appels par an. Calendrier 2026 : pour le 3e appel, dernières dates de dépôt du 29 mai au 8 juillet 2026 selon l'institut
+    ; comité de sélection du 16 au 20 novembre 2026.
+site_web: https://www.cnrsinnovation.com
+page_officielle: https://www.cnrsinnovation.com/prematuration-2/
+statut: actif
+sources:
+- url: https://www.cnrsinnovation.com/prematuration-2/
+  document: null
+  titre: Prématuration — CNRS Innovation
+  consulte_le: '2026-11-12'
+- url: https://www.cnrsinnovation.com/wp-content/uploads/2025/12/Calendrier_2026_Premat.png
+  document: null
+  titre: Calendrier Prématuration CNRS 2026 — CNRS Innovation
+  consulte_le: '2026-11-02'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: CNRS Innovation
+financeurs_noms:
+- CNRS
+resume: Finance la preuve de concept et la stratégie de propriété intellectuelle de projets CNRS émergents.
+region: null
+conditions:
+- Projet de recherche issu du CNRS
+selection:
+  etapes:
+  - etape: dossier
+    libelle: >-
+      dépôt du dossier sur VIANEO, date limite propre à chaque institut CNRS (3e appel 2026 : du 29/05/26 au 08/07/26)
+    delai: null
+  - etape: preselection
+    libelle: 'comité de pré-sélection (3e appel 2026 : 22 septembre 2026)'
+    delai: null
+  - etape: comite
+    libelle: 'comité de sélection par des experts externes (3e appel 2026 : 16 au 20 novembre 2026)'
+    delai: null
+  audition: null
+  source: https://www.cnrsinnovation.com/wp-content/uploads/2025/12/Calendrier_2026_Premat.png
+  consulte_le: '2026-10-22'

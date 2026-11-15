@@ -1,0 +1,942 @@
+---
+/**
+ * L'échelle de maturation — le moment signature du site.
+ *
+ * Six stades, du laboratoire au marché, dessinés comme UNE SEULE FLÈCHE : la
+ * pointe appartient au dernier segment, si bien que la barre entière se lit
+ * comme un trajet orienté, étiqueté « Laboratoire » au départ et « Marché » à
+ * la pointe. Sélectionner un stade déplace UN repère d'encre le long de la
+ * flèche (en passant par les stades intermédiaires) et fait glisser le
+ * panneau du côté où l'on avance.
+ *
+ * Construit en boutons réels dans un groupe d'onglets ARIA : flèches, Début,
+ * Fin. Sans JS, les six panneaux sont simplement tous visibles.
+ *
+ * Les six stades sont décrits UNE fois, ici, en données. C'est la section
+ * Financement : chaque panneau ne montre QUE de l'argent — les familles de
+ * financeurs du stade, comptées depuis src/data/dispositifs (lib/financement),
+ * chacune menant à la page du stade, déjà filtrée sur elle. Aucune structure
+ * de l'écosystème (SATT, Carnot, incubateurs…) n'y figure.
+ *
+ * Retour arrière : le stade choisi est gardé dans l'historique
+ * (history.state) au moment où l'on quitte la page ; revenir rouvre ce stade.
+ */
+import { statutDePage } from '../lib/echelle';
+import { NOMS_STADES } from '../lib/stades';
+import { comptesParFamille, dispositifsDuStade } from '../lib/financement';
+
+interface Stade {
+  n: number;
+  cle: string;
+  titre: string;
+  resume: string;
+  question: string;
+  /** Facultatif : le nom avec ses points de césure (\u00AD), pour les
+      segments étroits. La césure automatique n'est pas garantie partout. */
+  coupe?: string;
+}
+
+const STADES: Stade[] = [
+  {
+    n: 1,
+    cle: 'recherche',
+    titre: NOMS_STADES.recherche,
+    resume: 'Un résultat de laboratoire, pas encore une technologie.',
+    question: 'Qui finance le travail avant qu’il y ait quoi que ce soit à protéger ?',
+  },
+  {
+    n: 2,
+    cle: 'detection-protection',
+    titre: NOMS_STADES['detection-protection'],
+    resume: 'L’invention est déclarée, puis protégée.',
+    question: 'Qui paie le brevet, et à qui appartient-il ensuite ?',
+  },
+  {
+    n: 3,
+    cle: 'maturation',
+    titre: NOMS_STADES.maturation,
+    resume: 'La preuve de concept : montrer que ça marche hors du labo.',
+    question: 'Comment franchir l’étape que personne ne veut financer ?',
+  },
+  {
+    n: 4,
+    cle: 'incubation',
+    titre: NOMS_STADES.incubation,
+    resume: 'Le projet se structure avant que la société existe.',
+    question: 'Qui finance le projet avant que la société existe ?',
+  },
+  {
+    n: 5,
+    cle: 'creation-amorcage',
+    titre: NOMS_STADES['creation-amorcage'],
+    resume: 'La société est créée, le premier tour se boucle.',
+    question: 'Subvention, avance récupérable, prêt d’honneur ou capital ?',
+  },
+  {
+    n: 6,
+    cle: 'industrialisation',
+    titre: NOMS_STADES.industrialisation,
+    coupe: 'Industria\u00ADlisation',
+    resume: 'Le passage à l’échelle et le premier site de production.',
+    question: 'Qui finance le premier site de production ?',
+  },
+];
+
+const deux = (n: number) => String(n).padStart(2, '0');
+const total = deux(STADES.length);
+
+/* Tout ce qui dépend des données se résout ici, au build. */
+const stades = await Promise.all(
+  STADES.map(async (s) => ({
+    ...s,
+    num: deux(s.n),
+    ...(await (async () => {
+      const liste = await dispositifsDuStade(s.cle);
+      return { compte: liste.length, familles: comptesParFamille(liste).slice(0, 3) };
+    })()),
+    enRedaction: (await statutDePage(`financement/${s.cle}`)) === 'a-rediger',
+  })),
+);
+---
+
+<div class="echelle" data-touche="false" style="--actif: 0">
+  <div class="echelle__fig">
+    <p class="echelle__consigne"><span aria-hidden="true">↓</span> Sélectionnez un stade</p>
+    <!-- Téléphone : les segments ne portent que leur numéro, le nom du stade
+         choisi vient au-dessus. Doublon visuel du nom accessible des onglets,
+         donc masqué aux lecteurs d'écran. -->
+    <p class="echelle__nomactif" aria-hidden="true"><span>{stades[0].titre}</span></p>
+
+    <div class="echelle__barre" role="tablist" aria-label="Les six stades, du laboratoire au marché">
+      {
+        stades.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`onglet-${s.cle}`}
+            aria-controls={`panneau-${s.cle}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={`${s.num} ${s.titre}`}
+            tabindex={i === 0 ? 0 : -1}
+            class="echelle__segment"
+            data-stade={s.n}
+            data-titre={s.titre}
+            data-apres={i > 0 ? 'true' : 'false'}
+            style={`--teinte: var(--stade-${s.n}); --dessus: var(--stade-${s.n}-sur)`}
+          >
+            <span class="echelle__num">{s.num}</span>
+            <span class="echelle__nom">{s.coupe ?? s.titre}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Le repère : UN seul trait d'encre, large d'un stade, qui glisse le
+         long de la flèche jusqu'au stade choisi. -->
+    <div class="echelle__rail" aria-hidden="true"><span class="echelle__repere"></span></div>
+
+    <div class="echelle__bande">
+      <span class="echelle__bout">Laboratoire</span>
+      <!-- Le trait au crayon du départ à l'arrivée : le seul geste d'arrivée
+           de la section, dessiné une fois (data-trace), sans lien avec la
+           sélection. Pas de vector-effect : il couperait le trait en tirets. -->
+      <svg
+        class="echelle__route"
+        viewBox="0 0 400 20"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          pathLength="1"
+          data-trace
+          d="M6 11.5c52-4 104 3.5 156-1 48-4.2 96 3.8 144-0.8l88-0.4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"></path>
+      </svg>
+      <span class="echelle__bout echelle__bout--fin">Marché</span>
+    </div>
+  </div>
+
+  <!--
+    Les six panneaux occupent TOUS la même cellule de grille : la hauteur du
+    bloc est celle du panneau le plus haut, elle ne change donc jamais d'un
+    stade à l'autre (aucun décalage), et l'ancien et le nouveau se superposent
+    le temps du passage. `visibility: hidden` retire les inactifs du clavier
+    et de l'arbre d'accessibilité.
+  -->
+  <div class="echelle__panneaux">
+    {
+      stades.map((s, i) => {
+        const prec = stades[i - 1];
+        const suiv = stades[i + 1];
+        return (
+          <div
+            role="tabpanel"
+            id={`panneau-${s.cle}`}
+            aria-labelledby={`onglet-${s.cle}`}
+            class="echelle__panneau"
+            data-actif={i === 0 ? 'true' : 'false'}
+            style={`--teinte: var(--stade-${s.n}); --teinte-texte: var(--stade-${s.n}-texte)`}
+          >
+            <div class="echelle__corps">
+              <p class="echelle__etape">
+                Stade {s.num} sur {total}
+              </p>
+              <h3 class="echelle__titre">{s.titre}</h3>
+              <p class="echelle__resume">{s.resume}</p>
+              <p class="echelle__question">{s.question}</p>
+              {s.familles.length > 0 && (
+                <>
+                  <p class="echelle__qui">Qui finance</p>
+                  <ul class="echelle__acteurs">
+                    {s.familles.map((f) => (
+                      <li>
+                        <a
+                          class="echelle__acteur echelle__acteur--lien"
+                          href={`/financement/${s.cle}?famille=${f.cle}#dispositifs`}
+                          aria-label={`${f.nom} : ${f.compte} dispositif${f.compte > 1 ? 's' : ''} à ce stade`}
+                        >
+                          {f.nom}
+                          <span class="echelle__acteur-sep" aria-hidden="true">·</span>
+                          <b>{f.compte}</b>
+                          <span class="echelle__acteur-fl" aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <a
+                class:list={['echelle__action', { 'echelle__action--redaction': s.enRedaction }]}
+                href={`/financement/${s.cle}`}
+              >
+                <span class="echelle__action-texte">
+                  {s.compte > 0 ? `Voir les ${s.compte} dispositifs` : 'Financer ce stade'}
+                </span>
+                {s.enRedaction && <span class="echelle__action-etat">Page en cours de rédaction</span>}
+                <svg
+                  class="echelle__action-fleche"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="echelle__pas" role="group" aria-label="Stades voisins">
+              {prec && (
+                <button type="button" class="echelle__pasbtn" data-cible={i - 1} data-sens="prec">
+                  <span class="echelle__pas-sens">Précédent</span>
+                  <span class="echelle__pas-stade">
+                    <span class="echelle__pas-fl" aria-hidden="true">←</span>
+                    <span class="echelle__patch" style={`--patch: var(--stade-${prec.n})`} aria-hidden="true" />
+                    <span>{prec.num} {prec.titre}</span>
+                  </span>
+                </button>
+              )}
+              {suiv && (
+                <button
+                  type="button"
+                  class="echelle__pasbtn echelle__pasbtn--suiv"
+                  data-cible={i + 1}
+                  data-sens="suiv"
+                >
+                  <span class="echelle__pas-sens">Suivant</span>
+                  <span class="echelle__pas-stade">
+                    <span class="echelle__patch" style={`--patch: var(--stade-${suiv.n})`} aria-hidden="true" />
+                    <span>{suiv.num} {suiv.titre}</span>
+                    <span class="echelle__pas-fl" aria-hidden="true">→</span>
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</div>
+
+<style>
+  .echelle {
+    margin-top: var(--e-8);
+  }
+
+  /* ---------------- La figure : consigne, flèche, repère, bande ---------- */
+  .echelle__fig {
+    /* Les tailles de la flèche suivent la largeur de la figure, pas celle de
+       la fenêtre. (Aucun ancêtre du dessin du héros ici.) */
+    container-type: inline-size;
+    --pointe: clamp(1.25rem, 2.6cqi, 2.25rem);
+  }
+  .echelle__consigne {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .echelle__nomactif {
+    display: none;
+  }
+
+  /*
+   * Six colonnes égales, plus une colonne de la largeur de la pointe que le
+   * dernier segment occupe en plus : les parties rectangulaires des six
+   * segments restent égales, et le repère (1/6 du rail) tombe pile sous
+   * chacune.
+   */
+  .echelle__barre {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) var(--pointe);
+  }
+  .echelle__segment {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--e-3);
+    min-height: 6.25rem;
+    padding: var(--e-3) var(--e-3) var(--e-4);
+    text-align: left;
+    background: var(--teinte);
+    color: var(--dessus);
+    font-family: var(--f-titre);
+    /* Le remplissage suit le repère : le retard est posé par le script, pas
+       à pas, seulement sur les stades que le repère traverse. */
+    transition:
+      background-color var(--d-court) var(--courbe) var(--retard, 0ms),
+      color var(--d-court) var(--courbe) var(--retard, 0ms);
+  }
+  /* Le dernier segment porte la pointe, et la garde qui empêche le libellé
+     d'entrer dans le biseau. */
+  .echelle__segment:last-child {
+    grid-column: 6 / -1;
+    padding-right: calc(var(--pointe) + var(--e-3));
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--pointe)) 0,
+      100% 50%,
+      calc(100% - var(--pointe)) 100%,
+      0 100%
+    );
+  }
+  .echelle__num {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .echelle__nom {
+    max-width: 100%;
+    font-size: clamp(0.875rem, 1.45cqi, 1.125rem);
+    font-weight: 600;
+    line-height: 1.15;
+    /* « Industrialisation » entre 48 et 64 rem : la page est en français,
+       la césure se fait proprement plutôt que de rogner la dernière lettre. */
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .echelle__segment[aria-selected='true'] .echelle__nom,
+  .echelle__segment[aria-selected='true'] .echelle__num {
+    font-weight: 700;
+  }
+  .echelle__segment:hover .echelle__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .echelle__segment:focus-visible {
+    /* En retrait : un contour extérieur serait rogné par la pointe. */
+    outline: 3px solid var(--texte);
+    outline-offset: -4px;
+    border-radius: 0;
+  }
+  /*
+   * Au repos, les six couleurs sont pleines. Après le premier choix
+   * seulement, les stades qui restent à parcourir pâlissent : fond lavé,
+   * texte à l'encre (contraste AA), numéro toujours présent.
+   */
+  .echelle[data-touche='true'] .echelle__segment[data-apres='true'] {
+    background: color-mix(in oklab, var(--teinte) 22%, var(--fond));
+    color: var(--texte);
+  }
+
+  .echelle__rail {
+    position: relative;
+    height: 6px;
+    margin-right: var(--pointe);
+  }
+  .echelle__repere {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(100% / 6);
+    height: 100%;
+    background: var(--texte);
+    transform: translateX(calc(var(--actif, 0) * 100%));
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .echelle__bande {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-3);
+    margin-top: var(--e-2);
+  }
+  .echelle__bout {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--texte);
+  }
+  .echelle__route {
+    display: block;
+    width: 100%;
+    height: 20px;
+    overflow: visible;
+    color: var(--encre-3);
+    pointer-events: none;
+  }
+
+  /* ---------------- Le panneau de détail ---------------- */
+  .echelle__panneaux {
+    display: grid;
+    margin-top: var(--e-6);
+  }
+  .echelle__panneau {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--teinte);
+    background: var(--surface);
+    padding: var(--e-6);
+    visibility: hidden;
+  }
+  .echelle__panneau[data-actif='true'] {
+    visibility: visible;
+  }
+  /* L'ancien panneau, le temps de son fondu de sortie (posé par le script). */
+  .echelle__panneau.est-sortant {
+    visibility: visible;
+    pointer-events: none;
+  }
+  .echelle__corps {
+    max-width: 60ch;
+  }
+  .echelle__etape {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teinte-texte);
+  }
+  .echelle__titre {
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-titre);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: var(--i-titre);
+  }
+  .echelle__resume {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-titre);
+    color: var(--texte);
+  }
+  .echelle__question {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-texte);
+    font-style: italic;
+    color: var(--texte-2);
+  }
+
+  /* Acteurs : un lien franc (trait d'encre, compte réel) quand l'annuaire
+     les liste, une étiquette discrète sinon. */
+  .echelle__qui {
+    margin: var(--e-5) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .echelle__qui + .echelle__acteurs {
+    margin-top: var(--e-2);
+  }
+  .echelle__acteurs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--e-5) 0 0;
+  }
+  .echelle__acteur {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45em;
+    max-width: 100%;
+    min-height: 32px;
+    padding: 0.3rem var(--e-3);
+    border: 1px solid var(--bordure-champ);
+    border-radius: 999px;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .echelle__acteur b {
+    font-weight: 600;
+  }
+  .echelle__acteur-sep {
+    color: var(--texte-3);
+  }
+  .echelle__acteur--lien {
+    border: 1.5px solid var(--texte);
+    background: var(--n-0);
+    color: var(--texte);
+    text-decoration: none;
+    transition:
+      background-color var(--d-court) var(--courbe),
+      color var(--d-court) var(--courbe);
+  }
+  .echelle__acteur--lien:hover {
+    background: var(--texte);
+    color: var(--n-0);
+  }
+  .echelle__acteur--lien:hover .echelle__acteur-sep {
+    color: inherit;
+  }
+
+  /* Pastille noire ; le remplissage qui balaie au survol est un
+     pseudo-élément mis à l'échelle. */
+  .echelle__action {
+    position: relative;
+    align-self: flex-start;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) var(--e-3);
+    max-width: 100%;
+    margin-top: var(--e-6);
+    padding: var(--e-3) var(--e-6);
+    border-radius: 1.5rem;
+    background: var(--encre-1);
+    color: var(--n-0);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .echelle__action::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--teinte);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .echelle__action:hover::before,
+  .echelle__action:focus-visible::before {
+    transform: scaleX(1);
+  }
+  /* Page cible encore « à rédiger » : on le dit, sans pastille pleine qui
+     promettrait un contenu. */
+  .echelle__action--redaction {
+    background: transparent;
+    color: var(--texte-2);
+    border: 1.5px dashed var(--bordure-champ);
+  }
+  .echelle__action--redaction::before {
+    display: none;
+  }
+  .echelle__action--redaction:hover {
+    color: var(--texte);
+    border-color: var(--texte);
+  }
+  .echelle__action-etat {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--statut-a-verifier-texte);
+  }
+  .echelle__action-fleche {
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .echelle__action:hover .echelle__action-fleche,
+  .echelle__action:focus-visible .echelle__action-fleche {
+    transform: translateX(4px);
+  }
+  .echelle__action:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+
+  /* Précédent / Suivant : parcourir le trajet sans remonter à la flèche. */
+  .echelle__pas {
+    margin-top: auto;
+    padding-top: var(--e-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: var(--e-3);
+  }
+  .echelle__pasbtn {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-height: 48px;
+    max-width: 48%;
+    margin: 0;
+    padding: var(--e-2) var(--e-4);
+    border: 1.5px solid var(--texte);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    color: var(--texte);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .echelle__pasbtn--suiv {
+    margin-left: auto;
+    text-align: right;
+    justify-items: end;
+  }
+  .echelle__pasbtn:hover {
+    background: var(--surface-alt);
+  }
+  .echelle__pas-sens {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .echelle__pas-stade {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .echelle__patch {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--patch);
+  }
+
+  /* Sans JavaScript, tous les panneaux restent lisibles, l'un sous l'autre ;
+     le repère et la consigne, qui supposent une sélection, disparaissent. */
+  :global(html:not(.js)) .echelle__panneaux {
+    display: block;
+  }
+  :global(html:not(.js)) .echelle__panneau {
+    visibility: visible;
+    margin-top: var(--e-4);
+  }
+  :global(html:not(.js)) .echelle__rail,
+  :global(html:not(.js)) .echelle__consigne,
+  :global(html:not(.js)) .echelle__pas {
+    display: none;
+  }
+
+  /* ---------------- Téléphone : toujours une flèche de gauche à droite ---- */
+  @media (max-width: 48rem) {
+    .echelle {
+      margin-top: var(--e-6);
+    }
+    .echelle__fig {
+      --pointe: 1rem;
+    }
+    .echelle__nomactif {
+      display: block;
+      position: relative;
+      height: 1.6rem;
+      margin: 0 0 var(--e-1);
+      overflow: hidden;
+    }
+    .echelle__nomactif span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      font-family: var(--f-titre);
+      font-size: var(--t-base);
+      font-weight: 700;
+      line-height: 1.6rem;
+      transition: transform var(--d-long) var(--courbe);
+    }
+    /* Seul le numéro reste dans le segment ; le nom complet est dans le nom
+       accessible de l'onglet et au-dessus du stade choisi. */
+    .echelle__segment {
+      min-height: 2.75rem;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+    }
+    .echelle__segment:last-child {
+      padding-right: var(--pointe);
+    }
+    .echelle__nom {
+      display: none;
+    }
+    .echelle__num {
+      font-size: var(--t-sm);
+    }
+    .echelle__bande {
+      gap: var(--e-2);
+    }
+    .echelle__panneaux {
+      margin-top: var(--e-4);
+    }
+    .echelle__panneau {
+      padding: var(--e-4);
+    }
+    .echelle__pas {
+      flex-direction: column;
+    }
+    .echelle__pasbtn,
+    .echelle__pasbtn--suiv {
+      max-width: none;
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  import { mouvementPermis } from '../scripts/mouvement';
+
+  const racine = document.querySelector<HTMLElement>('.echelle');
+  const barre = racine?.querySelector<HTMLElement>('.echelle__barre');
+
+  if (racine && barre) {
+    const onglets = Array.from(barre.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panneaux = onglets.map((o) => document.getElementById(o.getAttribute('aria-controls')!)!);
+    const titres = onglets.map((o) => o.dataset.titre ?? '');
+    const ligneNom = racine.querySelector<HTMLElement>('.echelle__nomactif')!;
+    const nom = ligneNom.querySelector<HTMLElement>('span')!;
+    const rail = racine.querySelector<HTMLElement>('.echelle__rail')!;
+
+    let actif = 0;
+    let touche = false;
+    let animations: Animation[] = [];
+
+    /* Durée d'un jeton de systeme.css, en ms (suit le mouvement réduit). */
+    const jeton = (nomJeton: string, defaut: number) => {
+      const v = getComputedStyle(racine).getPropertyValue(nomJeton).trim();
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? (v.endsWith('ms') ? n : n * 1000) : defaut;
+    };
+
+    /* Longueur d'un jeton, en px. */
+    const longueur = (nomJeton: string, defaut: number) => {
+      const n = parseFloat(getComputedStyle(racine).getPropertyValue(nomJeton));
+      return Number.isFinite(n) ? n : defaut;
+    };
+
+    /* Surlignage croisé : tout élément data-stade="N" de la page peut réagir. */
+    const annoncer = (stade: number | null) =>
+      document.dispatchEvent(new CustomEvent('lv:stade', { detail: { stade } }));
+    const stadeDe = (i: number) => Number(onglets[i].dataset.stade);
+    const annoncerRepos = () => annoncer(touche ? stadeDe(actif) : null);
+
+    /* Téléphone : le nom du stade choisi se place au-dessus de son segment,
+       sans jamais sortir de la figure. */
+    const placerNom = () => {
+      if (getComputedStyle(ligneNom).display === 'none') return;
+      const largeur = ligneNom.clientWidth;
+      const w = nom.offsetWidth;
+      const pas = rail.clientWidth / onglets.length;
+      const x = Math.max(0, Math.min(largeur - w, (actif + 0.5) * pas - w / 2));
+      nom.style.transform = `translateX(${Math.round(x)}px)`;
+    };
+
+    const arreter = () => {
+      animations.forEach((a) => a.cancel());
+      animations = [];
+      panneaux.forEach((p) => p.classList.remove('est-sortant'));
+    };
+
+    type Options = { focus?: boolean; focusPas?: string; initial?: boolean };
+
+    const selectionner = (index: number, o: Options = {}) => {
+      const ancien = actif;
+      if (!o.initial) {
+        touche = true;
+        racine.dataset.touche = 'true';
+      }
+      if (index === ancien && !o.initial) {
+        if (o.focus) onglets[index].focus();
+        annoncer(stadeDe(index));
+        return;
+      }
+      arreter();
+      const sens = index >= ancien ? 1 : -1;
+      const pas = jeton('--d-pas', 40);
+
+      /* Le remplissage suit le repère : les stades traversés changent l'un
+         après l'autre (un pas de cascade chacun, six au plus). */
+      onglets.forEach((onglet, k) => {
+        let d = 0;
+        if (sens > 0 && k > ancien && k <= index) d = k - ancien - 1;
+        if (sens < 0 && k <= ancien && k > index) d = ancien - k;
+        onglet.style.setProperty('--retard', `${Math.min(d, 6) * pas}ms`);
+        onglet.setAttribute('aria-selected', String(k === index));
+        onglet.setAttribute('data-apres', String(k > index));
+        onglet.tabIndex = k === index ? 0 : -1;
+        panneaux[k].setAttribute('data-actif', String(k === index));
+      });
+      actif = index;
+      racine.style.setProperty('--actif', String(index));
+      nom.textContent = titres[index];
+      placerNom();
+
+      /*
+       * Le panneau entre du côté où l'on avance (12 px au plus) ; l'ancien
+       * s'efface. En mouvement réduit : un simple fondu court, sur place.
+       */
+      const nouveau = panneaux[index];
+      const sortant = panneaux[ancien];
+      if (!o.initial && sortant !== nouveau && typeof nouveau.animate === 'function') {
+        const court = jeton('--d-court', 150);
+        const long = jeton('--d-long', 250);
+        const trajet = mouvementPermis() ? longueur('--trajet', 12) : 0;
+        sortant.classList.add('est-sortant');
+        const sortie = sortant.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: court,
+          easing: 'ease-out',
+        });
+        sortie.onfinish = () => sortant.classList.remove('est-sortant');
+        const entree = nouveau.animate(
+          [
+            { opacity: 0, transform: `translateX(${sens * trajet}px)` },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: mouvementPermis() ? long : court, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+        );
+        animations.push(sortie, entree);
+      }
+
+      if (!o.initial) annoncer(stadeDe(index));
+      if (o.focus) onglets[index].focus();
+      if (o.focusPas) {
+        const b =
+          nouveau.querySelector<HTMLButtonElement>(`.echelle__pasbtn[data-sens="${o.focusPas}"]`) ??
+          nouveau.querySelector<HTMLButtonElement>('.echelle__pasbtn');
+        b?.focus();
+      }
+    };
+
+    onglets.forEach((onglet, i) => {
+      onglet.addEventListener('click', () => selectionner(i));
+      onglet.addEventListener('keydown', (e) => {
+        const touches: Record<string, number> = {
+          ArrowRight: i + 1,
+          ArrowLeft: i - 1,
+          ArrowDown: i + 1,
+          ArrowUp: i - 1,
+          Home: 0,
+          End: onglets.length - 1,
+        };
+        const cible = touches[e.key];
+        if (cible === undefined) return;
+        e.preventDefault();
+        selectionner((cible + onglets.length) % onglets.length, { focus: true });
+      });
+      onglet.addEventListener('pointerenter', () => annoncer(stadeDe(i)));
+      onglet.addEventListener('focus', () => annoncer(stadeDe(i)));
+    });
+    barre.addEventListener('pointerleave', annoncerRepos);
+    barre.addEventListener('focusout', (e) => {
+      if (!barre.contains(e.relatedTarget as Node | null)) annoncerRepos();
+    });
+
+    racine.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('.echelle__pasbtn');
+      if (!b) return;
+      selectionner(Number(b.dataset.cible), { focusPas: b.dataset.sens });
+    });
+
+    /* Mouvement coupé en cours de route : on laisse l'état final, tout de suite. */
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', arreter);
+
+    let largeurVue = 0;
+    const surRedimension = () => {
+      if (racine.clientWidth === largeurVue) return;
+      largeurVue = racine.clientWidth;
+      placerNom();
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(surRedimension).observe(racine);
+    document.fonts?.ready.then(placerNom);
+
+    /*
+     * Retour arrière : le stade choisi part dans history.state quand on
+     * quitte la page par un bouton de stade, et revient à l'arrivée. Revenir
+     * d'une page de stade rouvre donc le même stade, au même endroit.
+     */
+    const etatDepart = (history.state ?? {}) as { echelle?: number };
+    const depart =
+      typeof etatDepart.echelle === 'number' && etatDepart.echelle >= 0 && etatDepart.echelle < onglets.length
+        ? etatDepart.echelle
+        : 0;
+    selectionner(depart, { initial: true });
+    if (depart > 0) {
+      touche = true;
+      racine.dataset.touche = 'true';
+    }
+    const memoriser = () => {
+      try {
+        history.replaceState({ ...(history.state ?? {}), echelle: actif }, '');
+      } catch {
+        /* historique indisponible : rien de grave */
+      }
+    };
+    racine.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) memoriser();
+    });
+    addEventListener('pagehide', memoriser);
+  }
+</script>

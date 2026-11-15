@@ -1,0 +1,64 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-nimes
+nom: "CHU Nîmes"
+nom_complet: "Centre Hospitalier Universitaire de Nîmes"
+sigle: "CHU"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "263000036"
+siret: "26300003600032"
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: "30"
+adresse: "PLACE DU PROFESSEUR ROBERT DEBRE 30900 NIMES"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Nîmes"
+site_web: "https://www.chu-nimes.fr/"
+page_utile: "https://www.chu-nimes.fr/recherche-innovation/decouvrir-recherche-linnovation-au-chu-nimes"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chu-nimes/"
+    titre: "CHU Nîmes — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-nimes.fr/"
+    titre: "Site officiel — CHU Nîmes"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-nimes.fr/recherche-innovation/decouvrir-recherche-linnovation-au-chu-nimes"
+    titre: "Découvrir la recherche et l’innovation au CHU de Nîmes"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/263000036"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-nimes.fr/mentions-legales"
+    titre: "Mentions légales — CHU de Nîmes"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE NIMES »."

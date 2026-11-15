@@ -1,0 +1,81 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (selection).
+id: anr-pepr
+nom: PEPR
+nom_complet: Programmes et équipements prioritaires de recherche
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+- etablissement
+domaines:
+- France 2030
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Selon chaque PEPR et chaque appel ; l'État désigne un ou plusieurs pilotes scientifiques par programme.
+calendrier:
+  type: vagues
+  note: Chaque PEPR publie ses propres appels, avec des échéances distinctes, recensés sur la frise de l'ANR.
+echeances:
+- type: cloture
+  date: '2026-11-10'
+  precision: jour
+  libelle: PEPR PROPSY (psychiatrie de précision), appel 2026
+  source: https://anr.fr/fr/frise-appels-a-projets/
+- type: cloture
+  date: '2026-11-17'
+  precision: jour
+  libelle: PEPR GFM (grands fonds marins), appel 2026
+  source: https://anr.fr/fr/frise-appels-a-projets/
+- type: cloture
+  date: '2026-12-15'
+  precision: jour
+  libelle: PEPR Climat TRACCS, appel 2026
+  source: https://anr.fr/fr/frise-appels-a-projets/
+- type: cloture
+  date: '2026-12-15'
+  precision: jour
+  libelle: PEPR MOBIDEC (digitalisation et décarbonation des mobilités), appel 2026
+  source: https://anr.fr/fr/frise-appels-a-projets/
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/
+statut: actif
+sources:
+- url: https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/
+  document: null
+  titre: Programmes et équipements prioritaires de recherche (PEPR) — ANR
+  consulte_le: '2026-10-23'
+- url: https://anr.fr/fr/frise-appels-a-projets/
+  document: null
+  titre: Frise des appels à projets — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence nationale de la recherche (ANR)
+financeurs_noms:
+- État — France 2030
+resume: Programmes de recherche très fondamentale (TRL 1 à 4) financés par France 2030.
+region: null
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Programmes proposés par les établissements de recherche (appel à programmes)
+    delai: null
+  - etape: comite
+    libelle: Évaluation par un jury international
+    delai: null
+  - etape: resultats
+    libelle: L'État désigne les programmes financés, leur montant et leurs pilotes
+    delai: null
+  audition: null
+  source: https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/
+  consulte_le: '2026-10-22'

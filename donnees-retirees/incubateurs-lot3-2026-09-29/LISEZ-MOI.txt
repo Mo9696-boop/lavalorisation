@@ -1,0 +1,5 @@
+Fiches retirees par le lot 3 (incubateurs de la recherche publique), 2026-09-29 au 2026-10-01.
+Conservees ici plutot qu'effacees (src/data n'est pas suivi par git). Chaque fiche
+a une redirection 301 dans scripts/redirections-lot3.txt ; motifs detailles dans
+TODO-DONNEES-incubateurs-lot3-2026-09-29.md. Les logos correspondants sont dans logos/.
+Pour remettre une fiche : la redeposer dans src/data/organisations/ et retirer sa redirection.

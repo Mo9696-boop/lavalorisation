@@ -1,0 +1,60 @@
+# Village by CA — Paris (site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-le-village-by-ca-paris"
+nom: "Le Village by CA Paris"
+nom_complet: "LE VILLAGE BY CA PARIS"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "799022900"
+siret: "79902290000028"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "55 RUE LA BOETIE 75008 PARIS"
+chef_de_file: null
+rattachement: "Réseau Le Village by CA (Crédit Agricole)"
+nature: "SAS à associé unique (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://paris.levillagebyca.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Un programme d’accélération « pour aider des start-up de seed à série B ou C de tous secteurs » et le CorpoLab, studio d’innovation pour les grands groupes et ETI."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://paris.levillagebyca.com/"
+    titre: "Site officiel — Le Village by CA Paris"
+    consulte_le: 2026-09-29
+  - url: "https://paris.levillagebyca.com/mentions-legales/"
+    titre: "Mentions légales — Le Village by CA Paris"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/799022900"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN et SIRET repris des mentions légales (RCS 799 022 900, SIRET 799 022 900 00028) et confirmés au registre avec le siège (2026-09-29). Le site le présente comme le premier Village du réseau, fondé en 2014 ; date_creation laissée vide (le registre donne une immatriculation au 2013-12-02, pas une ouverture)."
+note_publique: "Premier Village du réseau, fondé en 2014 selon son site."

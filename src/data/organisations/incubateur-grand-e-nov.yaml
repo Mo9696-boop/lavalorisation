@@ -1,0 +1,62 @@
+# Agence régionale de développement et d'innovation.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-grand-e-nov
+nom: Grand Est Développement
+nom_complet: null
+sigle: null
+type: agence-innovation
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "434049953"
+date_creation: null
+siret: "43404995300145"
+remplace_par: null
+region: Grand Est
+departement: "68"
+adresse: 30 RUE FRANCOIS SPOERRY, 68100 MULHOUSE
+chef_de_file: null
+rattachement: null
+nature: Association de droit local
+ville:
+  - Mulhouse
+site_web: https://www.grandestdeveloppement.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/434049953
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Transformation industrielle des entreprises et des territoires"
+mission: "Agence régionale de développement du Grand Est, ex-Grand E-Nov+ : suit la transformation industrielle des entreprises, la réindustrialisation et les grands projets du territoire ; siège à Mulhouse."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 7. Greentech / climat / énergie / transition
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.grandestdeveloppement.fr/wp-content/uploads/2025/01/21-01-2025_CPresse_Grand-E-Nov-change-de-nom.pdf
+    titre: Communiqué de presse du 20 janvier 2025 — Grand E-Nov+ change de nom et devient Grand Est Développement
+    consulte_le: "2026-09-28"
+  - url: https://www.grandestdeveloppement.fr/
+    titre: Site officiel — Grand Est Développement
+    consulte_le: "2026-10-03"
+  - url: https://www.grandestdeveloppement.fr/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/434049953
+    titre: Annuaire des Entreprises (INSEE/INPI) — GRAND EST DEVELOPPEMENT, SIREN 434049953, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29) ; date de création laissée vide (le registre affiche un 1er janvier). Mission reformulée d'après la présentation du site officiel. Revérifié le 2026-09-29 (site, mentions légales, registre). Type agence-innovation confirmé : agence régionale de développement, ni incubateur ni technopole. Historique : Anciennement Grand E-Nov+. Le 21 janvier 2025, Grand E-Nov+ a change de nom pour devenir Grand Est Developpement (communique officiel de l agence) : c est un changement de nom de la meme structure, pas une fusion ni une dissolution. Le statut reste donc actif et remplace_par vide ; l identifiant de la fiche est garde pour ne pas casser les liens. L ancien site grandenov.fr redirige vers grandestdeveloppement.fr. La cartographie d origine classait la structure parmi les incubateurs. Reclassee le 2026-09-28 en type technopole (rubrique « Technopoles, poles et clusters » : reseaux d animation territoriale) : le site officiel la presente comme « l agence regionale au service de la transformation industrielle des entreprises et des territoires du Grand Est », dont les missions affichees sont de soutenir l offre de solutions de transformation, renforcer l attractivite et reindustrialiser le territoire, et accompagner les projets structurants ; ce n est pas un incubateur. Le schema n a pas de type « agence regionale de developpement » : technopole est le type existant le plus proche."
+note_publique: "Anciennement Grand E-Nov+, devenue Grand Est Développement le 21 janvier 2025 : un changement de nom, pas une fusion. Agence régionale de développement, ni incubateur ni technopole."

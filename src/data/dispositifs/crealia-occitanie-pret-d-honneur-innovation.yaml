@@ -1,0 +1,44 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: crealia-occitanie-pret-d-honneur-innovation
+nom: Prêt d'honneur innovation Créalia
+nom_complet: Prêt d'honneur innovation Créalia Occitanie
+categorie: pret
+niveau: regional
+operateur: null
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: 20000
+montant_max: 100000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Entreprise innovante en Occitanie de moins de 3 ans (5 ans en deeptech), projet pré-validé par une structure d'accompagnement.
+calendrier:
+  type: null
+  note: null
+site_web: https://crealia.org
+page_officielle: https://crealia.org/pret-innovation/
+statut: actif
+sources:
+- url: https://crealia.org/pret-innovation/
+  document: null
+  titre: Prêt d'honneur innovation — Créalia Occitanie
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Créalia Occitanie
+financeurs_noms: []
+resume: Prêt personnel à taux zéro qui renforce les fonds propres des start-up innovantes d'Occitanie.
+region: Occitanie
+conditions:
+- Projet d'entreprise implanté en Occitanie
+- Entreprise de moins de 3 ans (5 ans en deeptech)
+- Projet pré-validé par une structure d'accompagnement
+- Prêt personnel à taux zéro, sans garantie ni caution personnelle

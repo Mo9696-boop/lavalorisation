@@ -1,0 +1,65 @@
+# Accélérateur — 50 Partners (programmes Tech, Impact, Health, Web3).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-50-partners"
+nom: "50 Partners"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "508000700"
+siret: "50800070000031"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "62 RUE JEAN-JACQUES ROUSSEAU 75001 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Société de gestion (SAS, catégorie juridique 5710 au répertoire SIRENE) éditrice du site, agréée par l’AMF sous le n° GP-20000037 selon ses mentions légales"
+ville:
+  - "Paris"
+site_web: "https://www.50partners.fr/"
+page_utile: "https://www.50partners.fr/programmes/sante"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Réseau d’entrepreneurs qui suit des start-up dans quatre programmes : Tech, Impact, Health et Web3 ; le programme santé retient 6 à 8 projets par an en e-santé, medtech et biotech."
+ecosysteme: "Programme santé « 50 Partners Santé », présenté par le site comme « l’accélérateur 50 Partners dédié à l’accompagnement des projets les plus innovants de la e-santé, la medtech et la biotech » (6 à 8 projets sélectionnés par an selon cette page)."
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.50partners.fr/"
+    titre: "Site officiel — 50 Partners"
+    consulte_le: 2026-09-29
+  - url: "https://www.50partners.fr/programmes/sante"
+    titre: "50 Partners Health — page du programme santé"
+    consulte_le: 2026-09-29
+  - url: "https://www.50partners.fr/mentions-legales"
+    titre: "Mentions légales — 50 Partners"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/508000700"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — 50 Partners Gestion"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Incubators »"
+    consulte_le: 2026-09-02
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN, SIRET et siège : ceux de 50 Partners Gestion SAS, éditrice du site selon ses mentions légales (RCS Paris 508 000 700), confirmés au registre (recherche-entreprises.api.gouv.fr, 2026-09-29). Le registre compte d’autres sociétés « 50 PARTNERS … » à la même adresse (véhicules d’investissement, dont « 50 PARTNERS SANTE », SIREN 901262808) : elles ne sont pas l’opérateur de l’accélérateur et ne sont pas retenues. Date de création laissée vide (celle du registre est une immatriculation). Fusion du 2026-09-29 : la fiche accelerateur-50-partners-sante (tableur sans source primaire) décrivait le programme santé de 50 Partners ; son contenu est repris dans `ecosysteme` et sa source documentaire est conservée ; l’ancienne adresse redirige vers cette fiche."
+note_publique: "L’opérateur de l’accélérateur est 50 Partners Gestion ; les autres sociétés « 50 Partners » à la même adresse sont des véhicules d’investissement. Son programme santé est décrit ici."

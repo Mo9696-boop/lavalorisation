@@ -1,0 +1,92 @@
+# Fusion des lots lot-2, lot-3, lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: erc-proof-of-concept
+nom: ERC Proof of Concept
+nom_complet: ERC Proof of Concept Grant
+categorie: subvention
+niveau: europeen
+operateur: financeur-erc
+financeurs: []
+stades:
+- detection-protection
+- maturation
+beneficiaires:
+- chercheur
+domaines: []
+montant_min: 150000
+montant_max: 150000
+taux_financement: null
+duree_mois: 18
+eligibilite: >-
+  Réservé aux Principal Investigators d'une subvention ERC Starting, Consolidator, Advanced ou Synergy, pour une idée issue
+  de ce projet.
+calendrier:
+  type: vagues
+  note: >-
+    Appel annuel à plusieurs dates limites ; aucun appel ouvert au 8 octobre 2026, le suivant sera publié par l'ERC.
+echeances:
+- type: resultats
+  date: '2027-01-14'
+  precision: jour
+  libelle: 2e date limite 2026 (17 septembre 2026)
+  source: https://erc.europa.eu/apply-grant/timeframe-advanced-proof-concept-2026-evaluation
+- type: cloture
+  date: '2026-03-17'
+  precision: jour
+  libelle: Appel 2026, 1re date limite
+  source: https://erc.europa.eu/apply-grant/timeframe-advanced-proof-concept-2026-evaluation
+- type: resultats
+  date: '2026-06-10'
+  precision: jour
+  libelle: 'Appel 2026, 1re date limite : retour aux candidats'
+  source: https://erc.europa.eu/apply-grant/timeframe-advanced-proof-concept-2026-evaluation
+- type: cloture
+  date: '2026-09-17'
+  precision: jour
+  libelle: Appel 2026, 2e date limite
+  source: https://erc.europa.eu/apply-grant/timeframe-advanced-proof-concept-2026-evaluation
+taux_reussite:
+  valeur: 33
+  perimetre: '1re date limite 2026 : 182 projets sélectionnés sur 554 propositions (« un sur trois » selon l''ERC).'
+  source: https://erc.europa.eu/news-events/news/proof-of-concept-grants-2026
+  consulte_le: '2026-10-08'
+delai_decision:
+  mois: 4
+  libelle: >-
+    2e date limite 2026 : dépôt jusqu'au 17 septembre 2026, retour aux candidats prévu le 14 janvier 2027 (pour la 1re date
+    limite : dépôt le 17 mars, retour le 10 juin 2026).
+  source: https://erc.europa.eu/apply-grant/timeframe-advanced-proof-concept-2026-evaluation
+  consulte_le: '2026-10-08'
+site_web: https://erc.europa.eu
+page_officielle: https://erc.europa.eu/apply-grant/proof-concept
+statut: clos
+sources:
+- url: https://erc.europa.eu/apply-grant/proof-concept
+  document: null
+  titre: Proof of Concept Grant — European Research Council
+  consulte_le: '2026-11-12'
+- url: https://erc.europa.eu/apply-grant/timeframe-advanced-proof-concept-2026-evaluation
+  document: null
+  titre: Page officielle — ERC Proof of Concept
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de la recherche (ERC)
+financeurs_noms:
+- Union européenne (Horizon Europe)
+resume: Finance la preuve de concept d'un résultat ERC, y compris la stratégie de protection.
+region: null
+conditions:
+- Être porteur d'une subvention ERC principale, en cours ou terminée après le 1er janvier 2025
+- Une seule candidature par appel
+- Être employé par l'établissement d'accueil pendant tout le projet
+selection:
+  etapes:
+  - etape: dossier
+    libelle: dépôt en une seule étape, évaluation sur le seul critère d'excellence
+    delai: null
+  audition: null
+  source: https://erc.europa.eu/apply-grant/proof-concept
+  consulte_le: '2026-10-22'

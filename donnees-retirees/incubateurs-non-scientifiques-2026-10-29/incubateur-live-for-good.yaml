@@ -1,0 +1,58 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-live-for-good"
+nom: "Live for Good"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "813549391"
+siret: "81354939100015"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "75"
+adresse: "6 B AVENUE DE VILLARS 75007 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville: []
+site_web: "https://www.live-for-good.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Jeunes de 18 à 30 ans porteurs d’un projet à impact social ou environnemental"
+mission: "Association qui accompagne gratuitement, depuis 2015, les jeunes qui entreprennent pour l'impact social et environnemental, à travers plusieurs programmes."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.live-for-good.org/"
+    titre: "Site officiel — Live for Good"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/813549391"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LIVE FOR GOOD"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN, SIRET et siège : l'association « LIVE FOR GOOD » est inscrite au registre (active) à l'adresse que donne le site (6B avenue de Villars, 75007 Paris ; relus le 2026-10-03). Programmes cités sur le site : Spark, Start for Good, VC Ready."
+note_publique: "Programmes cités sur le site : Spark, Start for Good, VC Ready."

@@ -1,0 +1,70 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-agoranov"
+nom: "Agoranov"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "433417995"
+siret: "43341799500043"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "96 B BOULEVARD RASPAIL 75006 PARIS"
+chef_de_file: null
+rattachement: "Fondé notamment par Sorbonne Université ; le site cite parmi ses fondateurs PSL, Télécom Paris, Sorbonne Université et Inria"
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.agoranov.com/"
+page_utile: "https://www.agoranov.com/candidater"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+  - "Industrie et greentech"
+  - "Numérique"
+  - "Santé"
+mission: "Incubateur parisien qui accompagne la création de start-up deeptech (industrie et greentech, numérique, santé) et leur propose bureaux et laboratoires."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "4. Deeptech / technologie de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-d-entreprises-innovantes-lies-la-recherche-publique-46262"
+    titre: "MESR — Les incubateurs d'entreprises innovantes liés à la recherche publique (publié le 18 avril 2018)"
+    consulte_le: 2026-09-29
+  - url: "https://www.agoranov.com/"
+    titre: "Site officiel — Agoranov"
+    consulte_le: 2026-10-03
+  - url: "https://www.sorbonne-universite.fr/en/news/sorbonne-university-cite-de-linnovation-bridge-between-universities-and-rd-companies"
+    titre: "Sorbonne Université — Cité de l’innovation (Agoranov, fondé par Sorbonne Université)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/433417995"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — AGORANOV"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique figurant sur la liste du ministère (MESR, 2017). SIREN confirmé : l'adresse du registre est celle du site officiel. Date de création laissée vide : le registre porte le 2000-03-01 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur. Aucune page de mentions légales trouvée (/mentions-legales/ en 404). Historique : fusion du 2026-09-28 avec la fiche en double incubateur-agoranov-deeptech (l'ancienne adresse redirige ici)."
+note_publique: "Incubateur de la recherche publique figurant sur la liste du ministère (2017)."

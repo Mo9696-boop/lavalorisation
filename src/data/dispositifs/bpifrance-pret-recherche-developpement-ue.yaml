@@ -1,0 +1,53 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-recherche-developpement-ue
+nom: Prêt recherche & développement UE
+nom_complet: Prêt Recherche & Développement UE (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- Fonds européen d'investissement (garantie InvestEU)
+resume: Prêt sans garantie pour les PME et petites ETI innovantes qui engagent des dépenses de R&D.
+region: null
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: 50000
+montant_max: 2000000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  PME ou petite ETI (moins de 500 salariés) justifiant d'une innovation : aide récente, brevet, R&D importante ou investisseur
+  en capital-risque.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-recherche-developpement-ue
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-recherche-developpement-ue
+  document: null
+  titre: Prêt Recherche & Développement UE — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+conditions:
+- PME (moins de 250 personnes) ou petite ETI (moins de 500 salariés)
+- Prêt limité aux fonds propres et quasi-fonds propres de l'entreprise
+- 3 ans de différé de remboursement du capital
+- Frais de dossier de 0,40 % du prêt, au moins 500 €
+- Retenue de garantie de 5 % du prêt au décaissement

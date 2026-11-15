@@ -1,0 +1,87 @@
+# Ressources — lot E du 2026-10-23.
+id: scopus
+titre: "Scopus"
+type: outil
+organisme: "Elsevier"
+url: "https://www.elsevier.com/products/scopus"
+langue: en
+section: ressources
+resume: "Base de résumés et de citations sélectionnés par des experts : articles, livres, prépublications, profils d’auteurs et indicateurs comme CiteScore. Elle sert à trouver des experts et à analyser la production d’une équipe ou d’un établissement."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: payant
+langues:
+  - en
+question: "Qui sont les experts de ce sujet et quel est leur impact ?"
+etapes:
+  - geste: ouvrir
+    titre: Ouvrir la recherche d’auteurs gratuite
+    cible: Author Search
+    saisie: null
+    resultat: 'Formulaire Scopus Preview, sans compte : nom, prénom, affiliation ou ORCID.'
+    adresse: null
+  - geste: taper
+    titre: Taper nom et prénom
+    cible: Enter last name
+    saisie: Aspect ; Alain
+    resultat: '1 author results : 228 documents, Laboratoire Charles Fabry, Palaiseau, France.'
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir le profil
+    cible: Aspect, Alain
+    saisie: null
+    resultat: 20 071 citations dans 13 693 documents ; h-index 55.
+    adresse: null
+  - geste: lire
+    titre: Repérer les co-auteurs
+    cible: Co-authors (433)
+    saisie: null
+    resultat: '433 co-auteurs ; dernier article : New Journal of Physics, 2026.'
+    adresse: null
+cas_usage:
+  - "Identifier des experts sur une technologie"
+  - "Analyser la production d’un laboratoire"
+  - "Comparer des revues par leurs indicateurs"
+forces:
+  - "Revues retenues par un comité de sélection"
+  - "Profils d’auteurs remplis automatiquement"
+  - "Indicateurs par revue, article, auteur, établissement"
+limites:
+  - "Payant : l’accès passe souvent par la bibliothèque de votre établissement"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 100000000
+    unite: null
+    libelle: "notices au minimum"
+    source: "https://www.elsevier.com/products/scopus"
+    consulte_le: 2026-10-23
+  - valeur: 19500000
+    unite: null
+    libelle: "profils d’auteurs consultables au minimum"
+    source: "https://www.elsevier.com/products/scopus"
+    consulte_le: 2026-10-23
+liens:
+  - scanr
+  - hal
+organisation: null
+logo: null
+sources:
+  - url: "https://www.elsevier.com/products/scopus"
+    document: null
+    titre: "Elsevier — page produit Scopus"
+    consulte_le: 2026-10-23
+  - url: "https://www.scopus.com/results/authorNamesList.uri?st1=Aspect&st2=Alain&origin=searchauthorfreelookup"
+    document: null
+    titre: Scopus Preview — résultats auteur « Aspect, Alain »
+    consulte_le: 2026-10-23
+  - url: "https://www.scopus.com/authid/detail.uri?authorId=57204347509"
+    document: null
+    titre: Scopus Preview — profil auteur Aspect, Alain (57204347509)
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

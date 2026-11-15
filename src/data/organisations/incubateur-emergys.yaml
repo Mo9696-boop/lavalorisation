@@ -1,0 +1,73 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-emergys"
+nom: "Emergys Bretagne"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Bretagne"
+departement: null
+adresse: null
+chef_de_file: "7 Technopoles Bretagne (association, SIREN 808321293)"
+rattachement: null
+nature: "Incubateur sans personnalité juridique propre, géré par la fédération des technopoles bretonnes"
+ville:
+  - "Brest"
+  - "Lannion"
+  - "Lorient"
+  - "Quimper"
+  - "Rennes"
+  - "Saint-Brieuc"
+  - "Vannes"
+site_web: "https://7technopoles-bretagne.bzh/"
+page_utile: "https://7technopoles-bretagne.bzh/rubrique/incuber/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+mission: "Incubateur régional qui accompagne des porteurs de projets innovants en Bretagne, de l'idée à la création d'entreprise, en lien avec la recherche publique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "4. Deeptech / technologie de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://7technopoles-bretagne.bzh/rubrique/incuber/"
+    titre: "Les 7 Technopoles de Bretagne — Incuber (Emergys Bretagne)"
+    consulte_le: 2026-10-01
+  - url: "https://7technopoles-bretagne.bzh/mentions-legales/"
+    titre: "Les 7 Technopoles de Bretagne — Mentions légales"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/808321293"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — 7 TECHNOPOLES BRETAGNE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Labellisé incubateur de la recherche publique, actif depuis 1999 et géré depuis 2015 par la fédération 7 Technopoles Bretagne, avec le soutien de la Région et du ministère (page « Incuber »). Les projets sont suivis par les sept technopoles bretonnes. Emergys n'a pas de SIREN propre ; celui de l'association 7 Technopoles Bretagne (Quimper) est indiqué comme porteur. Ne pas confondre avec la société parisienne « EMERGYS » (SIREN 501675466), sans rapport."
+note_publique: "Incubateur de la recherche publique actif depuis 1999, géré depuis 2015 par 7 Technopoles Bretagne. À ne pas confondre avec la société parisienne EMERGYS, sans rapport."

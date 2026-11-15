@@ -1,0 +1,82 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - SIREN, SIRET, adresse et date de creation de la fondation lus dans le registre des entreprises (absents du document)
+id: ihu-imagine
+nom: "Institut Imagine"
+nom_complet: "Institut des maladies génétiques Imagine"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "499166510"
+siret: "49916651000028"
+date_creation: "2007-06-15"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "24 boulevard du Montparnasse, 75015 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Fondation de coopération scientifique (Fondation Imagine)"
+ville:
+  - "Paris"
+site_web: "https://www.institutimagine.org/fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Maladies génétiques"
+mission: "Comprendre, diagnostiquer et traiter les maladies génétiques en rassemblant chercheurs, médecins et patients sur le campus de l’hôpital Necker-Enfants malades."
+ecosysteme: "Partenaires du projet déclarés à l’ANR : AP-HP, Inserm, Département de Paris, Association française contre les myopathies, Fondation Hôpitaux de France – Hôpitaux de Paris, Université Paris Cité. Situé à l’hôpital Necker-Enfants malades (AP-HP). Membre du consortium MEDITWIN (jumeaux numériques), annoncé le 11 décembre 2023."
+voies_valorisation:
+  - "Transfert de technologie"
+  - "Partenariats industriels"
+  - "Essais cliniques"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — premier appel IHU (Investissements d’avenir), sélection 2011"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (Investissements d’avenir), montant cumulé, juin 2011 – décembre 2028"
+    valeur: 91943137
+    annee: 2026
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-10-IAHU-0001"
+  - indicateur: "Subvention IHU initiale (Investissements d’avenir), sur dix ans"
+    valeur: 64.7
+    annee: 2011
+    unite: "M€"
+    source: "https://www.institutimagine.org/fr/financements-52"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-10-IAHU-0001"
+    titre: "ANR, fiche du projet 10-IAHU-0001 (Imagine)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/499166510"
+    titre: "Annuaire des entreprises, fiche SIREN 499166510"
+    consulte_le: 2026-10-03
+  - url: "https://www.institutimagine.org/fr/une-gouvernance-publique-et-privee-69"
+    titre: "Institut Imagine, « Une gouvernance publique et privée »"
+    consulte_le: 2026-10-03
+  - url: "https://www.institutimagine.org/fr/financements-52"
+    titre: "Institut Imagine, « Financements »"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2024/France2030-IHU-synthese-suivi_2011-2022.pdf"
+    titre: "ANR, synthèse du suivi de l’action IHU 2011-2022"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/7-ihu-lies-lap-hp-laureats-dans-le-cadre-de-lappel-projets"
+    titre: "AP-HP, « 7 IHU liés à l’AP-HP lauréats dans le cadre de l’appel à projets “Instituts Hospitalo-Universitaires – IHU 3” de l’Agence Nationale de la Recherche » (16 mai 2023)"
+    consulte_le: 2026-09-26
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Son Département Innovation et Valorisation a sa propre fiche parmi les services de valorisation. Premier IHU labellisé, en 2011 (Institut Imagine)."
+note_publique: "Premier IHU labellisé, en 2011. Son Département Innovation et Valorisation a sa propre fiche parmi les services de valorisation."

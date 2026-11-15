@@ -1,0 +1,70 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: google-patents
+titre: "Google Patents"
+type: outil
+organisme: "Google"
+url: "https://patents.google.com/"
+langue: en
+section: ressources
+resume: "Moteur de recherche de brevets du monde entier, en texte intégral, avec traduction anglaise automatique. Une case permet d’y mêler la littérature scientifique de Google Scholar pour un premier état de l’art."
+stades:
+  - recherche
+  - detection-protection
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - multi
+question: "Que contiennent les brevets proches de mon idée ?"
+etapes:
+  - geste: taper
+    titre: "Taper sujet, pays et titulaire"
+    cible: null
+    saisie: "sodium ion battery country:FR assignee:CNRS"
+    resultat: "Après Entrée : « Assignee: CNRS; Country: FR; » au-dessus de la liste."
+  - geste: cliquer
+    titre: "Ouvrir le premier brevet"
+    cible: "IONIC LIQUID ELECTROLYTES COMPRISING A SURFACTANT AND ELECTROCHEMICAL DEVICES …"
+    saisie: null
+    resultat: "Résumé traduit du français, classifications, titulaires CNRS et CEA."
+  - geste: lire
+    titre: "Lire le statut"
+    cible: "Status"
+    saisie: null
+    resultat: "Ici « Expired - Fee Related » : le brevet n’est plus maintenu."
+cas_usage:
+  - "Faire un premier tour d’horizon avant une déclaration d’invention"
+  - "Lire les revendications d’un brevet étranger traduit"
+  - "Retrouver les brevets d’un organisme de recherche"
+forces:
+  - "Interface très simple, sans compte"
+  - "Texte intégral et traduction automatique"
+  - "Citations, événements juridiques et liens vers Espacenet"
+limites:
+  - "Statut juridique : seules les bases des offices font foi"
+  - "Filtre titulaire large : copropriétés incluses"
+  - "Interface en anglais"
+chiffres: []
+liens:
+  - registre-europeen-brevets
+  - data-inpi
+  - hal
+organisation: null
+logo: ressource-google-patents.png
+sources:
+  - url: "https://patents.google.com/"
+    document: null
+    titre: "Google Patents — accueil et aide à la recherche avancée"
+    consulte_le: 2026-10-09
+  - url: "https://patents.google.com/?q=(sodium+ion+battery)&assignee=CNRS&country=FR&oq=sodium+ion+battery+country:FR+assignee:CNRS"
+    document: null
+    titre: "Google Patents — résultats « sodium ion battery country:FR assignee:CNRS »"
+    consulte_le: 2026-10-09
+  - url: "https://patents.google.com/patent/FR2933814A1/en"
+    document: null
+    titre: "Google Patents — notice FR2933814A1"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,57 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-initium-universite-de-montpellier"
+nom: "INITIUM"
+nom_complet: "INITIUM, l'incubateur de l'Université de Montpellier"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: null
+chef_de_file: "Université de Montpellier"
+rattachement: null
+nature: "Service interne d'une université"
+ville:
+  - "Montpellier"
+site_web: "https://incubateur-initium.edu.umontpellier.fr/"
+page_utile: "https://incubateur-initium.edu.umontpellier.fr/a-propos/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+mission: "Accompagne la création de start-up qui valorisent la recherche du site académique montpelliérain, autour des axes nourrir, soigner et protéger."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "2. Incubateurs universitaires / entrepreneuriat académique"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://incubateur-initium.edu.umontpellier.fr/a-propos/"
+    titre: "INITIUM — À propos"
+    consulte_le: 2026-09-29
+  - url: "https://incubateur-initium.edu.umontpellier.fr/2022/09/01/lancement-de-initium-lincubateur-de-luniversite-de-montpellier-et-de-li-site/"
+    titre: "INITIUM — Lancement de l'incubateur de l'Université de Montpellier et de l'I-SITE (septembre 2022)"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Lancé en septembre 2022 par l'Université de Montpellier et l'I-SITE ; périmètre du pôle universitaire d'innovation montpelliérain. Programmes : INISTART (pré-incubation), incubation, accélération. Adresse indiquée : 163 rue Auguste Broussonnet, Montpellier. Pas de personnalité juridique propre."
+note_publique: "Lancé en septembre 2022 par l’Université de Montpellier et l’I-SITE. Programmes : INISTART (pré-incubation), incubation, accélération. 163 rue Auguste Broussonnet, Montpellier."

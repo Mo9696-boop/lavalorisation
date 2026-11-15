@@ -1,0 +1,69 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-ast
+nom: "Aquitaine Science Transfert"
+nom_complet: "SATT AQUITAINE"
+sigle: "AST"
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "753027663"
+siret: "75302766300040"
+date_creation: "2012-07-17"
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "33"
+adresse: "Bâtiment A31, 351 cours de la Libération, 33400 Talence, France"
+ville:
+  - "Talence"
+site_web: "https://www.ast-innovations.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/753027663"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Territoire néo-aquitain de recherche publique"
+mission: "Détecte et évalue les inventions de la recherche publique néo-aquitaine, les protège, finance leur maturation, puis les cède par licence à une entreprise ou aide à créer une start-up."
+ecosysteme: "Actionnaires : Bpifrance, Université de Bordeaux, CNRS, Bordeaux INP, Université de Pau et des Pays de l’Adour et Inserm. AST valorise aussi la recherche du CHU de Bordeaux, de l’Institut Bergonié, de l’Université Bordeaux Montaigne, de l’ESTIA, de Bordeaux Sciences Agro, de Sciences Po Bordeaux et, depuis 2019, de La Rochelle Université."
+voies_valorisation:
+  - "Détection et évaluation des inventions"
+  - "Stratégie de propriété intellectuelle"
+  - "Maturation technico-économique"
+  - "Licences"
+  - "Collaborations"
+  - "Création de start-up"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://www.ast-innovations.com/decouvrez-ast/notre-mission"
+    titre: "Notre mission — Aquitaine Science Transfert"
+    consulte_le: 2026-10-02
+  - url: "https://www.ast-innovations.com/decouvrez-ast/gouvernance"
+    titre: "Gouvernance — Aquitaine Science Transfert"
+    consulte_le: 2026-10-02
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/753027663"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SATT AQUITAINE"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: null

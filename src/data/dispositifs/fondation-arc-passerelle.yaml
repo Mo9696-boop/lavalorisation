@@ -1,0 +1,72 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: fondation-arc-passerelle
+nom: Passerelle
+nom_complet: Appel à projets Passerelle
+categorie: bourse
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+stades:
+- recherche
+beneficiaires:
+- chercheur
+domaines:
+- cancer
+montant_min: null
+montant_max: 100000
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Chercheurs en cancérologie qui se présenteront à un concours de recrutement d'un EPST dans l'année suivant le financement.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 16 juin 2026.
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/passerelle/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/passerelle/
+  document: null
+  titre: Passerelle — Fondation ARC
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+resume: Un an de salaire et de fonctionnement pour préparer un concours de recrutement en cancérologie.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-02-24'
+  precision: jour
+  libelle: Passerelle 2026, ouverture
+  source: https://www.fondation-arc.org/appels-a-projets/passerelle/
+- type: cloture
+  date: '2026-06-16'
+  precision: jour
+  libelle: Passerelle 2026, clôture (15 h)
+  source: https://www.fondation-arc.org/appels-a-projets/passerelle/
+depenses:
+- salaire-porteur
+- fonctionnement
+conditions:
+- Chercheur non statutaire
+- Se présenter à un concours de recrutement d'un EPST dans l'année qui suit le financement
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt du dossier
+    delai: null
+  - etape: comite
+    libelle: Examen par les instances scientifiques de la Fondation ARC
+    delai: null
+  - etape: resultats
+    libelle: Vote du Conseil d'administration
+    delai: null
+  audition: null
+  source: https://www.fondation-arc.org/appels-a-projets/passerelle/
+  consulte_le: '2026-10-22'

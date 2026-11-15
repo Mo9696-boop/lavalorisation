@@ -1,0 +1,2 @@
+/organisation/cabinet-conseil-whyn /conseil/cabinets/tous-les-cabinets 301
+/organisation/cabinet-conseil-vaucher-tisseront /conseil/cabinets/tous-les-cabinets 301

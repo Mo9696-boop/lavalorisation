@@ -1,0 +1,121 @@
+accroche: 'Transformer un résultat de laboratoire en technologie démontrée : preuve de concept, prototype, propriété intellectuelle consolidée.'
+# Plage TRL : lecture éditoriale de LaValorisation (ce que le stade est), pas une règle officielle.
+trl:
+  de: 4
+  a: 6
+  pourquoi: "La technologie validée en laboratoire est éprouvée puis démontrée dans un environnement pertinent."
+  lecture_editoriale: true
+sortie: Une technologie démontrée, protégée, prête pour une licence ou une start-up.
+chiffres_cles:
+- valeur: 275000000
+  unite: €
+  libelle: France 2030 pour pré-maturation et maturation
+  source: https://www.cnrsinnovation.com/aap-premat-mat/
+  annee: null
+- valeur: 332000000
+  unite: €
+  libelle: investis par les SATT en maturation, cumul 2019
+  source: https://www.enseignementsup-recherche.gouv.fr/fr/les-societes-d-acceleration-du-transfert-de-technologies-satt-47688
+  annee: 2019
+- valeur: 150000
+  unite: €
+  libelle: forfait d'une ERC Proof of Concept
+  source: https://erc.europa.eu/apply-grant/proof-concept
+  annee: 2026
+- valeur: 2500000
+  unite: €
+  libelle: maximum d'une subvention EIC Transition
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+  annee: 2026
+- valeur: 100000000
+  unite: €
+  libelle: budget EIC Transition en 2026
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+  annee: 2026
+acteurs:
+- famille: SATT
+  role: Financent la maturation et la preuve de concept
+  exemples:
+  - organisme-reseau-satt
+  - satt-pulsalys
+- famille: Organismes de recherche
+  role: Programmes internes de prématuration et maturation
+  exemples:
+  - service-cnrs-innovation
+  - service-inserm-transfert
+- famille: État (France 2030)
+  role: Finance les consortia de pré-maturation et maturation
+  exemples:
+  - france-2030-maturation-prematuration
+- famille: Bpifrance
+  role: Subventions aux PME et jeunes start-up deeptech
+  exemples:
+  - bpifrance-subvention-innovation
+  - bpifrance-bourse-french-tech-emergence
+- famille: Régions
+  role: Subventions de preuve de concept pour laboratoires
+  exemples:
+  - region-occitanie-preuve-de-concept
+  - region-normandie-maturation
+- famille: Union européenne
+  role: Subventions pour projets issus de recherche européenne
+  exemples:
+  - erc-proof-of-concept
+  - eic-transition
+points_attention:
+- texte: Chez Bpifrance, aucune dépense engagée avant le dépôt de la demande n'est retenue.
+  source: https://www.bpifrance.fr/catalogue-offres/subvention-innovation
+- texte: En Occitanie, déposer au moins trois mois avant le démarrage du projet.
+  source: https://www.laregion.fr/Dispositif-Preuve-de-concept
+- texte: En Auvergne-Rhône-Alpes, un accord de consortium détaillant la stratégie de PI est demandé.
+  source: https://www.auvergnerhonealpes.fr/aides/financer-le-developpement-de-preuves-de-concept-avec-les-partenariats-dinnovation-auvergne
+- texte: En Normandie, le projet doit être soumis pour avis à une SATT.
+  source: https://www.normandie.fr/prematuration-maturation-et-valorisation-de-la-recherche
+- texte: L'EIC Transition n'accepte que des résultats de projets éligibles, à TRL 3 achevé ou 4.
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+suite: Une preuve de concept établie et une faisabilité technique, économique et juridique démontrée ouvrent l'accès au concours i-Lab et à la création d'entreprise.
+liens_utiles:
+- titre: Les sociétés d'accélération du transfert de technologies (SATT)
+  url: https://www.enseignementsup-recherche.gouv.fr/fr/les-societes-d-acceleration-du-transfert-de-technologies-satt-47688
+- titre: Un appel à projet « Maturation / Pré-maturation » sur les objectifs de France 2030, pour transférer les résultats de la recherche au marché
+  url: https://www.cnrsinnovation.com/aap-premat-mat/
+- titre: Subvention innovation
+  url: https://www.bpifrance.fr/catalogue-offres/subvention-innovation
+- titre: 'ERC Proof of Concept Grant: Bridging Research and Innovation'
+  url: https://erc.europa.eu/apply-grant/proof-concept
+- titre: EIC Transition
+  url: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+sources:
+- url: https://www.normandie.fr/prematuration-maturation-et-valorisation-de-la-recherche
+  titre: Prématuration, maturation et valorisation de la recherche — Région Normandie
+  consulte_le: '2026-10-05'
+- url: https://www.cnrsinnovation.com/aap-premat-mat/
+  titre: Appel à projet premat-mat — CNRS Innovation
+  consulte_le: '2026-10-05'
+- url: https://www.pulsalys.fr/article/programme-maturationpre-maturation-france-2030
+  titre: Programme Maturation / Pré-maturation France 2030 — PULSALYS
+  consulte_le: '2026-10-05'
+- url: https://www.enseignementsup-recherche.gouv.fr/fr/les-societes-d-acceleration-du-transfert-de-technologies-satt-47688
+  titre: Les sociétés d'accélération du transfert de technologies (SATT) — MESR
+  consulte_le: '2026-10-05'
+- url: https://erc.europa.eu/apply-grant/proof-concept
+  titre: 'ERC Proof of Concept Grant: Bridging Research and Innovation — ERC'
+  consulte_le: '2026-10-05'
+- url: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+  titre: EIC Transition — European Innovation Council
+  consulte_le: '2026-10-05'
+- url: https://www.bpifrance.fr/catalogue-offres/subvention-innovation
+  titre: Subvention innovation — Bpifrance
+  consulte_le: '2026-10-05'
+- url: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence
+  titre: Bourse French Tech Emergence — Bpifrance
+  consulte_le: '2026-10-05'
+- url: https://www.laregion.fr/Dispositif-Preuve-de-concept
+  titre: Dispositif « Preuve de concept » — Région Occitanie
+  consulte_le: '2026-10-05'
+- url: https://www.auvergnerhonealpes.fr/aides/financer-le-developpement-de-preuves-de-concept-avec-les-partenariats-dinnovation-auvergne
+  titre: Preuves de concept — Partenariats d'innovation Auvergne-Rhône-Alpes
+  consulte_le: '2026-10-05'
+- url: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+  titre: Concours d'innovation i-Lab — Bpifrance
+  consulte_le: '2026-10-05'

@@ -1,0 +1,254 @@
+---
+/**
+ * « Financer une thèse » — sur /financement et sur la page du stade
+ * Recherche. Il mène à /financement/theses.
+ *
+ * Un bloc posé sur la page, pas une boîte : le titre est le lien, puis le
+ * nombre de financements recensés (compté au build). Dessous, deux lectures
+ * utiles (remplacent les cases, 2026-10-15 — le propriétaire : « ça sert à
+ * rien ») :
+ *   1. les trois prochaines dates limites, chacune menant à sa fiche ;
+ *   2. qui finance, en une ligne : famille et nombre, chaque famille menant à
+ *      son groupe sur /financement/theses.
+ */
+import Icone from './Icone.astro';
+import { FAMILLES_THESES, estUneThese, familleThese, nomDispositif, tousLesDispositifs } from '../lib/financement';
+import { bornes, dateEnMorceaux, etatDe, isoFin, moisCourt } from '../lib/echeances';
+
+const auj = new Date();
+const theses = (await tousLesDispositifs()).filter(estUneThese);
+const familles = FAMILLES_THESES.map((f) => ({
+  ...f,
+  n: theses.filter((d) => familleThese(d) === f.cle).length,
+})).filter((f) => f.n > 0);
+/* Ouverts aujourd'hui, avec une date limite connue : la plus proche d'abord. */
+const prochaines = theses
+  .map((d) => ({ d, ...etatDe(d, auj) }))
+  .filter((x) => x.etat === 'ouvert' && x.cle?.type === 'cloture')
+  .sort((a, b) => +bornes(a.cle!)[0] - +bornes(b.cle!)[0])
+  .slice(0, 3)
+  .map((x) => ({ d: x.d, jour: dateEnMorceaux(x.cle!).jour, mois: moisCourt(bornes(x.cle!)[0].getMonth()), fin: isoFin(x.cle!) }));
+---
+
+
+<div class="theses-bloc">
+  <a class="theses-bloc__haut" href="/financement/theses">
+    <span class="theses-bloc__icone" aria-hidden="true">
+      <Icone nom="doctorant" taille={30} />
+    </span>
+    <span class="theses-bloc__texte">
+      <span class="theses-bloc__titre">Financer une thèse</span>
+      <span class="theses-bloc__compte"><b>{theses.length}</b> financements recensés</span>
+    </span>
+    <svg class="theses-bloc__aller" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+  </a>
+  {
+    prochaines.length > 0 && (
+      <div class="theses-bloc__partie" data-prochaines>
+        <p class="theses-bloc__sur">Prochaines dates limites</p>
+        <ul class="theses-bloc__dates">
+          {prochaines.map(({ d, jour, mois, fin }) => (
+            <li data-date-fin={fin} data-si-passee="retirer">
+              <a class="theses-bloc__date" href={`/financement/dispositif/${d.id}`}>
+                <span class="theses-bloc__jour">
+                  {jour && <b>{jour}</b>}
+                  {mois}
+                </span>
+                <span class="theses-bloc__quoi">
+                  <span class="theses-bloc__nom">{nomDispositif(d)}</span>
+                  {d.operateur_nom && <span class="theses-bloc__qui">{d.operateur_nom}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    familles.length > 0 && (
+      <div class="theses-bloc__partie">
+        <p class="theses-bloc__sur">Qui finance</p>
+        <ul class="theses-bloc__familles">
+          {familles.map((f) => (
+            <li>
+              <a href={`/financement/theses#f-${f.cle}`}>
+                {f.nom} <b>{f.n}</b>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  /* Une date limite passée quitte la liste, à la date du visiteur ; la liste
+     vide disparaît. */
+  import { masquerDatesPassees } from '../scripts/dates-passees';
+  document.querySelectorAll<HTMLElement>('[data-prochaines]').forEach((b) => {
+    masquerDatesPassees(b);
+    if (!b.querySelector('li')) b.remove();
+  });
+</script>
+
+<style>
+  .theses-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-4);
+    height: 100%;
+    padding-top: var(--e-3);
+    border-top: var(--trait) solid var(--encre);
+  }
+  .theses-bloc__haut {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-3);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .theses-bloc__haut:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .theses-bloc__icone {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .theses-bloc__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .theses-bloc__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--primaire-texte);
+  }
+  .theses-bloc__haut:hover .theses-bloc__titre {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .theses-bloc__aller {
+    color: var(--primaire-texte);
+  }
+  .theses-bloc__compte {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .theses-bloc__compte b {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    color: var(--texte);
+  }
+  .theses-bloc__partie {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+  .theses-bloc__sur {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .theses-bloc__dates {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .theses-bloc__dates li + li {
+    border-top: 1px solid var(--n-300);
+  }
+  .theses-bloc__date {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-3);
+    padding: var(--e-2) 0;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .theses-bloc__date:hover .theses-bloc__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .theses-bloc__jour {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--texte-2);
+    line-height: 1.1;
+  }
+  .theses-bloc__jour b {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--texte);
+  }
+  .theses-bloc__quoi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .theses-bloc__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .theses-bloc__qui {
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .theses-bloc__familles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .theses-bloc__familles a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--e-1);
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--n-300);
+    border-radius: 999px;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .theses-bloc__familles a:hover {
+    border-color: var(--encre);
+  }
+  .theses-bloc__familles b {
+    color: var(--primaire-texte);
+    font-weight: 800;
+  }
+</style>

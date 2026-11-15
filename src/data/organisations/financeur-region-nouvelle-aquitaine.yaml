@@ -1,0 +1,63 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-nouvelle-aquitaine"
+nom: "Région Nouvelle-Aquitaine"
+nom_complet: "Région Nouvelle-Aquitaine"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200053759"
+siret: "20005375900011"
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: "Hôtel de Région, 14 rue François de Sourdis, 33000 Bordeaux"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Bordeaux"
+site_web: "https://www.nouvelle-aquitaine.fr/"
+page_utile: "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/recherche-developpement-rd-start"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Aide à l'innovation R&D Start-up"
+  - "Pass Start-up : démarrage ou étape structurante (subvention plafonnée à 50 000 €, 60 000 € en version bonifiée)"
+  - "Accélération Start-up"
+mission: "La Région Nouvelle-Aquitaine encourage la naissance et la croissance des start-up : elle soutient les programmes de recherche et développement des jeunes entreprises innovantes et contribue au démarrage de leur projet ou à une étape structurante."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.nouvelle-aquitaine.fr/"
+    titre: "Région Nouvelle-Aquitaine — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.nouvelle-aquitaine.fr/mentions-legales"
+    titre: "Région Nouvelle-Aquitaine — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/recherche-developpement-rd-start"
+    titre: "Région Nouvelle-Aquitaine — Aide à l'innovation pour les start-up (R&D Start-up)"
+    consulte_le: "2026-10-05"
+  - url: "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start"
+    titre: "Région Nouvelle-Aquitaine — Pass Start-up"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200053759"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION NOUVELLE-AQUITAINE, SIREN 200053759, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN donné par les mentions légales du site (« collectivité territoriale (SIREN n°200053759) ») ; SIRET du siège et adresse repris du registre."

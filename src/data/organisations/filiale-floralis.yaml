@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-floralis
+nom: "FLORALIS"
+nom_complet: "UGA FILIALE"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "452135452"
+siret: "45213545200038"
+date_creation: "2004-02-09"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "38"
+adresse: "7 allée de Palestine, 38610 Gières, France"
+chef_de_file: null
+rattachement: "Université Grenoble Alpes"
+nature: "SAS, filiale de valorisation"
+ville:
+  - "Gières"
+site_web: "https://www.floralis.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Interface entre les laboratoires de l’Université Grenoble Alpes et le monde socio-économique : développement technologique et mise en place de collaborations de recherche."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.floralis.fr/"
+    titre: "Site officiel — Floralis"
+    consulte_le: 2026-10-03
+  - url: "https://www.floralis.fr/mentions"
+    titre: "Mentions légales — Floralis UGA Filiale"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/452135452"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — UGA FILIALE"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022. Dénomination au registre : UGA FILIALE ; le site se présente sous le nom « Floralis UGA Filiale »."
+note_publique: "Membre fondateur du réseau RENAFI (2022). Dénomination au registre : UGA FILIALE ; le site se présente sous le nom « Floralis UGA Filiale »."

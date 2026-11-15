@@ -1,0 +1,38 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-korn-ferry
+nom: "Korn Ferry"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de conseil en ressources humaines et de chasse de têtes, avec des bureaux à Paris et Lyon. Ses chasseurs de têtes couvrent notamment les sciences de la vie ; son équipe Sciences de la vie, qui compte des scientifiques, conseille les entreprises pharmaceutiques, biotechnologiques et de dispositifs médicaux sur leur organisation, le recrutement et le développement de leurs dirigeants."
+ville:
+  - Lyon
+  - Paris
+region: null
+site_web: "https://www.kornferry.com/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/kornferry"
+sources:
+  - url: "https://www.kornferry.com/industries/life-sciences-consulting"
+    titre: "Life Sciences (pôle sciences de la vie)"
+    consulte_le: 2026-10-18
+  - url: "https://www.kornferry.com/capabilities/talent-acquisition/executive-search"
+    titre: "Executive Search (chasse de dirigeants, dont sciences de la vie)"
+    consulte_le: 2026-10-18
+  - url: "https://www.kornferry.com/about-us/global-offices"
+    titre: "Our Offices (Paris, Lyon)"
+    consulte_le: 2026-10-18
+  - url: "https://www.kornferry.com/careers/candidates"
+    titre: "Jobs With Our Clients"
+    consulte_le: 2026-10-18
+  - url: "https://jobs.candidate.kornferry.com/jobs"
+    titre: "Job Board Korn Ferry"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Life Sciences lue : équipe de « scientists and specialists », postes listés dont Senior Client Partner Executive Search & Succession Life Sciences et Managing Partner Pharmaceutical & Biotechnology Practice ; la page parle surtout de conseil (organisation, talents, « talent acquisition »). Page Executive Search : recrutement de dirigeants (C-level), recruteurs présents notamment en « life sciences » et « healthcare ». Bureaux : Paris (90 avenue des Champs-Élysées) et Lyon (129 rue Servient). Le Job Board public (jobs.candidate.kornferry.com) ne proposait le 2026-10-18 aucune offre en France (filtre pays : États-Unis 170, Australie 10, Canada 3, Royaume-Uni 1), d'où offres_url null. Il existe aussi un site d'offres de management de transition (interimjobs.kornferry.com), non retenu. Logo : seul l'emblème « KF » (icône du site) existe en couleur ; le logo complet de l'en-tête est blanc. Aucune mention des docteurs."

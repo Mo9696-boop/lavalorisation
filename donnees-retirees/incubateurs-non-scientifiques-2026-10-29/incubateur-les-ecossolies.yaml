@@ -1,0 +1,64 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-les-ecossolies"
+nom: "Les Ecossolies"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "489682542"
+siret: "48968254200027"
+date_creation: null
+remplace_par: null
+region: "Pays de la Loire"
+departement: "44"
+adresse: "LE SOLILAB 8 RUE DE SAINT DOMINGUE 44200 NANTES"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Nantes"
+site_web: "https://www.ecossolies.fr/"
+page_utile: "https://www.ecossolies.fr/accompagnement/programmes/incubateur/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Économie sociale et solidaire"
+mission: "Réseau de l'économie sociale et solidaire de la région nantaise, qui accompagne la création d'entreprises de l'ESS, notamment par un incubateur et une fabrique à initiatives."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.ecossolies.fr/"
+    titre: "Site officiel — Les Ecossolies (adresse a Nantes, 44200)"
+    consulte_le: 2026-10-03
+  - url: "https://www.ecossolies.fr/accompagnement/programmes/incubateur/"
+    titre: "Les Ecossolies — L'incubateur"
+    consulte_le: 2026-10-01
+  - url: "https://www.ecossolies.fr/mentions-legales/"
+    titre: "Les Ecossolies — Mentions légales (SIRET 489 682 542 00027)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/489682542"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LES ECOSSOLIES"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIRET donné par les mentions légales, conforme au registre (association, Solilab, Nantes, active). Libellé au registre : « LES ECOSSOLIES »."

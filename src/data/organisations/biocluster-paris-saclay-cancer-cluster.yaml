@@ -1,0 +1,82 @@
+# Biocluster France 2030 — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - SIREN, SIRET, adresse, date de creation et nature juridique confirmes par le registre (association declaree) ; la divergence association / fondation du document est tranchee par le registre et par le ministere
+#  - source societe.com remplacee par l'Annuaire des entreprises ; source Pappers (PSCC Connect) retiree
+id: biocluster-paris-saclay-cancer-cluster
+nom: "Paris Saclay Cancer Cluster"
+nom_complet: "Paris Saclay Cancer Cluster"
+sigle: "PSCC"
+type: biocluster
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "909390031"
+siret: "90939003100039"
+date_creation: "2022-01-17"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "3 mail Dr Nicole Girard Mangin, 94800 Villejuif"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée"
+ville:
+  - "Villejuif"
+site_web: "https://www.parissaclaycancercluster.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Oncologie"
+mission: "Réunir à Villejuif les acteurs académiques, hospitaliers et industriels de l’oncologie et leur offrir un guichet unique d’accès à des services, infrastructures et projets public-privé."
+ecosysteme: "Fondé par Gustave Roussy, l’Inserm, l’Institut Polytechnique de Paris, Sanofi et l’Université Paris-Saclay. Organisations associées : Unicancer, Institut Curie, AP-HP ; laboratoires pharmaceutiques partenaires, dont Servier, Novartis, Pierre Fabre, Amgen, Ipsen et Innate Pharma. Une association distincte, PSCC Connect, réunit les partenaires économiques."
+voies_valorisation:
+  - "Partenariats industriels"
+  - "Recherche translationnelle public-privé"
+  - "Maturation de projets industriels"
+  - "Accompagnement de start-up"
+  - "Plateformes"
+stades: []
+domaines:
+  - "oncologie"
+effectif: null
+label: "Biocluster France 2030 — lancé en décembre 2022"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Équipes de recherche en oncologie déjà présentes (« plus de 48 »)"
+    valeur: 48
+    annee: 2023
+    unite: "équipes"
+    source: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+  - indicateur: "Start-up déjà présentes (« plus de 31 »)"
+    valeur: 31
+    annee: 2023
+    unite: "start-up"
+    source: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+direction: []
+sources:
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/909390031"
+    titre: "Annuaire des entreprises, fiche PARIS SACLAY CANCER CLUSTER"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.parissaclaycancercluster.org/"
+    titre: "Site du Paris Saclay Cancer Cluster"
+    consulte_le: 2026-10-03
+  - url: "https://www.parissaclaycancercluster.org/mentionslegales"
+    titre: "Paris Saclay Cancer Cluster, mentions légales"
+    consulte_le: 2026-10-03
+  - url: "https://www.parissaclaycancercluster.org/pscc-connect-association"
+    titre: "Paris Saclay Cancer Cluster, « L’association PSCC Connect »"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 1
+notes: "Le dossier de presse de l’ANR du 16 mai 2023 le nomme « Paris Saclay Cancer Campus »."
+note_publique: "Le dossier de presse de l’ANR du 16 mai 2023 le nomme « Paris Saclay Cancer Campus »."

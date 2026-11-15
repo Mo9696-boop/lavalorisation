@@ -1,0 +1,459 @@
+---
+/**
+ * La tuile d'un dispositif, dans la grille d'une page de stade.
+ *
+ * Un bouton franc (la pression .presse du site) qui se lit d'un coup d'œil :
+ * le pictogramme de la catégorie, le nom, l'opérateur, le niveau, et — quand
+ * il est publié — le montant maximal, posé sur une barre à l'échelle
+ * logarithmique commune à toute la page. Deux tuiles se comparent donc à la
+ * longueur de leur barre, sans lire un chiffre.
+ *
+ * Sous la tuile, les six stades : ceux que couvre le dispositif sont en
+ * couleur (c'est un stade : la couleur y est légitime, toujours avec son
+ * numéro dans le nom accessible). La page qui affiche des tuiles porte UNE
+ * légende de cette bande (classe .legende-stades, voir [stade].astro).
+ *
+ * Téléphone : la tuile devient une ligne de liste — le nom, le montant,
+ * l'opérateur, la nature et le niveau, le statut — sans pictogramme, sans
+ * barre ni bande (pas d'axe lisible à cette largeur), et sans cadre.
+ *
+ * Les attributs data-* servent aux filtres de la page (amélioration
+ * progressive : sans script, toutes les tuiles sont là).
+ */
+import Icone from './Icone.astro';
+import {
+  BENEFICIAIRES,
+  CATEGORIES,
+  DEPENSES,
+  NIVEAUX,
+  familleDe,
+  fourchette,
+  nomLong,
+  numeroStade,
+  statutDe,
+  urlDispositif,
+  type Dispositif,
+} from '../lib/financement';
+import { compacter, etatDe, isoFin } from '../lib/echeances';
+import { NOMS_STADES } from '../lib/stades';
+
+interface Props {
+  d: Dispositif;
+  /** L'échelle commune de la page, en euros : [bas, haut], décades entières. */
+  echelle: [number, number];
+  /** true sur une page de stade, qui porte la légende de la barre des montants
+      et des six carrés. Ailleurs, sans légende, ces dessins ne disent rien :
+      la tuile écrit alors les stades en toutes lettres. */
+  axes?: boolean;
+}
+const { d, echelle, axes = false } = Astro.props;
+
+const cat = CATEGORIES[d.categorie];
+const niveau = d.niveau === 'regional' && d.region ? d.region : NIVEAUX[d.niveau];
+const operateur = d.operateur_nom ?? null;
+const [bas, haut] = echelle;
+const pos = (v: number) => {
+  const c = Math.min(Math.max(v, bas), haut);
+  return ((Math.log10(c) - Math.log10(bas)) / (Math.log10(haut) - Math.log10(bas))) * 100;
+};
+const barre =
+  d.montant_max !== null
+    ? {
+        de: d.montant_min !== null ? pos(d.montant_min) : 0,
+        a: pos(d.montant_max),
+        plein: d.montant_min !== null,
+      }
+    : null;
+const libelleMontant = fourchette(d.montant_min, d.montant_max);
+const decades: number[] = [];
+for (let v = bas * 10; v < haut; v *= 10) decades.push(pos(v));
+const stades = d.stades.map(numeroStade).sort((a, b) => a - b);
+/* Grise = pas ouverte aujourd'hui, avec la même règle que tout le site
+   (lib/echeances.ts, etatDe). Recalculée dans le navigateur à la date du
+   visiteur (scripts/tuiles-a-jour.ts), grâce à data-statut. */
+const ferme = etatDe(d, new Date()).etat !== 'ouvert';
+const donneesStatut = JSON.stringify([d.statut, d.echeances.map(compacter), d.calendrier.prochain_appel ?? null, d.calendrier.type === 'vagues' ? 1 : 0]);
+/* Le statut, en une phrase déduite des dates (lib/echeances.ts,
+   statutEnClair) : la même que sur la fiche, le trouveur et le calendrier.
+   Une phrase qui cite une date est retirée dans le navigateur une fois la
+   date passée. */
+const statut = statutDe(d);
+const statutFin = statut?.cle ? isoFin(statut.cle) : null;
+
+/* Les faits du chercheur, seulement ceux que la fiche publie. */
+const duree = d.duree_mois
+  ? d.duree_mois % 12 === 0 && d.duree_mois >= 12
+    ? `${d.duree_mois / 12} an${d.duree_mois / 12 > 1 ? 's' : ''}`
+    : `${d.duree_mois} mois`
+  : null;
+/* Minuscule à l'initiale seulement : les sigles (PME, ETI, PI) restent en capitales. */
+const minuscule = (s: string) => (/^[A-ZÉ][a-zà-ÿ]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+const pour = d.beneficiaires.slice(0, 3).map((b) => minuscule(BENEFICIAIRES[b].nom));
+const paie = d.depenses.slice(0, 2).map((x) => minuscule(DEPENSES[x]));
+const faits = [
+  ...(pour.length ? [{ cle: 'Pour', val: pour.join(', ') + (d.beneficiaires.length > 3 ? '…' : '') }] : []),
+  ...(duree ? [{ cle: 'Durée', val: duree }] : []),
+  ...(paie.length ? [{ cle: 'Paie', val: paie.join(', ') + (d.depenses.length > 2 ? '…' : '') }] : []),
+  ...(!axes && d.stades.length
+    ? [{ cle: d.stades.length > 1 ? 'Stades' : 'Stade', val: [...d.stades].sort((a, b) => numeroStade(a) - numeroStade(b)).map((s) => NOMS_STADES[s].toLowerCase()).join(' · ') }]
+    : []),
+];
+---
+
+<a
+  class:list={['presse tuile-dispo', ferme && 'tuile-dispo--ferme']}
+  href={urlDispositif(d.id)}
+  data-id={d.id}
+  data-cat={d.categorie}
+  data-niv={d.niveau}
+  data-ben={d.beneficiaires.join(' ')}
+  data-reg={d.region ?? ''}
+  data-fam={familleDe(d)}
+  data-statut={donneesStatut}
+  data-ouvert={ferme ? '0' : '1'}
+>
+  <span class="tuile-dispo__tete">
+    <span class="tuile-dispo__picto" title={cat.nom}>
+      <Icone nom={cat.icone} taille={26} />
+    </span>
+    <span class="tuile-dispo__marques">
+      <span class="tuile-dispo__cat">{cat.nom}</span>
+      <span class="tuile-dispo__niveau">{niveau}</span>
+    </span>
+  </span>
+
+  <span class="tuile-dispo__nom">{nomLong(d)}</span>
+  {
+    statut && statut.genre !== 'non-annonce' && statut.genre !== 'etape2' && (
+      <span class:list={['tuile-dispo__date', `tuile-dispo__date--${statut.genre}`]} data-date-fin={statutFin ?? undefined}>
+        {statut.texte}
+      </span>
+    )
+  }
+  {/* Ce qu'un chercheur cherche d'abord : pour qui, combien de temps, pour payer quoi. */}
+  {
+    faits.length > 0 && (
+      <span class="tuile-dispo__faits">
+        {faits.map((f) => (
+          <span class="tuile-dispo__fait">
+            <span class="tuile-dispo__fait-cle">{f.cle}</span> {f.val}
+          </span>
+        ))}
+      </span>
+    )
+  }
+
+  <span class="tuile-dispo__pied">
+    {
+      axes && barre ? (
+        <span class="tuile-dispo__montant">
+          <span class="tuile-dispo__piste" aria-hidden="true">
+            {decades.map((x) => (
+              <i class="tuile-dispo__decade" style={`left:${x}%`} />
+            ))}
+            <span
+              class:list={['tuile-dispo__bande', !barre.plein && 'tuile-dispo__bande--jusqua']}
+              style={`left:${barre.de}%; width:${Math.max(barre.a - barre.de, 1.5)}%`}
+            />
+            <span class="tuile-dispo__repere" style={`left:${barre.a}%`} />
+          </span>
+          <span class="tuile-dispo__valeur">{libelleMontant}</span>
+        </span>
+      ) : (
+        libelleMontant && <span class="tuile-dispo__valeur">{libelleMontant}</span>
+      )
+    }
+    {
+      axes && (
+        <span class="tuile-dispo__stades">
+          <span class="sr-only">{`Stades couverts : ${stades.join(', ')}.`}</span>
+          {[1, 2, 3, 4, 5, 6].map((n) =>
+            stades.includes(n) ? <i class="est-couvert" style={`--c: var(--stade-${n})`} /> : <i />,
+          )}
+        </span>
+      )
+    }
+  </span>
+  {operateur && <span class="tuile-dispo__op">{d.categorie === 'accompagnement' ? 'Porté par' : 'Géré par'} {operateur}</span>}
+</a>
+
+<script>
+  import { mettreAJourTuiles } from '../scripts/tuiles-a-jour';
+  import { masquerDatesPassees } from '../scripts/dates-passees';
+  mettreAJourTuiles();
+  masquerDatesPassees();
+</script>
+
+<style>
+  /* Le statut : gris neutre, jamais rouge (le rouge est au logo seul).
+     Une date limite ouverte à tous se lit en gras ; le reste, en retrait. */
+  .tuile-dispo__date {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 1px var(--e-2);
+    border: 1px solid var(--n-300);
+    border-radius: var(--r-1);
+    background: var(--n-50);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--texte-2);
+  }
+  .tuile-dispo__date[hidden] {
+    display: none;
+  }
+  .tuile-dispo__date--cloture,
+  .tuile-dispo__date--ouverture {
+    border-color: var(--n-400);
+    color: var(--texte);
+  }
+  .tuile-dispo__date--cloture {
+    font-weight: 700;
+  }
+  .tuile-dispo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    height: 100%;
+    padding: var(--e-4) var(--e-5) var(--e-4);
+    /* Légère au repos : un filet, pas d'ombre dure
+       (c'est un choix cliquable : le filet fonce et le fond se teinte au survol). */
+    border-width: 1.5px;
+    border-color: var(--n-400);
+    box-shadow: none;
+  }
+  .tuile-dispo:hover,
+  .tuile-dispo:focus-visible {
+    border-color: var(--encre);
+    background: var(--surface-alt);
+    box-shadow: none;
+    transform: none;
+  }
+  .tuile-dispo__tete {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin-bottom: var(--e-1);
+  }
+  .tuile-dispo__picto {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-2);
+    background: var(--n-100);
+    color: var(--encre);
+  }
+  .tuile-dispo__marques {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-2);
+    min-width: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .tuile-dispo__cat {
+    color: var(--texte);
+    font-weight: 500;
+  }
+  .tuile-dispo__niveau {
+    color: var(--texte-2);
+  }
+  .tuile-dispo__niveau::before {
+    content: '·';
+    margin-right: var(--e-2);
+    color: var(--texte-3);
+  }
+  .tuile-dispo__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+    overflow-wrap: break-word;
+  }
+  .tuile-dispo:hover .tuile-dispo__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  /* L'organisme : en bas, en petit (un chercheur cherche d'abord le reste). */
+  .tuile-dispo__op {
+    padding-top: var(--e-2);
+    border-top: 1px solid var(--filet);
+    font-family: var(--f-texte);
+    font-size: var(--t-xs);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .tuile-dispo__faits {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte);
+  }
+  .tuile-dispo__fait-cle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .tuile-dispo__pied {
+    display: flex;
+    align-items: end;
+    gap: var(--e-4);
+    margin-top: auto;
+    padding-top: var(--e-3);
+  }
+  .tuile-dispo__montant {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .tuile-dispo__piste {
+    position: relative;
+    height: 10px;
+    background: var(--encre-lavis);
+  }
+  .tuile-dispo__decade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--n-0);
+  }
+  .tuile-dispo__bande {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--encre-1);
+  }
+  /* « Jusqu'à » : la borne basse n'est pas publiée. La bande, plus pâle,
+     ne prétend pas savoir où elle commence ; seul le repère est franc. */
+  .tuile-dispo__bande--jusqua {
+    background: var(--encre-3);
+  }
+  .tuile-dispo__repere {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--encre-1);
+  }
+  .tuile-dispo__valeur {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--texte);
+    white-space: nowrap;
+  }
+  .tuile-dispo__stades {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+    flex: none;
+  }
+  .tuile-dispo__stades i {
+    width: 9px;
+    height: 9px;
+    background: var(--n-100);
+    border: 1px solid var(--n-300);
+  }
+  .tuile-dispo__stades i.est-couvert {
+    background: var(--c);
+    border-color: var(--c);
+  }
+
+  /* Clos ou suspendu : la tuile reste (on peut vouloir la prochaine
+     édition), mais elle recule — papier lavé, ombre plus courte. */
+  .tuile-dispo--ferme {
+    background: var(--n-50);
+  }
+  .tuile-dispo--ferme .tuile-dispo__nom,
+  .tuile-dispo--ferme .tuile-dispo__picto {
+    color: var(--texte-2);
+  }
+  .tuile-dispo--ferme .tuile-dispo__bande {
+    background: var(--encre-3);
+  }
+
+  /* ---------------- Téléphone : une ligne de liste ---------------- */
+  @media (max-width: 40rem) {
+    .tuile-dispo,
+    .tuile-dispo--ferme {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 2px var(--e-3);
+      padding: var(--e-3) var(--e-1);
+      border: 0;
+      border-bottom: 1px solid var(--filet);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .tuile-dispo:hover,
+    .tuile-dispo:focus-visible {
+      transform: none;
+      box-shadow: none;
+      background: var(--surface-alt);
+    }
+    /* Le téléphone garde l'essentiel (relecture du 2026-10-15 : sans eux, on
+       ne savait plus qui finance quoi) : l'opérateur, la nature et le niveau
+       de l'aide restent, en petit, sous le nom. Seuls l'axe des montants et
+       la bande des stades, illisibles à cette largeur, disparaissent. */
+    .tuile-dispo__picto,
+    .tuile-dispo__piste,
+    .tuile-dispo__stades {
+      display: none;
+    }
+    .tuile-dispo__op {
+      grid-column: 1 / -1;
+      font-size: var(--t-xs);
+    }
+    .tuile-dispo__tete {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      margin: 0;
+    }
+    .tuile-dispo--ferme {
+      background: var(--n-50);
+    }
+    .tuile-dispo__nom {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: var(--t-base);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .tuile-dispo__pied {
+      display: contents;
+    }
+    .tuile-dispo__montant {
+      display: contents;
+    }
+    .tuile-dispo__valeur {
+      grid-column: 2;
+      grid-row: 1;
+      color: var(--texte-2);
+    }
+    .tuile-dispo__date {
+      grid-column: 1 / -1;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+  }
+</style>

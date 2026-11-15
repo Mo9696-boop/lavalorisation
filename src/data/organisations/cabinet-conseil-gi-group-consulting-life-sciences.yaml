@@ -1,0 +1,58 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-gi-group-consulting-life-sciences
+nom: "Gi Group Consulting Life Sciences"
+nom_complet: "Gi Services France"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "311305650"
+siret: "31130565002282"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "7 allée de l'Arche, 92400 Courbevoie"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Courbevoie"
+site_web: "https://fr.gigroup.com/solutions-entreprises/consulting-life-sciences/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/311305650"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Conseil scientifique et technique"
+  - "Projets R&D et industrie"
+  - "Life Sciences"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Life Sciences consulting"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 52"
+    consulte_le: 2026-09-14
+  - url: https://fr.gigroup.com/solutions-entreprises/consulting-life-sciences/
+    titre: "Site officiel — Gi Group Consulting Life Sciences"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/311305650
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 311305650, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Gi Group Consulting se présente comme l’entité de Gi Life Sciences dédiée au conseil scientifique et technique (site officiel). « Gi Life Sciences » est un nom commercial de Gi Services France au registre ; le pied de page du site cite Gi Services France, RCS Nanterre 311 305 650. Date de création non reprise : le registre affiche une date conventionnelle (1er janvier 1977)."
+note_publique: "Entité de Gi Life Sciences dédiée au conseil scientifique et technique ; « Gi Life Sciences » est un nom commercial de Gi Services France."

@@ -1,0 +1,61 @@
+# Lot C du 2026-10-23 — éditeur de logiciels de propriété intellectuelle qui réalise aussi des recherches de brevets pour ses clients.
+# Vérifié le 2026-10-23 : site officiel ouvert (page services et mentions légales), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-questel
+nom: "Questel"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "329326896"
+siret: "32932689600134"
+date_creation: "1984-03-07"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "23 RUE D'ANTIN 75002 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.questel.com/fr/"
+page_utile: "https://www.questel.com/patent/patent-services/patent-search/"
+email: null
+telephone: "+33 1 55 04 52 00"
+linkedin: null
+perimetre:
+  - "Recherche d'art antérieur"
+  - "Liberté d'exploitation"
+  - "Recherche d'invalidation"
+mission: "Réalise des recherches de brevets : art antérieur avant un dépôt, liberté d'exploitation d'un produit, antériorités pour invalider un brevet. Ne fournit pas de conseil juridique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.questel.com/fr/
+    titre: "Site officiel — Questel"
+    consulte_le: 2026-10-23
+  - url: https://www.questel.com/patent/patent-services/patent-search/
+    titre: "Site officiel — Questel, services brevets : recherche de brevets"
+    consulte_le: 2026-10-23
+  - url: https://www.questel.com/fr/mentions-legales/
+    titre: "Site officiel — Questel, mentions légales"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/329326896
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: complet
+tier: 3
+notes: "Société identifiée par les mentions légales (QUESTEL SAS, RCS Paris 329326896, 23 rue d'Antin, 75002 Paris) et le registre. L'activité principale est l'édition de logiciels de PI (Orbit Intelligence, dont le module Orbit Intellixir, Equinox) ; la fiche retient les services de recherche de brevets décrits sur la page « Recherche de brevets », réalisés sur la base Orbit. La page précise que Questel ne fournit aucun service juridique : les avis sont rendus par des conseils en PI indépendants."
+note_publique: "Questel est d'abord un éditeur de logiciels de propriété intellectuelle ; ses recherches de brevets sont des prestations techniques, sans avis juridique."

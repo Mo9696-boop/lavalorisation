@@ -1,0 +1,59 @@
+# Institut pour la Transition Énergétique — liste FIT (7 ITE).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: ite-ipvf
+nom: "IPVF"
+nom_complet: "Institut photovoltaïque d’Île-de-France (IPVF)"
+sigle: null
+type: ite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "539072793"
+siret: "53907279300042"
+date_creation: "2011-11-30"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "18 boulevard Thomas Gobert, 91120 Palaiseau"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Palaiseau"
+site_web: "https://www.ipvf.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/539072793"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines: []
+effectif: null
+label: "Institut pour la transition énergétique (ITE, anciennement IEED), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.ipvf.fr/
+    titre: "Site officiel — IPVF"
+    consulte_le: 2026-09-28
+  - url: https://www.ipvf.fr/informations-legales/
+    titre: "Mentions légales du site officiel"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/539072793
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). Les informations légales du site affichent un numéro SIRET mal formé (« 539070727939300034 ») : on retient le SIREN et le SIRET du registre."
+note_publique: "L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées)."

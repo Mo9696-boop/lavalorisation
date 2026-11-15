@@ -1,0 +1,64 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-orleans
+nom: "CHU Orléans"
+nom_complet: "Centre Hospitalier Universitaire d'Orléans"
+sigle: "CHUO"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "264500091"
+siret: "26450009100014"
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: "45"
+adresse: "1 RUE PORTE MADELEINE 45000 ORLEANS"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Orléans"
+site_web: "https://www.chu-orleans.fr/"
+page_utile: "https://www.chu-orleans.fr/recherche/dri/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chr-orleans/"
+    titre: "CHU Orléans — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-orleans.fr/"
+    titre: "Site officiel — CHU Orléans"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-orleans.fr/recherche/dri/"
+    titre: "La DRCI — CHU d’Orléans"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/264500091"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-orleans.fr/mentions-legales/"
+    titre: "Mentions légales — CHU d'Orléans (informations du site)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche du Réseau des CHU encore publiée sous l’adresse « chr-orleans » ; le registre et le site portent le nom de CHU d’Orléans. Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE D ORLEANS »."

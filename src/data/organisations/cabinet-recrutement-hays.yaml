@@ -1,0 +1,58 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-hays
+nom: "Hays"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - ingenierie-industrie
+  - numerique-donnees
+mission: "Cabinet de recrutement généraliste avec 17 bureaux en France. Ses départements Life sciences (R&D, opérations cliniques, affaires réglementaires, qualité, développement industriel), Industrie (ingénieurs méthodes, production, bureau d'études) et Technologies (data science, IA, développement, cybersécurité) recrutent en CDI, CDD, intérim ou mission."
+ville:
+  - Aix-en-Provence
+  - Bordeaux
+  - Clermont-Ferrand
+  - Dijon
+  - Grenoble
+  - La Rochelle
+  - Lille
+  - Lyon
+  - Montpellier
+  - Nancy
+  - Nantes
+  - Nice
+  - Paris
+  - Rennes
+  - Strasbourg
+  - Toulouse
+  - Tours
+region: null
+site_web: "https://www.hays.fr/"
+offres_url: "https://www.hays.fr/offres/life-sciences/"
+linkedin: "https://www.linkedin.com/company/hays"
+sources:
+  - url: "https://www.hays.fr/"
+    titre: "Accueil Hays France"
+    consulte_le: 2026-10-18
+  - url: "https://www.hays.fr/offres/expertises"
+    titre: "Toutes les expertises"
+    consulte_le: 2026-10-18
+  - url: "https://www.hays.fr/offres/life-sciences/"
+    titre: "Offres Life sciences"
+    consulte_le: 2026-10-18
+  - url: "https://www.hays.fr/offres/industrie/"
+    titre: "Offres Industrie"
+    consulte_le: 2026-10-18
+  - url: "https://www.hays.fr/offres/technologies/"
+    titre: "Offres Technologies"
+    consulte_le: 2026-10-18
+  - url: "https://www.hays.fr/contacter/bureaux-pres-de-moi"
+    titre: "Nos bureaux"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Départements lus sur la page Expertises : Life sciences, Industrie, Technologies (il existe aussi Santé, non retenu car orienté soins). La page Life sciences liste ses domaines et renvoie à https://www.hays.fr/recherche-emploi?q=Pharma ; le 2026-10-18, les 3 annonces affichées sur la page Life sciences étaient en froid/CVC, donc peu représentatives. Offres ingénierie : https://www.hays.fr/recherche-emploi?q=INDUSTRIE%2C+INGENIERIE ; offres IT : https://www.hays.fr/recherche-emploi?q=IT. 17 villes lues sur la page Bureaux (une entrée « test » ignorée). Siège et raison sociale non lus, d'où region et nom_complet null. Aucune mention des docteurs."

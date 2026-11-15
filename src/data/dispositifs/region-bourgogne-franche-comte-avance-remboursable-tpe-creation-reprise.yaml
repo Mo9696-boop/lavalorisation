@@ -1,0 +1,50 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: region-bourgogne-franche-comte-avance-remboursable-tpe-creation-reprise
+nom: Avance remboursable TPE création-reprise
+nom_complet: Avance remboursable TPE création-reprise (Région Bourgogne-Franche-Comté)
+categorie: avance-recuperable
+niveau: regional
+operateur: financeur-region-bourgogne-franche-comte
+financeurs:
+- financeur-region-bourgogne-franche-comte
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Entreprise de Bourgogne-Franche-Comté immatriculée depuis moins de 3 ans, 10 ETP au plus (création) ou 20 ETP (reprise),
+  accompagnée par Initiative France, France Active ou l'ADIE.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.bourgognefranchecomte.fr
+page_officielle: https://www.bourgognefranchecomte.fr/node/337
+statut: actif
+sources:
+- url: https://www.bourgognefranchecomte.fr/node/337
+  titre: Avance remboursable TPE création-reprise — Région Bourgogne-Franche-Comté
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Bourgogne-Franche-Comté
+financeurs_noms:
+- Région Bourgogne-Franche-Comté
+resume: Prêt à taux nul sans garantie pour la trésorerie ou l'investissement d'une TPE créée ou reprise.
+region: Bourgogne-Franche-Comté
+depenses:
+- fonctionnement
+- investissement
+conditions:
+- Entreprise immatriculée depuis moins de 3 ans
+- Siège ou établissement en Bourgogne-Franche-Comté
+- 10 ETP au plus pour une création, 20 ETP au plus pour une reprise
+- Accompagnement par Initiative France, France Active ou l'ADIE

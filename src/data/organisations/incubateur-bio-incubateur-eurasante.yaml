@@ -1,0 +1,69 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-bio-incubateur-eurasante"
+nom: "Bio-Incubateur Eurasanté"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: null
+adresse: null
+chef_de_file: "GIE Eurasanté (SIREN 409044203)"
+rattachement: "Partenaires cités : Université de Lille, Inserm, CNRS, CHU de Lille, Région Hauts-de-France, Métropole européenne de Lille"
+nature: "Activité d'un groupement d'intérêt économique (agence de développement économique), sans personnalité juridique propre"
+ville:
+  - "Loos"
+site_web: "https://www.eurasante.com/"
+page_utile: "https://www.eurasante.com/bio-incubateur-bio-accelerateur/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Santé et nutrition"
+  - "Biotech"
+  - "Medtech"
+  - "E-santé"
+mission: "Accompagne la création de start-up en santé qui valorisent les travaux des laboratoires de recherche publique des Hauts-de-France."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687"
+    titre: "MESR — Fiche pratique « Les incubateurs de la recherche publique »"
+    consulte_le: 2026-09-29
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.eurasante.com/bio-incubateur-bio-accelerateur/"
+    titre: "Eurasanté — Bio-Incubateur et Bio-Accélérateur"
+    consulte_le: 2026-09-29
+  - url: "https://www.eurasante.com/mentions-legales/"
+    titre: "Eurasanté — Mentions légales (GIE Eurasanté)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/409044203"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — GIE EURASANTE"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique spécialisé en santé : le ministère le nomme « Bio Incubateur Eurasanté ». C'est cette fiche qui représente l'incubateur ; la fiche incubateur-eurasante décrit l'agence elle-même (GIE Eurasanté, SIREN 409044203, qui se présente comme agence de développement économique de la filière santé) et a été reclassée hors de cette page le 2026-09-29. L'incubateur n'a pas de personnalité juridique propre : le SIREN du GIE n'est pas reporté comme le sien."
+note_publique: "Incubateur de la recherche publique spécialisé en santé, sans personnalité juridique propre ; l’agence Eurasanté (GIE) a sa propre fiche."

@@ -1,0 +1,85 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - SIREN, SIRET, adresse et date de creation de la fondation lus dans le registre des entreprises (absents du document)
+#  - date de creation retiree : 2011 (Hceres) contre 2007 (registre), ecart explique en note
+#  - fondateurs : liste actuelle du Hceres, et non la liste ANR qui inclut les membres sortis
+id: ihu-mediterranee-infection
+nom: "IHU Méditerranée Infection"
+nom_complet: "IHU Méditerranée Infection"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "501980882"
+siret: "50198088200028"
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: null
+adresse: "19-21 boulevard Jean Moulin, 13005 Marseille"
+chef_de_file: null
+rattachement: null
+nature: "Fondation de coopération scientifique"
+ville:
+  - "Marseille"
+site_web: "https://ihu-medinfection.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Maladies infectieuses émergentes et tropicales"
+mission: "Réunir cliniciens, biologistes et chercheurs pour accélérer le diagnostic, la surveillance et le développement de traitements contre les maladies infectieuses, avec des partenariats fortement orientés vers les pays du Sud, en particulier l’Afrique."
+ecosysteme: "Membres fondateurs selon le Hcéres : AP-HM, Aix-Marseille Université, Service de santé des armées, Établissement français du sang, Institut Mérieux, IRD. Le CNRS et l’Inserm ne sont plus membres fondateurs, depuis 2016 et 2019 respectivement. Son document stratégique 2025-2030 place parmi ses priorités les liens avec le Marseille Immunology Biocluster."
+voies_valorisation:
+  - "Plateformes technologiques ouvertes"
+  - "Partenariats industriels"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — premier appel IHU (Investissements d’avenir), sélection 2011"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (Investissements d’avenir), montant cumulé, décembre 2011 – décembre 2028"
+    valeur: 83300000
+    annee: 2026
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-10-IAHU-0003"
+  - indicateur: "Recettes de l’IHU (compte de résultat)"
+    valeur: 8.9
+    annee: 2023
+    unite: "M€"
+    source: "https://www.hceres.fr/sites/default/files/media/publications/rapports_evaluations/pdf/E2026-EV-NO_UAI_505-DEE-ETAB260025406-RD.pdf"
+  - indicateur: "Dépenses de l’IHU (compte de résultat)"
+    valeur: 9.5
+    annee: 2023
+    unite: "M€"
+    source: "https://www.hceres.fr/sites/default/files/media/publications/rapports_evaluations/pdf/E2026-EV-NO_UAI_505-DEE-ETAB260025406-RD.pdf"
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+  - url: "https://anr.fr/ProjetIA-10-IAHU-0003"
+    titre: "ANR, fiche du projet 10-IAHU-0003 (Méditerranée Infection)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/501980882"
+    titre: "Annuaire des entreprises, fiche SIREN 501980882"
+    consulte_le: 2026-10-03
+  - url: "https://www.hceres.fr/sites/default/files/media/publications/rapports_evaluations/pdf/E2026-EV-NO_UAI_505-DEE-ETAB260025406-RD.pdf"
+    titre: "Hcéres, rapport d’évaluation de l’IHU Méditerranée Infection"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2024/France2030-IHU-synthese-suivi_2011-2022.pdf"
+    titre: "ANR, synthèse du suivi de l’action IHU 2011-2022"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 1
+notes: "Créé en 2011 avec le statut de fondation de coopération scientifique (Hcéres). Selon le résumé publié par l’ANR, l’IHU a été réorganisé en 2022 : changement de directeur, gouvernance renouvelée, procédures de contrôle et d’éthique renforcées."
+note_publique: "Créé en 2011 sous le statut de fondation de coopération scientifique. Réorganisé en 2022 selon l’ANR : nouveau directeur, gouvernance renouvelée, contrôles et éthique renforcés."

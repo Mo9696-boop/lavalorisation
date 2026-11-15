@@ -1,0 +1,60 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-pc-up"
+nom: "PC'UP"
+nom_complet: "PC'UP, l'incubateur deeptech de l'ESPCI Paris"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "ESPCI Paris - PSL"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Paris"
+site_web: "https://incubateur.espci.fr/"
+page_utile: "https://incubateur.espci.fr/legals"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Héberge et accompagne des start-up deeptech, notamment issues de l'écosystème ESPCI et PSL, avec locaux, équipements et mentorat."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "4. Deeptech / technologie de rupture"
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://incubateur.espci.fr/"
+    titre: "Site officiel — PC'UP"
+    consulte_le: 2026-10-03
+  - url: "https://incubateur.espci.fr/legals"
+    titre: "PC'UP — Mentions légales"
+    consulte_le: 2026-09-29
+  - url: "https://psl.eu/en/innovation/entrepreneurship-psl"
+    titre: "Université PSL — Entrepreneurship at PSL"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Adresse indiquée par les mentions légales : 6 rue Jean Calvin, 75005 Paris (Institut Pierre-Gilles de Gennes). Le SIRET affiché dans ces mentions est un numéro de remplissage (000…) : pas de personne morale propre. Créé en 2015 selon PSL. Historique : fusion du 2026-09-28 avec les fiches en double incubateur-pc-up-espci et incubateur-pc-up-espci-paris."
+note_publique: "Créé en 2015 selon PSL, à l’Institut Pierre-Gilles de Gennes (6 rue Jean Calvin, Paris 5e). Pas de personne morale propre."

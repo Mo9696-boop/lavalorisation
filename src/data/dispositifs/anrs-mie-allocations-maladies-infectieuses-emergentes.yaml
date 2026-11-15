@@ -1,0 +1,45 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: anrs-mie-allocations-maladies-infectieuses-emergentes
+nom: Allocations de recherche — Maladies infectieuses émergentes
+nom_complet: Programme Start — Fellowships « Allocations de recherche — Maladies infectieuses émergentes »
+categorie: bourse
+niveau: national
+operateur: financeur-anrs-mie
+financeurs:
+- financeur-anrs-mie
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- chercheur
+domaines:
+- maladies infectieuses
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Jeunes scientifiques ; toutes disciplines ; les sujets VIH, hépatites, IST et tuberculose relèvent de l'appel
+  générique.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 25 mars 2026.
+site_web: https://anrs.fr
+page_officielle: https://anrs.fr/financements/tous-les-appels-a-projets/appel-a-candidatures-programme-start-dispositif-fellowships-2026-allocations-de-recherche-maladies-infectieuses-emergentes/
+statut: clos
+sources:
+- url: https://anrs.fr/financements/tous-les-appels-a-projets/appel-a-candidatures-programme-start-dispositif-fellowships-2026-allocations-de-recherche-maladies-infectieuses-emergentes/
+  document: null
+  titre: Appel à candidatures Programme Start — Fellowships 2026 — ANRS MIE
+  consulte_le: '2026-11-12'
+- url: https://anrs.fr/financements/programme-start/
+  document: null
+  titre: Programme Start — ANRS MIE
+  consulte_le: '2026-10-28'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANRS Maladies infectieuses émergentes
+financeurs_noms:
+- ANRS Maladies infectieuses émergentes
+resume: Finance doctorats, quatrièmes années de thèse et postdoctorats sur les maladies infectieuses émergentes.
+region: null

@@ -1,0 +1,63 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-atis"
+nom: "ATIS"
+nom_complet: "Association Territoires et Innovation Sociale"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "522896091"
+siret: "52289609100033"
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "33"
+adresse: "90 RUE MALBEC 33800 BORDEAUX"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Bordeaux"
+site_web: "https://atis-asso.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation sociale"
+  - "Économie sociale et solidaire"
+mission: "Association qui accompagne la création d'entreprises de l'innovation sociale en Nouvelle-Aquitaine, notamment par ses incubateurs territoriaux (Gironde, Périgord, Lot-et-Garonne, Poitou-Charentes)."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "4. Deeptech / technologies de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://atis-asso.org/"
+    titre: "Site officiel — ATIS"
+    consulte_le: 2026-10-03
+  - url: "https://atis-asso.org/mentions-legales/"
+    titre: "ATIS — Mentions légales (association, 90 rue Malbec 33800 Bordeaux)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/522896091"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ASSOCIATION TERRITOIRES ET INNOVATION SOCIALE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. L'ancien lien en www ne répondait plus en https ; le site répond sur atis-asso.org. SIREN rattaché : dénomination et adresse du registre identiques aux mentions légales (association active). Libellé au registre : « ASSOCIATION TERRITOIRES ET INNOVATION SOCIALE »."

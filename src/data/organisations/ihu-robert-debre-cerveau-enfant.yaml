@@ -1,0 +1,74 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - batiment a 40 M EUR et voie « accueil de start-up (futur batiment) » retires : leur seule source (pasteur.fr/fr/node/20037) repond 404
+id: ihu-robert-debre-cerveau-enfant
+nom: "Institut Robert-Debré du Cerveau de l’Enfant"
+nom_complet: "Institut Robert-Debré du Cerveau de l’Enfant"
+sigle: "ICE"
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "AP-HP"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+site_web: "https://cerveau-enfant.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Neurodéveloppement de l’enfant ; difficultés d’apprentissage"
+mission: "Comprendre le cerveau en développement et proposer aux enfants, avec leurs familles, des accompagnements validés scientifiquement, pour favoriser leur santé, leurs apprentissages et leur bien-être."
+ecosysteme: "Fondateurs : AP-HP, CEA, Université Paris Cité, Inserm, Institut Pasteur, avec la participation du CNRS. Ses équipes doivent être rassemblées en 2027 sur le site de l’hôpital Robert-Debré (AP-HP), selon l’institut. Collaboration avec le Child Mind Institute (New York) ; mécénat de la Fondation Grandir."
+voies_valorisation:
+  - "Essais cliniques"
+  - "Outils numériques"
+  - "Partenariats industriels"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — troisième appel IHU (France 2030), sélection 2023"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), janvier 2024 – janvier 2034"
+    valeur: 20000000
+    annee: 2024
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0010"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0010"
+    titre: "ANR, fiche du projet 23-IAHU-0010 (ICE)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/7-ihu-lies-lap-hp-laureats-dans-le-cadre-de-lappel-projets"
+    titre: "AP-HP, « 7 IHU liés à l’AP-HP lauréats dans le cadre de l’appel à projets “Instituts Hospitalo-Universitaires – IHU 3” de l’Agence Nationale de la Recherche » (16 mai 2023)"
+    consulte_le: 2026-09-26
+  - url: "https://u-paris.fr/sante/lancement-de-linstitut-robert-debre-du-cerveau-de-lenfant-une-avancee-majeure-pour-la-recherche-sur-les-troubles-du-neurodeveloppement/"
+    titre: "Université Paris Cité, lancement de l’Institut Robert-Debré du Cerveau de l’Enfant"
+    consulte_le: 2026-10-03
+  - url: "https://www.lpcr.fr/app/uploads/2024/07/LA-FONDATION-GRANDIR-SENGAGE-AUX-COTES-DE-LINSTITUT-ROBERT-DEBRE-DU-CERVEAU-DE-LENFANT.pdf"
+    titre: "Fondation Grandir, communiqué du 18 juin 2024"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Présenté sous le nom « InovAND » dans le dossier de presse de l’ANR de 2023. Établissement coordinateur désigné par l’ANR : AP-HP."
+note_publique: "Présenté sous le nom « InovAND » dans le dossier de presse de l’ANR de 2023. Établissement coordinateur désigné par l’ANR : AP-HP."

@@ -1,0 +1,227 @@
+---
+/**
+ * /mentions-legales — éditeur, hébergeur, indépendance, méthode, droits.
+ *
+ * Faits vérifiés le 11 octobre 2026, relus le 31 octobre 2026 :
+ *  - hébergeur : Netlify, Inc., 101 2nd Street, San Francisco, CA 94105
+ *    (https://www.netlify.com/privacy/, section « Contact Us », mise à jour
+ *    du 10 avril 2026) ; aucun téléphone publié (pages privacy, contact et
+ *    support lues le 2026-10-31) : seul l'e-mail privacy@netlify.com figure ;
+ *  - contact de l'éditeur : contact@lavalorisation.com (boîte en service,
+ *    confirmé par le propriétaire le 2026-10-31) ;
+ *  - le site ne pose aucun cookie, n'emploie aucun outil de mesure d'audience
+ *    ni de stockage navigateur, et ses polices sont auto-hébergées (code du
+ *    site : aucun localStorage, document.cookie, script tiers ni police
+ *    distante). À REVOIR le jour où le formulaire Brevo est ajouté.
+ */
+import SectionPage from '../layouts/SectionPage.astro';
+
+const LINKEDIN = 'https://www.linkedin.com/in/mohamad-alhajj/';
+const CONTACT = 'contact@lavalorisation.com';
+const MISE_A_JOUR = '31 octobre 2026';
+---
+
+<SectionPage
+  titre="Mentions légales"
+  description="Qui édite LaValorisation.com, qui l’héberge, et comment chaque information du site est établie."
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="legal">
+    <section aria-labelledby="l-independance" class="legal__fort">
+      <h2 id="l-independance" class="titre-bloc">Un site indépendant</h2>
+      <p>
+        LaValorisation.com est un site <strong>indépendant et privé</strong>. Ce n’est ni un service
+        de l’État, ni un site officiel, ni le site de l’une des structures qu’il présente. Il
+        n’utilise aucun élément du système de design de l’État.
+      </p>
+      <p>
+        Les structures, dispositifs et métiers présentés n’ont ni rédigé ni validé leur fiche. Le
+        site ne classe pas, ne note pas et ne recommande aucune structure&nbsp;: il décrit, avec des
+        faits.
+      </p>
+      <p>
+        <strong>Aucune structure ne paie pour figurer sur le site ou pour y être mise en avant.</strong>
+      </p>
+    </section>
+
+    <section aria-labelledby="l-sources" class="legal__fort">
+      <h2 id="l-sources" class="titre-bloc">Chaque information a une source</h2>
+      <ul>
+        <li>Chaque information vient d’une page officielle, citée sur la fiche avec sa date de lecture.</li>
+        <li>Aucune information n’est déduite ni estimée. Quand une source ne publie pas une donnée, la case reste vide.</li>
+        <li>Les nombres affichés (structures, dispositifs, métiers) sont recalculés à chaque mise à jour, à partir des fiches.</li>
+        <li>Seuls les textes publiés par les organismes eux-mêmes font foi&nbsp;: règlements d’appels, conditions d’éligibilité, montants et dates.</li>
+      </ul>
+      <p>
+        Une erreur, une information dépassée&nbsp;? Signalez-la à l’éditeur&nbsp;: elle est corrigée
+        après vérification sur la source officielle.
+      </p>
+    </section>
+
+    <section aria-labelledby="l-editeur">
+      <h2 id="l-editeur" class="titre-bloc">Éditeur</h2>
+      <dl class="legal__fiche">
+        <dt>Éditeur et directeur de la publication</dt>
+        <dd>Mohamad AL HAJJ, personne physique</dd>
+        <dt>Contact</dt>
+        <dd><a href={`mailto:${CONTACT}`}>{CONTACT}</a></dd>
+        <dt>Autre moyen</dt>
+        <dd><a href={LINKEDIN} rel="noopener">Message sur LinkedIn</a></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="l-responsabilite">
+      <h2 id="l-responsabilite" class="titre-bloc">Responsabilité</h2>
+      <p>
+        Le contenu du site est fourni à titre d’information. Il ne constitue ni un conseil
+        juridique, ni un conseil financier, ni un engagement d’un financeur. Avant tout dépôt de
+        dossier, le règlement publié par l’organisme concerné prévaut.
+      </p>
+      <p>
+        Les liens vers d’autres sites mènent à des pages que l’éditeur ne contrôle pas&nbsp;: leur
+        contenu relève de leurs auteurs.
+      </p>
+    </section>
+
+    <section aria-labelledby="l-propriete">
+      <h2 id="l-propriete" class="titre-bloc">Propriété intellectuelle</h2>
+      <p>
+        Les textes, schémas, illustrations et la mise en forme du site appartiennent à l’éditeur et
+        sont protégés par le Code de la propriété intellectuelle. Toute reproduction demande son
+        accord, sauf les courtes citations, avec mention de la source, dans les limites prévues
+        par ce Code.
+      </p>
+      <p>
+        Les noms, marques et logos des structures appartiennent à leurs titulaires. Ils ne sont
+        affichés que pour identifier ces structures. Les polices du site (Archivo, Source Serif 4,
+        IBM Plex Mono) sont distribuées sous licence SIL Open Font License 1.1.
+      </p>
+    </section>
+
+    <section aria-labelledby="l-donnees">
+      <h2 id="l-donnees" class="titre-bloc">Données personnelles</h2>
+      <ul>
+        <li>Aucun compte, aucune inscription n’est demandé pour lire le site.</li>
+        <li>Le site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</li>
+        <li>Les polices et les images sont servies par le site lui-même&nbsp;: aucune requête n’est envoyée à un service tiers pendant la lecture.</li>
+      </ul>
+      <p>
+        L’hébergeur peut conserver des données techniques de connexion (adresse IP, date, page
+        demandée) pour la sécurité du service, selon sa
+        <a href="https://www.netlify.com/privacy/" rel="noopener">politique de confidentialité</a>.
+      </p>
+      <p>
+        <strong>Quand vous écrivez à l’éditeur</strong> (à {CONTACT}, par un lien « Signaler une
+        erreur » ou par LinkedIn), il reçoit votre adresse e-mail, votre message et, si vous les
+        indiquez, votre nom et votre fonction.
+      </p>
+      <ul>
+        <li>Responsable du traitement&nbsp;: l’éditeur, Mohamad AL HAJJ.</li>
+        <li>But&nbsp;: vous répondre et corriger le site. Ces données ne servent à rien d’autre&nbsp;: ni prospection, ni revente, ni statistiques.</li>
+        <li>Base légale&nbsp;: l’intérêt légitime de l’éditeur à répondre aux messages qu’il reçoit.</li>
+        <li>Qui y a accès&nbsp;: l’éditeur seul, et son prestataire de messagerie pour l’acheminement des e-mails.</li>
+        <li>Durée de conservation&nbsp;: le temps de traiter la demande, et au plus douze mois après le dernier échange.</li>
+      </ul>
+      <p>
+        Le formulaire de prise de rendez-vous du CVLab est un formulaire Google Forms, et les messages
+        LinkedIn passent par LinkedIn&nbsp;: ces services, établis notamment aux États-Unis,
+        appliquent leurs propres politiques de confidentialité.
+      </p>
+      <p>
+        Conformément au Règlement général sur la protection des données (RGPD) et à la loi
+        Informatique et Libertés, vous pouvez demander l’accès à vos données, leur rectification
+        ou leur effacement, la limitation de leur traitement, ou vous y opposer, en écrivant à
+        <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Vous pouvez aussi adresser une réclamation à la
+        <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="l-droit">
+      <h2 id="l-droit" class="titre-bloc">Droit applicable</h2>
+      <p>
+        Le site est soumis au droit français. Ces mentions sont établies au titre de la loi
+        n°&nbsp;2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique.
+      </p>
+      <p class="legal__date donnee">
+        Hébergeur&nbsp;: Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis
+        (<a href="https://www.netlify.com" rel="noopener">netlify.com</a>, privacy@netlify.com).<br />
+        Mise à jour&nbsp;: {MISE_A_JOUR}
+      </p>
+    </section>
+    </div>
+  </div>
+</SectionPage>
+
+<style>
+  /* Deux colonnes dès 60rem : la page occupe la largeur, chaque bloc garde
+     une ligne lisible. Les deux engagements ouvrent la page, côte à côte. */
+  .legal {
+    display: grid;
+    gap: var(--e-10);
+    padding-block: var(--e-10) var(--e-16);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  @media (min-width: 60rem) {
+    .legal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--e-12) var(--e-16);
+      align-items: start;
+    }
+  }
+  .legal .titre-bloc {
+    margin: 0 0 var(--e-4);
+  }
+  .legal p,
+  .legal ul {
+    margin: 0 0 var(--e-4);
+  }
+  .legal ul {
+    padding-left: var(--e-5);
+  }
+  .legal li + li {
+    margin-top: var(--e-2);
+  }
+  .legal a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  /* Les deux engagements : un filet d'encre à gauche, comme les projets de
+     la page À propos. */
+  .legal__fort {
+    padding-left: var(--e-5);
+    border-left: var(--trait) solid var(--encre);
+  }
+  .legal__fiche {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--e-2) var(--e-6);
+    margin: 0;
+  }
+  .legal__fiche dt {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+    padding-top: 0.25em;
+  }
+  .legal__fiche dd {
+    margin: 0;
+  }
+  @media (max-width: 40rem) {
+    .legal__fiche {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .legal__fiche dd {
+      margin-bottom: var(--e-3);
+    }
+  }
+  .legal__date {
+    margin-top: var(--e-8);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

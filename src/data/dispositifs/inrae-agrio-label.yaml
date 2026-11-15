@@ -1,0 +1,55 @@
+# Ajouté le 2026-10-22 (lot A : les programmes des organismes nationaux).
+# Page officielle lue ce jour ; rien d'autre que ce qu'elle écrit.
+# Lot B (2026-10-22) : complétée depuis la page officielle (selection).
+id: inrae-agrio-label
+nom: Label AgriO
+nom_complet: Label et accompagnement AgriO (consortium agri-agro piloté par INRAE)
+categorie: accompagnement
+niveau: national
+operateur: service-inrae-transfert
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Pour les entreprises de l'agri-agro. La société contacte d'abord un partenaire AgriO pour évaluer sa maturité ; un comité
+  d'admission vérifie l'éligibilité et peut proposer un accompagnement avant le label ; la société présente son projet en
+  15 minutes, puis 45 minutes de questions. Après le label, mise en relation avec les experts du réseau. Aucun montant n'est
+  indiqué.
+calendrier:
+  type: null
+  note: Aucune date de dépôt ni de comité publiée.
+  prochain_appel: null
+echeances: []
+site_web: null
+page_officielle: http://agrio-french-tech-seed.fr/le-label-agrio
+statut: actif
+sources:
+- url: http://agrio-french-tech-seed.fr/le-label-agrio
+  document: null
+  titre: Le label AgriO — AgriO
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: INRAE Transfert
+financeurs_noms: []
+resume: Label et accompagnement par un réseau d'experts pour les start-up agri-agro.
+region: null
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Comité d'admission des partenaires AgriO (éligibilité, après contact avec un partenaire)
+    delai: null
+  - etape: audition
+    libelle: Pitch de 15 minutes et 45 minutes de questions-réponses devant le comité de labellisation
+    delai: null
+  audition: true
+  source: http://agrio-french-tech-seed.fr/le-label-agrio
+  consulte_le: '2026-10-22'

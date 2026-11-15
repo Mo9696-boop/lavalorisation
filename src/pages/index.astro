@@ -1,0 +1,1662 @@
+---
+/**
+ * Page d'accueil.
+ *
+ * Le héros occupe le premier écran : le titre se lève mot à mot en un tiers
+ * de seconde (la seule entrée « qui attend » du site), la phrase et ses trois
+ * liens sont là d'emblée, et le dessin est présenté comme une figure — Fig. 1,
+ * avec son axe Laboratoire → Marché et ses commandes Pause / Rejouer (voir
+ * Parcours.astro).
+ *
+ * En dessous : la découverte, les bases, puis Écosystème, Financement et
+ * Carrière en entier ; les quatre autres rubriques (Conseil, Ressources,
+ * Newsletter, CVLab) n'ont plus qu'une porte, « Aller plus loin » (audit
+ * avant publication, 2026-10-13 : l'accueil faisait seize écrans). Rien n'y apparaît en fondu : le texte,
+ * les liens et les nombres sont affichés tout de suite. Au plus UN trait de
+ * crayon se dessine par section (le primitif [data-trace], DESIGN.md
+ * « Mouvement ») ; l'Écosystème a en plus l'unique « la donnée se dessine » de
+ * la page : ses barres poussent une fois, ensemble.
+ *
+ * Rien n'y est inventé : chaque nombre vient des fiches réelles au moment du
+ * build (compterParTypes).
+ */
+import Base from '../layouts/Base.astro';
+import Echelle from '../components/Echelle.astro';
+import Carrieres from '../components/Carrieres.astro';
+import PlanteEcosysteme from '../components/PlanteEcosysteme.astro';
+import Bases from '../components/Bases.astro';
+import SectionAccueil from '../components/SectionAccueil.astro';
+import BoutonNav from '../components/BoutonNav.astro';
+import CetteSemaine from '../components/CetteSemaine.astro';
+import { ARCHITECTURE, type SousCategorie } from '../lib/architecture';
+const menuFinancement = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+import { compterParTypes } from '../lib/organisations';
+import { PICTOS } from '../lib/ecosysteme-visuel';
+
+const description =
+  'Le repère de la valorisation de la recherche et du transfert de technologie en France : structures, financements, parcours.';
+
+/* --- 02 Écosystème : les six catégories réelles, et ce qui les compose --- */
+
+/*
+ * Libellés COURTS des sous-catégories, pour la ligne de données sous chaque
+ * famille (« PUI 29 · Filiales 19 · SATT 13 · Services 4 »). Les titres
+ * complets d'ARCHITECTURE sont faits pour un bouton de page, trop longs pour
+ * une légende. Une sous-catégorie absente d'ici garde son titre, coupé avant
+ * le tiret s'il en a un : une septième s'affiche donc sans y toucher.
+ */
+const COURT: Record<string, string> = {
+  pui: 'PUI',
+  'filiales-de-valorisation': 'Filiales',
+  satt: 'SATT',
+  'services-de-valorisation': 'Services',
+  'filiales-et-services-nationaux': 'Filiales et services nationaux',
+  ihu: 'IHU',
+  bioclusters: 'Bioclusters',
+  'structures-hospitalieres': 'Structures hospitalières',
+  'instituts-carnot': 'Carnot',
+  'irt-et-ite': 'IRT et ITE',
+  'critt-et-centres-techniques': 'CRITT et centres techniques',
+  'incubateurs-de-la-recherche-publique': 'Incubateurs de la recherche',
+  'autres-incubateurs': 'Autres incubateurs',
+  accelerateurs: 'Accélérateurs',
+  'technopoles-et-poles': 'Technopoles et pôles',
+  'reseaux-et-portails': 'Réseaux professionnels',
+  'portails-et-orientation': 'Portails et orientation',
+};
+const libelleCourt = (s: SousCategorie) => COURT[s.slug] ?? s.titre.split(' — ')[0];
+
+const ecosysteme = ARCHITECTURE.find((m) => m.slug === 'ecosysteme')!;
+const categoriesEcosysteme = await Promise.all(
+  /* Les catégories-outils (`page`, ex. « Qui contacter ? ») n'ont pas de fiches à compter. */
+  ecosysteme.categories.filter((c) => !c.page).map(async (c) => {
+    const parts = (
+      await Promise.all(
+        c.sous.map(async (s) => ({ libelle: libelleCourt(s), compte: await compterParTypes(s.types) })),
+      )
+    )
+      .filter((p) => p.compte > 0)
+      /* La plus grosse part d'abord, dans l'encre la plus foncée. */
+      .sort((a, b) => b.compte - a.compte);
+    return {
+      categorie: c,
+      compte: await compterParTypes(c.sous.flatMap((s) => s.types)),
+      parts,
+    };
+  }),
+);
+
+/*
+ * La longueur de chaque barre est CALCULÉE à partir des comptes ci-dessus,
+ * jamais écrite en dur : une valeur recopiée à la main serait juste le jour où
+ * on l'écrit et fausse au premier ajout de fiche.
+ */
+const totalEcosysteme = categoriesEcosysteme.reduce((somme, { compte }) => somme + compte, 0);
+
+
+/*
+ * --- Aller plus loin : Conseil, Ressources, Newsletter, CVLab ---
+ * Audit avant publication (2026-10-13) : l'accueil était trop long. Ces
+ * quatre rubriques ont leur propre page ; l'accueil n'en montre plus que la
+ * porte, avec le titre et le chapô du menu (ARCHITECTURE), sans rien recopier.
+ */
+const AUSSI = ['conseil', 'ressources', 'newsletters', 'cvlab'].map(
+  (slug) => ARCHITECTURE.find((m) => m.slug === slug)!,
+);
+const typesConseil = AUSSI[0].categories.flatMap((c) => c.sous.flatMap((s) => s.types));
+const compteConseil = await compterParTypes(typesConseil);
+
+---
+
+<Base titre="LaValorisation.com" description={description} accueil>
+  <section class="accueil trame">
+    <!-- Points qui gonflaient sous le curseur (Trame.astro) : retirés à la demande
+         du propriétaire (2026-10-14). La trame de points fixe (.trame) reste. -->
+
+    <!--
+      La scène : le texte et le dessin CÔTE À CÔTE à partir de 60rem, empilés
+      au-dessous, sur UN SEUL bord gauche. Elle suit le même cadre que les
+      sections (--contenu) : un seul alignement de haut en bas de la page.
+
+      Ni `z-index`, ni `container-type`, ni `transform` ici : ce bloc est un
+      ancêtre du dessin, et chacun des trois casserait son `mix-blend-mode`
+      (contrainte de fondu, systeme.css). `display: grid` seul n'en crée aucun.
+    -->
+    <div class="accueil__scene">
+      <div class="accueil__contenu">
+        <!--
+          Deux mots, deux rideaux : chaque mot glisse depuis le bas de son
+          propre cadre (`clip-path`), « Valorisation » 80 ms après « La ».
+          Rien à hydrater, aucun script : sans mouvement, le titre est là.
+          `aria-label` : les deux blocs se liraient sinon « LaValorisation ».
+        -->
+        <h1 class="accueil__titre" aria-label="La Valorisation">
+          <span class="accueil__mot accueil__la" aria-hidden="true"><span>La</span></span>
+          <span class="accueil__mot accueil__valorisation" aria-hidden="true"
+            ><span>Valorisation</span></span
+          >
+        </h1>
+        <!-- Masque le titre AVANT le premier affichage, le temps que ses lettres
+             montent (script de bas de page) : sans cela, il s'affiche en entier
+             une fraction de seconde puis disparaît. Filet de sécurité : il
+             revient seul après 2,5 s si le script ne tourne pas. -->
+        <script is:inline>(function(h){if(!h)return;h.classList.add('titre--attente');setTimeout(function(){h.classList.remove('titre--attente')},2500)})(document.currentScript&&document.currentScript.previousElementSibling)</script>
+
+        <!--
+          L'appel à agir, en une phrase, avant ce que le site contient
+          (remplace « Pour les doctorants… », choix du propriétaire, 2026-10-14).
+        -->
+        <p class="accueil__pour">
+          Votre recherche mérite une suite.
+        </p>
+
+        <!--
+          Une phrase, et elle sert de sommaire : les trois noms qui ont une
+          section sont des liens ; « dispositifs » mène à la page des financements
+          par stade de maturité, où ils sont rangés.
+        -->
+        <p class="accueil__intro">
+          <span class="accueil__surligne"><strong>LaValorisation.com</strong> réunit les <a class="accueil__lien" href="#ecosysteme"
+            >acteurs</a
+          >, les <a class="accueil__lien" href="/financement/par-stade">dispositifs</a>, les <a class="accueil__lien" href="#financement">financements</a> et les
+          <a class="accueil__lien" href="#carriere">métiers</a> de la valorisation de la recherche et du
+          transfert de technologie en France.</span>
+        </p>
+
+      </div>
+
+      <!-- Fig. 1 : colonne de droite à partir de 60rem, sous le texte avant. -->
+      <div class="accueil__cadre">
+        <div class="accueil__illustration">
+          <!--
+            Image fixe : la dernière image de l'animation, sans la barre
+            « Laboratoire → Marché » ni Pause / Rejouer (choix du propriétaire,
+            2026-10-14 : le titre animé suffit). Pour remettre l'animation :
+            réimporter Parcours.astro et remettre <Parcours /> ici.
+          -->
+          {/* Le dessin, et une lumière bleue qui le parcourt UNE fois : elle
+              part de la pipette quand le reflet du titre quitte
+              « Valorisation », suit le battement de cœur et monte le long de
+              la flèche (demande du propriétaire, 2026-10-16 ; vidéo Kling,
+              bande du bas coupée pour retirer la marque). Sans script, ou si
+              la lecture est refusée, l'image de départ reste. Réversible :
+              l'ancien dessin est toujours /media/parcours-valorisation-fin.jpg. */}
+          <figure class="accueil__image">
+            <video
+              class="accueil__lumiere"
+              src="/media/parcours-lumiere-fixe.mp4"
+              poster="/media/parcours-lumiere-fixe-debut.jpg"
+              width="1100"
+              height="678"
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Dessin au crayon : un chercheur prélève à la pipette dans un laboratoire ; de son geste part un tracé, un battement de cœur, qui traverse la page et se relève en une ville, figurant le passage de la recherche au marché."
+            ></video>
+          </figure>
+        </div>
+      </div>
+
+      <!--
+        Quatre entrées par situation, chacune vers une page différente,
+        avec une ligne qui dit ce qu'on y trouve (2026-10-23). Sous le titre
+        et le dessin, sur toute la largeur : dans la colonne du texte, elles
+        l'allongeaient au point d'écraser le dessin.
+      -->
+      <nav class="accueil__profils" aria-label="Par où commencer">
+        <p class="accueil__profils-titre">Par où commencer :</p>
+        <ul>
+          {/* Le chiffre est écrit dans le navigateur par CetteSemaine.astro
+              (même calcul que le bloc « Cette semaine ») ; sans script, ou
+              si rien ne ferme, le bouton garde son titre neutre. */}
+          <li class="accueil__profil--urgent">
+            <a class="bouton bouton--secondaire" href="/financement/calendrier">
+              <span class="accueil__profil-titre" data-fermes-titre>Les appels qui ferment bientôt</span>
+            </a>
+          </li>
+          <li>
+            <a class="bouton bouton--secondaire" href="/qui-contacter?situation=invention">
+              <span class="accueil__profil-titre">J’ai un résultat de recherche</span>
+              <span class="accueil__profil-sous">Le service à contacter dans votre région, et le message à lui envoyer</span>
+            </a>
+          </li>
+          <li>
+            <a class="bouton bouton--secondaire" href="/financement/trouver">
+              <span class="accueil__profil-titre">Je cherche un financement</span>
+              <span class="accueil__profil-sous">Trois questions, puis les aides qui vous concernent et leurs dates limites</span>
+            </a>
+          </li>
+          <li>
+            <a class="bouton bouton--secondaire" href="/financement/theses">
+              <span class="accueil__profil-titre">Je veux financer une thèse</span>
+              <span class="accueil__profil-sous">Contrats doctoraux, CIFRE, allocations et prix, rangés selon qui les paie</span>
+            </a>
+          </li>
+          <li>
+            <a class="bouton bouton--secondaire" href="/carriere/metiers-et-parcours">
+              <span class="accueil__profil-titre">Je veux travailler dans la valorisation</span>
+              <span class="accueil__profil-sous">Ce que fait chaque métier au quotidien, et comment y entrer</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!--
+      Ancre native : fonctionne sans JavaScript. Le trait bat trois fois puis
+      se repose, et le geste s'efface au premier défilement (voir le script) :
+      il a fait son travail.
+    -->
+    <div class="accueil__pied">
+      <a class="accueil__defiler" href="#decouverte">
+        <span class="accueil__defiler-texte">Faites défiler</span>
+        <span class="accueil__defiler-trait" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <!--
+    01 — Découverte : le pourquoi du site, en récit.
+
+    Dans la marge de droite, trois notes au crayon annotent la phrase qui
+    énumère ce que le site contient, comme un chercheur annote un texte. Leurs
+    nombres viennent des mêmes sources que les sections vers lesquelles elles
+    renvoient. L'accolade est le seul trait de la section qui se dessine.
+  -->
+  <section class="decouverte" id="decouverte" data-section-nav="decouverte" aria-labelledby="decouverte-titre">
+    <div class="enveloppe decouverte__cadre">
+      <div class="decouverte__texte">
+      <h2 id="decouverte-titre" class="decouverte__titre">
+        Vous connaissez<br /> la <span class="decouverte__mot"
+          >recherche.<svg
+            class="decouverte__trait"
+            viewBox="0 0 200 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              d="M3 8.2c26-3.6 52 2.4 78-1.2 24-3.3 48 3.1 71-0.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"></path>
+          </svg></span
+        >
+      </h2>
+
+      <p class="decouverte__accroche">Mais connaissez-vous son écosystème&nbsp;?</p>
+
+      <div class="decouverte__recit">
+        <!-- Les deux questions, en puces, plus grandes et en gras (demande du
+             propriétaire, 2026-10-14). -->
+        <ul class="decouverte__questions">
+          <li>
+            À qui s’adresser pour développer une idée, protéger une découverte, trouver un
+            financement ou créer une entreprise&nbsp;?
+          </li>
+        </ul>
+        <p class="decouverte__p2">
+          En France, des structures et des aides existent pour cela : services de valorisation des
+          universités, SATT, incubateurs, Bpifrance, ANR, Régions.
+        </p>
+        <p class="decouverte__p3">
+          <strong>LaValorisation.com</strong> les présente une par une, avec leur site officiel : qui
+          fait quoi, à quelle étape du projet, et qui contacter dans votre région.
+        </p>
+      </div>
+      </div>
+
+      {/*
+        La recherche au centre, ses acteurs en orbite. Tourne en permanence
+        (choix du propriétaire du site) : pas de bouton pause, en boucle, muet.
+        Hors écran, la lecture est suspendue pour économiser la batterie — le
+        visiteur ne le voit pas. Sans JavaScript, l’image fixe (poster).
+      */}
+      <figure class="decouverte__orbite">
+        <video
+          class="decouverte__video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          disablepictureinpicture
+          poster="/media/recherche-orbite.jpg"
+          width="1280"
+          height="720"
+          aria-label="Animation : la recherche au centre, entourée de ses acteurs en orbite — SATT, PUI, propriété intellectuelle, financement, incubateurs, accélérateurs, transfert, industrie, start-up."
+        >
+          <source src="/media/recherche-orbite.mp4" type="video/mp4" />
+        </video>
+      </figure>
+
+      <div class="decouverte__geste">
+        <a class="decouverte__suite" href="#ecosysteme">
+          <span class="decouverte__suite-libelle">Découvrir l'écosystème</span>
+          <span class="decouverte__suite-cercle" aria-hidden="true">
+            <span class="decouverte__suite-halo"></span>
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 4v15M5 12l7 7 7-7"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Les bases : le glossaire, posé juste avant de rencontrer les acteurs. -->
+  <Bases structures={totalEcosysteme} />
+
+  <!--
+    02 — Écosystème : les six familles réelles, en barres.
+
+    Chaque famille est une barre pleine partant d'un bord commun, son nombre
+    au bout, découpée en ses sous-catégories dans les teintes d'encre (les
+    couleurs de stade sont réservées aux stades). Aucune donnée n'est écrite
+    ici : titres, parts et comptes viennent d'ARCHITECTURE et des fiches.
+  -->
+  <section class="ecosysteme" id="ecosysteme" data-section-nav="ecosysteme" aria-labelledby="ecosysteme-titre">
+    <div class="enveloppe">
+      <div class="ecosysteme__entete">
+      <div class="ecosysteme__texte">
+      <h2 id="ecosysteme-titre" class="ecosysteme__titre">
+        <span class="ecosysteme__mot"
+          >{ecosysteme.titre}<svg
+            class="ecosysteme__trait"
+            viewBox="0 0 200 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              d="M3 8.2c26-3.6 52 2.4 78-1.2 24-3.3 48 3.1 71-0.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"></path>
+          </svg></span
+        >
+      </h2>
+
+      <p class="ecosysteme__chapo chapo-section">
+        Qui fait quoi dans la valorisation de la recherche en France, par famille :
+        structures de transfert, financeurs, incubateurs, acteurs publics et cabinets de conseil.
+      </p>
+
+      <!--
+        Les six familles en blocs cliquables (retour du 2026-10-14 : les barres
+        ne disaient rien de plus que le nombre). Chaque bloc porte un dessin
+        qui dit ce qu'est la famille, son nombre de fiches et sa composition.
+        Nombres et composition viennent des fiches (compterParTypes).
+      -->
+      <ul class="ecofams">
+        {
+          categoriesEcosysteme.map(({ categorie: c, compte, parts }) => (
+            <li>
+              <a class="ecofam presse" href={`/ecosysteme/${c.slug}`}>
+                <svg class="ecofam__picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false" set:html={PICTOS[c.slug] ?? ''} />
+                <span class="ecofam__n">{compte}</span>
+                <span class="ecofam__nom" style={`view-transition-name: vt-${c.slug}`}>{c.titre}</span>
+                <span class="ecofam__compo">{parts.map((p) => `${p.libelle} ${p.compte}`).join(' · ')}</span>
+                <span class="ecofam__fleche" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="ecosysteme__cloture">
+        <a class="ecosysteme__tout" href="/ecosysteme">
+          Voir tout l'écosystème <span aria-hidden="true">→</span>
+        </a>
+      </p>
+      </div>
+      <PlanteEcosysteme />
+      </div>
+    </div>
+  </section>
+
+  <!--
+    03 — Financement : le diagramme signature (Echelle.astro, qui porte ses
+    six stades en données). Le trait de la section est le tracé sous la
+    flèche ; le souligné du titre est donc montré déjà tracé.
+  -->
+  <section class="chemin" id="financement" data-section-nav="financement" aria-labelledby="financement-titre">
+    <div class="enveloppe">
+      <h2 id="financement-titre" class="chemin__titre">
+        <span class="chemin__mot"
+          >Financement<svg
+            class="chemin__trait"
+            viewBox="0 0 200 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              d="M3 8.2c26-3.6 52 2.4 78-1.2 24-3.3 48 3.1 71-0.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"></path>
+          </svg></span
+        >
+      </h2>
+
+      <p class="chapo-section">Une découverte scientifique ne devient pas une innovation toute seule.</p>
+      <p class="chemin__intro">
+        Entre le résultat de
+        recherche et son usage, six étapes permettent d'en identifier le potentiel, de protéger et de
+        développer la technologie, de réunir les financements nécessaires et de préparer le transfert
+        ou la création d'entreprise.
+      </p>
+
+      <!-- Ce qui ouvre et ce qui ferme cette semaine (calculé à la date du visiteur). -->
+      <CetteSemaine />
+
+      <!-- Les portes : exactement les entrées du menu Financement, dans son
+           ordre, avec leur titre et leur chapô (comme Carrière). -->
+      <div class="chemin__portes">
+        {
+          menuFinancement.categories.map((c) => (
+            <BoutonNav href={`/financement/${c.slug}`} titre={c.titre} chapo={c.chapo} vt={`vt-${c.slug}`} />
+          ))
+        }
+      </div>
+
+      <!-- La consigne « Sélectionnez un stade » n'est plus dans ce paragraphe :
+           elle est la légende de la flèche, dans Echelle.astro. -->
+      <Echelle />
+    </div>
+  </section>
+
+  <!-- 04 — Carrières : les métiers de la valorisation (Carrieres.astro). -->
+  <Carrieres />
+
+  <!-- 05 — Aller plus loin : les quatre autres rubriques, une porte chacune. -->
+  <SectionAccueil id="aller-plus-loin" titre="Aller plus loin">
+    <div class="aussi">
+      {
+        AUSSI.map((m) => (
+          <BoutonNav
+            href={m.lienDirect ?? `/${m.slug}`}
+            titre={m.titre}
+            chapo={m.chapo}
+            compte={m.slug === 'conseil' ? compteConseil : null}
+            types={m.slug === 'conseil' ? typesConseil : []}
+          />
+        ))
+      }
+    </div>
+  </SectionAccueil>
+</Base>
+
+<script>
+  import { quandVisible } from '../scripts/mouvement';
+  /* Scroll Float sur les titres de section (2026-10-14). */
+  import '../scripts/scroll-float';
+
+  /*
+   * Le geste de défilement s'efface au premier défilement réel : il a fait
+   * son travail. L'écouteur se retire aussitôt, et l'état est lu au chargement
+   * (page rechargée plus bas, ancre).
+   */
+  const heros = document.querySelector<HTMLElement>('.accueil');
+  function defile() {
+    if (scrollY < 24) return;
+    heros?.classList.add('accueil--defile');
+    removeEventListener('scroll', defile);
+  }
+  addEventListener('scroll', defile, { passive: true });
+  defile();
+
+  /* 01 : le halo du bouton bat deux fois quand il entre dans l'écran. */
+  /* 01 : l’orbite tourne en continu dès qu’elle approche de l’écran, et se
+     suspend seulement hors écran (invisible pour le visiteur). */
+  const orbite = document.querySelector<HTMLVideoElement>('.decouverte__video');
+  if (orbite && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entrees) => {
+        for (const e of entrees) {
+          if (e.isIntersecting) orbite.play().catch(() => {});
+          else orbite.pause();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    ).observe(orbite);
+  }
+
+  const suite = document.querySelector('.decouverte__suite');
+  if (suite) quandVisible(suite, (el) => el.classList.add('est-visible'));
+
+
+
+  /* --- La lumière du dessin : la suite du reflet du titre. ---
+     Le reflet (CSS titre-reflet, 4,5 s) traverse « Valorisation » entre 55 %
+     et 85 % de son cycle et en sort vers 3,5 s. À CHAQUE passage, la même
+     lumière repart de la pipette, comme un battement de cœur (demande du
+     propriétaire, 2026-10-16). La vidéo (6 s) est jouée 1,7 fois plus vite
+     (3,5 s) : plus vive, et finie avant le passage suivant. Sa lueur apparaît
+     sur la pipette ~0,2 s après le départ : départ à 3,3 s du cycle. Chaque
+     départ se recale sur l'horloge du reflet : aucune dérive. */
+  const lumiere = document.querySelector<HTMLVideoElement>('.accueil__lumiere');
+  const CYCLE = 4500;
+  const DEPART = 3300;
+  let lumiereLancee = false;
+  function lancerLumiere(mot: HTMLElement | null) {
+    if (!lumiere || lumiereLancee) return;
+    lumiereLancee = true;
+    lumiere.playbackRate = 1.7;
+    /* Fin de la lumière : retour à l'image de départ, sans lueur. */
+    lumiere.addEventListener('ended', () => {
+      lumiere.currentTime = 0;
+    });
+    const reflet = mot?.getAnimations().find((a) => (a as CSSAnimation).animationName === 'titre-reflet');
+    const debut = performance.now();
+    const ecoule = () => (reflet ? Number(reflet.currentTime ?? 0) : performance.now() - debut) % CYCLE;
+    const planifier = () => {
+      const attente = (DEPART - ecoule() + CYCLE) % CYCLE || CYCLE;
+      window.setTimeout(() => {
+        /* Page cachée (autre onglet) : on saute ce battement. */
+        if (!document.hidden) {
+          lumiere.currentTime = 0;
+          lumiere.playbackRate = 1.7;
+          lumiere.play().catch(() => {
+            /* Lecture refusée (économie d'énergie) : le dessin fixe reste. */
+          });
+        }
+        planifier();
+      }, attente < 200 ? attente + CYCLE : attente);
+    };
+    planifier();
+  }
+
+  /* --- Titre : Split Text au chargement, puis Shiny Text (voir le CSS). ---
+     Les lettres ne sont séparées que le temps de leur montée : on remet
+     ensuite le texte d'un seul tenant, pour retrouver l'approche des paires
+     de lettres (et l'alignement de la phrase calé sur « Valorisation »). */
+  const titre = document.querySelector<HTMLElement>('.accueil__titre');
+  const motsTitre = [...document.querySelectorAll<HTMLElement>('.accueil__la > span, .accueil__valorisation > span')];
+  if (titre && motsTitre.length === 2 && 'animate' in HTMLElement.prototype) {
+    titre.classList.add('titre--lettres');
+    titre.classList.remove('titre--attente');
+    const textes = motsTitre.map((m) => m.textContent ?? '');
+    /* La place exacte de chaque lettre DANS le mot entier (approche des
+       paires comprise), mesurée avant de le découper. Les lettres séparées
+       la reprennent au pixel près : quand le mot est recollé à la fin, rien
+       ne bouge (retour du propriétaire, 2026-10-15 : « Valorisation »
+       reculait de quelques millimètres). */
+    const placesAvant = motsTitre.map((m) => {
+      const n = m.firstChild;
+      if (!n || n.nodeType !== Node.TEXT_NODE) return null;
+      const r = document.createRange();
+      const xs: number[] = [];
+      const longueur = (n.textContent ?? '').length;
+      for (let i = 0; i < longueur; i++) {
+        r.setStart(n, i);
+        r.setEnd(n, i + 1);
+        xs.push(r.getBoundingClientRect().left);
+      }
+      r.setStart(n, 0);
+      r.setEnd(n, longueur);
+      xs.push(r.getBoundingClientRect().right);
+      return xs;
+    });
+    const lettresTitre: HTMLElement[] = [];
+    motsTitre.forEach((m, k) => {
+      m.textContent = '';
+      const lettres: HTMLElement[] = [];
+      for (const c of textes[k]) {
+        const l = document.createElement('span');
+        l.className = 'accueil__lettre';
+        l.textContent = c;
+        m.append(l);
+        lettres.push(l);
+        lettresTitre.push(l);
+      }
+      const avant = placesAvant[k];
+      if (!avant || avant.length !== lettres.length + 1) return;
+      /* Écart à rattraper entre deux lettres voisines : marge à gauche de
+         chacune ; la dernière rattrape aussi la largeur finale du mot. */
+      const apres = lettres.map((l) => l.getBoundingClientRect().left);
+      apres.push(lettres[lettres.length - 1].getBoundingClientRect().right);
+      lettres.forEach((l, i) => {
+        if (i > 0) {
+          const ecart = avant[i] - avant[i - 1] - (apres[i] - apres[i - 1]);
+          if (Math.abs(ecart) > 0.01) l.style.marginLeft = `${ecart}px`;
+        }
+      });
+      const fin = avant[lettres.length] - avant[lettres.length - 1] - (apres[lettres.length] - apres[lettres.length - 1]);
+      if (Math.abs(fin) > 0.01) lettres[lettres.length - 1].style.marginRight = `${fin}px`;
+    });
+    const montees = lettresTitre.map((l, i) =>
+      l.animate(
+        [
+          { opacity: 0, transform: 'translateY(60%)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 650, delay: 150 + i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' },
+      ),
+    );
+    Promise.all(montees.map((a) => a.finished)).finally(() => {
+      motsTitre.forEach((m, k) => (m.textContent = textes[k]));
+      motsTitre[1].classList.add('brille');
+      lancerLumiere(motsTitre[1]);
+    });
+  } else {
+    /* Pas d'animation des lettres : la lumière part quand même, une fois. */
+    lancerLumiere(null);
+  }
+</script>
+
+<style>
+  /* ================================================================ */
+  /* Héros                                                            */
+  /* ================================================================ */
+
+  /*
+   * Pleine hauteur à partir de 60rem : le titre, la figure et le geste de
+   * défilement tiennent dans le premier écran. `overflow-x: clip` coupe le
+   * débordement éventuel du titre pendant l'échange de police (Archivo est en
+   * `font-display: swap`) sans créer de barre de défilement ; `clip` et non
+   * `hidden`, qui ferait de ce bloc un conteneur de défilement.
+   */
+  .accueil {
+    position: relative; /* ancre le canvas de la trame */
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--e-4) var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    overflow-x: clip;
+  }
+
+  /*
+   * Contrainte de fondu : AUCUN z-index, transform, filter, container-type
+   * ni will-change sur `.accueil__scene`, `.accueil__cadre` ou
+   * `.accueil__illustration`. `mix-blend-mode: multiply` (Parcours.astro) ne
+   * se fondrait plus qu'à l'intérieur de ce contexte, contre rien : le dessin
+   * redeviendrait un rectangle blanc. Le canvas de la trame porte son propre
+   * `z-index: 0` ; ça suffit.
+   */
+
+  /*
+   * Un seul cadre pour toute la page : la scène et le geste suivent la même
+   * largeur que les sections (`--contenu`, comme `.enveloppe`), donc le bord
+   * gauche du titre est celui de toutes les sections en dessous.
+   */
+  .accueil__scene,
+  .accueil__pied {
+    width: 100%;
+    max-width: var(--contenu);
+    margin-inline: auto;
+    padding-inline: var(--marge-page);
+  }
+  .accueil__scene {
+    display: grid;
+  }
+
+  /* Contexte de requête : le titre se mesure sur sa colonne (`cqi`), pas sur
+     la fenêtre (`vw` inclut la barre de défilement). `.accueil__contenu`
+     n'est pas un ancêtre du dessin : sans effet sur le fondu. */
+  /* Au-dessus de la trame vive (canvas en z-index 0, Trame.astro) : les points
+     qui gonflent sous la souris ne passent jamais sur le texte ni sur les
+     boutons. Ce bloc n'est pas un ancêtre du dessin : son fondu est intact. */
+  .accueil__contenu {
+    position: relative;
+    z-index: 1;
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  /*
+   * Le titre remplit sa colonne. « Valorisation » fixe la taille : dans
+   * Archivo 800 à -0.035em, ce mot mesure environ 5.28 fois son corps, donc
+   * 18.6cqi l'amène au bord avec un cheveu de marge. Sur un écran empilé, la
+   * hauteur borne aussi (`13.4vh`), pour laisser la place à la figure.
+   */
+  .accueil__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.94;
+    font-size: min(18.6cqi, 13.4vh);
+    text-transform: none;
+  }
+  /*
+   * Le rideau : chaque mot est masqué au ras du bas de son propre cadre, et
+   * glisse de dessous. `clip-path` avec les côtés poussés VERS L'EXTÉRIEUR
+   * (-5%) : le bas coupe toujours, les côtés jamais — la police de repli
+   * (Segoe UI, ~5,6 % plus large) ne mange donc pas la dernière lettre.
+   */
+  .accueil__mot {
+    display: block;
+    clip-path: inset(-30% -5% 0 -5%);
+  }
+  .accueil__mot > span {
+    display: inline-block;
+  }
+  .accueil__la {
+    color: var(--lv-bleu);
+  }
+  .accueil__valorisation {
+    color: var(--encre);
+  }
+  /*
+   * La seule entrée « qui attend » du site : 250 ms par mot, « Valorisation »
+   * 80 ms après « La », lisible en environ 330 ms. Transform seul : le mot ne
+   * disparaît jamais une fois montré. Sous `html.mouvement` uniquement.
+   */
+  :global(html.mouvement) .accueil__mot > span {
+    animation: mot-entree var(--d-long) var(--courbe) both;
+  }
+  :global(html.mouvement) .accueil__valorisation > span {
+    animation-delay: 80ms;
+  }
+  @keyframes mot-entree {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  /*
+   * Split Text puis Shiny Text (d'après React Bits, choix du propriétaire,
+   * 2026-10-14) — script plus bas. Quand il tourne, il remplace le rideau :
+   * les lettres montent une à une, masquées par le même bas de cadre, puis un
+   * reflet passe sur « Valorisation » toutes les 4,5 s. `!important` : la
+   * feuille globale coupe les animations en mouvement réduit ; le
+   * propriétaire veut celle-ci quand même.
+   */
+  .accueil__titre:global(.titre--lettres) .accueil__mot > span {
+    animation: none;
+    /* Lettres séparées = sans approche de paires, un rien plus larges : le
+       mot ne doit pas passer à la ligne pendant sa montée. */
+    white-space: nowrap;
+  }
+  .accueil__titre:global(.titre--attente) .accueil__mot > span {
+    opacity: 0;
+  }
+  /* Scroll Float (src/scripts/scroll-float.ts) : un mot ne se coupe jamais,
+     chaque lettre se déplace seule. */
+  :global(.sf-mot) {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  :global(.sf-lettre) {
+    display: inline-block;
+  }
+  .accueil__titre :global(.accueil__lettre) {
+    display: inline-block;
+  }
+  .accueil__valorisation > span:global(.brille) {
+    background: linear-gradient(100deg, var(--encre) 40%, #8fa9ff 50%, var(--encre) 60%) var(--encre);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titre-reflet 4.5s ease-in-out infinite !important;
+    animation-duration: 4.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+  @keyframes titre-reflet {
+    0%,
+    55% {
+      background-position: 100% 0;
+    }
+    85%,
+    100% {
+      background-position: 0 0;
+    }
+  }
+
+  /* Pour qui : la première phrase lue après le titre. */
+  /*
+   * « Votre recherche mérite une suite. » couvre exactement la largeur du mot
+   * « Valorisation » (demande du propriétaire, 2026-10-14) : même unité que le
+   * titre, multipliée par le rapport des deux largeurs mesuré dans Archivo
+   * (« Valorisation » en 800 / la phrase en 600 = 0,36). Si la phrase change,
+   * ce rapport est à remesurer.
+   */
+  .accueil__pour {
+    /* Bien détachée du titre : un filet et de l'air, pour qu'on ne lise pas
+       « La Valorisation votre recherche… » d'une traite (2026-10-14). */
+    margin: var(--e-8) 0 0;
+    padding-top: var(--e-5);
+    border-top: var(--trait) solid var(--encre);
+    width: fit-content;
+    max-width: none;
+    white-space: nowrap;
+    font-family: var(--f-titre);
+    font-weight: 600;
+    font-size: calc(min(18.6cqi, 13.4vh) * 0.36);
+    line-height: var(--i-titre);
+    letter-spacing: -0.015em;
+    color: var(--texte);
+  }
+  .accueil__profils {
+    margin-top: var(--e-6);
+  }
+  .accueil__profils-titre {
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  /* Quatre entrées, chacune vers une page différente, avec ce qu'on y
+     trouve (relecture du propriétaire, 2026-10-23 : les anciens libellés
+     étaient génériques et deux menaient au même outil). */
+  .accueil__profils ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .accueil__profils li {
+    display: flex;
+  }
+  .accueil__profils .bouton {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--e-1);
+    text-align: left;
+    white-space: normal;
+  }
+  .accueil__profil-titre {
+    font-weight: 700;
+  }
+  .accueil__profil-sous {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    font-weight: 400;
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .accueil__profils .bouton:hover .accueil__profil-sous,
+  .accueil__profils .bouton:focus-visible .accueil__profil-sous {
+    color: #fff;
+  }
+  /* Le bouton des dates limites : toute la largeur, en bleu (le rouge est
+     réservé au logo). Au survol, il passe à l'encre. */
+  .accueil__profil--urgent {
+    grid-column: 1 / -1;
+  }
+  .accueil__profils .accueil__profil--urgent .bouton {
+    background: var(--lv-bleu);
+    border-color: var(--lv-bleu);
+    color: #fff;
+  }
+  .accueil__profils .accueil__profil--urgent .bouton:hover,
+  .accueil__profils .accueil__profil--urgent .bouton:focus-visible {
+    background: var(--encre);
+    border-color: var(--encre);
+  }
+  .accueil__profil--urgent .accueil__profil-titre {
+    font-size: var(--t-lg);
+    font-weight: 800;
+  }
+  .accueil__profil--urgent .accueil__profil-sous {
+    color: #fff;
+    opacity: 0.9;
+  }
+  /* Plus grands et plus lisibles que les boutons ordinaires (demande du
+     propriétaire, 2026-10-12) ; au survol, ils passent au bleu du site. */
+  .accueil__profils .bouton {
+    min-height: 52px;
+    padding: var(--e-3) var(--e-5);
+    font-size: var(--t-base);
+    border: var(--trait) solid var(--encre);
+    background: var(--n-0);
+    color: var(--texte);
+  }
+  .accueil__profils .bouton:hover,
+  .accueil__profils .bouton:focus-visible {
+    background: var(--lv-bleu);
+    border-color: var(--lv-bleu);
+    color: #fff;
+  }
+  /* Même largeur que le mot « Valorisation » et que la phrase au-dessus,
+     les deux bords alignés (justifié). Demande du propriétaire, 2026-10-14. */
+  .accueil__intro {
+    margin: var(--e-3) 0 0;
+    /* Le mot occupe 98,3 % de la colonne (18,6cqi, « un cheveu de marge »). */
+    max-width: 98.3%;
+    text-align: justify;
+    hyphens: auto;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  .accueil__intro strong {
+    color: var(--texte);
+  }
+  /* Surlignage au feutre (demande du propriétaire, 2026-10-13). Le fond
+     couvre toute la ligne et il est opaque : les points de la trame ne
+     passent plus derrière les lettres, la phrase se lit nettement
+     (retour du 2026-10-14 : « on ne la voit pas bien »). */
+  .accueil__surligne {
+    color: var(--texte);
+    background: #dce6fb;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: 0.1em;
+  }
+  /* Les trois noms-liens : un souligné d'encre fixe, discret — ils se lisent
+     d'abord comme la phrase. */
+  .accueil__lien {
+    color: var(--texte);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--encre-1);
+    border-radius: var(--r-1);
+    transition:
+      color var(--d-court) var(--courbe),
+      text-decoration-color var(--d-court) var(--courbe);
+  }
+  .accueil__lien:hover {
+    color: var(--primaire);
+    text-decoration-color: var(--primaire);
+    text-decoration-thickness: 2px;
+  }
+  .accueil__lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+
+  /*
+   * « Les bases, par ici » : de travers d'un peu moins de trois degrés, comme
+   * une note écrite à la main. Calée à gauche, sur le bord du titre.
+   */
+  /* Le cadre dessiné, étiré sur la boîte. Pas de `non-scaling-stroke` : avec
+     `pathLength="1"`, il coupe le trait en tirets. */
+  /* Au survol : le trait se redessine, sans oscillation de la boîte. */
+  @keyframes bases-tracer {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* --- La figure --------------------------------------------------------- */
+  /* Le dessin fixe se fond dans le papier, comme le faisait l'animation
+     (Parcours.astro) : même fondu, même coup de contraste. */
+  /* Pas de saturate(0) : la lumière doit rester bleue (le crayon de la
+     vidéo est déjà gris). Le contraste blanchit le papier, que le
+     « multiply » fond dans le beige. */
+  .accueil__image {
+    margin: 0;
+    mix-blend-mode: multiply;
+    filter: contrast(1.22) brightness(1.08);
+    line-height: 0;
+  }
+  .accueil__image video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1100 / 678;
+  }
+  .accueil__cadre {
+    padding-top: var(--e-8);
+    min-width: 0;
+  }
+  /*
+   * Empilé (tablette) : la figure garde une taille minimale (18rem) et suit
+   * la hauteur d'écran, calée à gauche comme le texte.
+   */
+  .accueil__illustration {
+    max-width: min(100%, max(18rem, 50vh));
+  }
+
+  /* --- Le geste de défilement ------------------------------------------- */
+  .accueil__pied {
+    display: flex;
+    margin-top: var(--e-6);
+  }
+  .accueil__defiler {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--e-2);
+    padding-block: var(--e-2);
+    text-decoration: none;
+    color: var(--texte-2);
+    border-radius: var(--r-2);
+    transition:
+      opacity var(--d-court) var(--courbe),
+      visibility 0s linear var(--d-court);
+  }
+  .accueil__defiler:hover,
+  .accueil__defiler:focus-visible {
+    color: var(--texte);
+  }
+  .accueil__defiler:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+  }
+  /* Premier défilement : le geste se retire (classe posée par le script). */
+  .accueil--defile .accueil__defiler {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .accueil__defiler-texte {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .accueil__defiler-trait {
+    width: 1.5px;
+    height: 32px;
+    background: currentColor;
+    transform-origin: top center;
+  }
+  /* Trois battements, puis le trait se repose, tracé. Transform seul, origine
+     fixe : l'animation reste sur le chemin rapide du navigateur. */
+  :global(html.mouvement) .accueil__defiler-trait {
+    animation: defiler-pouls calc(var(--d-trace) * 2) var(--courbe) 3 both;
+  }
+  @keyframes defiler-pouls {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  /* --- Deux colonnes à partir de 60rem -------------------------------------- */
+  @media (min-width: 60rem) {
+    .accueil {
+      min-height: calc(100svh - 4rem); /* 4rem ≈ hauteur de l'en-tête */
+    }
+    .accueil__scene {
+      /* La figure prend un peu plus que la moitié : c'est elle qui profite le
+         mieux de la largeur, le titre étant borné par « Valorisation ». */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      align-items: center;
+      column-gap: var(--e-8);
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .accueil__titre {
+      font-size: 18.6cqi;
+    }
+    .accueil__pour {
+      font-size: calc(18.6cqi * 0.36);
+    }
+    .accueil__intro {
+      margin-top: var(--e-6);
+      font-size: var(--t-lg);
+    }
+    .accueil__cadre {
+      padding-top: 0;
+      /* De l'air entre le texte et le dessin (retour du 2026-10-14). */
+      padding-left: var(--e-12);
+    }
+    /* Les entrées : une rangée sous le titre et le dessin, toute la largeur.
+       Le bouton bleu ouvre la rangée, les quatre autres suivent côte à côte. */
+    .accueil__profils {
+      grid-column: 1 / -1;
+      margin-top: var(--e-8);
+    }
+    .accueil__profils ul {
+      grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 1fr));
+    }
+    .accueil__profil--urgent {
+      grid-column: auto;
+    }
+    .accueil__illustration {
+      /* Garde-fou seulement : sur un écran bas, la figure (dessin, axe et
+         légende) ne dépasse pas la fenêtre. */
+      max-width: min(100%, max(18rem, 118vh - 17rem));
+    }
+    /* Le geste descend au bas du premier écran, centré sous la scène. */
+    .accueil__pied {
+      justify-content: center;
+      margin-top: auto;
+      padding-top: var(--e-4);
+    }
+    .accueil__defiler {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  /* Entre 60 et 70rem l'en-tête passe sur deux rangées (≈ 6.5rem). */
+  @media (min-width: 60rem) and (max-width: 69.9375rem) {
+    .accueil {
+      min-height: calc(100svh - 6.5rem);
+    }
+  }
+
+  /* Téléphone : la figure prend toute la largeur de la colonne (la source
+     fait 1176 px, elle reste nette). */
+  @media (max-width: 47.9375rem) {
+    .accueil__illustration {
+      max-width: none;
+    }
+  }
+
+  /* ================================================================ */
+  /* 01 Découverte                                                    */
+  /* ================================================================ */
+  .decouverte {
+    position: relative;
+    padding-block: var(--e-16);
+    background: var(--fond);
+  }
+
+  /* ~6vw : le titre porte la section à lui seul. Plafonné en rem pour ne pas
+     devenir absurde sur un très grand moniteur. */
+  .decouverte__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+  }
+  /* `position: relative` SANS `z-index` : ancre le trait en absolu sans créer
+     de contexte d'empilement. */
+  .decouverte__mot,
+  .ecosysteme__mot,
+  .chemin__mot {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  /* Les soulignés dessinés des titres 01, 02 et 03 : montrés déjà tracés. Le
+     trait qui se dessine, dans chaque section, est celui de sa figure. Hors
+     du flux : ils n'occupent aucune place (CLS). */
+  .decouverte__trait,
+  .ecosysteme__trait,
+  .chemin__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    color: var(--lv-bleu);
+  }
+
+  /* La question qui fait basculer la section : seule sur sa ligne, en bleu. */
+  /* Sa taille d'origine, sur une seule ligne dès que la largeur du titre le
+     permet (plus de limite à 24 caractères). */
+  .decouverte__accroche {
+    margin: var(--e-6) 0 var(--e-8);
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.375rem);
+    line-height: var(--i-titre);
+    letter-spacing: -0.02em;
+    color: var(--lv-bleu);
+  }
+
+  /* --- Le récit et sa marge ------------------------------------------ */
+  /*
+   * Une colonne sur téléphone : les notes deviennent une courte liste après
+   * la phrase qu'elles annotent. À partir de 62rem, le récit à gauche et les
+   * notes dans la marge de droite, à hauteur de cette phrase.
+   */
+  /* Deux colonnes à partir de 70rem : le texte à gauche, l’orbite à droite.
+     En dessous, l’orbite prend toute la largeur après le récit. */
+  .decouverte__cadre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-10);
+  }
+  /*
+   * Tout le bloc prend la largeur du titre : « Vous connaissez » fixe le bord
+   * droit, et le reste (question bleue, puces, texte) s'y arrête aussi. Les
+   * blocs sous le titre ne comptent pas dans cette largeur (`contain`) : ils
+   * la remplissent sans l'élargir. Sur un écran étroit, la colonne borne.
+   */
+  .decouverte__texte {
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .decouverte__texte > :not(.decouverte__titre) {
+    contain: inline-size;
+  }
+  /* Téléphone : le titre est plus étroit que l'écran ; caler le texte sur lui
+     laissait un tiers de l'écran vide à droite (retour du propriétaire,
+     2026-10-15). Le bloc prend toute la largeur. */
+  @media (max-width: 40rem) {
+    .decouverte__texte {
+      width: auto;
+    }
+  }
+  .decouverte__orbite {
+    margin: 0;
+    min-width: 0;
+  }
+  /* Le fond de la vidéo a été recalé sur la couleur du papier (--fond) à
+     l’encodage ; les bords sont adoucis par un masque pour qu’aucun cadre
+     n’apparaisse. */
+  .decouverte__video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+      linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+      linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect;
+  }
+  @media (min-width: 70rem) {
+    .decouverte__cadre {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: center;
+      column-gap: var(--e-12);
+    }
+  }
+  .decouverte__recit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-6);
+    /* Mesure pour les questions ci-dessous (`cqi`). */
+    container-type: inline-size;
+  }
+  .decouverte__recit p {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-prose);
+    color: var(--texte);
+  }
+  .decouverte__questions {
+    display: grid;
+    gap: var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* La première question tient sur une ligne, dans la largeur du titre : la
+     taille suit la colonne (2,9cqi ≈ largeur / longueur de la phrase), sans
+     dépasser 24 px ni descendre sous 16 px (au téléphone, elle revient à la
+     ligne). Demande du propriétaire, 2026-10-14. */
+  .decouverte__questions li {
+    position: relative;
+    padding-left: 1.4em;
+    font-family: var(--f-titre);
+    font-size: clamp(1rem, 2.9cqi, var(--t-xl));
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--encre);
+  }
+  .decouverte__questions li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: var(--encre);
+  }
+  /* Une seule question : pas de puce. */
+  .decouverte__questions li:only-child {
+    padding-left: 0;
+  }
+  .decouverte__questions li:only-child::before {
+    content: none;
+  }
+  .decouverte__recit strong {
+    font-weight: 700;
+    color: var(--texte);
+  }
+  /* Le nom du site, souligné de bleu (demande du propriétaire, 2026-10-14). */
+  .decouverte__p3 strong {
+    text-decoration: underline;
+    text-decoration-color: var(--lv-bleu);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* --- Le geste de fin ------------------------------------------------ */
+  /* Centré : le récit se referme, et le geste appartient à la page. */
+  .decouverte__geste {
+    grid-column: 1 / -1;
+    margin-top: var(--e-2);
+    text-align: center;
+  }
+  .decouverte__amorce {
+    margin: 0 0 var(--e-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    font-style: italic;
+    color: var(--texte-2);
+  }
+  .decouverte__suite {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    margin-inline: auto;
+    width: fit-content;
+    text-decoration: none;
+    color: var(--texte-2);
+    border-radius: var(--r-2);
+  }
+  .decouverte__suite:hover {
+    color: var(--texte);
+  }
+  .decouverte__suite:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+  }
+  .decouverte__suite-libelle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  /* Le bouton rond et son enfoncement au survol (ombre dure qui se replie). */
+  .decouverte__suite-cercle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border: 2.5px solid var(--encre);
+    border-radius: 50%;
+    background: var(--n-0);
+    color: var(--texte);
+    box-shadow: var(--dure-1);
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe),
+      background var(--d-court) var(--courbe),
+      color var(--d-court) var(--courbe);
+  }
+  .decouverte__suite:hover .decouverte__suite-cercle,
+  .decouverte__suite:focus-visible .decouverte__suite-cercle {
+    background: var(--encre);
+    color: var(--n-0);
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .decouverte__suite-cercle svg {
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .decouverte__suite:hover .decouverte__suite-cercle svg,
+  .decouverte__suite:focus-visible .decouverte__suite-cercle svg {
+    transform: translateY(3px);
+  }
+  /*
+   * Le halo : il dit « étape suivante » deux fois quand le bouton entre dans
+   * l'écran, puis se repose. Décoratif, `pointer-events: none`.
+   */
+  .decouverte__suite-halo {
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--lv-bleu);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+  :global(html.mouvement) .decouverte__suite.est-visible .decouverte__suite-halo {
+    animation: suite-halo calc(var(--d-trace) * 4) var(--courbe) 2;
+  }
+  @keyframes suite-halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .decouverte {
+      padding-block: var(--e-12);
+    }
+    .decouverte__accroche {
+      margin-block: var(--e-6) var(--e-8);
+    }
+  }
+
+  /* ================================================================ */
+  /* 02 Écosystème                                                    */
+  /* ================================================================ */
+  .ecosysteme {
+    position: relative;
+    overflow-x: clip;
+    padding-block: var(--e-16);
+    background: var(--fond);
+  }
+  .ecosysteme__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+  }
+  /* Texte, barres et lien à gauche ; la plante à droite (70rem+), sur toute
+     la hauteur de la section, du titre à la fin des barres. En dessous de
+     70rem, la plante suit le lien. */
+  .ecosysteme__entete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-8);
+    align-items: stretch;
+  }
+  @media (min-width: 70rem) {
+    .ecosysteme__entete {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--e-12);
+    }
+  }
+
+  /* --- Les six familles, en blocs ------------------------------------- */
+  .ecofams {
+    list-style: none;
+    margin: var(--e-10) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-4);
+  }
+  @media (min-width: 40rem) {
+    .ecofams {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .ecofams > li {
+    display: flex;
+  }
+  .ecofam {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--e-4);
+    row-gap: var(--e-1);
+    align-items: start;
+    width: 100%;
+    padding: var(--e-5) var(--e-10) var(--e-5) var(--e-5);
+  }
+  .ecofam__picto {
+    grid-row: 1 / span 3;
+    width: 64px;
+    height: 64px;
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ecofam__picto :global(.b) {
+    stroke: var(--lv-bleu);
+  }
+  /* Les points (nœuds, laboratoires) passent devant les traits qui les relient. */
+  .ecofam__picto :global(circle) {
+    fill: var(--n-0);
+  }
+  /* Les liens d'un réseau : plus fins que le contour. */
+  .ecofam__picto :global(.l) {
+    stroke-width: 1;
+  }
+  /* Le point central (le centre qui relie) : plein, en bleu. */
+  .ecofam__picto :global(.p) {
+    stroke: var(--lv-bleu);
+    fill: var(--lv-bleu);
+  }
+  .ecofam__n {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-2xl);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--texte);
+  }
+  .ecofam__nom {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-base);
+    line-height: var(--i-titre);
+    color: var(--texte);
+  }
+  .ecofam__compo {
+    margin-top: var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.5;
+    color: var(--texte-2);
+  }
+  .ecofam__fleche {
+    position: absolute;
+    right: var(--e-4);
+    top: var(--e-5);
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--texte-2);
+    transition: transform var(--d-court) var(--courbe), color var(--d-court) var(--courbe);
+  }
+  .ecofam:hover .ecofam__fleche,
+  .ecofam:focus-visible .ecofam__fleche {
+    color: var(--primaire);
+    transform: translateX(3px);
+  }
+  .ecofam:hover .ecofam__nom,
+  .ecofam:focus-visible .ecofam__nom {
+    color: var(--primaire);
+  }
+
+  /* --- La clôture ------------------------------------------------------ */
+  .ecosysteme__cloture {
+    margin: var(--e-10) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-prose);
+    color: var(--texte);
+  }
+  .ecosysteme__tout {
+    display: inline-block;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--primaire);
+    text-decoration: none;
+    /* Souligné qui se déroule au survol (`background-size`, pas de mise en
+       page). */
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size var(--d-long) var(--courbe);
+  }
+  .ecosysteme__tout:hover,
+  .ecosysteme__tout:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  @media (max-width: 48rem) {
+    .ecosysteme {
+      padding-block: var(--e-12);
+    }
+  }
+
+  /* ================================================================ */
+  /* 03 Du laboratoire au marché : l'en-tête                          */
+  /* ================================================================ */
+  .chemin {
+    position: relative;
+    padding-block: var(--e-16);
+    background: var(--fond);
+  }
+  .chemin__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+    text-wrap: balance;
+  }
+  .chemin__intro {
+    margin: var(--e-4) 0 0;
+    max-width: 60ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-prose);
+    color: var(--texte);
+  }
+  @media (max-width: 48rem) {
+    .chemin {
+      padding-block: var(--e-12);
+    }
+  }
+
+  /* Les portes du menu Financement, sous l'introduction. */
+  .chemin__portes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--e-4);
+    margin: var(--e-8) 0 var(--e-10);
+  }
+  @media (max-width: 48rem) {
+    .chemin__portes {
+      margin: var(--e-6) 0 var(--e-8);
+    }
+  }
+
+  /* ================================================================ */
+  /* 05 Aller plus loin                                               */
+  /* ================================================================ */
+  .aussi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--e-4);
+  }
+</style>

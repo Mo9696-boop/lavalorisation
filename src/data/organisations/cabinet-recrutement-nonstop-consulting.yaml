@@ -1,0 +1,41 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-nonstop-consulting
+nom: "NonStop Consulting"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - chimie-materiaux
+mission: "Cabinet de recrutement créé en 2000, avec un bureau à Bordeaux. Ses équipes sciences de la vie (R&D, affaires réglementaires, qualité, pharmacovigilance, biostatistiques) et chimie (R&D et formulation, toxicologie, réglementation REACH) recrutent pour la pharmacie, les dispositifs médicaux et l'industrie chimique."
+ville:
+  - Bordeaux
+region: null
+site_web: "https://nonstopconsulting.com/fr/"
+offres_url: "https://nonstopconsulting.com/fr/job-search/"
+linkedin: "https://www.linkedin.com/company/nonstop-consulting"
+sources:
+  - url: "https://nonstopconsulting.com/fr/"
+    titre: "Accueil NonStop Consulting (français)"
+    consulte_le: 2026-10-18
+  - url: "https://nonstopconsulting.com/fr/nos-services/sciences-de-la-vie/"
+    titre: "Sciences de la vie"
+    consulte_le: 2026-10-18
+  - url: "https://nonstopconsulting.com/fr/nos-services/chimie-monde-industriel/"
+    titre: "Chimie et monde industriel"
+    consulte_le: 2026-10-18
+  - url: "https://nonstopconsulting.com/fr/nos-services/temporaire/"
+    titre: "Solutions temporaires"
+    consulte_le: 2026-10-18
+  - url: "https://nonstopconsulting.com/about-us/"
+    titre: "About us (histoire et bureaux)"
+    consulte_le: 2026-10-18
+  - url: "https://nonstopconsulting.com/fr/job-search/"
+    titre: "Recherche d'emploi"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Création en 2000 (par Kevin Smith) et bureau de Bordeaux (1 rue de la Seiglière) lus sur About us ; siège à Londres. Le cabinet couvre aussi le numérique (IT et cybersécurité), le médico-social, l'administratif et les sciences techniques industrielles : seuls sciences de la vie et chimie retenus ici. La page Solutions temporaires décrit freelance, portage et location de main-d'œuvre : activité secondaire, pas une agence d'intérim. La recherche d'offres se charge par script et n'a pas d'adresse filtrée par pays ; en tapant « France » dans le champ lieu (ou via le flux d'offres du site), une dizaine d'offres en France le 2026-10-18 (Paris, Lille, Rungis, Orly : qualité, affaires pharmaceutiques, HSE, ventes), sur 99 offres en tout. LinkedIn lié depuis l'accueil. Aucune mention des docteurs."

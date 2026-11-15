@@ -1,0 +1,45 @@
+{
+ "genere_le": "2026-10-01",
+ "note": "Lot 3 (incubateurs de la recherche publique). Logos ajoutés pour les seules fiches nouvelles, pris sur le site officiel et vérifiés à l'œil. La section « retires » liste les logos déplacés dans donnees-retirees/incubateurs-lot3-2026-09-29/logos/ avec leur fiche : leurs entrées sont à retirer de scripts/logos-provenance.json lors de la fusion.",
+ "logos": {
+  "incubateur-ipeps": {
+   "source": "https://ipeps.institutducerveau-icm.org/assets/images/logo-ipeps-v2.svg",
+   "fichier": "public/logos/incubateur-ipeps.svg",
+   "note": "logo d'en-tête du site iPEPS (alt « iPEPS Incubateur »), consulté le 2026-10-01"
+  },
+  "incubateur-avrul": {
+   "source": "https://www.avrul.fr/wp-content/uploads/2026/01/AVRUL_LOGO.png",
+   "fichier": "public/logos/incubateur-avrul.png",
+   "note": "en-tête du site AVRUL ; même fichier que filiale-avrul (l'incubateur est une activité de la filiale)"
+  },
+  "organisme-pepite-france": {
+   "source": "https://www.pepite-france.fr/wp-content/uploads/2021/08/logosite.svg",
+   "fichier": "public/logos/organisme-pepite-france.svg",
+   "note": "fichier repris de l'ancienne fiche incubateur-pepite-france (même source, voir scripts/logos-provenance.json)"
+  }
+ },
+ "retires": [
+  "incubateur-atlanpole-biotherapies-ecosystem",
+  "incubateur-capenergies-ecosystem",
+  "incubateur-climate-house-paris-et-co-urban-lab",
+  "incubateur-edf-pulse-ecosystem",
+  "incubateur-eurecom-entrepreneurship",
+  "incubateur-french-tech-tremplin-incubation",
+  "incubateur-grand-lyon-lyon-metropole-entrepreneurship-ecosystem",
+  "incubateur-institut-de-la-vision-incubator",
+  "incubateur-institut-du-cerveau-incubation-ecosystem",
+  "incubateur-kedge-business-nursery-bordeaux",
+  "incubateur-la-poste-start-inpost-ecosystem",
+  "incubateur-la-ruche-women-impact-programs",
+  "incubateur-linksium-health",
+  "incubateur-mines-paris-psl",
+  "incubateur-nantes-tech-atlanpole",
+  "incubateur-nokia-bell-labs-france-startup-ecosystem",
+  "incubateur-paristech-entrepreneurs",
+  "incubateur-pepite-france",
+  "incubateur-psl-lab",
+  "incubateur-ratp-capital-innovation-ecosystem",
+  "incubateur-schneider-electric-innovation-ecosystem",
+  "incubateur-team-mines-saint-etienne-gardanne"
+ ]
+}

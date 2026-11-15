@@ -1,0 +1,45 @@
+accroche: "Financer la première usine, la ligne pilote et la montée en cadence de la production."
+# Plage TRL : lecture éditoriale de LaValorisation (ce que le stade est), pas une règle officielle.
+trl:
+  de: 8
+  a: 9
+  pourquoi: "Le système qualifié passe en production et fait ses preuves en conditions réelles d'exploitation."
+  lecture_editoriale: true
+sortie: "Une production industrielle lancée et des premiers clients servis à l'échelle."
+chiffres_cles:
+  - { valeur: 54000000000, unite: "€", libelle: "Budget total du plan France 2030", source: "https://presse.economie.gouv.fr/?p=180907", annee: 2026 }
+  - { valeur: 500000000, unite: "€", libelle: "Aides Première Usine depuis 2022, 100+ projets", source: "https://presse.economie.gouv.fr/france-2030-13-nouveaux-laureats-du-dispositif-premiere-usine-pour-les-8e-et-9e-releves/", annee: 2026 }
+  - { valeur: 15000000, unite: "€", libelle: "Plafond du Prêt Nouvelle Industrie", source: "https://www.bpifrance.fr/catalogue-offres/pret-nouvelle-industrie", annee: 2026 }
+  - { valeur: 300000000, unite: "€", libelle: "Budget 2026 de l'EIC STEP Scale Up", source: "https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en", annee: 2026 }
+acteurs:
+  - { famille: "État (France 2030)", role: "Appels à projets pour premières usines et démonstrateurs", exemples: [bpifrance-premiere-usine, bpifrance-i-demo, ademe-decarb-ind] }
+  - { famille: "Bpifrance", role: "Prêts, garanties et fonds propres pour industrialiser", exemples: [bpifrance-pret-nouvelle-industrie, bpifrance-fonds-spi, bpifrance-large-venture] }
+  - { famille: "Régions", role: "Aides France 2030 régionalisé cofinancées avec l'État", exemples: [region-grand-est-france-2030-modernisation, region-pays-de-la-loire-i-demo-regionalise] }
+  - { famille: "Union européenne", role: "Subventions et fonds propres pour passer à l'échelle", exemples: [eic-accelerator, eic-step-scale-up, commission-europeenne-fonds-innovation] }
+  - { famille: "Banque européenne d'investissement", role: "Dette à risque pour entreprises déjà financées en capital", exemples: [bei-venture-debt] }
+  - { famille: "Défense", role: "Fonds propres pour technologies de défense et duales", exemples: [bpifrance-definvest, bpifrance-fonds-innovation-defense, commission-europeenne-fonds-europeen-defense] }
+points_attention:
+  - { texte: "Première Usine : les décisions de financement attendent l'adoption de la loi de finances 2026.", source: "https://www.bpifrance.fr/nos-appels-a-projets-concours/france-2030-appel-a-projets-premiere-usine" }
+  - { texte: "Prêts Croissance et Vert : un financement partenaire obligatoire, un euro pour un euro.", source: "https://www.bpifrance.fr/catalogue-offres/pret-croissance" }
+  - { texte: "STEP Scale Up : 20 % du tour doivent être pré-engagés par un investisseur qualifié.", source: "https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en" }
+  - { texte: "Grands projets de décarbonation : 7 lauréats pour 19 candidatures au premier appel.", source: "https://presse.economie.gouv.fr/?p=178630" }
+  - { texte: "Beaucoup d'appels fonctionnent par relèves datées : vérifier la prochaine date sur la page officielle.", source: "https://www.bpifrance.fr/nos-appels-a-projets-concours/france-2030-appel-a-projets-premiere-usine" }
+suite: "Dernier stade : la croissance passe par les grands tours de capital et la dette de scale-up (STEP Scale Up, Large Venture, venture debt BEI)."
+liens_utiles:
+  - { titre: "France 2030 : Appel à projets « Première Usine »", url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/france-2030-appel-a-projets-premiere-usine" }
+  - { titre: "Prêt Nouvelle Industrie", url: "https://www.bpifrance.fr/catalogue-offres/pret-nouvelle-industrie" }
+  - { titre: "Crédit d'impôt innovation", url: "https://www.entreprises.gouv.fr/espace-entreprises/beneficier-d-une-aide-ou-d-un-credit-d-impot/credit-dimpot-innovation" }
+  - { titre: "EIC Accelerator", url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en" }
+  - { titre: "STEP Scale Up", url: "https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en" }
+  - { titre: "Venture debt", url: "https://www.eib.org/en/products/equity/venture-debt/index" }
+sources:
+  - { url: "https://presse.economie.gouv.fr/?p=180907", titre: "France 2030 régionalisé : l'État et les régions lancent un nouvel axe pour accélérer la modernisation de l'industrie", consulte_le: 2026-10-05 }
+  - { url: "https://presse.economie.gouv.fr/france-2030-13-nouveaux-laureats-du-dispositif-premiere-usine-pour-les-8e-et-9e-releves/", titre: "France 2030 : 13 nouveaux lauréats du dispositif « Première Usine » pour les 8e et 9e relèves", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/france-2030-appel-a-projets-premiere-usine", titre: "France 2030 : Appel à projets « Première Usine » — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/pret-nouvelle-industrie", titre: "Prêt Nouvelle Industrie — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/pret-croissance", titre: "Prêt Croissance — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://eic.ec.europa.eu/eic-funding-opportunities/step-scale_en", titre: "STEP Scale Up — European Innovation Council", consulte_le: 2026-10-05 }
+  - { url: "https://presse.economie.gouv.fr/?p=178630", titre: "France 2030 : le Gouvernement relance deux dispositifs phares de décarbonation de l'industrie", consulte_le: 2026-10-05 }
+  - { url: "https://www.entreprises.gouv.fr/espace-entreprises/beneficier-d-une-aide-ou-d-un-credit-d-impot/credit-dimpot-innovation", titre: "Crédit d'impôt innovation — Direction générale des entreprises", consulte_le: 2026-10-05 }
+  - { url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en", titre: "EIC Accelerator — European Innovation Council", consulte_le: 2026-10-05 }
+  - { url: "https://www.eib.org/en/products/equity/venture-debt/index", titre: "Venture debt — European Investment Bank", consulte_le: 2026-10-05 }

@@ -1,0 +1,61 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-inizia"
+nom: "Inizià"
+nom_complet: "Incubateur d'entreprises innovantes - Inizia"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "798482097"
+siret: "79848209700010"
+date_creation: null
+remplace_par: null
+region: "Corse"
+departement: "2B"
+adresse: "ERBAJOLO LUPINO RESIDENCES DU PARC 20600 BASTIA"
+chef_de_file: null
+rattachement: "Membres fondateurs cités par le site : Università di Corsica, CCI de Corse, Chambre de métiers, CAPA, Communauté d'agglomération de Bastia"
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Ajaccio"
+  - "Bastia"
+site_web: "https://www.inizia.corsica/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne en Corse des porteurs de projets innovants afin de favoriser la création d'activité et d'emplois."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.inizia.corsica/"
+    titre: "Site officiel — Inizià"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/798482097"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INCUBATEUR D'ENTREPRISES INNOVANTES - INIZIA"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique de Corse (liste MESR 2017). Le site indique une activité depuis 2006 alors que l'unité légale actuelle est créée au registre le 2013-10-08 : écart non expliqué, date_creation laissée vide. La page de mentions légales renvoie une erreur 404."
+note_publique: "Incubateur de la recherche publique de Corse (liste du ministère, 2017), actif depuis 2006 selon son site."

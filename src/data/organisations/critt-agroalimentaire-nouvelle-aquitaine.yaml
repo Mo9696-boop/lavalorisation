@@ -1,0 +1,56 @@
+# CRITT — fiche créée le 2026-09-28 pour lever l'ambiguïté de critt-agroalimentaire.
+# Vérifiée sur le site officiel (ouvert, mentions légales) et au registre.
+id: critt-agroalimentaire-nouvelle-aquitaine
+nom: "CRITT Agro-Alimentaire"
+nom_complet: "Centre régional d’innovation et de transfert de technologie agro-alimentaire et des biotechnologies Poitou-Charentes"
+sigle: null
+type: critt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "353771801"
+siret: "35377180100035"
+date_creation: "1989-11-01"
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: "ZA Technocéan, 1 rue Marie-Aline Dusseau, 17000 La Rochelle"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "La Rochelle"
+site_web: "https://crittiaa.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/353771801"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - industrialisation
+domaines:
+  - "Agroalimentaire"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://crittiaa.com/
+    titre: "Site officiel — CRITT Agro-Alimentaire"
+    consulte_le: 2026-09-28
+  - url: https://crittiaa.com/mentions-legales/
+    titre: "Mentions légales du site officiel (éditeur : CRITT Agro-Alimentaire, La Rochelle)"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/353771801
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Le site mentionne le soutien de la Région Nouvelle-Aquitaine et l’adresse d’éditeur 1 rue Marie-Aline Dusseau, ZA Technocéan, La Rochelle, identique au siège du registre, où l’association porte encore sa dénomination Poitou-Charentes. Date de création et SIRET du siège repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). Label CRT (ministère) non vérifié : la liste ministérielle 2026 est un scan non lisible. Distinct de critt-agroalimentaire-sud (Avignon) ; voir aussi critt-agroalimentaire, fiche ambiguë conservée."
+note_publique: "Soutenu par la Région Nouvelle-Aquitaine ; au registre, l’association porte encore sa dénomination Poitou-Charentes. À ne pas confondre avec le CRITT agroalimentaire d’Avignon."

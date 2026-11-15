@@ -1,0 +1,52 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-definvest
+nom: Definvest
+nom_complet: Fonds Definvest
+categorie: equity
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines:
+- défense
+montant_min: 500000
+montant_max: 10000000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Start-up, PME et ETI françaises du secteur de la défense, en co-investissement en fonds propres et quasi-fonds propres.
+calendrier:
+  type: continu
+  note: Fonds d'investissement sans appel à candidatures daté.
+site_web: https://www.bpifrance.fr
+page_officielle: >-
+  https://www.defense.gouv.fr/aid/actualites/fonds-innovation-defense-definvest-participent-levee-fonds-57-millions-deuros-faveur-du
+statut: actif
+sources:
+- url: >-
+    https://www.defense.gouv.fr/aid/actualites/fonds-innovation-defense-definvest-participent-levee-fonds-57-millions-deuros-faveur-du
+  titre: >-
+    Le Fonds Innovation Défense et DefInvest participent à une levée de fonds de 57 millions d'euros — Agence de l'innovation
+    de défense
+  consulte_le: '2026-11-12'
+- url: https://www.caissedesdepots.fr/eclairage/actualites/bpifrance-se-mobilise-pour-les-entreprises-de-la-defense
+  titre: Bpifrance se mobilise pour les entreprises de la défense — Caisse des Dépôts
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Ministère des Armées
+resume: Co-investit de 500 000 € à 10 M€ au capital d'entreprises françaises de la défense.
+region: null
+conditions:
+- PME stratégique de la base industrielle et technologique de défense (BITD)
+- Investissement aux côtés d'investisseurs financiers et industriels

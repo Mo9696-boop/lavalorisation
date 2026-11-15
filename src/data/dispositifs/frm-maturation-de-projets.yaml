@@ -1,0 +1,53 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: frm-maturation-de-projets
+nom: Maturation de projets FRM
+nom_complet: Appel à projets « Maturation de projets FRM »
+categorie: subvention
+niveau: national
+operateur: financeur-frm
+financeurs: []
+stades:
+- maturation
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Réservé aux projets déjà soutenus par la FRM (Équipes FRM, axes prioritaires) ayant une preuve de concept validée, pour
+  un développement entre TRL 4 et 6.
+calendrier:
+  type: date-limite
+  note: L'édition 2026 a clos le 30 avril 2026 ; consulter la page pour la suivante.
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — Fondation pour la Recherche Médicale
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Finance la maturation, de TRL 4 à 6, de projets médicaux déjà soutenus par la FRM.
+region: null
+echeances:
+- type: cloture
+  date: '2026-04-30'
+  precision: jour
+  libelle: Édition 2026
+  source: https://www.frm.org/fr/programmes
+conditions:
+- Projet déjà soutenu par la FRM (Équipes FRM ou axes prioritaires)
+- Preuve de concept déjà validée
+- Développement entre TRL 4 et 6

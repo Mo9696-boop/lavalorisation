@@ -1,0 +1,63 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-x-up"
+nom: "X-UP"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "École polytechnique (Drahi-X Novation Center)"
+rattachement: null
+nature: "Programme d'incubation d'une école d'ingénieurs publique"
+ville:
+  - "Palaiseau"
+site_web: "https://www.polytechnique.edu/novationcenter/incubateur"
+page_utile: "https://www.polytechnique.edu/novationcenter/incubateur"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+  - "Greentech"
+  - "Healthtech"
+  - "Industries du futur"
+  - "Edtech"
+  - "Newspace et défense"
+mission: "Accompagne la création et l'accélération de start-up deeptech, notamment issues de l'écosystème de l'École polytechnique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "4. Deeptech / technologie de rupture"
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.polytechnique.edu/novationcenter/incubateur"
+    titre: "Site officiel — X-UP, incubateur de l’École polytechnique"
+    consulte_le: 2026-10-03
+  - url: "https://www.ensta.fr/recherche-et-innovation/incubateurs/les-incubateurs-ip-paris"
+    titre: "ENSTA — Les incubateurs IP Paris"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Programme du Drahi-X Novation Center de l'École polytechnique (Institut Polytechnique de Paris), sur le campus de Palaiseau ; accès au prototypage (X-FAB) selon l'ENSTA. Pas de personnalité juridique propre. Historique : fusion du 2026-09-28 avec la fiche en double incubateur-x-up-ecole-polytechnique."
+note_publique: "Programme du Drahi-X Novation Center de l’École polytechnique, sur le campus de Palaiseau. Pas de personnalité juridique propre."

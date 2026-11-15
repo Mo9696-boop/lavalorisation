@@ -1,0 +1,84 @@
+# L'échelle TRL (Technology Readiness Level) — les neuf niveaux, intitulés officiels.
+#
+# Règle zéro : chaque intitulé vient d'une page ouverte, citée plus bas.
+#  - `titre`    : la formulation française du portail Horizon Europe du ministère
+#                 (MESR), « Échelle TRL générique de la Commission européenne ».
+#  - `titre_en` : la formulation de la Commission européenne, annexes générales
+#                 du programme de travail Horizon Europe (identique, à l'article
+#                 près, à l'annexe G d'Horizon 2020).
+#  - `precision_en` : la précision que la Commission ajoute entre parenthèses
+#                 pour TRL 5, 6 et 9 ; la page française ne la traduit pas.
+#
+# Lue par src/content.config.ts (collection `echelleTrl`) et affichée sur chaque
+# page de stade (/financement/<stade>) et sur les fiches de dispositif repérées.
+
+niveaux:
+  - niveau: 1
+    titre: Principes de base observés
+    titre_en: Basic principles observed
+  - niveau: 2
+    titre: Concept technologique formulé
+    titre_en: Technology concept formulated
+  - niveau: 3
+    titre: Preuve de concept expérimentale
+    titre_en: Experimental proof of concept
+  - niveau: 4
+    titre: Technologie validée en laboratoire
+    titre_en: Technology validated in a lab
+  - niveau: 5
+    titre: Technologie validée dans un environnement pertinent
+    titre_en: Technology validated in a relevant environment
+    precision_en: industrially relevant environment in the case of key enabling technologies
+  - niveau: 6
+    titre: Technologie démontrée dans un environnement pertinent
+    titre_en: Technology demonstrated in a relevant environment
+    precision_en: industrially relevant environment in the case of key enabling technologies
+  - niveau: 7
+    titre: Démonstration du prototype du système en environnement opérationnel
+    titre_en: System prototype demonstration in an operational environment
+  - niveau: 8
+    titre: Système complet et qualifié
+    titre_en: System complete and qualified
+  - niveau: 9
+    titre: Système réel éprouvé dans un environnement opérationnel
+    titre_en: Actual system proven in an operational environment
+    precision_en: competitive manufacturing in the case of key enabling technologies, or in space
+
+# Une autre formulation française officielle existe : celle du lexique annexé au
+# cahier des charges Bpifrance « Première Usine » (France 2030). Gardée ici pour
+# mémoire ; le site affiche la formulation du ministère, plus proche du texte de
+# la Commission que citent les programmes européens.
+autre_formulation:
+  source:
+    url: https://www.bpifrance.fr/download/media-file/984685
+    titre: Cahier des charges de l'appel à projets « Première Usine », annexe 3 (lexique) — Bpifrance, France 2030
+    consulte_le: 2026-10-08
+  titres:
+    - Observation et description des principes de base
+    - Concepts ou applications de la technologie formulés
+    - Preuve expérimentale du concept réalisée
+    - Validation en laboratoire de la technologie
+    - Validation dans un environnement significatif de la technologie
+    - Démonstration du modèle système prototype dans un environnement significatif
+    - Démonstration d'un système prototype dans un environnement opérationnel
+    - Système réel complet qualifié à travers des tests et des démonstrations
+    - Système réel prouvé à travers des opérations/missions réussies
+
+note: >-
+  La page du ministère (publiée le 06.05.2025) refuse les lectures automatiques
+  (erreur 403) ; elle a été lue le 2026-10-08 dans sa copie archivée du
+  10 août 2026 (Internet Archive), dont l'adresse figure dans les sources.
+
+sources:
+  - url: https://www.horizon-europe.gouv.fr/l-echelle-trl-38806
+    titre: L'échelle TRL — portail Horizon Europe du ministère de l'Enseignement supérieur et de la Recherche
+    consulte_le: 2026-10-08
+  - url: https://web.archive.org/web/20260810102903/https://www.horizon-europe.gouv.fr/l-echelle-trl-38806
+    titre: L'échelle TRL — copie archivée du 10 août 2026 (Internet Archive)
+    consulte_le: 2026-10-08
+  - url: https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2023-2024/wp-13-general-annexes_horizon-2023-2024_en.pdf
+    titre: Horizon Europe, Work Programme 2023-2025, General Annexes — Technology Readiness Levels (Commission européenne)
+    consulte_le: 2026-10-08
+  - url: https://ec.europa.eu/research/participants/data/ref/h2020/wp/2014_2015/annexes/h2020-wp1415-annex-g-trl_en.pdf
+    titre: Horizon 2020, Work Programme 2014-2015, General Annexes, G. Technology readiness levels (Commission européenne)
+    consulte_le: 2026-10-08

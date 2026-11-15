@@ -1,0 +1,60 @@
+# Réseaux et portails nationaux — lot 2 (portails, annuaires, cartographies).
+# Vérifié le 2026-10-02 : site officiel ouvert (à propos, mentions légales)
+# et registre (recherche-entreprises.api.gouv.fr) pour l'agence porteuse.
+id: organisme-plug-in-labs
+nom: "Plug in labs"
+nom_complet: null
+sigle: null
+type: organisme
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: "Plug in labs c/o Bretagne Next, 1C-1D avenue de Belle Fontaine, 35510 Cesson-Sévigné"
+chef_de_file: "Bretagne Next (agence de développement économique de Bretagne ; association, SIREN 532239472)"
+rattachement: null
+nature: "Plateforme web portée par l'agence Bretagne Next (éditeur du site selon les mentions légales)"
+ville: []
+site_web: "https://www.pluginlabs.fr/"
+page_utile: "https://www.pluginlabs.fr/a-propos/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Portail et cartographie des compétences de la recherche publique"
+  - "Public : entreprises et acteurs socio-économiques"
+  - "Public : laboratoires et établissements de recherche"
+mission: "Annuaire en ligne, par mots-clés, des laboratoires et plateformes de recherche publique d’un territoire ; édité par Bretagne Next, déployé dans l’Ouest, à Paris-Saclay, en Lorraine, Hauts-de-France et Réunion."
+ecosysteme: "Né en 2009 sous le nom de Technosciences, à l'initiative de l'Université européenne de Bretagne, de la SATT Ouest Valorisation et de l'agence de développement économique bretonne ; devenu Plug in labs Ouest en 2014. La page « à propos » cite quatre déclinaisons : Plug in labs Université Paris-Saclay, Lorraine, Hauts-de-France et La Réunion."
+voies_valorisation:
+  - "Annuaire en ligne des laboratoires et plateformes de la recherche publique d'un territoire"
+  - "Recherche de compétences et d'équipements par mots-clés"
+  - "Solution déployée pour le compte de territoires ou d'établissements"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pluginlabs.fr/a-propos/
+    titre: "Plug in labs — À propos"
+    consulte_le: 2026-10-02
+  - url: https://www.pluginlabs.fr/mentions-legales/
+    titre: "Plug in labs — Mentions légales"
+    consulte_le: 2026-10-02
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/532239472
+    titre: "Annuaire des Entreprises — Agence Bretagne Next"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche reprise le 2026-10-02 (lot 2 animation). L'ancienne version ne reposait que sur un document de synthèse (« cartographie_valorisation_recherche_france.pdf ») ; tout est désormais repris du site officiel. Plug in labs n'a pas de personnalité juridique propre : l'éditeur du site est Bretagne Next (mentions légales, directeur de publication : son directeur général), dont le SIREN 532239472 et l'adresse du siège sont confirmés au registre (recherche-entreprises.api.gouv.fr, 2026-10-02). Rubrique du prompt : portail-cartographie. Chronologie des déploiements (page « à propos ») : Bretagne et Pays de la Loire, puis Université Paris-Saclay (2017), Lorraine (2020), Hauts-de-France et La Réunion (2021). Aucun nombre de laboratoires ou de plateformes recensés n'a été lu sur le site national : champ chiffres laissé vide (un chiffre vu dans un résultat de moteur de recherche n'a pas été retrouvé sur une page officielle). Les plateformes régionales ont leurs propres sites (ex. pluginlabs-hautsdefrance.fr, pluginlabs.univ-reunion.fr), non ouverts pour cette fiche."
+note_publique: "Sans personnalité juridique propre : le site est édité par Bretagne Next. Déployé en Bretagne et Pays de la Loire, puis à Paris-Saclay (2017), en Lorraine (2020), en Hauts-de-France et à La Réunion (2021)."

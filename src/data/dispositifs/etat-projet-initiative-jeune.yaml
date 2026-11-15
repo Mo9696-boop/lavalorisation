@@ -1,0 +1,43 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: etat-projet-initiative-jeune
+nom: Projet initiative-jeune (PIJ)
+nom_complet: Projet initiative-jeune (PIJ) — création d'entreprise
+categorie: subvention
+niveau: national
+operateur: null
+financeurs: []
+stades:
+  - creation-amorcage
+beneficiaires: []
+domaines: []
+montant_min: null
+montant_max: 9378
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Jeune de 18 à 30 ans créant ou reprenant une entreprise dans un DROM, à Saint-Barthélemy, Saint-Martin ou
+  Saint-Pierre-et-Miquelon ; demande avant la création.
+calendrier:
+  type: null
+  note: null
+site_web: https://travail-emploi.gouv.fr
+page_officielle: https://travail-emploi.gouv.fr/le-projet-initiative-jeune-pij-creation-dentreprise
+statut: actif
+sources:
+  - url: https://travail-emploi.gouv.fr/le-projet-initiative-jeune-pij-creation-dentreprise
+    document: null
+    titre: Le projet initiative-jeune (PIJ) – création d'entreprise — Ministère du Travail
+    consulte_le: '2026-10-05'
+  - url: https://code.travail.gouv.fr/fiche-ministere-travail/projet-initiative-jeune-pij-creation-dentreprise
+    document: null
+    titre: Le projet initiative-jeune (PIJ) – création d'entreprise — Code du travail numérique
+    consulte_le: '2026-10-08'
+derniere_verification: '2026-10-08'
+statut_donnees: complet
+tier: 1
+operateur_nom: DREETS / DDETS
+financeurs_noms:
+  - État
+resume: Subvention d'État aux jeunes de 18 à 30 ans qui créent une entreprise en outre-mer.
+region: null

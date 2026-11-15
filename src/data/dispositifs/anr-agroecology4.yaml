@@ -1,0 +1,101 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+# Pré-annonce ANR : dates provisoires, publiées au mois seulement.
+id: anr-agroecology4
+nom: AGROECOLOGY4
+nom_complet: >-
+  AGROECOLOGY4 2027 — Accélérer les transitions des systèmes agroécologiques pour des systèmes agricoles et alimentaires
+  résilients et compétitifs (partenariat européen AGROECOLOGY)
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+- pme
+domaines:
+- agroécologie
+- agriculture
+- alimentation
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Au moins trois partenaires éligibles demandant un financement dans au moins trois pays participant à l'appel ; approche
+  multi-acteurs fondée sur la co-création (Living Labs ou approches proches). Chaque partenaire suit les règles de son
+  agence de financement.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel transnational en deux étapes du partenariat européen AGROECOLOGY, pré-annoncé par l'ANR ; budget provisoire
+    d'environ 25 millions d'euros pour 19 pays et régions, démarrage des projets début 2028.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-12-01'
+  precision: mois
+  libelle: AGROECOLOGY4 2027 (date provisoire)
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+- type: cloture
+  date: '2027-02-01'
+  precision: mois
+  libelle: AGROECOLOGY4 2027, pré-propositions (date provisoire)
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+- type: cloture
+  date: '2027-07-01'
+  precision: mois
+  etape2: true
+  libelle: AGROECOLOGY4 2027, étape 2 (propositions complètes, date provisoire)
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+- type: resultats
+  date: '2027-10-01'
+  precision: mois
+  libelle: AGROECOLOGY4 2027, sélection (date provisoire)
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+taux_reussite: null
+delai_decision: null
+site_web: https://www.agroecologypartnership.eu/en/
+page_officielle: >-
+  https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+statut: actif
+sources:
+- url: >-
+    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+  document: null
+  titre: Pré-annonce AGROECOLOGY4 2027 — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+resume: Projets européens multi-acteurs pour accélérer la transition agroécologique des systèmes agricoles et alimentaires.
+region: null
+conditions:
+- Au moins 3 partenaires éligibles
+- Financement demandé dans au moins 3 pays participant à l'appel
+- Approche multi-acteurs, avec co-création et co-mise en œuvre (Living Labs ou approches proches)
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: pré-proposition
+    delai: null
+  - etape: dossier
+    libelle: proposition complète
+    delai: null
+  - etape: resultats
+    libelle: sélection
+    delai: null
+  audition: null
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+  consulte_le: '2026-10-28'

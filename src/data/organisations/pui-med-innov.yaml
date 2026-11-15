@@ -1,0 +1,76 @@
+# Pôle universitaire d'innovation. Données établies à partir du document
+# « Les 29 Pôles Universitaires d'Innovation (PUI) — base de référence pour
+# La Valorisation », recoupé avec l'annonce du MESR et l'annexe officielle des
+# lauréats France 2030 de juillet 2023.
+#
+# Règle zéro : aucune valeur n'est déduite. Ni SIREN ni SIRET : un PUI est un
+# consortium, pas une société (voir `chef_de_file`).
+id: pui-med-innov
+nom: "Med'Innov"
+# Le document ne donne qu'un nom : c'est donc celui-la, et pas un « non verifie »
+# qui laisserait croire qu'une denomination plus longue attend d'etre trouvee.
+nom_complet: "Med'Innov"
+sigle: null
+type: pui
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: "2023"
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: null
+adresse: null
+chef_de_file: "Université Côte d'Azur"
+ville:
+  - "Nice"
+site_web: "https://univ-cotedazur.fr/pui-medinnov"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Territoires azuréen et corse"
+  # Corse : la page du PUI (consultée le 2026-10-19) le nomme « PUI Corso-azuréen
+  # MED'INNOV », « conduit en partenariat avec l'Université de Corse Pasquale Paoli ».
+  - "Corse"
+mission: "Suit le transfert des technologies des laboratoires azuréens et corses vers les entreprises, auprès des chercheurs, start-up et industriels ; piloté par Université Côte d’Azur avec l’Université de Corse."
+ecosysteme: "PUI corso-azuréen piloté par Université Côte d’Azur avec l’Université de Corse Pasquale Paoli ; réseau de 12 partenaires."
+voies_valorisation: []
+# Un PUI coordonne la détection, la maturation et la création d'entreprise sur
+# son territoire : ce sont les trois stades décrits par l'appel France 2030.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: "Lauréat France 2030"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Financement maximum alloué (France 2030)"
+    valeur: 7.5
+    annee: 2023
+    unite: "M€"
+    source: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+direction: []
+sources:
+  - url: "https://web.archive.org/web/20260907171117/https://www.enseignementsup-recherche.gouv.fr/fr/poles-universitaires-d-innovation-24-projets-laureats-et-5-projets-complementaires-finances-pour-une-91733"
+    titre: "Pôles universitaires d'innovation : 24 projets lauréats et 5 projets complémentaires financés pour une phase d'amorçage — MESR, 10 juillet 2023 (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+    titre: "Annexe officielle : lauréats PUI, chefs de file et financements maximums alloués, juillet 2023"
+    consulte_le: 2026-10-03
+  - url: "https://univ-cotedazur.fr/pui-medinnov"
+    titre: "PUI Corso-azuréen MED'INNOV — Université Côte d'Azur (relue pour la Corse)"
+    consulte_le: 2026-10-19
+  - url: "https://univ-cotedazur.fr/pui-medinnov"
+    titre: "MED’INNOV : Pôle universitaire d’innovation — Université Côte d’Azur"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Un PUI est un consortium territorial : il ne crée pas de structure juridique nouvelle et n'a donc ni SIREN ni SIRET propre. C'est son établissement chef de file qui répond pour lui."
+note_publique: "Un PUI est un consortium territorial sans structure juridique propre : il n’a ni SIREN ni SIRET, et son établissement chef de file répond pour lui."

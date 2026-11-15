@@ -1,0 +1,74 @@
+---
+/**
+ * Le schéma de /carriere : depuis vous, deux chemins — créer son propre
+ * projet pendant ses études, ou faire de la valorisation son métier. Ce sont
+ * les deux portes de la page, rien de plus.
+ *
+ * Au trait, un seul accent bleu (vous), mots en mono. Immobile.
+ */
+---
+
+<figure class="sc">
+  <svg viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+    <!-- vous -->
+    <g class="sc-bleu">
+      <circle cx="34" cy="92" r="9" />
+      <path d="M18 122c0-12 7-19 16-19s16 7 16 19" />
+    </g>
+    <text x="34" y="142" text-anchor="middle" class="sc-txt-bleu">vous</text>
+    <!-- la fourche : trois chemins (2026-10-18, troisième : être recruté) -->
+    <path class="sc-guide" d="M58 105H112C140 105 146 36 176 36H214" />
+    <path class="sc-guide" d="M112 105H214" />
+    <path class="sc-guide" d="M112 105C140 105 146 174 176 174H214" />
+    <path class="sc-guide" d="M208 31l7 5-7 5M208 100l7 5-7 5M208 169l7 5-7 5" />
+    <!-- créer son projet : une pousse -->
+    <path d="M246 48V30M246 30c0-8 6-14 14-14 0 8-6 14-14 14M246 34c0-6-5-11-11-11 0 6 5 11 11 11" />
+    <path d="M232 48h28" />
+    <text x="246" y="66" text-anchor="middle">créer son projet</text>
+    <!-- en faire son métier : une mallette -->
+    <path d="M230 95h32v22h-32zM239 95v-5h14v5M230 104h32" />
+    <text x="246" y="134" text-anchor="middle">en faire son métier</text>
+    <!-- trouver un poste : une loupe -->
+    <circle cx="243" cy="168" r="9" />
+    <path d="M249.5 174.5l9 9" />
+    <text x="246" y="204" text-anchor="middle">trouver un poste</text>
+  </svg>
+</figure>
+
+<style>
+  .sc {
+    margin: 0;
+    max-width: 30rem;
+    color: var(--encre);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  path,
+  circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sc-guide {
+    stroke: var(--encre-3);
+    stroke-width: 1.5;
+  }
+  .sc-bleu {
+    color: var(--lv-bleu);
+  }
+  text {
+    font-family: var(--f-donnee);
+    font-size: 11px;
+    fill: var(--texte-2);
+  }
+  .sc-txt-bleu {
+    font-weight: 600;
+    fill: var(--lv-bleu-texte, var(--lv-bleu));
+  }
+</style>

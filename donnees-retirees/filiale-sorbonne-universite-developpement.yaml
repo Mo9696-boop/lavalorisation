@@ -1,0 +1,41 @@
+# Nom releve verbatim dans le document transmis « cartographie_valorisation_recherche_france.pdf ».
+# Ce document est une synthese, pas un registre officiel : la fiche reste
+# a verifier et aucun autre champ n'est renseigne.
+id: filiale-sorbonne-universite-developpement
+nom: "Sorbonne Université Développement"
+nom_complet: null
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+ville: []
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie ecosystemique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+derniere_verification: null
+statut_donnees: a-verifier
+tier: 1
+notes: "Seul le nom est atteste, par un document de synthese transmis. Site, ville, SIREN et perimetre restent a confirmer sur la source primaire de l'organisation."

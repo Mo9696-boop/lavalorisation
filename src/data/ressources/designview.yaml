@@ -1,0 +1,76 @@
+# Ressources — lot E du 2026-10-23.
+id: designview
+titre: "DesignView"
+type: outil
+organisme: "Réseau européen de la propriété intellectuelle (EUIPN, EUIPO)"
+url: "https://www.tmdn.org/tmdsview-web/welcome"
+langue: fr
+section: ressources
+resume: "Moteur de recherche gratuit des dessins et modèles déposés dans l’Union européenne et au-delà, avec les offices nationaux participants. Recherche par mot, par territoire ou par image."
+stades:
+  - detection-protection
+  - industrialisation
+famille: brevets-pi
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - multi
+question: "La forme de mon produit est-elle déjà protégée ?"
+etapes:
+  - geste: filtrer
+    titre: Filtrer sur le titulaire
+    cible: Nom du propriétaire
+    saisie: CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE
+    resultat: '« 1-30 Sur 32 » dessins : microscopes, boîtes de Petri, robots médicaux.'
+    adresse: null
+  - geste: filtrer
+    titre: Garder le matériel de laboratoire
+    cible: Classification Locarno
+    saisie: 24.02 Instruments médicaux, instruments et ustensiles de laboratoires
+    resultat: '« 1-6 Sur 6 » : offices OMPI, EUIPO, INPI, USPTO, UKIPO.'
+    adresse: null
+  - geste: lire
+    titre: Lire le statut du dessin
+    cible: Statut de dessin ou modèle
+    saisie: null
+    resultat: '« Boîtes de Petri », EUIPO 008203707, déposé 16/10/2020 : « Enregistré et intégralement publié ».'
+    adresse: null
+cas_usage:
+  - "Vérifier un design avant de le protéger"
+  - "Chercher un modèle proche à partir d’une photo"
+  - "Limiter la recherche à certains pays"
+forces:
+  - "Une seule recherche pour des dizaines d’offices"
+  - "Recherche à partir d’une photo"
+  - "Interface disponible en une quarantaine de langues"
+limites:
+  - "Dessins et modèles seulement : ni brevets ni marques"
+  - "Données détaillées parfois coupées pendant la maintenance d’un office"
+chiffres:
+  - valeur: 25162111
+    unite: null
+    libelle: "dessins ou modèles dans l’Union européenne et au-delà"
+    source: "https://www.tmdn.org/tmdsview-web/welcome"
+    consulte_le: 2026-10-23
+liens:
+  - tmview
+  - data-inpi
+  - ip-helpdesk
+organisation: null
+logo: null
+sources:
+  - url: "https://www.tmdn.org/tmdsview-web/welcome"
+    document: null
+    titre: "DesignView — accueil (compteur, offices, recherche par image)"
+    consulte_le: 2026-10-23
+  - url: "https://www.tmdn.org/tmdsview-web/#/dsview/results?page=1&pageSize=30&criteria=C&applicantName=CENTRE%20NATIONAL%20DE%20LA%20RECHERCHE%20SCIENTIFIQUE"
+    document: null
+    titre: 'DesignView — résultats « Nom du propriétaire : CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE »'
+    consulte_le: 2026-10-23
+  - url: "https://www.tmdn.org/tmdsview-web/#/dsview/results?page=1&pageSize=30&criteria=C&applicantName=CENTRE%20NATIONAL%20DE%20LA%20RECHERCHE%20SCIENTIFIQUE&locarnoClass=24.02"
+    document: null
+    titre: DesignView — résultats CNRS, classe Locarno 24.02
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

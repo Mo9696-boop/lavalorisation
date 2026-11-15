@@ -1,0 +1,62 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-semia"
+nom: "SEMIA"
+nom_complet: "Sciences, Entreprise et Marché, Incubateur d'Alsace"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: null
+chef_de_file: "Association SEMIA, inscrite au registre sous le nom QUEST FOR CHANGE (SIREN 478443898)"
+rattachement: null
+nature: "Incubateur porté par une association de droit local, membre du réseau Quest for change"
+ville:
+  - "Strasbourg"
+  - "Mulhouse"
+site_web: "https://startup-semia.com/"
+page_utile: "https://startup-semia.com/mentions-legales/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech, numérique, biotech"
+  - "Biotech, deeptech, numérique"
+mission: "Incubateur alsacien créé pour faire émerger des projets d'entreprises issus de la recherche publique, ouvert depuis 2004 à tous les porteurs de projets innovants."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.startup-semia.com/incubateur/"
+    titre: "SEMIA — Incubateur"
+    consulte_le: 2026-10-01
+  - url: "https://startup-semia.com/mentions-legales/"
+    titre: "SEMIA — Mentions légales (SIRET 478 443 898 00026)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "incomplet"
+tier: 2
+notes: "Fondé en 1999 dans le cadre de la loi Allègre (site officiel) et cité par la liste MESR de 2017. Deux implantations : 9 rue de la Krutenau à Strasbourg et 30 rue François Spoerry à Mulhouse. L'ancien domaine semia-incal.com redirige vers startup-semia.com. Les mentions légales donnent le SIRET 478 443 898 00026, dont le SIREN est inscrit au registre sous le nom QUEST FOR CHANGE : SEMIA et le réseau Quest for change partagent une même personne morale (voir la fiche incubateur-quest-for-change, qui porte le SIREN)."

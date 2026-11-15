@@ -1,0 +1,47 @@
+# Ajouté le 2026-10-22 (lot A : les programmes des organismes nationaux).
+# Page officielle lue ce jour ; rien d'autre que ce qu'elle écrit.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: cea-magellan
+nom: Magellan
+nom_complet: Magellan — programme du CEA d'aide à la création d'entreprise
+categorie: accompagnement
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- maturation
+- incubation
+beneficiaires:
+- chercheur
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Ouvert aux salariés du CEA et aux porteurs externes dont le projet exploite une technologie du CEA ; accompagnement à la
+  création de start-up, avec candidature en ligne. Aucun montant n'est publié.
+calendrier:
+  type: null
+  note: La page propose une candidature en ligne ; aucune date publiée.
+  prochain_appel: null
+echeances: []
+site_web: null
+page_officielle: https://www.cea.fr/Pages/innovation-industrie/soutien-creation-essaimage-start-up.aspx
+statut: actif
+sources:
+- url: https://www.cea.fr/Pages/innovation-industrie/soutien-creation-essaimage-start-up.aspx
+  document: null
+  titre: Soutenir la création et l'essaimage de start-ups — CEA
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: CEA
+financeurs_noms:
+- CEA
+resume: Accompagnement des projets de start-up fondés sur une technologie du CEA.
+region: null
+conditions:
+- Projet de création d'entreprise fondé sur une technologie du CEA
+- Ouvert aux salariés du CEA et aux porteurs d'idées extérieurs

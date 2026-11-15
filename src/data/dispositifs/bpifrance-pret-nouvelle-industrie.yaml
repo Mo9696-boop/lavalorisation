@@ -1,0 +1,48 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-nouvelle-industrie
+nom: Prêt Nouvelle Industrie
+nom_complet: Prêt Nouvelle Industrie
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines:
+- industrie
+montant_min: 3000000
+montant_max: 15000000
+taux_financement: null
+duree_mois: 180
+eligibilite: >-
+  PME ou ETI immatriculée en France portant un démonstrateur industriel, une usine pilote ou une nouvelle usine d'une technologie
+  innovante.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-nouvelle-industrie
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-nouvelle-industrie
+  titre: Prêt Nouvelle Industrie — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- État (France 2030)
+resume: Prêt sans garantie de 3 à 15 M€ pour une usine pilote ou une première usine.
+region: null
+conditions:
+- Entreprise immatriculée et située en France
+- À jour des obligations sociales et fiscales
+- Pas d'entreprise en difficulté ni en nom personnel

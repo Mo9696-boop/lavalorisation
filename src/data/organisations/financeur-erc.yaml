@@ -1,0 +1,61 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-erc"
+nom: "ERC"
+nom_complet: "European Research Council (Conseil européen de la recherche)"
+sigle: "ERC"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: null
+siret: null
+date_creation: "2007"
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Commission européenne (programme Horizon Europe)"
+nature: "Organisme de financement de l'Union européenne : Conseil scientifique indépendant et Agence exécutive (ERCEA)"
+ville: []
+site_web: "https://erc.europa.eu/homepage"
+page_utile: "https://erc.europa.eu/apply-grant/proof-concept"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche exploratoire (« frontier research »), tous domaines"
+  - "Bourses Starting, Consolidator, Advanced, Synergy"
+  - "ERC Proof of Concept, réservé aux lauréats d'une bourse ERC"
+mission: "Mis en place par l'Union européenne en 2007, l'ERC finance des chercheurs de toute nationalité et de tout âge pour des projets de recherche exploratoire menés en Europe, sur le seul critère de l'excellence scientifique."
+ecosysteme: "Composé d'un Conseil scientifique indépendant, son organe directeur, et de l'Agence exécutive du Conseil européen de la recherche (ERCEA), chargée de la mise en œuvre. Budget 2021-2027 de plus de 16 Md€ au sein d'Horizon Europe."
+voies_valorisation:
+  - "ERC Proof of Concept : explorer le potentiel commercial ou sociétal des résultats d'un projet ERC"
+stades:
+  - "recherche"
+  - "maturation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://erc.europa.eu/homepage"
+    titre: "European Research Council — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://erc.europa.eu/about-erc/erc-glance"
+    titre: "ERC — ERC at a glance"
+    consulte_le: "2026-10-05"
+  - url: "https://erc.europa.eu/apply-grant/proof-concept"
+    titre: "ERC — Proof of Concept Grant"
+    consulte_le: "2026-10-05"
+  - url: "https://erc.europa.eu/legal-notice"
+    titre: "ERC — Legal notice"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "Union européenne."

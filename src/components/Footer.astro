@@ -1,0 +1,350 @@
+---
+/**
+ * Le pied de page.
+ *
+ * Les liens viennent d'ARCHITECTURE, pas d'un texte écrit à la main : le pied
+ * pointait autrefois vers trois routes remplacées depuis, et rendait une 404
+ * sur CHAQUE page. Une seule source de vérité pour le plan du site évite
+ * qu'un futur changement de route ne recasse le pied en silence.
+ *
+ * Toutes les catégories sont listées (l'ancienne coupe à quatre par menu
+ * faisait disparaître les 259 incubateurs), chacune avec son compte réel de
+ * fiches, calculé au build comme dans le tiroir de l'en-tête. Les menus sans
+ * catégorie (À propos, CVLab) rejoignent les liens du site, sous le logo :
+ * en colonne à part, ils tombaient seuls sur une seconde ligne.
+ *
+ * Sur téléphone, chaque colonne se replie en accordéon (primitive `.depli`) ;
+ * sans JavaScript, tout reste déplié.
+ */
+import Logotype from './Logotype.astro';
+import { ARCHITECTURE, urlCategorie } from '../lib/architecture';
+import { compterParTypes } from '../lib/organisations';
+const annee = new Date().getFullYear();
+
+const avecCategories = await Promise.all(
+  ARCHITECTURE.filter((menu) => menu.categories.length > 0).map(async (menu) => ({
+    slug: menu.slug,
+    titre: menu.titre,
+    href: menu.lienDirect ?? `/${menu.slug}`,
+    sous: await Promise.all(
+      menu.categories.map(async (c) => ({
+        titre: c.titre,
+        lang: c.lang,
+        href: urlCategorie(menu, c),
+        compte: c.sous.length > 0 ? await compterParTypes(c.sous.flatMap((s) => s.types)) : null,
+      })),
+    ),
+  })),
+);
+const sansCategorie = ARCHITECTURE.filter((menu) => menu.categories.length === 0).map(
+  (menu) => ({ titre: menu.titre, href: menu.lienDirect ?? `/${menu.slug}` }),
+);
+
+---
+
+<footer class="pied">
+  <div class="enveloppe pied__contenu">
+    <div class="pied__marque">
+      <Logotype hauteur={32} decoratif />
+      <ul class="pied__site">
+        {sansCategorie.map((m) => <li><a href={m.href}>{m.titre}</a></li>)}
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/recherche">Rechercher dans le site</a></li>
+      </ul>
+    </div>
+
+    <nav class="pied__colonnes" aria-label="Plan du site">
+      {
+        avecCategories.map((c) => (
+          <div class="pied__colonne" data-ouvert="false">
+            <div class="pied__tete">
+              <p class="pied__titre">
+                <a href={c.href}>{c.titre}</a>
+              </p>
+              <button
+                type="button"
+                class="pied__bascule"
+                aria-expanded="false"
+                aria-controls={`pied-${c.slug}`}
+                aria-label={`Catégories : ${c.titre}`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="depli" id={`pied-${c.slug}`}>
+              <div class="depli__corps">
+                <ul>
+                  {c.sous.map((s) => (
+                    <li>
+                      <a href={s.href}>
+                        <span lang={s.lang}>{s.titre}</span>
+                        {s.compte !== null && <span class="pied__compte donnee">{s.compte}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="enveloppe pied__bas">
+    <p>
+      <strong>Site indépendant.</strong> LaValorisation.com n'est ni un site officiel ni un service
+      de l'État.
+    </p>
+    <p class="donnee">© {annee}</p>
+  </div>
+</footer>
+
+<script>
+  /* Téléphone : chaque colonne du plan se déplie sous son titre. Au-dessus
+     de 40rem, le bouton est masqué et toutes les colonnes sont ouvertes. */
+  for (const col of document.querySelectorAll<HTMLElement>('.pied__colonne[data-ouvert]')) {
+    const b = col.querySelector<HTMLButtonElement>('.pied__bascule');
+    b?.addEventListener('click', () => {
+      const ouvert = col.dataset.ouvert !== 'true';
+      col.dataset.ouvert = String(ouvert);
+      b.setAttribute('aria-expanded', String(ouvert));
+    });
+  }
+</script>
+
+<style>
+  /* Fond blanc qui naît du beige de la page : le haut du pied est encore
+     beige, le blanc arrive en fondu (demande du propriétaire, 2026-10-16). */
+  .pied {
+    margin-top: var(--e-20);
+    background: linear-gradient(to bottom, var(--fond) 0, #ffffff 8rem) #ffffff;
+    color: var(--n-900);
+  }
+  /* Une page qui finit sur une bande d'encre (l'accueil) s'y raccorde sans
+     bande de papier entre les deux. */
+  :global(main:has(> section[data-fond='encre']:last-of-type)) + .pied {
+    margin-top: 0;
+  }
+  .pied__contenu {
+    display: grid;
+    gap: var(--e-10) var(--e-8);
+    padding-block: var(--e-12) var(--e-8);
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr);
+  }
+  /* Six colonnes explicites : Écosystème, la plus longue, prend la place de
+     deux. */
+  .pied__colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) repeat(5, minmax(0, 1fr));
+    gap: var(--e-8) var(--e-6);
+    align-items: start;
+  }
+  .pied__tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-2);
+  }
+  .pied__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    margin: 0;
+  }
+  .pied__tete {
+    margin-bottom: var(--e-3);
+  }
+  .pied__titre a {
+    color: var(--n-900);
+  }
+  .pied__bascule {
+    display: none;
+  }
+  .pied ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--e-2);
+  }
+  .pied a {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    color: var(--n-900);
+    text-decoration: none;
+  }
+  /* Bloc et non flex : le compte suit le dernier mot du libellé, même
+     quand celui-ci passe à la ligne. */
+  .pied ul a {
+    display: block;
+    color: var(--n-700);
+    font-size: 0.9375rem; /* 15 px : lisible sans élargir les colonnes */
+    line-height: 1.4;
+  }
+  .pied__compte {
+    margin-left: var(--e-1);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--n-500);
+  }
+  .pied a:hover span:first-child,
+  .pied__titre a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pied a:focus-visible,
+  .pied__bascule:focus-visible {
+    outline: 3px solid var(--n-900);
+    outline-offset: 2px;
+  }
+  .pied__bas {
+    border-top: 1px solid var(--n-200);
+    padding-block: var(--e-5) var(--e-8);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-3);
+    align-items: baseline;
+  }
+  .pied__bas p {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.5;
+    color: var(--n-600);
+    max-width: 72ch;
+  }
+  .pied__bas strong {
+    color: var(--n-900);
+  }
+  /* `.pied .pied__site` : plus fort que `.pied ul`, qui remettait la marge
+     à zéro et collait les liens au logo. */
+  .pied .pied__site {
+    display: grid;
+    gap: var(--e-2);
+    margin: var(--e-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pied__site a {
+    font-family: var(--f-titre);
+    font-size: var(--t-md);
+    font-weight: 600;
+    color: var(--n-900);
+    text-decoration: none;
+  }
+  .pied__site a:hover,
+  .pied__site a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pied__bas a {
+    color: var(--n-900);
+    text-underline-offset: 3px;
+  }
+
+  /* Au-dessus du téléphone, les colonnes ne se replient jamais. */
+  @media (width > 40rem) {
+    .pied .depli {
+      grid-template-rows: 1fr;
+    }
+    .pied .depli__corps {
+      visibility: visible;
+      overflow: visible;
+    }
+  }
+
+  @media (width <= 70rem) {
+    .pied__contenu {
+      grid-template-columns: 1fr;
+    }
+    .pied__colonnes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /*
+   * Téléphone : une colonne d'accordéons. Le titre reste un lien vers la
+   * section ; le chevron à droite déplie ses catégories. Sans JavaScript, le
+   * bouton ne servirait à rien : il reste masqué et tout est déplié.
+   */
+  @media (width <= 40rem) {
+    .pied__contenu {
+      gap: var(--e-8);
+      padding-block: var(--e-10) var(--e-6);
+    }
+    .pied__colonnes {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .pied__colonne {
+      border-top: 1px solid var(--n-200);
+    }
+    .pied__tete {
+      margin-bottom: 0;
+      min-height: 48px;
+    }
+    :global(html.js) .pied__bascule {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: transparent;
+      border: 0;
+      color: var(--n-900);
+      cursor: pointer;
+    }
+    .pied__bascule svg {
+      transition: transform var(--d-court) var(--courbe);
+    }
+    .pied__bascule[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+    :global(html:not(.js)) .pied .depli {
+      grid-template-rows: 1fr;
+    }
+    :global(html:not(.js)) .pied .depli__corps {
+      visibility: visible;
+    }
+    .pied ul {
+      gap: 0;
+      padding-bottom: var(--e-3);
+    }
+    .pied ul a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--e-3);
+      min-height: 44px;
+      font-size: var(--t-base);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pied a {
+      min-height: 44px;
+    }
+    .pied ul a {
+      display: flex;
+      align-items: center;
+      gap: var(--e-2);
+    }
+  }
+</style>

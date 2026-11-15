@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-mame"
+nom: "MAME"
+nom_complet: "MAME, Cité de la création et de l'innovation"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: null
+adresse: null
+chef_de_file: "Consortium Burostation et Wesprint (éditeurs du site)"
+rattachement: null
+nature: null
+ville:
+  - "Tours"
+site_web: "https://mame-tours.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation et numérique"
+mission: "Cité de la création et de l'innovation de Tours, qui propose coworking, bureaux et services pour entreprendre, innover et échanger."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://mame-tours.com/"
+    titre: "Site officiel — MAME"
+    consulte_le: 2026-10-03
+  - url: "https://mame-tours.com/mentions-legales"
+    titre: "MAME — Mentions légales (site édité par le consortium Burostation et Wesprint, Montpellier)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Site édité par un consortium de deux sociétés (Burostation, Wesprint) : pas de SIREN propre. La page d'accueil met en avant coworking et services ; pas de programme d'incubation explicitement décrit sur les pages consultées, rangement à revoir."
+note_publique: "Site édité par deux sociétés (Burostation, Wesprint), sans SIREN propre ; la page d’accueil met en avant coworking et services."

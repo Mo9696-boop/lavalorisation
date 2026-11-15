@@ -1,0 +1,59 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-martinique"
+nom: "Collectivité Territoriale de Martinique"
+nom_complet: "Collectivité Territoriale de Martinique"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200055507"
+siret: "20005550700012"
+date_creation: null
+remplace_par: null
+region: "Martinique"
+departement: null
+adresse: "Rue Gaston Defferre, 97200 Fort-de-France"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale à statut particulier ; catégorie juridique 7229 au répertoire SIRENE"
+ville:
+  - "Fort-de-France"
+site_web: "https://www.collectivitedemartinique.mq/"
+page_utile: "https://www.collectivitedemartinique.mq/dispositifs-daides/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Territoire : Martinique"
+  - "Dispositifs d'aides de la Collectivité, dont aides aux entreprises numériques"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.collectivitedemartinique.mq/"
+    titre: "Collectivité Territoriale de Martinique — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.collectivitedemartinique.mq/mentions-legales/"
+    titre: "Collectivité Territoriale de Martinique — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.collectivitedemartinique.mq/dispositifs-daides/"
+    titre: "Collectivité Territoriale de Martinique — Dispositifs d'aides"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200055507"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — COLLECTIVITE TERRITORIALE DE MARTINIQUE, SIREN 200055507, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "incomplet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. La Collectivité Territoriale de Martinique exerce les compétences d'une région."
+note_publique: "La Collectivité Territoriale de Martinique exerce les compétences d’une région."

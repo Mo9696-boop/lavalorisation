@@ -1,0 +1,53 @@
+# CRITT — fiche créée le 2026-09-28 pour lever l'ambiguïté de critt-agroalimentaire.
+# Vérifiée sur le site officiel (ouvert) et au registre.
+id: critt-agroalimentaire-sud
+nom: "CRITT Agroalimentaire Sud"
+nom_complet: "Centre régional d’innovation et de transfert de technologies agroalimentaire Sud Provence-Alpes-Côte d’Azur"
+sigle: null
+type: critt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "377631312"
+siret: "37763131200057"
+date_creation: "1990-03-17"
+remplace_par: null
+region: "Provence-Alpes-Côte d’Azur"
+departement: null
+adresse: "Food’in Provence-Alpes-Côte d’Azur, 885 chemin de la Forêt, 84000 Avignon"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Avignon"
+site_web: "https://critt-iaa-paca.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/377631312"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - industrialisation
+domaines:
+  - "Agroalimentaire"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://critt-iaa-paca.com/accueil/
+    titre: "Site officiel — CRITT Agroalimentaire (Centre régional d’innovation et de transfert de technologies agroalimentaires)"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/377631312
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Dénomination au registre : « Centre rég innov transfert techno agroalimentaire Sud Provence Alpes Côte d’Azur (CRITT Agro Alim Sud) » ; le site se présente comme « CRITT Agroalimentaire PACA », bâtiment Food’in, 885 chemin de la Forêt, Avignon (code postal 84140 sur le site, 84000 au registre). Siège, SIRET et date de création repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). Label CRT (ministère) non vérifié. Distinct de critt-agroalimentaire-nouvelle-aquitaine (La Rochelle) ; voir aussi critt-agroalimentaire, fiche ambiguë conservée."
+note_publique: "Se présente comme « CRITT Agroalimentaire PACA », au bâtiment Food’in à Avignon. À ne pas confondre avec le CRITT agroalimentaire de La Rochelle."

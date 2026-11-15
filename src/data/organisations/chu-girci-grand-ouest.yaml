@@ -1,0 +1,70 @@
+# Fiche établie le 2026-09-28 à partir de la page du ministère de la Santé (DGOS)
+# qui liste les 7 GIRCI, et du site du GCS HUGO, qui porte le GIRCI Grand Ouest.
+#
+# Règle zéro : pas de SIREN — le GIRCI Grand Ouest n'est pas lui-même une personne
+# morale ; c'est le GCS HUGO (SIREN 130018328 au registre) qui le porte.
+id: chu-girci-grand-ouest
+nom: "GIRCI Grand Ouest"
+nom_complet: "Groupement Interrégional de Recherche Clinique et d'Innovation Grand Ouest"
+sigle: "GIRCI GO"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: "2011"
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: "GCS HUGO (Hôpitaux Universitaires du Grand Ouest)"
+ville: []
+site_web: "https://www.chu-hugo.fr/"
+page_utile: "https://www.chu-hugo.fr/nos-missions/"
+email: "contact@girci-go.org"
+telephone: null
+linkedin: null
+# Le site du GCS HUGO (page « Nos missions », consultée le 2026-10-19) : « ancré
+# sur les trois régions Bretagne, Pays de la Loire et Centre-Val de Loire ».
+perimetre:
+  - "Bretagne"
+  - "Pays de la Loire"
+  - "Centre-Val de Loire"
+mission: null
+ecosysteme: "Le GCS HUGO, qui porte le GIRCI, réunit selon son site les CHU d'Angers, Brest, Nantes, Orléans, Rennes et Tours, l'Institut de Cancérologie de l'Ouest, le Centre hospitalier du Mans et le Centre hospitalier départemental de la Vendée."
+voies_valorisation: []
+# Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
+# recherche appliquée en santé.
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://sante.gouv.fr/systeme-de-sante/innovation-et-recherche/l-innovation-et-la-recherche-clinique/article/groupements-interregionaux-pour-la-recherche-clinique-et-l-innovation-girci"
+    titre: "Groupements interrégionaux pour la recherche clinique et l’innovation (GIRCI) — ministère de la Santé, DGOS (mise à jour 12.05.25)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-hugo.fr/nos-missions/"
+    titre: "Nos missions — GCS HUGO"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-hugo.fr/nos-missions/"
+    titre: "Nos missions — GCS HUGO (les trois régions)"
+    consulte_le: 2026-10-19
+  - url: "https://www.chu-hugo.fr/organisation-et-gouvernance/"
+    titre: "Organisation et gouvernance — GCS HUGO"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-hugo.fr/nos-membres/"
+    titre: "Nos membres — GCS HUGO"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/130018328"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — GCS HUGO"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "La DGOS donne comme site www.girci-go.org, qui redirige désormais vers le site du GCS HUGO (chu-hugo.fr). Selon ce site, la DiRC Grand Ouest (2005-2006) est devenue le GIRCI Grand Ouest en 2011. Le GCS HUGO est domicilié au CHU d'Angers, 4 rue Larrey, 49933 Angers : adresse du GCS, pas nécessairement celle de la coordination du GIRCI, d'où adresse et ville laissées vides."
+note_publique: "La DiRC Grand Ouest (2005-2006) est devenue le GIRCI Grand Ouest en 2011 ; son site renvoie désormais vers celui du GCS HUGO."

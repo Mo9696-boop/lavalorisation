@@ -1,0 +1,45 @@
+# Ressources — lot E du 2026-10-23.
+id: wipo-global-brand-database
+titre: "Global Brand Database (OMPI)"
+type: outil
+organisme: "Organisation mondiale de la propriété intellectuelle (OMPI)"
+url: "https://branddb.wipo.int/"
+langue: en
+section: ressources
+resume: "Base mondiale de l’OMPI pour chercher des marques : enregistrements internationaux, marques d’offices nationaux, appellations d’origine, emblèmes officiels et dénominations de médicaments. Recherche par mot, produit ou similarité d’image."
+stades:
+  - detection-protection
+  - creation-amorcage
+famille: brevets-pi
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - multi
+question: "Ce nom de marque est-il libre hors d’Europe ?"
+etapes: []
+sans_etapes: blocage
+cas_usage:
+  - "Vérifier un nom avant un dépôt international"
+  - "Comparer un logo par similarité d’image"
+  - "Contrôler un nom de médicament (DCI)"
+forces:
+  - "Marques de nombreux offices nationaux et du système de Madrid"
+  - "Recherche par similarité d’image"
+limites:
+  - "Couverture selon les offices participants"
+  - "Interface en anglais par défaut"
+chiffres: []
+liens:
+  - tmview
+  - academie-ompi
+  - data-inpi
+organisation: null
+logo: null
+sources:
+  - url: "https://www.wipo.int/en/web/global-brand-database"
+    document: null
+    titre: "OMPI — Global Brand Database, page de présentation"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

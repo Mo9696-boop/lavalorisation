@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-incubateur-hec-paris"
+nom: "Incubateur HEC Paris"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "HEC Paris (Établissement d'enseignement supérieur consulaire)"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+site_web: "https://www.hec.edu/fr/faculte-et-recherche/centres/innovation-entrepreneurship-institute/nos-centres/centre-incubation-acceleration/incubateur-hec-paris"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Programme d'accompagnement de start-up sur mesure de HEC Paris, créé en 2007, mobilisant l'écosystème HEC, en présentiel à Station F ou à distance."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.hec.edu/fr/faculte-et-recherche/centres/innovation-entrepreneurship-institute/nos-centres/centre-incubation-acceleration/incubateur-hec-paris"
+    titre: "Incubateur HEC Paris"
+    consulte_le: 2026-10-03
+  - url: "https://www.hec.edu/fr/mentions-legales"
+    titre: "Mentions légales HEC Paris"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=817759186"
+    titre: "Registre : EESC HEC Paris"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Programme de 4 mois renouvelable, à Station F (Paris) ou en ligne. Programme de l'école : legal=null ; porteur HEC Paris, RCS Versailles 817 759 186 (siège Jouy-en-Josas)."
+note_publique: "Programme de 4 mois renouvelable, à Station F (Paris) ou en ligne, porté par HEC Paris."

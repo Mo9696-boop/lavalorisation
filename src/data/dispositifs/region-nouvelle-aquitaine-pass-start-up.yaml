@@ -1,0 +1,65 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, delai_decision, selection).
+id: region-nouvelle-aquitaine-pass-start-up
+nom: Pass Start-Up
+nom_complet: Pass Start-Up
+categorie: subvention
+niveau: regional
+operateur: financeur-region-nouvelle-aquitaine
+financeurs:
+- financeur-region-nouvelle-aquitaine
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: 60000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Entreprise innovante de moins de 5 ans en Nouvelle-Aquitaine avec au moins 40 000 € de fonds propres (20 000 € en version
+  bonifiée).
+calendrier:
+  type: continu
+  note: Dossiers instruits dès leur réception ; compter au moins six mois entre dépôt et paiement.
+site_web: https://les-aides.nouvelle-aquitaine.fr
+page_officielle: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start
+statut: actif
+sources:
+- url: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start
+  document: null
+  titre: Pass Start-Up — Région Nouvelle-Aquitaine
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Nouvelle-Aquitaine
+financeurs_noms:
+- Région Nouvelle-Aquitaine
+resume: Subvention au démarrage d'une start-up, plafonnée à la moitié de ses fonds propres.
+region: Nouvelle-Aquitaine
+delai_decision:
+  mois: 6
+  libelle: au moins, entre le dépôt de la demande et le paiement
+  source: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start
+  consulte_le: '2026-10-22'
+conditions:
+- Entreprise innovante de moins de 5 ans implantée en Nouvelle-Aquitaine
+- Au moins 40 000 € de fonds propres (20 000 € en version bonifiée)
+- 50 000 € au plus dans le cas général
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: null
+    delai: 2 à 3 semaines
+  - etape: dossier
+    libelle: instruction détaillée des projets retenus
+    delai: null
+  - etape: comite
+    libelle: vote des élus régionaux en Commission Permanente
+    delai: null
+  audition: null
+  source: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start
+  consulte_le: '2026-10-22'

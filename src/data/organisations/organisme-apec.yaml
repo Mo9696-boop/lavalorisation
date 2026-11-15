@@ -1,0 +1,73 @@
+# Réseaux et portails nationaux — lot 2 (orientation et carrière des docteurs).
+# Créé le 2026-10-02 : sites officiels ouverts (apec.fr, corporate.apec.fr)
+# et registre (recherche-entreprises.api.gouv.fr).
+id: organisme-apec
+nom: "Apec"
+nom_complet: "Association pour l'emploi des cadres"
+sigle: "Apec"
+type: organisme
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "775672231"
+siret: "77567223100328"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "51 boulevard Brune, 75014 Paris"
+chef_de_file: null
+rattachement: "Association paritaire : Medef, CPME, U2P et les cinq confédérations syndicales de cadres (CFDT, CGT, FO, CFE-CGC, CFTC)"
+nature: "Association paritaire"
+ville:
+  - "Paris"
+site_web: "https://www.apec.fr/"
+page_utile: "https://www.apec.fr/candidat/etre-accompagne-dans-votre-recherche-demploi/1er-emploi/fiches-services/comment-valoriser-votre-doctorat.html"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Orientation et carrière des docteurs (service dédié)"
+  - "Public : doctorants en fin de parcours et jeunes docteurs"
+  - "Public : cadres, jeunes diplômés à partir de bac+3, entreprises"
+mission: "L'Apec accompagne, à toutes les étapes-clés du parcours professionnel, les cadres et les jeunes diplômés à partir de bac+3 et aide les entreprises, notamment les TPE-PME, à trouver les compétences cadres dont elles ont besoin."
+ecosysteme: "Pour les docteurs, l'Apec propose le service gratuit « Comment valoriser votre doctorat ? » et un « Hub Apec des Docteurs » ; elle organise avec le ministère de l'Enseignement supérieur et de la Recherche et les écoles doctorales l'événement en ligne Cap Docteurs."
+voies_valorisation:
+  - "Atelier « Comment valoriser votre doctorat ? » (en groupe, 3 h 30, gratuit)"
+  - "Hub Apec des Docteurs (réseau entre pairs)"
+  - "Événement Cap Docteurs, avec le ministère et les écoles doctorales"
+  - "Offres d'emploi cadres et outils en ligne (simulateurs de salaire et d'entretien)"
+stades: []
+domaines: []
+effectif: 1300
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Participants à la 3e édition de Cap Docteurs"
+    valeur: 3200
+    annee: 2024
+    unite: "participants (« plus de 3200 »)"
+    source: "https://corporate.apec.fr/home/actualites/cap-docteurs--plus-de-3000-participantes.html"
+direction:
+  - nom: "Marie-Laure Collet"
+    fonction: "Présidente (élue en décembre 2025)"
+    source: "https://corporate.apec.fr/home/notre-vision/qui-sommes-nous.html"
+sources:
+  - url: https://www.apec.fr/candidat/etre-accompagne-dans-votre-recherche-demploi/1er-emploi/fiches-services/comment-valoriser-votre-doctorat.html
+    titre: "Apec — Comment valoriser votre doctorat ?"
+    consulte_le: 2026-10-02
+  - url: https://corporate.apec.fr/home/notre-vision/qui-sommes-nous.html
+    titre: "Apec — Qui sommes-nous ? (publié le 2 avril 2026)"
+    consulte_le: 2026-10-02
+  - url: https://corporate.apec.fr/home/actualites/cap-docteurs--plus-de-3000-participantes.html
+    titre: "Apec — Cap Docteurs : plus de 3000 participant·es"
+    consulte_le: 2026-10-02
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/775672231
+    titre: "Annuaire des Entreprises — Association pour l'emploi des cadres (Apec)"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-10-02 (lot 2 animation, rubrique du prompt : orientation-carriere). Justification : opérateur généraliste de l'emploi des cadres, retenu ici pour son service dédié aux doctorants et jeunes docteurs et pour Cap Docteurs, co-organisé avec le ministère ; ce n'est pas un acteur spécialisé de la valorisation. Effectif de 1 300 collaborateurs repris de la page « Qui sommes-nous ? » publiée le 2026-04-02 (une cinquantaine de centres, 12 délégations régionales). SIREN, SIRET du siège, adresse et région repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-02). Date de création laissée vide : le registre affiche une date conventionnelle (1975-01-01), le site n'en donne pas. La page apec.fr du service docteurs renvoie une erreur 403 aux requêtes automatisées : lue dans un navigateur. Chiffre Cap Docteurs : « plus de 3200 participants » à la 3e édition (20-22 mars, actualité publiée le 2 avril 2024), valeur saisie 3200 comme plancher. Les éditions suivantes n'ont pas été vérifiées."
+note_publique: "Opérateur généraliste de l’emploi des cadres, recensé pour son service dédié aux doctorants et jeunes docteurs et pour Cap Docteurs, co-organisé avec le ministère."

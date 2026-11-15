@@ -1,0 +1,83 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/maturation).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "maturation"
+metier: "Chargé·e de maturation"
+appellations:
+  - "Chef·fe de projet maturation"                       # source: [CURIE] p. 14
+  - "Chargé·e de développement de projets innovants"     # source: [CURIE] p. 14
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de maturation"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+missions:
+  - "Évaluer le niveau de maturité technologique (TRL) d’une innovation et ses besoins de maturation."                # source: [CURIE] p. 14
+  - "Réaliser des études de faisabilité (technique, PI, marché, financement, organisation) et analyser les marchés cibles."  # source: [CURIE] p. 14
+  - "Élaborer la feuille de route d’innovation et coordonner les étapes de maturation (prototypage, essais, validation)."  # source: [CURIE] p. 14
+  - "Préparer et défendre les dossiers de financement de la maturation devant les comités ; chercher des financements complémentaires."  # source: [CURIE] p. 14
+  - "Assurer le suivi et la clôture administrative, technique et financière des projets."                             # source: [CURIE] p. 14
+  - "Préparer les projets au transfert, au licensing ou à la création d’entreprise."                                  # source: [CURIE] p. 14
+competences:
+  - "Connaissance approfondie des TRL et du processus d’innovation."                                 # source: [CURIE] p. 14
+  - "Maîtrise des dispositifs de financement de la maturation (SATT, ANR, Régions, Europe)."         # source: [CURIE] p. 14
+  - "Connaissance scientifique du secteur d’exercice."                                               # source: [CURIE] p. 14
+  - "Compétences en analyse de marché, business model et plan de développement."                     # source: [CURIE] p. 14
+  - "Compréhension des enjeux de PI et des logiques socio-économiques."                              # source: [CURIE] p. 14
+formations_acces: []
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types: []
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR (« Maturation technologique »)"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel C.U.R.I.E. : aucun emploi-type REFERENS,
+  aucune fiche ROME, APEC ou ONISEP ; la maturation n’apparaît pas non plus dans les
+  activités de J2B43. Aucun niveau d’accès publié (formations_acces vide). La fiche
+  C.U.R.I.E. ne nomme pas d’employeur pour ce métier (les SATT y figurent comme
+  financeurs). Elle fixe l’aboutissement de la maturation au transfert ou à la création
+  d’entreprise, pas à la seule preuve de concept : phrase de mission corrigée dans
+  src/lib/metiers.ts. Aucune enquête de rémunération publiée.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 14), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de transfert de technologie"   # source: [CURIE] p. 14
+    metier: "transfert-de-technologie"
+  - libelle: "Chargé·e d’exploitation/Licencing"   # source: [CURIE] p. 14
+    metier: "exploitation-licensing"
+  - libelle: "Chargé·e de développement des partenariats"   # source: [CURIE] p. 14
+    metier: "developpement-partenariats"
+  - libelle: "Chargé·e de contrats partenariaux industriels"   # source: [CURIE] p. 14
+    metier: "contrats-partenariaux-industriels"

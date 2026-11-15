@@ -1,0 +1,53 @@
+---
+/**
+ * Page « introuvable ». Astro l'écrit en dist/404.html ; Netlify la sert pour
+ * toute adresse inconnue, à la place de sa propre page d'erreur.
+ *
+ * Base et pas SectionPage : SectionPage marque la page pour la recherche du
+ * site (data-pagefind-body), et cette page ne doit pas sortir dans les
+ * résultats.
+ */
+import Base from '../layouts/Base.astro';
+---
+
+<Base titre="Page introuvable" description="Cette adresse ne correspond à aucune page de LaValorisation.com.">
+  <section class="enveloppe">
+    <div class="introuvable">
+      <p class="introuvable__code donnee">Erreur 404</p>
+      <h1 class="introuvable__titre">Cette page n’existe pas</h1>
+      <p class="introuvable__texte">
+        L’adresse est peut-être mal tapée, ou la page a changé de place. Vous pouvez repartir de
+        l’accueil ou chercher ce que vous voulez dans le site.
+      </p>
+      <div class="introuvable__actions">
+        <a class="bouton bouton--primaire" href="/">Revenir à l’accueil</a>
+        <a class="bouton bouton--secondaire" href="/recherche">Rechercher dans le site</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .introuvable {
+    padding-block: var(--e-20) var(--e-12);
+    max-width: 46rem;
+  }
+  .introuvable__code {
+    margin: 0 0 var(--e-3);
+    font-size: var(--t-sm);
+    color: var(--n-600);
+  }
+  .introuvable__titre {
+    margin: 0 0 var(--e-5);
+    font-family: var(--f-titre);
+  }
+  .introuvable__texte {
+    margin: 0 0 var(--e-8);
+    font-size: var(--t-md);
+  }
+  .introuvable__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+  }
+</style>

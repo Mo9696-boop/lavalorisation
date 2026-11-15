@@ -1,0 +1,58 @@
+# Lot C du 2026-10-23 — cabinet de conseil français dont l’offre Industrie comprend le financement de l’innovation (CIR, CII, JEI, financements publics).
+# Sources : site officiel (offre Industrie, mentions légales) et registre (annuaire-entreprises.data.gouv.fr).
+id: cabinet-conseil-wavestone
+nom: "Wavestone"
+nom_complet: "Wavestone SA"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "377550249"
+siret: "37755024900041"
+date_creation: "1990-04-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "100-101 TERRASSE BOIELDIEU 92800 PUTEAUX"
+chef_de_file: null
+rattachement: null
+nature: "SA, société anonyme à conseil d’administration (catégorie juridique 5599 au répertoire SIRENE)"
+ville:
+  - "Puteaux"
+site_web: "https://www.wavestone.com/fr/"
+page_utile: "https://www.wavestone.com/fr/what-we-do/industry-consulting/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Crédit d’impôt recherche (CIR)"
+  - "Crédit d’impôt innovation (CII)"
+  - "Jeune Entreprise Innovante"
+  - "Financements publics"
+mission: "Aide les entreprises à obtenir le crédit d’impôt recherche, le crédit d’impôt innovation et des financements publics pour leurs projets de R&D."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Financement de l’innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.wavestone.com/fr/what-we-do/industry-consulting/
+    titre: "Site officiel — Wavestone, offre Industrie (financer les transformations)"
+    consulte_le: 2026-10-23
+  - url: https://www.wavestone.com/fr/mentions-legales/
+    titre: "Mentions légales du site — Wavestone"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/377550249
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Domaine retenu d’après la page de l’offre : « Nos consultants interviennent sur le crédit impôt recherche ou le crédit impôt innovation ». La page cite aussi la Jeune Entreprise Innovante, l’IP Box et des programmes européens (Horizon Europe). Identification : mentions légales (Wavestone SA, RCS 377 550 249, siège Tour Franklin, Paris La Défense). SIRET, adresse du siège, forme juridique et date de création repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-23)."

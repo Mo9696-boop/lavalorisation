@@ -1,0 +1,82 @@
+# Proposition nouvel appel (2026-10-23) : page officielle Région Occitanie et cahier des charges (PDF) lus ce jour.
+id: region-occitanie-emergence
+nom: EMERGENCE
+nom_complet: Appel à projets « EMERGENCE » — édition 2027 (Région Occitanie)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-occitanie
+financeurs:
+- financeur-region-occitanie
+stades:
+- recherche
+beneficiaires:
+- etablissement
+- laboratoire
+- doctorant
+domaines: []
+montant_min: null
+montant_max: 100000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Région Occitanie : établissements d'enseignement supérieur et organismes de recherche ; projet de recherche
+  exploratoire de 3 à 4 ans avec un doctorant, hors métropoles de Montpellier et Toulouse et hors Sicoval ; 50 % au plus,
+  plafonné à 100 000 €.
+calendrier:
+  type: date-limite
+  note: >-
+    Campagne annuelle. Édition 2027 : dépôt du 1er septembre au 13 novembre 2026 ; cofinancement à justifier au plus tard
+    le 31 janvier 2027 ; contrats doctoraux à démarrer entre le 1er septembre 2027 et le 31 janvier 2028.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-09-01'
+  precision: jour
+  libelle: Ouverture des dépôts
+  source: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+- type: cloture
+  date: '2026-11-13'
+  precision: jour
+  libelle: Dépôt des candidatures (inclus)
+  source: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+depenses:
+- salaire-doctorant
+conditions:
+- Directeur de thèse dans une unité de recherche en Occitanie, sur un site hors métropole (hors Montpellier, Toulouse et Sicoval)
+- Doctorant localisé sur un site hors métropole, en contrat à temps complet avec l'établissement bénéficiaire
+- Projet exploratoire (prise de risque, sujet novateur, nouvelles associations d'équipes ou nouvelle méthode)
+- Durée du projet de 3 ans minimum et 4 ans maximum
+- Cofinancement acquis et attesté au plus tard le 31 janvier 2027 ; cofinancement Région, FEDER ou CIFRE exclu
+- Contrat doctoral démarrant entre le 1er septembre 2027 et le 31 janvier 2028 ; contrat démarré avant le projet inéligible
+- Rémunération du doctorant au moins égale au minimum réglementaire (2 300 € brut par mois pour les contrats signés à partir du 1er janvier 2026)
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: seuls les dossiers complets et éligibles sont analysés
+    delai: null
+  - etape: comite
+    libelle: analyse selon la pertinence scientifique, l'intérêt pour les politiques régionales et l'interclassement des établissements
+    delai: null
+  audition: null
+  source: https://www.laregion.fr/IMG/pdf/9/5/e/aap_emergence_2027-cahier_des_charges_notice.pdf
+  consulte_le: '2026-10-23'
+site_web: https://www.laregion.fr
+page_officielle: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+statut: actif
+sources:
+- url: https://www.laregion.fr/Appel-a-projets-EMERGENCE
+  document: null
+  titre: Appel à projets « EMERGENCE » - Édition 2027 — Région Occitanie
+  consulte_le: '2026-10-23'
+- url: https://www.laregion.fr/IMG/pdf/9/5/e/aap_emergence_2027-cahier_des_charges_notice.pdf
+  document: null
+  titre: Cahier des charges et notice AAP EMERGENCE 2027 — Région Occitanie
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Occitanie
+financeurs_noms:
+- Région Occitanie
+resume: Cofinance une thèse sur un projet de recherche exploratoire mené hors des métropoles d'Occitanie.
+region: Occitanie

@@ -1,0 +1,55 @@
+# Nom relevé d'abord dans un tableur transmis par le propriétaire du site ;
+# complété le 2026-09-24 d'après le document « Services de valorisation
+# intégrés en France », sources primaires ci-dessous.
+id: service-valorisation-institut-pasteur-innovation
+nom: "Institut Pasteur (Innovation)"
+nom_complet: "Direction des Applications de la Recherche et des Relations Industrielles (DARRI)"
+sigle: null
+type: service-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+ville:
+  - "Paris"
+site_web: "https://www.pasteur.fr/fr/nous-connaitre/nos-missions/les-applications-de-la-recherche"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Laboratoires de recherche de l’Institut Pasteur"
+rattachement: "Institut Pasteur"
+nature: "Direction interne de la valorisation et du transfert de technologie"
+mission: "Aider les chercheurs et les partenaires industriels, des découvertes scientifiques à l’exploitation des inventions : déclarations d’invention, brevets, partenariats industriels, licences et création de start-up."
+ecosysteme: null
+voies_valorisation:
+  - "Déclarations d’invention"
+  - "Brevets"
+  - "Licences"
+  - "Partenariats industriels"
+  - "Création de start-up"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.pasteur.fr/fr/nous-connaitre/nos-missions/les-applications-de-la-recherche"
+    titre: "Les applications de la recherche — Institut Pasteur"
+    consulte_le: 2026-10-03
+  - url: "https://www.pasteur.fr/fr/innovation/qui-sommes-nous"
+    titre: "Qui sommes-nous ? — DARRI, Institut Pasteur"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Sur pasteur.fr, la Direction des applications de la recherche et des relations industrielles (DARRI) est présentée dans la rubrique « Les applications de la recherche »."
+note_publique: "La Direction des applications de la recherche et des relations industrielles (DARRI) est présentée sur pasteur.fr dans la rubrique « Les applications de la recherche »."

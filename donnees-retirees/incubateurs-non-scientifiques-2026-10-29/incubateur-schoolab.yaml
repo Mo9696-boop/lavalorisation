@@ -1,0 +1,60 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-schoolab"
+nom: "Schoolab"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Saint-Ouen"
+  - "Sarcelles"
+  - "Rungis"
+  - "Flins"
+site_web: "https://www.theschoolab.com/"
+page_utile: "https://www.theschoolab.com/startup-entrepreneuriat/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Studio d'innovation et de formation qui accompagne les organisations et opère quatre incubateurs et hubs d'innovation en Île-de-France."
+ecosysteme: "Lieux opérés selon le site : Le Perqo (Saint-Ouen, incubateur de la Région Île-de-France), La Station numixs (Sarcelles), le Hub Rungis&Co (marché de Rungis), le Hub The Future Is NEUTRAL (Refactory de Flins)."
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.theschoolab.com/"
+    titre: "Schoolab - Studio d'innovation & formation"
+    consulte_le: 2026-10-03
+  - url: "https://www.theschoolab.com/startup-entrepreneuriat/"
+    titre: "Schoolab - Incubateur Startup : tous les programmes pour entrepreneurs"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: null

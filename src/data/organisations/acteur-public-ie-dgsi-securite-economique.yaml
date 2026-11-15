@@ -1,0 +1,57 @@
+# Lot C du 2026-10-23 — mission de sécurité économique de la Direction générale de la sécurité intérieure.
+# Vérifié le 2026-10-23 sur le site officiel (dgsi.interieur.gouv.fr) ; service sans numéro SIREN propre.
+id: acteur-public-ie-dgsi-securite-economique
+nom: "DGSI — sécurité économique"
+nom_complet: "Direction générale de la sécurité intérieure — mission de sécurité économique"
+sigle: "DGSI"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Ministère de l'Intérieur"
+nature: "Direction du ministère de l'Intérieur (site dgsi.interieur.gouv.fr)"
+ville: []
+site_web: "https://www.dgsi.interieur.gouv.fr/"
+page_utile: "https://www.dgsi.interieur.gouv.fr/decouvrir-dgsi/nos-missions/protection-economique/mission-de-securite-economique-de-dgsi-au-profit-du-monde-de-recherche"
+email: "securite-economique@interieur.gouv.fr"
+telephone: null
+linkedin: null
+perimetre:
+  - "Conférences gratuites de sensibilisation"
+  - "Conseil pour créer une zone à régime restrictif (ZRR)"
+  - "Flash ingérence économique mensuel"
+  - "Accompagnement des établissements ciblés"
+mission: "La DGSI aide laboratoires, start-up et entreprises à se protéger des ingérences étrangères : conférences gratuites, conseils de sûreté, accompagnement quand ils sont ciblés."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.dgsi.interieur.gouv.fr/decouvrir-dgsi/nos-missions/protection-economique/mission-de-securite-economique-de-dgsi-au-profit-du-monde-de-recherche
+    titre: "DGSI — La mission de sécurité économique de la DGSI au profit du monde de la recherche (publié le 25/10/2021)"
+    consulte_le: 2026-10-23
+  - url: https://www.dgsi.interieur.gouv.fr/decouvrir-dgsi/nos-missions/protection-economique/proteger-notre-patrimoine-economique-et
+    titre: "DGSI — Protéger notre patrimoine économique et scientifique (publié le 18/04/2023)"
+    consulte_le: 2026-10-23
+  - url: https://www.dgsi.interieur.gouv.fr/
+    titre: "DGSI — Page d'accueil du site officiel"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Pages lues avec le lecteur Chrome sans écran (WebFetch renvoyait 403). Les publics visés (grands groupes, PME, start-up, établissements d'enseignement supérieur et de recherche) et les services sont repris des deux pages de mission. Adresse électronique du service de sécurité économique publiée sur la page consacrée à la recherche. La DGSI n'a pas de SIREN propre ; adresse postale non publiée sur ces pages. Le chiffre des conférences date de la page de 2023."

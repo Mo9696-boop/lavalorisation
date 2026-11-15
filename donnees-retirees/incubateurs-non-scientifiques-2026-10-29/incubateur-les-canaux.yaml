@@ -1,0 +1,64 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-les-canaux"
+nom: "Les Canaux"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "828686238"
+siret: "82868623800019"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "6 QUAI DE LA SEINE 75019 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://lescanaux.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Économie solidaire et circulaire"
+mission: "Association d'intérêt général qui accompagne les structures solidaires, circulaires et locales, et anime la Maison des économies engagées à Paris 19e."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://lescanaux.com/"
+    titre: "Site officiel — Les Canaux"
+    consulte_le: 2026-10-03
+  - url: "https://lescanaux.com/mentions-legales/"
+    titre: "Mentions légales — Les Canaux (association loi 1901, SIRET, siège 6 quai de la Seine, 75019 Paris)"
+    consulte_le: 2026-09-28
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=828686238"
+    titre: "Annuaire des entreprises (API Recherche d'entreprises) — LES CANAUX, SIREN 828686238, siège 75019 Paris, actif"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/828686238"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LES CANAUX"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIRET 828 686 238 00019 donné par les mentions légales, conforme au registre (6 quai de la Seine 75019). RNA W751238246. Libellé au registre : « LES CANAUX »."

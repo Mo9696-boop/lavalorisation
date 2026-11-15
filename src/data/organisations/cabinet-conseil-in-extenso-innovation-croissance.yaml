@@ -1,0 +1,61 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-in-extenso-innovation-croissance
+nom: "In Extenso Innovation Croissance"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.inextenso-innovation.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Stratégie d’innovation"
+  - "Management de l’innovation et transfert de technologies"
+  - "Aides et subventions à l’innovation"
+  - "Fiscalité de l’innovation et crédits d’impôt"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / valorisation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 54"
+    consulte_le: 2026-09-14
+  - url: https://www.inextenso-innovation.fr/
+    titre: "Site officiel — In Extenso Innovation Croissance"
+    consulte_le: 2026-10-03
+  - url: https://www.inextenso-innovation.fr/mentions-legales/
+    titre: "Site officiel — In Extenso Innovation Croissance, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://www.inextenso-innovation.fr/qui-sommes-nous/
+    titre: "Site officiel — In Extenso Innovation Croissance, qui sommes-nous"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Le site est édité par In Extenso Opérationnel (RCS Lyon 792 354 268), société du groupe In Extenso. Le site date de 2001 la création d’« Aprim consultants – innovation croissance », origine du cabinet."
+note_publique: "Le site est édité par In Extenso Opérationnel, société du groupe In Extenso ; il date de 2001 la création d’« Aprim consultants – innovation croissance », origine du cabinet."

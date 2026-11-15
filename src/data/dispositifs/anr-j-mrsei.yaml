@@ -1,0 +1,74 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, selection).
+id: anr-j-mrsei
+nom: ANR J-MRSEI
+nom_complet: Jeton au montage de réseaux scientifiques européens ou internationaux (J-MRSEI)
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+operateur_nom: Agence nationale de la recherche
+financeurs_noms:
+- Agence nationale de la recherche
+resume: 36 000 € pour monter un réseau et coordonner une candidature européenne ou internationale.
+region: null
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 36000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Coordinateur ou responsable français d'un projet ANR FRAL ou PRCI, qui coordonnera un projet déposé à un appel Horizon Europe
+  ou international.
+calendrier:
+  type: date-limite
+  note: Phase pilote 2026 ; dépôt ouvert du 18 mars au 31 décembre 2026.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-03-18'
+  precision: jour
+  libelle: null
+  source: https://anr.fr/fr/detail/call/jeton-au-montage-de-reseaux-scientifiques-europeens-ou-internationaux-j-mrsei/
+- type: cloture
+  date: '2026-12-31'
+  precision: jour
+  libelle: null
+  source: https://anr.fr/fr/detail/call/jeton-au-montage-de-reseaux-scientifiques-europeens-ou-internationaux-j-mrsei/
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/detail/call/jeton-au-montage-de-reseaux-scientifiques-europeens-ou-internationaux-j-mrsei/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/jeton-au-montage-de-reseaux-scientifiques-europeens-ou-internationaux-j-mrsei/
+  document: null
+  titre: Jeton au Montage de Réseaux Scientifiques Européens ou Internationaux (J-MRSEI) — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+depenses:
+- mobilite
+- fonctionnement
+- prestations
+conditions:
+- Être déjà coordinateur ou responsable d'une équipe française d'un projet FRAL ou PRCI
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dossier de dépôt simplifié
+    delai: null
+  - etape: eligibilite
+    libelle: Sélection uniquement sur l'éligibilité
+    delai: null
+  audition: false
+  source: https://anr.fr/fr/detail/call/jeton-au-montage-de-reseaux-scientifiques-europeens-ou-internationaux-j-mrsei/
+  consulte_le: '2026-10-22'

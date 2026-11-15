@@ -1,0 +1,53 @@
+# Lot C du 2026-10-23 — réseau régional des délégués à l'information stratégique et à la sécurité économiques (DISSE).
+# Vérifié le 2026-10-23 sur les pages officielles de la DGE (entreprises.gouv.fr), dont l'annuaire des DISSE ; réseau sans numéro SIREN propre.
+id: acteur-public-ie-disse
+nom: "Délégués à l'information stratégique et à la sécurité économiques"
+nom_complet: "Délégués à l'information stratégique et à la sécurité économiques en région"
+sigle: "DISSE"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Service de l'information stratégique et de la sécurité économiques (SISSE), Direction générale des Entreprises"
+nature: "Réseau régional de délégués placés sous l'autorité des préfets de région, sur lequel s'appuie le SISSE (page DGE)"
+ville: []
+site_web: "https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-des-disse-en-region"
+page_utile: "https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-des-disse-en-region"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Conseil aux entreprises"
+  - "Veille stratégique"
+  - "Détection des opérations relevant du contrôle des investissements étrangers"
+mission: "Dans chaque région, un délégué de l'État conseille les entreprises sur leur sécurité économique, fait de la veille stratégique et repère les investissements étrangers à contrôler."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/la-direction-generale-des-entreprises/nos-missions/proteger-les-entreprises-et-leconomie-francaise
+    titre: "DGE — Protéger les entreprises et l'économie française (rôle des DISSE)"
+    consulte_le: 2026-10-23
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-des-disse-en-region
+    titre: "DGE — Annuaire des DISSE en région"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Rôle des DISSE repris de la page missions de la DGE ; l'annuaire lui-même ne décrit pas leur rôle. L'annuaire donne une adresse électronique fonctionnelle par région (domaine dreets.gouv.fr) ; pas d'adresse commune, donc email laissé vide. Seule la première page de l'annuaire a été lue (neuf régions) ; les noms de personnes qu'il contient ne sont pas repris."

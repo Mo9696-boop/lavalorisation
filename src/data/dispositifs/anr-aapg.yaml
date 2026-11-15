@@ -1,0 +1,116 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (echeance, selection).
+id: anr-aapg
+nom: AAPG
+nom_complet: Appel à projets générique
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+- etablissement
+- pme
+- eti
+- grande-entreprise
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Toutes communautés scientifiques et acteurs publics ou privés de la recherche française, via les instruments JCJC, PRME,
+  PRC, PRCI et PRCE.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel de l'ANR, en deux étapes pour la plupart des instruments ; les dates de l'édition en cours figurent sur la
+    frise des appels de l'ANR.
+echeances:
+- type: cloture
+  date: '2026-10-14'
+  precision: jour
+  libelle: 'Étape 1 : dépôt des pré-propositions (17 h, heure de Paris)'
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+- type: resultats
+  date: '2027-02-01'
+  precision: mois
+  libelle: Résultats de l'étape 1, mi-février 2027
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+- type: cloture
+  date: '2027-03-01'
+  precision: mois
+  libelle: 'Étape 2 : dépôt des propositions détaillées, fin mars 2027'
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: Publication des projets sélectionnés (JCJC, PRME, PRC, PRCE)
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+- type: ouverture
+  date: '2026-07-16'
+  precision: jour
+  libelle: Ouverture de l'AAPG 2027
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+- type: resultats
+  date: '2027-09-01'
+  precision: mois
+  libelle: Résultats PRCI, de septembre à décembre 2027
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+taux_reussite:
+  valeur: 23
+  perimetre: 'AAPG 2025, résultats définitifs : 1 737 projets sélectionnés sur 7 665 propositions éligibles déposées.'
+  source: https://anr.fr/fr/resultats-de-laapg/aapg-2025/
+  consulte_le: '2026-10-08'
+delai_decision:
+  mois: 9
+  libelle: >-
+    Entre la clôture de l'étape 1 (14 octobre 2026) et la publication des projets sélectionnés (juillet 2027), selon le calendrier
+    prévisionnel de l'AAPG 2027.
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+  consulte_le: '2026-10-22'
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/frise-appels-a-projets/
+statut: actif
+sources:
+- url: https://anr.fr/fr/frise-appels-a-projets/
+  document: null
+  titre: Frise des appels à projets — ANR
+  consulte_le: '2026-10-23'
+- url: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+  document: null
+  titre: AAPG - Appel à projets générique 2027 — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence nationale de la recherche (ANR)
+financeurs_noms:
+- Agence nationale de la recherche (ANR)
+resume: Projets de recherche individuels ou collaboratifs, dans toutes les disciplines, sélectionnés sur appel annuel.
+region: null
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: 'Étape 1 : dépôt et enregistrement'
+    delai: null
+  - etape: preselection
+    libelle: Notification des résultats de l'étape 1
+    delai: null
+  - etape: dossier
+    libelle: 'Étape 2 : proposition détaillée'
+    delai: null
+  - etape: comite
+    libelle: Évaluation par un comité d'évaluation scientifique (CES), avec droit de réponse aux expertises
+    delai: null
+  - etape: resultats
+    libelle: Publication des projets sélectionnés
+    delai: null
+  audition: null
+  source: https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2027/
+  consulte_le: '2026-10-22'

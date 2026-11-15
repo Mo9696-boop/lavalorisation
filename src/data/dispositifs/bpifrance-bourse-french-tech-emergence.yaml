@@ -1,0 +1,47 @@
+# Fusion des lots lot-3, lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-bourse-french-tech-emergence
+nom: Bourse French Tech Emergence
+nom_complet: Bourse French Tech Emergence (Bpifrance)
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- maturation
+- creation-amorcage
+beneficiaires:
+- startup
+domaines:
+- deeptech
+montant_min: null
+montant_max: 90000
+taux_financement: 70
+duree_mois: 18
+eligibilite: >-
+  Petite entreprise immatriculée en France depuis moins d'un an, projet deeptech qualifié selon le référentiel Bpifrance ;
+  18 mois possibles sous conditions.
+calendrier:
+  type: continu
+  note: La page ne fixe pas de date limite de dépôt.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence
+  document: null
+  titre: Bourse French Tech Emergence — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (PIA4 ou Fonds pour l'innovation et l'industrie)
+resume: Subvention aux jeunes start-up deeptech pour la maturation et la validation technico-économique.
+region: null
+conditions:
+- Petite entreprise immatriculée en France depuis moins d'un an
+- Projet qualifié deeptech selon le référentiel Bpifrance
+- Aucune dépense engagée avant le dépôt de la demande

@@ -1,0 +1,114 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/transfert-de-technologie).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "transfert-de-technologie"
+# Titre aligné le 2026-10-02 sur la fiche C.U.R.I.E. (p. 15) ; ancien titre du site :
+# « Chargé·e de transfert technologique », forme qui n’apparaît que dans les passerelles.
+metier: "Chargé·e de transfert de technologie"
+appellations:
+  - "Chargé·e de transfert technologique"      # source: [CURIE] p. 3, 7, 18 (forme employée dans les passerelles des autres fiches)
+  - "Chargé·e d’affaires transfert"            # source: [CURIE] p. 15
+  - "Technology Transfer Officer (TTO)"        # source: [CURIE] p. 15
+  - "Business developer"                       # source: [CURIE] p. 15
+  - "Ingénieur·e transfert"                    # source: [CURIE] p. 15
+  - "Chargé / chargée d’affaires en valorisation"   # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche (synonyme de « chargé de valorisation de la recherche »)
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de transfert de technologie"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B43"
+    intitule: "Chargé-e du partenariat et de la valorisation de la recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+  - organisme: "ONISEP"
+    code: null
+    intitule: "Chargé / Chargée de valorisation de la recherche"
+    url: "https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche"
+missions:
+  - "Valoriser les actifs de l’établissement avec les juristes, ingénieurs PI et chargés de maturation, et bâtir une offre claire."  # source: [CURIE] p. 15
+  - "Réaliser des études de marché et d’opportunité sur le potentiel d’exploitation d’une innovation."                           # source: [CURIE] p. 15
+  - "Prospecter et entretenir un réseau de partenaires socio-économiques et d’investisseurs."                                    # source: [CURIE] p. 15
+  - "Négocier les contrats de transfert (licences, cessions, collaborations)."                                                    # source: [CURIE] p. 15
+  - "Suivre le développement et la mise sur le marché avec le partenaire, et l’exécution du contrat."                            # source: [CURIE] p. 15
+  - "Animer les comités de suivi des licences et contrats d’exploitation."                                                       # source: [CURIE] p. 15
+competences:
+  - "Démarche commerciale et négociation."                                                # source: [CURIE] p. 15
+  - "Capacité à comprendre les enjeux scientifiques et industriels."                     # source: [CURIE] p. 15
+  - "Compétences en gestion de projet."                                                  # source: [CURIE] p. 15
+  - "Compréhension des enjeux de PI et des logiques socio-économiques."                  # source: [CURIE] p. 15
+  - "Capacité à construire un argumentaire de valorisation adapté aux cibles."          # source: [CURIE] p. 15
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines : scientifique, juridique, conduite de projet, management de l’innovation (emploi-type J2B43)."   # source: [REFERENS] J2B43
+  - source: "Onisep"
+    niveau: "Bac+5 minimum : diplôme d’ingénieur ou master (domaine concerné, droit de la PI, management de l’innovation) ; doctorat demandé par certains recruteurs."  # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types:
+  - "Organisme de recherche"                                    # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+  - "Université et laboratoire de l’enseignement supérieur"     # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+  - "Grand groupe privé"                                        # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+  - "Cabinet de conseil en innovation"                          # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+  - "Association de valorisation de la recherche"              # source: https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+    titre: "REFERENS III – J2B43"
+    consulte_le: 2026-10-02
+  - url: "https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche"
+    titre: "ONISEP – Chargé / Chargée de valorisation de la recherche"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR"
+    consulte_le: 2026-10-02
+notes: >-
+  Le référentiel C.U.R.I.E. intitule la fiche « Chargé·e de transfert de technologie » ;
+  « transfert technologique » n’y apparaît que dans les passerelles d’autres fiches. Les
+  fiches officielles (REFERENS J2B43, ONISEP) décrivent un métier plus large, « chargé de
+  valorisation de la recherche », qui couvre aussi la détection et les contrats. ROME n’a
+  pas de fiche (K2402 cite seulement le « transfert de technologies » comme cadre de
+  collaboration du chercheur). La fiche APEC « Chargé de valorisation de la recherche »
+  citée par les moteurs de recherche est sur cadres.apec.fr, qui ne répond plus (DNS) ;
+  elle n’existe pas dans la liste actuelle des 446 fiches APEC. ONISEP affiche
+  « À partir de 2270 euros brut par mois », mais pour « un chargé de recherche travaillant
+  dans les organismes de recherche » : chiffre sans enquête et qui ne vise pas ce métier,
+  non retenu.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 15), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de maturation"   # source: [CURIE] p. 15
+    metier: "maturation"
+  - libelle: "Chargé·e de développement des partenariats"   # source: [CURIE] p. 15
+    metier: "developpement-partenariats"
+  - libelle: "Juriste PI"   # source: [CURIE] p. 15
+    metier: "juriste-contrat-pi"

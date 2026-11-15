@@ -1,0 +1,61 @@
+# Donnees etablies a partir du document « Services de valorisation integres en
+# France — annuaire LaValorisation.fr, etat des lieux verifie », verification du
+# 24 septembre 2026, recoupe avec les sites officiels des etablissements.
+#
+# Regle zero : rien n'est deduit. Pas de SIREN : un service interne n'est pas une
+# personne morale, et celui de l'etablissement n'est pas le sien. La region reste
+# null, le document ne la donnant pas.
+id: service-valorisation-institut-du-cerveau
+nom: "Institut du Cerveau — Fondation ICM (Direction de l'Innovation)"
+nom_complet: "Institut du Cerveau — Direction de l'Innovation"
+sigle: null
+type: service-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Fondation ICM, en partenariat avec le CNRS, l'Inserm, Sorbonne Université et l'AP-HP"
+nature: "Direction interne de l'innovation, au sein d'une fondation privée reconnue d'utilité publique"
+ville:
+  - "Paris"
+site_web: "https://institutducerveau.org/propriete-intellectuelle"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Scientifiques et cliniciens de l’Institut du Cerveau"
+mission: "Détecter les actifs valorisables issus des travaux des scientifiques et cliniciens de l'Institut, protéger ces actifs par des dépôts de brevets, et suivre les partenariats industriels et consortiums public-privé associés."
+ecosysteme: "Unité mixte de recherche associant le CNRS, l’Inserm et Sorbonne Université, et fondation privée reconnue d’utilité publique (Fondation ICM), en partenariat avec l’AP-HP ; Institut Carnot."
+voies_valorisation:
+  - "Détection d'actifs valorisables"
+  - "Brevets"
+  - "Partenariats industriels"
+  - "Consortiums public-privé"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://institutducerveau.org/propriete-intellectuelle"
+    titre: "Propriété intellectuelle — Institut du Cerveau"
+    consulte_le: 2026-10-03
+  - url: "https://institutducerveau.org/notre-modele"
+    titre: "Notre modèle — Institut du Cerveau"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Le pôle « Propriété intellectuelle & alliances stratégiques » de la Direction de l’Innovation détecte les actifs valorisables, dépose les brevets et suit les partenariats industriels de l’Institut."
+note_publique: "Le pôle « Propriété intellectuelle & alliances stratégiques » de la Direction de l’Innovation détecte les actifs valorisables, dépose les brevets et suit les partenariats industriels."

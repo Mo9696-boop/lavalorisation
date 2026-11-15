@@ -1,0 +1,63 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-avise-reseau-national-des-incubateurs-ess"
+nom: "Réseau national des incubateurs de l'ESS (Avise)"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: "Avise (association, SIREN 442520037)"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+site_web: "https://www.avise.org/avise-programmes/reseau-national-incubateurs"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Économie sociale et solidaire"
+  - "Innovation sociale"
+mission: "Réseau animé par l'Avise depuis 2015, qui rassemble plus de 130 incubateurs de l'économie sociale et solidaire pour renforcer et articuler leurs dispositifs d'accompagnement."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.avise.org/avise-programmes/reseau-national-incubateurs"
+    titre: "Avise — Le Réseau national des incubateurs de l'ESS (ex Communauté Émergence & Accélération)"
+    consulte_le: 2026-10-03
+  - url: "https://www.avise.org/liens-utiles/mentions-legales"
+    titre: "Avise — Mentions légales (SIRET 442 520 037 00031, 18 avenue Parmentier 75011 Paris)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/442520037"
+    titre: "Annuaire des Entreprises — AGENCE VALORISATION INITIATIVE SOCIO-ECO (AVISE)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Programme de l'Avise, pas une personne morale : le SIREN de l'Avise (442520037, association, 18 avenue Parmentier 75011 Paris, active) est cité pour le porteur, pas attaché à la fiche. C'est un réseau d'incubateurs, pas un incubateur."
+note_publique: "Réseau d’incubateurs porté par l’Avise, et non un incubateur ni une personne morale propre."

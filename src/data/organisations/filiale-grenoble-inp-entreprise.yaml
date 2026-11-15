@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-grenoble-inp-entreprise
+nom: "Grenoble INP Entreprise"
+nom_complet: "INPG ENTREPRISE"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "382060325"
+siret: "38206032500034"
+date_creation: "1991-05-01"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "38"
+adresse: "Minatec, 3 parvis Louis Néel, 38000 Grenoble, France"
+chef_de_file: null
+rattachement: "Grenoble INP – UGA"
+nature: "Société anonyme, filiale de valorisation"
+ville:
+  - "Grenoble"
+site_web: "https://entreprise.grenoble-inp.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Filiale de valorisation de Grenoble INP – UGA : contrats industriels, valorisation des résultats de recherche et participations au capital de start-up."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://entreprise.grenoble-inp.fr/"
+    titre: "Grenoble INP Entreprise — filiale de valorisation de Grenoble INP – UGA"
+    consulte_le: 2026-10-03
+  - url: "https://entreprise.grenoble-inp.fr/contact-acces"
+    titre: "Contact et accès — Grenoble INP Entreprise"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/382060325"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INPG ENTREPRISE"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022. Dénomination au registre : INPG ENTREPRISE, à l’adresse de contact du site (3 parvis Louis Néel, Grenoble)."
+note_publique: "Membre fondateur du réseau RENAFI (2022). Dénomination au registre : INPG ENTREPRISE."

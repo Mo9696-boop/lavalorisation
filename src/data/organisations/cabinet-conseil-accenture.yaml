@@ -1,0 +1,58 @@
+# Lot C du 2026-10-23 — cabinet de conseil et de services technologiques avec une offre publiée en France pour les sciences de la vie.
+# Sources : site officiel français (page Sciences de la vie, implantations) et registre (annuaire-entreprises.data.gouv.fr).
+id: cabinet-conseil-accenture
+nom: "Accenture"
+nom_complet: "Accenture SAS"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "732075312"
+siret: "73207531200122"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "118-122 AVENUE DE FRANCE 75013 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.accenture.com/fr-fr"
+page_utile: "https://www.accenture.com/fr-fr/industries/life-sciences"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche et développement"
+  - "Thérapies avancées"
+  - "Technologie médicale"
+  - "Supply chain, fabrication et qualité"
+mission: "Accompagne les entreprises des sciences de la vie dans leur R&D, leurs thérapies avancées, leur production et leur qualité."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.accenture.com/fr-fr/industries/life-sciences
+    titre: "Site officiel — Accenture, Services de conseil en Sciences de la vie"
+    consulte_le: 2026-10-23
+  - url: https://www.accenture.com/us-en/about/locations/office-details?loc=France
+    titre: "Site officiel — Accenture, implantations en France"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/732075312
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Domaine retenu d’après la page de l’offre, qui porte sur l’exécution : rubriques « Recherche et développement » (« Le temps est un facteur crucial en R&D biopharmaceutique. ») et « Supply chain, fabrication et qualité ». Entité retenue : ACCENTURE, SAS au siège 118-122 avenue de France, adresse du bureau de Paris sur le site officiel. SIREN, SIRET, siège et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-23). Date de création laissée vide : le registre affiche 1900-01-01, valeur par défaut et non une date réelle."

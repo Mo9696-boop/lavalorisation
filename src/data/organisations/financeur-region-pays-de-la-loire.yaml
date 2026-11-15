@@ -1,0 +1,69 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-pays-de-la-loire"
+nom: "Région Pays de la Loire"
+nom_complet: "Région des Pays de la Loire"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "234400034"
+siret: "23440003400026"
+date_creation: null
+remplace_par: null
+region: "Pays de la Loire"
+departement: null
+adresse: "Hôtel de la Région, 1 rue de la Loire, 44200 Nantes"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Nantes"
+site_web: "https://www.paysdelaloire.fr/"
+page_utile: "https://www.paysdelaloire.fr/economie-et-innovation/innover/accelerer-mon-innovation"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Pays de la Loire Innovation, en partenariat avec Bpifrance"
+  - "Pays de la Loire Initiative Innovation (PL2I) : expertise externe pour valider la faisabilité"
+  - "France 2030 – Projet d'Innovation, avec l'État (opéré par Bpifrance)"
+  - "Collaborations entre entreprises et monde académique"
+mission: "La Région des Pays de la Loire accompagne l'innovation des entreprises de l'idée au marché, en coordonnant son action avec Bpifrance, et facilite les collaborations entre entreprises et monde académique pour valoriser les travaux de recherche."
+ecosysteme: "Partenariat Pays de la Loire Innovation avec Bpifrance ; enveloppe de 17,6 M€ à parité entre l'État et la Région pour le volet « soutien aux projets d'innovation » de France 2030, mis en œuvre par Bpifrance."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.paysdelaloire.fr/"
+    titre: "Région Pays de la Loire — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.paysdelaloire.fr/mentions-legales"
+    titre: "Région Pays de la Loire — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.paysdelaloire.fr/economie-et-innovation/innover/accelerer-mon-innovation"
+    titre: "Région Pays de la Loire — Accélérer mon innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://www.paysdelaloire.fr/economie-et-innovation/innover/developper-la-recherche"
+    titre: "Région Pays de la Loire — Développer la recherche"
+    consulte_le: "2026-10-05"
+  - url: "https://www.paysdelaloire.fr/les-aides/pays-de-la-loire-initiative-innovation-pl2i"
+    titre: "Région Pays de la Loire — Pays de la Loire Initiative Innovation (PL2I)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.paysdelaloire.fr/les-aides/appel-projets-innovation-pia-4"
+    titre: "Région Pays de la Loire — France 2030 – Projet d'Innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=234400034"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION DES PAYS DE LA LOIRE, SIREN 234400034, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

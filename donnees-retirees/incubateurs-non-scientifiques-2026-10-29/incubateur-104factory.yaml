@@ -1,0 +1,62 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-104factory"
+nom: "104factory"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Le CENTQUATRE-PARIS (établissement artistique de la Ville de Paris)"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+site_web: "https://www.104factory.fr/"
+page_utile: "https://www.104factory.fr/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entreprises culturelles et créatives"
+mission: "Incubateur des entreprises culturelles et créatives du CENTQUATRE-PARIS, qui accompagne leur développement, l'expérimentation et l'accès aux financements."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.104factory.fr/"
+    titre: "Accueil - 104factory"
+    consulte_le: 2026-10-03
+  - url: "https://www.104factory.fr/mentions-legales/"
+    titre: "Mentions légales 104factory"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=508372927"
+    titre: "Registre : 104 CENT QUATRE"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Éditeur du site = CENTQUATRE-PARIS (SIRET 508 372 927 00014, EPIC local 4140), donc pas de SIREN propre : legal=null, porteur renseigné. Adresse de l'incubateur : 5 rue Curial 75019 Paris. Candidatures ouvertes jusqu'au 23/08/2026."
+note_publique: "Site édité par le CENTQUATRE-PARIS, d’où l’absence de SIREN propre. Adresse de l’incubateur : 5 rue Curial, 75019 Paris."

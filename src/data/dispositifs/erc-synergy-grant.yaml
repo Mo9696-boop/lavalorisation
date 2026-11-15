@@ -1,0 +1,83 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: erc-synergy-grant
+nom: ERC Synergy Grant
+nom_complet: ERC Synergy Grant
+categorie: subvention
+niveau: europeen
+operateur: financeur-erc
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 10000000
+taux_financement: 100
+duree_mois: 72
+eligibilite: Groupe de deux à quatre chercheurs principaux, toute discipline, pour une recherche impossible à mener seul.
+calendrier:
+  type: date-limite
+  prochain_appel: février 2027
+  note: Appel annuel ; l'édition 2026 est close et l'ERC annonce l'ouverture de l'appel 2027 en février 2027.
+echeances:
+- type: resultats
+  date: '2026-10-27'
+  precision: jour
+  libelle: Résultats finaux de l'appel 2026 (au plus tard à cette date)
+  source: https://erc.europa.eu/timeframe-synergy-grant-2026-evaluation
+- type: ouverture
+  date: '2027-02-17'
+  precision: jour
+  libelle: Appel 2027
+  source: https://erc.europa.eu/apply-grant/synergy-grant
+- type: cloture
+  date: '2027-05-11'
+  precision: jour
+  libelle: Appel 2027
+  source: https://erc.europa.eu/apply-grant/synergy-grant
+site_web: https://erc.europa.eu
+page_officielle: https://erc.europa.eu/apply-grant/synergy-grant
+statut: clos
+sources:
+- url: https://erc.europa.eu/apply-grant/synergy-grant
+  document: null
+  titre: ERC Synergy Grant — European Research Council
+  consulte_le: '2026-11-12'
+- url: https://erc.europa.eu/timeframe-synergy-grant-2026-evaluation
+  document: null
+  titre: Timeframe for the Synergy Grant 2026 evaluation — European Research Council
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de la recherche (ERC)
+financeurs_noms:
+- Union européenne — Horizon Europe
+resume: Projet de recherche commun à deux à quatre chercheurs principaux, sur six ans.
+region: null
+depenses:
+- equipement
+conditions:
+- Deux à quatre chercheurs principaux
+- Recherche impossible à mener par un seul chercheur
+selection:
+  etapes:
+  - etape: preselection
+    libelle: 'Étape 1 : partie I de la proposition, CV et parcours évalués par le panel'
+    delai: null
+  - etape: dossier
+    libelle: 'Étape 2 : proposition complète évaluée'
+    delai: null
+  - etape: audition
+    libelle: 'Étape 3 : entretien devant un panel à Bruxelles'
+    delai: null
+  - etape: resultats
+    libelle: Lettre de l'ERC environ 4 à 5 mois après la date limite
+    delai: null
+  audition: true
+  source: https://erc.europa.eu/apply-grant/synergy-grant
+  consulte_le: '2026-10-22'

@@ -1,0 +1,47 @@
+# Fusion des lots lot-2 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: inpi-prediagnostic-pi
+nom: Prédiagnostic PI
+nom_complet: Prédiagnostic PI
+categorie: accompagnement
+niveau: national
+operateur: financeur-inpi
+financeurs:
+- financeur-inpi
+stades:
+- detection-protection
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Porteurs de projet et dirigeants de start-up ou de PME débutant en propriété intellectuelle ; gratuit, deux rendez-vous
+  d'une demi-journée avec un expert.
+calendrier:
+  type: null
+  note: Accès par la délégation régionale de l'INPI la plus proche.
+site_web: https://www.inpi.fr
+page_officielle: https://www.inpi.fr/nos-solutions/etablir-son-plan-dactions/prediagnostic-pi
+statut: actif
+sources:
+- url: https://www.inpi.fr/nos-solutions/etablir-son-plan-dactions/prediagnostic-pi
+  document: null
+  titre: Prédiagnostic PI — INPI
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: INPI
+financeurs_noms:
+- INPI
+resume: Premier diagnostic gratuit des besoins et risques de propriété intellectuelle d'une jeune entreprise.
+region: null
+conditions:
+- Gratuit et confidentiel
+- Deux rendez-vous d'une demi-journée
+- Pour porteurs de projet et dirigeants de start-up ou de PME

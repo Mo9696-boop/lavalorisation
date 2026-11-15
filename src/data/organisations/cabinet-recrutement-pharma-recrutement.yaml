@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-pharma-recrutement
+nom: "Pharma Recrutement"
+nom_complet: "Regora EURL"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+  - "ingenierie-industrie"
+mission: "Cabinet de recrutement spécialisé dans les sciences de la vie (pharma, medtech, biotech). Il recrute en CDI des cadres, experts et dirigeants en France et à l'international, en production, qualité, affaires réglementaires, R&D, marketing et métiers médicaux et scientifiques."
+ville:
+  - "Lyon"
+region: "Auvergne-Rhône-Alpes"
+site_web: "https://www.pharma-recrutement.fr/"
+offres_url: "https://www.pharma-recrutement.fr/offres/"
+linkedin: null
+sources:
+  - url: "https://www.pharma-recrutement.fr/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.pharma-recrutement.fr/offres/"
+    titre: "Offres"
+    consulte_le: 2026-10-18
+  - url: "https://www.pharma-recrutement.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Nom commercial de Regora EURL, 10 rue Curie 69006 Lyon (mentions légales). Page offres : 5 pages ; sur la 1re page, 6 postes ouverts et 6 marqués « poste pourvu », offres en France (Paris, Île-de-France, Rhône-Alpes), sans dates. Pas de lien LinkedIn trouvé sur le site."

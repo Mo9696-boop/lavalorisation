@@ -1,0 +1,59 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-aread
+nom: "AREAD"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "449375294"
+siret: "44937529400054"
+date_creation: "2003-08-01"
+remplace_par: null
+region: "Grand Est"
+departement: "67"
+adresse: "30 RUE DE LATTRE DE TASSIGNY 67300 SCHILTIGHEIM"
+chef_de_file: null
+rattachement: null
+nature: "SARL, société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Schiltigheim"
+site_web: "https://www.aread.eu/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/449375294"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Conseil innovation"
+  - "financement"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / financement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 12"
+    consulte_le: 2026-09-14
+  - url: https://www.aread.eu/
+    titre: "Site officiel — AREAD"
+    consulte_le: 2026-10-03
+  - url: https://www.aread.eu/mentions-legales/
+    titre: "Mentions légales du site — AREAD"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/449375294
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : adresse affichée sur le site (30 rue de Lattre de Tassigny, Schiltigheim) identique au siège inscrit au registre. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

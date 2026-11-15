@@ -1,0 +1,54 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-neovia-innovation
+nom: "Neovia Innovation"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://neovia-innovation.eu/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Projets de recherche français et européens"
+  - "Calcul scientifique, HPC, IA"
+  - "Rédaction et coordination de projets"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / financement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 70"
+    consulte_le: 2026-09-14
+  - url: https://neovia-innovation.eu/
+    titre: "Site officiel — Neovia Innovation"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Active depuis 2013 selon le site officiel. Le site ne publie ni adresse ni numéro d’immatriculation."
+note_publique: "Active depuis 2013 selon son site, qui ne publie ni adresse ni numéro d’immatriculation."

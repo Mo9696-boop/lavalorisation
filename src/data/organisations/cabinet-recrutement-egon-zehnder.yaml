@@ -1,0 +1,29 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-egon-zehnder
+nom: "Egon Zehnder"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes et de conseil en direction, à Paris depuis 1968 et à Lyon. Son pôle Santé recrute des dirigeants pour la biopharmacie, les outils et services des sciences de la vie, les dispositifs médicaux et les établissements de santé."
+ville:
+  - Lyon
+  - Paris
+region: null
+site_web: "https://www.egonzehnder.com/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/egon-zehnder/"
+sources:
+  - url: "https://www.egonzehnder.com/industries/health"
+    titre: "Health (pôle santé)"
+    consulte_le: 2026-10-18
+  - url: "https://www.egonzehnder.com/office/france/paris"
+    titre: "Egon Zehnder in France"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Health lue : « our Health Practice finds and develops leaders » ; sous-pages Biopharmaceuticals, Life Sciences Tools & Pharmaceutical Services, Medical Devices Diagnostics and Technology, Healthcare Delivery & Services. Page France : Paris depuis 1968, Lyon ouvert 20 ans plus tard, 27 consultants ; adresse Paris 54 avenue Marceau. Aucune page d'offres d'emploi publique (le lien Careers concerne les postes chez Egon Zehnder), d'où offres_url null. Logo : la version rouge de l'en-tête (la version blanche n'est pas lisible sur fond clair). Aucune mention des docteurs."

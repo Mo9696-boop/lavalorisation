@@ -1,0 +1,1253 @@
+---
+/**
+ * L'en-tête : sept menus, chacun déroulant au CLIC.
+ *
+ * Au clic et non au survol, comme demandé — et c'est aussi le comportement
+ * correct : un menu qui s'ouvre au survol est inutilisable au doigt et
+ * s'ouvre par accident quand la souris traverse la barre.
+ *
+ * Clavier : Entrée ou Espace ouvre, Échap ferme et rend le focus au bouton,
+ * les flèches (bas ET haut, depuis le bouton fermé ou dans le tiroir ouvert)
+ * parcourent les entrées, Tab sortant du menu le referme. Sans cela, sept
+ * menus au clic rendraient tout le site inaccessible au clavier.
+ *
+ * L'état ouvert vit dans `aria-expanded` du bouton, et nulle part ailleurs :
+ * le CSS en déduit l'affichage du tiroir (`[aria-expanded='true'] + .depli`).
+ * Au-dessus de 75rem le tiroir tombe de quelques pixels en fondu
+ * (@starting-style) ; en dessous, il se déplie sous sa propre ligne avec la
+ * primitive `.depli` de systeme.css.
+ *
+ * Trois ajouts au comportement, tous progressifs (l'en-tête reste complète et
+ * utilisable si le script échoue) :
+ *  1. L'en-tête se réduit légèrement au défilement.
+ *  2. Sur la page d'accueil, un seul trait d'encre glisse sous l'entrée de menu
+ *     de la section actuellement lue (et porte `aria-current`). La section
+ *     Incubateurs compte pour Écosystème, dont elle est une branche.
+ *  3. Sur téléphone, la barre se range quand on descend et revient dès qu'on
+ *     remonte.
+ *
+ * Les comptes affichés dans le tiroir viennent d'ARCHITECTURE + des fiches
+ * réelles (compterParTypes, mémorisé — voir lib/organisations.ts) : jamais un
+ * nombre écrit à la main, qui se démoderait au premier ajout de fiche.
+ */
+import { getCollection } from 'astro:content';
+import Logotype from './Logotype.astro';
+import { ARCHITECTURE, urlCategorie, urlSous } from '../lib/architecture';
+import { FAMILLES as FAMILLES_CONSEIL } from '../lib/familles-conseil';
+import { FAMILLES_RECRUTEMENT } from '../lib/recrutement';
+import { compterParTypes } from '../lib/organisations';
+import { NOMBRE_METIERS } from '../lib/metiers';
+import { STADES } from '../content.config';
+import { cheminPropre } from '../lib/chemin';
+
+const chemin = cheminPropre(Astro.url.pathname);
+const actif = (href: string) => chemin === href || chemin.startsWith(href + '/');
+
+const pages = await getCollection('pages');
+
+/*
+ * Les stades d'une catégorie à pages MDX filles : seulement si CHACUNE de ces
+ * pages déclare exactement un stade dans son annuaire (c'est le cas de
+ * « Financement par stade », pas d'« Outils / Orientation »). C'est la seule
+ * branche du menu qui EST une suite de stades : elle seule reçoit leurs
+ * couleurs (règle DESIGN.md — couleur de stade seulement pour un stade). Les
+ * autres branches n'ont plus de pastille : leur « teinte » n'était pas un
+ * stade.
+ */
+function stadesDe(slugMenu: string): number[] {
+  const filles = pages.filter((p) => p.id.startsWith(`${slugMenu}/`));
+  if (filles.length === 0) return [];
+  if (!filles.every((p) => p.data.annuaire?.stades.length === 1)) return [];
+  return filles
+    .map((p) => STADES.indexOf(p.data.annuaire!.stades[0]) + 1)
+    .sort((a, b) => a - b);
+}
+
+/*
+ * Un compte par catégorie, seulement pour celles qui portent des types
+ * d'organisation directement (les branches à `mdxEnfants` — Financement par
+ * stade, Outils — n'ont pas de types propres : leur tiroir reste sans nombre
+ * plutôt que d'en afficher un faux).
+ */
+const menusAvecComptes = await Promise.all(
+  ARCHITECTURE.map(async (menu) => ({
+    menu,
+    categories: await Promise.all(
+      menu.categories.map(async (c) => ({
+        categorie: c,
+        /* Métiers et parcours : le nombre de métiers, compté dans lib/metiers.ts. */
+        compte: c.metiers
+          ? NOMBRE_METIERS
+          : c.sous.length > 0
+            ? await compterParTypes(c.sous.flatMap((s) => s.types))
+            : null,
+        stades: c.mdxEnfants ? stadesDe(menu.slug) : [],
+      })),
+    ),
+  })),
+);
+
+/*
+ * Les trois derniers menus À TIROIR s'ouvrent calés à droite : ancrés à
+ * gauche de leur bouton, ceux de Conseil et d'Outils dépassaient du bord de
+ * la fenêtre et ajoutaient une barre de défilement horizontale.
+ */
+/*
+ * Lot D (2026-10-23) : ce que le tiroir montre sous chaque catégorie, comme
+ * la page de la section. Une catégorie à plusieurs sous-rubriques les liste ;
+ * une liste unique de cabinets (conseil, recrutement) liste ses familles,
+ * chacune menant à son groupe dans la page (#g-…).
+ */
+function sousDe(menu: (typeof ARCHITECTURE)[number], c: (typeof ARCHITECTURE)[number]['categories'][number]) {
+  if (c.sous.length > 1) return c.sous.map((s) => ({ titre: s.titre, href: urlSous(menu, c, s) }));
+  const s = c.sous[0];
+  if (!s) return [];
+  const familles = s.types.includes('cabinet-conseil')
+    ? FAMILLES_CONSEIL.map((f) => ({ cle: f.cle, nom: f.nom }))
+    : s.types.includes('cabinet-recrutement')
+      ? FAMILLES_RECRUTEMENT.map((f) => ({ cle: f.cle, nom: f.nom }))
+      : [];
+  return familles.map((f) => ({ titre: f.nom, href: `${urlSous(menu, c, s)}#g-${f.cle}` }));
+}
+
+const avecTiroir = ARCHITECTURE.filter((m) => m.categories.length > 0).map((m) => m.slug);
+const calesADroite = new Set(avecTiroir.slice(-3));
+---
+
+<header class="entete">
+  <div class="enveloppe entete__contenu">
+    <a class="entete__marque" href="/" aria-label="LaValorisation.com — accueil">
+      <Logotype hauteur={26} decoratif />
+    </a>
+
+    <!--
+      Avant `<nav>` dans le DOM, pas après : en flux replié (voir le point de
+      rupture CSS), `.entete__nav` prend `flex-basis: 100%` et force tout ce
+      qui la suit sur sa propre ligne. Le bouton doit rester sur la même ligne
+      que le logotype — au clavier comme à l'écran.
+    -->
+    <button
+      type="button"
+      class="entete__bascule"
+      aria-expanded="false"
+      aria-controls="entete-nav"
+      aria-label="Menu"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.25"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="entete__bascule-trait entete__bascule-haut" d="M4 6h16" />
+        <path class="entete__bascule-trait entete__bascule-milieu" d="M4 12h16" />
+        <path class="entete__bascule-trait entete__bascule-bas" d="M4 18h16" />
+      </svg>
+    </button>
+
+    <nav class="entete__nav" id="entete-nav" aria-label="Navigation principale">
+      <ul class="entete__menus">
+        {
+          menusAvecComptes.map(({ menu, categories }) => {
+            const cible = menu.lienDirect ?? `/${menu.slug}`;
+            const aDesEnfants = menu.categories.length > 0;
+            /* Au-delà de quatre catégories, le tiroir passe à deux colonnes.
+               La règle est générique (un compte, pas un nom de menu). */
+            const enColonnes = categories.length > 4;
+            return (
+              <li
+                class="menu"
+                class:list={[{ 'menu--droite': calesADroite.has(menu.slug) }]}
+                data-menu={menu.slug}
+              >
+                {aDesEnfants ? (
+                  <>
+                    <button
+                      type="button"
+                      class="menu__bouton"
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                      aria-controls={`tiroir-${menu.slug}`}
+                      data-href={cible}
+                      aria-current={actif(cible) ? 'true' : undefined}
+                    >
+                      {menu.titre}
+                      <svg
+                        class="menu__chevron"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                    <div
+                      class="menu__tiroir depli"
+                      class:list={[{ 'menu__tiroir--colonnes': enColonnes, 'menu__tiroir--large': enColonnes && menu.categories.some((c) => sousDe(menu, c).length > 1) }]}
+                      id={`tiroir-${menu.slug}`}
+                    >
+                      <div class="depli__corps">
+                        <div class="menu__tiroir-contenu">
+                          <p class="menu__chapo">{menu.chapo}</p>
+                          <ul class="menu__liste">
+                            {categories.map(({ categorie: c, compte, stades }) => (
+                              <li>
+                                <a class="menu__entree" href={urlCategorie(menu, c)}>
+                                  <span class="menu__entree-ligne">
+                                    <span class="menu__entree-titre" lang={c.lang}>{c.titre}</span>
+                                    {compte !== null && (
+                                      <span class="menu__entree-compte donnee">{compte}</span>
+                                    )}
+                                    {stades.length > 0 && (
+                                      <span class="menu__stades" aria-hidden="true">
+                                        {stades.map((n) => (
+                                          <span style={`background:var(--stade-${n})`} />
+                                        ))}
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span class="menu__entree-chapo">{c.chapo}</span>
+                                </a>
+                                {/* Lot D (2026-10-23) : les sous-rubriques, comme sur la page de la section. */}
+                                {sousDe(menu, c).length > 1 && (
+                                  <ul class="menu__sous" aria-label={`${c.titre} : sous-rubriques`}>
+                                    {sousDe(menu, c).map((s) => (
+                                      <li>
+                                        <a href={s.href}>{s.titre}</a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                          <a class="menu__tout" href={`/${menu.slug}`}>
+                            Voir toute la section {menu.titre}
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <a
+                    class="menu__bouton menu__bouton--simple"
+                    href={cible}
+                    aria-current={actif(cible) ? 'page' : undefined}
+                  >
+                    {menu.titre}
+                  </a>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+      {/*
+        La recherche, APRÈS les sept menus : leur ordre ne change pas. Sur
+        bureau, une loupe seule (et son libellé quand la place le permet) ;
+        sur téléphone, une ligne du menu comme les autres. Raccourci « / ».
+      */}
+      <a
+        class="entete__recherche"
+        href="/recherche"
+        aria-label="Rechercher dans le site"
+        aria-current={actif('/recherche') ? 'page' : undefined}
+        aria-keyshortcuts="/"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5L21 21" />
+        </svg>
+        <span class="entete__recherche-libelle" aria-hidden="true"
+          >Rechercher<span class="entete__recherche-suite"> dans le site</span></span
+        >
+      </a>
+      <span class="entete__repere" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+
+<script>
+  /*
+   * Un seul gestionnaire pour les sept menus. Ouvrir un menu ferme les autres :
+   * deux tiroirs ouverts se chevaucheraient.
+   */
+  const menus = Array.from(document.querySelectorAll<HTMLElement>('.menu'));
+  const entete = document.querySelector<HTMLElement>('.entete');
+  const bascule = document.querySelector<HTMLButtonElement>('.entete__bascule');
+  const nav = document.querySelector<HTMLElement>('.entete__nav');
+  const repere = document.querySelector<HTMLElement>('.entete__repere');
+  const telephone = matchMedia('(width <= 75rem)');
+
+  const tiroirDe = (m: HTMLElement) => m.querySelector<HTMLElement>('.menu__tiroir');
+  const boutonDe = (m: HTMLElement) => m.querySelector<HTMLButtonElement>('button.menu__bouton');
+  const lienDe = (m: HTMLElement) => m.querySelector<HTMLElement>('.menu__bouton');
+
+  function fermer(m: HTMLElement, rendreLeFocus = false) {
+    const b = boutonDe(m);
+    if (!b) return;
+    b.setAttribute('aria-expanded', 'false');
+    if (rendreLeFocus) b.focus();
+  }
+
+  function toutFermer(saufCelui?: HTMLElement) {
+    for (const m of menus) if (m !== saufCelui) fermer(m);
+  }
+
+  function ouvrir(m: HTMLElement) {
+    const b = boutonDe(m);
+    if (!b) return;
+    toutFermer(m);
+    b.setAttribute('aria-expanded', 'true');
+  }
+
+  for (const m of menus) {
+    const b = boutonDe(m);
+    const t = tiroirDe(m);
+    if (!b || !t) continue;
+
+    b.addEventListener('click', () => {
+      const ouvert = b.getAttribute('aria-expanded') === 'true';
+      ouvert ? fermer(m) : ouvrir(m);
+    });
+
+    /* Flèche bas ou haut depuis le bouton fermé : ouvre et place le focus sur
+       la première ou la dernière entrée. */
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      ouvrir(m);
+      const liens = Array.from(t.querySelectorAll<HTMLAnchorElement>('a'));
+      (e.key === 'ArrowDown' ? liens[0] : liens[liens.length - 1])?.focus();
+    });
+
+    /* Navigation à l'intérieur du tiroir. */
+    t.addEventListener('keydown', (e) => {
+      const liens = Array.from(t.querySelectorAll<HTMLAnchorElement>('a'));
+      const i = liens.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        liens[(i + 1) % liens.length]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        liens[(i - 1 + liens.length) % liens.length]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        liens[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        liens[liens.length - 1]?.focus();
+      }
+    });
+
+    /*
+     * Le focus quitte le menu (Tab, ou clic ailleurs) : on referme. Sauf sur
+     * téléphone quand il passe à une autre ligne de la liste : refermer ici,
+     * dès l'appui, remonterait la ligne touchée sous le doigt avant le
+     * relâchement, et le toucher n'ouvrirait rien. `ouvrir()` ferme de toute
+     * façon les autres tiroirs.
+     */
+    m.addEventListener('focusout', (e) => {
+      const versQui = e.relatedTarget as Node | null;
+      if (versQui && m.contains(versQui)) return;
+      if (versQui && telephone.matches && nav?.contains(versQui)) return;
+      fermer(m);
+    });
+  }
+
+  /*
+   * Sous 75rem, un bouton bascule masque la liste par défaut ; elle ne
+   * s'affiche qu'à la demande. L'état vit dans une classe sur `.entete`
+   * (`entete--menu-ouvert`), jamais dans `hidden` sur `<nav>` : un visiteur
+   * sans JavaScript garde la liste complète, la classe n'ayant d'effet
+   * qu'à l'intérieur du point de rupture mobile.
+   */
+  function fermerLeMenuMobile() {
+    entete?.classList.remove('entete--menu-ouvert');
+    bascule?.setAttribute('aria-expanded', 'false');
+  }
+
+  bascule?.addEventListener('click', () => {
+    if (!entete) return;
+    const ouvert = entete.classList.toggle('entete--menu-ouvert');
+    bascule.setAttribute('aria-expanded', String(ouvert));
+    /* Refermer le panneau ne doit pas laisser un sous-menu ouvert dedans. */
+    if (!ouvert) toutFermer();
+  });
+
+  /* Échap ferme le sous-menu ouvert, sinon le panneau mobile s'il l'est. */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const ouvert = menus.find((m) => boutonDe(m)?.getAttribute('aria-expanded') === 'true');
+    if (ouvert) {
+      e.preventDefault();
+      fermer(ouvert, true);
+    } else if (entete?.classList.contains('entete--menu-ouvert')) {
+      e.preventDefault();
+      fermerLeMenuMobile();
+      bascule?.focus();
+    }
+  });
+
+  /* Clic hors de la barre : referme les sous-menus, et le panneau mobile si
+     le clic tombe hors de l'en-tête entier. */
+  document.addEventListener('pointerdown', (e) => {
+    const dansUnMenu = menus.some((m) => m.contains(e.target as Node));
+    if (!dansUnMenu) toutFermer();
+    if (entete && !entete.contains(e.target as Node)) fermerLeMenuMobile();
+  });
+
+  /*
+   * Au défilement, un seul travail par image, jamais plus :
+   *  - au-delà de 28 px, l'en-tête se réduit (moins de respiration) ;
+   *  - sur téléphone et petit écran (≤ 75rem), la barre se range quand on descend et revient
+   *    dès qu'on remonte. Elle reste là tant que le menu est ouvert ou que le
+   *    focus est dedans (un visiteur au clavier ne perd jamais la barre). Un
+   *    seuil de 4 px ignore le tremblement du doigt.
+   */
+  if (entete) {
+    let planifie = false;
+    let dernierY = scrollY;
+    /*
+     * `--entete-decalage` sur <html> : la hauteur de barre réellement visible
+     * (0 quand elle est rangée). Les composants qui collent un élément sous
+     * l'en-tête lisent cette variable au lieu d'observer la barre eux-mêmes.
+     */
+    const publier = () =>
+      document.documentElement.style.setProperty(
+        '--entete-decalage',
+        `${entete.classList.contains('entete--rangee') ? 0 : entete.offsetHeight}px`,
+      );
+    const ranger = (oui: boolean) => {
+      entete.classList.toggle('entete--rangee', oui);
+      publier();
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(publier).observe(entete);
+    const appliquer = () => {
+      planifie = false;
+      const y = scrollY;
+      entete.classList.toggle('entete--reduit', y > 28);
+      const garder =
+        !telephone.matches ||
+        entete.classList.contains('entete--menu-ouvert') ||
+        entete.contains(document.activeElement) ||
+        y <= entete.offsetHeight;
+      if (garder) {
+        ranger(false);
+        dernierY = y;
+      } else if (y > dernierY + 4) {
+        ranger(true);
+        dernierY = y;
+      } else if (y < dernierY - 4) {
+        ranger(false);
+        dernierY = y;
+      }
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (planifie) return;
+        planifie = true;
+        requestAnimationFrame(appliquer);
+      },
+      { passive: true },
+    );
+    entete.addEventListener('focusin', () => ranger(false));
+    bascule?.addEventListener('click', () => ranger(false));
+    telephone.addEventListener('change', appliquer);
+    appliquer();
+  }
+
+  /*
+   * Le repère « vous êtes ici » : UN trait d'encre, déplacé par transform
+   * sous l'entrée courante (celle qui porte `aria-current`). Posé d'abord
+   * sans transition, pour ne pas glisser depuis le bord au chargement ; il
+   * ne glisse ensuite que d'une entrée à l'autre.
+   */
+  function placerLeRepere() {
+    if (!nav || !repere) return;
+    const courant = menus.map(lienDe).find((b) => b?.hasAttribute('aria-current'));
+    if (!courant || telephone.matches) {
+      repere.classList.remove('est-visible');
+      return;
+    }
+    const n = nav.getBoundingClientRect();
+    const r = courant.getBoundingClientRect();
+    const marge = 12; /* = --e-3, le retrait latéral du libellé */
+    const x = r.left - n.left + marge;
+    const y = r.bottom - n.top - 5;
+    const l = Math.max(0, r.width - 2 * marge);
+    repere.style.transform = `translate(${x}px, ${y}px) scaleX(${l})`;
+    if (!repere.classList.contains('est-place')) {
+      void repere.offsetWidth; /* applique la position avant la transition */
+      repere.classList.add('est-place');
+    }
+    repere.classList.add('est-visible');
+  }
+
+  if (nav && 'ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => placerLeRepere());
+    menus.forEach((m) => {
+      const b = lienDe(m);
+      if (b) ro.observe(b);
+    });
+  }
+  telephone.addEventListener('change', placerLeRepere);
+  placerLeRepere();
+
+  /*
+   * Raccourci « / » : mène à la recherche (ou y place le curseur si l'on y
+   * est déjà). Ignoré quand on tape dans un champ, ou avec une touche de
+   * modification.
+   */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const cible = e.target as HTMLElement | null;
+    if (cible && (cible.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(cible.tagName))) return;
+    e.preventDefault();
+    const champ = document.querySelector<HTMLInputElement>('#recherche-q');
+    if (champ) champ.focus();
+    else location.href = '/recherche';
+  });
+
+  /*
+   * Section active pendant le défilement — seulement là où les repères
+   * existent (la page d'accueil pose `data-section-nav` sur ses sections ;
+   * les autres pages n'en ont aucune, et la boucle ne fait alors rien).
+   *
+   * Plusieurs sections peuvent croiser la bande en même temps (et deux
+   * sections mènent à Écosystème) : on garde l'état de chacune, et la
+   * dernière section croisée dans l'ordre de la page désigne l'entrée.
+   */
+  const ALIAS: Record<string, string> = { incubateurs: 'ecosysteme' };
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section-nav]'));
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const boutonParSlug = new Map(menus.map((m) => [m.dataset.menu, lienDe(m)]));
+    const croisees = new Set<HTMLElement>();
+
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        for (const e of entrees) {
+          const s = e.target as HTMLElement;
+          if (e.isIntersecting) croisees.add(s);
+          else croisees.delete(s);
+        }
+        const active = sections.filter((s) => croisees.has(s)).pop();
+        const slug = active?.dataset.sectionNav;
+        const cible = slug ? boutonParSlug.get(ALIAS[slug] ?? slug) : null;
+        for (const b of boutonParSlug.values()) {
+          if (!b) continue;
+          if (b === cible) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        }
+        placerLeRepere();
+      },
+      /* Une bande horizontale centrée : la section « active » est celle qui
+         occupe le milieu de l'écran, pas celle qui vient d'apparaître en bas. */
+      { rootMargin: '-40% 0px -50% 0px' },
+    );
+    sections.forEach((s) => observateur.observe(s));
+  }
+</script>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--n-0);
+    border-bottom: var(--trait) solid var(--encre);
+    transition: transform var(--d-long) var(--courbe);
+  }
+  /*
+   * L'en-tête est PLEINE LARGEUR : le logotype se cale sur le bord gauche de
+   * la fenêtre, le menu sur le bord droit. La gouttière de `.enveloppe`
+   * (`--e-5`) reste : elle empêche le logotype de toucher le bord.
+   *
+   * Sélecteur composé : deux classes pour battre `.enveloppe` de systeme.css
+   * quel que soit l'ordre des feuilles de style.
+   */
+  .enveloppe.entete__contenu {
+    max-width: none;
+  }
+  .entete__contenu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--e-3) var(--e-6);
+    padding-block: var(--e-3);
+    transition: padding var(--d-long) var(--courbe);
+  }
+  /* Réduction discrète : moins de respiration verticale et un logotype plus
+     petit, jamais une transformation complète — l'en-tête reste reconnaissable. */
+  .entete--reduit .entete__contenu {
+    padding-block: var(--e-2);
+  }
+  .entete--reduit .entete__marque :global(svg) {
+    height: 20px;
+    width: auto;
+  }
+  /* Flex et centré : le logotype s'aligne sur l'axe du bouton menu. */
+  .entete__marque {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .entete__marque :global(svg) {
+    height: 26px;
+    width: auto;
+    transition: height var(--d-long) var(--courbe);
+  }
+  .entete__nav {
+    position: relative; /* ancre le repère */
+  }
+  .entete__menus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu {
+    position: relative;
+  }
+
+  .menu__bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    font-family: var(--f-titre);
+    /* 17 px : a 13,6 px d'origine les sept entrees se lisaient mal. */
+    font-size: var(--t-md);
+    font-weight: 600;
+    /*
+     * Interligne déclaré, et non laissé au type d'élément : un <button> reçoit
+     * `line-height: normal` du navigateur alors qu'un <a> hérite celui du
+     * corps de page — Newsletter et Services ne s'alignaient pas.
+     */
+    line-height: var(--i-titre);
+    /* Un libellé ne passe jamais sur deux lignes (« Carrière et orientation ») :
+       ce sont les marges et le logotype qui cèdent, par paliers ci-dessous. */
+    white-space: nowrap;
+    color: var(--texte);
+    background: transparent;
+    border: var(--trait) solid transparent;
+    border-radius: var(--r-2);
+    padding: var(--e-2) var(--e-3);
+    cursor: pointer;
+    text-decoration: none;
+    position: relative; /* ancre le soulignement ci-dessous */
+    transition:
+      background var(--d-court) var(--courbe),
+      border-color var(--d-court) var(--courbe);
+  }
+  .menu__bouton:hover {
+    border-color: var(--encre);
+    background: var(--n-50);
+  }
+  .menu__bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  /* Soulignement au survol : un trait qui se déroule sous le libellé. */
+  .menu__bouton::after {
+    content: '';
+    position: absolute;
+    left: var(--e-3);
+    right: var(--e-3);
+    bottom: 3px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .menu__bouton:hover::after,
+  .menu__bouton:focus-visible::after {
+    transform: scaleX(1);
+  }
+  /* Le menu ouvert est enfoncé : même langage que les boutons du site. */
+  .menu__bouton[aria-expanded='true'] {
+    background: var(--encre);
+    color: var(--n-0);
+    border-color: var(--encre);
+  }
+  .menu__chevron {
+    flex-shrink: 0;
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .menu__bouton[aria-expanded='true'] .menu__chevron {
+    transform: rotate(180deg);
+  }
+
+  /*
+   * Le repère « vous êtes ici » : un trait de 1 px de large, étiré par
+   * scaleX à la largeur du libellé et déplacé par translate — seul
+   * `transform` change, rien n'est remis en page.
+   */
+  .entete__repere {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 2px;
+    background: var(--encre-1);
+    transform-origin: 0 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--d-court) var(--courbe);
+  }
+  .entete__repere.est-place {
+    transition:
+      opacity var(--d-court) var(--courbe),
+      transform var(--d-long) var(--courbe);
+  }
+  .entete__repere.est-visible {
+    opacity: 1;
+  }
+
+  /* ----------------------------- La recherche ----------------------------- */
+  .entete__recherche {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    flex-shrink: 0;
+    min-width: 40px;
+    min-height: 40px;
+    padding: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-md);
+    font-weight: 600;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    text-decoration: none;
+    background: transparent;
+    border: var(--trait) solid transparent;
+    border-radius: var(--r-2);
+    transition:
+      background var(--d-court) var(--courbe),
+      border-color var(--d-court) var(--courbe);
+  }
+  .entete__recherche svg {
+    flex-shrink: 0;
+  }
+  .entete__recherche:hover {
+    border-color: var(--encre);
+    background: var(--n-50);
+  }
+  .entete__recherche:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  /* Sur la page de recherche, la loupe est « enfoncée ». */
+  .entete__recherche[aria-current='page'] {
+    border-color: var(--encre);
+  }
+  .entete__recherche-libelle,
+  .entete__recherche-suite {
+    display: none;
+  }
+
+  /* ------------------------------ Le tiroir ------------------------------ */
+  .menu__tiroir-contenu {
+    padding: var(--e-4);
+  }
+  .menu__chapo {
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-3);
+  }
+  .menu__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .menu__entree {
+    display: block;
+    padding: var(--e-2);
+    border: var(--trait) solid transparent;
+    border-radius: var(--r-2);
+    text-decoration: none;
+    color: var(--texte);
+  }
+  .menu__entree:hover,
+  .menu__entree:focus-visible {
+    border-color: var(--encre);
+    background: var(--n-50);
+    outline: none;
+  }
+  .menu__entree-ligne {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-2);
+  }
+  .menu__entree-titre {
+    display: block;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .menu__entree-compte {
+    flex-shrink: 0;
+    color: var(--texte-3);
+  }
+  /* Les six stades de « Financement par stade » : la seule branche qui est
+     une suite de stades, et nommée comme telle juste à côté. */
+  .menu__stades {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 2px;
+    align-self: center;
+  }
+  .menu__stades > span {
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+  }
+  /* Téléphone : le menu reste simple, sans les sous-rubriques. */
+  .menu__sous {
+    display: none;
+  }
+  .menu__entree-chapo {
+    display: block;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+    line-height: var(--i-interface);
+  }
+  .menu__tout {
+    display: inline-block;
+    margin-top: var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primaire-texte);
+  }
+
+  /*
+   * Bureau : le tiroir flotte sous son bouton. Fermé, il n'est pas affiché
+   * (display: none) ; ouvert, il tombe de 6 px au plus en fondu sur --d-court.
+   * `allow-discrete` laisse `display` basculer À LA FIN du fondu de fermeture.
+   * En mouvement réduit, --trajet vaut 0 : il ne reste que le fondu.
+   * Le dépli (`.depli`) ne sert que sur téléphone : ici il est neutralisé.
+   */
+  @media (width > 75rem) {
+    .menu__tiroir {
+      position: absolute;
+      top: calc(100% + var(--e-2));
+      left: 0;
+      z-index: 60;
+      display: none;
+      width: min(30rem, calc(100vw - 2rem));
+      background: var(--n-0);
+      border: var(--trait) solid var(--encre);
+      border-radius: var(--r-brut);
+      box-shadow: var(--dure-2);
+      opacity: 0;
+      translate: 0 calc(-1 * min(6px, var(--trajet)));
+      pointer-events: none;
+      transition:
+        opacity var(--d-court) var(--courbe),
+        translate var(--d-court) var(--courbe),
+        display var(--d-court) allow-discrete;
+    }
+    .menu__bouton[aria-expanded='true'] + .menu__tiroir {
+      display: block;
+      opacity: 1;
+      translate: 0 0;
+      pointer-events: auto;
+    }
+    @starting-style {
+      .menu__bouton[aria-expanded='true'] + .menu__tiroir {
+        opacity: 0;
+        translate: 0 calc(-1 * min(6px, var(--trajet)));
+      }
+    }
+    .menu__tiroir > .depli__corps {
+      visibility: visible;
+      overflow: visible;
+      min-height: auto;
+    }
+    /* Les trois derniers menus à tiroir s'ouvrent calés à droite. */
+    .menu--droite .menu__tiroir {
+      left: auto;
+      right: 0;
+    }
+    /* Au-delà de quatre catégories, le tiroir s'élargit et la liste se
+       répartit en deux colonnes. */
+    .menu__tiroir--colonnes {
+      width: min(42rem, calc(100vw - 2rem));
+    }
+    /* Un tiroir avec des sous-rubriques prend plus de place. */
+    .menu__tiroir--large {
+      width: min(52rem, calc(100vw - 4rem));
+    }
+    /* Lot D : les sous-rubriques sous chaque catégorie (bureau seulement).
+       Un tiroir plus haut que l'écran défile dans son cadre. */
+    .menu__sous {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px var(--e-3);
+      margin: 0 0 var(--e-2);
+      padding: 0 var(--e-3);
+      list-style: none;
+    }
+    .menu__sous a {
+      font-family: var(--f-texte);
+      font-size: var(--t-xs);
+      color: var(--primaire-texte);
+      text-decoration: none;
+    }
+    .menu__sous a:hover,
+    .menu__sous a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .menu__tiroir > .depli__corps > .menu__tiroir-contenu {
+      max-height: calc(100vh - var(--entete-decalage, 80px) - var(--e-6));
+      overflow-y: auto;
+    }
+    .menu__tiroir--colonnes .menu__liste {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--e-1) var(--e-3);
+    }
+    .entete__contenu {
+      flex-wrap: nowrap;
+    }
+    .entete__menus {
+      flex-wrap: nowrap;
+    }
+    /* La loupe se range à droite des sept menus, sur leur ligne. */
+    .entete__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--e-1);
+    }
+  }
+
+  /* Assez de place (1760 px et plus, logo « .com » et neuf entrées compris) : la loupe reçoit son libellé. */
+  @media (width >= 110rem) {
+    .entete__recherche {
+      padding-inline: var(--e-3);
+    }
+    .entete__recherche-libelle {
+      display: inline;
+    }
+  }
+
+  /*
+   * De 72 à 84rem (1200 à 1408 px), les huit menus en 17 px et la loupe ne
+   * tiennent qu'en resserrant les marges des boutons.
+   */
+  @media (75rem < width <= 88rem) {
+    .entete__menus {
+      gap: 0;
+    }
+    /* Le logotype « .com », plus long que « .fr » : un peu plus petit ici. */
+    .entete__marque :global(svg) {
+      height: 23px;
+    }
+    .menu__bouton {
+      padding-inline: var(--e-2);
+    }
+    .menu__bouton::after {
+      left: var(--e-2);
+      right: var(--e-2);
+    }
+  }
+
+  /*
+   * Neuf entrées depuis l'ajout de « Qui contacter ? » dans la barre
+   * (2026-10-19) : sous 110rem, libellés en 15 px et marges resserrées pour
+   * que tout tienne sur une ligne ; sous 84rem, 14 px.
+   */
+  @media (75rem < width < 110rem) {
+    .entete__menus {
+      gap: 0;
+    }
+    .menu__bouton {
+      font-size: 15px;
+      padding-inline: var(--e-2);
+    }
+    .menu__bouton::after {
+      left: var(--e-2);
+      right: var(--e-2);
+    }
+  }
+  @media (75rem < width <= 84rem) {
+    .menu__bouton {
+      font-size: 14px;
+    }
+  }
+
+  /* Juste au-dessus de 75rem (1201 à 1312 px), en 17 px : marges de 4 px et
+     logotype de 21 px, sinon la loupe sort de l'écran. */
+  @media (75rem < width <= 82rem) {
+    .menu__bouton {
+      padding-inline: var(--e-1);
+    }
+    .menu__bouton::after {
+      left: var(--e-1);
+      right: var(--e-1);
+    }
+    .entete__marque :global(svg) {
+      height: 21px;
+    }
+  }
+
+  /*
+   * Huit entrées depuis l'ajout d'« À propos » (2026-10-12) : sous 75rem
+   * (1200 px), elles ne tiennent plus sur une ligne. Le menu compact (bouton
+   * à trois traits) prend le relais dès 75rem au lieu de 60rem.
+   */
+
+  /*
+   * Masqué par défaut : seul un visiteur JavaScript bascule quoi que ce soit,
+   * donc le bouton n'apparaît que sous `html.js` (point de rupture mobile).
+   */
+  .entete__bascule {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: transparent;
+    border: var(--trait) solid transparent;
+    border-radius: var(--r-2);
+    color: var(--texte);
+    cursor: pointer;
+  }
+  .entete__bascule:hover {
+    border-color: var(--encre);
+    background: var(--n-50);
+  }
+  .entete__bascule:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  /* Trois traits qui se referment en croix — même geste que le chevron. */
+  .entete__bascule-trait {
+    transition:
+      transform var(--d-court) var(--courbe),
+      opacity var(--d-court) var(--courbe);
+    transform-origin: center;
+  }
+  .entete__bascule[aria-expanded='true'] .entete__bascule-milieu {
+    opacity: 0;
+  }
+  .entete__bascule[aria-expanded='true'] .entete__bascule-haut {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .entete__bascule[aria-expanded='true'] .entete__bascule-bas {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (pointer: coarse) {
+    .menu__bouton,
+    .menu__entree {
+      min-height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entete,
+    .entete__contenu,
+    .entete__marque :global(svg),
+    .entete__bascule-trait {
+      transition: none;
+    }
+  }
+
+  /*
+   * Sous 75rem : une barre compacte, collante, qui se range quand on descend
+   * et revient dès qu'on remonte (`entete--rangee`, posée par le script).
+   * Ceci remplace l'ancienne décision d'une barre non collante sur
+   * téléphone : une fois descendu dans une page de 5 000 à 30 000 px, il
+   * fallait tout remonter pour retrouver le menu. En mouvement réduit, la
+   * barre apparaît et disparaît d'un coup, sans glisser (voir ci-dessus).
+   *
+   * Le menu ouvert est UNE colonne de lignes de 48 px ; chaque tiroir se
+   * déplie sous sa propre ligne (primitive `.depli`), les autres restent en
+   * place.
+   */
+  @media (width <= 75rem) {
+    .entete--rangee {
+      transform: translateY(-100%);
+    }
+    .entete__contenu {
+      padding-block: var(--e-2);
+    }
+    .entete__marque :global(svg) {
+      height: 22px;
+    }
+    .entete__repere {
+      display: none;
+    }
+    .entete__nav {
+      width: 100%;
+    }
+    .entete__menus {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+      width: 100%;
+    }
+    .menu {
+      border-bottom: 1px solid var(--filet);
+    }
+    .menu:last-child {
+      border-bottom: 0;
+    }
+    .menu__bouton {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      justify-content: space-between;
+      padding: 0 var(--e-3);
+      border: 0;
+      border-radius: 0;
+      text-align: left;
+    }
+    .menu__bouton::after {
+      display: none;
+    }
+    .menu__bouton:hover {
+      background: var(--n-50);
+    }
+    .menu__bouton[aria-expanded='true'] {
+      background: transparent;
+      color: var(--texte);
+      font-weight: 700;
+    }
+    /* L'entrée de la page courante : un filet d'encre à gauche de la ligne. */
+    .menu__bouton[aria-current] {
+      box-shadow: inset 3px 0 0 var(--encre-1);
+    }
+    .menu__chevron {
+      width: 16px;
+      height: 16px;
+    }
+    .menu__tiroir-contenu {
+      margin: 0 var(--e-3) var(--e-3);
+      padding: 0 0 0 var(--e-3);
+      border-left: var(--trait) solid var(--encre);
+    }
+    .menu__liste {
+      gap: 0;
+    }
+    .menu__liste li + li {
+      border-top: 1px solid var(--filet);
+    }
+    .menu__entree {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--e-2) 0;
+      border: 0;
+      border-radius: 0;
+    }
+    .menu__entree:hover,
+    .menu__entree:focus-visible {
+      background: var(--n-50);
+    }
+    .menu__entree:focus-visible {
+      outline: 3px solid var(--primaire);
+      outline-offset: -3px;
+    }
+    .menu__entree-titre {
+      font-size: var(--t-sm);
+      font-weight: 600;
+    }
+    .menu__tout {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 0;
+    }
+
+    /* La recherche : une ligne de 48 px, la dernière du menu. */
+    .entete__recherche {
+      display: flex;
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 var(--e-3);
+      border: 0;
+      border-top: 1px solid var(--filet);
+      border-radius: 0;
+    }
+    .entete__recherche[aria-current='page'] {
+      box-shadow: inset 3px 0 0 var(--encre-1);
+    }
+    .entete__recherche-libelle,
+    .entete__recherche-suite {
+      display: inline;
+    }
+
+    /*
+     * Repliée par défaut, dépliée uniquement via `entete--menu-ouvert` (posée
+     * par le bouton bascule). Sans JavaScript, ni la classe ni cette règle ne
+     * s'appliquent : la liste reste entière et visible. Ouverte, elle défile
+     * dans la barre : une barre collante plus haute que l'écran cacherait
+     * son propre bas.
+     */
+    html.js .entete__nav {
+      display: none;
+      flex-basis: 100%;
+      margin-top: var(--e-2);
+      border-top: 1px solid var(--n-300);
+    }
+    html.js .entete--menu-ouvert .entete__nav {
+      display: block;
+      max-height: calc(100dvh - 4.5rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    html.js .entete__bascule {
+      display: inline-flex;
+    }
+  }
+
+  /* Sur un téléphone, le tiroir se passe de ses phrases : les noms suffisent,
+     et la liste tient dans l'écran. */
+  @media (width <= 40rem) {
+    .menu__chapo,
+    .menu__entree-chapo {
+      display: none;
+    }
+  }
+</style>

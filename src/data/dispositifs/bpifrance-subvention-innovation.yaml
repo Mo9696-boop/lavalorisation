@@ -1,0 +1,50 @@
+# Fusion des lots lot-3, lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-subvention-innovation
+nom: Subvention innovation
+nom_complet: Subvention Innovation (Bpifrance)
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- maturation
+- creation-amorcage
+beneficiaires:
+- pme
+- startup
+domaines: []
+montant_min: null
+montant_max: 50000
+taux_financement: 70
+duree_mois: 24
+eligibilite: >-
+  PME au sens européen, projet d'innovation à risque technologique en phase de maturation ou de validation technico-économique
+  ; aucune dépense antérieure au dépôt n'est retenue.
+calendrier:
+  type: continu
+  note: La page ne fixe pas de date limite de dépôt.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/subvention-innovation
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/subvention-innovation
+  document: null
+  titre: Subvention innovation — Bpifrance
+  consulte_le: '2026-11-12'
+- url: >-
+    https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs
+  document: null
+  titre: Les aides pour les porteurs de projet innovant — Bpifrance Création
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms: []
+resume: Finance en partie les dépenses de R&D d'une PME pendant la maturation d'un projet innovant.
+region: null
+conditions:
+- PME au sens européen
+- Aucune dépense engagée avant le dépôt de la demande

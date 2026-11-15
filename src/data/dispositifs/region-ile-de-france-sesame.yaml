@@ -1,0 +1,87 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, prochain_appel, selection).
+id: region-ile-de-france-sesame
+nom: SESAME
+nom_complet: SESAME - Équipements et plateformes scientifiques et technologiques
+categorie: subvention
+niveau: regional
+operateur: financeur-region-ile-de-france
+financeurs:
+- financeur-region-ile-de-france
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: 66
+duree_mois: null
+eligibilite: >-
+  Établissement de recherche ou d'enseignement supérieur, public ou privé non lucratif, en Île-de-France ; équipements de
+  0,2 à 3 M€ HT.
+calendrier:
+  type: date-limite
+  note: Une session de dépôt par an ; la Région annonce la prochaine session à partir de mars 2027.
+  prochain_appel: mars 2027
+echeances:
+- type: ouverture
+  date: '2027-03-03'
+  precision: jour
+  libelle: Prochaine session
+  source: >-
+    https://www.iledefrance.fr/aides-et-appels-a-projets/sesame-equipements-et-plateformes-scientifiques-et-technologiques
+- type: cloture
+  date: '2026-06-03'
+  precision: jour
+  libelle: Session 2026, dépôt fermé
+  source: >-
+    https://www.iledefrance.fr/aides-et-appels-a-projets/sesame-equipements-et-plateformes-scientifiques-et-technologiques
+site_web: https://www.iledefrance.fr
+page_officielle: >-
+  https://www.iledefrance.fr/aides-et-appels-a-projets/sesame-equipements-et-plateformes-scientifiques-et-technologiques
+statut: actif
+sources:
+- url: >-
+    https://www.iledefrance.fr/aides-et-appels-a-projets/sesame-equipements-et-plateformes-scientifiques-et-technologiques
+  document: null
+  titre: SESAME - Équipements et plateformes scientifiques et technologiques — Région Île-de-France
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Île-de-France
+financeurs_noms:
+- Région Île-de-France
+resume: Achat d'équipements et de plateformes scientifiques pour les laboratoires franciliens.
+region: Île-de-France
+depenses:
+- equipement
+conditions:
+- Établissement de recherche ou d'enseignement supérieur, public ou privé non lucratif, situé en Île-de-France
+- Équipement de 0,2 à 3 M€ HT
+- Travaux d'aménagement limités à 20 % du coût total
+- Maintenance prise en charge par l'établissement pendant au moins 5 ans
+- Jusqu'à 100 % en sciences humaines et sociales si au moins 3 laboratoires franciliens participent
+- Au plus 8 dossiers par regroupement, 1 par établissement hors regroupement
+- Publier au moins une offre de stage ou d'alternance
+selection:
+  etapes:
+  - etape: preselection
+    libelle: Présélection par les regroupements franciliens d'enseignement supérieur et de recherche
+    delai: null
+  - etape: dossier
+    libelle: Dépôt sur mesdemarches.iledefrance.fr (dossier scientifique de 20 pages, budget, devis, lettres)
+    delai: null
+  - etape: comite
+    libelle: Évaluation par des experts indépendants puis jury pluridisciplinaire
+    delai: null
+  - etape: resultats
+    libelle: Vote des élus en Commission permanente
+    delai: null
+  audition: null
+  source: >-
+    https://www.iledefrance.fr/aides-et-appels-a-projets/sesame-equipements-et-plateformes-scientifiques-et-technologiques
+  consulte_le: '2026-10-22'

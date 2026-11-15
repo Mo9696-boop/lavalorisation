@@ -1,0 +1,54 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: dgfip-reduction-impot-ir-pme
+nom: Réduction d'impôt IR-PME (« Madelin »)
+nom_complet: Réduction d'impôt sur le revenu pour souscription au capital d'une PME ou d'une JEI (IR-PME)
+categorie: credit-impot
+niveau: national
+operateur: null
+financeurs: []
+operateur_nom: Administration fiscale
+financeurs_noms:
+- État
+resume: Réduction d'impôt de 18 % à 50 % pour les particuliers qui entrent au capital d'une PME ou JEI.
+region: null
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Particulier domicilié en France gardant ses titres 5 ans ; 18 % (PME de moins de 10 ans), 30 % (JEI), 40 % (JEII), 50 %
+  (JEIR).
+calendrier:
+  type: continu
+  note: >-
+    Avantage fiscal déclaré avec les revenus de l'année du versement ; taux JEI valable pour les souscriptions jusqu'au 31
+    décembre 2028.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://entreprendre.service-public.gouv.fr
+page_officielle: https://entreprendre.service-public.gouv.fr/vosdroits/F37091
+statut: actif
+sources:
+- url: https://entreprendre.service-public.gouv.fr/vosdroits/F37091
+  document: null
+  titre: Réduction d'impôt pour souscription au capital d'une entreprise (IR-PME) — Entreprendre Service Public
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Particulier domicilié fiscalement en France
+- Garder les titres 5 ans
+- 'PME de moins de 10 ans (JEI : moins de 8 ans)'
+- >-
+  Versements retenus jusqu'à 50 000 € par an pour une personne seule, 100 000 € pour un couple (JEI : 75 000 € et 150 000
+  €)

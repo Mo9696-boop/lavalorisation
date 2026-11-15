@@ -1,0 +1,69 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-aid"
+nom: "Agence de l'innovation de défense"
+nom_complet: "Agence de l'innovation de défense"
+sigle: "AID"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: null
+siret: null
+date_creation: "2018-09-01"
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Ministère des Armées et des Anciens combattants"
+nature: "Organisation du ministère des Armées à compétence nationale (site officiel)"
+ville:
+  - "Paris"
+site_web: "https://www.defense.gouv.fr/aid"
+page_utile: "https://www.defense.gouv.fr/aid/deposez-votre-projet/rapid-regime-dappui-linnovation-duale"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation de défense"
+  - "RAPID : subvention de projets d'innovation duale (entreprises de moins de 2 000 salariés)"
+  - "Appels à projets, dont thèses"
+  - "Guichet unique pour les propositions spontanées des entreprises"
+mission: "L'AID oriente et conduit l'innovation de défense et fédère les initiatives d'innovation du ministère des Armées. Elle organise la création, la captation, la maturation et l'intégration de l'innovation sur le cycle de vie des systèmes d'armes et des projets du ministère."
+ecosysteme: "L'ANR lance, en partenariat avec l'AID, l'appel à projets ASTRID Maturation (édition 2026), destiné à la valorisation de travaux scientifiques ayant reçu un soutien financier du ministère des Armées (anr.fr)."
+voies_valorisation:
+  - "Valoriser, transférer et accélérer l'innovation au profit des utilisateurs du ministère"
+stades:
+  - "maturation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.defense.gouv.fr/aid"
+    titre: "Agence de l'innovation de défense — Page d'accueil (defense.gouv.fr)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.defense.gouv.fr/aid/mieux-nous-connaitre/presentation-lagence"
+    titre: "AID — Présentation de l'agence"
+    consulte_le: "2026-10-05"
+  - url: "https://www.defense.gouv.fr/aid/missions-lagence"
+    titre: "AID — Missions de l'agence"
+    consulte_le: "2026-10-05"
+  - url: "https://www.defense.gouv.fr/aid/deposez-votre-projet/rapid-regime-dappui-linnovation-duale"
+    titre: "AID — RAPID (Régime d'appui à l'innovation duale)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.defense.gouv.fr/mentions-legales-conditions-dutilisation-du-site"
+    titre: "Ministère des Armées — Mentions légales du site defense.gouv.fr"
+    consulte_le: "2026-10-05"
+  - url: "https://anr.fr/fr/detail/call/asma-2026-accompagnement-specifique-des-travaux-de-recherches-et-dinnovation-defense-maturation/"
+    titre: "ANR — ASMA 2026 (ASTRID Maturation)"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "incomplet"
+tier: 1
+notes: "Agence créée le 1er septembre 2018 et située à Balard (Paris 15e), selon sa page de présentation. Aucune unité légale propre au registre : SIREN, SIRET et adresse laissés vides."
+note_publique: "Agence créée le 1er septembre 2018 et installée à Balard (Paris 15e), sans unité légale propre au registre."

@@ -1,0 +1,82 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+id: ihu-prism
+nom: "IHU PRISM"
+nom_complet: "Centre national de médecine de précision en oncologie"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Gustave Roussy"
+rattachement: null
+nature: null
+ville:
+  - "Villejuif"
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Oncologie ; médecine de précision"
+mission: "Identifier dès le diagnostic les cancers les plus agressifs et orienter chaque patient vers le traitement adapté, en intégrant signatures biologiques, technologies avancées et modèles mathématiques."
+ecosysteme: "Consortium cofondé par Gustave Roussy, l’Inserm, l’Université Paris-Saclay, CentraleSupélec et Unicancer, sur le campus Grand Parc de Villejuif (appelé « Cancer Campus » dans le dossier de presse de 2023). PRISM doit alimenter les autres structures du campus consacrées à l’innovation biomédicale, dont le Paris Saclay Cancer Cluster. Seul IHU du troisième appel membre du consortium MEDITWIN (jumeaux numériques), annoncé le 11 décembre 2023."
+voies_valorisation:
+  - "Création de start-up (objectif de plus de 20 selon le dossier de presse de 2023)"
+  - "Partenariats industriels"
+  - "Essais cliniques"
+  - "Intelligence artificielle"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — troisième appel IHU (France 2030), sélection 2023"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), août 2023 – août 2033"
+    valeur: 30000000
+    annee: 2023
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0002"
+  - indicateur: "Équipes de recherche"
+    valeur: 29
+    annee: 2024
+    unite: "équipes"
+    source: "https://www.gustaveroussy.fr/sites/default/files/dossier-presse-recherche-240124.pdf"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0002"
+    titre: "ANR, fiche du projet 23-IAHU-0002 (PRISM)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/7-ihu-lies-lap-hp-laureats-dans-le-cadre-de-lappel-projets"
+    titre: "AP-HP, « 7 IHU liés à l’AP-HP lauréats dans le cadre de l’appel à projets “Instituts Hospitalo-Universitaires – IHU 3” de l’Agence Nationale de la Recherche » (16 mai 2023)"
+    consulte_le: 2026-09-26
+  - url: "https://www.gustaveroussy.fr/sites/default/files/cp-ihu-prism-france-2030-160523.pdf"
+    titre: "Gustave Roussy, communiqué du 16 mai 2023"
+    consulte_le: 2026-10-03
+  - url: "https://www.gustaveroussy.fr/sites/default/files/dossier-presse-recherche-240124.pdf"
+    titre: "Gustave Roussy, dossier de presse « La recherche à Gustave Roussy » (23 janvier 2024)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2024/France2030-IHU-synthese-suivi_2011-2022.pdf"
+    titre: "ANR, synthèse du suivi de l’action IHU 2011-2022"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Gustave Roussy Transfert, la filiale de valorisation de Gustave Roussy, a sa propre fiche parmi les structures hospitalières."
+note_publique: "Gustave Roussy Transfert, la filiale de valorisation de Gustave Roussy, a sa propre fiche parmi les structures hospitalières."

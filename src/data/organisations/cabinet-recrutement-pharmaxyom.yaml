@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-pharmaxyom
+nom: "Pharmaxyom"
+nom_complet: "PHARMAXYOM"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+  - "chimie-materiaux"
+mission: "Cabinet de recrutement spécialisé dans l'industrie pharmaceutique et les sciences de la vie, créé en 2015. Il recrute pour des laboratoires pharmaceutiques, des medtech, des biotech, des CDMO et des sites de production, et propose aussi du conseil RH et du coaching."
+ville:
+  - "Versailles"
+region: "Île-de-France"
+site_web: "https://www.pharmaxyom.com/"
+offres_url: "https://recrutement.pharmaxyom.com/front-offres.html?direct"
+linkedin: "https://fr.linkedin.com/company/pharmaxyom"
+sources:
+  - url: "https://www.pharmaxyom.com/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://recrutement.pharmaxyom.com/front-offres.html?direct"
+    titre: "Offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.pharmaxyom.com/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: complet
+notes: "SAS PHARMAXYOM. Mentions légales : siège 25 rue du Maréchal Foch, Versailles ; le pied de page donne 8 avenue de Paris, Versailles (adresse de contact). Page offres : 35 offres, toutes en France, dont une datée du 12-10-2026 ; certaines sont anciennes (24-06-2025). Secteur chimie : « chimie fine, cosmétique & nutraceutique » listé sur l'accueil."

@@ -1,0 +1,59 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-agropole
+nom: Agropole
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "350651121"
+date_creation: "1989-04-28"
+siret: "35065112100021"
+remplace_par: null
+region: Nouvelle-Aquitaine
+departement: "47"
+adresse: 47310 ESTILLAC
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Estillac
+site_web: https://agropole.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/350651121
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Agroalimentaire"
+mission: Technopole spécialisée dans l'agroalimentaire, à Estillac près d'Agen, qui accompagne les entreprises de l'idée jusqu'à l'implantation industrielle.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 9. Foodtech / agritech / agriculture / nutrition
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://agropole.com/
+    titre: Site officiel — Agropole
+    consulte_le: "2026-10-03"
+  - url: https://agropole.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/350651121
+    titre: Annuaire des Entreprises (INSEE/INPI) — AGROPOLE ENTREPRISES, SIREN 350651121, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Mentions légales : « association déclarée AGROPOLE SERVICES », TVA FR15350651121 ; ce numéro contient le SIREN 350651121, que le registre nomme « Agropole Entreprises ». Les deux noms désignent donc la même personne morale."
+note_publique: "Les mentions légales nomment l’association Agropole Services ; le registre nomme la même personne morale Agropole Entreprises."

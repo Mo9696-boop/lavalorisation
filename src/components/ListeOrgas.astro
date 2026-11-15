@@ -1,0 +1,204 @@
+---
+/**
+ * Une longue liste d'organisations, en LIGNES et non en tuiles.
+ *
+ * Retour du propriétaire (étape 2, 2026-10-11) : 95 cabinets ou 83 pôles en
+ * grandes boîtes ombrées faisaient « une vitrine de boîtes ». Ici, une ligne
+ * par structure, séparée de la suivante d'un filet : le logo (ou rien), le
+ * nom — le seul lien —, puis la ville et le périmètre en petit. Les listes
+ * courtes (moins de seize fiches) gardent leurs tuiles (TuileOrga).
+ *
+ * - `logos` : la colonne des logos n'existe que si au moins la moitié de la
+ *   liste en a un. En dessous, une colonne de cases vides ou de monogrammes
+ *   ne dirait rien : le nom seul suffit.
+ * - `stades` : la bande des six stades n'apparaît que si les fiches de la
+ *   liste n'en déclarent pas toutes les mêmes. Sinon la page le dit une fois,
+ *   en tête de liste.
+ */
+import type { Bouton } from '../lib/organisations';
+import { estLogoSombre } from '../lib/organisations';
+
+export interface LigneOrga {
+  bouton: Bouton;
+  /** Une courte précision (périmètre, domaines), déjà raccourcie. */
+  detail: string | null;
+  /** Numéros (1 à 6) des stades déclarés. */
+  stades: number[];
+}
+
+interface Props {
+  lignes: LigneOrga[];
+  logos: boolean;
+  stades: boolean;
+}
+const { lignes, logos, stades: avecStades } = Astro.props;
+const SIX = [1, 2, 3, 4, 5, 6];
+---
+
+<ul class:list={['liste-orgas', { 'liste-orgas--logos': logos }]}>
+  {
+    lignes.map(({ bouton: b, detail, stades }) => (
+      <li>
+        <a class="ligne-orga" href={b.href}>
+          {logos && (
+            <span class:list={['ligne-orga__logo', estLogoSombre(b.logo) && 'plaque-sombre']}>
+              {b.logo && <img src={b.logo} alt="" loading="lazy" decoding="async" />}
+            </span>
+          )}
+          <span class="ligne-orga__texte">
+            <span class="ligne-orga__nom">{b.nom}</span>
+            {(b.ville || detail || (avecStades && stades.length > 0) || b.aVerifier) && (
+              <span class="ligne-orga__sous">
+                {b.ville && <span class="ligne-orga__ville">{b.ville}</span>}
+                {detail && <span class="ligne-orga__detail">{detail}</span>}
+                {avecStades && stades.length > 0 && (
+                  <span class="ligne-orga__stades">
+                    <span class="sr-only">{`Stades déclarés : ${stades.join(', ')}.`}</span>
+                    {SIX.map((n) => (stades.includes(n) ? <i style={`--c: var(--stade-${n})`} class="oui" /> : <i />))}
+                  </span>
+                )}
+                {b.aVerifier && (
+                  <span class="ligne-orga__etat" title="Fiche non confirmée sur la source primaire">
+                    à vérifier
+                  </span>
+                )}
+              </span>
+            )}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .liste-orgas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--e-10);
+    border-bottom: 1px solid var(--filet);
+  }
+  /* Deux colonnes sur grand écran : la liste se lit en deux fois moins de
+     hauteur, et chaque ligne garde sa largeur de lecture. */
+  @media (min-width: 64rem) {
+    .liste-orgas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .liste-orgas > li {
+    min-width: 0;
+    border-top: 1px solid var(--filet);
+  }
+  .ligne-orga {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 48px;
+    padding: var(--e-2) var(--e-2);
+    color: var(--texte);
+    text-decoration: none;
+    border-radius: var(--r-2);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .ligne-orga:hover {
+    background: color-mix(in srgb, var(--encre-1) 5%, transparent);
+  }
+  .ligne-orga:hover .ligne-orga__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ligne-orga:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  /* Le logo, petit et sans cadre : il aide à reconnaître, le nom identifie.
+     Une case vide garde l'alignement quand une fiche n'en a pas. */
+  .ligne-orga__logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2rem;
+  }
+  .ligne-orga__logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .ligne-orga__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .ligne-orga__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    color: var(--primaire-texte);
+    overflow-wrap: anywhere;
+  }
+  .ligne-orga__sous {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--e-2);
+    min-width: 0;
+    font-size: var(--t-sm);
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+  }
+  .ligne-orga__ville {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+  }
+  .ligne-orga__detail {
+    font-family: var(--f-texte);
+    min-width: 0;
+    /* Une ligne au plus : la précision aide à trier, elle ne remplace pas la fiche. */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .ligne-orga__ville + .ligne-orga__detail::before {
+    content: '·';
+    margin-right: var(--e-2);
+  }
+  .ligne-orga__stades {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .ligne-orga__stades i {
+    width: 9px;
+    height: 9px;
+    border-radius: 1px;
+    background: var(--encre-lavis);
+  }
+  .ligne-orga__stades i.oui {
+    background: var(--c);
+  }
+  .ligne-orga__etat {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--statut-a-verifier-texte);
+  }
+  @media (max-width: 40rem) {
+    .ligne-orga__logo {
+      width: 2.25rem;
+      height: 1.75rem;
+    }
+    .ligne-orga__detail {
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+  }
+</style>

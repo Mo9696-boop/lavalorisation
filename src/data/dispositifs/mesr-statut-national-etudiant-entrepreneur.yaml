@@ -1,0 +1,39 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: mesr-statut-national-etudiant-entrepreneur
+nom: Statut national d'étudiant-entrepreneur
+nom_complet: Statut national d'étudiant-entrepreneur (SNEE)
+categorie: accompagnement
+niveau: national
+operateur: null
+financeurs: []
+stades:
+  - incubation
+beneficiaires: []
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Toute personne titulaire du baccalauréat ou équivalent, étudiante ou jeune diplômée ; les diplômés doivent s'inscrire
+  au diplôme D2E.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.enseignementsup-recherche.gouv.fr
+page_officielle: https://www.enseignementsup-recherche.gouv.fr/fr/statut-national-etudiant-entrepreneur-46412
+statut: actif
+sources:
+  - url: https://www.enseignementsup-recherche.gouv.fr/fr/statut-national-etudiant-entrepreneur-46412
+    document: null
+    titre: Statut National Étudiant-Entrepreneur — enseignementsup-recherche.gouv.fr
+    consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Pôles Pépite (comités d'engagement)
+financeurs_noms:
+  - Ministère de l'Enseignement supérieur et de la Recherche
+resume: Statut qui ouvre aux étudiants et jeunes diplômés l'accompagnement d'un Pépite pour créer leur entreprise.
+region: null

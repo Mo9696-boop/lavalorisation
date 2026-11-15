@@ -1,0 +1,83 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: afm-telethon-subvention-de-recherche
+nom: Subvention de recherche AFM-Téléthon
+nom_complet: AFM-Téléthon research grant
+categorie: subvention
+niveau: national
+operateur: financeur-afm-telethon
+financeurs:
+- financeur-afm-telethon
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- maladies rares
+- maladies neuromusculaires
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 12
+eligibilite: Équipes françaises et étrangères ; porteur titulaire ou sous contrat long (5 ans ou plus).
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'appel 2027 ouvrira le 14 décembre 2026 et fermera le 19 janvier 2027.
+echeances:
+- type: ouverture
+  date: '2026-12-14'
+  precision: jour
+  libelle: Appel 2027, nouvelles demandes
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+- type: cloture
+  date: '2027-01-19'
+  precision: jour
+  libelle: Appel 2027, nouvelles demandes (17 h, heure de Paris)
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: Décision annoncée mi-juillet 2027
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+delai_decision:
+  mois: 6
+  libelle: >-
+    Entre la clôture de l'appel 2027 (19 janvier 2027) et la décision annoncée mi-juillet 2027, selon le calendrier de l'AFM-Téléthon.
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.afm-telethon.fr
+page_officielle: >-
+  https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+statut: clos
+sources:
+- url: >-
+    https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+  document: null
+  titre: Les appels d'offres et opportunités de financement — AFM-Téléthon
+  consulte_le: '2026-11-07'
+- url: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/SCIENTIFIC%20CALL%20FOR%20PROPOSALS%20AFM-TELETHON%202026.pdf
+  document: null
+  titre: Scientific call for proposals AFM-Téléthon 2026
+  consulte_le: '2026-10-08'
+- url: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+  document: null
+  titre: Calendar for AFM-Téléthon calls for proposals 2026-2027
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: AFM-Téléthon
+financeurs_noms:
+- AFM-Téléthon
+resume: Projets de recherche d'un an, renouvelables une fois, sur maladies neuromusculaires et génétiques rares.
+region: null
+conditions:
+- Un an, renouvelable une fois pour une deuxième année
+- Salaires de doctorants et de postdoctorants exclus du budget

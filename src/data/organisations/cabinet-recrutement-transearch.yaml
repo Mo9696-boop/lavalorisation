@@ -1,0 +1,28 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-transearch
+nom: "Transearch"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Réseau international de chasse de têtes de dirigeants, avec un bureau à Paris. Son pôle Sciences de la vie recrute des cadres dirigeants pour les groupes pharmaceutiques, les fabricants de dispositifs médicaux et de diagnostic, les biotechs, la chimie fine et la santé animale."
+ville:
+  - Paris
+region: null
+site_web: "https://transearch.com/"
+offres_url: null
+linkedin: "http://www.linkedin.com/company/transearch"
+sources:
+  - url: "https://transearch.com/expertise/life-sciences"
+    titre: "Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://transearch.com/offices/offices?country=19&region=8"
+    titre: "Locations - France"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Pages lues dans le navigateur (site chargé par script). Page Life Sciences : « The TRANSEARCH International Life Sciences Practice covers … pharmaceutical and medical device corporations, to start-ups and fast-growing biotechnology companies » ; domaines listés dont Biotechnology, Fine Chemicals, Medical Devices and Diagnostics, Pharmaceuticals, Veterinary, Hospital Services, Public Health ; deux consultantes de Paris dans l'équipe. Paris : 41 rue Saint-Ferdinand, 75017. Aucune page d'offres (seulement « Submit Your Resumé »), d'où offres_url null. Aucune mention des docteurs."

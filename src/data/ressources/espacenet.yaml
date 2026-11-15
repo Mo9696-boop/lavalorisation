@@ -1,0 +1,83 @@
+# Ressources — lot E du 2026-10-23.
+id: espacenet
+titre: "Espacenet"
+type: outil
+organisme: "Office européen des brevets"
+url: "https://worldwide.espacenet.com/"
+langue: en
+section: ressources
+resume: "Base gratuite de l’Office européen des brevets pour chercher dans les brevets du monde entier, de 1782 à aujourd’hui, avec traduction automatique, statut juridique et recherche par classification. Pour un état de l’art avant dépôt."
+stades:
+  - recherche
+  - detection-protection
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - multi
+question: "Mon invention a-t-elle déjà été brevetée ailleurs ?"
+etapes:
+  - geste: taper
+    titre: Taper titulaire et mots du titre
+    cible: null
+    saisie: pa="CNRS" AND ti="sodium ion"
+    resultat: '« 3 résultats trouvés » : Renault, Accumulateurs Fixes et CENTRE NAT RECH SCIENT.'
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir le brevet du CNRS
+    cible: Layered active materials for sodium ion batteries
+    saisie: null
+    resultat: 'Notice CN122267162A : demandeurs CNRS, Collège de France, Sorbonne Université.'
+    adresse: null
+  - geste: lire
+    titre: Lire la priorité d’origine
+    cible: Priorités
+    saisie: null
+    resultat: Première demande européenne EP19305827A, déposée le 24 juin 2019.
+    adresse: null
+  - geste: lire
+    titre: Lire les pays déjà couverts
+    cible: Publié en tant que
+    saisie: null
+    resultat: 'Six publications : Chine, Europe, États-Unis et demande internationale WO2020260294A1.'
+    adresse: null
+cas_usage:
+  - "Faire un état de l’art avant une déclaration d’invention"
+  - "Savoir si un brevet est délivré et en vigueur"
+  - "Suivre les dépôts d’un concurrent"
+forces:
+  - "Gratuit, mis à jour chaque jour"
+  - "Traduction automatique des documents de brevet"
+  - "Citations des cinq grands offices réunies au même endroit"
+limites:
+  - "Pas prévu pour l’extraction en masse : robots bloqués"
+  - "Interface en anglais par défaut"
+chiffres:
+  - valeur: 150000000
+    unite: null
+    libelle: "documents de brevet du monde entier au minimum"
+    source: "https://www.epo.org/en/searching-for-patents/technical/espacenet"
+    consulte_le: 2026-10-23
+liens:
+  - google-patents
+  - registre-europeen-brevets
+  - data-inpi
+organisation: null
+logo: null
+sources:
+  - url: "https://www.epo.org/en/searching-for-patents/technical/espacenet"
+    document: null
+    titre: "OEB — Espacenet, présentation du service"
+    consulte_le: 2026-10-23
+  - url: "https://worldwide.espacenet.com/patent/search?q=pa%3D%22CNRS%22%20AND%20ti%3D%22sodium%20ion%22"
+    document: null
+    titre: Espacenet — résultats « pa="CNRS" AND ti="sodium ion" »
+    consulte_le: 2026-10-23
+  - url: "https://worldwide.espacenet.com/patent/search/family/067297073/publication/CN122267162A?q=pn%3DCN122267162A"
+    document: null
+    titre: Espacenet — notice CN122267162A
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

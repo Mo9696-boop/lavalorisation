@@ -1,0 +1,54 @@
+# Lot C du 2026-10-23 — société d'études de marché et d'intelligence technologique (semi-conducteurs, technologies émergentes).
+# Vérifié le 2026-10-23 : site officiel ouvert (page de présentation), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-yole-group
+nom: "Yole Group"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "421162785"
+siret: "42116278500057"
+date_creation: "1998-12-01"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "LE QUARTZ 75 COURS EMILE ZOLA 69100 VILLEURBANNE"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Villeurbanne"
+site_web: "https://www.yolegroup.com/"
+page_utile: "https://www.yolegroup.com/about-us/yole-group/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Analyses marché et technologie"
+  - "Rétro-ingénierie et analyse de coûts"
+  - "Analyses sur mesure"
+mission: "Réalise des études de marché et de technologie sur les semi-conducteurs et technologies émergentes, dont le médical : rapports, suivis réguliers et analyses sur mesure pour décider d'un investissement."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.yolegroup.com/about-us/yole-group/
+    titre: "Site officiel — Yole Group, présentation"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/421162785
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Le site se présente comme société d'études de marché et de technologie (semi-conducteurs, technologies émergentes) ; marchés listés dont « Medical » ; offres : analyse marché, tendances technologiques et stratégie, rétro-ingénierie et coûts, analyse de performance, analyses sur mesure. Adresse et SIREN repris du registre (YOLE GROUP, siège à Villeurbanne) ; mentions légales non ouvertes. L'entité YOLE INTELLIGENCE (SIREN 880581756) est fermée au registre. Pas d'offre de recherche de brevets sur la page lue."

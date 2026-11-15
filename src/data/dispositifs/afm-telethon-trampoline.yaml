@@ -1,0 +1,84 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, prochain_appel).
+id: afm-telethon-trampoline
+nom: Trampoline grant AFM-Téléthon
+nom_complet: AFM-Téléthon Trampoline grant
+categorie: subvention
+niveau: national
+operateur: financeur-afm-telethon
+financeurs:
+- financeur-afm-telethon
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- maladies rares
+- maladies neuromusculaires
+montant_min: null
+montant_max: 50000
+taux_financement: null
+duree_mois: 12
+eligibilite: Jeunes équipes ou chercheurs à moins de 10 ans de la thèse, et/ou projets innovants précoces et risqués.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'appel 2027 ouvrira le 14 décembre 2026 et fermera le 19 janvier 2027.
+  prochain_appel: 14 décembre 2026
+echeances:
+- type: ouverture
+  date: '2026-12-14'
+  precision: jour
+  libelle: Appel 2027, nouvelles demandes
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+- type: cloture
+  date: '2027-01-19'
+  precision: jour
+  libelle: Appel 2027, nouvelles demandes (17 h, heure de Paris)
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: Décision annoncée mi-juillet 2027
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+delai_decision:
+  mois: 6
+  libelle: >-
+    Entre la clôture de l'appel 2027 (19 janvier 2027) et la décision annoncée mi-juillet 2027, selon le calendrier de l'AFM-Téléthon.
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.afm-telethon.fr
+page_officielle: >-
+  https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+statut: clos
+sources:
+- url: >-
+    https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+  document: null
+  titre: Les appels d'offres et opportunités de financement — AFM-Téléthon
+  consulte_le: '2026-11-07'
+- url: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/SCIENTIFIC%20CALL%20FOR%20PROPOSALS%20AFM-TELETHON%202026.pdf
+  document: null
+  titre: Scientific call for proposals AFM-Téléthon 2026
+  consulte_le: '2026-10-08'
+- url: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+  document: null
+  titre: Calendar for AFM-Téléthon calls for proposals 2026-2027
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: AFM-Téléthon
+financeurs_noms:
+- AFM-Téléthon
+resume: Jusqu'à 50 000 € sur un an pour jeunes équipes ou projets précoces à risque.
+region: null
+conditions:
+- Moins de 10 ans après la thèse (poste permanent ou non), ou projet innovant précoce et risqué
+- Pas de salaire de doctorant ou de postdoc dans le budget (demande séparée)

@@ -1,0 +1,96 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/detection-innovation).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "detection-innovation"
+metier: "Chargé·e de détection de l’innovation"
+appellations:
+  - "Référent·e valorisation laboratoire"   # source: [CURIE] p. 3, « Autres appellations »
+  - "Chargé·e d’innovation"                 # source: [CURIE] p. 3, « Autres appellations »
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de détection de l’innovation"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B43"
+    intitule: "Chargé-e du partenariat et de la valorisation de la recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+missions:
+  - "Identifier et évaluer le potentiel de valorisation des résultats de recherche dans les laboratoires."   # source: [CURIE] p. 3
+  - "Comprendre le contenu des projets de recherche pour trouver les meilleurs leviers de valorisation."    # source: [CURIE] p. 3
+  - "Orienter les projets détectés vers les dispositifs de financement et d’accompagnement adaptés."        # source: [CURIE] p. 3
+  - "Coordonner les premières évaluations avec les ingénieurs PI et les services juridiques."               # source: [CURIE] p. 3
+  - "Assurer une veille sur les appels à projets, les dispositifs d’accompagnement et les partenaires."     # source: [CURIE] p. 3
+  - "Contribuer à la sensibilisation des personnels de recherche aux enjeux de la valorisation."            # source: [CURIE] p. 3
+competences:
+  - "Connaissance de l’écosystème d’innovation."                                                          # source: [CURIE] p. 3
+  - "Capacité à détecter le potentiel de valorisation d’un projet de recherche."                          # source: [CURIE] p. 3
+  - "Compréhension des dispositifs de valorisation et de transfert (PI, maturation, financement, partenariats)."  # source: [CURIE] p. 3
+  - "Connaissance approfondie des TRL et du processus d’innovation."                                      # source: [CURIE] p. 3
+  - "Capacité à créer, entretenir et travailler en réseau."                                               # source: [CURIE] p. 3
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines souhaités : scientifique, juridique, conduite de projet, management de l’innovation (prérequis de l’emploi-type J2B43)."  # source: [REFERENS] J2B43
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077 (fiche nationale active, Université Paris-Saclay certificatrice)
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche (laboratoires)"   # source: [CURIE] p. 3 (« stratégie de valorisation de l’établissement ») ; [REFERENS] J2B43
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+    titre: "REFERENS III – J2B43 Chargé-e du partenariat et de la valorisation de la recherche"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 Innovation et valorisation de la recherche (IVR)"
+    consulte_le: 2026-10-02
+  - url: "https://www.francecompetences.fr/recherche/rncp/41077"
+    titre: "France compétences – RNCP41077 Master Innovation, entreprise et société"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel du Réseau C.U.R.I.E. Aucun emploi-type
+  REFERENS, aucune fiche ROME, APEC ou ONISEP de ce nom : dans REFERENS III, la détection
+  est une activité de l’emploi-type J2B43 (« Détecter les projets à potentiel de
+  valorisation dans les laboratoires »). Le référentiel C.U.R.I.E. ne donne ni niveau de
+  diplôme ni salaire. Aucune enquête de rémunération publiée pour ce métier.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 3), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de maturation"   # source: [CURIE] p. 3
+    metier: "maturation"
+  - libelle: "Chargé·e de transfert technologique"   # source: [CURIE] p. 3
+    metier: "transfert-de-technologie"
+  - libelle: "Chargé·e de développement des partenariats"   # source: [CURIE] p. 3
+    metier: "developpement-partenariats"
+  - libelle: "Ingénieur·e valorisation"   # source: [CURIE] p. 3
+    metier: null
+  - libelle: "Chargé·e de projets partenariaux industriels"   # source: [CURIE] p. 3
+    metier: "contrats-partenariaux-industriels"

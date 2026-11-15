@@ -1,0 +1,142 @@
+# Newsletter « Academia to Industry: How to Win » : un article par entrée, dans l’ordre des captures d’écran.
+# Pour rendre un article cliquable : remplacer « lien: null » par « lien: https://… ».
+# Tant que lien vaut null, la carte n’est pas un lien.
+id: academia-to-industry
+nom: "Academia to Industry: How to Win"
+langue_nom: en
+accroche: "Tester son CV, refaire son LinkedIn, réussir ses entretiens, élargir son réseau. Surtout en anglais."
+ordre: 2
+articles:
+  - titre: You’re not “Overqualified”!
+    langue: en
+    image: /newsletters/academia-to-industry/01.webp
+    lien: https://www.linkedin.com/pulse/youre-overqualified-mohamad-al-hajj-ph-d--sfooe/
+  - titre: "PhD to Industry: 5 Moves You Can Make This Week"
+    langue: en
+    image: /newsletters/academia-to-industry/02.webp
+    lien: https://www.linkedin.com/pulse/phd-industry-5-moves-you-can-make-week-mohamad-al-hajj-ph-d--zbaye/
+  - titre: How to Find Non-Academic Roles in Industry Aligned with Your Profile
+    langue: en
+    image: /newsletters/academia-to-industry/03.webp
+    lien: https://www.linkedin.com/pulse/how-find-non-academic-roles-industry-aligned-your-al-hajj-ph-d--gnp9e/
+  - titre: This Week in Industry for PhDs
+    langue: en
+    image: /newsletters/academia-to-industry/04.webp
+    lien: https://www.linkedin.com/pulse/week-industry-phds-mohamad-al-hajj-ph-d--ftqve/
+  - titre: “Scientist”, “Consultant”, “Analyst”, What Do They Really Mean?
+    langue: en
+    image: /newsletters/academia-to-industry/05.webp
+    lien: https://www.linkedin.com/pulse/scientist-consultant-analyst-what-do-really-mean-al-hajj-ph-d--whjme/
+  - titre: Upgrade your LinkedIn profile in 30 minutes
+    langue: en
+    image: /newsletters/academia-to-industry/06.webp
+    lien: https://www.linkedin.com/pulse/upgrade-your-linkedin-profile-30-minutes-mohamad-al-hajj-ph-d--qqd6e/
+  - titre: Send one thoughtful message today
+    langue: en
+    image: /newsletters/academia-to-industry/07.webp
+    lien: https://www.linkedin.com/pulse/send-one-thoughtful-message-today-mohamad-al-hajj-ph-d--thdle/
+  - titre: A 5-Question Guide for Informational Interviews with Industry Employees
+    langue: en
+    image: /newsletters/academia-to-industry/08.webp
+    lien: https://www.linkedin.com/pulse/5question-guide-informational-interviews-industry-al-hajj-ph-d--vh7ee/
+  - titre: How Strong Is Your CV? Use This 20-Point Test.
+    langue: en
+    image: /newsletters/academia-to-industry/09.webp
+    lien: https://www.linkedin.com/pulse/how-strong-your-cv-use-20-point-test-mohamad-al-hajj-ph-d--7rnre/
+  - titre: Why did you get a PhD?
+    langue: en
+    image: /newsletters/academia-to-industry/10.webp
+    lien: https://www.linkedin.com/pulse/why-did-you-get-phd-mohamad-al-hajj-ph-d--v3nwe/
+  - titre: When a Master’s is Enough
+    langue: en
+    image: /newsletters/academia-to-industry/11.webp
+    lien: https://www.linkedin.com/pulse/when-masters-enough-mohamad-al-hajj-ph-d--4sphe/
+  - titre: Stop Calling It a Transition
+    langue: en
+    image: /newsletters/academia-to-industry/12.webp
+    lien: https://www.linkedin.com/pulse/stop-calling-transition-mohamad-al-hajj-ph-d--auxce/
+  - titre: Why I Don’t Use STAR, And What I Use Instead
+    langue: en
+    image: /newsletters/academia-to-industry/13.webp
+    lien: https://www.linkedin.com/pulse/why-i-dont-use-star-what-instead-mohamad-al-hajj-ph-d--dgvre/
+  - titre: Do Motivation Letters Still Matter in 2025?
+    langue: en
+    image: /newsletters/academia-to-industry/14.webp
+    lien: https://www.linkedin.com/pulse/do-motivation-letters-still-matter-2025-mohamad-al-hajj-ph-d--xqeje/
+  - titre: "The Art of the Coffee Chat: How to Ask, What to Say, and Why It Matters"
+    langue: en
+    image: /newsletters/academia-to-industry/15.webp
+    lien: https://www.linkedin.com/pulse/art-coffee-chat-how-ask-what-say-why-matters-mohamad-al-hajj-ph-d--2e1ne/
+  - titre: The Academia-to-Industry Transition Playbook
+    langue: en
+    image: /newsletters/academia-to-industry/16.webp
+    lien: https://www.linkedin.com/pulse/academia-to-industry-transition-playbook-mohamad-al-hajj-ph-d--edgke/
+  - titre: How to beat the ATS (Applicant Tracking System)
+    langue: en
+    image: /newsletters/academia-to-industry/17.webp
+    lien: https://www.linkedin.com/pulse/how-beat-ats-applicant-tracking-system-mohamad-al-hajj-ph-d--juiae/
+  - titre: What I Wish I Knew Before Starting My PhD
+    langue: en
+    image: /newsletters/academia-to-industry/18.webp
+    lien: https://www.linkedin.com/pulse/what-i-wish-knew-before-starting-my-phd-mohamad-al-hajj-ph-d--t752e/
+  - titre: "The Most Misunderstood Interview Question: “Why Do You Want This Job?”"
+    langue: en
+    image: /newsletters/academia-to-industry/19.webp
+    lien: https://www.linkedin.com/pulse/most-misunderstood-interview-question-why-do-you-want-al-hajj-ph-d--orvye/
+  - titre: The Interview Is the MRI Scan of a Company’s Culture
+    langue: en
+    image: /newsletters/academia-to-industry/20.webp
+    lien: https://www.linkedin.com/pulse/interview-mri-scan-companys-culture-mohamad-al-hajj-ph-d--td9ue/
+  - titre: Academic Skills That Become Superpowers in Industry
+    langue: en
+    image: /newsletters/academia-to-industry/21.webp
+    lien: https://www.linkedin.com/pulse/academic-skills-become-superpowers-industry-mohamad-al-hajj-ph-d--jtbze/
+  - titre: Why 50 Applications a Day Is the Slowest Road to Your Next Job
+    langue: en
+    image: /newsletters/academia-to-industry/22.webp
+    lien: https://www.linkedin.com/pulse/why-50-applications-day-slowest-road-your-next-job-al-hajj-ph-d--qg8yf/
+  - titre: Stop over-explaining in interviews
+    langue: en
+    image: /newsletters/academia-to-industry/23.webp
+    lien: https://www.linkedin.com/pulse/stop-over-explaining-interviews-mohamad-al-hajj-ph-d--zkqwf/
+  - titre: Why looking perfect could make you unhirable
+    langue: en
+    image: /newsletters/academia-to-industry/24.webp
+    lien: https://www.linkedin.com/pulse/why-looking-perfect-could-make-you-unhirable-mohamad-al-hajj-ph-d--lapzf/
+  - titre: How to turn niche research into commercial value
+    langue: en
+    image: /newsletters/academia-to-industry/25.webp
+    lien: https://www.linkedin.com/pulse/how-turn-niche-research-commercial-value-mohamad-al-hajj-ph-d--0zo2e/
+  - titre: "The Crisis of Competence: How to survive the AI-Era PhD"
+    langue: en
+    image: /newsletters/academia-to-industry/26.webp
+    lien: https://www.linkedin.com/pulse/crisis-competence-how-survive-ai-era-phd-mohamad-al-hajj-ph-d--hkdqf/
+  - titre: Here’s your free $300 LinkedIn profile upgrade (the one professionals charge for)
+    langue: en
+    image: /newsletters/academia-to-industry/27.webp
+    lien: https://www.linkedin.com/pulse/heres-your-free-300-linkedin-profile-upgrade-one-al-hajj-ph-d--u7i2f/
+  - titre: Everyone Tells You to Network. Nobody Tells You How. Here’s How.
+    langue: en
+    image: /newsletters/academia-to-industry/28.webp
+    lien: https://www.linkedin.com/pulse/everyone-tells-you-network-nobody-how-heres-mohamad-al-hajj-ph-d--b8z4f/
+  - titre: You are getting rejected because of your social media accounts
+    langue: en
+    image: /newsletters/academia-to-industry/29.webp
+    lien: https://www.linkedin.com/pulse/you-getting-rejected-because-your-social-media-mohamad-al-hajj-ph-d--byxmf/
+  - titre: "Invisible : Comment l’IA vous fait embaucher sans trahir votre humanité"
+    image: /newsletters/academia-to-industry/30.webp
+    lien: https://www.linkedin.com/pulse/invisible-comment-lia-vous-fait-embaucher-sans-trahir-al-hajj-ph-d--qvajf/
+  - titre: You don’t have enough industry experience
+    langue: en
+    image: /newsletters/academia-to-industry/31.webp
+    lien: https://www.linkedin.com/pulse/you-dont-have-enough-industry-experience-mohamad-al-hajj-ph-d--a0gtf/
+  - titre: The People AI Will Hit Hardest Have Graduate Degrees
+    langue: en
+    image: /newsletters/academia-to-industry/32.webp
+    lien: https://www.linkedin.com/pulse/people-ai-hit-hardest-have-graduate-degrees-mohamad-al-hajj-ph-d--bh9df/
+  - titre: Le monde académique les a formés pour un monde qui n’existe plus
+    image: /newsletters/academia-to-industry/33.webp
+    lien: https://www.linkedin.com/pulse/le-monde-acad%C3%A9mique-les-form%C3%A9s-pour-un-qui-nexiste-al-hajj-ph-d--tg8lf/
+  - titre: J’utilise Chagipiti (et je crois que je le fais mal)
+    image: /newsletters/academia-to-industry/34.webp
+    lien: https://www.linkedin.com/pulse/jutilise-chagipiti-et-je-crois-que-le-fais-mal-mohamad-al-hajj-ph-d--tvx7c/

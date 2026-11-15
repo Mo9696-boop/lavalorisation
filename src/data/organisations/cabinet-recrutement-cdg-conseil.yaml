@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-cdg-conseil
+nom: "CDG Conseil"
+nom_complet: "CDG CONSEIL"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+mission: "Cabinet de recrutement et d'évaluation spécialisé dans l'industrie de la santé, créé en 2006. Il recrute par chasse de têtes pour des PME et des groupes de la pharmacie, des biotech, du matériel médical et des services de santé."
+ville:
+  - "Paris"
+  - "Lyon"
+region: "Île-de-France"
+site_web: "https://www.cdgconseil.com/"
+offres_url: "https://inrecruitingfr.intervieweb.it/cdgconseil/fr/career"
+linkedin: "https://fr.linkedin.com/company/cdg-conseil"
+sources:
+  - url: "https://www.cdgconseil.com/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://inrecruitingfr.intervieweb.it/cdgconseil/fr/career"
+    titre: "Offres d'emploi (page carrière officielle liée depuis le site)"
+    consulte_le: 2026-10-18
+  - url: "https://www.cdgconseil.com/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: complet
+notes: "Mentions légales : deux sociétés, CDG CONSEIL PARIS (EURL, 4 bd Pasteur 75015 Paris) et CDG CONSEIL LYON (SARL, 6 rue Émile Zola 69002 Lyon) ; bureau aussi à Bruxelles. Région = Île-de-France (Paris, premier listé). Page offres : 13 offres en France, sans dates. Une partie des offres vise le médico-social (EHPAD), pas seulement l'industrie."

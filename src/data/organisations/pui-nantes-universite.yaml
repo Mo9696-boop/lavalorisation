@@ -1,0 +1,71 @@
+# Pôle universitaire d'innovation. Données établies à partir du document
+# « Les 29 Pôles Universitaires d'Innovation (PUI) — base de référence pour
+# La Valorisation », recoupé avec l'annonce du MESR et l'annexe officielle des
+# lauréats France 2030 de juillet 2023.
+#
+# Règle zéro : aucune valeur n'est déduite. Ni SIREN ni SIRET : un PUI est un
+# consortium, pas une société (voir `chef_de_file`).
+id: pui-nantes-universite
+nom: "PUI Nantes Université"
+# Le document ne donne qu'un nom : c'est donc celui-la, et pas un « non verifie »
+# qui laisserait croire qu'une denomination plus longue attend d'etre trouvee.
+nom_complet: "PUI Nantes Université"
+sigle: null
+type: pui
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: "2023"
+remplace_par: null
+region: "Pays de la Loire"
+departement: null
+adresse: null
+chef_de_file: "Nantes Université"
+ville:
+  - "Nantes"
+site_web: "https://entreprises.univ-nantes.fr/pole-universitaire-innovation"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Loire-Atlantique"
+  - "Vendée"
+mission: "Forme des référents valorisation dans les laboratoires, noue des partenariats industriels et soutient la création de start-up deeptech en Loire-Atlantique et Vendée ; 18 établissements autour de Nantes Université."
+ecosysteme: "18 établissements, dont Nantes Université (chef de file) ; labellisé le 10 juillet 2023."
+voies_valorisation: []
+# Un PUI coordonne la détection, la maturation et la création d'entreprise sur
+# son territoire : ce sont les trois stades décrits par l'appel France 2030.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: "Lauréat France 2030"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Financement maximum alloué (France 2030)"
+    valeur: 6.2
+    annee: 2023
+    unite: "M€"
+    source: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+direction: []
+sources:
+  - url: "https://web.archive.org/web/20260907171117/https://www.enseignementsup-recherche.gouv.fr/fr/poles-universitaires-d-innovation-24-projets-laureats-et-5-projets-complementaires-finances-pour-une-91733"
+    titre: "Pôles universitaires d'innovation : 24 projets lauréats et 5 projets complémentaires financés pour une phase d'amorçage — MESR, 10 juillet 2023 (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+    titre: "Annexe officielle : lauréats PUI, chefs de file et financements maximums alloués, juillet 2023"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/pole-universitaire-innovation"
+    titre: "Pôle universitaire d’innovation Nantes Université"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Un PUI est un consortium territorial : il ne crée pas de structure juridique nouvelle et n'a donc ni SIREN ni SIRET propre. C'est son établissement chef de file qui répond pour lui."
+note_publique: "Un PUI est un consortium territorial sans structure juridique propre : il n’a ni SIREN ni SIRET, et son établissement chef de file répond pour lui."

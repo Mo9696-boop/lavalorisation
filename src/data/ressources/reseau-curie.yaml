@@ -1,0 +1,80 @@
+# Ressources gratuites — lot du 2026-10-08, refait le 2026-10-09.
+# Le « guide pratique » du Réseau n’est en ligne que sous forme de sommaire, et
+# la page « qui fait quoi ? » affiche « À venir » : la fiche porte donc sur le
+# référentiel des métiers, consultable en entier. Les « fiches PBR » citées par
+# l’article du propriétaire n’apparaissent pas sur le site.
+id: reseau-curie
+titre: "Réseau C.U.R.I.E. — les métiers de la valorisation"
+type: guide
+organisme: "Réseau C.U.R.I.E. (association)"
+url: "https://www.curie.asso.fr/reseau-curie/valorisation/les-metiers-de-la-valorisation"
+langue: fr
+section: ressources
+resume: "L’association des professionnels de la valorisation publie un référentiel de ses métiers, construit avec la profession : une fiche par métier, avec missions et compétences. Idéal pour s’orienter après une thèse ou rédiger une fiche de poste."
+stades: []
+famille: formation
+publics:
+  - "Doctorant"
+  - "Chargé de valorisation"
+  - "Chercheur"
+acces: libre
+langues:
+  - fr
+question: "Quels métiers existent dans la valorisation de la recherche ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir le menu du Réseau"
+    cible: "Réseau C.U.R.I.E."
+    saisie: null
+    resultat: "Menu : Qu’est-ce que la valorisation ?, Les métiers de la valorisation…"
+  - geste: cliquer
+    titre: "Ouvrir la page des métiers"
+    cible: "Les métiers de la valorisation"
+    saisie: null
+    resultat: "Six familles, de la détection à l’accompagnement à l’entrepreneuriat."
+  - geste: exporter
+    titre: "Lire le référentiel complet"
+    cible: "Découvrir le référentiel métier"
+    saisie: null
+    resultat: "Un PDF : une fiche par métier, avec missions et compétences."
+  - geste: cliquer
+    titre: "Passer aux offres d’emploi"
+    cible: "Offres d'emploi"
+    saisie: null
+    resultat: "Ouverture de Valodeck, la plateforme d’offres du Réseau."
+cas_usage:
+  - "Choisir un métier de la valorisation après la thèse"
+  - "Rédiger une fiche de poste"
+  - "Préparer un entretien en structure de valorisation"
+forces:
+  - "Référentiel construit avec les professionnels"
+  - "Missions et compétences détaillées par métier"
+  - "Réseau de plus de 30 ans, 210 membres"
+limites:
+  - "Espace membre réservé aux adhérents"
+chiffres:
+  - valeur: 210
+    unite: null
+    libelle: "membres du Réseau"
+    source: "https://www.curie.asso.fr/reseau-curie/qui-sommes-nous/nos-actions"
+    consulte_le: 2026-10-09
+liens:
+  - valodeck
+  - reseau-satt
+  - euraxess
+organisation: organisme-reseau-curie
+logo: ressource-reseau-curie.svg
+sources:
+  - url: "https://www.curie.asso.fr/reseau-curie/valorisation/les-metiers-de-la-valorisation"
+    document: null
+    titre: "Réseau C.U.R.I.E. — Les métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-09
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    document: null
+    titre: "Réseau C.U.R.I.E. — Référentiel des métiers de la valorisation de la recherche publique (PDF)"
+    consulte_le: 2026-10-09
+  - url: "https://www.curie.asso.fr/reseau-curie/qui-sommes-nous/nos-actions"
+    document: null
+    titre: "Réseau C.U.R.I.E. — Nos actions (plus de 30 ans, 210 membres)"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

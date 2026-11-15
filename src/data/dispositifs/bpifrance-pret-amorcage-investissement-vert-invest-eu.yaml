@@ -1,0 +1,52 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-amorcage-investissement-vert-invest-eu
+nom: Prêt d'amorçage investissement vert Invest EU
+nom_complet: Prêt amorçage investissement vert Invest EU (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- Fonds européen d'investissement (garantie InvestEU)
+resume: Prêt sans garantie de 100 000 € à 1 M€ qui accompagne une levée de fonds d'amorçage.
+region: null
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: 100000
+montant_max: 1000000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  PME innovante de moins de 8 ans ayant levé au moins 200 000 € auprès d'investisseurs avisés ; prêt limité à la moitié de
+  la levée.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-investissement-vert-invest-eu
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-investissement-vert-invest-eu
+  document: null
+  titre: Prêt amorçage investissement vert Invest EU — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+conditions:
+- PME innovante de moins de 8 ans
+- Levée de fonds d'amorçage d'au moins 200 000 €
+- Investisseurs professionnels avisés au tour de table
+- Prêt limité à la moitié de la levée de fonds

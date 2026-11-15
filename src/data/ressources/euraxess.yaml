@@ -1,0 +1,73 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: euraxess
+titre: "EURAXESS"
+type: outil
+organisme: "Commission européenne"
+url: "https://euraxess.ec.europa.eu/"
+langue: en
+section: ressources
+resume: "Le portail européen des carrières de recherche : offres d’emploi, financements et accueils de chercheurs dans 43 pays européens, plus un réseau de centres de services gratuits pour la mobilité."
+stades:
+  - recherche
+famille: reseaux-communautes
+publics:
+  - "Doctorant"
+  - "Chercheur"
+acces: libre
+langues:
+  - en
+question: "Où trouver un poste ou une bourse de recherche en Europe ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir les offres d’emploi"
+    cible: "Search for Jobs"
+    saisie: null
+    resultat: "Offres d’emploi de recherche, avec filtres à gauche."
+  - geste: filtrer
+    titre: "Choisir le pays, puis appliquer"
+    cible: "Country"
+    saisie: "France"
+    resultat: "Après « Apply filters » : seules les offres situées en France."
+  - geste: lire
+    titre: "Lire une offre"
+    cible: "Application Deadline:"
+    saisie: null
+    resultat: "Domaine, profil de chercheur (ex. R2), financement, date limite."
+  - geste: alerter
+    titre: "Enregistrer la recherche"
+    cible: "Save Search"
+    saisie: null
+    resultat: "Fonction réservée aux utilisateurs inscrits : « Log in » proposé."
+cas_usage:
+  - "Chercher un post-doctorat à l’étranger"
+  - "Repérer des bourses de mobilité"
+  - "Publier une offre pour son laboratoire"
+forces:
+  - "Base européenne d’offres de recherche"
+  - "Centres de services gratuits dans 43 pays"
+  - "Recherches enregistrées avec un compte gratuit"
+limites:
+  - "Interface en anglais"
+  - "Mot-clé peu discriminant le jour du test"
+  - "Fonctions de suivi réservées aux inscrits"
+chiffres:
+  - valeur: 43
+    unite: null
+    libelle: "pays européens couverts par le réseau"
+    source: "https://euraxess.ec.europa.eu/"
+    consulte_le: 2026-10-09
+liens:
+  - valodeck
+  - horizon-europe-pcn
+organisation: financeur-commission-europeenne
+logo: ressource-euraxess.svg
+sources:
+  - url: "https://euraxess.ec.europa.eu/"
+    document: null
+    titre: "EURAXESS — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_country%3A793&f%5B1%5D=offer_type%3Ajob_offer"
+    document: null
+    titre: "EURAXESS — offres d’emploi, pays France"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

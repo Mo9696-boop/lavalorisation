@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><style>
+    #light-icon {
+      display: inline;
+    }
+    #dark-icon {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #light-icon {
+        display: none;
+      }
+      #dark-icon {
+        display: inline;
+      }
+    }
+  </style><g id="light-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(18.51851851851852,0,0,18.51851851851852,0,0)"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="54" height="54"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_16208_1962)">
+<path d="M3.61841 3.25V51.2942L20.1339 27.277L3.61841 3.25Z" fill="#00B852"></path>
+<path d="M3.6189 51.2941H16.0665V33.1788L3.6189 51.2941ZM3.6189 3.25L16.0665 21.3653V3.25H3.6189ZM36.6401 3.25L20.1344 27.277L36.6401 51.3039H50.4534L33.9477 27.277L50.4534 3.25H36.6401Z" fill="#50575C"></path>
+</g>
+<defs>
+<clipPath id="clip0_16208_1962">
+<rect width="46" height="46" fill="white" transform="translate(4 4)"></rect>
+</clipPath>
+</defs>
+</svg></svg></g></g></svg></g><g id="dark-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g clip-path="url(#SvgjsClipPath1091)"><rect width="1000" height="1000" fill="#ffffff"></rect><g transform="matrix(12.962962962962964,0,0,12.962962962962964,150,150)"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="54" height="54"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_16208_1962)">
+<path d="M3.61841 3.25V51.2942L20.1339 27.277L3.61841 3.25Z" fill="#00B852"></path>
+<path d="M3.6189 51.2941H16.0665V33.1788L3.6189 51.2941ZM3.6189 3.25L16.0665 21.3653V3.25H3.6189ZM36.6401 3.25L20.1344 27.277L36.6401 51.3039H50.4534L33.9477 27.277L50.4534 3.25H36.6401Z" fill="#50575C"></path>
+</g>
+<defs>
+<clipPath id="clip0_16208_1962">
+<rect width="46" height="46" fill="white" transform="translate(4 4)"></rect>
+</clipPath>
+<clipPath id="SvgjsClipPath1091"><rect width="1000" height="1000" x="0" y="0" rx="200" ry="200"></rect></clipPath></defs>
+</svg></svg></g></g></svg></g></svg>

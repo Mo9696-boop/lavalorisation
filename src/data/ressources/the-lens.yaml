@@ -1,0 +1,57 @@
+# Ressources — lot E du 2026-10-23.
+id: the-lens
+titre: "The Lens"
+type: outil
+organisme: "The Lens Limited (organisme à but non lucratif, Australie)"
+url: "https://www.lens.org/"
+langue: en
+section: ressources
+resume: "Plateforme qui réunit brevets de plus de 100 pays et publications scientifiques, et montre quels articles sont cités par quels brevets. Utile pour mesurer l’influence d’une recherche sur l’innovation."
+stades:
+  - recherche
+  - detection-protection
+  - maturation
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: freemium
+langues:
+  - en
+question: "Quels brevets citent les travaux de mon laboratoire ?"
+etapes: []
+sans_etapes: blocage
+cas_usage:
+  - "Repérer les brevets qui citent un article"
+  - "Croiser brevets et publications sur un sujet"
+  - "Chercher une séquence biologique dans les brevets"
+forces:
+  - "Brevets et publications liés dans une même recherche"
+  - "PatSeq : séquences biologiques divulguées dans les brevets"
+  - "Profils d’auteurs et d’inventeurs reliés à ORCID"
+limites:
+  - "API, données en masse et usage commercial sur abonnement"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 200000000
+    unite: null
+    libelle: "publications scientifiques au minimum"
+    source: "https://www.lens.org/"
+    consulte_le: 2026-10-23
+liens:
+  - google-patents
+  - hal
+  - scanr
+organisation: null
+logo: null
+sources:
+  - url: "https://www.lens.org/"
+    document: null
+    titre: "The Lens — accueil"
+    consulte_le: 2026-10-23
+  - url: "https://about.lens.org/"
+    document: null
+    titre: "The Lens — à propos (organisme, couverture, usage commercial)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

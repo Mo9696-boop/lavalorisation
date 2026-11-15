@@ -1,0 +1,64 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-nancy
+nom: "CHRU Nancy"
+nom_complet: "Centre hospitalier régional universitaire de Nancy"
+sigle: "CHRU"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "200042166"
+siret: "20004216600013"
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: "54"
+adresse: "29 AVENUE MARECHAL DE LATTRE DE TASSIGNY 54000 NANCY"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Nancy"
+site_web: "https://www.chru-nancy.fr/"
+page_utile: "https://www.chru-nancy.fr/recherche-et-innovation/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chru-nancy/"
+    titre: "CHRU Nancy — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chru-nancy.fr/"
+    titre: "Site officiel — CHRU Nancy"
+    consulte_le: 2026-09-28
+  - url: "https://www.chru-nancy.fr/recherche-et-innovation/"
+    titre: "Recherche et innovation — CHRU de Nancy"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/200042166"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chru-nancy.fr/mentions-legales/"
+    titre: "Mentions légales — CHRU de Nancy"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Libellé au registre : « CENTRE HOSPITALIER REGIONAL UNIVERSITAIRE DE NANCY »."

@@ -1,0 +1,74 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: annuaire-entreprises
+titre: "L’Annuaire des Entreprises"
+type: outil
+organisme: "Direction interministérielle du numérique (DINUM)"
+url: "https://annuaire-entreprises.data.gouv.fr/"
+langue: fr
+section: ressources
+resume: "Le service public qui affiche les informations légales officielles d’une entreprise ou d’une association : SIREN, activité, dirigeants, établissements. Utile pour vérifier un partenaire industriel avant de signer."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+  - "Chercheur"
+acces: libre
+langues:
+  - fr
+question: "Qui est vraiment l’entreprise avec qui je vais signer ?"
+etapes:
+  - geste: taper
+    titre: "Chercher une entreprise"
+    cible: "Nom, adresse, n° SIRET/SIREN..."
+    saisie: "treefrog therapeutics"
+    resultat: "Résultats : nom, activité, dirigeants, adresses, établissements en activité."
+  - geste: cliquer
+    titre: "Ouvrir la fiche"
+    cible: "TREEFROG THERAPEUTICS"
+    saisie: null
+    resultat: "Création, forme juridique, catégorie d’entreprise, siège, SIREN."
+  - geste: lire
+    titre: "Parcourir les rubriques"
+    cible: "Fiche résumé"
+    saisie: null
+    resultat: "Onglets : Dirigeants, Documents, Données financières, Annonces et observations…"
+cas_usage:
+  - "Vérifier un licencié avant un contrat"
+  - "Retrouver le SIREN d’une start-up issue d’un labo"
+  - "Lister les entreprises d’un secteur dans un département"
+forces:
+  - "Données officielles, gratuites, sans compte"
+  - "Recherche par nom, adresse, SIREN ou dirigeant"
+  - "Documents, actes et annonces liés à la société"
+limites:
+  - "Pas d’information sur la technologie ou les brevets"
+  - "Homonymes fréquents : vérifier le SIREN"
+chiffres: []
+liens:
+  - data-inpi
+  - scanr
+  - bpifrance-creation
+organisation: null
+logo: null
+sources:
+  - url: "https://annuaire-entreprises.data.gouv.fr/"
+    document: null
+    titre: "L’Annuaire des Entreprises — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://annuaire-entreprises.data.gouv.fr/rechercher?terme=treefrog+therapeutics"
+    document: null
+    titre: "L’Annuaire des Entreprises — résultats « treefrog therapeutics »"
+    consulte_le: 2026-10-09
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/treefrog-therapeutics-844370320"
+    document: null
+    titre: "L’Annuaire des Entreprises — fiche TREEFROG THERAPEUTICS"
+    consulte_le: 2026-10-09
+  - url: "https://annuaire-entreprises.data.gouv.fr/a-propos"
+    document: null
+    titre: "L’Annuaire des Entreprises — À propos (opéré par la DINUM)"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

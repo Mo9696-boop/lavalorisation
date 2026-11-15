@@ -1,0 +1,899 @@
+---
+/**
+ * « Conseil » — l'annuaire des cabinets, rangé par familles repliables.
+ *
+ * Le propriétaire du site a transmis UNE cartographie de cabinets, chacun
+ * portant un « domaine ». Ces domaines sont la seule matière du regroupement :
+ * la table `FAMILLES` (src/lib/familles-conseil.ts) dit à quelle famille
+ * chaque domaine appartient, et rien d'autre n'entre ici en ligne de compte.
+ *
+ * Tout affichage descend des fiches (`src/data/organisations/cabinet-conseil-*`) :
+ * les noms, les adresses, les effectifs des familles. Le gabarit ne connaît
+ * aucun cabinet en particulier — en ajouter un, ou en retirer un, ne demande
+ * aucune retouche du balisage, du style ou du script.
+ *
+ * Deux règles tenues :
+ *  - `statut_donnees` n'est JAMAIS affiché, et aucun badge « vérifié » n'existe :
+ *    ces fiches viennent d'une cartographie transmise, pas d'un registre.
+ *  - une famille repliée ne coûte qu'une ligne. C'est tout l'objet du dispositif :
+ *    quatre-vingt-dix-huit maisons tiennent sous un écran tant qu'on n'en a pas
+ *    ouvert une.
+ */
+import { organisationsActives } from '../lib/organisations';
+import { FAMILLES, familleDuDomaine } from '../lib/familles-conseil';
+
+/* Tri insensible aux accents ET à la casse : « ÉLYAS » et « Elyas » doivent se
+   suivre, et « agap2 » ne doit pas être rejeté après « ZS ». */
+const sansAccent = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase();
+
+/**
+ * L'adresse affichée sous le nom : l'hôte seul, sans `www.` ni chemin.
+ *
+ * Montrer l'URL entière ferait déborder la colonne sur les cabinets rangés
+ * dans une rubrique profonde (`…/fr/fr/Industries/life-sciences-health-care/
+ * about.html`). L'hôte suffit à reconnaître la maison avant de cliquer, et
+ * c'est lui qui porte l'information de confiance.
+ */
+function hoteDe(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    /* Le schéma Zod impose déjà une URL valide ; ce repli n'existe que pour ne
+       jamais faire tomber le build sur une adresse exotique. */
+    return url;
+  }
+}
+
+/* Même périmètre que le menu et le pied de page (organisationsActives) : un
+   cabinet absorbé ou fermé ne compte plus nulle part. */
+const cabinets = (await organisationsActives())
+  .filter((o) => o.data.type === 'cabinet-conseil')
+  .map((o) => ({
+    id: o.data.id,
+    nom: o.data.nom ?? o.data.nom_complet ?? o.data.id,
+    site: o.data.site_web,
+    /* Le domaine tel qu'il figure dans la cartographie : c'est la clé du
+       regroupement, jamais une reformulation. */
+    domaine: o.data.domaines[0] ?? null,
+    activites: o.data.perimetre,
+    ville: o.data.ville[0] ?? null,
+  }))
+  .sort((a, b) => sansAccent(a.nom).localeCompare(sansAccent(b.nom), 'fr'));
+
+/*
+ * Répartition. Un domaine inconnu FAIT TOMBER LE BUILD au lieu de disparaître
+ * en silence : une fiche muette dans l'annuaire serait invisible aussi bien
+ * pour le lecteur que pour celui qui l'a écrite.
+ */
+const membresParFamille = new Map<string, typeof cabinets>();
+for (const f of FAMILLES) membresParFamille.set(f.cle, []);
+for (const c of cabinets) {
+  if (!c.domaine) {
+    throw new Error(`Cabinet sans domaine : ${c.id}. Renseignez « domaines » dans la fiche.`);
+  }
+  const famille = familleDuDomaine(c.domaine);
+  if (!famille) {
+    throw new Error(
+      `Domaine « ${c.domaine} » (fiche ${c.id}) rattaché à aucune famille. ` +
+        `Ajoutez-le dans src/lib/familles-conseil.ts.`,
+    );
+  }
+  membresParFamille.get(famille.cle)!.push(c);
+}
+
+/* Une famille sans membre ne s'affiche pas : une rubrique vide promet un
+   contenu que les fiches ne portent pas. */
+const groupes = FAMILLES.map((f) => ({ ...f, membres: membresParFamille.get(f.cle)! })).filter(
+  (g) => g.membres.length > 0,
+);
+
+const total = cabinets.length;
+
+---
+
+<section class="conseil trame" id="conseil" data-section-nav="conseil" aria-labelledby="conseil-titre">
+  <div class="enveloppe">
+    <h2 id="conseil-titre" class="conseil__titre">
+      <span class="conseil__mot"
+        >Conseil<!--
+          Le seul trait qui se dessine dans la section (primitive `data-trace`).
+          Sans `vector-effect="non-scaling-stroke"`, qui l'arrêtait après
+          « Con » ; boîte 280 × 12, proche des proportions du mot, tracé de
+          x 3 à x 277 : le mot entier est souligné.
+        --><svg
+          class="conseil__trait"
+          viewBox="0 0 280 12"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            pathLength="1"
+            data-trace
+            d="M3 8.2c46.7-3.6 93.3 2.4 143.5-1.2 43.9-3.3 87.8 3.1 130.5-0.6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+    </h2>
+
+    <p class="conseil__chapo chapo-section">
+      Les cabinets et sociétés de conseil qui interviennent dans la valorisation de la recherche,
+      regroupés par grande famille d'activité.
+    </p>
+
+    <!--
+      La figure : le total, et à côté UN carré par cabinet, rangés par famille.
+      Tout est écrit au build depuis les fiches — ni le nombre de carrés ni les
+      comptes ne sont recopiés. Pendant une recherche, les carrés des cabinets
+      écartés se vident (ils restent en contour) et le grand chiffre prend le
+      nombre trouvé : on voit la liste se resserrer. Le bloc de carrés est
+      `aria-hidden` : les mêmes comptes sont lus sur les en-têtes de famille,
+      et le résultat est annoncé par la ligne `aria-live` plus bas.
+    -->
+    <div class="conseil__figure">
+      <p class="conseil__compte">
+        <span class="conseil__compte-chiffre" data-total>{total}</span>
+        <span class="conseil__compte-libelle" data-total-libelle>cabinets recensés</span>
+      </p>
+      <div class="conseil__unites" aria-hidden="true">
+        {
+          groupes.map((g) => (
+            <div class="conseil__unite" data-famille={g.cle}>
+              <span class="conseil__unite-nom">{g.nom}</span>
+              <span class="conseil__unite-ligne">
+                <span class="conseil__carres">
+                  {g.membres.map(() => (
+                    <span class="conseil__carre" />
+                  ))}
+                </span>
+                <span class="conseil__unite-compte"
+                  ><span data-k>{g.membres.length}</span><span class="conseil__unite-sur" data-sur
+                  /></span
+                >
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!--
+      La recherche n'existe que si le script tourne : sans lui, taper dans le
+      champ ne filtrerait rien et le champ serait un piège. `hidden` est retiré
+      par le script.
+    -->
+    <div class="conseil__outils" hidden>
+      <div class="conseil__chercher">
+        <label class="conseil__label" for="conseil-recherche">
+          Rechercher un cabinet dans toutes les familles
+        </label>
+        <input
+          type="search"
+          id="conseil-recherche"
+          class="conseil__saisie"
+          placeholder="Rechercher un cabinet, un métier…"
+          autocomplete="off"
+        />
+      </div>
+      {/* `aria-live` : le compte est annoncé quand il change, sans voler le focus.
+          Masquée à l'œil : le grand chiffre de la figure dit déjà la même chose. */}
+      <p class="conseil__resultat" aria-live="polite" hidden></p>
+    </div>
+
+    <!--
+      Chaque famille est enveloppée d'un pli extérieur : une famille qui tombe
+      à zéro pendant une recherche se replie (primitive `.depli`) au lieu de
+      disparaître d'un coup.
+    -->
+    <div class="conseil__familles">
+      {
+        groupes.map((g) => (
+          <div class="depli conseil__pli" data-ouvert="true" data-famille={g.cle}>
+            <div class="depli__corps">
+              <div class="conseil__famille" data-ouvert="false">
+                <h3 class="conseil__famille-tete">
+                  <button
+                    type="button"
+                    class="conseil__famille-bouton"
+                    aria-expanded="false"
+                    aria-controls={`conseil-volet-${g.cle}`}
+                  >
+                    <span class="conseil__famille-barre" aria-hidden="true" />
+                    <span class="conseil__famille-texte">
+                      <span class="conseil__famille-nom">{g.nom}</span>
+                      <span class="conseil__famille-chapo">{g.chapo}</span>
+                    </span>
+                    <span class="conseil__famille-compte">
+                      <span class="conseil__famille-chiffre" data-compte>
+                        {g.membres.length}
+                      </span>
+                      <span class="conseil__famille-unite"> cabinets</span>
+                    </span>
+                    <svg
+                      class="conseil__chevron"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M3.4 6.1c2.1 1.9 4 3.7 5.6 5.3 1.8-1.8 3.7-3.6 5.6-5.3"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </h3>
+
+                <div class="depli conseil__volet" id={`conseil-volet-${g.cle}`}>
+                  <div class="depli__corps">
+                    <ul class="conseil__liste">
+                      {g.membres.map((c) => (
+                        <li
+                          class="conseil__cabinet"
+                          data-recherche={sansAccent(
+                            [c.nom, c.domaine ?? '', ...c.activites].join(' '),
+                          )}
+                        >
+                          {/*
+                            Le nom mène à la FICHE du cabinet (ville, activités,
+                            sources) ; le site officiel reste un lien à part, plus
+                            discret, pour qui veut sortir du site.
+                          */}
+                          <a class="conseil__lien" href={`/organisation/${c.id}`}>
+                            <span class="conseil__nom">{c.nom}</span>
+                            {(c.ville || c.activites.length > 0) && (
+                              <span class="conseil__infos">
+                                {[c.ville, ...c.activites.slice(0, 2)].filter(Boolean).join(' · ')}
+                              </span>
+                            )}
+                          </a>
+                          {c.site && (
+                            <a class="conseil__site" href={c.site} rel="noopener">
+                              {hoteDe(c.site)}
+                              <span class="conseil__sortie" aria-hidden="true"> ↗</span>
+                              <span class="sr-only"> (site officiel de {c.nom})</span>
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="conseil__vide" hidden>
+      Aucun cabinet ne correspond — essayez un autre mot.
+    </p>
+  </div>
+</section>
+
+<style>
+  /*
+   * Mouvement (DESIGN.md, « Mouvement ») : rien n'est caché ni retardé. Le
+   * seul geste d'arrivée est le trait sous le titre. Ensuite, ne bouge que ce
+   * que la recherche change : des carrés qui se vident (--d-court), des
+   * familles qui se replient (--d-long).
+   */
+  .conseil {
+    position: relative;
+    padding-block: var(--e-16);
+    background: var(--fond);
+  }
+
+  /* ---------------- En-tête ---------------- */
+  .conseil__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+  }
+  /* `position: relative` SANS `z-index` : de quoi ancrer le trait en absolu,
+     sans créer de contexte d'empilement (voir la note du héros). */
+  .conseil__mot {
+    position: relative;
+    display: inline-block;
+  }
+  .conseil__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    color: var(--lv-bleu);
+  }
+
+  /* ---------------- La figure ---------------- */
+  .conseil__figure {
+    display: grid;
+    gap: var(--e-5);
+    margin-top: var(--e-8);
+  }
+  /*
+   * Le compte est une DONNEE, pas une phrase : isolé, le chiffre se lit d'un
+   * coup d'œil. `tabular-nums` et une largeur minimale : il change pendant la
+   * recherche, et ne doit pas faire sauter les carrés voisins.
+   */
+  .conseil__compte {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0;
+  }
+  .conseil__compte-chiffre {
+    min-width: 2ch;
+    font-family: var(--f-donnee);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--texte);
+    font-variant-numeric: tabular-nums;
+  }
+  .conseil__compte-libelle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-2);
+  }
+
+  /* Un carré par cabinet, groupés par famille avec leur nom et leur compte. */
+  .conseil__unites {
+    --carre: 9px;
+    --carre-ecart: 3px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
+    gap: var(--e-3) var(--e-6);
+    min-width: 0;
+  }
+  .conseil__unite {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .conseil__unite-nom {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+    transition: color var(--d-court) var(--courbe);
+  }
+  .conseil__unite-ligne {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-width: 0;
+  }
+  .conseil__carres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--carre-ecart);
+    min-width: 0;
+  }
+  .conseil__carre {
+    display: block;
+    width: var(--carre);
+    height: var(--carre);
+    border-radius: 1px;
+    background: var(--encre-2);
+    box-shadow: inset 0 0 0 1px var(--encre-2);
+    transition:
+      background-color var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  /* Écarté par la recherche : il reste là, en contour. */
+  .conseil__carre.est-eteint {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--encre-3);
+  }
+  .conseil__unite-compte {
+    flex-shrink: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1;
+    color: var(--texte);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .conseil__unite-sur {
+    color: var(--texte-2);
+  }
+  .conseil__unite.est-vide .conseil__unite-nom,
+  .conseil__unite.est-vide .conseil__unite-compte {
+    color: var(--texte-3);
+  }
+
+  @media (min-width: 48rem) {
+    /* Colonne du chiffre à largeur FIXE : « 98 cabinets recensés » devient
+       « 3 cabinets trouvés » pendant la recherche, et les carrés voisins ne
+       doivent pas bouger d'un pixel. */
+    .conseil__figure {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: var(--e-10);
+      align-items: start;
+    }
+    .conseil__compte {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--e-2);
+    }
+  }
+
+  /* ---------------- Recherche ---------------- */
+  .conseil__outils {
+    margin-top: var(--e-8);
+  }
+  .conseil__outils[hidden] {
+    display: none;
+  }
+  .conseil__chercher {
+    max-width: 28rem;
+  }
+  /* Le champ a une vraie étiquette, masquée à l'œil : le seul placeholder
+     disparaît dès la première frappe, et avec lui la seule indication de ce
+     qu'on est en train de remplir. La ligne de résultat aussi : elle ne sert
+     qu'à l'annonce vocale, la figure l'affiche déjà. */
+  .conseil__label,
+  .conseil__resultat {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .conseil__saisie {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-3) var(--e-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    color: var(--texte);
+    background: var(--n-0);
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+  }
+  .conseil__saisie:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .conseil__resultat[hidden] {
+    display: none;
+  }
+
+  /* ---------------- Les familles ---------------- */
+  .conseil__familles {
+    margin-top: var(--e-8);
+    border-top: 1px solid var(--filet);
+  }
+  /*
+   * Le pli extérieur (famille à zéro pendant une recherche). `overflow: clip`
+   * au lieu du `hidden` de la primitive : même rognage pendant le repli, mais
+   * sans créer de conteneur de défilement — sinon l'en-tête collant d'une
+   * famille ouverte (téléphone, plus bas) ne collerait à rien.
+   */
+  .conseil__pli > .depli__corps {
+    overflow: clip;
+  }
+  .conseil__famille {
+    border-bottom: 1px solid var(--filet);
+  }
+  .conseil__pli[data-ouvert='false'] .conseil__famille {
+    border-bottom-color: transparent;
+  }
+  .conseil__famille-tete {
+    margin: 0;
+    font: inherit;
+  }
+  .conseil__famille-bouton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-5) var(--e-3) var(--e-5) var(--e-6);
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--texte);
+    font-family: var(--f-titre);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .conseil__famille-bouton:hover {
+    background: color-mix(in srgb, var(--encre-1) 4%, transparent);
+  }
+  .conseil__famille-bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  /* La barre de famille, à l'encre : une famille de cabinets n'est pas un
+     stade. Claire au repos, foncée au survol, pleine quand la famille est
+     ouverte. */
+  .conseil__famille-barre {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--encre-4);
+    pointer-events: none;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .conseil__famille-bouton:hover .conseil__famille-barre,
+  .conseil__famille-bouton:focus-visible .conseil__famille-barre {
+    background: var(--encre-2);
+  }
+  .conseil__famille[data-ouvert='true'] .conseil__famille-barre {
+    background: var(--encre-1);
+  }
+  .conseil__famille-texte {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .conseil__famille-nom {
+    font-size: clamp(1.125rem, 2vw, 1.625rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .conseil__famille-chapo {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    font-weight: 400;
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .conseil__famille-compte {
+    flex-shrink: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-2);
+    /* `tabular-nums` : le chiffre change pendant la recherche, et une chasse
+       proportionnelle ferait sauter la colonne à chaque frappe. */
+    font-variant-numeric: tabular-nums;
+  }
+  .conseil__chevron {
+    flex-shrink: 0;
+    color: var(--texte-2);
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .conseil__famille[data-ouvert='true'] .conseil__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ---------------- Les cabinets ---------------- */
+  .conseil__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--e-1) var(--e-4);
+    margin: 0;
+    padding: 0 var(--e-3) var(--e-6) var(--e-6);
+    list-style: none;
+  }
+  .conseil__cabinet[hidden] {
+    display: none;
+  }
+  /*
+   * PAS de filet le long de chaque rangée : toutes les rangées d'une même
+   * famille le porteraient à l'identique, il ne distinguerait rien. Le fond
+   * ne sert qu'au survol, où il désigne vraiment une ligne.
+   */
+  .conseil__lien {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: var(--e-2) var(--e-3);
+    border-radius: var(--r-2);
+    text-decoration: none;
+    color: var(--texte);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .conseil__lien:hover {
+    background: color-mix(in srgb, var(--encre-1) 6%, transparent);
+  }
+  .conseil__lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .conseil__lien--inerte {
+    cursor: default;
+  }
+  .conseil__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-dense);
+    letter-spacing: -0.01em;
+  }
+  .conseil__lien:hover .conseil__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .conseil__hote {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    line-height: var(--i-dense);
+    /* `--texte-2` et non `--texte-3` : mesure faite sur le fond creme, 11 px en
+       `--texte-3` tombe a 4,13:1, sous le seuil AA de 4,5:1. */
+    color: var(--texte-2);
+    /* L'hôte ne doit jamais élargir la colonne : les adresses longues se
+       coupent plutôt que de pousser la grille. */
+    overflow-wrap: anywhere;
+  }
+  .conseil__sortie {
+    color: var(--texte-2);
+  }
+  .conseil__infos {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+  }
+  .conseil__site {
+    display: inline-block;
+    margin: 0 var(--e-3) var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  .conseil__site:hover {
+    color: var(--texte);
+  }
+  .conseil__site:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+
+  .conseil__vide {
+    margin: var(--e-8) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    color: var(--texte-2);
+  }
+  .conseil__vide[hidden] {
+    display: none;
+  }
+
+  /* ---------------- Téléphone ---------------- */
+  @media (max-width: 60rem) {
+    .conseil {
+      padding-block: var(--e-12);
+    }
+    .conseil__famille-bouton {
+      gap: var(--e-3);
+      padding: var(--e-4) var(--e-2) var(--e-4) var(--e-5);
+    }
+    /*
+     * Une famille ouverte peut dépasser 1 400 px sur une colonne : son en-tête
+     * reste collé en haut de l'écran tant qu'on la parcourt, pour qu'on puisse
+     * toujours la refermer. Il se cale SOUS l'en-tête du site quand celui-ci
+     * est là, et monte tout en haut quand il s'est rangé (`entete--rangee`,
+     * posée par Entete.astro quand on descend). `--entete-decalage` est
+     * publiée sur <html> par Entete.astro (0 quand la barre est rangée).
+     */
+    .conseil__famille[data-ouvert='true'] > .conseil__famille-tete {
+      position: sticky;
+      top: var(--entete-decalage, 0px);
+      transition: top var(--d-long) var(--courbe);
+      z-index: 1;
+      background: var(--fond);
+      border-bottom: 1px solid var(--filet);
+    }
+    /* Le chapô de famille disparaît : sur une colonne, il double la hauteur
+       de chaque en-tête et ruine le bénéfice du repli. */
+    .conseil__famille-chapo {
+      display: none;
+    }
+    .conseil__famille-unite {
+      /* « 24 » suffit quand la place manque : le mot « cabinets » est déjà
+         porté par le chapô de section. */
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .conseil__liste {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--e-2) var(--e-2) var(--e-5) var(--e-5);
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.conseil');
+  if (section) {
+    const plis = Array.from(section.querySelectorAll<HTMLElement>('.conseil__pli'));
+    const familles = plis.map((p) => p.querySelector<HTMLElement>('.conseil__famille')!);
+    const boutons = familles.map(
+      (f) => f.querySelector<HTMLButtonElement>('.conseil__famille-bouton')!,
+    );
+    const outils = section.querySelector<HTMLElement>('.conseil__outils');
+    const saisie = section.querySelector<HTMLInputElement>('.conseil__saisie');
+    const resultat = section.querySelector<HTMLElement>('.conseil__resultat');
+    const vide = section.querySelector<HTMLElement>('.conseil__vide');
+    const chiffreTotal = section.querySelector<HTMLElement>('[data-total]');
+    const libelleTotal = section.querySelector<HTMLElement>('[data-total-libelle]');
+
+    /* La recherche n'est montrée qu'ici : sans script, taper ne filtrerait rien. */
+    if (outils) outils.hidden = false;
+
+    const sansAccent = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase();
+
+    /*
+     * Chaque famille, avec ses cabinets et SES carrés de la figure, appariés
+     * par position : le gabarit écrit les deux dans le même ordre, depuis le
+     * même tableau `membres`.
+     */
+    const lignes = plis.map((pli, i) => {
+      const unite = section.querySelector<HTMLElement>(
+        `.conseil__unite[data-famille="${pli.dataset.famille}"]`,
+      );
+      return {
+        pli,
+        famille: familles[i],
+        cabinets: Array.from(familles[i].querySelectorAll<HTMLElement>('.conseil__cabinet')),
+        unite,
+        carres: unite ? Array.from(unite.querySelectorAll<HTMLElement>('.conseil__carre')) : [],
+        k: unite?.querySelector<HTMLElement>('[data-k]') ?? null,
+        sur: unite?.querySelector<HTMLElement>('[data-sur]') ?? null,
+      };
+    });
+    const total = lignes.reduce((s, l) => s + l.cabinets.length, 0);
+
+    /*
+     * Le compte d'une famille change pendant la recherche, et peut tomber à un.
+     * L'unité suit donc le chiffre : « 1 cabinet », jamais « 1 cabinets ». Elle
+     * est masquée à l'œil sur téléphone mais reste lue à voix haute, donc la
+     * faute d'accord s'entendrait là où on ne la voit plus.
+     */
+    function ecrireCompte(famille: HTMLElement, n: number) {
+      const chiffre = famille.querySelector<HTMLElement>('[data-compte]');
+      if (chiffre) chiffre.textContent = String(n);
+      const unite = famille.querySelector<HTMLElement>('.conseil__famille-unite');
+      if (unite) unite.textContent = n > 1 ? ' cabinets' : ' cabinet';
+    }
+
+    function ouvrir(famille: HTMLElement, ouvert: boolean) {
+      famille.dataset.ouvert = String(ouvert);
+      const bouton = famille.querySelector<HTMLButtonElement>('.conseil__famille-bouton');
+      bouton?.setAttribute('aria-expanded', String(ouvert));
+    }
+
+    /*
+     * Une seule famille ouverte à la fois, HORS recherche : c'est tout
+     * l'intérêt du repli. Huit familles ouvertes en même temps redonneraient
+     * exactement le mur de quatre-vingt-dix-huit lignes qu'on vient d'écarter.
+     */
+    function basculer(cible: HTMLElement) {
+      const etaitOuvert = cible.dataset.ouvert === 'true';
+      for (const f of familles) ouvrir(f, f === cible ? !etaitOuvert : false);
+    }
+
+    boutons.forEach((bouton, i) => {
+      // Entrée et Espace sont natifs sur un `<button>` : rien à ajouter.
+      bouton.addEventListener('click', () => {
+        /* Pendant une recherche, les familles affichées ne contiennent que des
+           résultats : les ouvrir l'une après l'autre n'a plus de sens, et
+           refermer celle qu'on vient de lire doit rester possible. */
+        if (saisie && saisie.value.trim() !== '') {
+          const famille = familles[i];
+          ouvrir(famille, famille.dataset.ouvert !== 'true');
+          return;
+        }
+        basculer(familles[i]);
+      });
+
+      bouton.addEventListener('keydown', (e) => {
+        /* Les flèches circulent entre les en-têtes des familles NON repliées :
+           pendant une recherche, sauter le focus sur une famille repliée le
+           perdrait. */
+        const visibles = boutons.filter((_, j) => plis[j].dataset.ouvert !== 'false');
+        const position = visibles.indexOf(bouton);
+        if (position === -1) return;
+        const destinations: Record<string, number> = {
+          ArrowDown: position + 1,
+          ArrowUp: position - 1,
+          Home: 0,
+          End: visibles.length - 1,
+        };
+        const cible = destinations[e.key];
+        if (cible === undefined) return;
+        e.preventDefault();
+        visibles[(cible + visibles.length) % visibles.length].focus();
+      });
+    });
+
+    /*
+     * La recherche traverse TOUTES les familles, ouvertes ou non : chercher
+     * « brevets » sans savoir dans quelle rubrique regarder est précisément la
+     * raison d'être du champ. Les familles qui contiennent un résultat
+     * s'ouvrent d'elles-mêmes ; les autres se replient (sans disparaître de
+     * la figure, où leurs carrés restent en contour).
+     */
+    function appliquer() {
+      const q = sansAccent(saisie?.value.trim() ?? '');
+      let trouves = 0;
+
+      for (const l of lignes) {
+        let dansLaFamille = 0;
+        l.cabinets.forEach((c, j) => {
+          const correspond = q === '' || (c.dataset.recherche ?? '').includes(q);
+          c.hidden = !correspond;
+          l.carres[j]?.classList.toggle('est-eteint', !correspond);
+          if (correspond) dansLaFamille += 1;
+        });
+        trouves += dansLaFamille;
+        ecrireCompte(l.famille, dansLaFamille);
+        if (l.k) l.k.textContent = String(dansLaFamille);
+        if (l.sur) l.sur.textContent = q ? `/${l.cabinets.length}` : '';
+        const replie = q !== '' && dansLaFamille === 0;
+        l.unite?.classList.toggle('est-vide', replie);
+        l.pli.dataset.ouvert = String(!replie);
+        if (q === '') ouvrir(l.famille, false);
+        else ouvrir(l.famille, dansLaFamille > 0);
+      }
+
+      if (chiffreTotal) chiffreTotal.textContent = String(q ? trouves : total);
+      if (libelleTotal) {
+        libelleTotal.textContent = q
+          ? `cabinet${trouves > 1 ? 's' : ''} trouvé${trouves > 1 ? 's' : ''}`
+          : 'cabinets recensés';
+      }
+      if (resultat) {
+        resultat.hidden = q === '';
+        resultat.textContent = q
+          ? `${trouves} cabinet${trouves > 1 ? 's' : ''} trouvé${trouves > 1 ? 's' : ''}`
+          : '';
+      }
+      if (vide) vide.hidden = q === '' || trouves > 0;
+    }
+
+    saisie?.addEventListener('input', appliquer);
+    /* Rien à faire tant que le champ est vide : l'état écrit au build est
+       déjà le bon. (Le navigateur peut toutefois restaurer une saisie.) */
+    if (saisie && saisie.value.trim() !== '') appliquer();
+  }
+</script>

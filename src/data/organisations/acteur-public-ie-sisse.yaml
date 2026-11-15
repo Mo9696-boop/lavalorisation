@@ -1,0 +1,54 @@
+# Lot C du 2026-10-23 — service de l'État chargé de la sécurité économique (Direction générale des Entreprises).
+# Vérifié le 2026-10-23 sur les pages officielles de la DGE (entreprises.gouv.fr) ; service sans numéro SIREN propre.
+id: acteur-public-ie-sisse
+nom: "SISSE"
+nom_complet: "Service de l'information stratégique et de la sécurité économiques"
+sigle: "SISSE"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Direction générale des Entreprises (DGE)"
+nature: "Service à compétence nationale et à caractère interministériel, rattaché à la Direction générale des Entreprises (page DGE)"
+ville: []
+site_web: "https://www.entreprises.gouv.fr/service-de-linformation-strategique-et-de-la-securite-economiques-sisse"
+page_utile: "https://www.entreprises.gouv.fr/la-direction-generale-des-entreprises/nos-missions/proteger-les-entreprises-et-leconomie-francaise"
+email: "guichet.sisse@finances.gouv.fr"
+telephone: null
+linkedin: null
+perimetre:
+  - "Protection des actifs stratégiques face aux menaces étrangères"
+  - "Diagseco, outil d'autodiagnostic de sécurité économique"
+  - "Guide « La sécurité économique au quotidien » en fiches pratiques"
+  - "Appui sur la loi de blocage"
+mission: "Le SISSE repère et traite les menaces étrangères sur les entreprises et laboratoires stratégiques, par exemple un rachat hostile d'une start-up ou une captation de propriété intellectuelle."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/la-direction-generale-des-entreprises/nos-missions/proteger-les-entreprises-et-leconomie-francaise
+    titre: "DGE — Protéger les entreprises et l'économie française (missions du SISSE)"
+    consulte_le: 2026-10-23
+  - url: https://www.entreprises.gouv.fr/service-de-linformation-strategique-et-de-la-securite-economiques-sisse
+    titre: "DGE — Service de l'information stratégique et de la sécurité économiques (SISSE)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Rattachement, missions et outils repris des deux pages DGE. Le SISSE n'a pas de SIREN propre. Adresse postale et téléphone non publiés. L'adresse électronique publiée est réservée aux questions sur la loi de blocage ; pour le reste, la page renvoie au formulaire de contact général de la DGE. Date de création : la page indique 2016, sans date précise, donc laissée vide. Le nombre de fiches du guide diffère entre les deux pages (28 et 29), d'où un intitulé sans nombre."

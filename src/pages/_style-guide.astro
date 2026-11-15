@@ -1,0 +1,812 @@
+---
+/**
+ * /style-guide — la source de vérité unique du système.
+ *
+ * Existe pour une raison précise : une page d'accueil finit toujours par se
+ * fabriquer un style à elle, et devient une belle porte sur un site qui ne lui
+ * ressemble pas. Tout ce qui est ici est partagé par l'accueil ET par le
+ * gabarit de section.
+ *
+ * La version précédente de cette page avait pourri : elle référençait un jeton
+ * supprimé (--lv-rouge) et passait une prop que le logotype n'acceptait plus,
+ * si bien que ses « trois directions » rendaient toutes le même dessin.
+ * Reconstruite depuis les jetons réels.
+ */
+import Base from '../layouts/Base.astro';
+import Logotype from '../components/Logotype.astro';
+
+/*
+ * Ces six hexadécimaux, et ceux de NEUTRES/ACCENTS ci-dessous, ont divergé des
+ * vraies valeurs générées par `npm run couleurs` — la page affichait donc un
+ * spectre stale à quiconque venait vérifier un contraste ici. Recopiés depuis
+ * src/styles/couleurs.css (source de vérité, ne pas modifier à la main).
+ */
+const STADES = [
+  { n: 1, libelle: 'Recherche amont', noyau: '#341b9c' },
+  { n: 2, libelle: 'Détection, protection', noyau: '#005485' },
+  { n: 3, libelle: 'Maturation', noyau: '#007d79' },
+  { n: 4, libelle: 'Incubation', noyau: '#549c4c' },
+  { n: 5, libelle: 'Création, amorçage', noyau: '#bca100' },
+  { n: 6, libelle: 'Industrialisation', noyau: '#ffa56c' },
+];
+
+const NEUTRES = [
+  ['--n-0', '#fcf9f2', 'Surface haute : panneaux posés sur le papier'],
+  ['--n-50', '#f3ede2', 'Fond de page : LE beige, et le pire cas pour calibrer un texte foncé'],
+  ['--n-100', '#eae3d6', 'Bande alternée, survol de rangée'],
+  ['--n-200', '#dcd4c6', 'Filet de tableau (décoratif)'],
+  ['--n-300', '#c6bcab', 'Séparateur appuyé'],
+  ['--n-400', '#a69d8e', 'Réserve'],
+  ['--n-500', '#797164', 'Texte tertiaire — 4,80:1'],
+  ['--n-600', '#665f52', 'Texte secondaire — 5,97:1'],
+  ['--n-700', '#4c453a', 'Réserve'],
+  ['--n-800', '#302b21', 'Réserve'],
+  ['--n-900', '#17130c', 'Encre : brun-noir très foncé, pas un noir neutre'],
+];
+
+const ACCENTS = [
+  ['--lv-bleu', '#275de5', 'Primaire : liens, navigation, états actifs, logotype', 'Blanc dessus 5,55:1'],
+  ['--lv-rouge', '#ff205e', 'Logotype UNIQUEMENT — jamais en interface', 'Grand texte 3,51:1'],
+  ['--carriere', '#85356e', 'Piste carrière : /cvlab, /academie-industrie', 'Blanc dessus 7,69:1'],
+  ['--statut-a-verifier', '#b84b00', 'Donnée à vérifier', '4,88:1'],
+  ['--statut-perime', '#be2038', 'Label expiré', '5,71:1'],
+  ['--bordure-champ', '#918879', 'Bordure de composant — WCAG 1.4.11', '3,03:1'],
+];
+
+const TYPO = [
+  ['--t-6xl', 'fluide, 64 → 136 px', 'Nom du site, accueil', 'ex-6xl'],
+  ['--t-5xl', 'fluide, 52 → 84 px', 'Titre d’accueil', 'ex-5xl'],
+  ['--t-3xl', '44 px', 'Titre de page', 'ex-3xl'],
+  ['--t-2xl', '31 px', 'Titre de section', 'ex-2xl'],
+  ['--t-xl', '24 px', 'Titre de bloc', 'ex-xl'],
+  ['--t-lg', '20 px', 'Chapô, intertitre', 'ex-lg'],
+  ['--t-md', '17 px', 'Prose — mesure de référence', 'ex-md'],
+  ['--t-base', '16 px', 'Interface', 'ex-base'],
+  ['--t-sm', '13,6 px', 'Interface secondaire, tableaux', 'ex-sm'],
+  ['--t-xs', '12 px', 'Donnée', 'ex-xs'],
+  ['--t-2xs', '11 px', 'Étiquette mono', 'ex-2xs'],
+];
+
+const ESPACES = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20];
+
+const PORTEES = [
+  ['.g-1-12', 'Pleine largeur'],
+  ['.g-1-8', 'Colonne éditoriale large'],
+  ['.g-1-7', 'Titre de héros'],
+  ['.g-1-6', 'Moitié gauche'],
+  ['.g-7-12', 'Moitié droite'],
+  ['.g-9-12', 'Colonne de légende'],
+  ['.g-1-4', 'Tiers gauche'],
+  ['.g-5-8', 'Tiers central'],
+];
+---
+
+<Base
+  titre="Style guide"
+  description="Le système de design de LaValorisation.com : la grille, le spectre des stades, la palette avec ses rôles, les échelles typographique et d’espacement, le logotype et les composants."
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <header class="entete">
+    <div class="enveloppe grille">
+      <div class="g-1-7">
+        <p class="etiquette">Source de vérité unique</p>
+        <h1 class="titre-page">Système de design</h1>
+      </div>
+      <p class="g-9-12 entete__note">
+        Tout ce qui est ici est partagé par l'accueil et par les pages de section. Couleurs et
+        polices sont produites par script : <code class="donnee">npm run couleurs</code> et
+        <code class="donnee">npm run polices</code>. Le premier refuse d'écrire si un contraste
+        régresse.
+      </p>
+    </div>
+  </header>
+
+  <div class="enveloppe">
+    <!-- ============================ LA GRILLE ============================ -->
+    <section class="bloc" aria-labelledby="s-grille">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-grille" class="titre-section">La grille</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          Douze colonnes, une gouttière de 24 px, un contenu de 76 rem. C'est la
+          <strong>seule</strong> grille du site. L'audit en avait trouvé 21 différentes, chacune
+          avec sa propre largeur de colonne — rien ne s'alignait avec rien. La grille gouverne :
+          elle ne décore pas. Sous 60 rem elle passe à quatre colonnes.
+        </p>
+      </div>
+
+      <!-- Montrer la grille est informatif SUR CETTE PAGE : c'est une spécification.
+           Elle n'est jamais dessinée sur les pages du site. -->
+      <div class="grille demo-grille" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => <span class="demo-grille__col">{i + 1}</span>)}
+      </div>
+
+      <div class="grille demo-portees">
+        {
+          PORTEES.map(([classe, role]) => (
+            <>
+              <p class="g-1-3 demo-portees__nom donnee">{classe}</p>
+              <div class={`${classe.slice(1)} demo-portees__barre`}>
+                <span>{role}</span>
+              </div>
+            </>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ============================ LOGOTYPE ============================= -->
+    <section class="bloc" aria-labelledby="s-logo">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-logo" class="titre-section">Logotype</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          Le nom lu en trois parties : <strong>La</strong> bleu, <strong>Valorisation</strong>
+          encre, <strong>.fr</strong> rouge. La couleur est la référence — aucun drapeau n'est
+          dessiné. Jamais sous 24 px : c'est le seuil au-delà duquel WCAG admet 3:1 pour du
+          grand texte, et le rouge y est à 3,51:1.
+        </p>
+      </div>
+
+      <div class="grille logo-demos">
+        <div class="g-1-6 fiche">
+          <p class="etiquette">Échelles</p>
+          <div class="logo-demos__pile">
+            {
+              [56, 40, 32, 24].map((h) => (
+                <div class="logo-demos__ligne">
+                  <span class="donnee">{h} px</span>
+                  <Logotype hauteur={h} />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="g-7-12 fiche">
+          <p class="etiquette">Contextes</p>
+          <div class="logo-demos__pile">
+            <div class="logo-demos__ligne">
+              <span class="donnee">Une couleur</span>
+              <div style="color: var(--texte)"><Logotype hauteur={28} mono /></div>
+            </div>
+            <div class="logo-demos__ligne logo-demos__ligne--sombre">
+              <span class="donnee">Fond d'encre</span>
+              <Logotype hauteur={28} surSombre />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grille etat-demo">
+        <div class="g-1-4">
+          <p class="etiquette">Écart avec les couleurs de l'État</p>
+          <p class="etat-demo__note">
+            Vérifié à chaque exécution du script. Nos deux teintes sont plus lumineuses
+            <em>et</em> plus saturées.
+          </p>
+        </div>
+        {
+          [
+            ['Bleu', '#275de5', 'Bleu France', '#000091', 'ΔL +0,233 · ΔC +0,009 · ΔE 0,234'],
+            ['Rouge', '#ff205e', 'Rouge Marianne', '#e1000f', 'ΔL +0,073 · ΔC +0,012 · Δh 14° · ΔE 0,094'],
+          ].map(([n1, c1, n2, c2, mesure]) => (
+            <div class="g-5-8 etat-demo__paire">
+              <div class="etat-demo__bandes">
+                <div style={`background:${c1}`} />
+                <div style={`background:${c2}`} />
+              </div>
+              <p class="donnee">
+                {n1} {c1} · {n2} {c2}
+              </p>
+              <p class="donnee etat-demo__mesure">{mesure}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="etat-demo__aveu">
+        À dire franchement : le ΔE du rouge n'est pas décisif, et aucun rouge encore lisible
+        <em>comme</em> rouge ne fait mieux — c'est une limite de l'espace des couleurs, vérifiée
+        par balayage. La protection contre la confusion avec l'État est structurelle : ni
+        Marianne, ni bloc tricolore, ni marque d'État, et une mention d'indépendance en pied de
+        page.
+      </p>
+    </section>
+
+    <!-- ============================= SPECTRE ============================= -->
+    <section class="bloc" aria-labelledby="s-spectre">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-spectre" class="titre-section">Le spectre des stades</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          La signature du site : la teinte porte le sens, du bleu laboratoire à l'ambre marché.
+          Construit comme une colormap scientifique, pas choisi à l'œil.
+        </p>
+      </div>
+
+      <div class="spectre-bande" aria-hidden="true">
+        {STADES.map((s) => <div style={`background:${s.noyau}`} />)}
+      </div>
+
+      <div class="grille">
+        <ol class="g-1-8 spectre-liste">
+          {
+            STADES.map((s) => (
+              <li>
+                <span
+                  class="pastille-stade"
+                  style={`background:${s.noyau}; color: var(--stade-${s.n}-sur)`}
+                >
+                  <span class="rang">{String(s.n).padStart(2, '0')}</span>
+                  {s.libelle}
+                </span>
+                <span class="donnee spectre-liste__hex">{s.noyau.toUpperCase()}</span>
+                <span class="spectre-liste__texte" style={`color: var(--stade-${s.n}-texte)`}>
+                  variante texte
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="g-9-12 spectre-methode">
+          <p class="etiquette">Construction</p>
+          <ol>
+            <li>Chemin continu en OKLCH, teinte 266 → 72, sans jamais passer par le rouge.</li>
+            <li>Luminosité strictement croissante : si la teinte disparaît, l'ordre reste.</li>
+            <li>Six points à écart perceptuel <strong>égal entre voisins</strong> — dérive 1,06 %.</li>
+            <li>Retour dans le gamut par réduction de chroma, jamais par écrêtage des canaux.</li>
+          </ol>
+          <p class="etiquette spectre-methode__titre2">Daltonisme, ΔE minimal</p>
+          <ul class="spectre-methode__cvd">
+            <li><span>Protanopie</span> <span class="donnee">0,055</span></li>
+            <li><span>Deutéranopie</span> <span class="donnee">0,081</span></li>
+            <li><span>Tritanopie</span> <span class="donnee">0,080</span></li>
+          </ul>
+          <p class="spectre-methode__regle">
+            La couleur de stade n'apparaît que dans une pastille ou une barre,
+            <strong>toujours avec son libellé</strong>. Jamais en couleur de lien.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PALETTE ============================= -->
+    <section class="bloc" aria-labelledby="s-palette">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-palette" class="titre-section">Palette</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          Neutres à température chaude choisie (teinte 82) : un papier beige, pas un gris par défaut. La chroma monte dans les valeurs claires pour que le beige se voie, et redescend dans les foncées pour que l’encre ne tourne pas au brun. Les statuts
+          n'utilisent la couleur que pour les <strong>exceptions</strong> : le cas normal prend
+          l'encre pleine.
+        </p>
+      </div>
+
+      <table class="tableau tableau--repliable">
+        <caption class="sr-only">Neutres et accents, avec leur rôle et leur contraste</caption>
+        <thead>
+          <tr>
+            <th scope="col">Aperçu</th>
+            <th scope="col">Jeton</th>
+            <th scope="col">Hex</th>
+            <th scope="col">Rôle</th>
+            <th scope="col">Contraste</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            NEUTRES.map(([jeton, hex, role]) => (
+              <tr>
+                <td data-libelle="Aperçu"><span class="pastille" style={`background:${hex}`} /></td>
+                <td data-libelle="Jeton" class="donnee">{jeton}</td>
+                <td data-libelle="Hex" class="donnee">{hex.toUpperCase()}</td>
+                <td data-libelle="Rôle">{role}</td>
+                <td data-libelle="Contraste" class="donnee">—</td>
+              </tr>
+            ))
+          }
+          {
+            ACCENTS.map(([jeton, hex, role, ct]) => (
+              <tr>
+                <td data-libelle="Aperçu"><span class="pastille" style={`background:${hex}`} /></td>
+                <td data-libelle="Jeton" class="donnee">{jeton}</td>
+                <td data-libelle="Hex" class="donnee">{hex.toUpperCase()}</td>
+                <td data-libelle="Rôle">{role}</td>
+                <td data-libelle="Contraste" class="donnee">{ct}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <div class="statuts-demo">
+        <span class="statut statut--verifie">Vérifié le 14 août 2026</span>
+        <span class="statut statut--a-verifier">À vérifier</span>
+        <span class="statut statut--perime">Label expiré</span>
+      </div>
+    </section>
+
+    <!-- =========================== TYPOGRAPHIE =========================== -->
+    <section class="bloc" aria-labelledby="s-typo">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-typo" class="titre-section">Typographie</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          Trois rôles, trois familles, toutes auto-hébergées : aucune requête vers un tiers.
+          <strong>Archivo</strong> titre, <strong>Source Serif 4</strong> se lit,
+          <strong>IBM Plex Mono</strong> dit « ceci est une donnée ». Les deux pas d'affichage
+          sont fluides mais jetonnés — aucun composant n'écrit de <code class="donnee">clamp()</code>.
+        </p>
+      </div>
+
+      <div class="echelle-typo">
+        {
+          TYPO.map(([jeton, taille, usage, classe]) => (
+            <div class="echelle-typo__ligne">
+              <div class="echelle-typo__meta">
+                <p class="donnee">{jeton}</p>
+                <p class="donnee echelle-typo__taille">{taille}</p>
+                <p class="donnee echelle-typo__usage">{usage}</p>
+              </div>
+              <p class={`echelle-typo__ex ${classe}`}>Valorisation</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="grille modes">
+        <div class="g-1-6 fiche">
+          <p class="etiquette">On enseigne — prose</p>
+          <div class="prose modes__prose">
+            <p>
+              Une <span class="sigle">SATT</span> est une société détenue par des établissements
+              de recherche. Elle protège une invention issue d'un laboratoire public, finance sa
+              maturation, puis négocie son transfert. Le chercheur n'a pas à devenir juriste.
+            </p>
+          </div>
+        </div>
+        <div class="g-7-12 fiche">
+          <p class="etiquette">On liste — densité</p>
+          <table class="tableau modes__tableau">
+            <thead>
+              <tr>
+                <th scope="col">Structure</th>
+                <th scope="col">Ville</th>
+                <th scope="col" class="num">Créée</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>SATT Nord</td><td>Lille</td><td class="num">2012</td></tr>
+              <tr><td>Linksium</td><td>Grenoble</td><td class="num">2014</td></tr>
+              <tr><td>Pulsalys</td><td>Lyon</td><td class="num">2014</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="modes__note">
+        Serif contre grotesque, 17 px contre 13,6 px, interligne 1,65 contre 1,35. Le lecteur
+        sait toujours s'il apprend ou s'il consulte. Les sigles passent par
+        <code class="donnee">.sigle</code> : capitales à 0,92 em, interlettrées — aucune des
+        trois familles n'offre de vraies petites capitales en version libre.
+      </p>
+    </section>
+
+    <!-- ============================ ESPACEMENT =========================== -->
+    <section class="bloc" aria-labelledby="s-espace">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-espace" class="titre-section">Espacement</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          Base 4 px, ce qui donne une trame implicite sur laquelle tout s'aligne. Aucune valeur
+          arbitraire dans les composants.
+        </p>
+      </div>
+      <div class="espaces">
+        {
+          ESPACES.map((n) => (
+            <div class="espaces__ligne">
+              <span class="donnee">--e-{n}</span>
+              <span class="donnee espaces__px">{n * 4} px</span>
+              <span class="espaces__barre" style={`width: var(--e-${n})`} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- =========================== COMPOSANTS ============================ -->
+    <section class="bloc" aria-labelledby="s-composants">
+      <div class="grille">
+        <div class="g-1-4">
+          <h2 id="s-composants" class="titre-section">Composants</h2>
+        </div>
+        <p class="g-5-12 bloc__intro">
+          Transitions de 150 à 250 ms, jamais plus : assez rapide pour être immédiat, assez lent
+          pour être lisible. <code class="donnee">prefers-reduced-motion</code> les coupe.
+        </p>
+      </div>
+
+      <div class="grille composants">
+        <div class="g-1-6 fiche">
+          <p class="etiquette">Boutons</p>
+          <div class="composants__rangee">
+            <button type="button" class="bouton bouton--primaire">Consulter la fiche</button>
+            <button type="button" class="bouton bouton--secondaire">Exporter</button>
+            <button type="button" class="bouton bouton--discret">Effacer</button>
+          </div>
+        </div>
+
+        <div class="g-7-12 fiche">
+          <p class="etiquette">Champs</p>
+          <div class="composants__champs">
+            <label>
+              <span class="donnee">Rechercher</span>
+              <input class="champ" type="search" placeholder="SATT, Grenoble, maturation…" />
+            </label>
+            <label>
+              <span class="donnee">Région</span>
+              <select class="champ">
+                <option>Toutes les régions</option>
+                <option>Auvergne-Rhône-Alpes</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="g-1-12 fiche">
+          <p class="etiquette">Filtres par stade — la couleur est toujours doublée du libellé</p>
+          <div class="composants__rangee">
+            {
+              STADES.map((s, i) => (
+                <button type="button" class="filtre" aria-pressed={i === 2 ? 'true' : 'false'}>
+                  <span class="filtre__point" style={`background:${s.noyau}`} aria-hidden="true" />
+                  {s.libelle}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .entete {
+    background: var(--surface);
+    border-bottom: 1px solid var(--filet);
+    border-top: 4px solid var(--primaire);
+    padding-block: var(--e-12) var(--e-10);
+    margin-bottom: var(--e-16);
+  }
+  .entete__note {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    align-self: end;
+    margin: 0;
+  }
+
+  .bloc {
+    margin-bottom: var(--e-20);
+  }
+  .bloc__intro {
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+    margin: 0;
+  }
+
+  /* --- Démonstration de la grille (informative, propre à cette page) --- */
+  .demo-grille {
+    margin-top: var(--e-8);
+  }
+  .demo-grille__col {
+    grid-column: span 1;
+    background: color-mix(in srgb, var(--primaire) 10%, transparent);
+    border-top: 2px solid var(--primaire);
+    padding: var(--e-2) 0;
+    text-align: center;
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    color: var(--primaire-texte);
+  }
+  .demo-portees {
+    margin-top: var(--e-6);
+    row-gap: var(--e-2);
+    align-items: center;
+  }
+  .demo-portees__nom {
+    color: var(--texte-2);
+    margin: 0;
+  }
+  .demo-portees__barre {
+    background: var(--surface);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--primaire);
+    padding: var(--e-2) var(--e-3);
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  /* --- Logotype --- */
+  .logo-demos {
+    margin-top: var(--e-8);
+    row-gap: var(--e-5);
+  }
+  .logo-demos__pile {
+    display: grid;
+    gap: var(--e-4);
+    margin-top: var(--e-4);
+  }
+  .logo-demos__ligne {
+    display: flex;
+    align-items: center;
+    gap: var(--e-5);
+    padding-top: var(--e-3);
+    border-top: 1px solid var(--filet);
+  }
+  .logo-demos__ligne .donnee {
+    color: var(--texte-2);
+    min-width: 6rem;
+  }
+  .logo-demos__ligne--sombre {
+    background: var(--n-900);
+    border-top-color: var(--n-700);
+    padding: var(--e-3);
+  }
+  .logo-demos__ligne--sombre .donnee {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .etat-demo {
+    margin-top: var(--e-8);
+    row-gap: var(--e-5);
+  }
+  .etat-demo__note {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    margin: var(--e-2) 0 0;
+  }
+  .etat-demo__bandes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: var(--e-12);
+  }
+  .etat-demo__paire p {
+    margin: var(--e-2) 0 0;
+    color: var(--texte-2);
+  }
+  .etat-demo__mesure {
+    color: var(--texte);
+  }
+  .etat-demo__aveu {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 78ch;
+    margin: var(--e-5) 0 0;
+    padding-left: var(--e-4);
+    border-left: 2px solid var(--filet);
+  }
+
+  /* --- Spectre --- */
+  .spectre-bande {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    height: var(--e-16);
+    margin: var(--e-8) 0 var(--e-6);
+  }
+  .spectre-liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .spectre-liste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-4);
+    padding: var(--e-3) 0;
+    border-top: 1px solid var(--filet);
+  }
+  .spectre-liste__hex {
+    color: var(--texte-2);
+  }
+  .spectre-liste__texte {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .spectre-methode {
+    background: var(--surface);
+    border: 1px solid var(--filet);
+    padding: var(--e-5);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .spectre-methode ol {
+    padding-left: var(--e-5);
+    margin: var(--e-3) 0 0;
+    color: var(--texte-2);
+  }
+  .spectre-methode ol li + li {
+    margin-top: var(--e-2);
+  }
+  .spectre-methode__titre2 {
+    margin-top: var(--e-6);
+  }
+  .spectre-methode__cvd {
+    list-style: none;
+    padding: 0;
+    margin: var(--e-2) 0 0;
+  }
+  .spectre-methode__cvd li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding: var(--e-1) 0;
+    border-bottom: 1px solid var(--filet);
+    color: var(--texte-2);
+  }
+  .spectre-methode__regle {
+    margin: var(--e-5) 0 0;
+    color: var(--texte);
+  }
+
+  /* --- Palette --- */
+  .pastille {
+    display: inline-block;
+    width: var(--e-12);
+    height: var(--e-5);
+    border: 1px solid var(--n-300);
+    border-radius: var(--r-1);
+  }
+  .tableau {
+    margin-top: var(--e-8);
+  }
+  .statuts-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+    margin-top: var(--e-6);
+  }
+
+  /* --- Typographie --- */
+  .echelle-typo {
+    margin-top: var(--e-8);
+    border-top: 1px solid var(--filet);
+  }
+  .echelle-typo__ligne {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--e-5);
+    align-items: baseline;
+    padding: var(--e-4) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .echelle-typo__meta p {
+    margin: 0;
+    color: var(--texte-2);
+  }
+  .echelle-typo__meta .donnee:first-child {
+    color: var(--texte);
+  }
+  .echelle-typo__ex {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin: 0;
+    overflow: hidden;
+  }
+  .ex-6xl { font-size: var(--t-6xl); }
+  .ex-5xl { font-size: var(--t-5xl); }
+  .ex-3xl { font-size: var(--t-3xl); }
+  .ex-2xl { font-size: var(--t-2xl); }
+  .ex-xl { font-size: var(--t-xl); }
+  .ex-lg { font-size: var(--t-lg); }
+  .ex-md { font-size: var(--t-md); font-family: var(--f-texte); font-weight: 400; }
+  .ex-base { font-size: var(--t-base); font-weight: 500; }
+  .ex-sm { font-size: var(--t-sm); font-weight: 500; }
+  .ex-xs { font-size: var(--t-xs); font-family: var(--f-donnee); font-weight: 400; }
+  .ex-2xs { font-size: var(--t-2xs); font-family: var(--f-donnee); font-weight: 400; }
+
+  .modes {
+    margin-top: var(--e-8);
+    row-gap: var(--e-5);
+  }
+  .modes__prose,
+  .modes__tableau {
+    margin-top: var(--e-3);
+  }
+  .modes__note {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 78ch;
+    margin: var(--e-5) 0 0;
+  }
+
+  /* --- Espacement --- */
+  .espaces {
+    margin-top: var(--e-8);
+    display: grid;
+    gap: var(--e-2);
+  }
+  .espaces__ligne {
+    display: grid;
+    grid-template-columns: 6rem 5rem minmax(0, 1fr);
+    gap: var(--e-4);
+    align-items: center;
+    color: var(--texte-2);
+  }
+  .espaces__px {
+    color: var(--texte-3);
+  }
+  .espaces__barre {
+    display: block;
+    height: var(--e-3);
+    background: var(--primaire);
+    border-radius: var(--r-1);
+  }
+
+  /* --- Composants --- */
+  .composants {
+    margin-top: var(--e-8);
+    row-gap: var(--e-5);
+  }
+  .composants__rangee {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+    margin-top: var(--e-3);
+  }
+  .composants__champs {
+    display: grid;
+    gap: var(--e-3);
+    margin-top: var(--e-3);
+  }
+  .composants__champs label {
+    display: grid;
+    gap: var(--e-1);
+  }
+  .composants__champs .donnee {
+    color: var(--texte-2);
+  }
+  .filtre__point {
+    width: var(--e-2);
+    height: var(--e-2);
+    border-radius: var(--r-1);
+    display: inline-block;
+  }
+
+  @media (max-width: 40rem) {
+    .echelle-typo__ligne,
+    .espaces__ligne {
+      grid-template-columns: 1fr;
+      gap: var(--e-2);
+    }
+    .demo-grille {
+      display: none;
+    }
+  }
+</style>

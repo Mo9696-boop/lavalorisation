@@ -1,0 +1,64 @@
+# Réseaux et portails nationaux — lot 2 (portails, annuaires, cartographies).
+# Créé le 2026-10-02 : portail ouvert dans un navigateur (accueil, mentions
+# légales), page « Rechercher un brevet » d'inpi.fr, registre pour l'INPI.
+id: organisme-data-inpi
+nom: "DATA INPI"
+nom_complet: "Portail DATA INPI"
+sigle: null
+type: organisme
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "15 rue des Minimes, CS 50001, 92677 Courbevoie Cedex (adresse de l'INPI indiquée dans les mentions légales)"
+chef_de_file: "Institut national de la propriété industrielle (INPI), établissement public — SIREN 180080012"
+rattachement: null
+nature: "Portail propriété de l'INPI, établissement public (mentions légales)"
+ville: []
+site_web: "https://data.inpi.fr/"
+page_utile: "https://www.inpi.fr/ressources/propriete-intellectuelle/rechercher-un-brevet-base-brevets"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Portail et bases de données publiques de la propriété industrielle"
+  - "Public : chercheurs, services de valorisation, entreprises, conseils en propriété industrielle"
+mission: "L'INPI met à disposition sur DATA INPI une base de données regroupant les demandes publiées de brevet français, européen, par voie internationale PCT et les certificats complémentaires de protection, à côté des données sur les marques, dessins et modèles, indications géographiques et entreprises (RNE)."
+ecosysteme: null
+voies_valorisation:
+  - "Recherche de brevets publiés (FR depuis 1902, EP et PCT depuis 1978, CCP depuis 1993)"
+  - "Vérification de l'état d'un brevet, de son titulaire et de son historique"
+  - "Recherche dans le Bulletin officiel de la propriété industrielle (marques, dessins et modèles, indications géographiques, décisions du directeur général)"
+  - "Données des entreprises issues du Registre national des entreprises"
+stades:
+  - detection-protection
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://data.inpi.fr/
+    titre: "DATA INPI — Accueil"
+    consulte_le: 2026-10-02
+  - url: https://data.inpi.fr/content/editorial/mentions_legales
+    titre: "DATA INPI — Mentions légales"
+    consulte_le: 2026-10-02
+  - url: https://www.inpi.fr/ressources/propriete-intellectuelle/rechercher-un-brevet-base-brevets
+    titre: "INPI — Rechercher un brevet (base brevets)"
+    consulte_le: 2026-10-02
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/180080012
+    titre: "Annuaire des Entreprises — Institut national de la propriété industrielle (INPI)"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-10-02 (lot 2 animation, rubrique du prompt : portail-cartographie). Justification : base publique et gratuite des brevets français, européens et PCT, outil de base des métiers de la PI et de la détection. La fiche décrit le PORTAIL, pas l'INPI en tant qu'office : pas de SIREN propre ; l'INPI (SIREN 180080012, siège 15 rue des Minimes à Courbevoie, catégorie juridique 7382 au registre) est renseigné comme porteur. Couverture de la base brevets reprise de la page inpi.fr « Rechercher un brevet ». La page d'accueil de DATA INPI précise que les publications BOPI antérieures et celles sur les brevets restent accessibles en PDF sur inpi.fr. data.inpi.fr et inpi.fr/data-inpi renvoient une erreur 403 aux requêtes automatisées : pages lues dans un navigateur. La page « à propos » de DATA INPI renvoyait une erreur 500 le 2026-10-02. Le chiffre de « plus de 60 millions de données » vu dans un résultat de moteur n'a pas été lu sur une page ouverte : non repris. Logo non repris : les mentions légales indiquent que les marques et logos de l'INPI sont déposés et que leur reproduction est encadrée."
+note_publique: "La fiche décrit le portail DATA INPI, pas l’INPI en tant qu’office : le portail n’a pas de SIREN propre, l’INPI en est le porteur."

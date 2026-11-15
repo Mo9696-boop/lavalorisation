@@ -1,0 +1,116 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/montage-projets-europeens).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "montage-projets-europeens"
+metier: "Chargé·e de montage de projets européens"
+appellations:
+  - "Ingénieur·e projets européens"                          # source: [CURIE] p. 12
+  - "Accompagnateur·rice Horizon Europe"                     # source: [CURIE] p. 12
+  - "Chef·fe de projet recherche européenne"                 # source: [CURIE] p. 12
+  - "Chargé·e de projets internationaux compétitifs"         # source: [CURIE] p. 12
+  - "Chargé·e de projets européens"                          # source: [CURIE] p. 12
+  - "Coordinateur·trice de projets de recherche européens"   # source: [CURIE] p. 12
+  - "Chargé / Chargée de mission affaires et projets européens"   # source: [ROME] K1404 (appellation)
+  - "Chargé / Chargée de mission programmes européens"            # source: [ROME] K1404 (appellation)
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de montage de projets européens"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B44"
+    intitule: "Chargé-e d’appui au projet de recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B44"
+  - organisme: "France Travail – ROME 4.0"
+    code: "K1404"
+    intitule: "Chargé / Chargée de mission développement territorial (appellation « Chargé / Chargée de mission affaires et projets européens »)"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/K1404"
+missions:
+  - "Assurer une veille sur les appels à projets européens (Horizon Europe : ERC, MSCA, EIC) et les opportunités de financement."  # source: [CURIE] p. 12
+  - "Sensibiliser les chercheurs au dispositif de financement Horizon Europe."                                    # source: [CURIE] p. 12
+  - "Aider à constituer les consortiums et à rédiger les parties non scientifiques du dossier."                   # source: [CURIE] p. 12
+  - "Accompagner la planification du projet : budget, stratégie de valorisation et d’impact."                     # source: [CURIE] p. 12
+  - "Vérifier la conformité avec les exigences de la Commission européenne et préparer le dépôt."                 # source: [CURIE] p. 12
+  - "Contribuer à la phase après dépôt : négociation de la convention de financement, révisions."                 # source: [CURIE] p. 12
+competences:
+  - "Maîtrise des programmes de financement européens (Horizon Europe, ERC…)."          # source: [CURIE] p. 12
+  - "Connaissance des réglementations juridiques liées au projet de recherche."         # source: [CURIE] p. 12
+  - "Connaissance des règles de financement de la recherche publique."                  # source: [CURIE] p. 12
+  - "Maîtrise des outils de gestion financière et budgétaire."                          # source: [CURIE] p. 12
+  - "Pratique professionnelle de l’anglais."                                            # source: [CURIE] p. 12
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines : économie, finance, comptabilité, droit (emploi-type J2B44)."   # source: [REFERENS] J2B44
+  - source: "France Travail (ROME)"
+    niveau: "Concours de la fonction publique (catégorie A) ou bac+5 (fiche K1404)."             # source: [ROME] K1404
+formations_exemples:
+  - nom: "Master Études européennes et internationales – parcours Ingénierie en projets européens (IPE)"
+    etablissement: "Nantes Université"
+    niveau: "Master"
+    rncp: "RNCP39403"   # source: https://www.francecompetences.fr/recherche/rncp/39403/ (fiche nationale active, Nantes Université certificatrice)
+    url: "https://histoire.univ-nantes.fr/offre-de-formation/parcours-ingenierie-en-projets-europeens"
+  - nom: "DESU Ingénierie de projets et financements européens"
+    etablissement: "Université Paris 8"
+    niveau: "DESU"
+    rncp: null
+    url: "https://fc.univ-paris8.fr/-ingenierie-de-projets-et-financements-europeens-desu-"
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche"   # source: [REFERENS] J2B44 ; https://histoire.univ-nantes.fr/offre-de-formation/parcours-ingenierie-en-projets-europeens
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B44"
+    titre: "REFERENS III – J2B44"
+    consulte_le: 2026-10-02
+  - url: "https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome"
+    titre: "ROME 4.0 v61 – fiche K1404 (export open data)"
+    consulte_le: 2026-10-02
+  - url: "https://histoire.univ-nantes.fr/offre-de-formation/parcours-ingenierie-en-projets-europeens"
+    titre: "Nantes Université – Master EEI, parcours Ingénierie en projets européens (2026-2027)"
+    consulte_le: 2026-10-02
+  - url: "https://www.francecompetences.fr/recherche/rncp/39403/"
+    titre: "France compétences – RNCP39403 Master Études européennes et internationales"
+    consulte_le: 2026-10-02
+  - url: "https://fc.univ-paris8.fr/-ingenierie-de-projets-et-financements-europeens-desu-"
+    titre: "Université Paris 8 – DESU Ingénierie de projets et financements européens (session mars-juin 2027)"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel C.U.R.I.E. REFERENS J2B44 vise
+  « notamment les contrats européens », surtout après sélection (suivi, justification).
+  ROME n’a pas de fiche : « Chargé de mission affaires et projets européens » est une
+  appellation de K1404, fiche du développement territorial. Les deux formations visent
+  les projets européens en général ; le master de Nantes cite « Ingénieur projets
+  européens » et les établissements d’enseignement supérieur et de recherche parmi les
+  débouchés, le DESU de Paris 8 cite le « responsable fonds européens d’une … université ».
+  Un DESU n’a pas de code RNCP. Aucune enquête de rémunération publiée.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 12), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de montage de projet collaboratifs ANR"   # source: [CURIE] p. 12
+    metier: "montage-projets-anr"
+  - libelle: "Chargé·e de sensibilisation à la valorisation"   # source: [CURIE] p. 12
+    metier: "sensibilisation-valorisation"

@@ -1,0 +1,65 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-ap-hm
+nom: "Assistance Publique – Hôpitaux de Marseille"
+nom_complet: "Assistance Publique - Hôpitaux de Marseille"
+sigle: null
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "261300081"
+siret: "26130008100484"
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "13"
+adresse: "80 RUE BROCHIER 13005 MARSEILLE"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Marseille"
+site_web: "https://fr.ap-hm.fr/"
+page_utile: "https://fr.ap-hm.fr/recherche-clinique-et-innovation"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/assistance-publique-hopitaux-de-marseille/"
+    titre: "Assistance Publique – Hôpitaux de Marseille — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://fr.ap-hm.fr/"
+    titre: "Site officiel — Assistance Publique – Hôpitaux de Marseille"
+    consulte_le: 2026-09-28
+  - url: "https://fr.ap-hm.fr/recherche-clinique-et-innovation"
+    titre: "Recherche clinique et innovation — AP-HM"
+    consulte_le: 2026-09-28
+  - url: "https://fr.ap-hm.fr/mentions-legales"
+    titre: "Mentions légales — AP-HM"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/261300081"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "SIREN confirmé par le numéro de SIRET (26130008100484) que l’AP-HM publie dans ses mentions légales ; au registre, l’établissement porte le libellé « Centre hospitalier régional de Marseille »."
+note_publique: "Au registre, l’AP-HM porte le libellé « Centre hospitalier régional de Marseille »."

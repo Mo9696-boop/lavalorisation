@@ -1,0 +1,64 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-brest
+nom: "CHRU Brest"
+nom_complet: "Centre Hospitalier Régional et Universitaire de Brest"
+sigle: "CHRU"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "200023059"
+siret: "20002305900013"
+date_creation: null
+remplace_par: null
+region: "Bretagne"
+departement: "29"
+adresse: "5 AVENUE MARECHAL FOCH 29200 BREST"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Brest"
+site_web: "https://www.chu-brest.fr/"
+page_utile: "https://www.chu-brest.fr/la-recherche-clinique"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chru-brest/"
+    titre: "CHRU Brest — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-brest.fr/"
+    titre: "Site officiel — CHRU Brest"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-brest.fr/la-recherche-clinique"
+    titre: "La recherche clinique — CHU de Brest"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/200023059"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-brest.fr/mentions-legales"
+    titre: "Mentions légales — CHU de Brest (raison sociale)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Libellé au registre : « CENTRE HOSPITALIER REGIONAL ET UNIVERSITAIRE DE BREST »."

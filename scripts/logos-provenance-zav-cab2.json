@@ -1,0 +1,19 @@
+{
+ "genere_le": "2026-10-03",
+ "note": "Lot cab2 (49 derniers cabinets de conseil, fv-conseil-innovation a zs) : aucun logo ajoute ni remplace. Deux logos deplaces avec leur fiche retiree dans donnees-retirees/zero-a-verifier-2026-10-02/cab2/logos/ ; leurs entrees sont a retirer de scripts/logos-provenance.json lors de la fusion.",
+ "logos": {},
+ "retires": [
+  {
+   "id": "cabinet-conseil-whyn",
+   "fichier": "public/logos/cabinet-conseil-whyn.svg",
+   "deplace_vers": "donnees-retirees/zero-a-verifier-2026-10-02/cab2/logos/cabinet-conseil-whyn.svg",
+   "raison": "fiche retiree : conseil en strategie industrielle, hors du champ innovation / valorisation de la recherche"
+  },
+  {
+   "id": "cabinet-conseil-vaucher-tisseront",
+   "fichier": "public/logos/cabinet-conseil-vaucher-tisseront.png",
+   "deplace_vers": "donnees-retirees/zero-a-verifier-2026-10-02/cab2/logos/cabinet-conseil-vaucher-tisseront.png",
+   "raison": "fiche retiree : le cabinet n exerce plus sous son nom (activite reprise par Infinite Value, site officiel)"
+  }
+ ]
+}

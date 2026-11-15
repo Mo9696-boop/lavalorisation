@@ -1,0 +1,59 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, VIES.
+id: cabinet-conseil-agatheon-advisory
+nom: "Agatheon Advisory"
+nom_complet: "SRL Agatheon Advisory"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: "Chemin des Crolites 23/A, 7800 Ath, Belgique"
+chef_de_file: null
+rattachement: null
+nature: "SRL de droit belge, inscrite à la Banque-Carrefour des Entreprises (BCE) sous le numéro 1025.024.437"
+ville:
+  - "Ath (Belgique)"
+site_web: "https://agatheon.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Stratégie d’innovation santé naturelle"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation santé"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 6"
+    consulte_le: 2026-09-14
+  - url: https://agatheon.com/
+    titre: "Site officiel — Agatheon Advisory"
+    consulte_le: 2026-10-03
+  - url: https://agatheon.com/mentions-legales/
+    titre: "Mentions légales du site — Agatheon Advisory"
+    consulte_le: 2026-10-03
+  - url: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/1025024437
+    titre: "Commission européenne — VIES, validation du numéro de TVA"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Société belge : numéro BCE donné par les mentions légales du site, numéro de TVA déclaré valide par le système VIES de la Commission européenne (2026-10-03)."
+note_publique: "Société belge, identifiée par son numéro d’entreprise (BCE) plutôt que par un SIREN."

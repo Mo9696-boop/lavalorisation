@@ -1,0 +1,63 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-neoma-bs-incubateurs"
+nom: "NEOMA BS Incubateurs"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Grand Est / Normandie / Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "NEOMA Business School (SIREN 834295354, Mont-Saint-Aignan)"
+rattachement: null
+nature: null
+ville:
+  - "Reims"
+  - "Mont-Saint-Aignan"
+  - "Paris"
+site_web: "https://neoma-bs.com/about-neoma/innovation/entrepreneurship"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateurs de NEOMA Business School, à Reims, Rouen et Paris, qui accompagnent les équipes comptant au moins un étudiant ou diplômé de l'école, de l'idée à la première levée de fonds."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://neoma-bs.com/about-neoma/innovation/entrepreneurship"
+    titre: "NEOMA Business School — Become an entrepreneur"
+    consulte_le: 2026-10-03
+  - url: "https://startuplab.neoma-bs.fr/en/neoma-bs-incubators/about/"
+    titre: "NEOMA Startup Lab — About (adresses des incubateurs de Reims, Paris et Rouen)"
+    consulte_le: 2026-10-01
+  - url: "https://neoma-bs.com/legal-notice"
+    titre: "NEOMA Business School — Legal notice (RCS Rouen 834 295 354)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Un seul dispositif sur trois campus : Reims (59 rue Pierre Taittinger), Paris (6 rue Vandrezanne) et Rouen (1 rue du Maréchal Juin, Mont-Saint-Aignan). Programme de l'école : pas de SIREN propre, porteur NEOMA Business School (RCS Rouen 834 295 354). Le site startuplab.neoma-bs.fr présente un certificat de sécurité invalide, d'où le choix de la page de l'école comme site. L'ancienne fiche incubateur-neoma-business-school-startup-lab-reims est fusionnée ici le 2026-10-01."
+note_publique: "Un seul dispositif sur trois campus : Reims, Paris et Rouen (Mont-Saint-Aignan). Programme de l’école, porté par NEOMA Business School."

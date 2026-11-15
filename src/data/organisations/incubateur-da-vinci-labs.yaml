@@ -1,0 +1,62 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-da-vinci-labs"
+nom: "Da Vinci Labs"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "893943431"
+siret: "89394343100047"
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: "37"
+adresse: "7 PLACE DES PETITES BOUCHERIES 37000 TOURS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Tours"
+site_web: "https://www.davincilabs.eu/fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech : technologies quantiques, intelligence artificielle, biologie de synthèse"
+mission: "Incubateur et accélérateur deep tech qui aide scientifiques et fondateurs à créer des entreprises en IA, technologies quantiques et biologie de synthèse, y compris pour les demandes de subvention et la levée de fonds."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "4. Deeptech / technologies de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.davincilabs.eu/fr/"
+    titre: "Site officiel — Da Vinci Labs"
+    consulte_le: 2026-10-03
+  - url: "https://www.davincilabs.eu/fr/a-propos"
+    titre: "Da Vinci Labs — À propos"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/893943431"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — DA VINCI LABS"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN, SIRET et siège : la SAS « DA VINCI LABS » est inscrite au registre (active) à l'adresse que donne le pied de page du site (7 place des Petites Boucheries, 37000 Tours ; relus le 2026-10-03). Pas de page de mentions légales (404). Structure privée, sans adossement à un établissement public : type `incubateur-autre`."
+note_publique: "Structure privée, sans adossement à un établissement public."

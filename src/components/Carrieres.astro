@@ -1,0 +1,1400 @@
+---
+/**
+ * Les métiers de la valorisation, en accordéon.
+ *
+ * Six familles de métiers. Le parti pris est celui du reste de la page :
+ * le moins de texte possible — un nom de famille, un intitulé, une ligne de
+ * mission — et la profondeur renvoyée à une page dédiée plutôt qu’étalée ici.
+ *
+ * TOUT vient de `FAMILLES` (src/lib/metiers.ts). Le gabarit ne connaît aucune famille ni
+ * aucun métier en particulier : le compteur de chaque en-tête (« 3 métiers »)
+ * est calculé, jamais recopié. Ajouter une famille ou un métier ne demande
+ * donc aucune retouche du balisage, du style ou du script.
+ */
+import { getCollection } from 'astro:content';
+import { FAMILLES, NOMBRE_METIERS, urlMetier } from '../lib/metiers';
+import { ARCHITECTURE } from '../lib/architecture';
+import BoussoleCarriere from './BoussoleCarriere.astro';
+import BoutonNav from './BoutonNav.astro';
+import FigureMetier from './FigureMetier.astro';
+
+/*
+ * La section suit le menu « Carrière » (src/lib/architecture.ts) : ses deux
+ * entrées, dans le même ordre, avec leurs titres et leurs chapôs LUS dans
+ * l’arborescence — le menu et l’accueil ne peuvent pas diverger.
+ */
+/*
+ * `detail` : montre aussi, sous les portes, les Pépite par territoire,
+ * l’accordéon des métiers et les cinq bourses en cartes. Par défaut (page
+ * d’accueil) la section s’arrête à la boussole, aux deux portes et à une
+ * ligne de liens vers les offres : le détail est sur les pages Carrière.
+ */
+const { detail = false } = Astro.props as { detail?: boolean };
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'carriere')!;
+const portes = menu.categories.map((c) => ({ c, href: `/${menu.slug}/${c.slug}` }));
+const catEntrepreneuriat = menu.categories.find((c) => c.slug === 'entrepreneuriat-etudiant')!;
+const catMetiers = menu.categories.find((c) => c.metiers)!;
+const sousPepite = catEntrepreneuriat.sous.find((s) => s.types.includes('pepite'))!;
+const hrefPepite = `/${menu.slug}/${catEntrepreneuriat.slug}/${sousPepite.slug}`;
+
+/*
+ * Entrepreneuriat étudiant : uniquement ce que disent les fiches.
+ *  - le nombre de PEPITE, compté ;
+ *  - leur répartition par territoire, comptée depuis le champ `region` ;
+ *  - le réseau national (fiche organisme-pepite-france), avec son site ;
+ *  - le statut national d’étudiant-entrepreneur, cité TEL QUE l’écrit la
+ *    fiche du réseau (sa source : pepite-france.fr). Si la fiche cesse de le
+ *    dire, la ligne disparaît.
+ */
+const organisations = (await getCollection('organisations')).filter((o) => o.data.statut !== 'dissoute');
+const pepites = organisations.filter((o) => sousPepite.types.includes(o.data.type));
+/* Troisième porte (2026-10-18) : les cabinets de recrutement, comptés. */
+const TYPES_RECRUTEMENT = ['cabinet-recrutement'];
+const cabinets = organisations.filter((o) => TYPES_RECRUTEMENT.includes(o.data.type));
+const estRecrutement = (c: (typeof menu.categories)[number]) =>
+  c.sous.some((s) => s.types.some((t) => TYPES_RECRUTEMENT.includes(t)));
+const reseau = organisations.find((o) => o.data.id === 'organisme-pepite-france') ?? null;
+const snee =
+  (reseau?.data.voies_valorisation ?? []).find((v: string) => /étudiant-entrepreneur/i.test(v)) ?? null;
+const hoteReseau = reseau?.data.site_web
+  ? new URL(reseau.data.site_web).hostname.replace(/^www\./, '')
+  : null;
+
+/*
+ * Deux fiches écrivent la même région différemment (« PACA » et
+ * « Provence-Alpes-Côte d’Azur ») : on les réunit à l’affichage, sans toucher
+ * aux fiches. Apostrophes droites et courbes sont aussi confondues.
+ */
+const ALIAS_REGION: Record<string, string> = { PACA: 'Provence-Alpes-Côte d’Azur' };
+const nomRegion = (r: string | null | undefined) => {
+  const brut = (r ?? '').replace(/'/g, '’').trim();
+  return ALIAS_REGION[brut] ?? (brut || 'Territoire non renseigné');
+};
+const comptes = new Map<string, number>();
+for (const o of pepites) {
+  const nom = nomRegion(o.data.region);
+  comptes.set(nom, (comptes.get(nom) ?? 0) + 1);
+}
+const parTerritoire = [...comptes]
+  .map(([nom, n]) => ({ nom, n }))
+  .sort((a, b) => b.n - a.n || a.nom.localeCompare(b.nom, 'fr'));
+
+/**
+ * Où les offres se trouvent réellement.
+ *
+ * Trois destinations extérieures, VÉRIFIÉES une à une : chaque URL a été
+ * ouverte et sa page confirmée comme étant bien une bourse d’offres. C’est la
+ * règle de ce site — aucune adresse écrite de mémoire.
+ *
+ * Deux pistes ont été écartées, et c’est volontaire :
+ *
+ *  - une URL de recherche préfiltrée sur « valorisation de la recherche » côté
+ *    fonction publique renvoyait « 0 résultat ». Le lien pointe donc la liste
+ *    d’offres elle-même, qui existe et fonctionne, plutôt qu’une requête
+ *    fabriquée qui ne donne rien ;
+ *  - une recherche APEC préremplie aboutissait à un écran de connexion, pas à
+ *    des résultats. Envoyer le visiteur derrière un mur d’authentification
+ *    irait contre le principe du site — aucun compte, aucune inscription.
+ *
+ * Aucune de ces entrées ne porte d’étoile, de classement ni de « la meilleure
+ * pour ça » : le site ne hiérarchise pas les organisations qu’il cite.
+ */
+interface Bourse {
+  nom: string;
+  quoi: string;
+  url: string;
+  /**
+   * La fiche de l’organisation dans l’annuaire du site, quand elle existe :
+   * un lien discret sous la bourse, pour que la même structure se relie au
+   * lieu de se répéter. Le lien principal reste la bourse d’offres.
+   */
+  fiche?: string;
+}
+
+const BOURSES: Bourse[] = [
+  {
+    nom: 'Valodeck',
+    /*
+     * Le Réseau C.U.R.I.E. et le classement par familles de métiers sont
+     * confirmés par la plateforme elle-même. Deux affirmations ont en
+     * revanche été ÉCARTÉES faute de source : une mise en ligne « en avril
+     * 2026 » et une « V2 prévue ». Elles peuvent être vraies — elles ne sont
+     * simplement vérifiables nulle part, et ce site n’écrit pas de date qu’il
+     * n’a pas lue.
+     */
+    quoi: 'Les offres de toute la filière, rangées par les mêmes familles de métiers',
+    url: 'https://valodeck.fr',
+  },
+  {
+    nom: 'ABG',
+    quoi: 'Emplois, stages et sujets de thèse pour docteurs',
+    url: 'https://www.abg.asso.fr/fr/candidatOffres',
+    fiche: '/organisation/organisme-association-bernard-gregory',
+  },
+  {
+    nom: 'EURAXESS',
+    quoi: 'Les postes de la recherche dans plus de quarante pays',
+    url: 'https://euraxess.ec.europa.eu/jobs',
+  },
+  {
+    nom: 'Emploi CNRS',
+    quoi: 'Le portail des postes ouverts au CNRS',
+    url: 'https://emploi.cnrs.fr/',
+  },
+  {
+    nom: 'Choisir le service public',
+    quoi: 'Les postes ouverts en établissement public',
+    url: 'https://choisirleservicepublic.gouv.fr/nos-offres/',
+  },
+];
+
+/**
+ * L’adresse montrée sous le nom : l’hôte seul, sans `www.` ni chemin — la
+ * même règle que l’annuaire Conseil (hoteDe, Conseil.astro). Découpé à chaque
+ * point pour que le gabarit puisse y glisser une coupure permise (`<wbr>`) :
+ * « choisirleservicepublic.gouv.fr » passe à la ligne après un point, jamais
+ * au milieu d’un mot.
+ */
+function segmentsHote(url: string): string[] {
+  let hote = url;
+  try {
+    hote = new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    /* Adresse écrite à la main plus haut : ce repli ne sert qu’à ne jamais
+       faire tomber le build. */
+  }
+  return hote.split('.');
+}
+
+---
+
+
+<section class="carrieres trame" id="carriere" data-section-nav="carriere" aria-labelledby="carriere-titre">
+  <div class="enveloppe">
+    <!--
+      `data-boussole-zone` : là où la souris fait tourner l’aiguille de la
+      boussole ; `data-boussole-cibles` : les éléments qu’elle sait viser.
+    -->
+    <div class="carrieres__entete-section" data-boussole-zone>
+    <div class="carrieres__texte">
+    <h2 id="carriere-titre" class="carrieres__titre">
+      <span class="carrieres__mot"
+        >Carrière et orientation<!--
+          Le seul trait qui se dessine dans la section (primitive `data-trace`,
+          systeme.css). `pathLength="1"` normalise la longueur du tracé ; SANS
+          `vector-effect="non-scaling-stroke"`, qui le coupait après « Carri ».
+          La boîte 320 × 12 suit à peu près les proportions du mot affiché, le
+          tracé court de x 3 à x 317 : il souligne le mot entier sans que
+          l’étirement n’écrase le trait. En absolu — il ne décale rien (CLS).
+        -->
+        <svg
+          class="carrieres__trait"
+          viewBox="0 0 320 12"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            pathLength="1"
+            data-trace
+            d="M3 8.2c53.4-3.6 106.8 2.4 161.9-1.2 50.2-3.3 100.4 3.1 152.1-0.6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+    </h2>
+
+    <p class="carrieres__accroche chapo-section">{menu.chapo}</p>
+
+    </div>
+    <!--
+      Les grandes portes : exactement les entrées du menu Carrière (trois depuis le 2026-10-18),
+      dans son ordre, avec son titre et son chapô. Le bouton est celui des
+      pages de catégorie (BoutonNav), en grand.
+    -->
+    <div class="carrieres__portes" data-boussole-cibles>
+      {
+        portes.map(({ c, href }) => (
+          <BoutonNav
+            href={href}
+            titre={c.titre}
+            chapo={c.chapo}
+            grand
+            vt={`vt-${c.slug}`}
+            compte={c.metiers ? null : estRecrutement(c) ? cabinets.length : pepites.length}
+            types={c.metiers ? [] : estRecrutement(c) ? TYPES_RECRUTEMENT : sousPepite.types}
+            mesure={c.metiers ? `${NOMBRE_METIERS} métiers · ${FAMILLES.length} familles` : null}
+          />
+        ))
+      }
+    </div>
+    <div class="carrieres__boussole"><BoussoleCarriere /></div>
+    </div>
+
+    {
+    detail ? (
+    <Fragment>
+    <!-- 1. Entrepreneuriat étudiant : les faits des fiches, rien d’autre. -->
+    <div class="carrieres__partie" aria-labelledby="carriere-entrepreneuriat">
+      <h3 id="carriere-entrepreneuriat" class="carrieres__partie-titre">
+        <a href={`/${menu.slug}/${catEntrepreneuriat.slug}`}>{catEntrepreneuriat.titre}</a>
+      </h3>
+      <div class="carrieres__pepite">
+        <div class="carrieres__pepite-faits">
+          <p class="carrieres__nombre">
+            <span class="carrieres__nombre-valeur">{pepites.length}</span>
+            <span class="carrieres__nombre-libelle">
+              Pépite dans l’annuaire : {sousPepite.chapo.charAt(0).toLowerCase() + sousPepite.chapo.slice(1)}
+            </span>
+          </p>
+          <dl class="carrieres__faits">
+            {
+              reseau && (
+                <div>
+                  <dt>Réseau national</dt>
+                  <dd>
+                    <a href={`/organisation/${reseau.data.id}`}>{reseau.data.nom}</a>
+                    {hoteReseau && (
+                      <>
+                        {' · '}
+                        <a class="carrieres__hote" href={reseau.data.site_web} rel="noopener">
+                          {hoteReseau}
+                        </a>
+                      </>
+                    )}
+                  </dd>
+                </div>
+              )
+            }
+            {
+              snee && (
+                <div>
+                  <dt>Statut</dt>
+                  <dd>
+                    {snee}
+                    <span class="carrieres__fait-source"> (fiche {reseau!.data.nom})</span>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+          <a class="carrieres__voir" href={hrefPepite}>
+            <span>Voir les {pepites.length} Pépite</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- La répartition : un point par PEPITE, une ligne par territoire. -->
+        <figure class="carrieres__territoires">
+          <ul class="carrieres__terr-liste">
+            {
+              parTerritoire.map((t) => (
+                <li class="carrieres__terr">
+                  <span class="carrieres__terr-nom">{t.nom}</span>
+                  <span class="carrieres__terr-points" aria-hidden="true">
+                    {Array.from({ length: t.n }, () => (
+                      <i />
+                    ))}
+                  </span>
+                  <span class="carrieres__terr-n">{t.n}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <figcaption class="carrieres__legende">
+            Les {pepites.length} Pépite de l’annuaire, un point par pôle, rangés par
+            territoire (champ « région » de chaque fiche).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 2. Métiers et parcours : l’accordion, la provenance, les offres. -->
+    <div class="carrieres__partie" aria-labelledby="carriere-metiers">
+      <h3 id="carriere-metiers" class="carrieres__partie-titre">
+        <a href={`/${menu.slug}/${catMetiers.slug}`}>{catMetiers.titre}</a>
+      </h3>
+
+    <!--
+      Un accordéon, pas six panneaux ouverts : toutes les missions affichées d’un
+      bloc redeviendraient le mur de texte que la section cherche à éviter.
+
+      Chaque en-tête est un vrai `<button>` portant `aria-expanded` et
+      `aria-controls` — le clavier fonctionne donc sans une ligne de script
+      (Entrée et Espace sont natifs), le script n’ajoutant que la navigation
+      aux flèches.
+
+      La barre appartient à la FAMILLE, pas au bouton : quand le volet s’ouvre
+      (primitive `.depli`), elle s’allonge avec lui et devient l’axe de la
+      liste, une graduation par métier. Rien n’est mesuré.
+    -->
+    <div class="carrieres__liste">
+      {
+        FAMILLES.map((f, i) => (
+          <div class="carrieres__famille" data-ouvert={i === 0 ? 'true' : 'false'}>
+            <span class="carrieres__barre" aria-hidden="true" />
+            <h4 class="carrieres__entete">
+              <button
+                type="button"
+                class="carrieres__bouton"
+                id={`famille-${f.id}`}
+                aria-expanded={i === 0 ? 'true' : 'false'}
+                aria-controls={`volet-${f.id}`}
+              >
+                <span class="carrieres__label">
+                  <span class="carrieres__fleche" aria-hidden="true">
+                    →
+                  </span>
+                  {f.label}
+                </span>
+                <span class="carrieres__compte">
+                  {f.metiers.length}
+                  <span class="carrieres__compte-unite">
+                    {f.metiers.length > 1 ? 'métiers' : 'métier'}
+                  </span>
+                </span>
+                <svg
+                  class="carrieres__chevron"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </h4>
+
+            <div
+              class="depli carrieres__volet"
+              id={`volet-${f.id}`}
+              role="region"
+              aria-labelledby={`famille-${f.id}`}
+            >
+              <div class="depli__corps">
+                <ul class="carrieres__metiers">
+                  {f.metiers.map((m, j) => (
+                    <li class="carrieres__metier" style={`--i:${j}`}>
+                      <a class="carrieres__metier-lien" href={urlMetier(m.slug)}>
+                        <span class="carrieres__metier-fig">
+                          <FigureMetier slug={m.slug} taille="petit" />
+                        </span>
+                        <span class="carrieres__metier-titre">
+                          {m.titre}
+                          {m.evolution && <span class="carrieres__evolution">Évolution</span>}
+                        </span>
+                        <span class="carrieres__metier-mission">{m.mission}</span>
+                        <span class="carrieres__metier-fiche">
+                          Lire la fiche <span aria-hidden="true">→</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- D’où vient la liste : dit une fois, sous l’accordéon. -->
+    <p class="carrieres__provenance">
+      Familles et intitulés d’après le référentiel des métiers du
+      <a href="/organisation/organisme-reseau-curie">Réseau C.U.R.I.E.</a> ; chaque fiche donne ses
+      équivalences officielles (REFERENS III, ROME, APEC, ONISEP) et ses sources.
+    </p>
+
+    <!--
+      Les métiers ci-dessus disent ce que sont ces postes ; ceci dit où on les
+      trouve. Liens sortants — `rel="noopener"` sans `target="_blank"`, la
+      convention déjà en place sur le site (voir LienOutil.astro) : la
+      destination s’ouvre dans le même onglet, et le visiteur garde la main
+      sur son propre bouton « retour ».
+
+      L’adresse réelle s’affiche sous chaque nom : on sait où l’on va avant de
+      cliquer. Cinq cartes sur une rangée sur grand écran ; en dessous, cinq
+      lignes compactes (nom, adresse, ↗).
+    -->
+    <div class="carrieres__offres">
+      <h4 class="carrieres__offres-titre">Où trouver les offres</h4>
+      <ul class="carrieres__bourses">
+        {
+          BOURSES.map((b) => (
+            <li>
+              <a class="carrieres__bourse" href={b.url} rel="noopener">
+                <span class="carrieres__bourse-txt">
+                  <span class="carrieres__bourse-nom">{b.nom}</span>
+                  <span class="carrieres__bourse-hote">
+                    {segmentsHote(b.url).map((s, k) => (k > 0 ? <>.<wbr />{s}</> : s))}
+                  </span>
+                </span>
+                <span class="carrieres__bourse-quoi">{b.quoi}</span>
+                <span class="carrieres__bourse-signe" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              {b.fiche && (
+                <a class="carrieres__bourse-fiche" href={b.fiche}>
+                  Fiche {b.nom} dans l’annuaire
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    </div>
+    </Fragment>
+    ) : (
+    <!--
+      Accueil : la boussole et les deux portes suffisent. Le détail (les
+      Pépite par territoire, l’accordéon des métiers) vit sur les pages
+      /carriere/entrepreneuriat-etudiant(/pepite) et
+      /carriere/metiers-et-parcours. Les bourses d’offres n’existent qu’ici :
+      elles restent, en une ligne de liens.
+    -->
+    <div class="carrieres__offres carrieres__offres--ligne">
+      <h3 class="carrieres__offres-titre">Où trouver les offres</h3>
+      <ul class="carrieres__bourses-ligne">
+        {
+          BOURSES.map((b) => (
+            <li>
+              <a class="carrieres__bourse-lien" href={b.url} rel="noopener">
+                {b.nom}
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    )
+    }
+
+    <div class="carrieres__cloture">
+      <a class="bouton bouton--primaire" href="/newsletters">
+        Voir les newsletters du secteur
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * Mouvement (DESIGN.md, « Mouvement ») : rien n'est caché ni retardé. Le
+   * seul geste d'arrivée est le trait sous le titre ; ensuite, ne bouge que
+   * ce qui change d'état — un volet qui s'ouvre, l'axe qui s'allonge avec
+   * lui, une graduation par métier.
+   */
+  /* `overflow-x: clip` : la boussole déborde volontairement à droite (70rem+),
+     la page la coupe sans barre de défilement horizontale.
+     `clip` (et non `hidden`) ne crée ni conteneur de défilement ni contexte
+     d'empilement : le fondu `darken` de la boussole voit toujours le papier
+     de la section. */
+  .carrieres {
+    position: relative;
+    padding-block: var(--e-16);
+    background: var(--fond);
+    overflow-x: clip;
+  }
+
+  /* ---------------- En-tête ---------------- */
+  /* Titre, accroche et portes à gauche ; la boussole à droite (70rem+),
+     posée sur la page et un peu coupée par son bord droit. */
+  .carrieres__entete-section {
+    display: grid;
+    gap: var(--e-6);
+  }
+  /*
+   * La boussole. `--b` : le côté de son image,
+   * carrée. La gravure n'en occupe qu'une partie : le cadran 72,8 % de la
+   * largeur (de 13,7 % à 86,4 %, centré), l'anneau et le boîtier de 7 % à
+   * 93 % de la hauteur, la lecture du cap juste dessous. Les marges
+   * verticales négatives retirent le papier vide au-dessus et au-dessous :
+   * c'est la gravure, pas son cadre, qui prend la place. L'image ne capte pas
+   * la souris (son papier vide peut toucher l'écart avec les portes).
+   * Téléphone : sous les portes, le cadran sur toute la largeur utile.
+   * Tablette : même chose, plafonné à 36rem d'image.
+   */
+  .carrieres__boussole {
+    --b: min(calc(100% / 0.728), 36rem);
+    justify-self: start;
+    width: var(--b);
+    margin-left: calc((100% - var(--b)) / 2);
+    margin-block: calc(-0.065 * var(--b)) calc(-0.025 * var(--b));
+    pointer-events: none;
+  }
+  /*
+   * Le titre en haut à gauche ; les portes dessous, empilées à gauche et
+   * plafonnées à 36rem de large (elles ne s'étirent plus sur la moitié de
+   * l'écran). La boussole à droite, centrée sur la hauteur du bloc, posée
+   * sur la page et COUPÉE par son bord droit : `--f` (20 %) du diamètre du
+   * cadran sort de l'écran, jamais le moyeu ni l'aiguille. Sa taille suit
+   * la largeur ET la hauteur de l'écran : titre, portes, boussole et lecture
+   * du cap tiennent ensemble dans un écran d'ordinateur portable (1366 × 768
+   * compris). `--b-grand` : défini ici pour la grille, repris par la
+   * boussole.
+   */
+  @media (min-width: 70rem) {
+    /* Le titre sur UNE ligne, au-dessus de tout ; dessous, les portes à
+       gauche et la boussole juste à côté d'elles (pas collée au bord droit :
+       plus de grand vide entre les deux). Sa taille suit la hauteur restante
+       de l'écran sous le titre ; elle ne déborde à droite que si la colonne
+       est plus étroite qu'elle. */
+    .carrieres__entete-section {
+      --b-grand: min(clamp(32rem, 44vw, 54rem), calc((100svh - 17rem) / 0.9));
+      grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+      grid-template-areas: 'texte texte' 'portes boussole';
+      column-gap: var(--e-6);
+      row-gap: 0;
+    }
+    .carrieres__texte {
+      grid-area: texte;
+    }
+    .carrieres__titre {
+      white-space: nowrap;
+    }
+    .carrieres__entete-section .carrieres__portes {
+      grid-area: portes;
+      /* Les portes gardent leur hauteur naturelle, centrées sur la boussole. */
+      align-self: center;
+      align-content: center;
+    }
+    /* La boussole est CENTRÉE dans sa colonne : autant d'air à gauche (vers
+       les portes) qu'à droite (vers le bord de page). L'ensemble s'équilibre
+       au lieu de pencher d'un côté. */
+    .carrieres__boussole {
+      --b: var(--b-grand);
+      grid-area: boussole;
+      align-self: center;
+      justify-self: center;
+      margin-inline: 0;
+    }
+  }
+  @media (min-width: 70rem) {
+    .carrieres__entete-section .carrieres__portes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-5);
+    }
+  }
+  .carrieres__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+  }
+  /* `position: relative` SANS `z-index` : de quoi ancrer le trait en absolu,
+     sans créer de contexte d'empilement (voir la note du héros). */
+  .carrieres__mot {
+    position: relative;
+    display: inline-block;
+  }
+  .carrieres__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    color: var(--lv-bleu);
+  }
+
+  /* ---------------- Les deux portes (le menu Carrière) ---------------- */
+  .carrieres__portes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-5);
+    margin-top: var(--e-10);
+  }
+  @media (min-width: 48rem) {
+    .carrieres__portes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--e-8);
+    }
+  }
+
+  /* ---------------- Les deux parties ---------------- */
+  .carrieres__partie {
+    margin-top: var(--e-16);
+    scroll-margin-top: var(--e-20);
+  }
+  .carrieres__partie-titre {
+    margin: 0;
+    padding-bottom: var(--e-3);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: var(--i-titre);
+  }
+  .carrieres__partie-titre a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .carrieres__partie-titre a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .carrieres__partie-titre a:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+
+  /* ---------------- Entrepreneuriat étudiant ---------------- */
+  .carrieres__pepite {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-10);
+    margin-top: var(--e-8);
+  }
+  @media (min-width: 60rem) {
+    .carrieres__pepite {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--e-16);
+    }
+  }
+  .carrieres__nombre {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-4);
+    margin: 0;
+  }
+  .carrieres__nombre-valeur {
+    font-family: var(--f-titre);
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--encre);
+  }
+  .carrieres__nombre-libelle {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    max-width: 30ch;
+  }
+  .carrieres__faits {
+    display: grid;
+    gap: var(--e-3);
+    margin: var(--e-8) 0 0;
+    padding: var(--e-4) 0 0;
+    border-top: 1px solid var(--filet);
+  }
+  .carrieres__faits > div {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    gap: var(--e-3);
+    align-items: baseline;
+  }
+  .carrieres__faits dt {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .carrieres__faits dd {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+    overflow-wrap: break-word;
+  }
+  .carrieres__faits a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .carrieres__faits a:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .carrieres__hote {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+  }
+  .carrieres__fait-source {
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  /* Même pastille noire que la clôture de la section. */
+  .carrieres__voir {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    margin-top: var(--e-8);
+    padding: var(--e-3) var(--e-6);
+    border-radius: 999px;
+    background: var(--encre);
+    color: var(--n-0);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .carrieres__voir:hover {
+    background: var(--carriere);
+  }
+  .carrieres__voir:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+
+  .carrieres__territoires {
+    margin: 0;
+    min-width: 0;
+  }
+  .carrieres__terr-liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .carrieres__terr {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 2.5ch;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 26px;
+    border-bottom: 1px solid var(--filet);
+  }
+  .carrieres__terr-nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    line-height: var(--i-dense);
+    padding-block: 3px;
+  }
+  .carrieres__terr-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .carrieres__terr-points i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--encre-2);
+  }
+  .carrieres__terr-n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--texte-2);
+  }
+  .carrieres__legende {
+    margin-top: var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Les familles ---------------- */
+  .carrieres__liste {
+    margin-top: var(--e-10);
+    /* Retrait des métiers sous l'en-tête : il fixe aussi la longueur des
+       graduations, qui partent de l'axe. */
+    --retrait: var(--e-8);
+  }
+  .carrieres__famille {
+    position: relative;
+  }
+  /*
+   * La barre de la famille, à l'encre (une famille n'est pas un stade). Elle
+   * court sur TOUTE la hauteur de la famille : fermée, c'est le repère de
+   * l'en-tête ; ouverte, elle suit le volet qui se déplie et devient l'axe
+   * des métiers.
+   */
+  .carrieres__barre {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--encre-4);
+    pointer-events: none;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .carrieres__famille:has(.carrieres__bouton:hover) .carrieres__barre {
+    background: var(--encre-2);
+  }
+  .carrieres__famille[data-ouvert='true'] .carrieres__barre {
+    background: var(--encre-1);
+  }
+
+  .carrieres__entete {
+    margin: 0;
+    font: inherit;
+  }
+  .carrieres__bouton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--e-5);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-5) var(--e-4) var(--e-5) var(--e-8);
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--texte);
+    font-family: var(--f-titre);
+    border-radius: var(--r-2);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .carrieres__bouton:hover {
+    background: color-mix(in srgb, var(--encre-1) 4%, transparent);
+  }
+  .carrieres__bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+
+  .carrieres__label {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(1.125rem, 2vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+    transition: transform var(--d-court) var(--courbe);
+  }
+  /* Au plus `--trajet` (12 px, 0 en mouvement réduit). */
+  .carrieres__bouton:hover .carrieres__label,
+  .carrieres__bouton:focus-visible .carrieres__label {
+    transform: translateX(min(10px, var(--trajet)));
+  }
+  /* En absolu dans le retrait réservé plus haut : la flèche entre sans
+     pousser le libellé, donc sans décalage de mise en page. */
+  .carrieres__fleche {
+    position: absolute;
+    right: 100%;
+    margin-right: 0.35em;
+    color: var(--encre-1);
+    opacity: 0;
+    transition: opacity var(--d-court) var(--courbe);
+  }
+  .carrieres__bouton:hover .carrieres__fleche,
+  .carrieres__bouton:focus-visible .carrieres__fleche {
+    opacity: 1;
+  }
+
+  .carrieres__compte {
+    flex-shrink: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .carrieres__chevron {
+    flex-shrink: 0;
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .carrieres__famille[data-ouvert='true'] .carrieres__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Le volet : primitive `.depli` de systeme.css (ouvert par
+     `[data-ouvert='true'] > .depli`). */
+  .carrieres__metiers {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--e-5) var(--retrait);
+  }
+  .carrieres__metier {
+    position: relative;
+    /* Corps et interligne de l'intitulé : `lh` place la graduation au milieu
+       de sa première ligne. */
+    font-size: var(--t-base);
+    line-height: var(--i-titre);
+  }
+  /*
+   * Une graduation par métier, posée sur l'axe : trois traits, trois métiers.
+   * 8 × 2 px, collée à droite de la barre de 3 px.
+   */
+  .carrieres__metier::before {
+    content: '';
+    position: absolute;
+    left: calc(3px - var(--retrait));
+    top: calc(50% - 1px);
+    width: 8px;
+    height: 2px;
+    background: var(--encre-1);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  /*
+   * Le seul mouvement du volet, en plus du dépli lui-même : les graduations
+   * sortent de l'axe l'une après l'autre (40 ms d'écart, 6 pas au plus). Le
+   * TEXTE des métiers n'attend jamais. L'état de départ n'existe que sous
+   * `html.mouvement` : sans JS ou en mouvement réduit, elles sont là.
+   */
+  :global(html.mouvement) .carrieres__metier::before {
+    transition: transform var(--d-long) var(--courbe);
+  }
+  :global(html.mouvement) .carrieres__famille:not([data-ouvert='true']) .carrieres__metier::before {
+    transform: scaleX(0);
+  }
+  :global(html.mouvement) .carrieres__famille[data-ouvert='true'] .carrieres__metier::before {
+    transition-delay: calc(min(var(--i, 0), var(--cascade-max)) * var(--d-pas));
+  }
+
+  .carrieres__metier-lien {
+    display: grid;
+    grid-template-columns: auto minmax(0, 20rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-4);
+    padding: var(--e-3) var(--e-4);
+    min-height: 48px;
+    text-decoration: none;
+    color: var(--texte);
+    border-radius: var(--r-2);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  a.carrieres__metier-lien:hover {
+    background: color-mix(in srgb, var(--encre-1) 5%, transparent);
+  }
+  a.carrieres__metier-lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  /* La vignette du métier : le dessin seul, immobile (FigureMetier, petit). */
+  .carrieres__metier-fig {
+    display: flex;
+    align-items: center;
+  }
+  .carrieres__metier-titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .carrieres__metier-mission {
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .carrieres__metier-fiche {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primaire);
+    white-space: nowrap;
+  }
+
+  .carrieres__provenance {
+    margin: var(--e-5) 0 0;
+    max-width: 72ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .carrieres__provenance a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .carrieres__provenance a:hover {
+    color: var(--primaire-texte);
+  }
+
+  /* ---------------- Où trouver les offres ---------------- */
+  /* Version accueil : une ligne de liens, rien d'autre. */
+  .carrieres__bourses-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .carrieres__bourse-lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--texte);
+    text-decoration: underline;
+    text-decoration-color: var(--encre-4);
+    text-underline-offset: 4px;
+    transition: color var(--d-court) var(--courbe);
+  }
+  .carrieres__bourse-lien:hover {
+    color: var(--primaire-texte);
+    text-decoration-color: currentColor;
+  }
+  .carrieres__bourse-lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .carrieres__offres {
+    margin-top: var(--e-10);
+  }
+  .carrieres__offres-titre {
+    margin: 0 0 var(--e-4);
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--texte-2);
+  }
+  /*
+   * Sous 75rem : une liste compacte, une ligne par site, dans un seul cadre
+   * dessiné au trait d'encre. Au-dessus : cinq cartes sur UNE rangée (plus de
+   * cinquième carte orpheline sur une deuxième ligne).
+   */
+  .carrieres__bourses {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .carrieres__bourses > li + li {
+    border-top: 1px solid var(--filet);
+  }
+  .carrieres__bourses > li {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .carrieres__bourse {
+    flex: 1 1 auto;
+  }
+  /* Le renvoi vers la fiche de l'annuaire : discret, en mono, sous la bourse.
+     Le lien principal reste la bourse d'offres. */
+  .carrieres__bourse-fiche {
+    align-self: flex-start;
+    margin: 0 var(--e-4) var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+    text-decoration: underline;
+    text-decoration-color: var(--encre-4);
+    text-underline-offset: 3px;
+  }
+  .carrieres__bourse-fiche:hover {
+    color: var(--primaire-texte);
+    text-decoration-color: currentColor;
+  }
+  .carrieres__bourse-fiche:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  @media (pointer: coarse) {
+    .carrieres__bourse-fiche {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block: calc(-1 * var(--e-2)) 0;
+    }
+  }
+  /* « Évolution » : une étape de carrière, pas un poste d'entrée. Étiquette
+     à l'encre, au trait — aucune couleur de stade. */
+  .carrieres__evolution {
+    display: inline-block;
+    margin-left: var(--e-2);
+    padding: 0 var(--e-1);
+    border: 1px solid var(--encre-3);
+    border-radius: var(--r-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+    vertical-align: 0.1em;
+    white-space: nowrap;
+  }
+  .carrieres__bourse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+    align-items: baseline;
+    gap: var(--e-2) var(--e-5);
+    min-height: 48px;
+    padding: var(--e-3) var(--e-4);
+    color: var(--texte);
+    text-decoration: none;
+    transition:
+      background-color var(--d-court) var(--courbe),
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .carrieres__bourse:hover {
+    background: var(--n-50);
+  }
+  .carrieres__bourse:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  /* Le nom et l'adresse partagent une ligne tant qu'ils tiennent ; sinon
+     l'adresse passe dessous, entière. */
+  .carrieres__bourse-txt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px var(--e-3);
+    min-width: 0;
+  }
+  .carrieres__bourse-nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+  }
+  /* Coupure permise après chaque point (`<wbr>` du gabarit), jamais au milieu
+     d'un mot ; `break-word` n'intervient qu'en dernier recours, si un seul
+     segment ne tenait pas sur la largeur entière. */
+  .carrieres__bourse-hote {
+    min-width: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+    overflow-wrap: break-word;
+  }
+  .carrieres__bourse-quoi {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  /* Le signe de lien sortant avance d'un cheveu au survol : il dit « on
+     quitte le site », le mouvement le confirme. */
+  .carrieres__bourse-signe {
+    color: var(--primaire);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .carrieres__bourse:hover .carrieres__bourse-signe {
+    transform: translate(min(2px, var(--trajet)), max(-2px, calc(-1 * var(--trajet))));
+  }
+
+  @media (min-width: 75rem) {
+    .carrieres__bourses {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--e-3);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .carrieres__bourses > li + li {
+      border-top: 0;
+    }
+    /* Cartouches dessinées au trait d'encre, comme les étiquettes de la
+       section Financement : elles se distinguent de la pastille noire de la
+       clôture, qui reste l'action principale. */
+    .carrieres__bourse {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: var(--e-2) var(--e-3);
+      /* Pas de hauteur à 100 % : la case s'étire en flex (voir plus haut),
+         ce qui laisse sa place au renvoi vers l'annuaire sous la carte. */
+      padding: var(--e-4);
+      border: 1.5px solid var(--encre);
+      border-radius: var(--r-2);
+      background: var(--n-0);
+      box-shadow: var(--dure-0);
+    }
+    .carrieres__bourse:hover {
+      transform: translate(max(-3px, calc(-1 * var(--trajet))), max(-3px, calc(-1 * var(--trajet))));
+      box-shadow: 3px 3px 0 0 var(--encre);
+    }
+    .carrieres__bourse:focus-visible {
+      outline-offset: 2px;
+    }
+    .carrieres__bourse-txt {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 3px;
+    }
+    .carrieres__bourse-quoi {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .carrieres__bourse-signe {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .carrieres__bourse-fiche {
+      margin: var(--e-2) 0 0;
+    }
+  }
+
+  /* ---------------- La clôture ---------------- */
+  .carrieres__cloture {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-5);
+    margin-top: var(--e-10);
+    padding-top: var(--e-6);
+    border-top: 1px solid var(--filet);
+  }
+  /* Sans JavaScript, tous les replis restent ouverts : l'information ne
+     dépend jamais du script. */
+  :global(html:not(.js)) .carrieres__volet {
+    grid-template-rows: 1fr;
+  }
+  :global(html:not(.js)) .carrieres__volet > .depli__corps {
+    visibility: visible;
+  }
+
+  /* ---------------- Téléphone ---------------- */
+  @media (max-width: 48rem) {
+    .carrieres {
+      padding-block: var(--e-12);
+    }
+    .carrieres__liste {
+      --retrait: var(--e-5);
+    }
+    .carrieres__label {
+      font-size: clamp(1.0625rem, 5.4vw, 1.5rem);
+    }
+    .carrieres__bouton {
+      gap: var(--e-3);
+      padding: var(--e-4) var(--e-2) var(--e-4) var(--e-5);
+    }
+    /* Au doigt il n'y a pas de survol : la flèche ne serait jamais vue et
+       volerait de la place au libellé. Le compte, lui, reste : c'est une
+       donnée. */
+    .carrieres__fleche {
+      display: none;
+    }
+    /* Le chiffre seul à l'œil (comme l'annuaire Conseil) : le libellé de
+       famille garde la largeur. Le mot reste lu à voix haute. */
+    .carrieres__compte-unite {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    /* Le métier s'empile : intitulé au-dessus, mission et lien en dessous,
+       la vignette à gauche sur toute la hauteur. */
+    .carrieres__metier-lien {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--e-1) var(--e-3);
+      padding: var(--e-3) var(--e-2);
+    }
+    .carrieres__metier-fig {
+      grid-row: 1 / span 3;
+      align-self: start;
+    }
+    .carrieres__metier-titre,
+    .carrieres__metier-mission,
+    .carrieres__metier-fiche {
+      grid-column: 2;
+    }
+    .carrieres__terr {
+      grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 2.5ch;
+    }
+    .carrieres__faits > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    /* Une ligne par site : nom, adresse, ↗. La phrase descriptive reste lue
+       à voix haute mais ne double plus la hauteur de chaque ligne. */
+    .carrieres__bourse {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: var(--e-3);
+    }
+    .carrieres__bourse-quoi {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .carrieres__cloture {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
+
+<script>
+  // Progressive : la page est complète sans script, le script ajoute le repli.
+  const liste = document.querySelector<HTMLElement>('.carrieres__liste');
+  if (liste) {
+    const boutons = Array.from(liste.querySelectorAll<HTMLButtonElement>('.carrieres__bouton'));
+
+    const ouvrir = (index: number) => {
+      boutons.forEach((bouton, i) => {
+        /* Une seule famille ouverte à la fois : rouvrir celle qui l’est déjà
+           la referme, sinon un clic sur l’en-tête courant ne ferait rien. */
+        const famille = bouton.closest<HTMLElement>('.carrieres__famille')!;
+        const etaitOuvert = famille.dataset.ouvert === 'true';
+        const ouvert = i === index ? !etaitOuvert : false;
+        famille.dataset.ouvert = String(ouvert);
+        bouton.setAttribute('aria-expanded', String(ouvert));
+      });
+    };
+
+    boutons.forEach((bouton, i) => {
+      // Entrée et Espace sont natifs sur un `<button>` : rien à ajouter.
+      bouton.addEventListener('click', () => ouvrir(i));
+
+      bouton.addEventListener('keydown', (e) => {
+        const touches: Record<string, number> = {
+          ArrowDown: i + 1,
+          ArrowUp: i - 1,
+          Home: 0,
+          End: boutons.length - 1,
+        };
+        const cible = touches[e.key];
+        if (cible === undefined) return;
+        e.preventDefault();
+        boutons[(cible + boutons.length) % boutons.length].focus();
+      });
+    });
+  }
+</script>

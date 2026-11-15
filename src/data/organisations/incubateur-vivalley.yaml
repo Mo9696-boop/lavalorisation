@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-vivalley"
+nom: "Vivalley"
+nom_complet: null
+sigle: null
+type: "technopole"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: null
+adresse: null
+chef_de_file: "Communauté d'agglomération de Lens-Liévin"
+rattachement: null
+nature: null
+ville:
+  - "Liévin"
+site_web: "https://vivalley.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Sport, santé et bien-être"
+mission: "Pôle de la communauté d'agglomération de Lens-Liévin qui accompagne les projets innovants s'appuyant sur l'activité physique pour améliorer la santé et le bien-être."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://vivalley.fr/"
+    titre: "Site officiel — Vivalley, cluster sport, santé et bien-être"
+    consulte_le: 2026-10-03
+  - url: "https://vivalley.fr/presentation/"
+    titre: "Vivalley — Présentation (pôle porté par la communauté d'agglomération de Lens-Liévin)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le site se présente comme un cluster sport-santé-bien-être et la page Présentation le rattache à la stratégie de la communauté d'agglomération de Lens-Liévin ; pas de mentions légales lisibles ni de SIREN propre trouvé. Le rangement parmi les incubateurs reste discutable (cluster plutôt qu'incubateur)."
+note_publique: "Se présente comme un cluster sport-santé-bien-être, rattaché à la stratégie de la communauté d’agglomération de Lens-Liévin."

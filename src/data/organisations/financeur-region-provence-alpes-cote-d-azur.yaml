@@ -1,0 +1,66 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-provence-alpes-cote-d-azur"
+nom: "Région Sud – Provence-Alpes-Côte d'Azur"
+nom_complet: "Région Provence-Alpes-Côte d'Azur"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "231300021"
+siret: "23130002100012"
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: null
+adresse: "27 place Jules Guesde, 13002 Marseille"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Marseille"
+site_web: "https://www.maregionsud.fr/"
+page_utile: "https://www.maregionsud.fr/vos-aides/detail/pia4-regionalise-projets-dinnovation"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "France 2030 régionalisé – Projets d'innovation, avec l'État"
+  - "Sud Investissement : prise de participation ou obligations convertibles de 200 000 € à 2 M€"
+  - "Accès aux financements européens pour les PME (AFE PME)"
+mission: "Cheffe de file du développement économique, la Région Sud accompagne les entreprises à tous les stades de leur activité, dont l'innovation ; avec l'État, elle finance dans le cadre de France 2030 les études préalables et premiers développements de projets innovants, et intervient en fonds propres via Sud Investissement."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.maregionsud.fr/"
+    titre: "Région Sud – Provence-Alpes-Côte d'Azur — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.maregionsud.fr/mentions-legales"
+    titre: "Région Sud – Provence-Alpes-Côte d'Azur — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.maregionsud.fr/ma-region/cest-quoi-la-region/economie-et-emploi"
+    titre: "Région Sud — Économie et emploi"
+    consulte_le: "2026-10-05"
+  - url: "https://www.maregionsud.fr/vos-aides/detail/pia4-regionalise-projets-dinnovation"
+    titre: "Région Sud — France 2030 régionalisé – Projets d'innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://www.maregionsud.fr/vos-aides/detail/sud-investissement"
+    titre: "Région Sud — Sud Investissement"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=231300021"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION PROVENCE-ALPES-COTE D'AZUR, SIREN 231300021, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. « Région Sud » est le nom d'usage affiché par le site."
+note_publique: "« Région Sud » est le nom d’usage affiché par le site."

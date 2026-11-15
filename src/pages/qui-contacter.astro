@@ -1,0 +1,18 @@
+---
+/**
+ * /qui-contacter — « Qui contacter ? », l'outil d'orientation.
+ *
+ * Données et textes : src/data/qui-contacter.yaml (vérifiés au build par
+ * src/lib/qui-contacter.ts). Composant : src/components/qui-contacter/.
+ * Entrée du menu : src/lib/architecture.ts (lienDirect).
+ */
+import SectionPage from '../layouts/SectionPage.astro';
+import QuiContacter from '../components/qui-contacter/QuiContacter.astro';
+import { outilQuiContacter } from '../lib/qui-contacter';
+
+const outil = await outilQuiContacter();
+---
+
+<SectionPage titre="Qui contacter ?" description={outil.intro} gabarit={false}>
+  <QuiContacter />
+</SectionPage>

@@ -1,0 +1,51 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-amorcage-bei
+nom: Prêt d'amorçage BEI
+nom_complet: Prêt amorçage sans bonification BEI (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- Banque européenne d'investissement
+resume: Prêt sans garantie qui finance les besoins immatériels d'une jeune entreprise innovante avant sa levée.
+region: null
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: 50000
+montant_max: 300000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  Petite entreprise innovante (moins de 50 personnes) immatriculée en France depuis moins de 5 ans, par exemple aidée à l'innovation
+  ou ayant déposé un brevet récemment.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-sans-bonif-bei
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-sans-bonif-bei
+  document: null
+  titre: Prêt amorçage sans bonif BEI — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+conditions:
+- Petite entreprise innovante de moins de 50 personnes
+- Immatriculée en France depuis moins de 5 ans
+- Entreprise n'ayant jamais distribué de bénéfices
+- Prêt plafonné aux fonds propres et quasi-fonds propres

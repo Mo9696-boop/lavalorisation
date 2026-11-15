@@ -1,0 +1,74 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - mention « traitement du SIDA » du dossier de presse ANR signalee en note : le titre officiel du projet porte sur les maladies auto-immunes
+id: ihu-immun4cure
+nom: "IHU Immun4Cure"
+nom_complet: "Institut des maladies auto-immunes et des immunothérapies innovantes"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: null
+chef_de_file: "Fondation Inserm"
+rattachement: null
+nature: null
+ville:
+  - "Montpellier"
+site_web: "https://www.immun4cure.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Maladies auto-immunes (polyarthrite rhumatoïde, lupus, sclérodermie) ; immunothérapies ; thérapies cellulaires"
+mission: "Devenir un centre européen de référence en recherche et développement d’immunothérapies contre les maladies auto-immunes, en associant recherche fondamentale, recherche clinique et soins."
+ecosysteme: "Trois fondateurs : Inserm, CHU de Montpellier, Université de Montpellier. Partenaires du projet déclarés à l’ANR : CHU de Montpellier, Inserm, Université de Montpellier, CNRS, SATT AxLR, Arthritis – Fondation Courtin, Arthritis – Recherche & Développement, Arthritis4Cure. Soutenu par la Région Occitanie, Montpellier Méditerranée Métropole et MedVallée. Centre d’excellence translationnel lancé par Sanofi le 15 octobre 2025 en partenariat avec l’IHU (partenariat de cinq ans)."
+voies_valorisation:
+  - "Partenariats industriels (centre d’excellence translationnel avec Sanofi)"
+  - "Immunothérapies ciblées"
+  - "Essais cliniques"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — troisième appel IHU (France 2030), sélection 2023"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), décembre 2023 – décembre 2033"
+    valeur: 20000000
+    annee: 2023
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0009"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0009"
+    titre: "ANR, fiche du projet 23-IAHU-0009 (IMMUN4CURE)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.umontpellier.fr/articles/immun4cure-un-institut-hospitalo-universitaire-ihu-autour-des-maladies-auto-immunes"
+    titre: "Université de Montpellier, « Immun4cure : un institut hospitalo-universitaire (IHU) autour des maladies auto-immunes » (31 mai 2023)"
+    consulte_le: 2026-10-03
+  - url: "https://www.umontpellier.fr/articles/immune4cure-une-nouvelle-reference-pour-soigner-les-maladies-auto-immunes"
+    titre: "Université de Montpellier, « Immune4cure : une nouvelle référence pour soigner les maladies auto-immunes » (2 octobre 2024)"
+    consulte_le: 2026-10-03
+  - url: "https://www.sanofi.com/fr/media-room/communiques-de-presse/2025/2025-10-15-10-00-00-3166878"
+    titre: "Sanofi, communiqué du 15 octobre 2025"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Établissement coordinateur désigné par l’ANR : Fondation Inserm. Aussi écrit « Immun4cure »."
+note_publique: "Établissement coordinateur désigné par l’ANR : Fondation Inserm. Aussi écrit « Immun4cure »."

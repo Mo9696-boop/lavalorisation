@@ -1,0 +1,63 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-le-catalyseur"
+nom: "Le Catalyseur"
+nom_complet: "Le Catalyseur de l'Université de Toulouse"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: null
+chef_de_file: "Université de Toulouse"
+rattachement: null
+nature: null
+ville:
+  - "Toulouse"
+site_web: "https://catalyseur.utoulouse.fr/"
+page_utile: "https://catalyseur.utoulouse.fr/presentation"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Étudiants et personnels"
+mission: "Tiers-lieu et incubateur de l'Université de Toulouse, qui sensibilise, forme et accompagne étudiants, personnels et porteurs de projets dans leur projet d'entreprise, avec coworking et fablab."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://catalyseur.utoulouse.fr/"
+    titre: "Site officiel — Le Catalyseur de l'Université de Toulouse"
+    consulte_le: 2026-10-03
+  - url: "https://catalyseur.utoulouse.fr/presentation"
+    titre: "Le Catalyseur — Présentation (tiers-lieu et incubateur de start-up de l'Université de Toulouse)"
+    consulte_le: 2026-10-01
+  - url: "https://catalyseur.utoulouse.fr/mentions-legales"
+    titre: "Le Catalyseur — Mentions légales"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Bâtiment U4, campus de Rangueil, 118 route de Narbonne, Toulouse. Service universitaire : pas de SIREN propre, porteur indiqué. Rangé en `incubateur-autre` selon la règle du site (« recherche publique » = adossé à un établissement public et dédié aux start-up issues de travaux de recherche) ; à arbitrer."
+note_publique: "Service universitaire installé bâtiment U4, campus de Rangueil, 118 route de Narbonne, Toulouse ; sans SIREN propre."

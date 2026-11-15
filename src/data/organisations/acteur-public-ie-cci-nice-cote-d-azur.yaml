@@ -1,0 +1,57 @@
+# Lot C du 2026-10-23 — offre de veille stratégique de la CCI Nice Côte d'Azur.
+# Vérifié le 2026-10-23 sur le site officiel (cote-azur.cci.fr) et au registre (recherche-entreprises.api.gouv.fr).
+id: acteur-public-ie-cci-nice-cote-d-azur
+nom: "CCI Nice Côte d'Azur — veille"
+nom_complet: "Chambre de commerce et d'industrie Nice Côte d'Azur"
+sigle: "CCI Nice Côte d'Azur"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "180600017"
+siret: "18060001700016"
+date_creation: "1983-03-01"
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "06"
+adresse: "20 BOULEVARD CARABACEL 06000 NICE"
+chef_de_file: null
+rattachement: null
+nature: "Chambre de commerce et d'industrie, établissement public (catégorie juridique 7381 au répertoire SIRENE)"
+ville:
+  - "Nice"
+site_web: "https://www.cote-azur.cci.fr/"
+page_utile: "https://www.cote-azur.cci.fr/solutions/surveiller-marche/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Accompagnement à la veille (sur devis)"
+  - "Formation « Soluccio – La veille » (800 € HT)"
+  - "Choix et paramétrage d'outils de veille gratuits"
+mission: "La CCI Nice Côte d'Azur aide les entreprises à monter leur propre dispositif de veille, : formation payante, accompagnement sur devis et choix d'outils de veille gratuits."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.cote-azur.cci.fr/solutions/surveiller-marche/
+    titre: "CCI Nice Côte d'Azur — Surveiller son marché"
+    consulte_le: 2026-10-23
+  - url: https://www.cote-azur.cci.fr/produit/soluccio-la-veille/
+    titre: "CCI Nice Côte d'Azur — Soluccio, la veille"
+    consulte_le: 2026-10-23
+  - url: https://recherche-entreprises.api.gouv.fr/search?q=CCI%20NICE%20COTE%20D%20AZUR&nature_juridique=7381
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — CHAMB COMMERC INDUSTRIE NICE COTE D'AZUR (CCINCA), SIREN 180600017, actif"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Pages lues avec le lecteur Chrome sans écran. « Surveiller son marché » : accompagnement pour TPE et PME, sur devis, qui associe atelier collectif et séance individuelle. « Soluccio – La veille » : formation à 800 € HT (960 € TTC) avec suivi personnalisé pendant 6 mois ; la page ne donne pas de dates de session. La plaquette PDF « Accompagnement à la veille » n'a pas pu être lue, son contenu n'est pas repris. Identité, SIRET, siège et date d'immatriculation repris du registre."

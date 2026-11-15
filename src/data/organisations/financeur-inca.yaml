@@ -1,0 +1,59 @@
+# Financeurs de la recherche (complements theses et fondations), fiche creee le 2026-10-08.
+# Verifie le 2026-10-08 : site officiel (appels a projets, mentions legales) et, si le SIREN est publie, registre (recherche-entreprises.api.gouv.fr).
+id: financeur-inca
+nom: INCa
+nom_complet: Institut national du cancer
+sigle: INCa
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '187512777'
+siret: null
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 52 avenue André Morizet, 92513 Boulogne-Billancourt Cedex
+chef_de_file: null
+rattachement: null
+nature: Groupement d'intérêt public (mentions légales) ; catégorie juridique 7410 au répertoire SIRENE
+ville:
+- Boulogne-Billancourt
+site_web: https://www.cancer.fr/
+page_utile: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets/appels-a-projets-en-cours
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- 'Appels à projets de recherche en cancérologie : biologie (PLBIO), translationnelle (PRT-K), clinique (PHRC-K)'
+- Appels thématiques
+mission: L'Institut national du cancer lance des appels à projets de recherche en cancérologie, de la biologie et des sciences
+  du cancer jusqu'à la recherche clinique.
+ecosysteme: null
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- cancer
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets/appels-a-projets-en-cours
+  titre: INCa — Nos appels à projets
+  consulte_le: '2026-10-08'
+- url: https://www.cancer.fr/pages-transverses/mentions-legales
+  titre: INCa — Mentions légales
+  consulte_le: '2026-10-08'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=187512777
+  titre: Registre (recherche-entreprises.api.gouv.fr) — INSTITUT NATIONAL DU CANCER (INCA), SIREN 187512777, actif
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-10-08'
+statut_donnees: incomplet
+tier: 1
+notes: 'SIRET 187 512 777 00025 lu dans les mentions légales ; le registre donne pour le siège le SIRET 18751277700033 à la
+  même adresse. Les deux sources divergent : SIRET laissé vide (règle zéro).'

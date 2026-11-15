@@ -1,0 +1,116 @@
+---
+import '../styles/systeme.css';
+/* « Vie » de l'accueil (essai 2026-10-14) : couleurs par section, barre de progression,
+   apparitions, nombres qui comptent. Actif seulement avec data-vie sur <html> (accueil).
+   Pour revenir en arrière : retirer data-vie plus bas. */
+import '../styles/vie.css';
+import Entete from '../components/Entete.astro';
+import Footer from '../components/Footer.astro';
+import { cheminOg } from '../lib/og-pages';
+import { cheminPropre } from '../lib/chemin';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** L'accueil porte son propre en-tête : la barre y est allégée. */
+  accueil?: boolean;
+  /**
+   * L'image de partage (1200 × 630). Par défaut, celle que dessine
+   * src/pages/og/[...chemin].png.ts pour cette adresse ; les Ressources
+   * passent la leur.
+   */
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+const { titre, description, accueil = false, ogImage, ogImageAlt } = Astro.props;
+const canonical = new URL(cheminPropre(Astro.url.pathname), Astro.site);
+const imageOg = new URL(ogImage ?? cheminOg(Astro.url.pathname), Astro.site);
+const altOg = ogImageAlt ?? (accueil ? titre : `${titre} — LaValorisation.com`);
+---
+
+<!doctype html>
+<html lang="fr" data-vie={accueil ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/*
+      Bloquant, en tête, AVANT toute feuille de style : pose `js` sur <html>, et
+      `mouvement` seulement si le visiteur accepte le mouvement. Les états de
+      départ masqués ne s'écrivent que sous `html.mouvement` : sans JS ou en
+      mouvement réduit, tout est visible. Posé ici plutôt que par chaque
+      composant, la page ne saute plus quand un script tardif ajoute la classe.
+      L'écouteur suit le réglage s'il change pendant la visite.
+    */}
+    <!-- Retour arrière : la page reste invisible le temps de revenir à la hauteur où l'on était (scripts/retour-position.ts), au plus 1,5 s ; on ne voit jamais le haut de page passer. -->
+    <script is:inline>(function(){try{var n=performance.getEntriesByType('navigation')[0],s=history.state;if(n&&n.type==='back_forward'&&s&&s.lvY>0){var h=document.documentElement;h.classList.add('retour-attente');setTimeout(function(){h.classList.remove('retour-attente')},1500)}}catch(e){}})()</script>
+    <style is:inline>html.retour-attente body{visibility:hidden}</style>
+    <script is:inline>(function(h,m){h.classList.add('js');h.classList.toggle('mouvement',m.matches);m.addEventListener&&m.addEventListener('change',function(e){h.classList.toggle('mouvement',e.matches)})})(document.documentElement,matchMedia('(prefers-reduced-motion: no-preference)'))</script>
+    <title>{accueil ? titre : `${titre} — LaValorisation.com`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content={imageOg} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={altOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f3ede2" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      /* Le trait de crayon [data-trace] et les aides partagées du mouvement. */
+      import '../scripts/mouvement';
+      import '../scripts/fil-retour';
+      import '../scripts/retour-position';
+      /* « Vie » de l'accueil : sans effet sans data-vie (voir plus haut). */
+      import '../scripts/vie';
+    </script>
+
+    <style is:global>
+      .lien-evitement {
+        position: absolute;
+        left: var(--e-2);
+        top: var(--e-2);
+        z-index: 100;
+        transform: translateY(-200%);
+        background: var(--primaire);
+        color: #fff;
+        font-family: var(--f-titre);
+        font-size: var(--t-sm);
+        font-weight: 600;
+        padding: var(--e-2) var(--e-4);
+        border-radius: var(--r-2);
+        text-decoration: none;
+        transition: transform var(--d-court) var(--courbe);
+      }
+      .lien-evitement:focus {
+        transform: none;
+      }
+      /* Transition entre pages (navigation de même origine) : le titre du
+         bouton pressé devient le titre de la page suivante. Seulement quand le
+         mouvement est accepté ; sinon la page change d'un coup, comme avant.
+         Durée et noms : voir [...chemin].astro et BoutonNav.astro. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+  </body>
+</html>

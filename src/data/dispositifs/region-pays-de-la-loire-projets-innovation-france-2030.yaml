@@ -1,0 +1,78 @@
+# Fusion des lots lot-2 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: region-pays-de-la-loire-projets-innovation-france-2030
+nom: Projets d'Innovation
+nom_complet: Projets d'Innovation – France 2030 – Pays de la Loire
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- financeur-region-pays-de-la-loire
+stades:
+- detection-protection
+- maturation
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: 100000
+montant_max: 500000
+taux_financement: 50
+duree_mois: 24
+eligibilite: >-
+  PME et ETI des Pays de la Loire ; la phase de faisabilité couvre notamment les études juridiques et de propriété intellectuelle.
+calendrier:
+  type: date-limite
+  note: >-
+    Dépôt possible à tout moment jusqu'au 30 septembre 2027 à 12h, la date de dépôt du dossier complet faisant foi ; instruction
+    par Bpifrance dès réception des dossiers.
+echeances:
+- type: cloture
+  date: '2027-09-30'
+  precision: jour
+  libelle: Clôture des dépôts à 12h, la date de dépôt du dossier complet faisant foi
+  source: https://pia.paysdelaloire.fr/Projets-d-Innovation/
+- type: ouverture
+  date: '2022-01-07'
+  precision: jour
+  libelle: Ouverture de l'appel
+  source: https://pia.paysdelaloire.fr/Projets-d-Innovation/
+site_web: https://www.paysdelaloire.fr
+page_officielle: https://pia.paysdelaloire.fr/Projets-d-Innovation/
+statut: actif
+sources:
+- url: https://pia.paysdelaloire.fr/Projets-d-Innovation/
+  document: null
+  titre: Projets d'Innovation – France 2030 – Pays de la Loire
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Pays de la Loire
+resume: Appel France 2030 finançant la faisabilité, études de PI comprises, puis le développement des PME et ETI.
+region: Pays de la Loire
+depenses:
+- fonctionnement
+- frais-pi
+conditions:
+- PME ou ETI, éventuellement en cours de création
+- Implantée en Pays de la Loire
+- Aucune dépense engagée avant le dépôt de la demande
+- À jour de ses obligations fiscales, sociales et environnementales
+- 'Faisabilité : 18 mois au plus, subvention de 100 000 à 200 000 €'
+selection:
+  etapes:
+  - etape: dossier
+    libelle: null
+    delai: null
+  - etape: comite
+    libelle: décision d'un comité territorial (État, Région, Bpifrance)
+    delai: null
+  audition: null
+  source: https://pia.paysdelaloire.fr/Projets-d-Innovation/
+  consulte_le: '2026-10-22'

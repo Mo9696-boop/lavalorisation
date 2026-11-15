@@ -1,0 +1,234 @@
+---
+/**
+ * Un petit schéma « chemin » au trait : des étapes reliées par une ligne,
+ * chacune avec son pictogramme et deux à quatre mots. En ligne sur grand
+ * écran, en colonne sur téléphone (le texte reste lisible à 390 px, ce que
+ * n’aurait pas permis un dessin SVG réduit).
+ *
+ * Même grammaire que les figures des Bases et des métiers : l’encre, UN seul
+ * accent bleu (l’étape `accent`), des mots en mono. Rien ne bouge.
+ *
+ * Une étape avec `href` devient un lien (la carte des familles de métiers).
+ */
+import Icone from '../Icone.astro';
+import type { NomIcone } from '../../lib/icones';
+
+interface Etape {
+  icone: NomIcone;
+  titre: string;
+  note?: string;
+  accent?: boolean;
+  href?: string;
+}
+interface Props {
+  etapes: Etape[];
+  /** Légende lue par tous, sous le schéma. */
+  legende?: string;
+  /** Lecture continue (flèches) ou simple carte (traits sans flèche). */
+  fleches?: boolean;
+  /** Carte en grille (deux colonnes, sans trait) : pour la moitié d'une ligne. */
+  grille?: boolean;
+}
+const { etapes, legende, fleches = true, grille = false } = Astro.props;
+---
+
+<figure class:list={['chemin', { 'chemin--carte': !fleches, 'chemin--grille': grille }]} style={`--n: ${etapes.length}`}>
+  <ol class="chemin__etapes">
+    {
+      etapes.map((e) => {
+        const Balise = e.href ? 'a' : 'span';
+        return (
+          <li class:list={['chemin__etape', { 'chemin__etape--accent': e.accent }]}>
+            <Balise class="chemin__lien" href={e.href}>
+              <span class="chemin__pastille">
+                <Icone nom={e.icone} taille={26} />
+              </span>
+              <span class="chemin__mots">
+                <span class="chemin__titre">{e.titre}</span>
+                {e.note && <span class="chemin__note">{e.note}</span>}
+              </span>
+            </Balise>
+          </li>
+        );
+      })
+    }
+  </ol>
+  {legende && <figcaption class="chemin__legende">{legende}</figcaption>}
+</figure>
+
+<style>
+  .chemin {
+    margin: 0;
+    color: var(--encre);
+  }
+  .chemin__etapes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-4);
+    position: relative;
+  }
+  .chemin__etape {
+    position: relative;
+    min-width: 0;
+  }
+  .chemin__lien {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    color: inherit;
+    text-decoration: none;
+  }
+  a.chemin__lien:hover .chemin__titre {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a.chemin__lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+    border-radius: var(--r-2);
+  }
+  .chemin__pastille {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 1.8px solid currentColor;
+    border-radius: 50%;
+    background: var(--n-50);
+  }
+  .chemin__etape--accent .chemin__pastille {
+    color: var(--lv-bleu);
+    background: color-mix(in srgb, var(--lv-bleu) 10%, var(--n-50));
+  }
+  /* Le trait qui relie : vertical sur téléphone. */
+  .chemin__etape + .chemin__etape::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    bottom: 100%;
+    height: var(--e-4);
+    border-left: 1.8px solid var(--encre-3);
+  }
+  .chemin:not(.chemin--carte) .chemin__etape + .chemin__etape::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: -6px;
+    border: 4.5px solid transparent;
+    border-top: 6px solid var(--encre-3);
+    border-bottom: 0;
+  }
+  .chemin__mots {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .chemin__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .chemin--carte .chemin__titre {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .chemin__etape--accent .chemin__titre {
+    color: var(--lv-bleu-texte, var(--primaire-texte));
+  }
+  .chemin__note {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+
+  /* Grand écran : les étapes en ligne, pastille au-dessus du texte. */
+  @media (min-width: 40rem) {
+    .chemin__etapes {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      gap: var(--e-3);
+    }
+    .chemin__lien {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .chemin__etape + .chemin__etape::before {
+      left: auto;
+      right: calc(50% + 24px);
+      bottom: auto;
+      top: 24px;
+      width: calc(100% - 48px + var(--e-3));
+      height: 0;
+      border-left: 0;
+      border-top: 1.8px solid var(--encre-3);
+    }
+    .chemin:not(.chemin--carte) .chemin__etape + .chemin__etape::after {
+      left: calc(50% - 30px);
+      top: 20px;
+      border: 4.5px solid transparent;
+      border-left: 6px solid var(--encre-3);
+      border-right: 0;
+    }
+  }
+  /* La grille : six familles en 2 × 3, pastille à gauche, sans trait. */
+  .chemin--grille .chemin__etape + .chemin__etape::before {
+    content: none;
+  }
+  @media (min-width: 40rem) {
+    .chemin--grille .chemin__etapes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--e-5) var(--e-6);
+    }
+    .chemin--grille .chemin__lien {
+      flex-direction: row;
+      text-align: left;
+    }
+  }
+  /*
+   * Chaque entrée de la grille est une carte qui remplit sa demi-colonne :
+   * le schéma pèse autant que le texte à côté, sans vide entre les deux
+   * (retour du propriétaire sur /conseil, 2026-10-14).
+   */
+  .chemin--grille .chemin__etapes {
+    gap: var(--e-3);
+  }
+  .chemin--grille .chemin__lien {
+    height: 100%;
+    padding: var(--e-4) var(--e-5);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .chemin--grille a.chemin__lien:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--dure-0);
+  }
+  .chemin--grille .chemin__titre {
+    font-size: var(--t-lg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chemin--grille a.chemin__lien:hover {
+      transform: none;
+    }
+  }
+  .chemin__legende {
+    margin-top: var(--e-4);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+</style>

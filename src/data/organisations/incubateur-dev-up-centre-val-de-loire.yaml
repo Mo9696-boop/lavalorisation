@@ -1,0 +1,58 @@
+# Agence régionale de développement et d'innovation.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-dev-up-centre-val-de-loire
+nom: Dev'Up Centre-Val de Loire
+nom_complet: null
+sigle: null
+type: agence-innovation
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "405047572"
+date_creation: null
+siret: "40504757200038"
+remplace_par: null
+region: Centre-Val de Loire
+departement: "45"
+adresse: 6 RUE DU CARBONE, 45100 ORLEANS
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Orléans
+site_web: https://www.devup-centrevaldeloire.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/405047572
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Agence régionale qui accompagne le développement et l'implantation d'entreprises en Centre-Val de Loire, et porte la mission Enterprise Europe Network.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.devup-centrevaldeloire.fr/
+    titre: Site officiel — Dev'Up Centre-Val de Loire
+    consulte_le: "2026-10-03"
+  - url: https://www.devup-centrevaldeloire.fr/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/405047572
+    titre: Annuaire des Entreprises (INSEE/INPI) — DEV'UP CENTRE-VAL DE LOIRE, SIREN 405047572, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29) ; date de création laissée vide (le registre affiche un 1er janvier). Type changé de « incubateur » à « agence-innovation ». Nom précédent dans la fiche : « Dev’Up Centre-Val de Loire ». Mission reformulée d'après la présentation du site officiel. Retypé agence-innovation le 2026-09-29 : agence régionale de développement économique (association), comparable à Grand Est Développement. Mentions légales : association Dev'Up Centre-Val de Loire, 6 rue du Carbone à Orléans, sans numéro ; le registre donne à cette adresse « Dev'Up Centre-Val de Loire (ARITT) », SIREN 405047572."
+note_publique: "Agence régionale de développement économique (association), inscrite au registre sous le nom « Dev’Up Centre-Val de Loire (ARITT) »."

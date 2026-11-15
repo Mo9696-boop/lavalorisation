@@ -1,0 +1,60 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-clermont-auvergne-innovation
+nom: "Clermont Auvergne Innovation"
+nom_complet: "Clermont Auvergne Innovation"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "793372525"
+siret: "79337252500055"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "63"
+adresse: "Maison de l’Innovation, 8 avenue Blaise Pascal, 63170 Aubière, France"
+chef_de_file: null
+rattachement: "Université Clermont Auvergne"
+nature: "SAS, filiale de valorisation"
+ville:
+  - "Aubière"
+site_web: "https://www.clermontauvergneinnovation.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Interface entre les laboratoires de l’Université Clermont Auvergne et ses partenaires : valorisation des actifs et des compétences de la communauté scientifique jusqu’à la création d’entreprises deeptech ; opérateur du Pôle universitaire d’innovation de l’université."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.clermontauvergneinnovation.com/qui-sommes-nous/"
+    titre: "Qui sommes-nous ? — Clermont Auvergne Innovation"
+    consulte_le: 2026-10-03
+  - url: "https://www.clermontauvergneinnovation.com/mentions-legales/"
+    titre: "Mentions légales — Clermont Auvergne Innovation"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/793372525"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — CLERMONT AUVERGNE INNOVATION"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Filiale de valorisation de l’Université Clermont Auvergne depuis le dernier trimestre 2019 (site officiel)."
+note_publique: "Filiale de valorisation de l’Université Clermont Auvergne depuis le dernier trimestre 2019."

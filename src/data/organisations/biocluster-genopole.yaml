@@ -1,0 +1,68 @@
+# Biocluster — Genopole (Évry-Courcouronnes).
+# Vérifié le 2026-10-29 : site officiel (accueil, gouvernance, plan d'accès, programmes Shaker et Gene.iO) et registre (recherche-entreprises.api.gouv.fr), ouverts.
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: biocluster-genopole
+nom: "Genopole"
+nom_complet: null
+sigle: null
+type: biocluster
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "189100142"
+siret: "18910014200034"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "91"
+adresse: "Genopole Campus 1, 20 rue Henri Auguste-Desbruères, 91030 Évry-Courcouronnes Cedex"
+chef_de_file: null
+rattachement: null
+nature: "Groupement d’intérêt public (catégorie juridique 7410 au répertoire SIRENE)"
+ville:
+  - "Évry-Courcouronnes"
+site_web: "https://www.genopole.fr/"
+page_utile: "https://www.genopole.fr/offres/programme-shaker/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Génomique, sciences de la vie et biotechnologies"
+mission: "Biocluster des biotechnologies à Évry-Courcouronnes : anime un pôle de recherche en génomique et sciences de la vie, et aide à créer, accompagner et accueillir des entreprises innovantes."
+ecosysteme: "Le groupement réunit douze membres : la Région Île-de-France, le Département de l’Essonne, le ministère de l’Enseignement supérieur et de la Recherche, la communauté d’agglomération Grand Paris Sud, la ville d’Évry-Courcouronnes, l’AFM-Téléthon, le CEA, le Centre hospitalier Sud Francilien, l’Inserm, la SEM Genopole, l’université d’Évry Paris-Saclay et l’université Paris-Saclay. Pour les créateurs, deux programmes se suivent : Shaker, six mois pour passer de l’idée à la start-up biotech, ouvert aux étudiants, doctorants, jeunes diplômés et salariés, et financé par Genopole sans part au capital ; puis l’accélérateur Gene.iO."
+voies_valorisation:
+  - "Création de start-up"
+  - "Plateformes"
+stades: []
+domaines:
+  - "biotechnologies"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.genopole.fr/"
+    titre: "Site officiel — Genopole"
+    consulte_le: 2026-10-29
+  - url: "https://www.genopole.fr/genopolitains/gouvernance/"
+    titre: "Genopole — La gouvernance du GIP (douze membres)"
+    consulte_le: 2026-10-29
+  - url: "https://www.genopole.fr/plan-d-acces/"
+    titre: "Genopole — Plan d’accès (adresse du siège)"
+    consulte_le: 2026-10-29
+  - url: "https://www.genopole.fr/offres/programme-shaker/"
+    titre: "Genopole — Programme Shaker"
+    consulte_le: 2026-10-29
+  - url: "https://www.genopole.fr/offres/programme-gene-io/"
+    titre: "Genopole — Programme Gene.iO"
+    consulte_le: 2026-10-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/189100142"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — GENOPOLE, SIREN 189100142, actif"
+    consulte_le: 2026-10-29
+derniere_verification: 2026-10-29
+statut_donnees: incomplet
+tier: 1
+notes: "Ajouté le 2026-10-29 à la demande du propriétaire. SIREN, SIRET du siège, catégorie juridique 7410 et état actif lus au registre (recherche-entreprises.api.gouv.fr, 2026-10-29) ; adresse reprise du plan d’accès du site. Date de création laissée vide : le registre donne une immatriculation (2002-03-01), pas une fondation. Chiffres de l’accueil (78 entreprises, 16 laboratoires, 23 plateformes) non repris : sans date, et 24 plateformes sur la page Gene.iO. Aucun label porté : pas de lauréat Genopole trouvé à l’AMI « Biocluster » France 2030. Shaker : page officielle lue le 2026-10-29 (six mois, renouvelable une fois ; « sans prise de propriété intellectuelle ni de part au capital »)."
+note_publique: "Groupement d’intérêt public de douze membres, qui conduit le programme Shaker et l’accélérateur Gene.iO (fiche à part)."

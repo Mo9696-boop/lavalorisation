@@ -1,0 +1,270 @@
+---
+/**
+ * La petite échelle : les six stades en une flèche statique.
+ *
+ * C'est la même figure que l'échelle de l'accueil, réduite à une légende —
+ * aucun mouvement propre, aucun script. Deux usages :
+ *
+ *   <MiniEchelle actifs={['maturation']} />   fiche : les stades DÉCLARÉS par
+ *                                              l'organisation sont en couleur,
+ *                                              les autres restent pâles.
+ *   <MiniEchelle courant="maturation" />      page de stade : « Stade 3 sur 6 »,
+ *                                              le stade précédent et le suivant.
+ *
+ * Chaque segment est un lien vers la page de son stade, et porte `data-stade` :
+ * c'est un stade, il appartient donc réellement au surlignage croisé.
+ *
+ * En mode page de stade, le repère sous le segment courant porte
+ * `view-transition-name: marqueur-stade` : d'une page de stade à la voisine, il
+ * glisse d'un cran (transition entre documents, coupée en mouvement réduit).
+ *
+ * Les libellés sont ceux de l'échelle de l'accueil (Echelle.astro), pour que
+ * les deux figures disent exactement la même chose.
+ */
+import { STADES } from '../content.config';
+import { NOMS_STADES as NOMS } from '../lib/stades';
+
+interface Props {
+  /** Mode fiche : les stades déclarés. */
+  actifs?: string[];
+  /** Mode page de stade : le stade de la page. */
+  courant?: string | null;
+}
+const { actifs = [], courant = null } = Astro.props;
+
+const total = STADES.length;
+const deux = (n: number) => String(n).padStart(2, '0');
+const liste = STADES.map((cle, i) => ({
+  cle,
+  n: i + 1,
+  nom: NOMS[cle],
+  href: `/financement/${cle}`,
+  allume: courant ? cle === courant : actifs.includes(cle),
+}));
+const idx = courant ? liste.findIndex((s) => s.cle === courant) : -1;
+const ici = idx >= 0 ? liste[idx] : null;
+const prec = idx > 0 ? liste[idx - 1] : null;
+const suiv = idx >= 0 && idx < total - 1 ? liste[idx + 1] : null;
+const declares = liste.filter((s) => s.allume);
+---
+
+<div class:list={['mini-echelle', ici && 'mini-echelle--situe']}>
+  {
+    ici && (
+      <p class="mini-echelle__ou">
+        {`Stade ${ici.n} sur ${total} — ${ici.nom}`}
+      </p>
+    )
+  }
+  <ol class="mini-echelle__barre" aria-label="Les six stades de maturation">
+    {
+      liste.map((s) => (
+        <li class="mini-echelle__cran">
+          <a
+            class:list={['mini-echelle__segment', s.allume && 'est-allume']}
+            href={s.href}
+            data-stade={s.n}
+            aria-current={ici && s.cle === ici.cle ? 'page' : undefined}
+            style={`--c: var(--stade-${s.n}); --c-sur: var(--stade-${s.n}-sur)`}
+          >
+            <span class="mini-echelle__n" aria-hidden="true">
+              {deux(s.n)}
+            </span>
+            <span class="sr-only">
+              {ici
+                ? `Stade ${s.n} : ${s.nom}`
+                : `Stade ${s.n} : ${s.nom}${s.allume ? ' (déclaré)' : ''}`}
+            </span>
+            {ici && s.cle === ici.cle && <span class="mini-echelle__marqueur" aria-hidden="true" />}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    !ici && declares.length > 0 && (
+      <ul class="mini-echelle__legende">
+        {declares.map((s) => (
+          <li style={`--t: var(--stade-${s.n}-texte)`} data-stade={s.n}>
+            <b>{deux(s.n)}</b> {s.nom}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    ici && (prec || suiv) && (
+      <nav class="mini-echelle__voisins" aria-label="Stades voisins">
+        {prec ? (
+          <a class="mini-echelle__voisin" href={prec.href} rel="prev" data-stade={prec.n}>
+            <span aria-hidden="true">←</span> {deux(prec.n)} {prec.nom}
+          </a>
+        ) : (
+          <span />
+        )}
+        {suiv && (
+          <a
+            class="mini-echelle__voisin mini-echelle__voisin--suivant"
+            href={suiv.href}
+            rel="next"
+            data-stade={suiv.n}
+          >
+            {deux(suiv.n)} {suiv.nom} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </nav>
+    )
+  }
+</div>
+
+<style>
+  .mini-echelle {
+    --pointe: 9px;
+    max-width: 34rem;
+  }
+  .mini-echelle__ou {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .mini-echelle__barre {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 10px; /* place du repère : il ne décale rien */
+  }
+  .mini-echelle__cran {
+    flex: 1 1 0;
+    min-width: 0;
+    /* Les chevrons s'emboîtent : chaque segment recouvre la pointe du
+       précédent de la largeur de son encoche. */
+    margin-left: calc(-1 * var(--pointe) + 2px);
+  }
+  .mini-echelle__cran:first-child {
+    margin-left: 0;
+  }
+  .mini-echelle__segment {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    color: var(--texte-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  /* La forme vit sur un pseudo-élément : un `clip-path` posé sur le lien
+     rognerait aussi son contour de focus. */
+  .mini-echelle__segment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--n-100);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--pointe)) 0,
+      100% 50%,
+      calc(100% - var(--pointe)) 100%,
+      0 100%,
+      var(--pointe) 50%
+    );
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .mini-echelle__cran:first-child .mini-echelle__segment::before {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--pointe)) 0,
+      100% 50%,
+      calc(100% - var(--pointe)) 100%,
+      0 100%
+    );
+  }
+  .mini-echelle__segment:hover::before {
+    background: var(--n-200);
+  }
+  .mini-echelle__segment:hover .mini-echelle__n {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .mini-echelle__segment.est-allume {
+    color: var(--c-sur);
+    font-weight: 600;
+  }
+  .mini-echelle__segment.est-allume::before {
+    background: var(--c);
+  }
+  .mini-echelle__segment:focus-visible {
+    outline: 2px solid var(--primaire);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+  @media (pointer: coarse) {
+    .mini-echelle__segment {
+      height: 44px;
+    }
+  }
+
+  /* Le repère : un trait d'encre sous le stade de la page. La couleur ne
+     porte jamais seule le « vous êtes ici ». */
+  .mini-echelle__marqueur {
+    position: absolute;
+    left: var(--pointe);
+    right: var(--pointe);
+    bottom: -9px;
+    height: 4px;
+    border-radius: 1px;
+    background: var(--encre-1);
+    view-transition-name: marqueur-stade;
+  }
+
+  .mini-echelle__legende {
+    list-style: none;
+    margin: var(--e-2) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .mini-echelle__legende b {
+    font-family: var(--f-donnee);
+    font-weight: 600;
+    font-size: var(--t-xs);
+    color: var(--t);
+  }
+
+  .mini-echelle__voisins {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--e-2) var(--e-4);
+    margin-top: var(--e-2);
+  }
+  .mini-echelle__voisin {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .mini-echelle__voisin:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .mini-echelle__voisin--suivant {
+    margin-left: auto;
+  }
+</style>

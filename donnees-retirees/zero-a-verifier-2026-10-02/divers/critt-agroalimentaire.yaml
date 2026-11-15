@@ -1,0 +1,40 @@
+# Nom releve verbatim dans le document transmis « cartographie_valorisation_recherche_france.pdf ».
+# Ce document est une synthese, pas un registre officiel : la fiche reste
+# a verifier et aucun autre champ n'est renseigne.
+id: critt-agroalimentaire
+nom: "CRITT Agroalimentaire"
+nom_complet: null
+sigle: null
+type: critt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+ville: []
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+stades:
+  - industrialisation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+derniere_verification: 2026-09-28
+statut_donnees: a-verifier
+tier: 1
+notes: "Seul le nom est attesté, par un document de synthèse transmis ; ce nom désigne au moins trois structures actives au registre le 2026-09-28 : le CRITT Agro-Alimentaire de La Rochelle (Nouvelle-Aquitaine, SIREN 353771801, fiche critt-agroalimentaire-nouvelle-aquitaine), le CRITT Agroalimentaire Sud à Avignon (SIREN 377631312, fiche critt-agroalimentaire-sud) et le « CRITT agro alimentaire d’Auch » (association, SIREN 393247093, non vérifiée sur un site officiel). Le document source ne permet pas de savoir laquelle il vise : fiche conservée à vérifier, à supprimer ou rediriger (remplace_par) une fois l’intention du document établie."

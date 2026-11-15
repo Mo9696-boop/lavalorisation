@@ -1,0 +1,69 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-nubbo"
+nom: "Nubbo"
+nom_complet: "Nubbo (ex Incubateur Midi-Pyrénées)"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "432988665"
+siret: "43298866500035"
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: "31"
+adresse: "LA CITE 55 AVENUE LOUIS BREGUET 31400 TOULOUSE"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Toulouse"
+site_web: "https://nubbo.co/"
+page_utile: "https://nubbo.co/mentions-legales"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+mission: "Accompagne en pré-incubation, incubation et accélération des start-up innovantes de Toulouse et d’Occitanie."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+  - "4. Deeptech / technologie de rupture"
+  - "8. Industrie / hardware / robotique / mobilité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://nubbo.co/"
+    titre: "Site officiel — Nubbo"
+    consulte_le: 2026-10-03
+  - url: "https://nubbo.co/mentions-legales"
+    titre: "Nubbo — Mentions légales (SIRET 432 988 665 00035)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/432988665"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — NUBBO"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique d'Occitanie (liste MESR 2017, anciennement Incubateur Midi-Pyrénées). Les mentions légales donnent le SIRET et le siège, identiques au registre. Établissements de recherche membres non relus sur le site. Date de création laissée vide : le registre porte le 2000-10-01 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur."
+note_publique: "Incubateur de la recherche publique d’Occitanie (liste du ministère, 2017), anciennement Incubateur Midi-Pyrénées."

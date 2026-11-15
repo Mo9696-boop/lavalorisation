@@ -1,0 +1,52 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, duree_mois).
+id: bpifrance-pret-innovation-rd
+nom: Prêt innovation R&D
+nom_complet: Prêt innovation R&D classique (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Prêt pour un projet d'innovation technologique, avant son lancement industriel ou commercial.
+region: null
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: null
+montant_max: 3000000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  PME, ou ETI de moins de 2 000 salariés, immatriculée en France ; prêt limité au double des fonds propres, remboursé sur
+  5 à 8 ans.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-innovation-rd-classique-0
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-innovation-rd-classique-0
+  document: null
+  titre: Prêt innovation R&D classique — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Entreprise immatriculée en France
+- PME au sens européen, ou ETI de 2 000 ETP au plus
+- Prêt limité au double des fonds propres et quasi-fonds propres
+- Projet avant tout lancement industriel ou commercial
+- Dépenses engagées avant la demande exclues

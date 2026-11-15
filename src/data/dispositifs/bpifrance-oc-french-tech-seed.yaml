@@ -1,0 +1,46 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-oc-french-tech-seed
+nom: OC French Tech Seed
+nom_complet: Obligations convertibles French Tech Seed (Bpifrance)
+categorie: quasi-fonds-propres
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: 50000
+montant_max: 500000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Start-up de moins de 3 ans labellisée par un apporteur d'affaires French Tech Seed ou lauréate i-Lab ou C-Innov ; 2 € d'OC
+  pour 1 € d'equity.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/oc-french-tech-seed
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/oc-french-tech-seed
+  titre: OC French Tech Seed — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État — Programme d'investissements d'avenir (PIA 3, action Frontier Venture)
+resume: Obligations convertibles de 50 000 à 500 000 € qui complètent une levée seed auprès d'investisseurs privés.
+region: null
+conditions:
+- Start-up de moins de 3 ans
+- Labellisée par un apporteur d'affaires French Tech Seed, ou lauréate i-Lab ou C-Innov
+- Levée de fonds seed auprès d'investisseurs privés avisés
+- Au plus 2 € d'obligations convertibles pour 1 € levé en capital
+- Taux d'intérêt de 7 % par an

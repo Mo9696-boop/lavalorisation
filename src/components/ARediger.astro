@@ -1,0 +1,103 @@
+---
+/**
+ * État visible pour un explainer pas encore écrit.
+ * Règle du brief : jamais de prose de remplissage. Un manque honnête vaut mieux
+ * qu'un texte générique, et il est listé dans TODO-CONTENU.md.
+ *
+ * Avec `blocs`, l'encadré montre aussi le PLAN de la page à venir : les blocs
+ * du gabarit (SectionPage.astro), numérotés, les blocs écrits à l'encre et
+ * les manquants en pointillé. Des intitulés seulement, aucun texte inventé.
+ */
+interface Bloc {
+  n: string;
+  titre: string;
+  ecrit: boolean;
+}
+interface Props {
+  quoi: string;
+  blocs?: Bloc[];
+}
+const { quoi, blocs = [] } = Astro.props;
+---
+
+<div class="a-rediger" role="note">
+  <p class="etiquette etiquette--compte">À rédiger</p>
+  <p class="a-rediger__phrase">
+    {quoi} — ce contenu n'est pas encore écrit. Plutôt qu'un texte de remplissage, le manque est
+    affiché.
+  </p>
+  {
+    blocs.length > 0 && (
+      <ol class="a-rediger__plan" aria-label="Plan de la page">
+        {blocs.map((b) => (
+          <li class:list={['a-rediger__bloc', b.ecrit ? 'est-ecrit' : 'est-manquant']}>
+            <span class="a-rediger__n">{b.n}</span>
+            <span class="a-rediger__titre">{b.titre}</span>
+            {!b.ecrit && <span class="a-rediger__etat">à rédiger</span>}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</div>
+
+<style>
+  .a-rediger {
+    border: 1.5px dashed var(--bordure-champ);
+    border-radius: var(--r-2);
+    background: var(--surface);
+    padding: var(--e-5);
+    margin-block: var(--e-6);
+  }
+  .a-rediger__phrase {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    color: var(--texte-2);
+    margin: var(--e-2) 0 0;
+  }
+
+  .a-rediger__plan {
+    list-style: none;
+    margin: var(--e-5) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--e-2);
+  }
+  .a-rediger__bloc {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--e-3);
+    min-width: 0;
+    padding: var(--e-3) var(--e-4);
+    border-radius: var(--r-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    line-height: var(--i-titre);
+  }
+  .a-rediger__bloc.est-ecrit {
+    border: var(--trait) solid var(--encre);
+    background: var(--n-0);
+    color: var(--texte);
+    font-weight: 700;
+  }
+  .a-rediger__bloc.est-manquant {
+    border: var(--trait) dashed var(--encre-4);
+    color: var(--texte-2);
+  }
+  .a-rediger__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--texte-2);
+  }
+  .a-rediger__etat {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-3);
+  }
+</style>

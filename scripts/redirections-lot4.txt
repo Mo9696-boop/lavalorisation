@@ -1,0 +1,13 @@
+# Lot 4 (autres incubateurs) — redirections 301 des fiches supprimées le 2026-10-01.
+# Format : from to 301. À reporter dans netlify.toml.
+# Les fusions singa-france, kedge-business-nursery-bordeaux, climate-house-paris-et-co-urban-lab
+# et la-ruche-women-impact-programs ont déjà été faites et journalisées par le lot 3
+# (scripts/redirections-lot3.txt) : elles ne sont pas répétées ici.
+/organisation/incubateur-alter-incub-grand-est /organisation/incubateur-alter-incub 301
+/organisation/incubateur-blanchemaille-by-euratechnologies /organisation/incubateur-euratechnologies 301
+/organisation/incubateur-kedge-entrepreneurship-marseille /organisation/incubateur-kedge-entrepreneurship 301
+/organisation/incubateur-neoma-business-school-startup-lab-reims /organisation/incubateur-neoma-bs-incubateurs 301
+/organisation/incubateur-sensecube /organisation/incubateur-makesense 301
+/organisation/incubateur-incubateur-au-feminin /organisation/incubateur-willa 301
+/organisation/incubateur-pulse-montreuil /organisation/incubateur-pulse 301
+/organisation/incubateur-dauphine-psl-entrepreneurial-center /organisation/incubateur-incubateur-paris-dauphine-d-incubator 301

@@ -1,0 +1,55 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-kpsul"
+nom: "Kpsul"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: null
+adresse: null
+chef_de_file: "CCI Portes de Normandie et Campus de l'Espace"
+rattachement: null
+nature: null
+ville:
+  - "Vernon"
+site_web: "https://www.portesdenormandie.cci.fr/produit/kpsul-pepiniere-dentreprises-vernon"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur et pépinière du Campus de l'Espace à Vernon, issus d'un partenariat avec la CCI Portes de Normandie, pour les jeunes entreprises technologiques (industrie 4.0, aéronautique, spatial, défense, énergie, numérique)."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "8. Industrie / hardware / robotique / mobilité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.portesdenormandie.cci.fr/produit/kpsul-pepiniere-dentreprises-vernon"
+    titre: "CCI Portes de Normandie — KPSUL, pépinière d'entreprises à Vernon"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01 (page ouverte dans un navigateur : protection anti-robots). Dispositif partenarial CCI / Campus de l'Espace : pas de SIREN propre (la SAS KPSUL au registre, créée en 2025 à Paris, est sans lien établi). Adresse : 1 avenue Hubert Curien, 27207 Vernon. Type changé de `incubateur` en `incubateur-autre` le 2026-10-01 ()."
+note_publique: "Dispositif partenarial de la CCI et du Campus de l’Espace, sans SIREN propre. Adresse : 1 avenue Hubert Curien, 27207 Vernon."

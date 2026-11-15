@@ -1,0 +1,46 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-vert
+nom: Prêt Vert
+nom_complet: Prêt Vert
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines:
+- transition écologique
+montant_min: 50000
+montant_max: 5000000
+taux_financement: null
+duree_mois: 120
+eligibilite: >-
+  TPE, PME ou ETI indépendantes de plus de 3 ans menant un projet de transition écologique et énergétique ; cofinancement
+  1 pour 1.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-vert
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-vert
+  titre: Prêt Vert — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Prêt sans garantie pour les projets de transition écologique et énergétique des entreprises.
+region: null
+conditions:
+- TPE, PME ou ETI indépendante de plus de 3 ans
+- Cofinancement obligatoire à raison de 1 pour 1

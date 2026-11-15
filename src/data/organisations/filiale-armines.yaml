@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-armines
+nom: "ARMINES"
+nom_complet: "ARMINES"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "775664113"
+siret: "77566411300013"
+date_creation: "1967-05-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "60 boulevard Saint-Michel, 75006 Paris, France"
+chef_de_file: null
+rattachement: "Écoles partenaires, dont Mines Paris – PSL et IMT Nord Europe"
+nature: "Association"
+ville:
+  - "Paris"
+site_web: "https://www.armines.net/fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Recherche partenariale orientée vers les entreprises, adossée à 48 centres de recherche communs avec ses écoles partenaires, jusqu’au transfert technologique."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.armines.net/fr"
+    titre: "Site officiel — ARMINES"
+    consulte_le: 2026-10-03
+  - url: "https://www.armines.net/fr/mentions-l%C3%A9gales-armines"
+    titre: "Mentions légales — ARMINES"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/775664113"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ASS RECHERCHE DEVEL METHODE PROCES INDUS (ARMINES)"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."
+note_publique: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."

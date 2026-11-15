@@ -1,0 +1,60 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: region-hauts-de-france-start-airr
+nom: Start-AiRR
+nom_complet: 'Actions d''initiative régionale pour la recherche : volet Start-AiRR'
+categorie: subvention
+niveau: regional
+operateur: financeur-region-hauts-de-france
+financeurs:
+- financeur-region-hauts-de-france
+stades:
+- detection-protection
+beneficiaires:
+- chercheur
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: 80000
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Région Hauts-de-France : personnels permanents de laboratoires régionaux ; projets dont la preuve de concept n'est pas établie,
+  sans PI existante ni valorisation en cours.
+calendrier:
+  type: vagues
+  note: 'Trois sessions par an : dossiers reçus avant le 1er mars, le 15 juin et le 15 octobre.'
+echeances:
+- type: cloture
+  date: '2026-10-15'
+  precision: jour
+  libelle: 'Session d''octobre : dossiers reçus avant le 15 octobre, décision en début d''année suivante'
+  source: https://guide-aides.hautsdefrance.fr/dispositif507
+site_web: https://www.hautsdefrance.fr
+page_officielle: https://guide-aides.hautsdefrance.fr/dispositif507
+statut: actif
+sources:
+- url: https://guide-aides.hautsdefrance.fr/dispositif507
+  document: null
+  titre: 'Actions d''initiative régionale pour la recherche : volet Start-AiRR — Région Hauts-de-France'
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Hauts-de-France
+financeurs_noms:
+- Région Hauts-de-France
+resume: Finance des travaux de recherche en amont de la maturation, jusqu'à 80 000 €.
+region: Hauts-de-France
+depenses:
+- equipement
+- fonctionnement
+- prestations
+conditions:
+- 'Porteur : personnel permanent d''un laboratoire des Hauts-de-France'
+- Travaux pas encore communiqués
+- Avis du directeur du laboratoire et d'au moins une tutelle
+- Projet labellisé par un pôle d'excellence ou de compétitivité régional
+- Prestations et sous-traitance limitées à 40 % de la subvention
+- Frais de déplacement plafonnés à 2 000 €

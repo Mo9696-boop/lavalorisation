@@ -1,0 +1,67 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-antropia-essec"
+nom: "Antropia ESSEC"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: "ESSEC Business School (Association Groupe ESSEC) – Centre Innovation Sociale et Écologique"
+rattachement: null
+nature: null
+ville:
+  - "Cergy"
+site_web: "https://antropia-essec.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entreprises sociales"
+  - "Impact"
+mission: "Accélérateur de projets à impact depuis 2008, qui accompagne gratuitement des entrepreneurs sociaux et environnementaux pour pérenniser et changer d'échelle leurs solutions."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "14. Publics spécifiques : femmes / étudiants / chercheurs / diversité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://antropia-essec.fr/"
+    titre: "Site officiel — Antropia ESSEC"
+    consulte_le: 2026-10-03
+  - url: "https://antropia-essec.fr/mentions-legales/"
+    titre: "Mentions légales Antropia ESSEC"
+    consulte_le: 2026-09-29
+  - url: "https://www.essec.edu/fr/pages/entreprendre-a-l-essec/"
+    titre: "Entreprendre à l'ESSEC"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=antropia"
+    titre: "Registre : recherche Antropia"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Siège indiqué : Campus ESSEC, 3 av. Bernard Hirsch, 95021 Cergy. Programmes aussi dans d'autres régions (fiche d'origine : National). L'ancienne association ANTROPIA (SIREN 503400392, adresse ESSEC Cergy) est cessée au registre : non attachée ; aujourd'hui programme de l'ESSEC. Type changé de `incubateur-autre` en `accelerateur` le 2026-09-29 (Se présente explicitement comme « Accélérateur de projets à impact » (programme de l'ESSEC) ; à défaut incubateur-autre (école de commerce). https://antropia-essec.fr/)."
+note_publique: "Accélérateur de projets à impact, aujourd’hui programme de l’ESSEC ; l’ancienne association Antropia est fermée au registre."

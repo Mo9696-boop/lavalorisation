@@ -1,0 +1,29 @@
+# Parcours type — ILLUSTRATION ÉDITORIALE, pas une règle : chaque projet est différent.
+# Chaque `dispositif` est l’id d’une fiche de src/data/dispositifs, et son `stade`
+# doit figurer dans les `stades` de cette fiche : sinon le build échoue
+# (src/lib/parcours.ts). Les montants affichés viennent de la fiche, jamais d’ici.
+# `pourquoi` : 12 mots au plus. Les étapes vont dans l’ordre des stades ;
+# deux étapes peuvent partager un stade (elles s’empilent dans sa colonne).
+id: sante-biotech
+titre: Santé, biotech
+pictogramme: sante
+ordre: 1
+etapes:
+  - stade: recherche
+    dispositif: frm-amorcage-jeunes-equipes
+    pourquoi: Une jeune équipe obtient le résultat de départ.
+  - stade: detection-protection
+    dispositif: frm-prematuration-de-projets
+    pourquoi: Une première preuve de concept, avant la valorisation.
+  - stade: maturation
+    dispositif: frm-maturation-de-projets
+    pourquoi: Le projet médical est démontré, de TRL 4 à 6.
+  - stade: incubation
+    dispositif: bpifrance-i-lab
+    pourquoi: Le concours finance la création de la start-up.
+  - stade: creation-amorcage
+    dispositif: bpifrance-bourse-french-tech-emergence
+    pourquoi: La jeune start-up valide sa technologie et son marché.
+  - stade: industrialisation
+    dispositif: eic-accelerator
+    pourquoi: Subvention et investissement pour passer à l’échelle.

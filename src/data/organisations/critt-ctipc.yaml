@@ -1,0 +1,61 @@
+# Centre technique industriel (CTI) — liste DGE des CTI liés à l'industrie.
+# Fiche nommée « CTIPC » par le document de synthèse d'origine et rangée comme CRITT :
+# il s'agit en réalité d'IPC, centre technique industriel. Identifiant conservé
+# (critt-ctipc) pour ne pas casser les liens existants ; fiche reprise le 2026-09-28
+# sur la liste DGE, le site officiel (ouvert) et le registre.
+id: critt-ctipc
+nom: "IPC"
+nom_complet: "Centre technique industriel de la plasturgie et des composites"
+sigle: "IPC"
+type: critt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "353969348"
+siret: "35396934800021"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: "2 rue Pierre et Marie Curie, 01100 Bellignat"
+chef_de_file: null
+rattachement: null
+nature: "Centre technique industriel (CTI) ; catégorie juridique 8470 au répertoire SIRENE"
+ville:
+  - "Bellignat"
+site_web: "https://www.ct-ipc.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/353969348"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - industrialisation
+domaines: []
+effectif: null
+label: "Centre technique industriel (CTI)"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/secteurs-dactivite/industrie/les-centres-techniques-industriels-cti
+    titre: "DGE — Les Centres techniques industriels (CTI), liste des CTI liés à l’industrie (publiée le 16 juillet 2024)"
+    consulte_le: 2026-09-28
+  - url: https://www.ct-ipc.com/
+    titre: "Site officiel — IPC, Centre technique industriel plasturgie et composites"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/353969348
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Reclassement : le document de synthèse citait « CTIPC » comme CRITT ; c’est IPC, centre technique industriel de la plasturgie et des composites, présent sur la liste DGE sous le nom « Centre technique industriel des plastiques et composites (IPC) ». Nom complet repris du registre. Le type reste `critt`, celui qu’affiche la sous-catégorie « CRITT et centres techniques industriels » de /ecosysteme (pas de type `cti` au schéma) ; l’identifiant critt-ctipc est conservé pour ne pas casser les liens. Siège, SIREN et SIRET repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28) ; date de création laissée vide ; département non renseigné. Le registre connaît aussi une filiale « IPC Valorisation » (SAS, SIREN 433702297) à la même adresse."
+note_publique: "Il s’agit d’IPC, centre technique industriel de la plasturgie et des composites, parfois cité « CTIPC ». Le registre connaît aussi sa filiale IPC Valorisation, à la même adresse."

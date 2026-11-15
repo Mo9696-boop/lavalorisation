@@ -1,0 +1,62 @@
+# Financeurs de la recherche (fondations), fiche creee le 2026-10-12.
+# Verifie le 2026-10-12 : site officiel en maintenance (HTTP 503) ; communique officiel heberge sur fondationbs.org et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-bettencourt-schueller
+nom: Fondation Bettencourt Schueller
+nom_complet: Fondation Bettencourt Schueller
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '431979327'
+siret: '43197932700019'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 16 place Vendôme, 75001 Paris
+chef_de_file: null
+rattachement: null
+nature: Fondation reconnue d'utilité publique (communiqué officiel) ; catégorie juridique 9300 au répertoire SIRENE
+ville:
+- Paris
+site_web: https://www.fondationbs.org/
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Sciences de la vie, arts et solidarité
+- Impulscience® (chercheurs en sciences de la vie en milieu de carrière)
+- Prix
+mission: La Fondation Bettencourt Schueller soutient des chercheurs en sciences de la vie par des prix et des dons ; son
+  programme Impulscience® finance chaque année sept chercheurs en milieu de carrière travaillant dans un laboratoire public
+  en France.
+ecosysteme: Impulscience® retient des chercheurs classés A aux appels du Conseil européen de la recherche (ERC) mais non
+  financés par lui.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- sciences de la vie
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.fondationbs.org/sites/default/files/documents/import/cp_appel_a_candidatures_impulscience.pdf
+  titre: 'Fondation Bettencourt Schueller — Communiqué de presse du 25 mars 2022, lancement de l''appel Impulscience® (« À
+    propos » : fondation reconnue d''utilité publique)'
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=431979327
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION BETTENCOURT SCHUELLER, SIREN 431979327, actif, siège 16
+    place Vendôme
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: Le 2026-10-12, toutes les pages HTML de fondationbs.org renvoyaient une page de maintenance (HTTP 503) ; seul le
+  communiqué PDF de 2022 hébergé sur le site a pu être lu, d'où page_utile laissée vide. SIREN, SIRET et adresse repris du
+  registre. Date de création laissée vide, les sources divergent (communiqué 1987, registre 1999-07-01).

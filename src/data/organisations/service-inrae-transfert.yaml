@@ -1,0 +1,90 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - SIRET 43396076200048 et adresse 5 rue Watt : registre (le document donnait un ancien etablissement)
+#  - date de creation 2001 : registre (tranche la divergence 2001 / 2008 du document)
+#  - chiffre « effectif ~130 (2023) » ecarte : sans URL de source
+id: service-inrae-transfert
+nom: "INRAE Transfert"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "433960762"
+siret: "43396076200048"
+date_creation: "2001"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "Immeuble Biopark, 5 rue Watt, 75013 Paris"
+chef_de_file: null
+rattachement: "Institut national de recherche pour l'agriculture, l'alimentation et l'environnement (INRAE) — EPST"
+nature: "Filiale (société par actions simplifiée), détenue par INRAE"
+ville:
+  - "Paris"
+site_web: "https://www.inrae-transfert.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche agronomique, alimentaire et environnementale conduite par les unités de recherche d'INRAE (issues de la fusion de l'Inra et d'Irstea)"
+mission: "Gère et commercialise le portefeuille de brevets et licences d'INRAE, assure l'ingénierie de projets de recherche partenariale et accompagne la création de start-up en agriculture, alimentation et environnement."
+ecosysteme: "Chef de file du consortium AgriO (label French Tech Seed, Bpifrance) ; travaille avec la Direction du partenariat et du transfert pour l'innovation (DPTI) d'INRAE (147 rue de l'Université, Paris), dont elle constitue un pôle opérationnel aux côtés du pôle relations partenariales et du pôle gestion et propriété intellectuelle ; gère également la filiale sœur Agri Obtentions (protection des variétés végétales)."
+voies_valorisation:
+  - "Brevets"
+  - "Licences"
+  - "Ingénierie de projets partenariaux"
+  - "Gestion administrative et financière des Instituts Carnot portés par INRAE"
+  - "Détection et accompagnement de la création de start-up"
+stades:
+  - "detection-protection"
+  - "maturation"
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Effectif"
+    valeur: 114
+    annee: 2020
+    unite: "salariés"
+    source: "https://www.hceres.fr"
+  - indicateur: "Chiffre d'affaires"
+    valeur: 12
+    annee: 2020
+    unite: "M€"
+    source: "https://www.hceres.fr"
+direction: []
+sources:
+  - url: "https://www.curie.asso.fr/"
+    titre: "Réseau C.U.R.I.E. — organisation de la valorisation"
+    consulte_le: 2026-09-02
+  - url: "https://www.inrae.fr/sites/default/files/pdf/cp_convention_bpi_inrae_vf.pdf"
+    titre: "Communiqué de presse INRAE/Bpifrance (mentionne www.inrae-transfert.fr)"
+    consulte_le: 2026-09-24
+  - url: "https://www.hceres.fr"
+    titre: "Rapport d'évaluation INRAE, octobre 2022"
+    consulte_le: 2026-09-24
+  - url: "https://www.solace-eu.net/partners/it-fr.html"
+    titre: "Fiche partenaire projet européen SOLACE, « INRAE Transfert founded in 2001 »"
+    consulte_le: 2026-09-24
+  - url: "https://www.assemblee-nationale.fr/14/pdf/cr-eco/11-12/c1112011.pdf"
+    titre: "Compte rendu d'audition, commission des affaires économiques (2012)"
+    consulte_le: 2026-09-24
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/433960762"
+    titre: "Fiche INRAE Transfert — Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-24
+derniere_verification: 2026-09-25
+statut_donnees: incomplet
+tier: 2
+notes: "Anciennement INRA Transfert, jusqu'à la création d'INRAE par la fusion de l'Inra et d'Irstea au 1er janvier 2020. Le registre des entreprises date la création de 2001 et situe le siège au 5 rue Watt (Immeuble Biopark), 75013 Paris, SIRET 433 960 762 00048 ; l'adresse du 28 rue du Docteur Finlay (SIRET se terminant par 00030) correspond à un ancien établissement. Un compte rendu parlementaire de 2012 évoquait une création en 2008, que le registre ne confirme pas."
+note_publique: "Anciennement INRA Transfert, jusqu’à la création d’INRAE par la fusion de l’Inra et d’Irstea au 1er janvier 2020."

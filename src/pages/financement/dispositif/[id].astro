@@ -1,0 +1,1620 @@
+---
+/**
+ * La fiche d'un dispositif — /financement/dispositif/<id>.
+ *
+ * Une carte d'identité qui se lit en figures avant de se lire en mots :
+ *   le montant sur une règle logarithmique de 1 k€ à 100 M€,
+ *   le taux d'aide en anneau, la durée en frise de mois,
+ *   les stades couverts sur l'échelle des six stades (leurs couleurs),
+ *   les bénéficiaires en pictogrammes, le calendrier en pictogramme.
+ *
+ * Règle zéro : un champ inconnu ne s'affiche pas. Seule exception, le
+ * montant : son absence est une information, dite en UNE petite ligne grise
+ * sous l'éligibilité (« Montant non publié par l'opérateur. »). Quand la
+ * fiche publie un taux, ou une somme dans son résumé (« rémunéré au moins
+ * 2 300 € brut mensuels »), c'est cette ligne-là qui s'affiche
+ * (lib/financement.ts, montantIndicatif).
+ *
+ * Le titre : le nom complet d'abord, le sigle après (lib/financement.ts,
+ * nomLong). Stades, public et calendrier : une liste « En bref », sans cadres.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import FilAriane from '../../../components/FilAriane.astro';
+import MiniEchelle from '../../../components/MiniEchelle.astro';
+import Statut from '../../../components/Statut.astro';
+import Icone from '../../../components/Icone.astro';
+import { STADES } from '../../../content.config';
+import { NOMS_STADES } from '../../../lib/stades';
+import {
+  BENEFICIAIRES,
+  CALENDRIERS,
+  CATEGORIES,
+  DEPENSES,
+  ETAPES_SELECTION,
+  NIVEAUX,
+  LOG_MAX,
+  LOG_MIN,
+  fourchette,
+  montantIndicatif,
+  nomDispositif,
+  nomLong,
+  partsMontant,
+  posLog,
+  statuable,
+  urlStade,
+  type Dispositif,
+} from '../../../lib/financement';
+import { aVenir, bornes, compacter, dateCourte, dateEnMorceaux, isoFin, noteDuJour, NOMS_TYPES, statutDeFiche } from '../../../lib/echeances';
+import { lienOrganisation } from '../../../lib/organisations';
+import { dateFr } from '../../../lib/qui-contacter';
+
+export async function getStaticPaths() {
+  const tous = await getCollection('dispositifs');
+  return tous.map((e) => ({ params: { id: e.data.id }, props: { d: e.data } }));
+}
+
+const { d } = Astro.props as { d: Dispositif };
+const nom = nomDispositif(d);
+const titre = nomLong(d);
+/* Le nom complet en sous-titre seulement s'il n'est pas déjà dans le titre. */
+const sousTitre = d.nom_complet && !titre.includes(d.nom_complet) ? d.nom_complet : null;
+const indicatif = montantIndicatif(d);
+const cat = CATEGORIES[d.categorie];
+const niveau = NIVEAUX[d.niveau];
+/* Un accompagnement n'est pas « financé par » : il est porté par l'organisme. */
+const accompagnement = d.categorie === 'accompagnement';
+const porteLibelle = accompagnement ? 'Porté par' : 'Financé par';
+
+/* L'opérateur : un lien vers sa fiche quand elle existe dans l'annuaire. */
+const organisations = await getCollection('organisations');
+const orgOp = d.operateur ? organisations.find((o) => o.data.id === d.operateur)?.data : undefined;
+const operateurNom = d.operateur_nom ?? orgOp?.nom ?? orgOp?.nom_complet ?? null;
+const operateurHref = orgOp ? `/organisation/${orgOp.id}` : null;
+
+/* Le premier stade, pour le fil d'Ariane. */
+const stadesTries = [...d.stades].sort((a, b) => STADES.indexOf(a) - STADES.indexOf(b));
+const premier = stadesTries[0] ?? null;
+
+/* ---------- Montant : la règle logarithmique ---------- */
+const DECADES = [1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
+const nomDecade = (v: number) => (v >= 1e6 ? `${v / 1e6} M€` : `${v / 1e3} k€`);
+const montant =
+  d.montant_max !== null || d.montant_min !== null
+    ? {
+        de: d.montant_min !== null ? posLog(d.montant_min) * 100 : 0,
+        a: d.montant_max !== null ? posLog(d.montant_max) * 100 : 100,
+        bas: d.montant_min !== null,
+        haut: d.montant_max !== null,
+        texte: fourchette(d.montant_min, d.montant_max)!,
+        horsRegle: (d.montant_max ?? 0) > LOG_MAX || (d.montant_min ?? LOG_MIN) < LOG_MIN,
+      }
+    : null;
+const [grandNombre, grandSuffixe] =
+  d.montant_max !== null ? partsMontant(d.montant_max) : d.montant_min !== null ? partsMontant(d.montant_min) : ['', ''];
+const prefixe = d.montant_max !== null ? (d.montant_min !== null ? null : "jusqu'à") : d.montant_min !== null ? 'dès' : null;
+
+/* ---------- Taux : l'anneau ---------- */
+const taux = d.taux_financement;
+const R = 42;
+
+/* ---------- Durée : un chiffre, rien de plus ---------- */
+const duree = d.duree_mois;
+const dureeTexte = duree
+  ? duree % 12 === 0 && duree >= 12
+    ? `${duree / 12} an${duree / 12 > 1 ? 's' : ''}`
+    : `${duree} mois`
+  : null;
+
+/* ---------- Calendrier ---------- */
+const cal = d.calendrier.type ? CALENDRIERS[d.calendrier.type] : null;
+
+/* ---------- Liens et sources ---------- */
+const officiel = d.page_officielle ?? d.site_web;
+const hote = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const sources = d.sources.filter((s) => s.url);
+/* Les financeurs : liés à leur fiche quand l'annuaire les connaît (par id,
+   ou par nom exact) ; sinon, les noms tels que la source les donne. */
+const financeursFiches = d.financeurs
+  .map((id) => organisations.find((o) => o.data.id === id)?.data)
+  .filter((o): o is NonNullable<typeof o> => !!o)
+  .map((o) => ({ nom: o.nom ?? o.nom_complet ?? o.id, href: `/organisation/${o.id}` as string | null }));
+const lienOrga = await lienOrganisation();
+const financeurs = financeursFiches.length
+  ? financeursFiches
+  : [...new Set(d.financeurs_noms)].map((nom) => ({ nom, href: lienOrga(nom) }));
+/* Le statut : la même phrase que la tuile, le trouveur et le calendrier
+   (lib/echeances.ts, statutEnClair). Daté, il se lit en marque dans
+   l'identité (retiré une fois la date passée) ; sinon, en une phrase sous
+   le résumé. */
+const { marque: statutDate, phrase: statutPhrase } = statutDeFiche(statuable(d), new Date());
+/* Les mêmes données pour le navigateur, qui recalcule à la date du jour. */
+const donneesStatut = JSON.stringify([d.statut, d.echeances.map(compacter), d.calendrier.prochain_appel ?? null, d.calendrier.type === 'vagues' ? 1 : 0]);
+
+/* ---------- Échéances : la prochaine en grand ---------- */
+const isoJour = (t: Date) =>
+  `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const futures = aVenir(d.echeances, new Date()).map((e) => ({
+  e,
+  fin: isoJour(bornes(e)[1]),
+  morceaux: dateEnMorceaux(e),
+}));
+
+/* ---------- Taux de réussite : « 1 dossier sur N » ---------- */
+const reussite = d.taux_reussite;
+const surN = reussite && reussite.valeur > 0 ? Math.max(1, Math.round(100 / reussite.valeur)) : null;
+const pions = surN !== null && surN <= 40;
+
+/* ---------- Délai de décision : la frise dépôt → décision ---------- */
+const delai = d.delai_decision;
+const crans = delai ? Math.min(24, Math.max(1, Math.ceil(delai.mois))) : 0;
+const fr = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+
+const description = d.resume ?? `${cat.nom} ${niveau.toLowerCase()} — fiche de dispositif sur LaValorisation.com.`;
+---
+
+<Base titre={titre} description={description}>
+  <article class="fiche-dispo" data-pagefind-body data-pagefind-meta="section:Financement">
+    <header class="tete bandeau">
+      <div class="enveloppe">
+        <FilAriane
+          crans={[
+            { href: '/financement', label: 'Financement' },
+            { href: '/financement/par-stade', label: 'Par stade de maturité' },
+            ...(premier ? [{ href: urlStade(premier), label: NOMS_STADES[premier] }] : []),
+          ]}
+          courant={titre}
+        />
+
+        <div class="identite">
+          <span class="identite__picto" aria-hidden="true">
+            <Icone nom={cat.icone} taille={40} />
+          </span>
+          <div class="identite__texte">
+            <p class="identite__marques">
+              <span class="marque marque--plein">{cat.nom}</span>
+              <span class="marque">{d.niveau === 'regional' && d.region ? `${niveau} · ${d.region}` : niveau}</span>
+              <span class="marque marque--statut" data-statut-marque hidden={!statutDate}>
+                {statutDate?.texte}
+              </span>
+            </p>
+            <h1 class="identite__nom">{titre}</h1>
+            {sousTitre && <p class="identite__complet">{sousTitre}</p>}
+            {
+              operateurNom && (
+                <p class="identite__op">
+                  <span class="identite__op-cle">Opérateur</span>
+                  {operateurHref ? <a href={operateurHref}>{operateurNom}</a> : <span>{operateurNom}</span>}
+                </p>
+              )
+            }
+          </div>
+        </div>
+
+        {d.resume && <p class="tete__resume">{d.resume}</p>}
+
+        <p class="tete__ferme" data-statut-phrase data-statut={donneesStatut} hidden={!statutPhrase}>{statutPhrase}</p>
+
+        {
+          futures.length > 0 && (
+            <ol class="prochaines" aria-label="Prochaine date publiée">
+              {futures.map(({ e, fin, morceaux }) => (
+                <li class:list={['prochaine', e.type === 'cloture' && 'prochaine--cloture']} data-date-fin={fin} data-si-passee="retirer">
+                  <span class="prochaine__type">
+                    {NOMS_TYPES[e.type]}
+                    {e.libelle && <span class="prochaine__libelle"> · {e.libelle}</span>}
+                  </span>
+                  <span class="prochaine__date">
+                    {morceaux.jour && <b>{morceaux.jour}</b>}
+                    <span>
+                      {morceaux.mois} {morceaux.annee}
+                    </span>
+                  </span>
+                  <span class="prochaine__pied">
+                    <span class="prochaine__delai" data-delai={e.date} data-precision={e.precision} />
+                    <a href={e.source} rel="noopener">source · {hote(e.source)}</a>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+
+        {/* Lot B (2026-10-23) : l'agenda et les repères, calculés à la date du
+            visiteur ; masqués s'il ne reste aucune date publiée au jour près. */}
+        {
+          futures.length > 0 && (
+            <div
+              class="agir"
+              data-agir
+              data-id={d.id}
+              data-nom={nomDispositif(d)}
+              data-dates={JSON.stringify(d.echeances.filter((e) => e.precision === 'jour').map((e) => ({ type: e.type, date: e.date, libelle: e.libelle })))}
+              hidden
+            >
+              <p class="agir__titre">
+                <Icone nom="echeance" taille={18} />
+                <span>Ajouter la <span data-agenda-quoi>prochaine date</span> à mon agenda</span>
+              </p>
+              <div class="agir__boutons">
+                <a class="bouton bouton--secondaire agir__agenda" data-agenda="google" href="https://calendar.google.com/" rel="noopener" target="_blank">Google Agenda</a>
+                <a class="bouton bouton--secondaire agir__agenda" data-agenda="outlook" href="https://outlook.office.com/calendar/" rel="noopener" target="_blank">Outlook</a>
+              </div>
+              <p class="agir__aide">
+                L’agenda s’ouvre avec la date déjà remplie : il reste à l’enregistrer. Outlook d’une université ou d’un établissement ; pour un compte personnel :{' '}
+                <a data-agenda="outlook-perso" href="https://outlook.live.com/calendar/" rel="noopener" target="_blank">Outlook.com</a>.
+              </p>
+              <div class="reperes" data-reperes hidden>
+                <p class="reperes__titre">Vos repères avant la date limite</p>
+                <ol class="reperes__liste">
+                  <li>
+                    Il reste <b data-jours></b> avant la date limite du <b data-date-limite></b>.
+                  </li>
+                  <li>Votre établissement peut fixer une date interne plus tôt : demandez-la à votre service de valorisation ou des partenariats.</li>
+                  <li>Prévoyez les signatures que le dossier demande (direction du laboratoire, établissement).</li>
+                  <li>Relisez la date sur la page officielle peu avant le dépôt : le financeur peut la changer.</li>
+                </ol>
+              </div>
+            </div>
+          )
+        }
+
+        <div class="tete__pied">
+          {
+            officiel && (
+              <a class="presse presse--haut officiel" href={officiel} rel="noopener">
+                <span class="officiel__texte">
+                  <span>Page officielle</span>
+                  <span class="officiel__hote">{hote(officiel)}</span>
+                </span>
+                <Icone nom="externe" taille={22} />
+              </a>
+            )
+          }
+          <Statut derniereVerification={d.derniere_verification} tier={d.tier} statutDonnees={d.statut_donnees} />
+        </div>
+      </div>
+    </header>
+
+    <div class="enveloppe corps">
+      <div class="planche">
+        {/* ---------------- Montant (seulement s'il est publié) ---------------- */}
+        {
+          montant && (
+            <section class="carte carte--large" aria-labelledby="t-montant">
+              <h2 class="carte__titre" id="t-montant">Montant</h2>
+              <figure class="montant" data-fig>
+                <p class="montant__valeur">
+                  {prefixe && <span class="montant__prefixe">{prefixe}</span>}
+                  {d.montant_min !== null && d.montant_max !== null ? (
+                    <span>{montant.texte}</span>
+                  ) : (
+                    <>
+                      <span>{grandNombre}</span>
+                      <span class="montant__suffixe">{grandSuffixe}</span>
+                    </>
+                  )}
+                </p>
+                <div class="regle" aria-hidden="true">
+                  <div class="regle__piste">
+                    {DECADES.slice(1, -1).map((v) => (
+                      <i class="regle__decade" style={`left:${posLog(v) * 100}%`} />
+                    ))}
+                    <span
+                      class:list={['regle__bande', !montant.bas && 'regle__bande--jusqua', !montant.haut && 'regle__bande--des']}
+                      data-a="croit"
+                      data-t="150"
+                      style={`left:${montant.de}%; width:${Math.max(montant.a - montant.de, 1)}%`}
+                    />
+                    {montant.bas && <span class="regle__repere" data-a="pose" data-t="650" style={`left:${montant.de}%`} />}
+                    {montant.haut && <span class="regle__repere" data-a="pose" data-t="750" style={`left:${montant.a}%`} />}
+                  </div>
+                  <div class="regle__graduations">
+                    {DECADES.map((v) => (
+                      <span style={`left:${posLog(v) * 100}%`}>{nomDecade(v)}</span>
+                    ))}
+                  </div>
+                </div>
+                <figcaption class="legende">
+                  Montant par projet, échelle logarithmique de 1 k€ à 100 M€
+                  {montant.horsRegle && ' (valeur hors règle, bornée au bord)'}
+                </figcaption>
+              </figure>
+            </section>
+          )
+        }
+
+        {/* ---------------- Taux d'aide ---------------- */}
+        {
+          taux !== null && (
+            <section class="carte" aria-labelledby="t-taux">
+              <h2 class="carte__titre" id="t-taux">Taux d'aide</h2>
+              <figure class="anneau" data-fig>
+                <svg viewBox="0 0 100 100" width="132" height="132" aria-hidden="true" focusable="false">
+                  <circle cx="50" cy="50" r={R} fill="none" stroke="var(--encre-lavis)" stroke-width="12" />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r={R}
+                    fill="none"
+                    stroke="var(--encre-1)"
+                    stroke-width="12"
+                    pathLength="1"
+                    stroke-dasharray={`${taux / 100} 1`}
+                    transform="rotate(-90 50 50)"
+                    data-a="trait"
+                    data-t="150"
+                  />
+                </svg>
+                <p class="anneau__valeur">
+                  {taux.toLocaleString('fr-FR')}
+                  <span>%</span>
+                </p>
+                <figcaption class="legende">taux de financement publié</figcaption>
+              </figure>
+            </section>
+          )
+        }
+
+        {/* ---------------- Durée ---------------- */}
+        {
+          duree !== null && (
+            <section class="carte" aria-labelledby="t-duree">
+              <h2 class="carte__titre" id="t-duree">Durée</h2>
+              <p class="frise__valeur">{dureeTexte}</p>
+            </section>
+          )
+        }
+
+        {/* ---------------- Taux de réussite ---------------- */}
+        {
+          reussite && (
+            <section class="carte" aria-labelledby="t-reussite">
+              <h2 class="carte__titre" id="t-reussite">Taux de réussite</h2>
+              <figure class="reussite" data-fig>
+                {surN !== null ? (
+                  <p class="reussite__valeur">
+                    <b>1</b>{' dossier sur '}<b>{surN}</b>{' financé'}
+                  </p>
+                ) : (
+                  <p class="reussite__valeur">
+                    <b>{fr(reussite.valeur)} %</b>
+                  </p>
+                )}
+                {pions ? (
+                  <span class="reussite__pions" aria-hidden="true">
+                    {Array.from({ length: surN! }, (_, k) => (
+                      <i class:list={[k === 0 && 'est-finance']} data-a={k === 0 ? 'pose' : undefined} data-t="200" />
+                    ))}
+                  </span>
+                ) : (
+                  <span class="reussite__barre" aria-hidden="true">
+                    <i data-a="croit" data-t="150" style={`width:${Math.max(reussite.valeur, 0.8)}%`} />
+                  </span>
+                )}
+                <figcaption class="legende">
+                  {fr(reussite.valeur)} % · {reussite.perimetre} ·{' '}
+                  <a href={reussite.source} rel="noopener">{hote(reussite.source)}</a>
+                </figcaption>
+              </figure>
+            </section>
+          )
+        }
+
+        {/* ---------------- Délai de décision ---------------- */}
+        {
+          delai && (
+            <section class="carte" aria-labelledby="t-delai">
+              <h2 class="carte__titre" id="t-delai">Délai de décision</h2>
+              <figure class="delai" data-fig>
+                <p class="delai__valeur">
+                  {fr(delai.mois)} <span>mois</span>
+                </p>
+                <div class="delai__frise" aria-hidden="true">
+                  <span class="delai__bout">Dépôt</span>
+                  <span class="delai__piste">
+                    <span class="delai__trait" data-a="croit" data-t="150" />
+                    {Array.from({ length: crans + 1 }, (_, k) => (
+                      <i class:list={[k === 0 && 'delai__depot', k === crans && 'delai__decision']} style={`left:${(k / crans) * 100}%`} />
+                    ))}
+                  </span>
+                  <span class="delai__bout">Décision</span>
+                </div>
+                <figcaption class="legende">
+                  {delai.libelle} · <a href={delai.source} rel="noopener">{hote(delai.source)}</a>
+                </figcaption>
+              </figure>
+            </section>
+          )
+        }
+      </div>
+
+      {/* ---------------- Ce que l'aide paie, conditions, sélection (lot B) ---------------- */}
+      {
+        (d.depenses.length > 0 || d.conditions.length > 0) && (
+          <section class="texte-fiche" aria-labelledby="t-paie">
+            <h2 class="titre-section" id="t-paie">{d.depenses.length > 0 ? 'Ce que l’aide paie' : 'Conditions publiées'}</h2>
+            {d.depenses.length > 0 && (
+              <ul class="liste-faits">
+                {d.depenses.map((x) => <li>{DEPENSES[x]}</li>)}
+              </ul>
+            )}
+            {d.depenses.length > 0 && d.conditions.length > 0 && <h3 class="sous-titre-fiche">Conditions publiées</h3>}
+            {d.conditions.length > 0 && (
+              <ul class="liste-faits">
+                {d.conditions.map((c) => <li>{c}</li>)}
+              </ul>
+            )}
+          </section>
+        )
+      }
+      {
+        d.selection && (
+          <section class="texte-fiche" aria-labelledby="t-selection">
+            <h2 class="titre-section" id="t-selection">Comment se passe la sélection</h2>
+            {d.selection.audition !== null && (
+              <p class="selection__mode">{d.selection.audition ? 'Avec une audition orale du porteur.' : 'Sur dossier seul, sans audition.'}</p>
+            )}
+            <ol class="selection__etapes">
+              {d.selection.etapes.map((e) => (
+                <li>
+                  <span class="selection__nom">{e.libelle ?? ETAPES_SELECTION[e.etape]}</span>
+                  {e.delai && <span class="selection__delai">{e.delai}</span>}
+                </li>
+              ))}
+            </ol>
+            <p class="selection__source">
+              Source : <a href={d.selection.source} rel="noopener">{new URL(d.selection.source).host.replace(/^www\./, '')}</a>, consultée le {dateFr(d.selection.consulte_le)}.
+            </p>
+          </section>
+        )
+      }
+
+      {/* ---------------- Éligibilité, puis ce qui tient lieu de montant ---------------- */}
+      {
+        (d.eligibilite || financeurs.length > 0 || !montant) && (
+          <section class="texte-fiche" aria-labelledby="t-elig">
+            <h2 class="titre-section" id="t-elig">{d.eligibilite ? 'Éligibilité' : porteLibelle}</h2>
+            {d.eligibilite && <p class="eligibilite">{d.eligibilite}</p>}
+            {financeurs.length > 0 && (
+              <p class="financeurs">
+                {d.eligibilite && <span class="financeurs__cle">{porteLibelle}</span>}
+                {financeurs.map((f) =>
+                  f.href ? (
+                    <a class="financeurs__nom" href={f.href}>{f.nom}</a>
+                  ) : (
+                    <span class="financeurs__nom">{f.nom}</span>
+                  ),
+                )}
+              </p>
+            )}
+            {!montant && (
+              <p class="montant-ligne">
+                {indicatif ? (
+                  <>
+                    <span class="montant-ligne__cle">Montant</span> {indicatif}
+                  </>
+                ) : (
+                  accompagnement ? 'Accompagnement : aucun montant publié par l’opérateur.' : 'Montant non publié par l’opérateur.'
+                )}
+              </p>
+            )}
+          </section>
+        )
+      }
+
+      {/* ---------------- En bref : stades, public, calendrier ---------------- */}
+      {
+        (d.stades.length > 0 || d.beneficiaires.length > 0 || cal || d.calendrier.note || futures.length > 0) && (
+          <section class="texte-fiche" aria-labelledby="t-bref">
+            <h2 class="titre-section" id="t-bref">En bref</h2>
+            <dl class="bref">
+              {stadesTries.length > 0 && (
+                <div class="bref__ligne">
+                  <dt>Stades</dt>
+                  <dd>
+                    <ul class="bref__stades">
+                      {stadesTries.map((s) => (
+                        <li>
+                          <i style={`--c: var(--stade-${STADES.indexOf(s) + 1})`} aria-hidden="true" />
+                          <a href={urlStade(s)}>
+                            {STADES.indexOf(s) + 1}. {NOMS_STADES[s]}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+              {d.beneficiaires.length > 0 && (
+                <div class="bref__ligne">
+                  <dt>Pour qui</dt>
+                  <dd>{d.beneficiaires.map((b) => BENEFICIAIRES[b].nom).join(', ')}</dd>
+                </div>
+              )}
+              {(cal || d.calendrier.note || futures.length > 0) && (
+                <div class="bref__ligne">
+                  <dt>Calendrier</dt>
+                  <dd>
+                    {cal && <span class="bref__fort">{cal.nom}</span>}
+                    {d.calendrier.note && <span class="bref__note" data-note={d.calendrier.note}>{noteDuJour(d.calendrier.note, new Date())}</span>}
+                    {futures.length > 0 && (
+                      <ul class="dates">
+                        {futures.map(({ e, fin }) => (
+                          <li data-date-fin={fin}>
+                            <span class:list={['dates__type', e.type === 'cloture' && 'dates__type--cloture']}>{NOMS_TYPES[e.type]}</span>
+                            <span class="dates__date">{dateCourte(e)}</span>
+                            {e.libelle && <span class="dates__libelle">{e.libelle}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {futures.length > 0 && <a class="bref__lien" href="/financement/calendrier">Calendrier des appels</a>}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </section>
+        )
+      }
+      {/* ---------------- Sources ---------------- */}
+      <section class="sources" aria-labelledby="t-sources">
+        <h2 class="titre-bloc" id="t-sources">Sources</h2>
+        {
+          sources.length > 0 ? (
+            <ul class="sources__liste">
+              {sources.map((s) => (
+                <li>
+                  <a href={s.url!} rel="noopener">{s.titre}</a>
+                  <span class="donnee">consulté le {s.consulte_le}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="sources__vide">Aucune source publique enregistrée.</p>
+          )
+        }
+        <p class="sources__verif donnee">
+          {d.derniere_verification
+            ? `Dernière vérification : ${d.derniere_verification}.`
+            : 'Fiche jamais confirmée sur la page officielle.'}
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { animerFiguresFinancement } from '../../../scripts/figures-financement';
+  import { masquerDatesPassees } from '../../../scripts/dates-passees';
+  import { decompacter, delaiEnClair, noteDuJour, statutDeFiche } from '../../../lib/echeances';
+  import { liensAgenda, type DateAgenda } from '../../../lib/agenda';
+  /* Une date passée ne s'affiche jamais comme à venir : la première restante
+     devient « la prochaine » (CSS : seul le premier élément est montré). */
+  masquerDatesPassees();
+
+  /* L'agenda et les repères, à la date du visiteur. */
+  const agir = document.querySelector<HTMLElement>('[data-agir]');
+  if (agir) {
+    const auj = new Date().toLocaleDateString('sv');
+    const toutes = JSON.parse(agir.dataset.dates ?? '[]') as Omit<DateAgenda, 'id' | 'nom'>[];
+    const avenir: DateAgenda[] = toutes
+      .filter((e) => e.date >= auj)
+      .map((e) => ({ ...e, id: agir.dataset.id!, nom: agir.dataset.nom! }));
+    agir.hidden = avenir.length === 0;
+    const limite = avenir.filter((e) => e.type === 'cloture').sort((a, b) => a.date.localeCompare(b.date))[0];
+    /* Les liens d'agenda : la prochaine date limite, sinon la prochaine date publiée. */
+    const cible = limite ?? [...avenir].sort((a, b) => a.date.localeCompare(b.date))[0];
+    if (cible) {
+      const liens = liensAgenda(cible);
+      const quoi = agir.querySelector<HTMLElement>('[data-agenda-quoi]');
+      if (quoi) quoi.textContent = cible.type === 'cloture' ? 'date limite' : cible.type === 'ouverture' ? 'date d’ouverture' : 'date des résultats';
+      const poser = (cle: string, href: string) => {
+        const a = agir.querySelector<HTMLAnchorElement>(`[data-agenda="${cle}"]`);
+        if (a) a.href = href;
+      };
+      poser('google', liens.google);
+      poser('outlook', liens.outlook);
+      poser('outlook-perso', liens.outlookPerso);
+    }
+    const rep = agir.querySelector<HTMLElement>('[data-reperes]');
+    if (limite && rep) {
+      const jours = Math.round((Date.parse(`${limite.date}T12:00:00`) - Date.parse(`${auj}T12:00:00`)) / 86_400_000);
+      const j = rep.querySelector<HTMLElement>('[data-jours]');
+      const dl = rep.querySelector<HTMLElement>('[data-date-limite]');
+      if (j) j.textContent = jours === 0 ? 'moins d’un jour' : `${jours} jour${jours > 1 ? 's' : ''}`;
+      if (dl) dl.textContent = new Date(`${limite.date}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      rep.hidden = false;
+    }
+  }
+  /* La note de calendrier, au passé une fois sa dernière date passée. */
+  /* On ajoute seulement le préfixe : le texte rendu au build garde sa
+     typographie (apostrophes courbes). */
+  document.querySelectorAll<HTMLElement>('[data-note]').forEach((el) => {
+    const passee = noteDuJour(el.dataset.note!, new Date()) !== el.dataset.note;
+    if (passee && !el.textContent!.startsWith('Dernier appel connu')) el.prepend('Dernier appel connu : ');
+  });
+  /* Le statut, recalculé à la date du visiteur (lib/echeances.ts). */
+  const phrase = document.querySelector<HTMLElement>('[data-statut-phrase]');
+  const marque = document.querySelector<HTMLElement>('[data-statut-marque]');
+  try {
+    const [statut, ech, prochain, vagues] = JSON.parse(phrase?.dataset.statut ?? 'null');
+    const st = statutDeFiche({ statut, echeances: ech.map(decompacter), prochainAppel: prochain, vagues: vagues === 1 }, new Date());
+    if (marque) {
+      marque.textContent = st.marque?.texte ?? '';
+      marque.hidden = !st.marque;
+    }
+    if (phrase) {
+      phrase.textContent = st.phrase ?? '';
+      phrase.hidden = !st.phrase;
+    }
+  } catch {
+    /* Données illisibles : on garde le rendu du build. */
+  }
+  document.querySelectorAll<HTMLElement>('[data-delai]').forEach((el) => {
+    const t = delaiEnClair(
+      { type: 'cloture', date: el.dataset.delai!, precision: el.dataset.precision === 'mois' ? 'mois' : 'jour' },
+      new Date(),
+    );
+    if (t) el.textContent = t;
+  });
+  document.querySelectorAll<HTMLElement>('.prochaines').forEach((ol) => {
+    if (!ol.querySelector('.prochaine')) ol.remove();
+  });
+  animerFiguresFinancement();
+</script>
+
+<style>
+  /* ---------------- En-tête ---------------- */
+  .tete {
+    background: var(--n-50);
+    padding-block: var(--e-6) var(--e-8);
+    border-top: none;
+  }
+  .identite {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--e-5);
+    margin-top: var(--e-6);
+  }
+  .identite__picto {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+  }
+  .identite__marques {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+  }
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px var(--e-2);
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marque--plein {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  /* Le statut daté : gris neutre (le rouge n'est qu'au logo). Pas de
+     capitales : c'est une phrase, « Clôture le 13 oct. 2026 ». */
+  .marque--statut {
+    border-color: var(--n-400);
+    background: var(--n-0);
+    color: var(--texte);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+  }
+  .marque--statut[hidden] {
+    display: none;
+  }
+  .identite__nom {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .identite__complet {
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .identite__op {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-2);
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+  }
+  .identite__op-cle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .identite__op a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .tete__resume {
+    margin: var(--e-5) 0 0;
+    max-width: 60ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-interface);
+  }
+  .tete__ferme {
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--e-4) 0 0;
+    padding: var(--e-2) var(--e-3);
+    border: 1.5px solid var(--n-400);
+    border-radius: var(--r-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte-2);
+    background: var(--n-0);
+  }
+  /* L'agenda et les repères avant la date limite (lot B). */
+  .agir {
+    display: grid;
+    gap: var(--e-4);
+    margin: var(--e-5) 0 0;
+    max-width: 44rem;
+  }
+  .agir[hidden],
+  .reperes[hidden] {
+    display: none;
+  }
+  .agir__titre {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+  }
+  .agir__boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .agir__agenda[hidden] {
+    display: none;
+  }
+  .agir__aide {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .agir__agenda {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    justify-self: start;
+    min-height: 44px;
+  }
+  .reperes {
+    padding: var(--e-4) var(--e-5);
+    border: 1px solid var(--n-400);
+    border-left: 4px solid var(--encre-1);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .reperes__titre {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-titre);
+    font-weight: 800;
+  }
+  .reperes__liste {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding-left: var(--e-5);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .tete__pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-4) var(--e-6);
+    margin-top: var(--e-6);
+  }
+  .officiel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-5);
+    max-width: 100%;
+    padding: var(--e-3) var(--e-5);
+  }
+  .officiel__texte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .officiel__hote {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 40rem) {
+    .identite {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-3);
+    }
+    .identite__picto {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+    .officiel {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  /* ---------------- La prochaine date ---------------- */
+  .prochaines {
+    list-style: none;
+    margin: var(--e-6) 0 0;
+    padding: 0;
+  }
+  /* Une seule date en grand : la première encore à venir. */
+  .prochaine:not(:first-child) {
+    display: none;
+  }
+  .prochaine {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'date type' 'date pied';
+    align-items: center;
+    gap: var(--e-1) var(--e-5);
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--e-3) var(--e-6) var(--e-3) var(--e-3);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+  }
+  .prochaine__type {
+    grid-area: type;
+    align-self: end;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .prochaine__libelle {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--texte-2);
+  }
+  .prochaine__date {
+    grid-area: date;
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    padding: var(--e-2) var(--e-4);
+    border-radius: var(--r-2);
+    background: var(--encre-lavis);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+  .prochaine__date b {
+    font-size: clamp(2.75rem, 6vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .prochaine__date span {
+    max-width: 7ch;
+  }
+  .prochaine--cloture .prochaine__date {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .prochaine__pied {
+    grid-area: pied;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-4);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+  }
+  .prochaine__delai {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+  }
+  .prochaine__delai:empty {
+    display: none;
+  }
+  .prochaine__pied {
+    min-width: 0;
+  }
+  /* Une adresse longue (« agirpourlatransition.ademe.fr ») se coupe plutôt
+     que d'élargir la page sur téléphone. */
+  .prochaine__pied a {
+    color: var(--texte-2);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 30rem) {
+    .prochaine {
+      width: 100%;
+      padding-right: var(--e-3);
+      column-gap: var(--e-3);
+    }
+  }
+
+  /* Réussite : un pion par dossier, un seul plein. */
+  .reussite,
+  .delai {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+  .reussite__valeur,
+  .delai__valeur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .reussite__valeur b,
+  .delai__valeur {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .delai__valeur span {
+    font-size: var(--t-xl);
+    letter-spacing: -0.01em;
+  }
+  .reussite__pions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .reussite__pions i {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: var(--trait) solid var(--encre-3);
+  }
+  .reussite__pions i.est-finance {
+    border-color: var(--encre-1);
+    background: var(--encre-1);
+  }
+  .reussite__barre {
+    display: block;
+    height: 14px;
+    background: var(--encre-lavis);
+  }
+  .reussite__barre i {
+    display: block;
+    height: 100%;
+    background: var(--encre-1);
+    transform-origin: left center;
+  }
+  .reussite .legende a,
+  .delai .legende a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  /* Délai : dépôt → décision, un cran par mois. */
+  .delai__frise {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-3);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+  }
+  .delai__piste {
+    position: relative;
+    height: 18px;
+    margin-inline: 6px;
+  }
+  .delai__trait {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    height: 4px;
+    background: var(--encre-1);
+    transform-origin: left center;
+  }
+  .delai__piste i {
+    position: absolute;
+    top: 2px;
+    width: 2px;
+    height: 14px;
+    margin-left: -1px;
+    background: var(--encre-1);
+  }
+  .delai__piste i.delai__depot,
+  .delai__piste i.delai__decision {
+    top: 0;
+    width: 14px;
+    height: 18px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--n-0);
+    border: var(--trait) solid var(--encre-1);
+  }
+  .delai__piste i.delai__decision {
+    background: var(--encre-1);
+  }
+
+  /* Les dates publiées, dans la carte Calendrier. */
+  .dates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--filet);
+  }
+  .dates li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .dates li[hidden] {
+    display: none;
+  }
+  .dates__type {
+    min-width: 6rem;
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .dates__type--cloture {
+    color: var(--texte);
+    font-weight: 600;
+  }
+  .dates__date {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .dates__libelle {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .carte__lien {
+    margin-top: auto;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+
+  /* ---------------- La planche de figures ---------------- */
+  .corps {
+    padding-block: var(--e-10) var(--e-16);
+  }
+  /* Les petites cartes se partagent la rangée : la dernière s'élargit au
+     lieu de laisser un trou. */
+  .planche {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-5);
+  }
+  .planche > .carte {
+    flex: 1 1 17rem;
+  }
+  .planche:not(:has(*)) {
+    display: none;
+  }
+  /* Des figures posées sur la page, pas des boîtes : un filet au-dessus. */
+  .carte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    min-width: 0;
+    padding: var(--e-3) 0 var(--e-2);
+    border-top: 1px solid var(--encre);
+  }
+  .planche {
+    column-gap: var(--e-8);
+  }
+
+  /* ---------------- Éligibilité, En bref ---------------- */
+  .texte-fiche {
+    margin-top: var(--e-10);
+    max-width: 52rem;
+  }
+  .planche:not(:has(*)) + .texte-fiche {
+    margin-top: 0;
+  }
+  .titre-section {
+    margin: 0 0 var(--e-3);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .texte-fiche .financeurs {
+    margin-top: var(--e-3);
+  }
+  .montant-ligne {
+    margin: var(--e-4) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .montant-ligne__cle {
+    margin-right: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .bref {
+    margin: 0;
+  }
+  .bref__ligne {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--e-1) var(--e-4);
+    padding: var(--e-3) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .bref dt {
+    padding-top: 0.2em;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .bref dd {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--e-1);
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+  }
+  @media (max-width: 30rem) {
+    .bref__ligne {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .bref__stades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bref__stades li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+  }
+  .bref__stades i {
+    width: 12px;
+    height: 12px;
+    background: var(--c);
+  }
+  .bref__stades a,
+  .bref__lien {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .bref__fort {
+    font-weight: 700;
+  }
+  .bref__note {
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .bref__lien {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .bref .dates {
+    align-self: stretch;
+    margin-top: var(--e-1);
+  }
+  .planche > .carte--large {
+    flex-basis: 100%;
+  }
+  .carte__titre {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .carte__note {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .legende {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.5;
+    color: var(--texte-2);
+  }
+  figure {
+    margin: 0;
+  }
+
+  /* Montant */
+  .montant {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-4);
+  }
+  .montant__valeur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--e-3);
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .montant__prefixe {
+    font-size: var(--t-lg);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--texte-2);
+  }
+  .montant__suffixe {
+    font-size: 0.5em;
+    letter-spacing: -0.01em;
+  }
+  .montant__absent {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--texte-3);
+  }
+  .regle {
+    padding-inline: 1.25rem;
+  }
+  .regle__piste {
+    position: relative;
+    height: 22px;
+    background: var(--encre-lavis);
+  }
+  .regle__piste--vide {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--n-100) 0 6px,
+      var(--n-200) 6px 8px
+    );
+  }
+  .regle__decade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--n-0);
+  }
+  .regle__bande {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--encre-1);
+    transform-origin: left center;
+  }
+  /* Une seule borne publiée : la bande, pâle, ne prétend pas savoir où
+     commence (ou finit) la fourchette ; seul le repère est franc. */
+  .regle__bande--jusqua,
+  .regle__bande--des {
+    background: var(--encre-4);
+  }
+  .regle__repere {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 4px;
+    margin-left: -2px;
+    background: var(--encre-1);
+  }
+  .regle__graduations {
+    position: relative;
+    height: 1.5rem;
+    margin-top: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .regle__graduations span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 40rem) {
+    .regle__graduations span:nth-child(even) {
+      display: none;
+    }
+  }
+
+  /* Taux */
+  .anneau {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-2) var(--e-5);
+  }
+  .anneau svg {
+    grid-row: 1 / 3;
+  }
+  .anneau__valeur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    align-self: end;
+  }
+  .anneau__valeur span {
+    font-size: 0.5em;
+  }
+  .anneau .legende {
+    align-self: start;
+  }
+
+  /* Durée : le chiffre seul. */
+  .frise__valeur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* Stades */
+  .carte--stades :global(.mini-echelle) {
+    max-width: none;
+  }
+
+  /* Bénéficiaires, calendrier */
+  .pictos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: var(--e-3);
+  }
+  .pictos li,
+  .calendrier {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .calendrier {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    font-size: var(--t-lg);
+  }
+  .pictos__icone {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-50);
+  }
+
+  /* Éligibilité */
+  /* Lot B : ce que l'aide paie, conditions, étapes de sélection. */
+  .liste-faits {
+    display: grid;
+    gap: var(--e-1);
+    max-width: 75ch;
+    margin: 0;
+    padding-left: var(--e-5);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .sous-titre-fiche {
+    margin: var(--e-5) 0 var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+  }
+  .selection__mode {
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .selection__etapes {
+    display: grid;
+    gap: var(--e-2);
+    max-width: 75ch;
+    margin: 0;
+    padding-left: var(--e-6);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .selection__etapes li::marker {
+    font-family: var(--f-donnee);
+    font-weight: 600;
+  }
+  .selection__nom {
+    font-weight: 600;
+  }
+  .selection__delai {
+    display: block;
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .selection__source {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .eligibilite {
+    margin: 0;
+    max-width: 75ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .financeurs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2);
+    margin: 0;
+  }
+  .financeurs__cle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  a.financeurs__nom {
+    color: var(--primaire-texte);
+    text-decoration: none;
+    border-color: var(--primaire);
+  }
+  a.financeurs__nom:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .financeurs__nom {
+    padding: 2px var(--e-2);
+    border: 1px solid var(--bordure-champ);
+    border-radius: 999px;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+
+  /* ---------------- Sources ---------------- */
+  .sources {
+    margin-top: var(--e-12);
+  }
+  .sources .titre-bloc {
+    margin: 0 0 var(--e-3);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .sources__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sources__liste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--filet);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+  }
+  .sources__liste a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .sources__liste .donnee,
+  .sources__verif {
+    font-size: var(--t-xs);
+    color: var(--texte-3);
+  }
+  .sources__vide {
+    margin: 0;
+    color: var(--texte-2);
+  }
+  .sources__verif {
+    margin: var(--e-3) 0 0;
+  }
+</style>

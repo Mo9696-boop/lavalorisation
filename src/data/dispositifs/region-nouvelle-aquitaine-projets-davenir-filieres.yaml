@@ -1,0 +1,61 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: region-nouvelle-aquitaine-projets-davenir-filieres
+nom: Projets d'Avenir Filières (Nouvelle-Aquitaine)
+nom_complet: Projets d'Avenir Filières — France 2030 régionalisé (Nouvelle-Aquitaine)
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- financeur-region-nouvelle-aquitaine
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- etablissement
+domaines: []
+montant_min: 200000
+montant_max: 5000000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Entreprises, structures fédérant des entreprises ou organismes de recherche de Nouvelle-Aquitaine ; 30 % d'autofinancement
+  minimum.
+calendrier:
+  type: date-limite
+  note: L'appel ouvert le 19 juin 2025 s'est clos le 30 juin 2026.
+site_web: https://www.france2030-en-nouvelle-aquitaine.fr
+page_officielle: https://www.france2030-en-nouvelle-aquitaine.fr/projets-d-avenir-filieres/
+statut: clos
+sources:
+- url: https://www.france2030-en-nouvelle-aquitaine.fr/projets-d-avenir-filieres/
+  titre: Projets d'Avenir Filières — France 2030 en Nouvelle-Aquitaine
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Nouvelle-Aquitaine
+resume: Subventions et avances de 200 000 € à 5 M€ pour les projets structurants des filières régionales.
+region: Nouvelle-Aquitaine
+echeances:
+- type: ouverture
+  date: '2025-06-19'
+  precision: jour
+  libelle: null
+  source: https://www.france2030-en-nouvelle-aquitaine.fr/projets-d-avenir-filieres/
+- type: cloture
+  date: '2026-06-30'
+  precision: jour
+  libelle: null
+  source: https://www.france2030-en-nouvelle-aquitaine.fr/projets-d-avenir-filieres/
+conditions:
+- Autofinancement d'au moins 30 % sur la durée du projet
+- Budget de dépenses éligibles supérieur à 400 000 €
+- Aucune dépense antérieure au dépôt du dossier
+- Apport concret à une filière stratégique régionale

@@ -1,0 +1,48 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, duree_mois).
+id: region-centre-val-de-loire-apr-recherche-innovation
+nom: APR Recherche et Innovation
+nom_complet: Recherche et Innovation - Campagne 2026 des appels à projets
+categorie: subvention
+niveau: regional
+operateur: financeur-region-centre-val-de-loire
+financeurs:
+- financeur-region-centre-val-de-loire
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Porteur : établissement public de recherche en Centre-Val de Loire ; au moins deux partenaires dont un non académique ;
+  projet de 1 à 3 ans.
+calendrier:
+  type: date-limite
+  note: >-
+    La campagne 2026, lancée à l'automne 2025, est en phase de sélection ; aucune campagne suivante n'est annoncée.
+site_web: https://www.centre-valdeloire.fr
+page_officielle: https://www.centre-valdeloire.fr/appels-projet/recherche-et-innovation-campagne-2026-des-appels-projets
+statut: clos
+sources:
+- url: https://www.centre-valdeloire.fr/appels-projet/recherche-et-innovation-campagne-2026-des-appels-projets
+  document: null
+  titre: Recherche et Innovation - Campagne 2026 des appels à projets — Région Centre-Val de Loire
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Centre-Val de Loire
+financeurs_noms:
+- Région Centre-Val de Loire
+resume: Projets de recherche d'intérêt régional associant laboratoires et partenaires non académiques.
+region: Centre-Val de Loire
+conditions:
+- 'Porteur : établissement public de recherche situé en Centre-Val de Loire'
+- Au moins deux partenaires, dont un non académique
+- Projet de 1 à 3 ans

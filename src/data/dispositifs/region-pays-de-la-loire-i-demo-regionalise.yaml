@@ -1,0 +1,67 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, prochain_appel, selection).
+id: region-pays-de-la-loire-i-demo-regionalise
+nom: I-Démo régionalisé (Pays de la Loire)
+nom_complet: France 2030 — Projet collaboratif I-Démo régionalisé (Pays de la Loire)
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- financeur-region-pays-de-la-loire
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Consortium d'au moins deux entreprises dont une PME ou ETI et un partenaire de recherche, cinq partenaires au plus.
+calendrier:
+  type: vagues
+  note: Ouvert jusqu'en 2027 avec une relève par an ; la prochaine est annoncée pour juin 2027.
+  prochain_appel: juin 2027
+echeances:
+- type: cloture
+  date: '2027-06-01'
+  precision: mois
+  libelle: Prochaine relève
+  source: https://www.paysdelaloire.fr/les-aides/appel-projets-projets-collaboratifs/i-demo-regionalise-pia-4
+site_web: https://www.paysdelaloire.fr
+page_officielle: https://www.paysdelaloire.fr/les-aides/appel-projets-projets-collaboratifs/i-demo-regionalise-pia-4
+statut: actif
+sources:
+- url: https://www.paysdelaloire.fr/les-aides/appel-projets-projets-collaboratifs/i-demo-regionalise-pia-4
+  titre: France 2030 – Projet collaboratif I-DEMO — Région Pays de la Loire
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Pays de la Loire
+resume: Soutient les projets collaboratifs d'innovation entre entreprises et laboratoires des Pays de la Loire.
+region: Pays de la Loire
+conditions:
+- >-
+  Consortium d'au moins deux entreprises dont une PME ou une ETI, avec un ou des partenaires de la recherche académique
+- Au plus 5 partenaires
+- Projet de développement expérimental et d'innovation industrielle
+- Projet dans les priorités régionales (SRDEII et SRI-SI)
+selection:
+  etapes:
+  - etape: dossier
+    libelle: dépôt sur la plateforme pia.paysdelaloire.fr
+    delai: null
+  - etape: comite
+    libelle: instruction une fois par an par Bpifrance, validée par la Région
+    delai: null
+  audition: null
+  source: https://www.paysdelaloire.fr/les-aides/appel-projets-projets-collaboratifs/i-demo-regionalise-pia-4
+  consulte_le: '2026-10-22'

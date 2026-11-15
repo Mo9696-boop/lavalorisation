@@ -1,0 +1,44 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: region-reunion-allocations-regionales-de-recherche
+nom: Allocations régionales de recherche
+nom_complet: Allocations régionales de recherche (ARR)
+categorie: bourse
+niveau: regional
+operateur: financeur-region-reunion
+financeurs:
+- financeur-region-reunion
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: Étudiant français ou de l'UE, moins de 28 ans au dépôt, master 2, inscrit en 1re année de thèse, sujet d'intérêt
+  régional.
+calendrier:
+  type: vagues
+  note: Appel à candidatures lancé chaque année par la Région.
+site_web: https://regionreunion.com
+page_officielle: https://regionreunion.com/IMG/pdf/v2-_fa_1.1.8_allocations_re_gionales_de_recherche.pdf
+statut: actif
+sources:
+- url: https://regionreunion.com/IMG/pdf/v2-_fa_1.1.8_allocations_re_gionales_de_recherche.pdf
+  document: null
+  titre: Fiche action 1.1.8 Allocations régionales de recherche — FEDER Réunion 2021-2027 (V2, 8 décembre 2023)
+  consulte_le: '2026-10-12'
+- url: https://www.regionreunion.com/aides/aides_etudiants/
+  document: null
+  titre: Aides étudiants 2026/2027 — Région Réunion
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Réunion
+financeurs_noms:
+- Région Réunion
+- Union européenne (FEDER)
+resume: Jusqu'à 1 500 € par mois pendant 36 mois pour une thèse d'intérêt régional.
+region: La Réunion

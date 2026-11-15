@@ -1,0 +1,62 @@
+# Réseau professionnel national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « Présentation et missions », mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-reseau-cti"
+nom: "Réseau CTI"
+nom_complet: "Réseau C.T.I."
+sigle: null
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "381131077"
+siret: "38113107700046"
+date_creation: "1991-01-28"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "22 avenue Franklin D. Roosevelt, 75008 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (page « Présentation et missions ») ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://reseau-cti.com/"
+page_utile: "https://reseau-cti.com/les-cti/annuaire-des-cti-et-cpde/"
+email: null
+telephone: null
+linkedin: "https://www.linkedin.com/company/r%C3%A9seau-cti"
+perimetre:
+  - "Membres : centres techniques industriels (CTI) et comités professionnels de développement économique (CPDE)"
+  - "Public : entreprises industrielles, notamment PME"
+mission: "Association des 12 centres techniques industriels et 3 comités professionnels de développement économique : projets de R&D communs, échanges entre membres et représentation du dispositif auprès des pouvoirs publics."
+ecosysteme: "Le réseau déclare 15 membres (12 CTI et 3 CPDE) et un membre associé. Les CTI recensés sur le site ont leurs propres fiches (rubrique CRITT et centres techniques industriels)."
+voies_valorisation:
+  - "Partage d'expériences et alliances thématiques entre membres"
+  - "Projets de R&D communs entre CTI"
+  - "Annuaire des CTI et CPDE"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://reseau-cti.com/"
+    titre: "Site officiel — Réseau CTI"
+    consulte_le: "2026-10-02"
+  - url: "https://reseau-cti.com/le-reseau-cti/presentation-missions/"
+    titre: "Réseau CTI — Présentation et missions"
+    consulte_le: "2026-10-02"
+  - url: "https://reseau-cti.com/mentions-legales/"
+    titre: "Réseau CTI — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/381131077"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau des CTI (fiches cti-*). Les mentions légales ne donnent pas de SIREN : le rattachement au registre repose sur la dénomination (« RESEAU C.T.I. », association) et l'adresse, identique à celle des mentions légales (22 avenue Franklin Roosevelt, 75008 Paris). Date = inscription au répertoire SIRENE. Chiffres non datés non repris : 2 450 salariés, 356 M€ de budget, 143 M€ de R&D, 46 000 entreprises en relation directe. Département non renseigné."
+note_publique: "Tête de réseau des centres techniques industriels (CTI), qui ont chacun leur fiche."

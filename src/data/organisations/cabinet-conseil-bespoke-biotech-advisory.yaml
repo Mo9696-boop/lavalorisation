@@ -1,0 +1,56 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, VIES.
+id: cabinet-conseil-bespoke-biotech-advisory
+nom: "Bespoke Biotech Advisory"
+nom_complet: "BBA S.R.L."
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "S.R.L. de droit italien (BBA S.R.L.), numéro de TVA IT 01438860528"
+ville:
+  - "Sienne (Italie)"
+site_web: "https://www.bespokebiotech.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Biotech"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Life Sciences strategy"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 25"
+    consulte_le: 2026-09-14
+  - url: https://www.bespokebiotech.com/
+    titre: "Site officiel — Bespoke Biotech Advisory"
+    consulte_le: 2026-10-03
+  - url: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01438860528
+    titre: "Commission européenne — VIES, validation du numéro de TVA"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Société italienne : numéro de TVA affiché sur le site, déclaré valide par le système VIES de la Commission européenne (2026-10-03)."
+note_publique: "Société italienne, identifiée par son numéro de TVA plutôt que par un SIREN."

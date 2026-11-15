@@ -1,0 +1,51 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: france-angels-business-angels
+nom: Business angels (réseaux France Angels)
+nom_complet: Investissement de business angels via les réseaux membres de France Angels
+categorie: equity
+niveau: national
+operateur: investisseur-france-angels
+financeurs: []
+operateur_nom: France Angels (Fédération nationale des business angels)
+financeurs_noms:
+- Business angels des réseaux membres
+resume: Entrée au capital de jeunes entreprises par des business angels, via un réseau régional ou thématique.
+region: null
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Porteur de projet avec un résumé, un plan d'affaires et un prévisionnel mensuel sur deux ans, présenté à un réseau membre
+  choisi par région ou thème.
+calendrier:
+  type: continu
+  note: Dossier déposé à tout moment sur le site du réseau choisi.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision:
+  mois: 0.75
+  libelle: réponse du réseau, au plus tard 3 semaines après réception du dossier
+  source: https://www.franceangels.org/vous-etes-un-entrepreneur/
+  consulte_le: '2026-10-08'
+site_web: https://www.franceangels.org
+page_officielle: https://www.franceangels.org/vous-etes-un-entrepreneur/
+statut: actif
+sources:
+- url: https://www.franceangels.org/vous-etes-un-entrepreneur/
+  document: null
+  titre: Vous êtes un entrepreneur — France Angels
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Dossier avec un résumé (executive summary) et un plan d'affaires développé
+- Chiffrage mensuel des charges et des produits sur les deux premières années

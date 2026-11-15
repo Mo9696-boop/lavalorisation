@@ -1,0 +1,61 @@
+# Ressources — lot E du 2026-10-23.
+id: web-of-science
+titre: "Web of Science"
+type: outil
+organisme: "Clarivate"
+url: "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/"
+langue: en
+section: ressources
+resume: "Plateforme d’index de citations dont la Core Collection couvre des revues choisies par une sélection éditoriale. Des index complémentaires ajoutent brevets (Derwent), financements, thèses, prépublications et documents de politique publique."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: payant
+langues:
+  - en
+question: "Qui cite ces travaux, et depuis quand ?"
+etapes: []
+sans_etapes: compte
+cas_usage:
+  - "Suivre les citations d’une publication"
+  - "Repérer les revues d’un domaine"
+  - "Croiser publications et brevets via Derwent"
+forces:
+  - "Revues retenues par une sélection éditoriale"
+  - "Archives remontant à 1864"
+  - "Index complémentaires : brevets, financements, thèses"
+limites:
+  - "Payant : l’accès passe souvent par la bibliothèque de votre établissement"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 34000
+    unite: null
+    libelle: "revues au minimum"
+    source: "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/"
+    consulte_le: 2026-10-23
+  - valeur: 288000000
+    unite: null
+    libelle: "notices de métadonnées au minimum"
+    source: "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/"
+    consulte_le: 2026-10-23
+  - valeur: 3400000000
+    unite: null
+    libelle: "liens de citation au minimum"
+    source: "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/"
+    consulte_le: 2026-10-23
+liens:
+  - google-patents
+  - theses-fr
+organisation: null
+logo: null
+sources:
+  - url: "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/"
+    document: null
+    titre: "Clarivate — page produit Web of Science"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

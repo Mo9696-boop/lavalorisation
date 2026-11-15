@@ -1,0 +1,49 @@
+# Fusion des lots lot-2 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: region-bourgogne-franche-comte-transfert-technologie-incubation
+nom: Transfert de technologie – Incubation
+nom_complet: Transfert de technologie – Incubation
+categorie: subvention
+niveau: regional
+operateur: financeur-region-bourgogne-franche-comte
+financeurs:
+- financeur-region-bourgogne-franche-comte
+stades:
+- detection-protection
+- incubation
+- creation-amorcage
+beneficiaires: []
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Structures d'accompagnement et incubateurs de Bourgogne-Franche-Comté suivant des porteurs de projets issus de la recherche
+  ; études de PI éligibles.
+calendrier:
+  type: null
+  note: Dépôt sur le portail des subventions de la Région.
+site_web: https://www.bourgognefranchecomte.fr
+page_officielle: https://www.bourgognefranchecomte.fr/node/1697
+statut: actif
+sources:
+- url: https://www.bourgognefranchecomte.fr/node/1697
+  document: null
+  titre: Transfert de technologie – Incubation — Région Bourgogne-Franche-Comté
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Bourgogne-Franche-Comté
+financeurs_noms:
+- Région Bourgogne-Franche-Comté
+resume: Finance l'accompagnement de projets de start-up issus de la recherche, dont des études de PI.
+region: Bourgogne-Franche-Comté
+depenses:
+- prestations
+- frais-pi
+conditions:
+- Structure d'accompagnement à portée régionale
+- Projets issus d'établissements de recherche et d'enseignement supérieur ou d'organismes de recherche

@@ -1,0 +1,68 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+# Le texte de l'appel (PDF) n'a pas pu être lu : seules les informations de la page sont reprises.
+id: inca-prevaddict-consortiums-prevention-addictions
+nom: PrevAddict
+nom_complet: >-
+  Appel à candidatures 2026 : consortiums de recherche « prévention des cancers et conduites addictives » (PrevAddict26)
+categorie: subvention
+niveau: national
+operateur: financeur-inca
+financeurs:
+- financeur-inca
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+domaines:
+- cancer
+- prévention
+- addictions
+montant_min: null
+montant_max: 1000000
+taux_financement: null
+duree_mois: 48
+eligibilite: >-
+  Consortium d'au moins 3 équipes de recherche de disciplines différentes, avec au moins une structure de prévention et une
+  collaboration préexistante d'au moins 12 mois ; deux consortiums soutenus, 1 M€ chacun sur 48 mois.
+calendrier:
+  type: date-limite
+  note: >-
+    Deux thèmes au choix : nouveaux enjeux de prévention des cancers (usages, produits, environnements), ou stratégies de
+    prévention des cancers liés aux addictions.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-20'
+  precision: jour
+  libelle: PrevAddict26
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+- type: cloture
+  date: '2027-01-26'
+  precision: jour
+  libelle: PrevAddict26 (17 h)
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+taux_reussite: null
+delai_decision: null
+site_web: https://www.cancer.fr
+page_officielle: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+statut: actif
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+  document: null
+  titre: Appel à candidatures 2026 PrevAddict26 — Institut national du cancer
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Institut national du cancer
+financeurs_noms:
+- Institut national du cancer
+resume: Finance deux consortiums de recherche sur la prévention des cancers liés aux addictions, 1 M€ chacun sur 4 ans.
+region: null
+conditions:
+- Au moins 3 équipes de recherche, dans une approche pluridisciplinaire
+- Au moins une structure qui mène des actions de prévention
+- Collaboration préexistante d'au moins 12 mois
+- Dépôt par le seul coordonnateur, sur le portail PROJETS de l'INCa
+selection: null

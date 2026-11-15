@@ -1,0 +1,65 @@
+# Vérification mensuelle du 2026-10-12 : page officielle lue ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, taux_financement).
+id: anr-choose-france-for-science
+nom: Choose France for Science
+nom_complet: Choose France for Science — appel à manifestation d'intérêt (France 2030)
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- etablissement
+domaines:
+- France 2030
+montant_min: null
+montant_max: null
+taux_financement: 50
+duree_mois: 36
+eligibilite: >-
+  Chercheur ou ingénieur de haut niveau travaillant à l'étranger, identifié et porté par une université, une école ou un organisme
+  de recherche français qui cofinance le projet.
+calendrier:
+  type: continu
+  note: >-
+    Dépôt possible à tout moment, par l'établissement d'accueil, sur la plateforme Choose France for Science opérée par l'ANR.
+  prochain_appel: null
+echeances:
+- type: cloture
+  date: '2027-03-31'
+  precision: jour
+  libelle: AMI 2025
+  source: https://anr.fr/fr/appels/
+- type: ouverture
+  date: '2025-09-08'
+  precision: jour
+  libelle: AMI 2025, ouverture
+  source: https://anr.fr/fr/france-2030/france2030/call/choose-france-for-science-appel-a-manifestation-dinteret-2025/
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/france-2030/france2030/call/choose-france-for-science-appel-a-manifestation-dinteret-2025/
+statut: actif
+sources:
+- url: https://anr.fr/fr/france-2030/france2030/call/choose-france-for-science-appel-a-manifestation-dinteret-2025/
+  document: null
+  titre: Choose France for Science — appel à manifestation d'intérêt 2025 — ANR
+  consulte_le: '2026-11-12'
+- url: https://anr.fr/fr/appels/
+  document: null
+  titre: Appels à projets — ANR
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- État — France 2030
+resume: Complément France 2030 jusqu'à 50 % du projet pour accueillir en France un chercheur travaillant à l'étranger.
+region: null
+conditions:
+- Chercheur exerçant à l'étranger qui vient créer une équipe ou rejoindre une structure en France
+- Projet construit avec l'établissement d'accueil
+- Présenter un projet européen ou international concurrentiel dans les 2 ans après la prise de poste

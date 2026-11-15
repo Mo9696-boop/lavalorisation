@@ -1,0 +1,52 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-innovation-relance-invest-eu
+nom: Prêt innovation relance Invest EU
+nom_complet: Prêt innovation relance Invest EU (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- Fonds européen d'investissement (garantie InvestEU)
+resume: Prêt sans garantie pour les dépenses immatérielles du lancement industriel et commercial d'une innovation.
+region: null
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: 50000
+montant_max: 2000000
+taux_financement: null
+duree_mois: 84
+eligibilite: >-
+  PME ou petite ETI (moins de 500 salariés) immatriculée depuis plus de 3 ans, justifiant d'une innovation (aide, brevet,
+  R&D, capital-risque ou business angel).
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-innovation-relance-invest-eu
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-innovation-relance-invest-eu
+  document: null
+  titre: Prêt innovation relance Invest EU — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+conditions:
+- Immatriculée en France depuis plus de 3 ans
+- Prêt limité au double des fonds propres et quasi-fonds propres
+- Retenue de garantie de 5 % du prêt au décaissement
+- Entreprises en difficulté, SCI et entreprises en nom personnel exclues

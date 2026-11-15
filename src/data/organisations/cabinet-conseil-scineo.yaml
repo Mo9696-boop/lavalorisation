@@ -1,0 +1,58 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-scineo
+nom: "Scineo"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Castres"
+site_web: "https://www.scineo-consulting.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Valorisation scientifique des produits de santé"
+  - "Compléments alimentaires et nutraceutiques"
+  - "Démonstration d’efficacité"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Conseil scientifique santé"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 84"
+    consulte_le: 2026-09-14
+  - url: https://www.scineo-consulting.com/
+    titre: "Site officiel — Scineo"
+    consulte_le: 2026-10-03
+  - url: https://www.scineo-consulting.com/mentions-legales
+    titre: "Site officiel — Scineo, mentions légales"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Siège à Castres (mentions légales du site, immatriculation au RCS de Castres). Le registre porte deux structures au nom de Scineo (une SARL à Aussillon et une entreprise individuelle à Castres) ; le site ne publie pas de numéro, d’où l’absence de SIREN."
+note_publique: "Siège à Castres selon les mentions légales. Deux structures au nom de Scineo figurent au registre et le site ne publie pas de numéro, d’où l’absence de SIREN."

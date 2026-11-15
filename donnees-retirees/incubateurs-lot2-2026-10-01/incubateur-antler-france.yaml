@@ -1,0 +1,55 @@
+# Programme Antler (résidence de pré-amorçage) — présence française à confirmer.
+# Vérifié le 2026-09-29 : page officielle Antler (ouverte) et registre ; pas de mentions légales françaises.
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-antler-france"
+nom: "Antler France"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.antler.co/continental-europe"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.antler.co/continental-europe"
+    titre: "Antler — Continental Europe (l’ancienne page /location/france y redirige)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/909263816"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — Antler Innovation France"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "a-verifier"
+tier: 3
+notes: "À vérifier. L’ancienne page France d’Antler redirige vers une page « Continental Europe » : la résidence (« Antler ONE Residency ») y est décrite comme pilotée depuis Berlin, avec un relais à Amsterdam ; aucune implantation française n’y est citée (consulté le 2026-09-29). Le registre compte une SAS « ANTLER INNOVATION FRANCE » active (SIREN 909263816, 1 rue de Metz, 75010 Paris) ; aucune mention légale ne la relie au site : SIREN, adresse et ville laissés vides. Mission non reprise (site en anglais, pas de texte français). Question ouverte : garder une fiche « Antler France » si le programme ne se tient plus en France ?"

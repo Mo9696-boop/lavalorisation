@@ -1,0 +1,56 @@
+# Institut pour la Transition Énergétique — liste FIT (7 ITE).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: ite-vedecom
+nom: "VEDECOM"
+nom_complet: "IEED VEDECOM"
+sigle: null
+type: ite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "524979853"
+siret: "52497985300032"
+date_creation: "2010-05-13"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "23 B allée des Marronniers, 78000 Versailles"
+chef_de_file: null
+rattachement: null
+nature: "Fondation (catégorie juridique 9300 au répertoire SIRENE)"
+ville:
+  - "Versailles"
+site_web: "https://www.vedecom.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/524979853"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines: []
+effectif: null
+label: "Institut pour la transition énergétique (ITE, anciennement IEED), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.vedecom.fr/
+    titre: "Site officiel — VEDECOM"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/524979853
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). Le registre conserve la dénomination « IEED VEDECOM », trace de l’ancienne appellation IEED."
+note_publique: "L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées). Le registre conserve la dénomination « IEED VEDECOM »."

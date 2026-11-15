@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-eurodev-center"
+nom: "Eurodev'Center"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: null
+chef_de_file: "INTERFACES Forbach (éditeur du site) ; Communauté d'agglomération Forbach Porte de France"
+rattachement: null
+nature: null
+ville:
+  - "Forbach"
+site_web: "https://pepiniere-forbach.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Pépinière et hôtel d'entreprises transfrontalier de Forbach, qui accueille et accompagne des entreprises d'activités industrielles innovantes et de services."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://pepiniere-forbach.fr/"
+    titre: "Site officiel — Eurodev'Center Forbach"
+    consulte_le: 2026-10-03
+  - url: "https://pepiniere-forbach.fr/mentions-legales/"
+    titre: "Eurodev'Center — Mentions légales (site propriété d'INTERFACES Forbach, 4 rue Jules Verne 57600 Forbach)"
+    consulte_le: 2026-10-01
+  - url: "https://www.agglo-forbach.fr/fr/eurodev-center.html"
+    titre: "Forbach Porte de France — Eurodev center"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Implanté à Forbach. Le site appartient à « INTERFACES Forbach » (mentions légales), sans numéro d'immatriculation : SIREN non renseigné."
+note_publique: "Implanté à Forbach ; le site appartient à INTERFACES Forbach."

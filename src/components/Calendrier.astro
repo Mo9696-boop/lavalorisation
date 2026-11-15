@@ -1,0 +1,1089 @@
+---
+/**
+ * Le calendrier des appels, en AGENDA : les dates à venir, mois par mois,
+ * une ligne par date. Tout est écrit en mots (« Date limite », « dans
+ * 4 jours ») : il n'y a pas de légende à apprendre.
+ *
+ * Les dates viennent du champ `echeances` des fiches (dates écrites sur la page
+ * officielle, jamais déduites). Une date « au mois » s'affiche avec son seul
+ * mois et « dans le mois ».
+ *
+ * Une page vit plus longtemps que son build : dans le navigateur, une ligne
+ * dont la date est passée disparaît (data-date-fin, scripts/dates-passees.ts),
+ * un mois vide disparaît, les délais (« dans 3 semaines ») et le compteur se
+ * recalculent à la date du visiteur.
+ *
+ * Le compteur dit deux choses distinctes, comptées depuis les données
+ * (lib/echeances.ts, compterOuverts) : les appels dont une date limite ouverte
+ * à tous est à venir, et les dispositifs ouverts en dépôt continu.
+ *
+ * `compact` : l'encart de /financement — le compteur, les cinq prochaines
+ * dates limites, un lien vers la page. Un bloc posé sur la page, pas une
+ * boîte : seuls le titre, chaque nom et « Tout le calendrier » sont des liens.
+ *
+ * La page : les trois prochains mois d'abord (le mois en cours et les deux
+ * suivants ; deux seulement sur téléphone) ; « Afficher les mois suivants »
+ * déplie le reste de l'année.
+ * Sans script, tout est affiché. Les noms : le nom complet d'abord, le sigle
+ * après (lib/financement.ts, nomLong).
+ */
+import { STADES } from '../content.config';
+import { NOMS_STADES } from '../lib/stades';
+import { nomLong, numeroStade, tousLesDispositifs, urlDispositif } from '../lib/financement';
+import { STATUTS_COURTS } from '../lib/trouver';
+import { lienOrganisation } from '../lib/organisations';
+import {
+  aVenir,
+  bornes,
+  compacter,
+  compterOuverts,
+  delaiEnMots,
+  estEtape2,
+  etatDe,
+  moisCourt,
+  moisLong,
+  type EcheanceBrute,
+} from '../lib/echeances';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const auj = new Date();
+const debut = new Date(auj.getFullYear(), auj.getMonth(), 1);
+const fin = new Date(debut.getFullYear(), debut.getMonth() + 12, 1);
+const iso = (t: Date) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const dansFenetre = (e: EcheanceBrute) => bornes(e)[0] < fin;
+const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const cleMois = (t: Date) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`;
+
+const ETIQUETTES: Record<EcheanceBrute['type'], string> = {
+  cloture: 'Date limite',
+  ouverture: 'Ouverture',
+  resultats: 'Résultats',
+};
+/* Une date limite d'étape 2 n'est pas ouverte à tous : elle le dit. */
+const etiquette = (e: EcheanceBrute) =>
+  e.type === 'cloture' && estEtape2(e) ? 'Étape 2 · présélectionnés' : ETIQUETTES[e.type];
+
+const tous = await tousLesDispositifs();
+const etats = tous.map((d) => ({ d, ...etatDe(d, auj) }));
+const ouverts = etats.filter((x) => x.etat === 'ouvert');
+
+/* ---------- Les lignes : une par date à venir ---------- */
+type Ligne = {
+  cle: string;
+  nom: string;
+  operateur: string | null;
+  operateurHref: string | null;
+  href: string;
+  stades: number[];
+  e: EcheanceBrute;
+  debut: Date;
+  fin: Date;
+  delai: { texte: string; urgent: boolean };
+};
+const lienOrga = await lienOrganisation();
+const lignes: Ligne[] = [];
+for (const { d, etat } of etats) {
+  if (etat === 'clos') continue;
+  for (const e of aVenir(d.echeances, auj).filter(dansFenetre)) {
+    const [b0, b1] = bornes(e);
+    lignes.push({
+      cle: `${d.id}-${e.type}-${e.date}`,
+      nom: nomLong(d),
+      operateur: d.operateur_nom ?? null,
+      operateurHref: lienOrga(d.operateur) ?? lienOrga(d.operateur_nom),
+      href: urlDispositif(d.id),
+      stades: d.stades.map(numeroStade).sort((a, b) => a - b),
+      e,
+      debut: b0,
+      fin: b1,
+      delai: delaiEnMots(e, auj)!,
+    });
+  }
+}
+/* Dans un mois : les dates « dans le mois » d'abord, puis jour après jour. */
+lignes.sort(
+  (a, b) =>
+    +a.debut - +b.debut ||
+    Number(b.e.precision === 'mois') - Number(a.e.precision === 'mois') ||
+    a.nom.localeCompare(b.nom, 'fr'),
+);
+
+const mois = Array.from({ length: 12 }, (_, k) => {
+  const m = new Date(debut.getFullYear(), debut.getMonth() + k, 1);
+  const cle = cleMois(m);
+  return {
+    cle,
+    /* 0 = le mois en cours : les rangs 0 à 2 sont montrés d'abord. */
+    rang: k,
+    titre: `${majuscule(moisLong(m.getMonth()))} ${m.getFullYear()}`,
+    court: majuscule(moisCourt(m.getMonth())),
+    lignes: lignes.filter((l) => cleMois(l.debut < debut ? debut : l.debut) === cle),
+  };
+}).filter((m) => m.lignes.length > 0);
+
+/* Ouverts, sans aucune date limite à venir publiée. */
+const sansDate = ouverts
+  .filter(({ d }) => !aVenir(d.echeances, auj).some((e) => e.type === 'cloture'))
+  .map(({ d }) => ({ nom: nomLong(d), href: urlDispositif(d.id), stades: d.stades.map(numeroStade) }))
+  .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+
+/* L'encart : les prochaines dates limites ouvertes à tous (huit au build ;
+   le navigateur retire les passées et en garde cinq). */
+const prochaines = lignes.filter((l) => l.e.type === 'cloture' && !estEtape2(l.e)).slice(0, 8);
+
+/* Le compteur, en deux nombres, recalculé dans le navigateur. */
+const dates = tous.map((d) => ({
+  t: STATUTS_COURTS[d.statut],
+  e: d.echeances.map(compacter),
+  c: d.calendrier.type === 'continu' ? 1 : 0,
+  v: d.calendrier.type === 'vagues' ? 1 : 0,
+}));
+const compte = compterOuverts(
+  tous.map((d) => ({ statut: d.statut, echeances: d.echeances, continu: d.calendrier.type === 'continu', vagues: d.calendrier.type === 'vagues' })),
+  auj,
+);
+const pl = (n: number, un: string, des: string) => (n > 1 ? des : un);
+
+const stadesFiltre = STADES.map((cle, i) => ({ cle, n: i + 1, nom: NOMS_STADES[cle] })).filter((s) =>
+  lignes.some((l) => l.stades.includes(s.n)),
+);
+const nomStade = (n: number) => `Stade ${n} · ${NOMS_STADES[STADES[n - 1]]}`;
+const dateLongue = (l: Ligne) =>
+  l.e.precision === 'mois'
+    ? `${moisLong(l.debut.getMonth())} ${l.debut.getFullYear()}, dans le mois`
+    : `${l.debut.getDate()} ${moisLong(l.debut.getMonth())} ${l.debut.getFullYear()}`;
+---
+
+<div class:list={['calendrier', compact && 'calendrier--compact']} data-calendrier>
+  <script is:inline type="application/json" data-dates set:html={JSON.stringify({ dates })} />
+
+  {
+    compact ? (
+      <div class="encart">
+        <a class="encart__titre" href="/financement/calendrier">Calendrier des appels</a>
+        <span class="compteurs">
+          <span class="compteur">
+            <b data-compteur="date">{compte.aDate}</b>
+            <span data-mot="date">{pl(compte.aDate, 'appel à date limite ouvert', 'appels à date limite ouverts')}</span>
+          </span>
+          <span class="compteur compteur--second">
+            <b data-compteur="continu">{compte.continu}</b>
+            <span data-mot="continu">{pl(compte.continu, 'ouvert sans date limite publiée', 'ouverts sans date limite publiée')}</span>
+          </span>
+        </span>
+        {prochaines.length > 0 ? (
+          <span class="encart__liste" role="list" aria-label="Prochaines dates limites">
+            {prochaines.map((l) => (
+              <span class="encart__ligne" role="listitem" data-date-fin={iso(l.fin)} data-si-passee="retirer">
+                <span class="feuille feuille--petite" aria-hidden="true">
+                  {l.e.precision === 'mois' ? (
+                    <span class="feuille__haut">{majuscule(moisCourt(l.debut.getMonth()))}</span>
+                  ) : (
+                    <>
+                      <span class="feuille__haut">{majuscule(moisCourt(l.debut.getMonth()))}</span>
+                      <span class="feuille__jour">{l.debut.getDate()}</span>
+                    </>
+                  )}
+                </span>
+                <span class="sr-only">{dateLongue(l)} :</span>
+                <span class="encart__corps">
+                  <span class="encart__type">{etiquette(l.e)}</span>
+                  <a class="encart__nom" href={l.href}>{l.nom}</a>
+                </span>
+                <span
+                  class:list={['encart__delai', l.delai.urgent && 'est-urgent']}
+                  data-delai
+                  data-date={l.e.date}
+                  data-precision={l.e.precision}
+                  data-type={l.e.type}
+                >
+                  {l.delai.texte}
+                </span>
+              </span>
+            ))}
+          </span>
+        ) : (
+          <span class="encart__vide">Aucune date limite publiée pour l'instant.</span>
+        )}
+        <a class="encart__aller" href="/financement/calendrier">
+          Tout le calendrier
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    ) : (
+      <>
+        <div class="cal-tete">
+          <p class="compteurs compteurs--grand">
+            <span class="compteur compteur--grand">
+              <b data-compteur="date">{compte.aDate}</b>
+              <span data-mot="date">{pl(compte.aDate, 'appel à date limite ouvert', 'appels à date limite ouverts')}</span>
+            </span>
+            <span class="compteur compteur--second">
+              <b data-compteur="continu">{compte.continu}</b>
+              <span data-mot="continu">{pl(compte.continu, 'ouvert sans date limite publiée', 'ouverts sans date limite publiée')}</span>
+            </span>
+          </p>
+          <p class="cal-phrase">Les dates limites à venir, mois par mois.</p>
+        </div>
+
+        {lignes.length > 0 && (
+          <div class="cal-filtres">
+            <div class="cal-filtres__groupe" role="group" aria-label="Quelles dates">
+              <button type="button" class="filtre filtre--gros" data-quoi="" aria-pressed="true">Tout</button>
+              <button type="button" class="filtre filtre--gros" data-quoi="cloture" aria-pressed="false">Dates limites</button>
+              <button type="button" class="filtre filtre--gros" data-quoi="ouverture" aria-pressed="false">Ouvertures</button>
+            </div>
+            {stadesFiltre.length > 1 && (
+              <div class="cal-filtres__groupe" role="group" aria-label="Filtrer par stade">
+                <button type="button" class="filtre" data-stade="" aria-pressed="true">Tous les stades</button>
+                {stadesFiltre.map((s) => (
+                  <button type="button" class="filtre" data-stade={String(s.n)} aria-pressed="false">
+                    <i class="cal-filtres__pastille" style={`background: var(--stade-${s.n})`} aria-hidden="true" />
+                    {s.nom}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {mois.length > 1 && (
+          <nav class="saut" aria-label="Aller au mois">
+            <ul>
+              {mois.map((m) => (
+                <li data-saut={m.cle} data-rang={String(m.rang)}>
+                  <a href={`#mois-${m.cle}`}>
+                    {m.court} <span class="saut__n" data-n>{m.lignes.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        {lignes.length === 0 ? (
+          <div class="agenda-vide">
+            <p>Aucune date à venir publiée pour l'instant.</p>
+            <p><a href="/financement/trouver">Trouver mon financement</a></p>
+          </div>
+        ) : (
+          <div class="agenda">
+            {mois.map((m) => (
+              <section class="agenda__mois" id={`mois-${m.cle}`} data-mois={m.cle} data-rang={String(m.rang)} aria-labelledby={`t-mois-${m.cle}`}>
+                <h2 class="agenda__titre-mois" id={`t-mois-${m.cle}`}>{m.titre}</h2>
+                <ol class="agenda__liste">
+                  {m.lignes.map((l) => (
+                    <li
+                      class:list={['agenda__ligne', `agenda__ligne--${l.e.type}`, estEtape2(l.e) && 'agenda__ligne--etape2', l.delai.urgent && 'est-urgent']}
+                      data-ligne
+                      data-type={l.e.type}
+                      data-stades={l.stades.join(' ')}
+                      data-date-fin={iso(l.fin)}
+                    >
+                      <span class="feuille" aria-hidden="true">
+                        <span class="feuille__haut">{majuscule(moisCourt(l.debut.getMonth()))}</span>
+                        {l.e.precision === 'mois' ? (
+                          <span class="feuille__mois">dans le mois</span>
+                        ) : (
+                          <span class="feuille__jour">{l.debut.getDate()}</span>
+                        )}
+                      </span>
+                      <div class="agenda__corps">
+                        <p class="agenda__tete">
+                          <span class="sr-only">{dateLongue(l)} :</span>
+                          <span class:list={['pastille', `pastille--${l.e.type}`, estEtape2(l.e) && 'pastille--etape2']}>{etiquette(l.e)}</span>
+                          <a class="agenda__nom" href={l.href}>{l.nom}</a>
+                        </p>
+                        {(l.operateur || l.e.libelle) && (
+                          <p class="agenda__infos">
+                            {l.operateur && (l.operateurHref ? <a class="agenda__op" href={l.operateurHref}>{l.operateur}</a> : <span class="agenda__op">{l.operateur}</span>)}
+                            {l.e.libelle && <span class="agenda__precis">{l.e.libelle}</span>}
+                          </p>
+                        )}
+                        <ul class="agenda__stades" aria-label="Stades">
+                          {l.stades.map((n) => (
+                            <li class="puce-stade" style={`--c: var(--stade-${n}); --c-sur: var(--stade-${n}-sur)`} title={nomStade(n)}>
+                              <span class="puce-stade__n" aria-hidden="true">{n}</span>
+                              <span class="puce-stade__nom">{nomStade(n)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <p class="agenda__delai" data-delai data-date={l.e.date} data-precision={l.e.precision} data-type={l.e.type}>
+                        <span data-delai-texte>{l.delai.texte}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+            <p class="agenda-aucun" data-aucun hidden>Aucune date pour ce choix dans les trois prochains mois.</p>
+            <button type="button" class="bouton bouton--secondaire agenda-plus" data-plus hidden>
+              Afficher les mois suivants <span class="agenda-plus__n" data-plus-n />
+            </button>
+          </div>
+        )}
+
+        {sansDate.length > 0 && (
+          <details class="sans-date" data-sans-date>
+            <summary>
+              Ouverts sans date limite publiée (<span data-n>{sansDate.length}</span>)
+            </summary>
+            <ul>
+              {sansDate.map((s) => (
+                <li data-stades={s.stades.join(' ')}>
+                  <a href={s.href}>{s.nom}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </>
+    )
+  }
+</div>
+
+<script>
+  import { compterOuverts, decompacter, delaiEnMots, type EcheanceBrute } from '../lib/echeances';
+  import { STATUTS_LONGS } from '../lib/trouver';
+  import { masquerDatesPassees } from '../scripts/dates-passees';
+
+  const QUOI_URL: Record<string, string> = { cloture: 'limites', ouverture: 'ouvertures' };
+
+  document.querySelectorAll<HTMLElement>('[data-calendrier]').forEach((cal) => {
+    const auj = new Date();
+    masquerDatesPassees(cal, auj);
+    cal.querySelectorAll<HTMLElement>('[data-ligne][hidden]').forEach((li) => (li.dataset.passe = '1'));
+
+    /* Les deux compteurs, à la date du visiteur. */
+    try {
+      const brut = JSON.parse(cal.querySelector('[data-dates]')?.textContent ?? '{}') as {
+        dates: { t: 'a' | 's' | 'c'; e: [0 | 1 | 2, string, 0 | 1, (0 | 1)?][]; c: 0 | 1; v?: 0 | 1 }[];
+      };
+      const n = compterOuverts(
+        (brut.dates ?? []).map((d) => ({ statut: STATUTS_LONGS[d.t], echeances: d.e.map(decompacter), continu: d.c === 1, vagues: d.v === 1 })),
+        auj,
+      );
+      const MOTS = {
+        date: ['appel à date limite ouvert', 'appels à date limite ouverts'],
+        continu: ['ouvert sans date limite publiée', 'ouverts sans date limite publiée'],
+      } as const;
+      (['date', 'continu'] as const).forEach((k) => {
+        const v = k === 'date' ? n.aDate : n.continu;
+        cal.querySelectorAll<HTMLElement>(`[data-compteur="${k}"]`).forEach((el) => (el.textContent = String(v)));
+        cal.querySelectorAll<HTMLElement>(`[data-mot="${k}"]`).forEach((el) => (el.textContent = MOTS[k][v > 1 ? 1 : 0]));
+      });
+    } catch {
+      /* Données illisibles : le compteur du build reste affiché. */
+    }
+
+    /* Les délais en mots, à la date du visiteur. */
+    cal.querySelectorAll<HTMLElement>('[data-delai]').forEach((el) => {
+      const e: EcheanceBrute = {
+        type: el.dataset.type as EcheanceBrute['type'],
+        date: el.dataset.date ?? '',
+        precision: el.dataset.precision === 'mois' ? 'mois' : 'jour',
+      };
+      const r = delaiEnMots(e, auj);
+      if (!r) return;
+      const cible = el.querySelector<HTMLElement>('[data-delai-texte]') ?? el;
+      cible.textContent = r.texte;
+      (el.closest<HTMLElement>('[data-ligne]') ?? el).classList.toggle('est-urgent', r.urgent);
+    });
+
+    /* L'encart : cinq dates au plus. */
+    cal.querySelectorAll<HTMLElement>('.encart__ligne').forEach((li, k) => {
+      if (k >= 5) li.remove();
+    });
+
+    /* Les filtres : quelles dates, et quel stade. */
+    const boutonsQuoi = Array.from(cal.querySelectorAll<HTMLButtonElement>('[data-quoi]'));
+    const boutonsStade = Array.from(cal.querySelectorAll<HTMLButtonElement>('[data-stade]'));
+    const aucun = cal.querySelector<HTMLElement>('[data-aucun]');
+    const sansDate = cal.querySelector<HTMLElement>('[data-sans-date]');
+    let quoi = '';
+    let stade = '';
+    /* Les trois prochains mois d'abord ; le reste sur demande. */
+    let plus = false;
+    const boutonPlus = cal.querySelector<HTMLButtonElement>('[data-plus]');
+    const nPlus = cal.querySelector<HTMLElement>('[data-plus-n]');
+    /* Téléphone : deux mois d'abord, la page reste courte. */
+    const MOIS_D_ABORD = matchMedia('(max-width: 47.99rem)').matches ? 2 : 3;
+    if (aucun && MOIS_D_ABORD === 2)
+      aucun.textContent = 'Aucune date pour ce choix dans les deux prochains mois.';
+
+    const appliquer = () => {
+      boutonsQuoi.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.quoi === quoi)));
+      boutonsStade.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stade === stade)));
+      const duStade = (el: HTMLElement) => !stade || (el.dataset.stades ?? '').split(' ').includes(stade);
+      let total = 0;
+      let caches = 0;
+      cal.querySelectorAll<HTMLElement>('[data-mois]').forEach((m) => {
+        let k = 0;
+        m.querySelectorAll<HTMLElement>('[data-ligne]').forEach((li) => {
+          const ok = !li.dataset.passe && (!quoi || li.dataset.type === quoi) && duStade(li);
+          li.hidden = !ok;
+          if (ok) k++;
+        });
+        const plusTard = !plus && Number(m.dataset.rang ?? 0) >= MOIS_D_ABORD;
+        if (plusTard) caches += k;
+        m.hidden = k === 0 || plusTard;
+        const saut = cal.querySelector<HTMLElement>(`[data-saut="${m.dataset.mois}"]`);
+        if (saut) {
+          saut.hidden = k === 0;
+          const n = saut.querySelector<HTMLElement>('[data-n]');
+          if (n) n.textContent = String(k);
+        }
+        if (!plusTard) total += k;
+      });
+      if (aucun) aucun.hidden = total > 0;
+      if (boutonPlus) boutonPlus.hidden = caches === 0;
+      if (nPlus) nPlus.textContent = `(${caches} date${caches > 1 ? 's' : ''})`;
+      if (sansDate) {
+        let k = 0;
+        sansDate.querySelectorAll<HTMLElement>('li').forEach((li) => {
+          li.hidden = !duStade(li);
+          if (!li.hidden) k++;
+        });
+        sansDate.hidden = k === 0;
+        const n = sansDate.querySelector<HTMLElement>('[data-n]');
+        if (n) n.textContent = String(k);
+      }
+      const p = new URLSearchParams(location.search);
+      if (stade) p.set('stade', stade);
+      else p.delete('stade');
+      if (quoi) p.set('dates', QUOI_URL[quoi]);
+      else p.delete('dates');
+      const q = p.toString();
+      history.replaceState(history.state, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+    };
+
+    boutonsQuoi.forEach((b) =>
+      b.addEventListener('click', () => {
+        quoi = b.dataset.quoi ?? '';
+        appliquer();
+      }),
+    );
+    boutonPlus?.addEventListener('click', () => {
+      plus = true;
+      appliquer();
+    });
+    /* Un saut vers un mois encore replié : on déplie d'abord. */
+    cal.querySelectorAll<HTMLAnchorElement>('[data-saut] a').forEach((a) =>
+      a.addEventListener('click', () => {
+        const rang = Number(a.closest<HTMLElement>('[data-saut]')?.dataset.rang ?? 0);
+        if (!plus && rang >= MOIS_D_ABORD) {
+          plus = true;
+          appliquer();
+        }
+      }),
+    );
+    boutonsStade.forEach((b) =>
+      b.addEventListener('click', () => {
+        stade = b.dataset.stade ?? '';
+        appliquer();
+      }),
+    );
+    if (cal.querySelector('[data-mois]')) {
+      const p = new URLSearchParams(location.search);
+      const s = p.get('stade') ?? '';
+      if (boutonsStade.some((b) => b.dataset.stade === s)) stade = s;
+      const q = Object.keys(QUOI_URL).find((k) => QUOI_URL[k] === p.get('dates'));
+      if (q) quoi = q;
+      appliquer();
+    }
+  });
+</script>
+
+<style>
+  /* ---------------- Compteur ---------------- */
+  .compteur {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0;
+  }
+  .compteur b {
+    font-family: var(--f-titre);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .compteur > span {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .compteur--grand b {
+    font-size: clamp(4rem, 10vw, 7rem);
+  }
+  .compteur--grand > span {
+    font-size: var(--t-xl);
+    max-width: 12ch;
+  }
+  .compteurs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3) var(--e-6);
+    margin: 0;
+  }
+  /* Le second nombre (dépôt continu) : même vérité, moins de voix. */
+  .compteur--second b {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--texte-2);
+  }
+  .compteur--second > span {
+    font-size: var(--t-base);
+    max-width: 14ch;
+    color: var(--texte-2);
+  }
+
+  /* ---------------- La feuille de calendrier ---------------- */
+  .feuille {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: none;
+    width: 4.25rem;
+    overflow: hidden;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--surface);
+    text-align: center;
+  }
+  .feuille__haut {
+    padding: 2px 0;
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .feuille__jour {
+    padding: var(--e-1) 0;
+    font-family: var(--f-titre);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .feuille__mois {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    min-height: 2.6rem;
+    padding: 0 var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    line-height: 1.2;
+    color: var(--texte-2);
+  }
+  .feuille--petite {
+    width: 3.25rem;
+  }
+  .feuille--petite .feuille__haut {
+    font-size: var(--t-2xs);
+  }
+  .feuille--petite .feuille__jour {
+    padding: 0 0 2px;
+    font-size: 1.25rem;
+  }
+
+  /* ---------------- Les pastilles « Date limite » / « Ouverture » / « Résultats » ---------------- */
+  .pastille {
+    display: inline-block;
+    flex: none;
+    padding: 1px var(--e-2);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .pastille--cloture {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .pastille--ouverture {
+    border-color: var(--primaire);
+    background: color-mix(in oklab, var(--primaire) 10%, var(--surface));
+    color: var(--primaire-texte);
+  }
+  .pastille--resultats {
+    border-color: var(--n-300);
+    background: var(--n-100);
+    color: var(--texte-2);
+  }
+
+  /* ---------------- L'encart (compact) ---------------- */
+  .encart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    height: 100%;
+    padding-top: var(--e-3);
+    border-top: var(--trait) solid var(--encre);
+  }
+  .encart__titre {
+    width: fit-content;
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--primaire-texte);
+    text-decoration: none;
+  }
+  .encart__titre:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .encart__type {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .encart__nom {
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .encart__nom:hover {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .encart .feuille {
+    border-width: 1.5px;
+  }
+  .agenda-plus {
+    margin-top: var(--e-2);
+  }
+  .agenda-plus[hidden] {
+    display: none;
+  }
+  .agenda-plus__n {
+    font-family: var(--f-donnee);
+    font-weight: 400;
+  }
+  .encart .compteur > span {
+    max-width: 9ch;
+    font-size: var(--t-base);
+  }
+  .encart__liste {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--filet);
+  }
+  .encart__ligne {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-3);
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .encart__ligne[hidden] {
+    display: none;
+  }
+  .encart__corps {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+    min-width: 0;
+  }
+  .encart__nom {
+    max-width: 100%;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  .encart__delai {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+  /* Bientôt : le délai en gras, rien de plus (jamais de rouge). */
+  .encart__delai {
+    font-weight: 500;
+  }
+  .encart__delai.est-urgent {
+    font-weight: 800;
+    color: var(--texte);
+  }
+  .encart__vide {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .encart__aller {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    width: fit-content;
+    margin-top: auto;
+    padding-top: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    color: var(--primaire-texte);
+    text-decoration: none;
+  }
+  .encart__aller:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------------- La page ---------------- */
+  .cal-tete {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    margin-bottom: var(--e-6);
+  }
+  .cal-phrase {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    color: var(--texte-2);
+  }
+  .cal-filtres {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    margin-bottom: var(--e-5);
+  }
+  :global(html:not(.js)) .cal-filtres {
+    display: none;
+  }
+  .cal-filtres__groupe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .cal-filtres .filtre {
+    min-height: 40px;
+    border-radius: 999px;
+    padding-inline: var(--e-4);
+  }
+  .cal-filtres .filtre--gros {
+    min-height: 48px;
+    padding-inline: var(--e-5);
+    font-size: var(--t-base);
+    font-weight: 700;
+  }
+  .cal-filtres .filtre:not([aria-pressed='true']):hover {
+    background: var(--surface-alt);
+  }
+  .cal-filtres .filtre:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .cal-filtres__pastille {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  /* Le saut au mois : les noms des mois, et combien de dates. */
+  .saut {
+    margin-bottom: var(--e-6);
+    padding: var(--e-3) 0;
+    border-block: 1px solid var(--filet);
+  }
+  .saut ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .saut li[hidden] {
+    display: none;
+  }
+  .saut a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    min-height: 36px;
+    padding: 0 var(--e-2);
+    border-radius: var(--r-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .saut a:hover {
+    background: var(--surface-alt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .saut__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+
+  /* L'agenda */
+  .agenda__mois {
+    margin-bottom: var(--e-8);
+    scroll-margin-top: calc(var(--entete-decalage, 0px) + var(--e-4));
+  }
+  .agenda__mois[hidden] {
+    display: none;
+  }
+  .agenda__titre-mois {
+    margin: 0 0 var(--e-2);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .agenda__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .agenda__ligne {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 11rem;
+    align-items: start;
+    gap: var(--e-4);
+    padding: var(--e-4) var(--e-2);
+    border-bottom: 1px solid var(--filet);
+  }
+  .agenda__ligne[hidden] {
+    display: none;
+  }
+  .agenda__corps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    min-width: 0;
+  }
+  .agenda__corps p {
+    margin: 0;
+  }
+  .agenda__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+  }
+  .agenda__nom {
+    min-width: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--texte);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .agenda__nom:hover {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .agenda__infos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: 1.4;
+    color: var(--texte-2);
+  }
+  .agenda__op {
+    color: var(--texte);
+  }
+  a.agenda__op {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .agenda__stades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: var(--e-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Une puce par stade : le numéro ; le nom se déplie au survol (et reste
+     lu par les lecteurs d'écran). */
+  .puce-stade {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.375rem;
+    border-radius: var(--r-1);
+    background: var(--c);
+    color: var(--c-sur);
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    font-weight: 700;
+    cursor: default;
+    justify-content: center;
+  }
+  .puce-stade__nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .puce-stade:hover .puce-stade__n {
+    display: none;
+  }
+  .puce-stade:hover .puce-stade__nom {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .pastille--etape2 {
+    border-color: var(--n-400);
+    background: var(--n-0);
+    color: var(--texte);
+  }
+  .agenda__delai {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: var(--e-1);
+    margin: 0;
+    text-align: right;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+  }
+  .agenda__delai {
+    font-weight: 500;
+  }
+  /* Bientôt : « dans 3 jours » en gras, sans teinte ni pastille. */
+  .est-urgent .agenda__delai {
+    font-weight: 800;
+  }
+  .agenda-aucun,
+  .agenda-vide p {
+    margin: var(--e-6) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    color: var(--texte-2);
+  }
+  .agenda-aucun[hidden] {
+    display: none;
+  }
+  .agenda-vide p + p {
+    margin-top: var(--e-2);
+  }
+  .agenda-vide a {
+    color: var(--primaire-texte);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+
+  /* Ouverts sans date limite publiée : replié, à la fin. */
+  .sans-date {
+    margin-top: var(--e-4);
+    border: 1px solid var(--filet);
+    border-radius: var(--r-2);
+    background: var(--surface);
+  }
+  .sans-date[hidden] {
+    display: none;
+  }
+  .sans-date summary {
+    min-height: 48px;
+    padding: var(--e-3) var(--e-4);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sans-date summary:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .sans-date ul {
+    columns: 2 18rem;
+    column-gap: var(--e-6);
+    margin: 0;
+    padding: 0 var(--e-4) var(--e-4) var(--e-8);
+  }
+  .sans-date li {
+    break-inside: avoid;
+    padding: 2px 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+  }
+  .sans-date li[hidden] {
+    display: none;
+  }
+  .sans-date a {
+    color: var(--texte);
+  }
+  .sans-date a:hover {
+    color: var(--primaire-texte);
+  }
+
+  /* Téléphone : le délai passe sous le nom. */
+  @media (max-width: 48rem) {
+    .agenda__ligne {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--e-2) var(--e-3);
+      padding-inline: var(--e-1);
+    }
+    .agenda__delai {
+      grid-column: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: start;
+      gap: var(--e-2);
+      text-align: left;
+    }
+    .agenda__nom {
+      font-size: var(--t-base);
+    }
+    .feuille {
+      width: 3.5rem;
+    }
+    .feuille__jour {
+      font-size: 1.5rem;
+    }
+    .cal-filtres .filtre--gros {
+      padding-inline: var(--e-4);
+    }
+    .encart {
+      padding-top: var(--e-3);
+    }
+  }
+</style>

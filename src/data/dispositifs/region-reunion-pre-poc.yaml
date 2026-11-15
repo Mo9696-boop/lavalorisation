@@ -1,0 +1,45 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: region-reunion-pre-poc
+nom: Pré-POC
+nom_complet: Aide au financement de la preuve de concept « Pré-POC » (Région Réunion)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-reunion
+financeurs:
+  - financeur-region-reunion
+stades:
+  - creation-amorcage
+beneficiaires:
+  - startup
+  - pme
+  - eti
+domaines: []
+montant_min: null
+montant_max: 35000
+taux_financement: 70
+duree_mois: 24
+eligibilite: >-
+  Entreprise réunionnaise menant une preuve de concept, surtout via prestations externes ; 70 % pour une TPE, 50 % pour
+  PME-ETI ; régime de minimis.
+calendrier:
+  type: vagues
+  note: AMI 2026 à deux relèves (6 avril et 9 juillet 2026) ; les dossiers déposés après le 9 juillet sont irrecevables.
+site_web: https://www.regionreunion.com
+page_officielle: https://www.regionreunion.com/actualites/ami-innovation-2026/
+statut: clos
+sources:
+  - url: https://www.regionreunion.com/actualites/ami-innovation-2026/
+    titre: AMI Innovation 2026 — Région Réunion
+    consulte_le: '2026-11-12'
+  - url: https://www.regionreunion.com/IMG/pdf/cadre_d_intervention_-pre-poc_v2.pdf
+    titre: Cadre d'intervention — Aide au financement de la preuve de concept « Pré-POC » — Région Réunion
+    consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Réunion
+financeurs_noms:
+  - Région Réunion
+resume: Subvention jusqu'à 35 000 € pour réaliser la preuve de concept d'un projet d'innovation.
+region: La Réunion

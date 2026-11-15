@@ -1,0 +1,53 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "investisseur-eic-fund"
+nom: "EIC Fund"
+nom_complet: "EIC Fund"
+sigle: null
+type: "investisseur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Commission européenne (actionnaire)"
+nature: "Fonds d'investissement de droit privé dont la Commission européenne est actionnaire (site de l'EIC)"
+ville: []
+site_web: "https://eic.ec.europa.eu/eic-fund/about-eic-fund_en"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Volet investissement de l'EIC Accelerator et de STEP Scale Up"
+  - "Investissements de 0,5 à 30 M€ dans des entreprises deeptech, de la start-up à la scale-up"
+  - "Co-investissement avec des capitaux privés"
+mission: "L'EIC Fund apporte le volet investissement de l'EIC Accelerator et de l'appel STEP : il investit de 0,5 à 30 M€ dans des entreprises deeptech à haut risque, des start-up aux scale-ups, en attirant des capitaux privés."
+ecosysteme: "Fonds de l'European Innovation Council ; la Banque européenne d'investissement et le gestionnaire du fonds interviennent dans l'instruction des dossiers (page « About the EIC Fund »)."
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://eic.ec.europa.eu/eic-fund/about-eic-fund_en"
+    titre: "EIC — About the EIC Fund"
+    consulte_le: "2026-10-05"
+  - url: "https://eic.ec.europa.eu/about-european-innovation-council_en"
+    titre: "EIC — About the European Innovation Council (investissements gérés par l'EIC Fund)"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "incomplet"
+tier: 1
+notes: "Union européenne."

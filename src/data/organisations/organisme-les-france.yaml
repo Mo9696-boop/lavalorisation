@@ -1,0 +1,64 @@
+# Réseau professionnel PI et licensing (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (« LES France », statuts, mentions légales). SIREN non retenu (voir notes).
+id: "organisme-les-france"
+nom: "LES France"
+nom_complet: "L.E.S. France (Licensing Executives Society France)"
+sigle: "LES France"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "Association régie par la loi du 1er juillet 1901 (statuts), membre de la Licensing Executives Society International"
+ville:
+  - "Paris"
+site_web: "https://www.les-france.org/"
+page_utile: "https://www.les-france.org/formations"
+email: null
+telephone: null
+linkedin: "https://www.linkedin.com/company/les-france-licensing-executives-society/"
+perimetre:
+  - "Public : professionnels de la propriété intellectuelle et de sa valorisation (licensing, transfert de technologie)"
+  - "Membres : personnes physiques agréées, issues notamment d'entreprises industrielles et d'organismes de recherche"
+mission: "Créée en 1970, LES France anime et développe en France les activités de la Licensing Executives Society ; ses statuts lui donnent pour but l'échange d'expérience et le perfectionnement de ses adhérents engagés dans le transfert de technologies, de savoir-faire et de droits de propriété intellectuelle."
+ecosysteme: "Membre du réseau mondial de la Licensing Executives Society, qui revendique plus de 6 500 membres dans 33 associations nationales ou régionales couvrant 90 pays. LES France indique regrouper 560 membres (chiffre non daté)."
+voies_valorisation:
+  - "Formations"
+  - "Conférences"
+  - "Comités thématiques"
+  - "Réseau des jeunes membres (LES YMC)"
+  - "Contributions aux consultations des pouvoirs publics sur la propriété intellectuelle"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.les-france.org/"
+    titre: "Site officiel — LES France"
+    consulte_le: "2026-10-02"
+  - url: "https://www.les-france.org/les-france"
+    titre: "LES France — LES France, membre du Licensing Executives Society International"
+    consulte_le: "2026-10-02"
+  - url: "https://www.les-france.org/les-statuts"
+    titre: "LES France — Les statuts"
+    consulte_le: "2026-10-02"
+  - url: "https://www.les-france.org/mentions-legales"
+    titre: "LES France — Mentions légales"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 1
+notes: "Association professionnelle du licensing et du transfert de technologie (statuts, article II). Les statuts fixent le siège à Paris."
+note_publique: "Association professionnelle du licensing et du transfert de technologie, dont les statuts fixent le siège à Paris."

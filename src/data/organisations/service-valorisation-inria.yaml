@@ -1,0 +1,65 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - statut EPST (le document disait EPIC) : Code de la recherche art. R326-1, Legifrance
+#  - « huit centres » retire et « notamment » ajoute : la liste du document omet Grenoble
+#  - offre d'emploi 2026-2290562 depubliee : remplacee par sa copie archivee
+id: service-valorisation-inria
+nom: "Inria (transfert technologique et innovation)"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Institut national de recherche en sciences et technologies du numérique (Inria)"
+nature: "Service interne (direction d'Inria, sans personnalité morale propre)"
+ville:
+  - "Le Chesnay-Rocquencourt"
+site_web: "https://www.inria.fr/fr/transfert-technologique-innovation"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Centres de recherche Inria, chacun doté d’un Service transfert, innovation et partenariats (STIP)"
+mission: "Mettre en œuvre la politique de transfert et de partenariats industriels d’Inria, opérée dans chaque centre de recherche par un Service transfert, innovation et partenariats (STIP)."
+ecosysteme: null
+voies_valorisation:
+  - "Recherche partenariale bilatérale ou collaborative"
+  - "Édition open source de logiciels"
+  - "Création de start-up deeptech"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://web.archive.org/web/20260614222213/https://choisirleservicepublic.gouv.fr/offre-emploi/responsable-du-service-transfert-innovation-et-partenariats-fh-reference-2026-2290562/"
+    titre: "Offre d’emploi Inria : responsable du STIP du centre Inria de l’université de Bordeaux (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://choisirleservicepublic.gouv.fr/offre-emploi/chef-de-service-des-partenariats-strategiques-inria-industrie--reference-2025-2076912/"
+    titre: "Offre d’emploi Inria : chef de service des partenariats stratégiques"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/180089047"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INSTITUT NATIONAL DE RECHERCHE EN INFORMATIQUE ET EN AUTOMATIQUE (INRIA)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: null

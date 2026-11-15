@@ -1,0 +1,89 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: afm-telethon-bourse-doctorale
+nom: Bourse doctorale AFM-Téléthon
+nom_complet: AFM-Téléthon PhD fellowship
+categorie: bourse
+niveau: national
+operateur: financeur-afm-telethon
+financeurs:
+- financeur-afm-telethon
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines:
+- maladies rares
+- maladies neuromusculaires
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Doctorants inscrits dans une université française, thèse dans un laboratoire en France, liée à un projet de recherche financé.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'appel 2027 ouvrira le 2 février 2027 et fermera le 9 mars 2027.
+echeances:
+- type: ouverture
+  date: '2027-02-02'
+  precision: jour
+  libelle: Appel 2027, nouvelles demandes de bourse doctorale
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+- type: cloture
+  date: '2027-03-09'
+  precision: jour
+  libelle: Appel 2027, nouvelles demandes (17 h, heure de Paris)
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: Décision annoncée mi-juillet 2027
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+delai_decision:
+  mois: 4
+  libelle: >-
+    Entre la clôture de l'appel 2027 (9 mars 2027) et la décision annoncée mi-juillet 2027, selon le calendrier de l'AFM-Téléthon.
+  source: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.afm-telethon.fr
+page_officielle: >-
+  https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+statut: clos
+sources:
+- url: >-
+    https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+  document: null
+  titre: Les appels d'offres et opportunités de financement — AFM-Téléthon
+  consulte_le: '2026-11-07'
+- url: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/SCIENTIFIC%20CALL%20FOR%20PROPOSALS%20AFM-TELETHON%202026.pdf
+  document: null
+  titre: Scientific call for proposals AFM-Téléthon 2026
+  consulte_le: '2026-10-08'
+- url: >-
+    https://www.afm-telethon.fr/sites/default/files/media/documents/Calendar-for-AFM-Telethon-Calls-for-Proposals-2026-2027.pdf
+  document: null
+  titre: Calendar for AFM-Téléthon calls for proposals 2026-2027
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: AFM-Téléthon
+financeurs_noms:
+- AFM-Téléthon
+resume: Salaire de doctorant jusqu'à trois ans sur les maladies neuromusculaires ou génétiques rares.
+region: null
+conditions:
+- Doctorant inscrit dans une université française
+- >-
+  Thèse liée à un projet de recherche dirigé par le directeur de thèse ou le directeur du laboratoire, mené dans un laboratoire
+  en France
+- >-
+  Projet financé par l'AFM-Téléthon (appels 2025 ou 2026), déposé à l'appel 2027, ou financé par un autre organisme pour toute
+  la durée de la bourse
+- Début de thèse entre le 1er octobre 2027 et le 1er janvier 2028

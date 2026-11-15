@@ -1,0 +1,74 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+id: ihu-vbhi
+nom: "IHU VBHI"
+nom_complet: "Vascular Brain Health Institute"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: null
+chef_de_file: "Fondation Bordeaux Université"
+rattachement: null
+nature: null
+ville:
+  - "Bordeaux"
+site_web: "https://vbhi-institute.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Santé cérébrovasculaire : AVC, démences, maladie des petits vaisseaux"
+mission: "Vaincre les maladies vasculaires cérébrales par la prévention de précision et l’innovation thérapeutique, en articulant santé des populations et recherche translationnelle."
+ecosysteme: "Fondateurs : Université de Bordeaux, CHU de Bordeaux, Inserm, Inria, Région Nouvelle-Aquitaine ; institut abrité au sein de la Fondation Bordeaux Université (communiqué du 11 juillet 2024). Partenaires du projet déclarés à l’ANR : Université de Bordeaux, CHU de Bordeaux, Inserm, Région Nouvelle-Aquitaine, Inria, IRD, CNRS, AP-HP."
+voies_valorisation:
+  - "Repositionnement de médicaments"
+  - "Nouveaux composés thérapeutiques"
+  - "Imagerie"
+  - "Centre d’innovation ouvert aux start-up et partenariats public-privé"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — troisième appel IHU (France 2030), sélection 2023"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), octobre 2023 – octobre 2033"
+    valeur: 40000000
+    annee: 2023
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0001"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0001"
+    titre: "ANR, fiche du projet 23-IAHU-0001 (VBHI)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/7-ihu-lies-lap-hp-laureats-dans-le-cadre-de-lappel-projets"
+    titre: "AP-HP, « 7 IHU liés à l’AP-HP lauréats dans le cadre de l’appel à projets “Instituts Hospitalo-Universitaires – IHU 3” de l’Agence Nationale de la Recherche » (16 mai 2023)"
+    consulte_le: 2026-09-26
+  - url: "https://www.u-bordeaux.fr/en/news/launch-of-the-vbhi-university-hospital-institute"
+    titre: "Université de Bordeaux, « Launch of the VBHI University-Hospital Institute »"
+    consulte_le: 2026-10-03
+  - url: "https://www.u-bordeaux.fr/application/files/6917/2076/8881/CP_Lancement_Institut_VBHI.pdf"
+    titre: "Université de Bordeaux, communiqué de lancement du 11 juillet 2024"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Établissement coordinateur désigné par l’ANR : Fondation Bordeaux Université, au sein de laquelle l’institut est abrité (communiqué du 11 juillet 2024)."
+note_publique: "Établissement coordinateur désigné par l’ANR : Fondation Bordeaux Université, au sein de laquelle l’institut est abrité."

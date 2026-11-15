@@ -1,0 +1,84 @@
+# Ressources gratuites — lot du 2026-10-08.
+id: bpifrance-le-lab
+titre: "Bpifrance Le Lab"
+type: rapport
+organisme: "Bpifrance"
+url: "https://lelab.bpifrance.fr/"
+langue: fr
+section: ressources
+resume: "Études et baromètres de Bpifrance sur les dirigeants de TPE, PME et ETI : trésorerie, investissement, entrepreneuriat. Utile pour comprendre les entreprises qui pourraient licencier ou co-développer une technologie."
+stades:
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+question: "Comment vont les PME qui pourraient devenir partenaires ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir les publications"
+    cible: "Nos publications"
+    saisie: null
+    resultat: "Études et baromètres, avec les onglets Tout, Études, Baromètres."
+  - geste: filtrer
+    titre: "Ne garder que les baromètres"
+    cible: "Baromètres"
+    saisie: null
+    resultat: "« Nos baromètres » : conjoncture PME et ETI, entrepreneuriat, export…"
+  - geste: cliquer
+    titre: "Ouvrir le baromètre PME le plus récent"
+    cible: "Trésorerie, investissement et croissance des PME au T3 2026"
+    saisie: null
+    resultat: "La page du baromètre et ses décryptages « Messages clés »."
+  - geste: exporter
+    titre: "Lire la publication complète"
+    cible: "Consulter le PDF de la publication"
+    saisie: null
+    resultat: "Le PDF de l’étude, ouvert dans un nouvel onglet."
+cas_usage:
+  - "Comprendre les contraintes d’une PME avant une négociation"
+  - "Citer un chiffre de conjoncture dans un dossier"
+forces:
+  - "Accès libre, sans inscription"
+  - "Baromètres réguliers sur PME et ETI"
+limites:
+  - "Centré sur les dirigeants d’entreprise, pas sur la recherche"
+  - "Recherche « deeptech » sans résultat le jour du test"
+chiffres:
+  - valeur: 67
+    unite: null
+    libelle: "études publiées en ligne"
+    source: "https://lelab.bpifrance.fr/nos-publications-integrales/"
+    consulte_le: 2026-10-09
+  - valeur: 58
+    unite: null
+    libelle: "baromètres publiés en ligne"
+    source: "https://lelab.bpifrance.fr/nos-publications-integrales/"
+    consulte_le: 2026-10-09
+liens:
+  - bpifrance-creation
+  - aides-entreprises
+organisation: organisme-bpifrance
+logo: ressource-bpifrance-le-lab.png
+sources:
+  - url: "https://lelab.bpifrance.fr/nos-publications-integrales/"
+    document: null
+    titre: "Bpifrance Le Lab — Nos publications"
+    consulte_le: 2026-10-09
+  - url: "https://lelab.bpifrance.fr/qui-sommes-nous/"
+    document: null
+    titre: "Bpifrance Le Lab — Qui sommes-nous ?"
+    consulte_le: 2026-10-08
+  - url: "https://lelab.bpifrance.fr/nos-publications-integrales/barometres/"
+    document: null
+    titre: "Bpifrance Le Lab — Nos baromètres"
+    consulte_le: 2026-10-09
+  - url: "https://lelab.bpifrance.fr/publication/tresorerie-investissement-et-croissance-des-pme-au-t3-2026/"
+    document: null
+    titre: "Bpifrance Le Lab — Trésorerie, investissement et croissance des PME au T3 2026"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

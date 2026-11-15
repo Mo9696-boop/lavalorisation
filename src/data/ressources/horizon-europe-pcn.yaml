@@ -1,0 +1,75 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: horizon-europe-pcn
+titre: "Horizon-europe.gouv.fr et les Points de contact nationaux"
+type: guide
+organisme: "Ministère de l’Enseignement supérieur et de la Recherche"
+url: "https://www.horizon-europe.gouv.fr/"
+langue: fr
+section: ressources
+resume: "Le site français d’Horizon Europe : appels expliqués en français, calendrier, événements, et surtout l’annuaire des Points de contact nationaux, ces conseillers publics qui aident gratuitement à monter un projet européen."
+stades:
+  - recherche
+  - maturation
+  - creation-amorcage
+famille: financement
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+question: "Qui peut m’aider gratuitement à monter un projet européen ?"
+etapes:
+  - geste: cliquer
+    titre: "Trouver son conseiller"
+    cible: "Vos Points de Contact Nationaux"
+    saisie: null
+    resultat: "Tableau des PCN : coordination, juridique et financier, ERC, MSCA…"
+  - geste: contacter
+    titre: "Écrire au PCN choisi"
+    cible: "Contact"
+    saisie: "PCN Juridique et Financier"
+    resultat: "Formulaire « Contactez les PCN », avec la liste des points de contact."
+  - geste: cliquer
+    titre: "Consulter le calendrier"
+    cible: "Calendrier des appels à propositions"
+    saisie: null
+    resultat: "Tableaux par pilier : programme de travail et calendrier des topics."
+cas_usage:
+  - "Préparer une première candidature ERC ou MSCA"
+  - "Comprendre les règles financières d’un projet européen"
+  - "Trouver un événement d’information ou de réseautage"
+forces:
+  - "En français, par le ministère"
+  - "Conseillers nationaux joignables pour chaque thème"
+  - "Agenda d’événements et de réseautage"
+limites:
+  - "On candidate toujours sur le portail européen"
+  - "Calendriers indicatifs : le portail européen fait foi"
+chiffres:
+  - valeur: 95.5
+    unite: "milliards €"
+    libelle: "budget d’Horizon Europe sur 2021-2027"
+    source: "https://www.horizon-europe.gouv.fr/"
+    consulte_le: 2026-10-09
+liens:
+  - portail-financement-ue
+  - cordis
+  - euraxess
+organisation: null
+logo: ressource-horizon-europe-pcn.png
+sources:
+  - url: "https://www.horizon-europe.gouv.fr/"
+    document: null
+    titre: "Horizon-europe.gouv.fr — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://www.horizon-europe.gouv.fr/les-pcn"
+    document: null
+    titre: "Horizon-europe.gouv.fr — Les Points de Contact Nationaux"
+    consulte_le: 2026-10-09
+  - url: "https://www.horizon-europe.gouv.fr/calendrier-des-appels-propositions-24258"
+    document: null
+    titre: "Horizon-europe.gouv.fr — Calendrier des appels à propositions"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

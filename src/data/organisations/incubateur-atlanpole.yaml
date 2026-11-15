@@ -1,0 +1,72 @@
+# Incubateur de la recherche publique (vérifié par le lot 3, relu par le lot 1 le 2026-09-29).
+id: incubateur-atlanpole
+nom: Atlanpole
+nom_complet: null
+sigle: null
+type: incubateur
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "254401839"
+date_creation: null
+siret: "25440183900025"
+remplace_par: null
+region: Pays de la Loire
+departement: "44"
+adresse: CHATEAU DE LA CHANTRERIE, 44000 NANTES
+chef_de_file: null
+rattachement: null
+nature: Groupement d'intérêt public (catégorie juridique 7410 au répertoire SIRENE)
+ville:
+  - Nantes
+site_web: https://www.atlanpole.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/254401839
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+  - "Valorisation de travaux de recherche par la création d’entreprise"
+mission: Structure nantaise qui réunit l'incubateur régional de la recherche publique des Pays de la Loire, une technopole et un hub d'innovation pour les start-up et entreprises innovantes.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 1. Incubateurs de la recherche publique / Allègre
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 4. Deeptech / technologie de rupture
+  - 9. Foodtech / agritech / agriculture / nutrition
+  - 7. Greentech / climat / énergie / transition
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf
+    titre: MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)
+    consulte_le: "2026-09-29"
+  - url: https://www.atlanpole.fr/adn/
+    titre: Atlanpole — Hub d’innovation et incubateur de la recherche
+    consulte_le: "2026-09-29"
+  - url: https://www.atlanpole.fr/
+    titre: Site officiel — Atlanpole
+    consulte_le: "2026-10-03"
+  - url: https://www.atlanpole.fr/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://www.retis-innovation.fr/en-immersion-au-sein-de-lincubateur-de-la-recherche-publique-atlanpole/
+    titre: Retis Innovation — En immersion au sein de l'incubateur de la recherche publique Atlanpole
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/254401839
+    titre: Annuaire des Entreprises (INSEE/INPI) — ATLANPOLE, SIREN 254401839, actif
+    consulte_le: "2026-10-03"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 2
+notes: "Atlanpole est à la fois technopole et incubateur régional de la recherche publique (liste MESR 2017) ; c'est ce label qui justifie le type `incubateur`. Le site présente d'abord « l'Incubateur régional de la Recherche Publique », puis la technopole et le hub. Adresse : siège au registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). Ne pas confondre avec l'association « ATLANPOLE ENTREPRISES » (SIREN 838261758). Le registre porte une date de création au 1987-08-24 (GIP), laissée hors du champ date_creation. La fiche incubateur-nantes-tech-atlanpole a été retirée le 2026-09-29 (« Nantes Tech » désigne la communauté French Tech nantaise) ; son adresse redirige ici."
+note_publique: "À la fois technopole et incubateur régional de la recherche publique (liste du ministère, 2017). À ne pas confondre avec l’association Atlanpole Entreprises."

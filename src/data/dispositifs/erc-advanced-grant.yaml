@@ -1,0 +1,80 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: erc-advanced-grant
+nom: ERC Advanced Grant
+nom_complet: ERC Advanced Grant
+categorie: subvention
+niveau: europeen
+operateur: financeur-erc
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 2500000
+taux_financement: 100
+duree_mois: 60
+eligibilite: >-
+  Chercheur actif au parcours scientifique reconnu, toute discipline, hébergé par un organisme d'un État membre ou pays associé.
+calendrier:
+  type: date-limite
+  prochain_appel: mai 2027
+  note: Appel annuel ; l'édition 2026 est close et l'ERC annonce l'ouverture de l'appel 2027 en mai 2027.
+echeances:
+- type: ouverture
+  date: '2027-05-27'
+  precision: jour
+  libelle: Appel 2027
+  source: https://erc.europa.eu/apply-grant/advanced-grant
+- type: resultats
+  date: '2027-06-01'
+  precision: mois
+  libelle: Résultats finaux de l'appel 2026 (étape 2), mi-juin 2027
+  source: https://erc.europa.eu/timeframe-advanced-grant-2026-evaluation
+- type: cloture
+  date: '2027-08-26'
+  precision: jour
+  libelle: Appel 2027
+  source: https://erc.europa.eu/apply-grant/advanced-grant
+taux_reussite:
+  valeur: 9.6
+  perimetre: 'Appel 2025 : 319 projets sélectionnés sur 3 329 propositions (taux publié par l''ERC : environ 9,6 %).'
+  source: https://erc.europa.eu/system/files/2026-06/erc-2025-adg-statistics.pdf
+  consulte_le: '2026-10-08'
+site_web: https://erc.europa.eu
+page_officielle: https://erc.europa.eu/apply-grant/advanced-grant
+statut: clos
+sources:
+- url: https://erc.europa.eu/apply-grant/advanced-grant
+  document: null
+  titre: ERC Advanced Grant — European Research Council
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de la recherche (ERC)
+financeurs_noms:
+- Union européenne — Horizon Europe
+resume: Projet de recherche exploratoire porté par un chercheur établi, sur cinq ans.
+region: null
+conditions:
+- Chercheur actif avec des réalisations de recherche significatives
+- Institution d'accueil dans un État membre de l'UE ou un pays associé
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Contrôle de l'éligibilité
+    delai: null
+  - etape: comite
+    libelle: Évaluation par des experts externes
+    delai: null
+  - etape: resultats
+    libelle: Financement des propositions les mieux classées
+    delai: null
+  audition: null
+  source: https://erc.europa.eu/apply-grant/advanced-grant
+  consulte_le: '2026-10-22'

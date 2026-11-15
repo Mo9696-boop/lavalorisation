@@ -1,0 +1,88 @@
+/* ================================================================
+   Spectre des stades — GÉNÉRÉ par scripts/couleurs.mjs
+   Ne pas modifier à la main : relancer `npm run couleurs`.
+
+   Rampe OKLCH dont les six points sont espacés à ΔE OKLab ÉGAL entre
+   voisins (relaxation sur les cordes, pas sur la longueur d’arc), avec
+   luminosité strictement croissante : l’ordre reste lisible sans la teinte.
+   ================================================================ */
+
+:root {
+  --stade-1: #341b9c;
+  --stade-1-texte: #341b9c;
+  --stade-1-sur: #ffffff;
+  --stade-2: #005485;
+  --stade-2-texte: #005485;
+  --stade-2-sur: #ffffff;
+  --stade-3: #007d79;
+  --stade-3-texte: #007874;
+  --stade-3-sur: #ffffff;
+  --stade-4: #549c4c;
+  --stade-4-texte: #327a2b;
+  --stade-4-sur: #17130c;
+  --stade-5: #bca100;
+  --stade-5-texte: #7d6b00;
+  --stade-5-sur: #17130c;
+  --stade-6: #ffa56c;
+  --stade-6-texte: #a75516;
+  --stade-6-sur: #17130c;
+}
+
+/* --- Neutres (température froide, choisie) ----------------------- */
+:root {
+  --n-0: #fcf9f2;
+  --n-50: #f3ede2;
+  --n-100: #eae3d6;
+  --n-200: #dcd4c6;
+  --n-300: #c6bcab;
+  --n-400: #a69d8e;
+  --n-500: #797164;
+  --n-600: #665f52;
+  --n-700: #4c453a;
+  --n-800: #302b21;
+  --n-900: #17130c;
+
+  /* Logotype : vif, réservé au nom du site */
+  --lv-bleu: #275de5;
+  /* Interaction : plus encré, pour ne pas crier sur une page dense */
+  --primaire: #2256bb;
+  --primaire-texte: #2256bb;
+  /* Rouge : logotype UNIQUEMENT, jamais en interface */
+  --lv-rouge: #ff205e;
+  --lv-rouge-texte: #d7004b;
+
+  /* Accent du parcours de carrière */
+  --carriere: #85356e;
+  --carriere-texte: #85356e;
+
+  /* Accent de la section Ressources */
+  --ressources: #6d4204;
+  --ressources-texte: #6d4204;
+
+  /* Statuts de donnée — la couleur ne sert qu’aux exceptions */
+  --statut-a-verifier: #b84b00;
+  --statut-a-verifier-texte: #b64a00;
+  --statut-perime: #be2038;
+  --statut-perime-texte: #be2038;
+
+  /* Bordure de composant : tenue à 3:1 (WCAG 1.4.11) */
+  --bordure-champ: #918879;
+  --filet: #dcd4c6;
+
+  /*
+   * « non vérifié » / champ absent. N'existait qu'en filet de repli
+   * (`var(--absent, #6a7180)` dans organisation/[id].astro) : la variable
+   * n'était déclarée nulle part, donc le repli était la seule valeur qui
+   * s'appliquait jamais — correct par accident, invisible pour quiconque
+   * théoriserait un futur thème.
+   *
+   * La couleur de repli elle-même échouait aussi : #6a7180 ne tient que
+   * 4,20:1 sur le papier (--fond, #f3ede2) — sous le seuil AA de 4,5:1, alors
+   * que ce texte apparaît justement sur le papier (pas seulement sur les
+   * plaques blanches). Assombrie à #5f6673 : 4,96:1 sur le papier, 5,49:1 sur
+   * les plaques — calculé, pas estimé (contraste WCAG relatif, formule
+   * standard sur la luminance relative sRGB).
+   */
+  --absent: #5f6673;
+}
+

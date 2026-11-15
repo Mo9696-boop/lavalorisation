@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-grenoble-ecole-management-incubator"
+nom: "IncubaGEM"
+nom_complet: "Incubateur de Grenoble École de Management"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: null
+chef_de_file: "Grenoble École de Management (EESC, SIREN 817389141)"
+rattachement: null
+nature: null
+ville:
+  - "Grenoble"
+  - "Pantin"
+site_web: "https://www.grenoble-em.com/entreprises/rejoindre-lincubateur/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur créé en 2011 par Grenoble École de Management, qui accompagne de 6 à 18 mois des porteurs de projets, étudiants, diplômés ou extérieurs à l'école."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.grenoble-em.com/entreprises/rejoindre-lincubateur/"
+    titre: "GEM — Rejoindre l'incubateur (IncubaGEM)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/817389141"
+    titre: "Annuaire des Entreprises — EESC GRENOBLE ECOLE DE MANAGEMENT"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01 (page ouverte dans un navigateur). Domiciliation possible au campus GEM Labs (Presqu'île scientifique de Grenoble) ou au campus de Pantin. Programme de l'école : pas de SIREN propre, porteur indiqué."
+note_publique: "Domiciliation possible au campus GEM Labs (Presqu’île scientifique de Grenoble) ou au campus de Pantin. Programme de l’école, sans SIREN propre."

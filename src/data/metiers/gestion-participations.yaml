@@ -1,0 +1,71 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/gestion-participations).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "gestion-participations"
+metier: "Chargé·e de gestion des participations"
+appellations:
+  - "Chargé·e de suivi des prises de part au capital"   # source: [CURIE] p. 22
+  - "Chargé·e d’affaires participation"                 # source: [CURIE] p. 22
+  - "Analyste financier"                                # source: [CURIE] p. 22
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de gestion des participations"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+missions:
+  - "Assurer le suivi juridique de la start-up (pacte d’associés, émissions d’actions, emprunt obligataire) et des participations."  # source: [CURIE] p. 22
+  - "Piloter le positionnement stratégique du portefeuille de participations."                                                     # source: [CURIE] p. 22
+  - "Représenter l’actionnaire dans les instances de gouvernance."                                                                 # source: [CURIE] p. 22
+  - "Contribuer à la stratégie de sortie (délai d’investissement, cession)."                                                       # source: [CURIE] p. 22
+  - "Suivre les engagements contractuels et, avec les juristes, les risques légaux."                                               # source: [CURIE] p. 22
+  - "Échanger avec les investisseurs, les conseils des start-up et les parties prenantes."                                         # source: [CURIE] p. 22
+competences:
+  - "Compréhension des mécanismes de financement des start-up (capital-risque, levée de fonds)."         # source: [CURIE] p. 22
+  - "Droit des sociétés et des dispositifs d’entrée au capital."                                        # source: [CURIE] p. 22
+  - "Connaissance des enjeux fiscaux, juridiques et financiers des prises de participation."            # source: [CURIE] p. 22
+  - "Capacité à lire un pacte d’associés et à suivre les évolutions capitalistiques."                   # source: [CURIE] p. 22
+  - "Compétences en gouvernance d’entreprise et analyse financière."                                    # source: [CURIE] p. 22
+formations_acces: []
+formations_exemples: []
+employeurs_types:
+  - "Établissement ou structure de valorisation détenant des participations dans des start-up issues de la recherche"   # source: [CURIE] p. 22
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel C.U.R.I.E. : aucun emploi-type
+  REFERENS, aucune fiche APEC ou ONISEP. ROME M1226 « Responsable investissements » vise
+  les placements d’une entreprise ou d’un fonds ; non retenue comme fiche du métier. Aucun
+  niveau d’accès publié, aucune formation trouvée qui y mène explicitement, aucune
+  enquête de rémunération.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 22), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Avocat·e d’affaires"   # source: [CURIE] p. 22
+    metier: null
+  - libelle: "Responsable d’investissement dans un fonds"   # source: [CURIE] p. 22
+    metier: null

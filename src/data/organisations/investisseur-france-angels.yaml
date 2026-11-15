@@ -1,0 +1,79 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "investisseur-france-angels"
+nom: "France Angels"
+nom_complet: "France Angels — Fédération Nationale des Business Angels"
+sigle: null
+type: "investisseur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "440670719"
+siret: "44067071900028"
+date_creation: "2001"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "16 rue de Turbigo, 75002 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (mentions légales du site) ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.franceangels.org/"
+page_utile: "https://www.franceangels.org/reseaux-de-business-angels/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Fédération de 50 réseaux de Business Angels (près de 5 500 Business Angels)"
+  - "Réseaux répartis partout en France"
+  - "Représentation des Business Angels auprès des institutions françaises et européennes"
+mission: "Tête de 50 réseaux de business angels (près de 5 500 investisseurs) qu’elle représente auprès des institutions françaises et européennes ; ces réseaux ont investi 67,2 M€ en 2025."
+ecosysteme: "Membre fondateur de Business Angels Europe (BAE) et membre d'European Business Angel Networks (EBAN)."
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Montants investis par les réseaux"
+    valeur: 67200000
+    annee: 2025
+    unite: "€"
+    source: "https://www.franceangels.org/la-federation/"
+  - indicateur: "Opérations de financement"
+    valeur: 439
+    annee: 2025
+    unite: null
+    source: "https://www.franceangels.org/la-federation/"
+  - indicateur: "Réseaux de Business Angels membres"
+    valeur: 50
+    annee: 2025
+    unite: null
+    source: "https://www.franceangels.org/la-federation/"
+direction: []
+sources:
+  - url: "https://www.franceangels.org/"
+    titre: "France Angels — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.franceangels.org/la-federation/"
+    titre: "France Angels — La Fédération"
+    consulte_le: "2026-10-05"
+  - url: "https://www.franceangels.org/reseaux-de-business-angels/"
+    titre: "France Angels — Réseaux de Business Angels"
+    consulte_le: "2026-10-05"
+  - url: "https://www.franceangels.org/mentions-legales/"
+    titre: "France Angels — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=440670719"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — FRANCE ANGELS, SIREN 440670719, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET repris du registre : dénomination et adresse (16 rue de Turbigo, Paris 2e) identiques aux mentions légales du site. Création en 2001 selon la page « La Fédération » (immatriculation au registre le 2001-05-18)."
+note_publique: "Fédération créée en 2001."

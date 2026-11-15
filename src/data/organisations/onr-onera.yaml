@@ -1,0 +1,75 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - ville Palaiseau (le document disait Chatillon) : onera.fr, direction generale a Palaiseau depuis 2011
+#  - chiffre « budget 289 M€ » ecarte : budget de tout l'Onera, annee ambigue
+id: onr-onera
+nom: "ONERA — Valorisation et propriété intellectuelle"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Office national d'études et de recherches aérospatiales (Onera) — EPIC"
+nature: "Service interne (fonction de valorisation de l'Onera, sans personnalité morale propre)"
+ville:
+  - "Palaiseau"
+site_web: "https://www.onera.fr/fr/valorisation"
+page_utile: "https://www.onera.fr/fr/valorisation/demarche"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche aéronautique, spatiale et de défense conduite par les sept départements scientifiques de l'Onera"
+mission: "Ouvre les connaissances et les moyens d'essais de l'Onera à tous les secteurs de l'industrie, des grands groupes aux start-up, par des prestations d'études, d'expertise et d'essais, des licences de logiciels et le transfert de technologies, notamment brevetées."
+ecosysteme: "Accord de coopération avec France Brevets pour élargir la valorisation des brevets de l'Onera (16 juillet 2012). Rubrique « Valorisation » dans le rapport annuel de l'Onera."
+voies_valorisation:
+  - "Prestations d'études, d'expertise et d'essais"
+  - "Licences de logiciels"
+  - "Transfert de technologies brevetées"
+  - "Conventions CIFRE et programmes de recherche pour l'innovation"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.onera.fr/fr/missions-et-objectifs"
+    titre: "Missions et objectifs"
+    consulte_le: 2026-10-03
+  - url: "https://www.onera.fr/fr/actualites/valorisation-lonera-et-france-brevets-sallient-pour-elargir-la-valorisation-des-brevets"
+    titre: "Communiqué ONERA / France Brevets"
+    consulte_le: 2026-10-03
+  - url: "https://www.vie-publique.fr/files/rapport/pdf/154000633.pdf"
+    titre: "Cour des comptes, « Les comptes et la gestion de l'Onera », rapport particulier, mars 2015 (chapitre « La valorisation des recherches »)"
+    consulte_le: 2026-10-03
+  - url: "https://www.onera.fr/sites/default/files/ressources_documentaires/RA-2022-vf.pdf"
+    titre: "Rapport annuel Onera 2022 (rubrique « Valorisation »)"
+    consulte_le: 2026-10-03
+  - url: "https://www.onera.fr/fr/actualites/les-services-de-la-direction-generale-sinstallent-a-palaiseau"
+    titre: "Les services de la direction générale s'installent à Palaiseau — ONERA"
+    consulte_le: 2026-10-03
+  - url: "https://www.onera.fr/fr/valorisation/demarche"
+    titre: "Onera, « Valorisation — Démarche »"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "La protection de la propriété intellectuelle et le développement des redevances de l'Onera font l'objet d'un chapitre du rapport de la Cour des comptes de 2015. Les services de la direction générale de l'Onera sont installés à Palaiseau depuis 2011."
+note_publique: "Les services de la direction générale de l’Onera sont installés à Palaiseau depuis 2011."

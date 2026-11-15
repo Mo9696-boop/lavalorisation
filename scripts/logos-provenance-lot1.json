@@ -1,0 +1,191 @@
+{
+ "genere_le": "2026-10-01",
+ "note": "Lot 1 (technopoles et poles de competitivite) : logos telecharges depuis le site officiel de chaque organisation et verifies a l oeil sur planche-contact le 2026-10-01. A fusionner dans scripts/logos-provenance.json.",
+ "logos": {
+  "pole-alpha-rlh": {
+   "source": "https://cdn.prod.website-files.com/66339ab7f988ed57f8ac4eb3/6744ae609679b1c8e987f466_new-logo-alpha-rlh.png",
+   "fichier": "public/logos/pole-alpha-rlh.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-aquanova": {
+   "source": "https://www.poleaquanova.fr/wp-content/uploads/2025/02/LOGO_AQUANOVA.png",
+   "fichier": "public/logos/pole-aquanova.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-aquimer": {
+   "source": "https://www.poleaquimer.com/wp-content/uploads/2026/07/cropped-logo_SD_white_EN.pdf-5.png",
+   "fichier": "public/logos/pole-aquimer.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-astech-paris-region": {
+   "source": "https://www.pole-astech.org/web/site/images/logo.png",
+   "fichier": "public/logos/pole-astech-paris-region.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-atlanpole-biotherapies": {
+   "source": "https://www.atlanpolebiotherapies.com/wp-content/themes/abt/img/logo_atlanpole_biotherapies.jpg",
+   "fichier": "public/logos/pole-atlanpole-biotherapies.jpg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-bioeconomy-for-change": {
+   "source": "https://www.bioeconomyforchange.eu/wp-content/uploads/2023/01/Logo_b4c_horizontal_bleu_marine_vect.png",
+   "fichier": "public/logos/pole-bioeconomy-for-change.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-capenergies": {
+   "source": "https://www.capenergies.fr/wp-content/uploads/2019/05/capenergie_logohorizontal_cmjn.png",
+   "fichier": "public/logos/pole-capenergies.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-cimes": {
+   "source": "https://www.cimes-hub.com/sites/default/files/logo_cimes-aura-couleur_dans_reserve.jpg",
+   "fichier": "public/logos/pole-cimes.jpg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-clubster-nsl": {
+   "source": "https://www.clubster-nsl.com/wp-content/uploads/sites/2/2020/06/logo-clubster-nsl.png",
+   "fichier": "public/logos/pole-clubster-nsl.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-cosmetic-valley": {
+   "source": "https://mobicheckin-assets.s3.eu-west-1.amazonaws.com/uploads/events/69df947ea63d9e7ddb3c693e/assets-folder69df9547cd8b2d0ffb10723a/Logo_Cosmetic_Valley1_4dda6cfd-b131-442f-962f-bfddcba29b18.png",
+   "fichier": "public/logos/pole-cosmetic-valley.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-derbi-cemater": {
+   "source": "https://pole-derbi.com/wp-content/uploads/2025/12/logo-derbi-cemater-h64.webp#8030",
+   "fichier": "public/logos/pole-derbi-cemater.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-emc2": {
+   "source": "https://www.pole-emc2.fr/app/uploads/2019/09/emc2-logo.png",
+   "fichier": "public/logos/pole-emc2.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-enter": {
+   "source": "https://pole-enter.org/wp-content/uploads/2024/07/logo_enter_WP_2025.png",
+   "fichier": "public/logos/pole-enter.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-eurobiomed": {
+   "source": "https://www.eurobiomed.org/wp-content/uploads/2024/04/Logo-Eurobiomed.webp",
+   "fichier": "public/logos/pole-eurobiomed.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-finance-innovation": {
+   "source": "https://finance-innovation.org/wp-content/themes/yagami-adveris/web/src/img/global/logo-fi-gradiant.svg",
+   "fichier": "public/logos/pole-finance-innovation.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-hippolia": {
+   "source": "https://pole-hippolia.org/wp-content/uploads/2019/02/pole-hippolia-logo.jpg",
+   "fichier": "public/logos/pole-hippolia.jpg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-i-trans": {
+   "source": "https://itrans.ovh/wp-content/uploads/2021/04/logo-i-TRANS-HP.png",
+   "fichier": "public/logos/pole-i-trans.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-id4mobility": {
+   "source": "https://cdn.prod.website-files.com/6395b00ed27fb6543253ba4d/6395b9779834c1c938baea70_logo.svg",
+   "fichier": "public/logos/pole-id4mobility.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-images-et-reseaux": {
+   "source": "https://www.images-et-reseaux.com/voy_content/uploads/2021/11/logo_ir_100.png.png",
+   "fichier": "public/logos/pole-images-et-reseaux.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-infra2050": {
+   "source": "https://infra2050.fr/wp-content/uploads/2024/09/cropped-infra2050_Couleur-scaled-1-300x128.webp",
+   "fichier": "public/logos/pole-infra2050.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-innov-alliance": {
+   "source": "https://pole-innovalliance.com/uploads/company/logo_896fab4b1bf08cd8194ff4abcaf3506d.svg",
+   "fichier": "public/logos/pole-innov-alliance.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-pmt-microtechniques": {
+   "source": "https://www.pmt-innovation.com/app/themes/lumberjack/build/images/logo_pmt.png?id=7645ad73bb89ea7009390675ef694a86",
+   "fichier": "public/logos/pole-pmt-microtechniques.png",
+   "note": "logo de l en-tete de pmt-innovation.com (site vers lequel redirige polemicrotechniques.fr), verifie a l oeil le 2026-10-01"
+  },
+  "pole-europeen-de-la-ceramique": {
+   "source": "https://www.cerameurop.com/wp-content/uploads/2025/12/LOGO_POLE_EUROPEEN_DE_LA_CERAMIQUE-1024x450-1.webp",
+   "fichier": "public/logos/pole-europeen-de-la-ceramique.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-mer-mediterranee": {
+   "source": "https://polemermediterranee.com/app/uploads/2023/09/logo-1.png",
+   "fichier": "public/logos/pole-mer-mediterranee.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-safe": {
+   "source": "https://www.safecluster.com/wp-content/uploads/2023/07/Logo-SAFE-fd-blanc-1.png",
+   "fichier": "public/logos/pole-safe.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-team2": {
+   "source": "https://www.team2.fr/img/logo/logo_team2.png",
+   "fichier": "public/logos/pole-team2.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-vehicule-du-futur": {
+   "source": "https://www.vehiculedufutur.com/assets/images/facebook-share.png",
+   "fichier": "public/logos/pole-vehicule-du-futur.png",
+   "note": "version couleur trouvee sur la page d accueil (le logo de l en-tete est blanc), verifie a l oeil le 2026-10-01"
+  },
+  "pole-polymeris": {
+   "source": "https://www.polymeris.fr/files/structure/LOGO-POLYMERIS.png",
+   "fichier": "public/logos/pole-polymeris.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-qualitropic": {
+   "source": "https://www.qualitropic.fr/Assets/img/logo.png",
+   "fichier": "public/logos/pole-qualitropic.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-smart-power": {
+   "source": "https://www.polesmartpower.fr/wp-content/uploads/2026/03/logo_smart_power_black.svg",
+   "fichier": "public/logos/pole-smart-power.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-techtera": {
+   "source": "https://www.techtera.org/wp-content/uploads/2021/07/logo-techtera.jpg",
+   "fichier": "public/logos/pole-techtera.jpg",
+   "note": "version couleur trouvee sur la page d accueil (le logo de l en-tete est blanc), verifie a l oeil le 2026-10-01"
+  },
+  "pole-tenerrdis": {
+   "source": "https://www.tenerrdis.fr/wp-content/themes/tenerrdis-child/resources/img/logo_tenerrdis.svg",
+   "fichier": "public/logos/pole-tenerrdis.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-valorial": {
+   "source": "https://www.pole-valorial.fr/voy_content/uploads/2024/12/logo-horizontal-fond-blanc.svg",
+   "fichier": "public/logos/pole-valorial.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-vegepolys-valley": {
+   "source": "https://www.vegepolys-valley.eu/media/vegepolys-valley-logo-vertical-coul-png.png",
+   "fichier": "public/logos/pole-vegepolys-valley.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-xylofutur": {
+   "source": "https://xylofutur.fr/logo.png",
+   "fichier": "public/logos/pole-xylofutur.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "incubateur-castres-mazamet-technopole": {
+   "source": "https://www.castres-mazamet-technopole.fr/sites/default/files/logo.png",
+   "fichier": "public/logos/incubateur-castres-mazamet-technopole.png",
+   "note": "logo de l en-tete de castres-mazamet-technopole.fr, verifie a l oeil le 2026-10-01"
+  },
+  "technopole-digital-league": {
+   "source": "https://digital-league.odoo.com/web/image/923-a49f7d61/LOGO%20DIGITAL%20LEAGUE%20NOIR.png",
+   "fichier": "public/logos/technopole-digital-league.png",
+   "note": "version noire trouvee sur la page d accueil (le logo de l en-tete est blanc), verifie a l oeil le 2026-10-01"
+  }
+ }
+}

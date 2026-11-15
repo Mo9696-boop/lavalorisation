@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-stanton-chase
+nom: "Stanton Chase"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes de dirigeants, à Paris et à Écully, près de Lyon. Son pôle Sciences de la vie et santé recrute des dirigeants pour la biopharmacie, les biotechs, les technologies médicales et les services de santé."
+ville:
+  - Écully
+  - Paris
+region: null
+site_web: "https://www.stantonchase.com/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/stanton-chase"
+sources:
+  - url: "https://www.stantonchase.com/expertise/industry/life-sciences-and-healthcare"
+    titre: "Life Sciences and Healthcare"
+    consulte_le: 2026-10-18
+  - url: "https://www.stantonchase.com/office/executive-search-firm-in-paris-france"
+    titre: "Bureau de Paris"
+    consulte_le: 2026-10-18
+  - url: "https://www.stantonchase.com/office/executive-search-firm-in-lyon-france"
+    titre: "Bureau de Lyon"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Life Sciences and Healthcare lue : « life sciences, bio/pharmaceutical, biotechnology, medical technology, and healthcare services organizations » ; « executive search and leadership consulting ». Paris : 37 rue de Lyon, 75012 ; Lyon : 9 bis route de Champagne, 69130 Écully. Aucune page d'offres trouvée sur le site (lien Careers = postes chez Stanton Chase), d'où offres_url null. Logo : version bleue (logo-blue.svg) utilisée sur le site. Aucune mention des docteurs."

@@ -1,0 +1,19 @@
+# Parcours type — ILLUSTRATION ÉDITORIALE, pas une règle : chaque projet est différent.
+# Voir l’en-tête de sante-biotech.yaml pour les règles vérifiées au build.
+id: doctorant-entrepreneur
+titre: Le doctorant qui crée
+pictogramme: doctorant
+ordre: 4
+etapes:
+  - stade: recherche
+    dispositif: mesr-contrat-doctoral
+    pourquoi: Trois ans de contrat pour préparer la thèse.
+  - stade: incubation
+    dispositif: mesr-statut-national-etudiant-entrepreneur
+    pourquoi: Le statut ouvre l’accompagnement d’un Pépite.
+  - stade: incubation
+    dispositif: bpifrance-i-phd
+    pourquoi: Un an d’accompagnement pour préparer la start-up deeptech.
+  - stade: creation-amorcage
+    dispositif: bpifrance-bourse-french-tech
+    pourquoi: Une subvention pour la R&D de la jeune entreprise.

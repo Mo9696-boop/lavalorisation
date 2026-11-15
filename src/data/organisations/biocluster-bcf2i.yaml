@@ -1,0 +1,74 @@
+# Biocluster France 2030 — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - nom actuel « Infectious Diseases Cluster » (registre et site officiel) ; BCF2I, nom de 2023, en note
+#  - SIREN, SIRET, adresse, date et nature lus dans le registre (absents du document) ; chef de file retire : l'association existe
+#  - fondateurs : liste de l'ANRS MIE, divergence Boehringer / CEVA signalee en note
+id: biocluster-bcf2i
+nom: "Infectious Diseases Cluster"
+nom_complet: "Infectious Diseases Cluster"
+sigle: "IDCluster"
+type: biocluster
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "932618473"
+siret: "93261847300023"
+date_creation: "2024-07-26"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: "Immeuble Grafit, 321 avenue Jean Jaurès, 69007 Lyon"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée"
+ville:
+  - "Lyon"
+site_web: "https://www.id-cluster.org/fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Maladies infectieuses émergentes ; résistance aux antimicrobiens ; approche One Health"
+mission: "Accompagner le développement et la mise sur le marché de solutions contre les maladies infectieuses émergentes et l’antibiorésistance, en développant un incubateur et un accélérateur."
+ecosysteme: "Coordonné en 2023 par Lyonbiopôle Auvergne-Rhône-Alpes, en association avec bioMérieux, Sanofi, l’Université Claude-Bernard Lyon 1, les Hospices civils de Lyon, l’Institut Pasteur, l’Inserm, l’ANRS Maladies infectieuses émergentes, l’AP-HP et l’Université Paris Cité ; l’ANRS MIE se présente, avec l’Inserm, comme membre fondateur. Doit être localisé dans le biodistrict Lyon-Gerland selon le dossier de presse de 2023. Soutenu par la Région Auvergne-Rhône-Alpes et les métropoles de Lyon et de Grenoble."
+voies_valorisation:
+  - "Incubation et accélération de start-up"
+  - "Partenariats industriels"
+  - "Développement de produits"
+stades: []
+domaines:
+  - "infectiologie"
+effectif: null
+label: "Biocluster France 2030 — lauréat de l’AMI « Biocluster », annoncé le 16 mai 2023"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/932618473"
+    titre: "Annuaire des entreprises, fiche SIREN 932618473"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://anrs.fr/actualites/actualites/lanrs-maladies-infectieuses-emergentes-membre-fondateur-de-bcf2i-le-nouveau-biocluster-francais-dinnovation-en-infectiologie-cree-le-16-mai-2023/"
+    titre: "ANRS MIE, « L’ANRS | Maladies infectieuses émergentes, membre fondateur de BCF2i, le nouveau biocluster français d’innovation en infectiologie, créé le 16 mai 2023 »"
+    consulte_le: 2026-10-03
+  - url: "https://teamhcl.chu-lyon.fr/un-biocluster-pour-linnovation-en-maladie-infectieuses-lyon"
+    titre: "Hospices Civils de Lyon, « Un biocluster pour l’innovation en maladies infectieuses à Lyon »"
+    consulte_le: 2026-10-03
+  - url: "https://www.pasteur.fr/fr/en-ce-moment/nos-actualites/actualites/creation-dun-pole-europeen-pour-les-maladies-infectieuses-emergentes"
+    titre: "Institut Pasteur, « Création d’un pôle européen pour les maladies infectieuses émergentes »"
+    consulte_le: 2026-10-03
+  - url: "https://www.id-cluster.org/fr/"
+    titre: "Site de l’Infectious Diseases Cluster"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 1
+notes: "Appelé « BCF2I – BioCluster Français d’Innovation en Infectiologie » par le dossier de presse de l’ANR (2023) et l’ANRS MIE. Industriels associés cités en 2023 : bioMérieux, Sanofi, Boehringer Ingelheim (ANRS MIE), CEVA Santé animale (Hospices civils de Lyon)."
+note_publique: "Nom complet : « BCF2I – BioCluster Français d’Innovation en Infectiologie ». Industriels associés cités en 2023 : bioMérieux, Sanofi, Boehringer Ingelheim et CEVA Santé animale."

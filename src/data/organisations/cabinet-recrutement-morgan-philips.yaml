@@ -1,0 +1,45 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-morgan-philips
+nom: "Morgan Philips"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - ingenierie-industrie
+  - numerique-donnees
+  - energie-environnement
+mission: "Groupe international de conseil en recrutement et en gestion des talents. En France, son pôle Life Sciences recrute pour laboratoires pharmaceutiques, biotechs et dispositifs médicaux (de la recherche clinique à la direction générale), son pôle Industrie et ingénierie couvre production, qualité et R&D, et un pôle IT recrute en technologie."
+ville:
+  - Neuilly-sur-Seine
+  - Lyon
+  - Bordeaux
+region: null
+site_web: "https://fr.morganphilips.com/fr"
+offres_url: "https://jobs2.morganphilips.com/fr-fr/?js=pharmaceutique-et-sante-263"
+linkedin: "https://www.linkedin.com/company/morgan-philips-group/"
+sources:
+  - url: "https://fr.morganphilips.com/fr"
+    titre: "Accueil Morgan Philips France"
+    consulte_le: 2026-10-18
+  - url: "https://fr.morganphilips.com/fr/life-sciences"
+    titre: "Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://fr.morganphilips.com/fr/industrie-et-ingenierie"
+    titre: "Industrie et ingénierie"
+    consulte_le: 2026-10-18
+  - url: "https://fr.morganphilips.com/fr/nos-bureaux"
+    titre: "Nos bureaux"
+    consulte_le: 2026-10-18
+  - url: "https://jobs2.morganphilips.com/fr-fr"
+    titre: "Offres d'emploi France"
+    consulte_le: 2026-10-18
+  - url: "https://jobs2.morganphilips.com/fr-fr/?js=pharmaceutique-et-sante-263"
+    titre: "Offres Pharmaceutique et Santé"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Pôles lus sur l'accueil : Life Sciences, Industrie et ingénierie, IT, Digital. Le pôle Industrie et ingénierie cite l'énergie et les technologies environnementales, d'où energie-environnement. Recherche d'offres officielle (85 offres France le 2026-10-18) filtrée sur le secteur Pharmaceutique et Santé : 4 offres en Île-de-France (dont Medical Advisor, Pharmacien responsable). Autres filtres : Industrie https://jobs2.morganphilips.com/fr-fr/?js=industrie-257 (8 offres), IT https://jobs2.morganphilips.com/fr-fr/?js=it-9434 (6 offres). Fait aussi de l'intérim et du freelance. 3 villes lues sur la page Bureaux ; siège non indiqué. Aucune mention des docteurs."

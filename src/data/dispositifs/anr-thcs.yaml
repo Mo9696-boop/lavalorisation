@@ -1,0 +1,96 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-22 : page officielle lue ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: anr-thcs
+nom: THCS
+nom_complet: >-
+  THCS — Appel transnational conjoint 2027 : transformer les professionnels de santé et du soin pour des systèmes durables
+  et résilients
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+- pme
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Trois à neuf partenaires éligibles d'au moins trois pays participants ; en France, l'ANR finance les équipes de recherche
+  académiques et les entreprises.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel pré-annoncé par l'ANR, en deux étapes (pré-proposition puis proposition complète), sur les effectifs de la santé
+    et du soin.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-11-16'
+  precision: jour
+  libelle: Appel 2027
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+- type: cloture
+  date: '2027-01-21'
+  precision: jour
+  libelle: Étape 1 (pré-proposition)
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+- type: cloture
+  date: '2027-06-24'
+  precision: jour
+  libelle: 'Étape 2 : proposition complète (projets retenus)'
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+- type: resultats
+  date: '2027-11-01'
+  precision: mois
+  libelle: Appel 2027
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+taux_reussite: null
+delai_decision: null
+site_web: https://www.thcspartnership.eu
+page_officielle: >-
+  https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+statut: actif
+sources:
+- url: >-
+    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+  document: null
+  titre: Pré-annonce THCS, appel transnational conjoint 2027 — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- Union européenne (Horizon Europe)
+resume: Projets européens de recherche sur les professionnels de santé et du soin.
+region: null
+conditions:
+- Au moins 3 partenaires éligibles d'au moins 3 pays participant à l'appel, 9 partenaires au plus
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-proposition
+    delai: null
+  - etape: dossier
+    libelle: Proposition complète
+    delai: null
+  - etape: resultats
+    libelle: Annonce des résultats
+    delai: null
+  audition: null
+  source: >-
+    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+  consulte_le: '2026-10-22'

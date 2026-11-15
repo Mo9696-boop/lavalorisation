@@ -1,0 +1,55 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales.
+id: cabinet-conseil-bain-et-company
+nom: "Bain & Company"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.bain.com/"
+page_utile: "https://www.bain.com/offices/paris/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "stratégie"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Stratégie / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 22"
+    consulte_le: 2026-09-14
+  - url: https://www.bain.com/
+    titre: "Site officiel — Bain & Company"
+    consulte_le: 2026-10-03
+  - url: https://www.bain.com/offices/paris/
+    titre: "Site officiel — Bain & Company, page consultée"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."
+note_publique: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."

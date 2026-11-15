@@ -1,0 +1,62 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-le-liberte-living-lab"
+nom: "Liberté Living-lab"
+nom_complet: null
+sigle: null
+type: "autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "831842877"
+siret: "83184287700027"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "16 RUE DU CAIRE 75002 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.liberte.paris/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Communs numériques"
+mission: "Fédère chercheurs, citoyens, entreprises et acteurs publics pour co-construire des communs numériques répondant aux défis de société."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.liberte.paris/"
+    titre: "Site officiel — Liberté Living-lab"
+    consulte_le: 2026-10-03
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=liberte%20living%20lab"
+    titre: "Registre : Association Liberté Living Lab"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/831842877"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ASSOCIATION LIBERTE LIVING LAB"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Adresse sur le site : 16 rue du Caire, 75002 Paris = siège registre de l'Association Liberté Living Lab (SIREN 831842877) → rattachement. Plus d'incubateur visible sur le site actuel : pertinence de la fiche à revoir. Logo = image horizontale de l'application Softr (gif). Libellé au registre : « ASSOCIATION LIBERTE LIVING LAB ». Type changé de `incubateur-autre` en `autre` le 2026-09-29 (Living lab associatif centré sur les communs numériques ; le site actuel ne mentionne plus d'offre d'incubation (l'incubateur Tekhné n'apparaît que dans des sources presse anciennes). https://www.liberte.paris/)."
+note_publique: "Living lab associatif centré sur les communs numériques ; son site actuel ne mentionne plus d’offre d’incubation."

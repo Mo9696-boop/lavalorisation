@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-turbine"
+nom: "La Turbine.coop"
+nom_complet: null
+sigle: null
+type: "autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "404194433"
+siret: "40419443300078"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "38"
+adresse: "5 ESPLANADE ANDRY-FARCY 38000 GRENOBLE"
+chef_de_file: null
+rattachement: null
+nature: "Société anonyme coopérative (catégorie juridique 5460 au répertoire SIRENE)"
+ville:
+  - "Grenoble"
+site_web: "https://turbine.coop/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation numérique et sociale"
+mission: "Coopérative qui co-conçoit des services numériques d'intérêt général, accompagne la valorisation de données et anime un tiers-lieu d'innovation ouverte."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://turbine.coop/"
+    titre: "Site officiel — La Turbine.coop"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/404194433"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LA PENICHE (LA TURBINE.COOP)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIREN rattaché par le sigle « LA TURBINE.COOP » porté au registre (société coopérative LA PENICHE, Grenoble, active) ; le site n'a pas de mentions légales lisibles. Le site ne décrit aucun programme d'incubation : pertinence de la fiche dans l'annuaire des incubateurs à revoir. Libellé au registre : « LA PENICHE (LA TURBINE.COOP) ». Type changé de `incubateur-autre` en `autre` le 2026-10-01 (le site présente une coopérative de services numériques et un tiers-lieu, sans offre d'incubation)."
+note_publique: "Coopérative de services numériques et tiers-lieu, inscrite au registre sous le nom La Péniche ; son site ne décrit pas de programme d’incubation."

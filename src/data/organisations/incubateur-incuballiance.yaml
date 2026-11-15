@@ -1,0 +1,64 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-incuballiance"
+nom: "IncubAlliance"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "432077444"
+siret: "43207744400037"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "91"
+adresse: "C/O STOP WORKS SACLAY 42 COURS PIERRE VASSEUR 91120 PALAISEAU"
+chef_de_file: null
+rattachement: "Université Paris-Saclay (présidence de l'association, selon le site)"
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Palaiseau"
+site_web: "https://www.incuballiance.fr/"
+page_utile: "https://www.incuballiance.fr/mentions-legales"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation deeptech issue de la recherche publique"
+mission: "Accompagne la création de start-up deeptech issues de la recherche, en mettant en relation laboratoires, start-up et industriels."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "4. Deeptech / technologie de rupture"
+  - "1. Incubateurs de la recherche publique / Allègre"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.incuballiance.fr/"
+    titre: "Site officiel — IncubAlliance"
+    consulte_le: 2026-10-03
+  - url: "https://www.incuballiance.fr/mentions-legales"
+    titre: "IncubAlliance — Mentions légales (SIRET 432 077 444 00037)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/432077444"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INCUBALLIANCE"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique figurant sur la liste du ministère (MESR, 2017) ; le site se présente comme « Incubateur de la Recherche Publique » (marque « IncubAlliance Paris-Saclay »). Le SIRET des mentions légales correspond au registre. Date de création laissée vide : le registre porte le 2000-03-01 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur."
+note_publique: "Incubateur de la recherche publique figurant sur la liste du ministère (2017), sous la marque « IncubAlliance Paris-Saclay »."

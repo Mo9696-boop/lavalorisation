@@ -1,0 +1,74 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, selection).
+id: anr-srsei
+nom: ANR SRSEI
+nom_complet: Soutien aux réseaux scientifiques européens ou internationaux (SRSEI 2026)
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+operateur_nom: Agence nationale de la recherche
+financeurs_noms:
+- Agence nationale de la recherche
+resume: 17 000 € pour préparer la seconde étape d'une candidature européenne ou internationale coordonnée en France.
+region: null
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 17000
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Coordinateur dans un laboratoire français, invité à la seconde étape d'un appel collaboratif européen (Horizon Europe) ou
+  international.
+calendrier:
+  type: continu
+  note: Dépôt en continu du 17 mars au 31 décembre 2026.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-03-17'
+  precision: jour
+  libelle: null
+  source: https://anr.fr/fr/detail/call/soutien-aux-reseaux-scientifiques-europeens-ou-internationaux-srsei-2026/
+- type: cloture
+  date: '2026-12-31'
+  precision: jour
+  libelle: null
+  source: https://anr.fr/fr/detail/call/soutien-aux-reseaux-scientifiques-europeens-ou-internationaux-srsei-2026/
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/detail/call/soutien-aux-reseaux-scientifiques-europeens-ou-internationaux-srsei-2026/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/soutien-aux-reseaux-scientifiques-europeens-ou-internationaux-srsei-2026/
+  document: null
+  titre: Soutien aux Réseaux Scientifiques Européens ou Internationaux - SRSEI 2026 — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+depenses:
+- mobilite
+- fonctionnement
+- prestations
+conditions:
+- Laboratoire français coordinateur d'un projet européen ou international
+- Projet invité à la seconde étape d'un appel en plusieurs étapes
+- Projet visant à renforcer un réseau scientifique européen ou international
+selection:
+  etapes:
+  - etape: dossier
+    libelle: >-
+      dossier de soumission simplifié, sélection fondée sur l'évaluation déjà faite par le financeur européen ou international
+    delai: null
+  audition: null
+  source: https://anr.fr/fr/detail/call/soutien-aux-reseaux-scientifiques-europeens-ou-internationaux-srsei-2026/
+  consulte_le: '2026-10-22'

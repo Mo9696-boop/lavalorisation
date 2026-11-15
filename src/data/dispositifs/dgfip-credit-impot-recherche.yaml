@@ -1,0 +1,51 @@
+# Fusion des lots lot-1, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+id: dgfip-credit-impot-recherche
+nom: CIR
+nom_complet: Crédit d'impôt recherche
+categorie: credit-impot
+niveau: national
+operateur: financeur-dgfip
+financeurs: []
+stades:
+  - recherche
+  - creation-amorcage
+beneficiaires:
+  - startup
+  - pme
+  - eti
+  - grande-entreprise
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: 30
+duree_mois: null
+eligibilite: >-
+  Entreprises industrielles, commerciales ou agricoles au régime réel d'imposition ; les subventions publiques reçues
+  sont déduites de la base.
+calendrier:
+  type: continu
+  note: Crédit d'impôt déclaré chaque année par l'entreprise sur ses dépenses de recherche éligibles.
+site_web: https://www.impots.gouv.fr
+page_officielle: https://www.impots.gouv.fr/professionnel/questions/puis-je-pretendre-au-credit-impot-recherche
+statut: actif
+sources:
+  - url: https://www.impots.gouv.fr/professionnel/questions/puis-je-pretendre-au-credit-impot-recherche
+    document: null
+    titre: Puis-je prétendre au crédit impôt recherche ? — impots.gouv.fr
+    consulte_le: '2026-11-12'
+  - url: https://bofip.impots.gouv.fr/bofip/6483-PGP.html/identifiant%3DBOI-BIC-RICI-10-10-30-10-20250813
+    document: null
+    titre: BIC - Crédit d'impôt recherche - Taux applicables — BOFiP
+    consulte_le: '2026-10-08'
+  - url: https://entreprendre.service-public.gouv.fr/vosdroits/F23533
+    titre: Crédit d'impôt recherche (CIR) — Entreprendre.service-public.gouv.fr
+    consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Direction générale des Finances publiques (DGFiP)
+financeurs_noms:
+  - État
+resume: Crédit d'impôt de 30 % des dépenses de recherche des entreprises, jusqu'à 100 M€ de dépenses.
+region: null

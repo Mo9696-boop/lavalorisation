@@ -1,0 +1,96 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: region-grand-est-france-2030-modernisation
+nom: France 2030 régionalisé — modernisation (Grand Est)
+nom_complet: France 2030 régionalisé — Projets de modernisation et d'adoption de technologies avancées (Grand Est)
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- financeur-region-grand-est
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines:
+- industrie
+montant_min: null
+montant_max: null
+taux_financement: 30
+duree_mois: null
+eligibilite: >-
+  TPE, PME et ETI industrielles (production manufacturière) du Grand Est ; dépenses d'au moins 100 000 € (PME) ou 300 000
+  € (ETI) en équipements et logiciels.
+calendrier:
+  type: vagues
+  note: >-
+    Dépôt possible à tout moment sur la plateforme Bpifrance, avec des dates de relève périodiques, jusqu'à la clôture de
+    l'appel ou l'épuisement des fonds.
+echeances:
+- type: cloture
+  date: '2026-10-15'
+  precision: jour
+  libelle: Date de relève
+  source: https://innovationavenir.grandest.fr/projets-de-modernisation/
+- type: cloture
+  date: '2027-01-15'
+  precision: jour
+  libelle: Date de relève
+  source: https://innovationavenir.grandest.fr/projets-de-modernisation/
+- type: cloture
+  date: '2027-05-14'
+  precision: jour
+  libelle: Date de relève
+  source: https://innovationavenir.grandest.fr/projets-de-modernisation/
+- type: cloture
+  date: '2027-12-31'
+  precision: jour
+  libelle: Clôture de l'appel (ou dès épuisement des fonds)
+  source: https://innovationavenir.grandest.fr/projets-de-modernisation/
+site_web: https://innovationavenir.grandest.fr
+page_officielle: https://innovationavenir.grandest.fr/projets-de-modernisation/
+statut: actif
+sources:
+- url: >-
+    https://presse.economie.gouv.fr/france-2030-regionalise-letat-et-les-regions-lancent-un-nouvel-axe-pour-accelerer-la-modernisation-de-lindustrie/
+  titre: >-
+    France 2030 régionalisé : l'État et les régions lancent un nouvel axe pour accélérer la modernisation de l'industrie (communiqué
+    du 6 juillet 2026)
+  consulte_le: '2026-10-08'
+- url: https://innovationavenir.grandest.fr/projets-de-modernisation/
+  document: null
+  titre: Projets de modernisation et d'adoption des technologies avancées — France 2030 — Grand Est
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Grand Est
+resume: Aide État-Région aux investissements de modernisation et de technologies avancées des industriels.
+region: Grand Est
+depenses:
+- equipement
+conditions:
+- Entreprise industrielle implantée dans le Grand Est
+- Activité de production manufacturière
+- Aucune dépense avant la date de dépôt
+- Pas d'entreprise en difficulté
+- Contrat d'aide à signer dans les 6 mois après la sélection
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt sur la plateforme Bpifrance et instruction
+    delai: null
+  - etape: comite
+    libelle: Comité de sélection État, Région, Bpifrance
+    delai: null
+  - etape: contractualisation
+    libelle: Signature du contrat d'aide sous 6 mois
+    delai: null
+  audition: null
+  source: https://innovationavenir.grandest.fr/projets-de-modernisation/
+  consulte_le: '2026-10-22'

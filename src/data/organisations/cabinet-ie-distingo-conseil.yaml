@@ -1,0 +1,58 @@
+# Lot C du 2026-10-23 — cabinet de recherche et de veille brevets, distinct des conseils en propriété industrielle.
+# Vérifié le 2026-10-23 : site officiel ouvert (prestations, mentions légales), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-distingo-conseil
+nom: "Distingo Conseil"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "534570890"
+siret: "53457089000028"
+date_creation: "2011-07-01"
+remplace_par: null
+region: "Pays de la Loire"
+departement: "44"
+adresse: "9 RUE DE LA PYRAMIDE 44230 SAINT-SEBASTIEN-SUR-LOIRE"
+chef_de_file: null
+rattachement: null
+nature: "SARL, société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Saint-Sébastien-sur-Loire"
+site_web: "https://distingo-conseil.fr/"
+page_utile: "https://distingo-conseil.fr/nos-prestations/recherches-et-veilles-brevets"
+email: null
+telephone: "02 40 38 88 43"
+linkedin: null
+perimetre:
+  - "États de l'art"
+  - "Études d'antériorités brevets"
+  - "Recherches et veilles brevets"
+  - "Formation"
+mission: "Réalise états de l'art, études d'antériorités et veilles brevets pour entreprises, laboratoires de recherche et start-up, et forme à la recherche d'information brevet."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://distingo-conseil.fr/nos-prestations/recherches-et-veilles-brevets
+    titre: "Site officiel — Distingo Conseil, recherches et veilles brevets"
+    consulte_le: 2026-10-23
+  - url: https://distingo-conseil.fr/mentions-legales
+    titre: "Mentions légales du site — Distingo Conseil"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/534570890
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: complet
+tier: 3
+notes: "Identification : SARL Distingo Conseil, RCS Nantes, SIREN 534 570 890, siège 9 rue de la Pyramide à Saint-Sébastien-sur-Loire (mentions légales), concordant avec le registre. Le site se dit expert de la veille et des recherches brevets, reconnu par l'INPI et par des conseils en brevets pour qui il réalise des missions ; il ne se présente pas comme conseil en propriété industrielle. Autres prestations listées : financement de projets R&D."

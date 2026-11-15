@@ -1,0 +1,56 @@
+# Institut pour la Transition Énergétique — liste FIT (7 ITE).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: ite-nobatek-inef4
+nom: "NOBATEK/INEF4"
+nom_complet: "NOBATEK"
+sigle: null
+type: ite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "451931208"
+siret: "45193120800040"
+date_creation: "2004-01-23"
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: "67 rue de Mirambeau, 64600 Anglet"
+chef_de_file: null
+rattachement: null
+nature: "Société coopérative d’intérêt collectif (SCIC) selon son site ; catégorie juridique 5560 au répertoire SIRENE"
+ville:
+  - "Anglet"
+site_web: "https://www.nobatek.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/451931208"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines: []
+effectif: null
+label: "Institut pour la transition énergétique (ITE, anciennement IEED), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.nobatek.com/
+    titre: "Site officiel — NOBATEK/INEF4"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/451931208
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03) : l’entité « NOBATEK » y est inscrite au nom et à l’adresse que donne le site (67 rue de Mirambeau, Anglet). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent d’autres noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, distinctes des ITE actuels. Le statut d’ITE repose sur la liste FIT (« NOBATEK/INEF4 »)."
+note_publique: "L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées). Le statut d’ITE repose sur la liste FIT (« NOBATEK/INEF4 »)."

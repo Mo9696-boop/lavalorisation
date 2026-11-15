@@ -1,0 +1,112 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/conseil-propriete-industrielle).
+# Ajouté le 2026-10-02 comme ÉVOLUTION de carrière de la famille « Protection et
+# contractualisation » : la fiche C.U.R.I.E. Ingénieur·e brevet / PI (p. 7) cite
+# « Conseil en PI » parmi ses passerelles. Profession réglementée, pas un poste de la
+# recherche publique.
+# Recherche du 2026-10-02 ; toutes les pages ci-dessous ouvertes ce jour-là.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources, abrégées dans les commentaires :
+#   [INPI-CPI]   INPI, « Conseil en propriété industrielle » (page mise à jour le 28/04/2020) :
+#                https://www.inpi.fr/annuaire-activites-et-professions/conseil-en-propriete-industrielle
+#   [INPI-QUALIF] INPI, « Reconnaissance officielle de qualification en PI » (mise à jour le 22/01/2025) :
+#                https://www.inpi.fr/nos-solutions/se-former/reconnaissance-officielle-de-qualification-en-pi
+#   [CNCPI]      Compagnie nationale des conseils en propriété industrielle, « Présentation générale des CPI » :
+#                https://www.cncpi.fr/les_cpi/presentation_generale/
+#   [CPI-R422]   Légifrance, code de la propriété intellectuelle, art. R422-1 à R422-66
+#                (conditions d’exercice ; R422-2 : inscription préalable sur la liste de l’art. R421-1) :
+#                https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069414/LEGISCTA000006161727/
+#   [CURIE]      Réseau C.U.R.I.E., référentiel des métiers (PDF), p. 7 (passerelle « Conseil en PI »).
+#
+# Phrase de mission du site (src/lib/metiers.ts) : reformulation courte de la
+# définition de l’INPI (« conseiller, assister ou représenter ses clients en vue de
+# l’obtention, du maintien, de l’exploitation ou de la défense des droits de
+# propriété industrielle »).
+
+id: "conseil-propriete-industrielle"
+metier: "Conseil en propriété industrielle"
+appellations:
+  - "CPI"              # source: [CNCPI] ; [INPI-QUALIF]
+  - "Conseil en PI"    # source: [CURIE] p. 7 (passerelle de la fiche Ingénieur·e brevet / PI)
+fiches_officielles:
+  - organisme: "INPI"
+    code: null
+    intitule: "Conseil en propriété industrielle"
+    url: "https://www.inpi.fr/annuaire-activites-et-professions/conseil-en-propriete-industrielle"
+  - organisme: "INPI"
+    code: null
+    intitule: "Reconnaissance officielle de qualification en PI (examen et VAE)"
+    url: "https://www.inpi.fr/nos-solutions/se-former/reconnaissance-officielle-de-qualification-en-pi"
+  - organisme: "CNCPI"
+    code: null
+    intitule: "Présentation générale des CPI"
+    url: "https://www.cncpi.fr/les_cpi/presentation_generale/"
+  - organisme: "Légifrance – Code de la propriété intellectuelle"
+    code: "R422-1 à R422-66"
+    intitule: "Conditions d’exercice de la profession de conseil en propriété industrielle"
+    url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069414/LEGISCTA000006161727/"
+missions:
+  - "Conseiller, assister ou représenter ses clients pour obtenir, maintenir, exploiter ou défendre des droits de propriété industrielle."  # source: [INPI-CPI]
+  - "Donner des consultations juridiques et rédiger des actes sous seing privé en matière de propriété industrielle."                        # source: [INPI-CPI]
+  - "Représenter ses clients devant l’INPI."                                                                                                # source: [INPI-CPI]
+  - "Définir et mettre en œuvre une stratégie de protection et de valorisation du patrimoine immatériel."                                    # source: [CNCPI]
+  - "Conseiller et assister dans les litiges, en France ou à l’étranger : contrefaçon, validité des titres, revendication de propriété."     # source: [CNCPI]
+  - "Valoriser et auditer des portefeuilles de propriété industrielle."                                                                     # source: [CNCPI]
+# Aucune des sources consultées ne publie de liste de compétences pour ce métier :
+# liste laissée vide plutôt que déduite des missions.
+competences: []
+formations_acces:
+  - source: "INPI"
+    niveau: "Diplôme national de deuxième cycle juridique, scientifique ou technique, et diplôme sanctionnant une formation en propriété industrielle : diplôme du CEIPI (Université de Strasbourg) ou titre reconnu équivalent."   # source: [INPI-QUALIF] ; [INPI-CPI] ; [CNCPI]
+  - source: "INPI"
+    niveau: "Trois ans au moins de pratique professionnelle en France, sous la responsabilité d’une personne qualifiée inscrite avec la même mention, puis examen de qualification de l’INPI, mention « brevets d’invention » ou « marques, dessins et modèles »."   # source: [INPI-QUALIF]
+  - source: "INPI"
+    niveau: "Autre voie : validation des acquis de l’expérience, à partir de huit ans de pratique professionnelle."   # source: [INPI-QUALIF] ; [INPI-CPI]
+  - source: "INPI et code de la propriété intellectuelle"
+    niveau: "Inscription sur la liste des personnes qualifiées en propriété industrielle, puis sur la liste des conseils en propriété industrielle, toutes deux tenues par le directeur de l’INPI."   # source: [INPI-CPI] ; [CPI-R422] art. R422-2
+formations_exemples:
+  - nom: "Diplôme d’études internationales de la propriété industrielle – option « brevets d’invention » (cycle accéléré)"
+    etablissement: "Université de Strasbourg – CEIPI"
+    niveau: "DU"
+    rncp: null   # un diplôme d’université n’a pas de code RNCP
+    url: "https://formations.unistra.fr/fr/formations/diplome-d-universite-du-diu-DU/du-ceipi-FH181/diplome-d-etudes-internationales-de-la-propriete-industrielle-option-brevets-d-invention-cycle-accelere-PR1151.html"
+employeurs_types:
+  - "Cabinet indépendant de conseil en propriété industrielle"   # source: [CNCPI]
+  - "Exercice à titre libéral ou comme salarié"                    # source: [INPI-QUALIF]
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.inpi.fr/annuaire-activites-et-professions/conseil-en-propriete-industrielle"
+    titre: "INPI – Conseil en propriété industrielle"
+    consulte_le: 2026-10-02
+  - url: "https://www.inpi.fr/nos-solutions/se-former/reconnaissance-officielle-de-qualification-en-pi"
+    titre: "INPI – Reconnaissance officielle de qualification en PI"
+    consulte_le: 2026-10-02
+  - url: "https://www.cncpi.fr/les_cpi/presentation_generale/"
+    titre: "CNCPI – Présentation générale des CPI"
+    consulte_le: 2026-10-02
+  - url: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069414/LEGISCTA000006161727/"
+    titre: "Légifrance – Code de la propriété intellectuelle, art. R422-1 à R422-66"
+    consulte_le: 2026-10-02
+  - url: "https://formations.unistra.fr/fr/formations/diplome-d-universite-du-diu-DU/du-ceipi-FH181/diplome-d-etudes-internationales-de-la-propriete-industrielle-option-brevets-d-invention-cycle-accelere-PR1151.html"
+    titre: "Université de Strasbourg (CEIPI) – DU brevets d’invention, cycle accéléré (2026-2027)"
+    consulte_le: 2026-10-02
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique (passerelle, p. 7)"
+    consulte_le: 2026-10-02
+notes: >-
+  Profession réglementée (code de la propriété intellectuelle), représentée par la
+  CNCPI. Aucune fiche REFERENS, ROME ou ONISEP propre (l’adresse ONISEP
+  « conseil-en-propriete-industrielle » renvoie une erreur 404) ; la fiche APEC
+  Ingénieur brevets mentionne la profession (voir ingenieur-brevet-pi.yaml). Le CEIPI
+  délivre deux diplômes, « brevets d’invention » et « marques, dessins et modèles »
+  (INPI) ; seul le premier a une page de formation vérifiée ici. Rémunération : aucune
+  enquête publiée pour les CPI n’a été trouvée ; le chiffre APEC 2025 de la famille
+  « métiers des brevets et affaires réglementaires » vise les cadres salariés de cette
+  famille, pas la profession, et n’est pas repris. Pas de fiche C.U.R.I.E., donc pas de
+  passerelles publiées.
+passerelles: []

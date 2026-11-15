@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-bge"
+nom: "BGE"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "329803852"
+siret: "32980385200071"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "75"
+adresse: "37 RUE SAINT-SEBASTIEN 75011 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville: []
+site_web: "https://www.bge.asso.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Réseau associatif d'appui aux entrepreneurs, qui accompagne la création d'entreprise de l'idée au démarrage puis au développement."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.bge.asso.fr/"
+    titre: "Site officiel — BGE Appui aux entrepreneurs"
+    consulte_le: 2026-10-03
+  - url: "https://www.bge.asso.fr/mentions-legales/"
+    titre: "BGE — Mentions légales (SIREN 329 803 852, siège 37-39 rue Saint-Sébastien 75011 Paris)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/329803852"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — BGE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIREN donné par les mentions légales, conforme au registre (association, active). Réseau national : région laissée « National ». Libellé au registre : « BGE »."

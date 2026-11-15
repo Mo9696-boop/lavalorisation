@@ -1,0 +1,61 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-valmy-conseil
+nom: "Valmy Conseil"
+nom_complet: "Valmy Conseil"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "504289984"
+siret: "50428998400057"
+date_creation: "2008-06-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "30 rue de Liège, 75008 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.valmyconseil.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/504289984"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Financement de l’innovation"
+  - "Conseil en innovation"
+  - "Stratégie et valorisation de l’innovation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / financement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 92"
+    consulte_le: 2026-09-14
+  - url: https://www.valmyconseil.fr/
+    titre: "Site officiel — Valmy Conseil"
+    consulte_le: 2026-10-03
+  - url: https://www.valmyconseil.fr/mentions-legales.htm
+    titre: "Site officiel — Valmy Conseil, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/504289984
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 504289984, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Le site présente ensemble les sociétés Valmy Conseil et Valmy Innovation."
+note_publique: "Le site présente ensemble les sociétés Valmy Conseil et Valmy Innovation."

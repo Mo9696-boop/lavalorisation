@@ -1,0 +1,64 @@
+# Réseau européen avec membres français (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « About », contact, NAAC). Pas de registre français : association de droit néerlandais.
+id: "organisme-astp"
+nom: "ASTP"
+nom_complet: "Vereniging ASTP-Proton"
+sigle: "ASTP"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Europe"
+departement: null
+adresse: "Stationsweg 28a, 2312 AV Leiden, Pays-Bas"
+chef_de_file: null
+rattachement: null
+nature: "Association (vereniging) de droit néerlandais, inscrite à la Chambre de commerce des Pays-Bas sous le numéro 27185978"
+ville:
+  - "Leyde (Pays-Bas)"
+site_web: "https://astp4kt.eu/"
+page_utile: "https://astp4kt.eu/events/courses"
+email: "hq@astp4kt.eu"
+telephone: null
+linkedin: "https://www.linkedin.com/company/astp"
+perimetre:
+  - "Public : professionnels du transfert de connaissances et de technologies en Europe"
+  - "Membres français au comité des associations nationales : Réseau C.U.R.I.E., Réseau SATT"
+mission: "Association européenne des professionnels du transfert de connaissances, qui leur apporte formation, outils et mise en réseau pour transformer la recherche en innovations."
+ecosysteme: "Son comité des associations nationales (National Associations Advisory Committee, NAAC) réunit des réseaux nationaux de transfert ; pour la France, le Réseau C.U.R.I.E. et le Réseau SATT y figurent."
+voies_valorisation:
+  - "Formations (cours d'un ou deux jours : licensing, spin-offs, fondamentaux du transfert)"
+  - "Accréditation RTTP (Registered Technology Transfer Professional)"
+  - "Conférence annuelle"
+  - "Webinaires, masterclasses et symposiums"
+  - "Bibliothèque de ressources"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://astp4kt.eu/"
+    titre: "Site officiel — ASTP"
+    consulte_le: "2026-10-02"
+  - url: "https://astp4kt.eu/about"
+    titre: "ASTP — About"
+    consulte_le: "2026-10-02"
+  - url: "https://astp4kt.eu/about/contact"
+    titre: "ASTP — Contact & Business Information"
+    consulte_le: "2026-10-02"
+  - url: "https://astp4kt.eu/about/naac"
+    titre: "ASTP — National Associations Advisory Committee (NAAC)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Retenue comme réseau européen ayant des membres français, attestés sur sa propre page NAAC (Réseau C.U.R.I.E., Réseau SATT). Pas de SIREN : structure étrangère, sans établissement français trouvé. Dénomination légale et numéro d'inscription repris de la page « Contact & Business Information ». Nombre total de membres non publié sur les pages ouvertes. Logo non repris : la version d'en-tête a un mot-symbole blanc, illisible sur fond clair."
+note_publique: "Réseau européen dont le Réseau C.U.R.I.E. et le Réseau SATT sont membres ; structure étrangère, sans SIREN."

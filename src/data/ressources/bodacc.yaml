@@ -1,0 +1,85 @@
+# Ressources — lot E du 2026-10-23.
+id: bodacc
+titre: "BODACC"
+type: outil
+organisme: "Direction de l’information légale et administrative (DILA)"
+url: "https://www.bodacc.fr/"
+langue: fr
+section: ressources
+resume: "Le bulletin officiel qui publie la vie des entreprises : immatriculations, ventes et cessions, modifications, radiations, procédures collectives, dépôts des comptes. On y repère ce qui arrive à un licencié ou à une start-up du portefeuille."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+  - "Juriste"
+acces: libre
+langues:
+  - fr
+question: "Que s’est-il passé récemment dans cette entreprise ?"
+etapes:
+  - geste: taper
+    titre: Chercher Aledia par son SIREN
+    cible: N° SIREN (9 chiffres)
+    saisie: '537455982'
+    resultat: « 77 résultats pour votre recherche », tous pour Aledia, RCS Grenoble.
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir l’annonce du 25/08/2026
+    cible: Voir l’annonce n° 1613 du BODACC B n° 20260161 du 25/08/2026
+    saisie: null
+    resultat: « Modifications et mutations diverses », avis initial, Greffe du Tribunal de Commerce de Grenoble.
+    adresse: null
+  - geste: lire
+    titre: Lire le commentaire de l’avis
+    cible: Commentaires
+    saisie: null
+    resultat: '« Modification du capital » : capital porté à 361738.20 EUR.'
+    adresse: null
+cas_usage:
+  - "Repérer la liquidation d’un licencié"
+  - "Suivre la cession d’une start-up issue du labo"
+  - "Recevoir une alerte sur une entreprise partenaire"
+forces:
+  - "Recherche par nom, SIREN, mots clés et catégorie d’annonce"
+  - "Service d’alerte pour suivre des entreprises"
+  - "API gratuite et données sous licence ouverte Etalab 2.0"
+limites:
+  - "Annonces brutes : il faut lire chaque avis"
+  - "Service d’alerte réservé aux comptes connectés"
+chiffres:
+  - valeur: 3500000
+    unite: null
+    libelle: "annonces publiées en 2024, au minimum"
+    source: "https://www.bodacc.fr/pages/a-propos/"
+    consulte_le: 2026-10-23
+liens:
+  - annuaire-entreprises
+  - bpifrance-le-lab
+organisation: null
+logo: null
+sources:
+  - url: "https://www.bodacc.fr/pages/a-propos/"
+    document: null
+    titre: "BODACC — À propos (éditeur, types d’annonces, chiffres 2024)"
+    consulte_le: 2026-10-23
+  - url: "https://www.bodacc.fr/pages/annonces-commerciales-recherche/"
+    document: null
+    titre: "BODACC — Rechercher des annonces commerciales (critères)"
+    consulte_le: 2026-10-23
+  - url: "https://www.bodacc.fr/pages/api-bodacc/"
+    document: null
+    titre: "BODACC — API (conditions d’utilisation)"
+    consulte_le: 2026-10-23
+  - url: "https://www.bodacc.fr/pages/annonces-commerciales/?q.registre=registre:537455982"
+    document: null
+    titre: 'BODACC — résultats « N° SIREN : 537 455 982 » (Aledia)'
+    consulte_le: 2026-10-23
+  - url: "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202601611613"
+    document: null
+    titre: BODACC — annonce n° 1613 du BODACC B n° 20260161 du 25/08/2026 (Aledia)
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

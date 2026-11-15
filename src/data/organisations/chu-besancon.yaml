@@ -1,0 +1,64 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-besancon
+nom: "CHU Besançon"
+nom_complet: "CHU de Besançon"
+sigle: "CHU"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "262501760"
+siret: "26250176000264"
+date_creation: null
+remplace_par: null
+region: "Bourgogne-Franche-Comté"
+departement: "25"
+adresse: "3 BOULEVARD ALEXANDRE FLEMING 25000 BESANCON"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Besançon"
+site_web: "https://www.chu-besancon.fr/"
+page_utile: "https://www.chu-besancon.fr/la-recherche.html"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction ou une
+# page dédiée à la recherche clinique (voir page_utile).
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chu-besancon/"
+    titre: "CHU Besançon — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-besancon.fr/"
+    titre: "Site officiel — CHU Besançon"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-besancon.fr/la-recherche.html"
+    titre: "La recherche — CHU Besançon Franche-Comté"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/262501760"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-besancon.fr/mentions-legales.html"
+    titre: "Mentions légales — CHU de Besançon"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Libellé au registre : « CHU BESANCON »."

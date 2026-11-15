@@ -1,0 +1,61 @@
+# Lot C du 2026-10-23 — cabinet de veille stratégique, technologique et brevets.
+# Vérifié le 2026-10-23 : site officiel ouvert (accueil, veille technologique, mentions légales), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-fla-consultants
+nom: "FLA Consultants"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "314621301"
+siret: "31462130100063"
+date_creation: "1978-01-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "13 RUE CAMILLE DESMOULINS 92130 ISSY-LES-MOULINEAUX"
+chef_de_file: null
+rattachement: null
+nature: "Entrepreneur individuel (catégorie juridique 1000 au répertoire SIRENE), activité exercée sous la marque FLA Consultants"
+ville:
+  - "Issy-les-Moulineaux"
+site_web: "https://www.fla-consultants.com/fr/"
+page_utile: "https://fla-consultants.com/veille-etudes/veille-technologique"
+email: "contact@fla-consultants.com"
+telephone: null
+linkedin: "https://www.linkedin.com/company/bases-netsources-fla/"
+perimetre:
+  - "Veille stratégique et concurrentielle"
+  - "Veille technologique et brevets"
+  - "Recherches d'antériorité"
+  - "Audit de dispositif de veille"
+mission: "Organise des veilles stratégiques, technologiques et brevets et des recherches d'antériorité, pour l'industrie comme pour les sciences de la vie et la santé."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.fla-consultants.com/fr/
+    titre: "Site officiel — FLA Consultants"
+    consulte_le: 2026-10-23
+  - url: https://fla-consultants.com/veille-etudes/veille-technologique
+    titre: "Site officiel — FLA Consultants, veille technologique"
+    consulte_le: 2026-10-23
+  - url: https://fla-consultants.com/mentions-legales
+    titre: "Mentions légales du site — FLA Consultants"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/314621301
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: complet
+tier: 3
+notes: "Les mentions légales indiquent une activité libérale exercée sous la marque FLA Consultants, SIREN 314 621 301, siège 13 rue Camille Desmoulins à Issy-les-Moulineaux, concordant avec le registre (entreprise individuelle, nom du titulaire non repris). Activité depuis 1977 selon le site ; le registre date l'unité du 1er janvier 1978. Livrables de veille technologique : veille sur publications académiques et brevets, état de l'art, cartographie des partenariats R&D. Secteurs cités : industrie, sciences de la vie et santé, services, consommation, secteur public."

@@ -1,0 +1,58 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, duree_mois, echeance).
+id: region-pays-de-la-loire-allocations-doctorales-cofinancees
+nom: Allocations doctorales cofinancées
+nom_complet: Allocations doctorales cofinancées
+categorie: bourse
+niveau: regional
+operateur: financeur-region-pays-de-la-loire
+financeurs:
+- financeur-region-pays-de-la-loire
+stades:
+- recherche
+beneficiaires:
+- etablissement
+- doctorant
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Établissements ESR et organismes de recherche ; thèse non commencée, école doctorale régionale, cofinancement acquis.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a été ouverte du 1er avril au 22 mai 2026.
+site_web: https://www.paysdelaloire.fr
+page_officielle: https://www.paysdelaloire.fr/les-aides/allocations-doctorales-cofinancees
+statut: clos
+sources:
+- url: https://www.paysdelaloire.fr/les-aides/allocations-doctorales-cofinancees
+  document: null
+  titre: Allocations doctorales cofinancées — Région Pays de la Loire
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Pays de la Loire
+financeurs_noms:
+- Région Pays de la Loire
+resume: Cofinance des allocations doctorales sur des enjeux sociétaux du territoire ligérien.
+region: Pays de la Loire
+echeances:
+- type: ouverture
+  date: '2026-04-01'
+  precision: jour
+  libelle: Appel 2026
+  source: https://www.paysdelaloire.fr/les-aides/allocations-doctorales-cofinancees
+- type: cloture
+  date: '2026-05-22'
+  precision: jour
+  libelle: Appel 2026 (minuit)
+  source: https://www.paysdelaloire.fr/les-aides/allocations-doctorales-cofinancees
+conditions:
+- Thèse non commencée, demande déposée avant l'inscription
+- Inscription dans une école doctorale régionale
+- Cofinancement acquis avant le dépôt, sans fonds FEDER
+- Thèses de médecine et de recherche clinique exclues
+- Thèse en 3 ans, soutenance avant la fin de la 4e année

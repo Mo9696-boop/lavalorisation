@@ -1,0 +1,36 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-okay-doc-phd-career
+nom: "Okay Doc PhD Career"
+nom_complet: "Okay Doc SAS"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: specialiste-docteurs
+cible_docteurs: true
+secteurs_recrutement:
+  - numerique-donnees
+  - chimie-materiaux
+  - sante-sciences-vie
+mission: "Service de recrutement d'Okay Doc, cabinet d'expertises scientifiques : il recherche et présélectionne pour les entreprises des profils scientifiques et techniques très diplômés, docteurs (Bac+8) et ingénieurs."
+ville:
+  - Vezin-le-Coquet
+region: "Bretagne"
+site_web: "https://okaydoc.fr/"
+offres_url: "https://okaydoc.fr/recrutement-docteurs-offres-demplois/"
+linkedin: "https://www.linkedin.com/company/okay-doc"
+sources:
+  - url: "https://okaydoc.fr/"
+    titre: "Okay Doc (accueil)"
+    consulte_le: 2026-10-18
+  - url: "https://okaydoc.fr/accueil/cabinet-de-recrutement-scientifique-phd"
+    titre: "Cabinet de recrutement scientifique PhD"
+    consulte_le: 2026-10-18
+  - url: "https://okaydoc.fr/recrutement-docteurs-offres-demplois/"
+    titre: "Nos offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://okaydoc.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page PhD Career : recrutement de profils Bac+8 et ingénieurs ; domaines listés : IA – data science, développement durable, e-santé, sciences humaines et sociales, blockchain, chimie – physique, biologie – biotechnologie (seuls les secteurs qui correspondent sans ambiguïté à la liste ont été retenus). Page d'offres consultée le 2026-10-18 : 6 annonces en France (Courbevoie, Mont-de-Marsan, Montpellier, Paris) et 1 en télétravail, TOUTES marquées « Offre pourvue », sans date : aucune offre ouverte ce jour-là. Raison sociale et siège (Vezin-le-Coquet) lus sur les mentions légales ; aucune adresse de bureau sur les autres pages. LinkedIn lié depuis la page d'offres et la page PhD Career."

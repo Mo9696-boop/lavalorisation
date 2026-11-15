@@ -1,0 +1,60 @@
+---
+/**
+ * Un texte de « Qui contacter ? » : ses mots des Bases deviennent des liens
+ * vers leur définition (/#mot-…), et {region} la région choisie (remplie par
+ * le script ; « votre région » tant qu'aucune n'est choisie).
+ *
+ * Avec JavaScript, un mot ouvre sur place la bulle de sa définition
+ * (BullesMots.astro, attribut `data-mot`) : on ne quitte pas l'outil. Sans
+ * JavaScript, le lien mène à la carte du mot sur l'accueil.
+ */
+import type { Morceau } from '../../lib/qui-contacter';
+import Insecable from '../Insecable.astro';
+import { fr } from '../../lib/ressources';
+
+interface Props {
+  morceaux: Morceau[];
+  /** Version sans JavaScript : le ou les noms déjà calculés pour {premier:…} et {tous:…}. */
+  premier?: (types: string[], tous: boolean) => string | null;
+}
+const { morceaux, premier } = Astro.props;
+---
+
+{
+  morceaux.map((m) =>
+    'region' in m ? (
+      m.en ? <span data-region-en>dans votre région</span> : <span data-region-nom>votre région</span>
+    ) : 'secteur' in m ? (
+      <span data-secteur-nom>votre secteur</span>
+    ) : 'premier' in m ? (
+      <strong class="qc-premier" data-premier={m.premier.join(' ')} data-tous={m.tous ? '' : undefined}>{premier?.(m.premier, m.tous) ?? ''}</strong>
+    ) : m.href ? (
+      <a class="qc-mot" href={m.href} data-mot={m.ancre}>{fr(m.t)}</a>
+    ) : (
+      <Insecable texte={fr(m.t)} />
+    ),
+  )
+}
+
+<style>
+  .qc-mot {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+    border-radius: 3px;
+  }
+  .qc-mot:hover,
+  .qc-mot[aria-expanded='true'] {
+    text-decoration-style: solid;
+  }
+  /* Bulle ouverte : le mot reste repéré, d'un fond discret (jamais rouge). */
+  .qc-mot[aria-expanded='true'] {
+    background: var(--surface-alt);
+    box-shadow: 0 0 0 2px var(--surface-alt);
+  }
+  .qc-mot:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+</style>

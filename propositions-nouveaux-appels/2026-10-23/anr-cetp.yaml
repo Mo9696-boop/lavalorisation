@@ -1,0 +1,89 @@
+# Proposition nouvel appel (2026-10-23) : page officielle ANR et annexe ANR lues ce jour ; étape 1 close, étape 2 en cours.
+id: anr-cetp
+nom: CETP
+nom_complet: 5e appel à projets transnational du partenariat européen Clean Energy Transition Partnership (CETP)
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+- pme
+domaines:
+- énergie
+montant_min: 15000
+montant_max: 500000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Au moins trois entités indépendantes de trois pays participants, dont deux d'États membres de l'UE ou pays associés ; au
+  moins un établissement français de recherche publique demandant une aide ANR.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel transnational en deux étapes ; la proposition complète est réservée aux pré-propositions retenues. L'ANR finance
+    8 des 11 modules thématiques ; plafond par projet de 300 000 à 500 000 euros selon le consortium.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-07-24'
+  precision: jour
+  libelle: Appel CETP 2026, ouverture
+  source: https://anr.fr/fr/detail/call/5e-appel-a-projets-transnational-du-partenariat-europeen-clean-energy-transition-partnership-cetp/
+- type: cloture
+  date: '2026-10-08'
+  precision: jour
+  libelle: Étape 1 (pré-proposition)
+  source: https://anr.fr/fr/detail/call/5e-appel-a-projets-transnational-du-partenariat-europeen-clean-energy-transition-partnership-cetp/
+- type: cloture
+  date: '2027-03-11'
+  precision: jour
+  libelle: 'Étape 2 : proposition complète (projets retenus)'
+  source: https://anr.fr/fr/detail/call/5e-appel-a-projets-transnational-du-partenariat-europeen-clean-energy-transition-partnership-cetp/
+taux_reussite: null
+delai_decision: null
+site_web: https://cetpartnership.eu/
+page_officielle: https://anr.fr/fr/detail/call/5e-appel-a-projets-transnational-du-partenariat-europeen-clean-energy-transition-partnership-cetp/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/5e-appel-a-projets-transnational-du-partenariat-europeen-clean-energy-transition-partnership-cetp/
+  document: null
+  titre: 5e appel à projets transnational du partenariat européen CETP — ANR
+  consulte_le: '2026-10-23'
+- url: https://anr.fr/fileadmin/aap/2027/aap-cetp-2027-annexe-fr.pdf
+  document: null
+  titre: Modalités de participation pour les partenaires sollicitant une aide de l'ANR — CETP
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- Région Pays de la Loire
+- Union européenne (Horizon Europe)
+resume: Projets européens de recherche et d'innovation pour la transition vers une énergie propre.
+region: null
+depenses: []
+conditions:
+- Au moins trois entités juridiques indépendantes de trois pays participants
+- Au moins deux entités d'États membres de l'UE ou de pays associés à Horizon Europe
+- Au moins un établissement français de recherche publique demandant une aide ANR
+- Projet de 36 mois au plus
+- Aide ANR d'au moins 15 000 euros par partenaire
+- Un partenaire ne dépasse pas 60 % de l'implication du projet, un même pays 75 %
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-proposition sur le portail CETPartnership (étape 1)
+    delai: null
+  - etape: dossier
+    libelle: Proposition détaillée pour les projets retenus, avec dépôt complémentaire sur le site de l'ANR (étape 2)
+    delai: null
+  audition: null
+  source: https://anr.fr/fileadmin/aap/2027/aap-cetp-2027-annexe-fr.pdf
+  consulte_le: '2026-10-23'

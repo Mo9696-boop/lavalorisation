@@ -1,0 +1,57 @@
+# Fusion des lots lot-2, lot-3, lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: region-ile-de-france-innovup
+nom: Innov'up
+nom_complet: Innov'up
+categorie: subvention
+niveau: regional
+operateur: null
+financeurs:
+- organisme-bpifrance
+- financeur-region-ile-de-france
+stades:
+- detection-protection
+- maturation
+- incubation
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- startup
+domaines: []
+montant_min: null
+montant_max: 500000
+taux_financement: 70
+duree_mois: null
+eligibilite: >-
+  TPE, PME et ETI franciliennes, associations à activité économique comprises ; dépenses de propriété industrielle éligibles
+  ; taux de 25 % à 70 %.
+calendrier:
+  type: continu
+  note: Dépôt des demandes ouvert en continu sur la plateforme régionale.
+site_web: https://www.iledefrance.fr
+page_officielle: https://www.iledefrance.fr/aides-et-appels-a-projets/innovup
+statut: actif
+sources:
+- url: https://www.iledefrance.fr/aides-et-appels-a-projets/innovup
+  document: null
+  titre: Innov'up — Région Île-de-France
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Île-de-France et Bpifrance
+financeurs_noms:
+- Région Île-de-France
+- Bpifrance
+resume: Subvention régionale aux projets d'innovation, dépenses de propriété industrielle comprises.
+region: Île-de-France
+depenses:
+- prestations
+- equipement
+- frais-pi
+conditions:
+- Projet réalisé en Île-de-France
+- Dépenses de R&D faites en Île-de-France par la structure francilienne

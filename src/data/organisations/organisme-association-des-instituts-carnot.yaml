@@ -1,0 +1,64 @@
+# Réseau professionnel national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « Le réseau », mentions légales et statuts) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-association-des-instituts-carnot"
+nom: "Association des instituts Carnot"
+nom_complet: "Association des instituts Carnot (Le Réseau des Carnot)"
+sigle: "AiCarnot"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "494957020"
+siret: "49495702000022"
+date_creation: "2007-01-09"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "120 avenue du Général Leclerc, 75014 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association (mentions légales du site) ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.lereseaudescarnot.fr/"
+page_utile: "https://www.lereseaudescarnot.fr/fr/le-reseau"
+email: "contact@lereseaudescarnot.fr"
+telephone: null
+linkedin: "https://www.linkedin.com/company/le-reseau-des-carnot/"
+perimetre:
+  - "Membres : les instituts Carnot"
+  - "Public : start-up, PME, ETI et grands groupes"
+mission: "Coordonne le réseau des instituts Carnot, structures de recherche publique labellisées par le ministère de la recherche pour mener une recherche partenariale au service de l'innovation des entreprises."
+ecosysteme: "39 instituts Carnot répartis dans 12 régions, qui se présentent comme un « réseau opérationnel organisé » coordonné par l'AiCarnot. Chaque institut a sa propre fiche sur le site (type carnot)."
+voies_valorisation:
+  - "Recherche partenariale avec les entreprises"
+  - "Orientation des entreprises vers les instituts (contact entreprises)"
+  - "Rendez-vous Carnot (rencontre annuelle)"
+  - "Réseaux thématiques et régionaux"
+  - "Amélioration continue des pratiques de recherche partenariale"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.lereseaudescarnot.fr/"
+    titre: "Site officiel — Le Réseau des Carnot"
+    consulte_le: "2026-10-02"
+  - url: "https://www.lereseaudescarnot.fr/fr/le-reseau"
+    titre: "Le Réseau des Carnot — Le réseau"
+    consulte_le: "2026-10-02"
+  - url: "https://www.lereseaudescarnot.fr/fr/mentions-legales-statuts"
+    titre: "Le Réseau des Carnot — Mentions légales et statuts"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/494957020"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau des instituts Carnot ; ne remplace pas les 39 fiches Carnot. L'ancienne adresse instituts-carnot.eu redirige vers lereseaudescarnot.fr. SIRET des mentions légales (49495702000022) identique au registre ; siège et date (inscription au répertoire SIRENE) repris du registre, qui donne le sigle « AIC AICARNOT ». Statuts modifiés le 14 juin 2017 téléchargeables depuis les mentions légales (non ouverts). Chiffres non datés non repris : 35 000 professionnels de la recherche (20 % de la recherche publique), 55 % de la R&D financée par les entreprises dans la recherche publique. Directeur de la publication nommé dans les mentions légales, non repris. Département non renseigné."
+note_publique: "Tête de réseau des instituts Carnot, qui ont chacun leur fiche."

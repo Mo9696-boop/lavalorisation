@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-bsb-entrepreneurial-garden"
+nom: "BSB — The Entrepreneurial Garden"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Bourgogne-Franche-Comté"
+departement: null
+adresse: null
+chef_de_file: "Burgundy School of Business (ESC Dijon-Bourgogne, SIREN 823945753)"
+rattachement: null
+nature: null
+ville:
+  - "Dijon"
+  - "Lyon"
+site_web: "https://www.bsb-education.com/fr/lecole/incubateur-bsb"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur de Burgundy School of Business, qui accompagne les étudiants entrepreneurs (juridique, comptabilité, pitch, financement) pour concilier études et création d'entreprise."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.bsb-education.com/fr/lecole/incubateur-bsb"
+    titre: "BSB — L'incubateur BSB (The Entrepreneurial Garden)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/823945753"
+    titre: "Annuaire des Entreprises — ESC DIJON-BOURGOGNE (BURGUNDY SCHOOL OF BUSINESS)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Page dédiée trouvée (l'ancien lien pointait vers l'accueil de l'école). Programme de l'école : pas de SIREN propre ; porteur ESC Dijon-Bourgogne (SIREN 823945753, 29 rue Sambin, Dijon). Villes = campus de Dijon et Lyon cités sur la page."
+note_publique: "Programme de l’école, porté par l’ESC Dijon-Bourgogne, sur les campus de Dijon et de Lyon."

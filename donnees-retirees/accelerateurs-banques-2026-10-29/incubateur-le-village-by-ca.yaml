@@ -1,0 +1,59 @@
+# Réseau Le Village by CA (Crédit Agricole).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-le-village-by-ca"
+nom: "Le Village by CA"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Groupe Crédit Agricole"
+nature: "Réseau d’accélérateurs ; chaque Village est porté localement (SAS, SCIC ou association selon le cas)"
+ville: []
+site_web: "https://levillagebyca.com/"
+page_utile: "https://levillagebyca.com/le-reseau/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Réseau de 44 Villages by CA, ouverts depuis 2014 par les caisses régionales du Crédit Agricole, qui hébergent des start-up et les relient à des entreprises (France, Italie, Luxembourg)."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+  - "13. Incubateurs / programmes corporate"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://levillagebyca.com/"
+    titre: "Site officiel — Le Village by CA"
+    consulte_le: 2026-09-29
+  - url: "https://levillagebyca.com/le-reseau/"
+    titre: "Le réseau — Le Village by CA"
+    consulte_le: 2026-09-29
+  - url: "https://levillagebyca.com/mentions-legales/"
+    titre: "Mentions légales — Le Village by CA"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Les mentions légales nomment l’éditeur « Le Village by CA, 48 rue La Boétie, 75008 Paris » sans numéro d’immatriculation : SIREN et adresse de siège laissés vides (aucune entité du registre ne peut être rattachée sans inférence). Région « National » : le site indique une présence « sur tout le territoire national », en Italie, au Luxembourg et dans les Outre-mer. Fiches distinctes conservées pour les Villages ayant un site propre (Paris, Vierzon, Châteauroux, Champagne-Bourgogne, Atlantique-Vendée, Martinique-Guyane, Réunion). Fusion du 2026-09-29 : la fiche incubateur-le-village-by-ca-besancon est réunie ici, le Village Franche-Comté n’ayant pas de page officielle propre (la page du réseau ne renvoie qu’à un compte LinkedIn) ; le registre compte une association « VILLAGE BY CA FRANCHE-COMTE » active (SIREN 823604921, 11 avenue Élisée Cusenier, 25000 Besançon). Fusion du 2026-09-28 : la fiche en double incubateur-village-by-ca-network décrivait la même organisation ; l’ancienne adresse redirige vers cette fiche."
+note_publique: "Présent sur tout le territoire, en Italie, au Luxembourg et dans les Outre-mer. Les Villages qui ont un site propre ont leur propre fiche."

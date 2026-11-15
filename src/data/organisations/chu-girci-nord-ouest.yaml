@@ -1,0 +1,63 @@
+# Fiche établie le 2026-09-28 à partir de la page du ministère de la Santé (DGOS)
+# qui liste les 7 GIRCI, et du site officiel du GIRCI Nord-Ouest (qui sommes-nous,
+# mentions légales).
+#
+# Règle zéro : pas de SIREN — aucune entité propre au GIRCI Nord-Ouest n'a été
+# trouvée au registre ; son guichet de coordination est situé au CHU de Lille.
+id: chu-girci-nord-ouest
+nom: "GIRCI Nord-Ouest"
+nom_complet: null
+sigle: null
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: "Maison Régionale de la Recherche Clinique, CHU de Lille, 6 rue du Pr Laguesse, 59037 Lille Cedex"
+ville:
+  - "Lille"
+site_web: "https://www.girci-no.fr/"
+page_utile: "https://www.girci-no.fr/qui-sommes-nous"
+email: "interregion.no@CHRU-LILLE.fr"
+telephone: "+33320446959"
+linkedin: "https://www.linkedin.com/company/girci-nord-ouest/"
+perimetre:
+  - "Nord & Pas-de-Calais"
+  - "Normandie"
+  - "Picardie"
+mission: null
+ecosysteme: "Selon son site, le GIRCI Nord-Ouest réunit 4 CHU, 3 centres de lutte contre le cancer et, depuis le 1er juillet 2024, un établissement privé participant au service public hospitalier."
+voies_valorisation: []
+# Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
+# recherche appliquée en santé.
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://sante.gouv.fr/systeme-de-sante/innovation-et-recherche/l-innovation-et-la-recherche-clinique/article/groupements-interregionaux-pour-la-recherche-clinique-et-l-innovation-girci"
+    titre: "Groupements interrégionaux pour la recherche clinique et l’innovation (GIRCI) — ministère de la Santé, DGOS (mise à jour 12.05.25)"
+    consulte_le: 2026-09-28
+  - url: "https://www.girci-no.fr/"
+    titre: "Site officiel — GIRCI Nord-Ouest"
+    consulte_le: 2026-09-28
+  - url: "https://www.girci-no.fr/qui-sommes-nous"
+    titre: "Qui sommes-nous ? — GIRCI Nord-Ouest"
+    consulte_le: 2026-09-28
+  - url: "https://www.girci-no.fr/mentions-legales"
+    titre: "Mentions légales — GIRCI Nord-Ouest"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Les territoires (Nord & Pas-de-Calais, Normandie, Picardie) sont ceux que le site nomme dans son menu. Le site ne liste pas nommément ses 4 CHU membres : la liste n'est donc pas reprise ici."
+note_publique: "Territoires couverts selon son site : Nord & Pas-de-Calais, Normandie, Picardie."

@@ -1,0 +1,68 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-willa"
+nom: "WILLA"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "452740285"
+siret: "45274028500054"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "6 RUE DU SENTIER 75002 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://hellowilla.co/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Égalité économique et professionnelle entre les femmes et les hommes"
+mission: "Association, anciennement Paris Pionnières, qui accompagne les femmes entrepreneures et œuvre pour l'égalité économique et professionnelle, notamment dans la tech."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "14. Publics spécifiques : femmes / étudiants / chercheurs / diversité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://hellowilla.co/"
+    titre: "Willa - L'entrepreneuriat féminin"
+    consulte_le: 2026-10-03
+  - url: "https://hellowilla.co/mentions-legales/"
+    titre: "Mentions légales Willa"
+    consulte_le: 2026-09-29
+  - url: "https://hellowilla.co/notre-histoire/"
+    titre: "Notre Histoire - Willa"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=452740285"
+    titre: "Registre : INCUBATEUR AU FEMININ"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/452740285"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INCUBATEUR AU FEMININ"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN 452740285 donné par les mentions légales = registre (6 rue du Sentier 75002). Créée en 2005 sous le nom Paris Pionnières, renommée WILLA en 2018. RNA W751163018. « INCUBATEUR AU FÉMININ » est la dénomination légale de l'association qui édite hellowilla.co : l'ancienne fiche incubateur-incubateur-au-feminin est fusionnée ici le 2026-10-01. Libellé au registre : « INCUBATEUR AU FEMININ »."
+note_publique: "Créée en 2005 sous le nom Paris Pionnières, renommée WILLA en 2018 ; « Incubateur au féminin » est la dénomination légale de l’association."

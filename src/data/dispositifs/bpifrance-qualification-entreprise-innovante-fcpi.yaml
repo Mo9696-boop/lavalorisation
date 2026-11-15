@@ -1,0 +1,51 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-qualification-entreprise-innovante-fcpi
+nom: Qualification « Entreprise innovante » (FCPI)
+nom_complet: Qualification « Entreprise innovante » — label FCPI (Bpifrance)
+categorie: label
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Qualification qui ouvre le capital d'une PME innovante aux fonds communs de placement dans l'innovation.
+region: null
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  PME dont le siège est dans l'Espace économique européen et dont le capital n'est pas détenu majoritairement par une personne
+  morale ; frais de dossier de 5 000 € HT.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/qualification-entreprise-innovante-label-fcpi-110
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/qualification-entreprise-innovante-label-fcpi-110
+  document: null
+  titre: Qualification "Entreprise innovante" - Label FCPI — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Siège social dans l'Espace économique européen
+- Capital non détenu majoritairement par une personne morale
+- Frais de dossier de 5 000 € HT à la charge de l'entreprise

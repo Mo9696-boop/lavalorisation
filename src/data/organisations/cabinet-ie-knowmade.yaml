@@ -1,0 +1,64 @@
+# Lot C du 2026-10-23 — cabinet d'analyse de brevets et de publications scientifiques (veille et intelligence technologique).
+# Vérifié le 2026-10-23 : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-knowmade
+nom: "KnowMade"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "513982405"
+siret: "51398240500013"
+date_creation: "2009-08-01"
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "06"
+adresse: "BP 65 2405 ROUTE DES DOLINES 06560 VALBONNE"
+chef_de_file: null
+rattachement: null
+nature: "SARL, société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Valbonne"
+site_web: "https://www.knowmade.com/"
+page_utile: "https://www.knowmade.com/consulting/"
+email: "contact@knowmade.fr"
+telephone: null
+linkedin: "https://www.linkedin.com/company/knowmade"
+perimetre:
+  - "Paysages brevets"
+  - "Recherches de brevetabilité"
+  - "Liberté d'exploitation"
+  - "Scouting technologique"
+mission: "Analyse brevets et publications scientifiques pour éclairer les choix de R&D : paysages brevets, brevetabilité, liberté d'exploitation, scouting, notamment en santé, semi-conducteurs et batteries."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.knowmade.com/
+    titre: "Site officiel — KnowMade, patent & technology intelligence"
+    consulte_le: 2026-10-23
+  - url: https://www.knowmade.com/consulting/
+    titre: "Site officiel — KnowMade, études sur mesure"
+    consulte_le: 2026-10-23
+  - url: https://www.knowmade.com/life-sciences-healthcare/
+    titre: "Site officiel — KnowMade, sciences de la vie et santé"
+    consulte_le: 2026-10-23
+  - url: https://www.knowmade.com/company/
+    titre: "Site officiel — KnowMade, présentation de la société"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/513982405
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Le site donne l'adresse « 2405 route des Dolines, 06902 Sophia Antipolis » ; le registre situe le siège à la même adresse, commune de Valbonne (06560). Société créée en 2009 selon le site et le registre. Études proposées : brevetabilité, invalidité, liberté d'exploitation, preuve d'usage, paysages brevets, évaluation de portefeuille, état de l'art scientifique, scouting, veille. Téléphone non publié sur les pages lues."

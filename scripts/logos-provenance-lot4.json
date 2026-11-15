@@ -1,0 +1,81 @@
+{
+ "genere_le": "2026-10-01",
+ "note": "Logos ajoutés par le lot 4 (autres incubateurs) le 01/10/2026, chacun pris sur le site officiel de l'organisation et vérifié à l'œil sur une planche. Écartés après contrôle visuel : Innovact et IoT Valley (versions blanches illisibles), Rimbaud'Tech (le fichier repéré était le logo d'une start-up), ESCP Blue Factory et Incubateur Paris Dauphine-PSL (rendu vide), Boost10x (icône de menu). Logos supprimés avec leur fiche : incubateur-kedge-entrepreneurship-marseille.png, incubateur-neoma-business-school-startup-lab-reims.svg, incubateur-pulse-montreuil.svg.",
+ "logos": {
+  "incubateur-carburateur": {
+   "source": "https://www.le-carburateur.fr/images/LOGO-CARBU-2016-web-160x52.201ba88.png",
+   "fichier": "public/logos/incubateur-carburateur.png",
+   "note": "logo d'en-tête du site (LOGO-CARBU-2016), 160 px"
+  },
+  "incubateur-clu-ster-jura": {
+   "source": "https://www.cluster-jura.coop/wp-content/themes/understrap-child-master/images/logos/cluster-jura-color.svg",
+   "fichier": "public/logos/incubateur-clu-ster-jura.svg",
+   "note": "logo couleur de l'en-tête (cluster-jura-color.svg)"
+  },
+  "incubateur-eurodev-center": {
+   "source": "https://pepiniere-forbach.fr/wp-content/uploads/2022/06/logo-eurodev-center-copie-e1655888061779.png",
+   "fichier": "public/logos/incubateur-eurodev-center.png",
+   "note": "logo de la pépinière Eurodev Center affiché sur le site"
+  },
+  "incubateur-grand-nancy-innovation": {
+   "source": "https://grandnancy-innovation.eu/wp-content/uploads/2026/04/logo-GNI-Bleu.svg",
+   "fichier": "public/logos/incubateur-grand-nancy-innovation.svg",
+   "note": "version bleue du logo (logo-GNI-Bleu.svg) ; l'en-tête utilise la version blanche"
+  },
+  "incubateur-hall-24": {
+   "source": "https://www.hall-24.com/wp-content/uploads/2022/07/cropped-HALL24Logo_Seul-80x80.png",
+   "fichier": "public/logos/incubateur-hall-24.png",
+   "note": "pictogramme du site (cropped-HALL24Logo_Seul), 80 px : seule version trouvée"
+  },
+  "incubateur-la-cantine-nantes": {
+   "source": "https://www.lacantine.co/app/uploads/2024/11/ftn-x-cantine-logo-couleur.png",
+   "fichier": "public/logos/incubateur-la-cantine-nantes.png",
+   "note": "logo couleur « La Cantine x La French Tech Nantes »"
+  },
+  "incubateur-la-turbine": {
+   "source": "https://turbine.coop/wp-content/uploads/2021/01/LogoTURBINE-TR.png",
+   "fichier": "public/logos/incubateur-la-turbine.png",
+   "note": "logo de l'en-tête (LogoTURBINE-TR.png)"
+  },
+  "incubateur-les-premieres": {
+   "source": "https://res.cloudinary.com/dh8wnctea/image/upload/f_auto,q_auto/v1782810734/small_logo_lespremieres_final_f310187717.png",
+   "fichier": "public/logos/incubateur-les-premieres.png",
+   "note": "logo d'en-tête du site de la fédération (small_logo_lespremieres_final)"
+  },
+  "incubateur-les-premieres-guyane": {
+   "source": "https://www.lespremieresdeguyane.com/wp-content/uploads/2017/04/logo-pionnieres-long.png",
+   "fichier": "public/logos/incubateur-les-premieres-guyane.png",
+   "note": "logo de l'en-tête du site (fichier logo-pionnieres-long.png, mention « Les Premières Guyane »)"
+  },
+  "incubateur-les-premieres-normandie": {
+   "source": "https://res.cloudinary.com/dh8wnctea/image/upload/v1732536955/thumbnail_Logo_Les_Premieres_Normandie_989c23897f.png",
+   "fichier": "public/logos/incubateur-les-premieres-normandie.png",
+   "note": "logo d'en-tête (Logo_Les_Premieres_Normandie)"
+  },
+  "incubateur-les-premieres-occitanie": {
+   "source": "https://res.cloudinary.com/dh8wnctea/image/upload/v1668465951/thumbnail_occitanie_2cab07f3ed.png",
+   "fichier": "public/logos/incubateur-les-premieres-occitanie.png",
+   "note": "logo d'en-tête (vignette occitanie)"
+  },
+  "incubateur-lyon-urban-data": {
+   "source": "https://www.tuba-lyon.com/wp-content/uploads/logo-tuba.svg",
+   "fichier": "public/logos/incubateur-lyon-urban-data.svg",
+   "note": "logo TUBÀ du site (logo-tuba.svg)"
+  },
+  "incubateur-thi-pi": {
+   "source": "https://www.thi-pi.eu/wp-content/themes/section4-ThiPi/img/logo.png",
+   "fichier": "public/logos/incubateur-thi-pi.png",
+   "note": "logo de l'en-tête (img/logo.png)"
+  },
+  "incubateur-antropia-essec": {
+   "source": "https://antropia-essec.fr/wp-content/uploads/2019/01/logo_antropia_ESSEC-1-300x53.png",
+   "fichier": "public/logos/incubateur-antropia-essec.png",
+   "note": "logo d'en-tête Antropia ESSEC, 300 px"
+  },
+  "incubateur-les-canaux": {
+   "source": "https://lescanaux.com/wp-content/themes/les-canaux/assets/images/les-canaux_logo.svg",
+   "fichier": "public/logos/incubateur-les-canaux.svg",
+   "note": "logo d'en-tête (les-canaux_logo.svg)"
+  }
+ }
+}

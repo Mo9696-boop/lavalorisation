@@ -1,0 +1,58 @@
+# Réseau professionnel national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « L'association FIT », mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-french-institutes-of-technology"
+nom: "French Institutes of Technology"
+nom_complet: "French Institutes of Technology (FIT)"
+sigle: "FIT"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "818280927"
+siret: "81828092700018"
+date_creation: "2015-03-12"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "Allée du Chaffault, 44340 Bouguenais"
+chef_de_file: null
+rattachement: null
+nature: "Association (mentions légales du site) ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Bouguenais"
+site_web: "https://www.french-institutes-technology.fr/"
+page_utile: "https://www.french-institutes-technology.fr/les-irt-ite/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Membres : instituts de recherche technologique (IRT) et instituts pour la transition énergétique (ITE) issus du Programme d'investissements d'avenir"
+mission: "Association qui réunit les 8 instituts de recherche technologique (IRT) et les 7 instituts pour la transition énergétique (ITE) créés par le Programme d’investissements d’avenir."
+ecosysteme: "15 membres : 8 IRT et 7 ITE, ces derniers ayant rejoint l'association en avril 2020. Le bureau est composé de dirigeants d'instituts membres (IRT Saint Exupéry, SuperGrid Institute, France Energies Marines, IRT Jules Verne). Les IRT et ITE ont leurs propres fiches sur le site."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.french-institutes-technology.fr/"
+    titre: "Site officiel — French Institutes of Technology (FIT)"
+    consulte_le: "2026-10-02"
+  - url: "https://www.french-institutes-technology.fr/lassociation-fit"
+    titre: "FIT — L'association FIT"
+    consulte_le: "2026-10-02"
+  - url: "https://www.french-institutes-technology.fr/mentions-legales"
+    titre: "FIT — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/818280927"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau des IRT et ITE (fiches de type irt et ite). SIREN, SIRET, siège et date (inscription au répertoire SIRENE) repris du registre ; les mentions légales ne donnent pas de numéro. Écart d'adresse : les mentions légales indiquent « 1, mail des 20 000 Lieues, 44340 Bouguenais », le registre « Allée du Chaffault, 44340 Bouguenais » (retenu). Chiffre non daté non repris : « plus de 700 technologies transférées ». Aucune liste de services aux membres n'est publiée sur les pages ouvertes : `voies_valorisation` reste vide. Département non renseigné."
+note_publique: "Tête de réseau des IRT et des ITE, qui ont chacun leur fiche."

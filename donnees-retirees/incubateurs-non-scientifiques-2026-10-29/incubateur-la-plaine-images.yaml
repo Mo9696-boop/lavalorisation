@@ -1,0 +1,65 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-plaine-images"
+nom: "EuraCreative"
+nom_complet: "EuraCreative by Plaine Images"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "941677411"
+siret: "94167741100014"
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: "59"
+adresse: "99 A BOULEVARD CONSTANTIN DESCAT 59200 TOURCOING"
+chef_de_file: null
+rattachement: null
+nature: "Groupement d'intérêt public (catégorie juridique 7410 au répertoire SIRENE)"
+ville:
+  - "Tourcoing"
+site_web: "https://www.euracreative.fr/"
+page_utile: "https://www.euracreative.fr/rejoindre-nos-programmes-incubation-et-acceleration-icc/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Industries culturelles et créatives (jeu vidéo, musique, audiovisuel, design, spectacle)"
+mission: "Structure qui incube, accélère et accompagne les entreprises des industries culturelles et créatives (audiovisuel, design, musique, jeu vidéo, spectacle vivant) depuis le site de la Plaine Images à Tourcoing."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.euracreative.fr/"
+    titre: "Site officiel — EuraCreative"
+    consulte_le: 2026-10-03
+  - url: "https://www.euracreative.fr/mentions-legales/"
+    titre: "EuraCreative — Mentions légales (RCS Lille Métropole 941 677 411, 99A boulevard Descat 59200 Tourcoing)"
+    consulte_le: 2026-10-01
+  - url: "https://www.euracreative.fr/rejoindre-nos-programmes-incubation-et-acceleration-icc/"
+    titre: "EuraCreative — Programmes d'incubation et d'accélération ICC"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/941677411"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — EURACREATIVE BY PLAINE IMAGES (GIP)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. L'ancien site plaine-images.fr redirige vers euracreative.fr ; la structure s'appelle désormais EuraCreative, implantée dans le quartier de la Plaine Images. SIRET donné par les mentions légales, conforme au registre (GIP « EURACREATIVE BY PLAINE IMAGES », créé le 2025-02-25). Identifiant de fiche conservé (incubateur-la-plaine-images) pour ne pas casser les liens. Libellé au registre : « EURACREATIVE BY PLAINE IMAGES (GIP) »."
+note_publique: "La structure s’appelle désormais EuraCreative (GIP créé le 25 février 2025), implantée dans le quartier de la Plaine Images."

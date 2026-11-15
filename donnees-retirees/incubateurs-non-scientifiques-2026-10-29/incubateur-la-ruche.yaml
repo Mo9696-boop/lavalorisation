@@ -1,0 +1,77 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-ruche"
+nom: "La Ruche"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "803048156"
+siret: "80304815600043"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "75"
+adresse: "24 RUE DE L'EST 75020 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+  - "Bordeaux"
+  - "Marseille"
+  - "Rennes"
+  - "Montreuil"
+  - "Saint-Denis"
+  - "Saint-Nazaire"
+site_web: "https://la-ruche.net/"
+page_utile: "https://la-ruche.net/programmes/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat à impact positif"
+  - "Talents sous-représentés"
+mission: "Réseau national qui accompagne localement les personnes qui veulent entreprendre ou développer leur projet, notamment à impact, par des programmes, des formations et des espaces de travail."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://la-ruche.net/"
+    titre: "Site officiel — La Ruche"
+    consulte_le: 2026-10-03
+  - url: "https://la-ruche.net/mentions-legales/"
+    titre: "La Ruche — Mentions légales (La Ruche Développement, RCS Paris 803 048 156, filiale de l'association L'Académie des Ruches)"
+    consulte_le: 2026-10-01
+  - url: "https://la-ruche.net/regions/"
+    titre: "La Ruche — Régions (liste des Ruches et historique)"
+    consulte_le: 2026-10-01
+  - url: "https://la-ruche.net/programmes/"
+    titre: "La Ruche — Programmes"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/803048156"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LA RUCHE DEVELOPPEMENT"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Éditeur : La Ruche Développement, SAS au RCS Paris 803 048 156, filiale de l'association L'Académie des Ruches (mentions légales), conforme au registre. Villes = Ruches listées sur le site (liste non exhaustive). Les programmes, dont ceux pour les femmes entrepreneures (« Les Audacieuses », lancé en 2015 selon la page Régions), relèvent de cette fiche : l'ancienne fiche incubateur-la-ruche-women-impact-programs est fusionnée ici le 2026-10-01. Libellé au registre : « LA RUCHE DEVELOPPEMENT »."
+note_publique: "Éditée par La Ruche Développement, filiale de l’association L’Académie des Ruches. Programmes pour les femmes entrepreneures, dont « Les Audacieuses », lancé en 2015."

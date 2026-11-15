@@ -1,0 +1,54 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: technopole-digital-league
+nom: Digital League
+nom_complet: Digital League Auvergne-Rhône-Alpes
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "829387380"
+date_creation: "2017-04-07"
+siret: "82938738000076"
+remplace_par: null
+region: Auvergne-Rhône-Alpes
+departement: "69"
+adresse: CAMPUS REGION DU NUMERIQUE 78 ROUTE DE PARIS, 69260 CHARBONNIERES-LES-BAINS
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (cluster numérique)
+ville:
+  - Charbonnières-les-Bains
+site_web: https://www.digital-league.org/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/829387380
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Cluster des entreprises du numérique en Auvergne-Rhône-Alpes, qui en soutient le développement, l'innovation et la promotion.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.digital-league.org/
+    titre: Site officiel — Digital League
+    consulte_le: "2026-09-29"
+  - url: https://www.digital-league.org/mentions-legales
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/829387380
+    titre: Annuaire des Entreprises (INSEE/INPI) — DIGITAL LEAGUE AUVERGNE RHONE ALPES, SIREN 829387380, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche créée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Fiche créée le 2026-09-29 pour remplacer la pseudo-fiche incubateur-digital-league-ecosystem (supprimée en lot 3, contenu issu de la seule cartographie). Cluster régional, ni incubateur ni pôle de compétitivité : rangé en type technopole (« technopole ou cluster »). Les mentions légales donnent le SIRET 82938738000019 (ancien établissement) ; siège actuel au registre : SIRET 82938738000076."
+note_publique: "Cluster régional, ni incubateur ni pôle de compétitivité."

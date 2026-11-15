@@ -1,0 +1,55 @@
+# Lot C du 2026-10-23 — démarche régionale d'intelligence économique de la Région Normandie.
+# Vérifié le 2026-10-23 sur le site officiel (normandie.fr) et au registre (recherche-entreprises.api.gouv.fr).
+id: acteur-public-ie-region-normandie
+nom: "Région Normandie — intelligence économique"
+nom_complet: "Région Normandie"
+sigle: null
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "200053403"
+siret: "20005340300057"
+date_creation: "2016-01-01"
+remplace_par: null
+region: "Normandie"
+departement: "14"
+adresse: "ABBAYE-AUX-DAMES PLACE REINE MATHILDE 14000 CAEN"
+chef_de_file: null
+rattachement: null
+nature: "Région, collectivité territoriale (catégorie juridique 7230 au répertoire SIRENE)"
+ville:
+  - "Caen"
+  - "Rouen"
+site_web: "https://www.normandie.fr/"
+page_utile: "https://www.normandie.fr/intelligence-economique"
+email: null
+telephone: "+33 2 31 06 98 98"
+linkedin: null
+perimetre:
+  - "Mémo Intelligence économique (avec l'État)"
+  - "MOOC « L'Intelligence Economique : pourquoi et comment faire ? »"
+  - "Fiches pratiques issues d'une thèse CIFRE"
+mission: "La Région Normandie diffuse des outils d'intelligence économique, mémo, MOOC et fiches pratiques, pour apprendre à surveiller son marché et protéger ses informations."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.normandie.fr/intelligence-economique
+    titre: "Région Normandie — Intelligence économique (mis à jour le 12 juin 2026)"
+    consulte_le: 2026-10-23
+  - url: https://recherche-entreprises.api.gouv.fr/search?q=region%20normandie&nature_juridique=7230
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION NORMANDIE, SIREN 200053403, actif"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "La page se présente comme celle d'une région pilote de l'intelligence économique territoriale ; deux piliers du schéma régional SRDEEII 2022-2028 y sont consacrés. Les trois outils du périmètre sont listés sur la page ; leur contenu détaillé n'a pas été ouvert (le mémo en PDF renvoyait 403) et la gratuité n'est pas écrite sur la page lue. Aucune agence régionale (AD Normandie) ne présente d'offre de veille sur son site ; la fiche porte donc sur la Région. Téléphone et sites de Caen et Rouen repris du pied de page ; identité et siège repris du registre."

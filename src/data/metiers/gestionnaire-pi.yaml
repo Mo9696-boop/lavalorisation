@@ -1,0 +1,101 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/gestionnaire-pi).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "gestionnaire-pi"
+metier: "Gestionnaire PI"
+appellations:
+  - "Assistant·e PI"                                          # source: [CURIE] p. 8
+  - "Gestionnaire de titres de propriété intellectuelle"      # source: [CURIE] p. 8
+  - "Gestionnaire de valorisation de la recherche"            # source: [CURIE] p. 8
+  - "Gestionnaire de portefeuille de PI"                      # source: [CURIE] p. 8
+  - "Gestionnaire de transfert de technologie"                # source: [CURIE] p. 8
+  - "Coordinateur·rice PI"                                    # source: [CURIE] p. 8
+  - "Portfolio manager (IP)"                                  # source: [CURIE] p. 8
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Gestionnaire propriété intellectuelle (PI)"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J3B43"
+    intitule: "Assistant-e en partenariat, valorisation de la recherche et coopération internationale"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J3B43"
+missions:
+  - "Assurer la gestion administrative et financière des titres : dépôts, paiements, redevances, échéances, renouvellements."  # source: [CURIE] p. 8
+  - "Gérer le portefeuille PI (brevets, marques, logiciels, savoir-faire) avec des outils spécialisés."                       # source: [CURIE] p. 8
+  - "Suivre les délais de procédure, les taxes officielles et la correspondance avec les offices de PI."                     # source: [CURIE] p. 8
+  - "Tenir à jour la base de données des titres et produire des tableaux de bord."                                          # source: [CURIE] p. 8
+  - "Participer aux dossiers de transfert et de licensing (inscription des licences auprès des offices)."                   # source: [CURIE] p. 8
+  - "Assurer les relations avec les cabinets de conseil en PI, les inventeurs et les services juridiques."                  # source: [CURIE] p. 8
+competences:
+  - "Maîtrise des outils de gestion de portefeuille PI."                        # source: [CURIE] p. 8
+  - "Compétences en gestion administrative et financière."                      # source: [CURIE] p. 8
+  - "Capacité à lire des documents juridiques et techniques."                   # source: [CURIE] p. 8
+  - "Droit de la PI (brevets, marques, logiciels, droits d’auteur, dessins et modèles)."  # source: [CURIE] p. 8
+  - "Compréhension des dispositifs de valorisation et de transfert."            # source: [CURIE] p. 8
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "DUT, BTS ; domaines : relations internationales, LEA, droit, comptabilité, gestion, économie, droit public (emploi-type J3B43)."  # source: [REFERENS] J3B43
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types:
+  - "Établissement ou structure de valorisation"   # source: [CURIE] p. 8 (« portefeuille d’actifs … de l’établissement ou de la structure de valorisation »)
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J3B43"
+    titre: "REFERENS III – J3B43"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR (« Protéger et gérer la propriété intellectuelle », « Gestion du portefeuille d’actifs »)"
+    consulte_le: 2026-10-02
+notes: >-
+  Le référentiel C.U.R.I.E. intitule la fiche « Gestionnaire propriété intellectuelle
+  (PI) ». REFERENS III : pas d’emploi-type dédié ; J3B43 (catégorie A, assistant
+  ingénieur) cite « les aspects administratifs des dossiers de déclaration d’invention » et
+  J2B43 « les aspects logistiques, administratifs et financiers liés aux modalités de
+  valorisation de la propriété intellectuelle ». Aucune fiche ROME (la fiche M1227
+  « Gestionnaire de droits et de redevance » porte sur les droits musicaux), APEC ou ONISEP.
+  Le M2 IVR est un master généraliste de la valorisation, pas une formation de
+  gestionnaire PI. Aucune enquête de rémunération publiée.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 8), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de partenariat et valorisation"   # source: [CURIE] p. 8
+    metier: "partenariat-valorisation"
+  - libelle: "Chargé·e de projets partenariaux industriels"   # source: [CURIE] p. 8
+    metier: "contrats-partenariaux-industriels"
+  - libelle: "Chargé·e de montage de projets collaboratifs ANR"   # source: [CURIE] p. 8
+    metier: "montage-projets-anr"
+  - libelle: "Chargé·e de montage de projets européens"   # source: [CURIE] p. 8
+    metier: "montage-projets-europeens"
+  - libelle: "Gestionnaire PI en cabinet de conseil en PI"   # source: [CURIE] p. 8
+    metier: null

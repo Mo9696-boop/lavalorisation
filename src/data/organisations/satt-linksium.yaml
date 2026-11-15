@@ -1,0 +1,75 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-linksium
+nom: "Linksium"
+nom_complet: "SATT LINKSIUM GRENOBLE ALPES"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "803938372"
+siret: "80393837200015"
+date_creation: "2014-07-11"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "38"
+adresse: "La Petite Halle, 31 rue Gustave Eiffel, 38100 Grenoble, France"
+ville:
+  - "Grenoble"
+site_web: "https://www.linksium.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/803938372"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche de Grenoble Alpes"
+  - "Deeptech"
+mission: "Protège les résultats de la recherche de Grenoble et des deux Savoie, finance leur maturation, les transfère aux entreprises et aide à créer des start-up et à lever des fonds."
+ecosysteme: "Actionnaires : Bpifrance, CEA, CNRS, Grenoble INP-UGA, Inria, Université Grenoble Alpes et Université Savoie Mont Blanc. Linksium contribue au Pôle universitaire d’innovation Grenoble Alpes et au transfert de technologies en Savoie et Haute-Savoie."
+voies_valorisation:
+  - "Transfert de technologies"
+  - "Maturation"
+  - "Propriété intellectuelle"
+  - "Création et accompagnement de start-up"
+  - "Levées de fonds"
+  - "Industrialisation et développement"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "4. Deeptech / technologie de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://www.linksium.fr/notre-mission-et-nos-valeurs"
+    titre: "Notre mission et nos valeurs — Linksium"
+    consulte_le: 2026-10-02
+  - url: "https://www.linksium.fr/notre-ecosysteme"
+    titre: "Notre écosystème — Linksium"
+    consulte_le: 2026-10-02
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/803938372"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SATT LINKSIUM GRENOBLE ALPES"
+    consulte_le: 2026-10-02
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: null

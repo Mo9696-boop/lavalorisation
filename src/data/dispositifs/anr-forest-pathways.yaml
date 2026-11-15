@@ -1,0 +1,67 @@
+# Vérification mensuelle du 2026-10-12 : page officielle lue ce jour.
+# Vérification mensuelle du 2026-10-28 : l'appel FOREST1 est ouvert, page de l'appel lue ce jour.
+id: anr-forest-pathways
+nom: FOREST Pathways
+nom_complet: FOREST1 (FOREST Pathways, édition 2027) — Développer les connaissances et les solutions pour des forêts résilientes et pour un avenir durable fondé sur la forêt
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- forêt et bois
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: null
+calendrier:
+  type: date-limite
+  note: >-
+    Premier appel conjoint du partenariat européen FOREST (36 financeurs de 27 pays, plus de 40 M€ au total), en deux étapes : lettres d'intention, puis propositions détaillées.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-27'
+  precision: jour
+  libelle: FOREST1 (appel 2027)
+  source: https://anr.fr/fr/detail/call/forest1-developper-des-connaissances-et-des-solutions-pour-des-forets-resilientes-et-un-avenir-dura/
+- type: cloture
+  date: '2026-12-02'
+  precision: jour
+  libelle: Étape 1, lettres d'intention (13 h)
+  source: https://anr.fr/fr/detail/call/forest1-developper-des-connaissances-et-des-solutions-pour-des-forets-resilientes-et-un-avenir-dura/
+- type: cloture
+  date: '2027-06-02'
+  precision: jour
+  libelle: Étape 2, propositions détaillées (13 h)
+  source: https://anr.fr/fr/detail/call/forest1-developper-des-connaissances-et-des-solutions-pour-des-forets-resilientes-et-un-avenir-dura/
+  etape2: true
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/detail/call/forest1-developper-des-connaissances-et-des-solutions-pour-des-forets-resilientes-et-un-avenir-dura/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/forest1-developper-des-connaissances-et-des-solutions-pour-des-forets-resilientes-et-un-avenir-dura/
+  document: null
+  titre: 'FOREST1 : développer des connaissances et des solutions pour des forêts résilientes — ANR'
+  consulte_le: '2026-11-12'
+- url: https://anr.fr/fr/detail/call/pre-annonce-forest-pathways-edition-2027-developper-les-connaissances-et-les-solutions-pour-des/
+  document: null
+  titre: Pré-annonce FOREST Pathways, édition 2027 — ANR
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- Union européenne (Horizon Europe)
+resume: Projets européens sur les forêts résilientes, la gestion forestière et les filières bois.
+region: null

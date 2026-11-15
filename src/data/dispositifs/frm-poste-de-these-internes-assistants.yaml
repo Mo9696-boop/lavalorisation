@@ -1,0 +1,93 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: frm-poste-de-these-internes-assistants
+nom: Poste de thèse pour internes et assistants
+nom_complet: Poste de thèse pour internes, assistants et professionnels paramédicaux
+categorie: bourse
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Titulaire d'un master 2 recherche, interne ou ancien interne, CCA/AHU, sage-femme, kinésithérapeute ou IPA, en 1re ou 2e
+  année de thèse.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 19 mars 2026.
+delai_decision:
+  mois: 3
+  libelle: >-
+    Édition 2026 : clôture le 19 mars 2026, sélection par le Conseil scientifique les 18 et 19 juin 2026, soit 3 mois.
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  consulte_le: '2026-10-22'
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  document: null
+  titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
+  consulte_le: '2026-10-22'
+- url: https://www.frm.org/uploads/Liste_AI_2026_VF_88d4a9fef4.pdf
+  document: null
+  titre: Page officielle — Poste de thèse pour internes et assistants
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Salaire pendant la thèse de sciences d'internes, assistants hospitaliers ou paramédicaux.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-02-19'
+  precision: jour
+  libelle: Édition 2026 (16 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_88d4a9fef4.pdf
+- type: cloture
+  date: '2026-03-19'
+  precision: jour
+  libelle: Édition 2026 (16 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_88d4a9fef4.pdf
+- type: resultats
+  date: '2026-06-18'
+  precision: jour
+  libelle: 'Édition 2026 : sélection par le Conseil scientifique (18 et 19 juin)'
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_88d4a9fef4.pdf
+depenses:
+- salaire-doctorant
+- mobilite
+conditions:
+- Inscrit en 1re ou 2e année de thèse de sciences en 2026-2027 dans une université française
+- Titulaire d'un master 2 recherche
+- Interne ou ancien interne, CCA/AHU, sage-femme, kinésithérapeute ou infirmier en pratique avancée
+- Contrat de travail (CDD) à temps plein
+- Pas de demande de contrat doctoral en parallèle
+- Une seule demande par encadrant et par équipe
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en ligne sur le portail Synto
+    delai: null
+  - etape: comite
+    libelle: Sélection par le Conseil scientifique
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_88d4a9fef4.pdf
+  consulte_le: '2026-10-22'

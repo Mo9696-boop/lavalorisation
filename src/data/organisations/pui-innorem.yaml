@@ -1,0 +1,70 @@
+# Pôle universitaire d'innovation. Données établies à partir du document
+# « Les 29 Pôles Universitaires d'Innovation (PUI) — base de référence pour
+# La Valorisation », recoupé avec l'annonce du MESR et l'annexe officielle des
+# lauréats France 2030 de juillet 2023.
+#
+# Règle zéro : aucune valeur n'est déduite. Ni SIREN ni SIRET : un PUI est un
+# consortium, pas une société (voir `chef_de_file`).
+id: pui-innorem
+nom: "InnoRem"
+# Le document ne donne qu'un nom : c'est donc celui-la, et pas un « non verifie »
+# qui laisserait croire qu'une denomination plus longue attend d'etre trouvee.
+nom_complet: "InnoRem"
+sigle: null
+type: pui
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: "2023"
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: null
+chef_de_file: "Université de Reims Champagne-Ardenne"
+ville:
+  - "Reims"
+site_web: "https://www.pui-innorem.fr/le-pui/le-pui-innorem/le-pui-innorem%2C28344%2C45479.html"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Reims"
+mission: "Forme les étudiants rémois à l’entrepreneuriat et suit les projets d’étudiants, d’enseignants-chercheurs et de chercheurs ; porté par l’Université de Reims Champagne-Ardenne avec la SATT Nord et l’incubateur Innovact."
+ecosysteme: "8 membres fondateurs (Université de Reims Champagne-Ardenne, CNRS Centre-Est, INRAE, AgroParisTech, CentraleSupélec, CHU de Reims, SATT Nord, Quest for change – INNOVACT) et 14 partenaires."
+voies_valorisation: []
+# Un PUI coordonne la détection, la maturation et la création d'entreprise sur
+# son territoire : ce sont les trois stades décrits par l'appel France 2030.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: "France 2030, phase d'amorçage"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Financement maximum alloué (France 2030)"
+    valeur: 2.5
+    annee: 2023
+    unite: "M€"
+    source: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+direction: []
+sources:
+  - url: "https://web.archive.org/web/20260907171117/https://www.enseignementsup-recherche.gouv.fr/fr/poles-universitaires-d-innovation-24-projets-laureats-et-5-projets-complementaires-finances-pour-une-91733"
+    titre: "Pôles universitaires d'innovation : 24 projets lauréats et 5 projets complémentaires financés pour une phase d'amorçage — MESR, 10 juillet 2023 (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+    titre: "Annexe officielle : lauréats PUI, chefs de file et financements maximums alloués, juillet 2023"
+    consulte_le: 2026-10-03
+  - url: "https://www.pui-innorem.fr/le-pui/le-pui-innorem/le-pui-innorem%2C28344%2C45479.html"
+    titre: "Le PUI InnoRem — Pôle universitaire d’innovation de Reims"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Un PUI est un consortium territorial : il ne crée pas de structure juridique nouvelle et n'a donc ni SIREN ni SIRET propre. C'est son établissement chef de file qui répond pour lui. Financé en 2023 pour une phase d'amorçage, et non comme lauréat de la vague principale."
+note_publique: "Consortium territorial sans structure juridique propre, donc sans SIREN : son chef de file répond pour lui. Financé en 2023 pour une phase d’amorçage, et non comme lauréat de la vague principale."

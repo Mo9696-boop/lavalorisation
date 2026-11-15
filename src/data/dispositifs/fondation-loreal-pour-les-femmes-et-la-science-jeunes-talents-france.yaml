@@ -1,0 +1,93 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, echeance, selection).
+id: fondation-loreal-pour-les-femmes-et-la-science-jeunes-talents-france
+nom: Jeunes Talents France Pour les Femmes et la Science
+nom_complet: Prix Jeunes Talents France L'Oréal-UNESCO Pour les Femmes et la Science
+categorie: bourse
+niveau: national
+operateur: financeur-fondation-loreal
+financeurs:
+- financeur-fondation-loreal
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- chercheur
+- postdoc
+domaines: []
+montant_min: 15000
+montant_max: 20000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Doctorantes au moins en 2e année d'une école doctorale française, ou post-doctorantes docteures depuis janvier 2021, laboratoire
+  en France.
+calendrier:
+  type: date-limite
+  note: Programme annuel ; l'édition 2026 a clos le 23 mars 2026.
+delai_decision:
+  mois: 3
+  libelle: >-
+    Édition 2026 : clôture des candidatures le 23 mars 2026, sélection finale par le jury le 18 juin 2026 (calendrier prévisionnel
+    du règlement), soit environ 3 mois.
+  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.forwomeninscience.com
+page_officielle: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+statut: clos
+sources:
+- url: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+  document: null
+  titre: Règlement Prix France 2026 — Programme L'Oréal-UNESCO Pour les Femmes et la Science
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation L'Oréal
+financeurs_noms:
+- Fondation L'Oréal
+resume: Dotations de 15 000 € (doctorantes) ou 20 000 € (post-doctorantes) pour de jeunes chercheuses.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-02-11'
+  precision: jour
+  libelle: Lancement de l'appel 2026
+  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+- type: cloture
+  date: '2026-03-23'
+  precision: jour
+  libelle: Clôture des candidatures 2026
+  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+- type: resultats
+  date: '2026-06-18'
+  precision: jour
+  libelle: Sélection finale par le jury
+  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+depenses:
+- equipement
+- mobilite
+conditions:
+- >-
+  Doctorantes : thèse commencée au plus tard en décembre 2024, non soutenue en février 2026, école doctorale française
+- 'Post-doctorantes : thèse soutenue après janvier 2021, un an de plus par enfant'
+- 'Post-doctorantes : pas de poste permanent avant la cérémonie'
+- Laboratoire en France métropolitaine ou dans les Outre-mer
+- Ne jamais avoir été soutenue par un programme L'Oréal-UNESCO Pour les Femmes et la Science
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Candidature en ligne
+    delai: null
+  - etape: preselection
+    libelle: Présélection par un comité d'experts (avril 2026)
+    delai: null
+  - etape: comite
+    libelle: Jury indépendant de membres de l'Académie des sciences
+    delai: null
+  - etape: resultats
+    libelle: Résultats par téléphone et courriel
+    delai: null
+  audition: null
+  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+  consulte_le: '2026-10-22'

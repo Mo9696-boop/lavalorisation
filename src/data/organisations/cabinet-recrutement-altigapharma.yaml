@@ -1,0 +1,37 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-altigapharma
+nom: "Altigapharma"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+mission: "Cabinet de recrutement dédié aux industries de la santé, créé en 2006 et installé à Paris. Il recrute pour des laboratoires pharmaceutiques, des biotech et des medtech : affaires médicales, études cliniques, réglementaire, qualité, pharmacovigilance, développement pharmaceutique, production, marketing et vente."
+ville:
+  - Paris
+region: "Île-de-France"
+site_web: "https://www.altigapharma.com/"
+offres_url: "https://www.altigapharma.com/offres-emploi"
+linkedin: "https://www.linkedin.com/company/altigapharma"
+sources:
+  - url: "https://www.altigapharma.com/"
+    titre: "Accueil Altigapharma"
+    consulte_le: 2026-10-18
+  - url: "https://www.altigapharma.com/societe"
+    titre: "La société"
+    consulte_le: 2026-10-18
+  - url: "https://www.altigapharma.com/offres-emploi"
+    titre: "Les offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.altigapharma.com/offres-detail?id=W6K6S4R4&all=1"
+    titre: "Offre Medical Advisor maladies rares (Île-de-France, CDI)"
+    consulte_le: 2026-10-18
+  - url: "https://www.altigapharma.com/outsourcing"
+    titre: "Outsourcing"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Trouvé en vérifiant MacAnders (liste du propriétaire) : macanders.com ne répond pas (page OVH « site en construction » en http, échec en https) ; Altigapharma est présenté comme une marque de MacAnders par des annuaires tiers, mais son propre site dit seulement « Une société du groupe MENWAY ». Page Société : créée en décembre 2006, SAS au capital de 150 000 €, « cabinet de recrutement dédié exclusivement aux industries de la santé ». Adresse : 54 avenue Marceau, 75008 Paris. Page d'offres : recherche par type de poste et par région (France, plus Belgique et international) ; le 2026-10-18, offre récente Medical Advisor maladies rares (Île-de-France, CDI, parue le 14/10/2026), à côté d'annonces permanentes de candidature spontanée datées de 2025. Domaines repris de la liste des types de poste et de la page Outsourcing. Les missions en intérim passent par une autre filiale (Menway Emploi), pas par Altigapharma. Le texte de l'offre cite pharma, biotech et medtech. Le site ne dit pas viser les docteurs ; seule l'offre Medical Advisor cite « PhD, PharmD, MD » parmi les formations attendues, d'où cible_docteurs null. Raison sociale complète non lue dans les mentions légales."

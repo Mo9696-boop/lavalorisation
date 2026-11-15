@@ -1,0 +1,245 @@
+---
+/**
+ * La plante de l'écosystème — figure de la section 02.
+ *
+ * Une planche botanique qui pousse une seule fois, des racines aux grappes
+ * (vidéo /media/ecosysteme-plante.mp4, 9 s, fond recalé sur le papier). Les
+ * noms des acteurs sont du TEXTE HTML posé par-dessus, et chacun apparaît au
+ * moment où sa partie de la plante pousse : net, modifiable ici, lisible par
+ * les moteurs et les lecteurs d'écran.
+ *
+ * Pour changer un nom ou son moment d'apparition, modifier ÉTIQUETTES :
+ * `t` = seconde de la vidéo, `x`/`y` = position en % de l'image, `cote` =
+ * de quel côté de la plante s'écrit le nom.
+ *
+ * Sans JavaScript : l'image finale (poster) et tous les noms. La vidéo se joue
+ * une fois quand elle entre dans l'écran — y compris en mouvement réduit, à la
+ * demande du propriétaire du site (courte, sans boucle) — puis reste figée.
+ */
+const ETIQUETTES = [
+  { t: 0.8, nom: 'Laboratoires', detail: 'organismes de recherche', x: 60, y: 83, cote: 'droite' },
+  { t: 2.0, nom: 'Financeurs', detail: 'publics et privés', x: 34, y: 71, cote: 'gauche' },
+  { t: 3.0, nom: 'Transfert', detail: 'SATT, PUI, Carnot', x: 55, y: 62, cote: 'droite' },
+  { t: 5.8, nom: 'Projets en maturation', detail: '', x: 34, y: 55, cote: 'gauche' },
+  { t: 6.8, nom: 'Incubateurs', detail: 'accélérateurs', x: 68, y: 42, cote: 'droite' },
+  { t: 7.8, nom: 'Entreprises', detail: 'start-up, spin-off', x: 62, y: 19, cote: 'droite' },
+];
+---
+
+<figure class="plante" aria-labelledby="plante-legende">
+  <div class="plante__scene">
+    <video
+      class="plante__video"
+      muted
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      poster="/media/ecosysteme-plante.jpg"
+      width="900"
+      height="900"
+      aria-hidden="true"
+    >
+      <source src="/media/ecosysteme-plante.mp4" type="video/mp4" />
+    </video>
+    <ul class="plante__noms">
+      {
+        ETIQUETTES.map((e) => (
+          <li
+            class={`plante__nom plante__nom--${e.cote}`}
+            data-t={e.t}
+            style={`--x:${e.x}%; --y:${e.y}%`}
+          >
+            <span class="plante__nom-titre">{e.nom}</span>
+            {e.detail && <span class="plante__nom-detail">{e.detail}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <figcaption id="plante-legende" class="sr-only">
+    L'écosystème de la valorisation dessiné comme une plante : les laboratoires en sont les racines,
+    les financeurs le sol, le transfert la tige, et les grappes mûrissent des projets aux
+    incubateurs puis aux entreprises.
+  </figcaption>
+</figure>
+
+<script>
+  /*
+   * Se joue une fois quand la plante est bien à l'écran (30 % visible).
+   * Filet de sécurité : si la lecture ne démarre pas (navigateur qui refuse la
+   * lecture automatique, économie d'énergie, réseau), on affiche la plante
+   * finie et tous les noms au lieu de laisser un cadre vide.
+   */
+  const fig = document.querySelector<HTMLElement>('.plante');
+  const video = fig?.querySelector<HTMLVideoElement>('.plante__video');
+  const noms = fig ? [...fig.querySelectorAll<HTMLElement>('.plante__nom')] : [];
+
+  if (fig && video && 'IntersectionObserver' in window) {
+    fig.classList.add('attend');
+    const afficher = () => {
+      for (const n of noms) if (video.currentTime >= Number(n.dataset.t)) n.classList.add('est-la');
+    };
+    const tout = () => {
+      fig.classList.remove('attend');
+      noms.forEach((n) => n.classList.add('est-la'));
+    };
+    video.addEventListener('timeupdate', afficher);
+    video.addEventListener('ended', tout);
+    video.addEventListener('error', tout);
+
+    const lancer = () => {
+      video.play().catch(tout);
+      window.setTimeout(() => {
+        if (video.currentTime === 0 || video.paused) tout();
+      }, 2500);
+    };
+    const io = new IntersectionObserver(
+      (entrees) => {
+        if (entrees.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          lancer();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(video);
+  }
+</script>
+
+<style>
+  .plante {
+    margin: 0;
+    width: 100%;
+    max-width: 36rem;
+    justify-self: center;
+  }
+  /* À côté des barres (70rem+) : la planche carrée prend TOUTE la hauteur
+     de la section (du titre à la fin des barres) et déborde sur les côtés de
+     sa colonne — son fond se fond dans le papier, seule la plante se voit. */
+  @media (min-width: 70rem) {
+    .plante {
+      max-width: none;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .plante__scene {
+      flex: none;
+      height: 100%;
+      max-height: 72rem;
+      width: auto;
+    }
+    /* Planche très grande : les noms se rapprochent de la plante pour rester
+       dans la marge de la page. */
+    .plante__nom--droite {
+      left: calc(var(--x) + 1%);
+      padding-left: 1.6rem;
+    }
+    .plante__nom--gauche {
+      right: calc(100% - var(--x) + 1%);
+      padding-right: 1.6rem;
+    }
+    .plante__nom::before {
+      width: 1.2rem;
+    }
+  }
+  .plante__scene {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  /* Le fond de la vidéo est encodé un peu PLUS CLAIR que le papier, et le
+     mode « darken » garde la plus sombre des deux couleurs : le fond devient
+     exactement le papier, le dessin (plus sombre) reste intact. Aucun
+     transform/filter/z-index sur les ancêtres, sinon le fondu casse. */
+  .plante__video {
+    display: block;
+    mix-blend-mode: darken;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+  }
+  .plante__noms {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  /* Chaque nom se pose à côté de sa partie de la plante, relié par un filet
+     pointillé. `--x/--y` : le point de la plante visé, en % de l'image. */
+  .plante__nom {
+    position: absolute;
+    top: var(--y);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    transform: translateY(-50%);
+    max-width: 30%;
+    transition: opacity var(--d-long) var(--courbe);
+  }
+  .plante__nom--droite {
+    left: calc(var(--x) + 3%);
+    padding-left: 2.2rem;
+    text-align: left;
+  }
+  .plante__nom--gauche {
+    right: calc(100% - var(--x) + 3%);
+    padding-right: 2.2rem;
+    text-align: right;
+    align-items: flex-end;
+  }
+  .plante__nom::before {
+    content: '';
+    position: absolute;
+    top: 0.7em;
+    width: 1.8rem;
+    border-top: 1px dotted var(--texte-3);
+  }
+  .plante__nom--droite::before {
+    left: 0;
+  }
+  .plante__nom--gauche::before {
+    right: 0;
+  }
+  .plante__nom-titre {
+    font-family: var(--f-titre);
+    font-weight: 600;
+    font-size: var(--t-sm);
+    line-height: 1.2;
+    color: var(--texte);
+  }
+  .plante__nom-detail {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.3;
+    color: var(--texte-2);
+  }
+  /* Tant que la vidéo pousse, un nom attend sa partie de la plante. */
+  .plante.attend .plante__nom:not(.est-la) {
+    opacity: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .plante__nom--droite,
+    .plante__nom--gauche {
+      padding-inline: 0;
+    }
+    .plante__nom--droite {
+      padding-left: 1rem;
+    }
+    .plante__nom--gauche {
+      padding-right: 1rem;
+    }
+    .plante__nom::before {
+      width: 0.75rem;
+    }
+    .plante__nom-titre {
+      font-size: var(--t-xs);
+    }
+    .plante__nom-detail {
+      display: none;
+    }
+  }
+</style>

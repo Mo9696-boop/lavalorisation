@@ -1,0 +1,61 @@
+# Lot C du 2026-10-23 — société de veille scientifique et technologique (logiciel et études réalisées par ses analystes).
+# Vérifié le 2026-10-23 : site officiel ouvert (accueil, services, à propos), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-tkm
+nom: "TKM"
+nom_complet: "Technology Knowledge Metrix"
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "478151202"
+siret: "47815120200031"
+date_creation: "2004-07-01"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "38"
+adresse: "LES JARDINS L'EPIONE 4 RUE LEON BERIDOT 38500 VOIRON"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Voiron"
+site_web: "https://tkminnovation.io/"
+page_utile: "https://tkminnovation.io/solutions/services/etat-art-technologique/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "États de l'art"
+  - "Cartographie brevets et liberté d'exploitation"
+  - "Panoramas technologiques"
+  - "Veille déléguée"
+mission: "Fournit un logiciel de veille scientifique et des études par ses analystes : états de l'art, cartographies brevets, liberté d'exploitation, pour entreprises, start-up et recherche académique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://tkminnovation.io/
+    titre: "Site officiel — TKM"
+    consulte_le: 2026-10-23
+  - url: https://tkminnovation.io/solutions/services/etat-art-technologique/
+    titre: "Site officiel — TKM, études ad hoc et état de l'art technologique"
+    consulte_le: 2026-10-23
+  - url: https://tkminnovation.io/a-propos-tkm/
+    titre: "Site officiel — TKM, à propos"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/478151202
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Le site ne publie ni adresse ni numéro d'immatriculation ; rattachement au registre par le nom (TECKNOWMETRIX SAS, sigle TK METRIX) et l'année de création 2004, donnée aussi par la page « À propos ». Selon cette page, la société est issue d'un laboratoire commun avec l'Université Grenoble Alpes et l'INRA, compte plus de 20 collaborateurs et une filiale à Montréal. Le volet PI couvre cartographie, liberté d'exploitation et antériorités, sans dépôt ni défense des titres."

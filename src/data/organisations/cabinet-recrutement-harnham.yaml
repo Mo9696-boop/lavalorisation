@@ -1,0 +1,27 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-harnham
+nom: "Harnham"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "numerique-donnees"
+mission: "Cabinet de recrutement spécialisé dans les métiers de la data et de l'intelligence artificielle. Son équipe France recrute des data scientists, data engineers, analystes et ingénieurs en apprentissage automatique pour des entreprises françaises."
+ville: []
+region: null
+site_web: "https://www.harnham.com"
+offres_url: "https://www.harnham.com/job-search/?_location=france"
+linkedin: "https://www.linkedin.com/company/harnham"
+sources:
+  - url: "https://www.harnham.com/france"
+    titre: "France Data & AI Recruitment"
+    consulte_le: 2026-10-18
+  - url: "https://www.harnham.com/job-search/?_location=france"
+    titre: "Recherche d'offres, filtre France"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page France lue (équipe de 10 recruteurs). Bureaux listés : Londres, New York, Phoenix, San Francisco, Amsterdam ; aucun bureau en France. Recherche filtrée France : 1 offre (Principal Machine Learning Engineer, Paris, CDI) le 2026-10-18, donc peu d'offres. Le cabinet fait aussi du contrat/freelance. Mentions légales non lues."

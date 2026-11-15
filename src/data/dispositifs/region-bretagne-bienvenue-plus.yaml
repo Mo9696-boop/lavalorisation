@@ -1,0 +1,65 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions).
+id: region-bretagne-bienvenue-plus
+nom: Bienvenüe+
+nom_complet: Bienvenüe+
+categorie: bourse
+niveau: regional
+operateur: null
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- postdoc
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 24
+eligibilite: Chercheurs postdoctoraux internationaux recrutés par l'une des institutions d'accueil partenaires en Bretagne.
+calendrier:
+  type: date-limite
+  note: Trois appels prévus (2025, 2026, 2027) ; dates d'ouverture et de clôture publiées sur la page officielle.
+echeances:
+- type: ouverture
+  date: '2026-12-01'
+  precision: jour
+  libelle: Appel à projets « 2026 »
+  source: https://bienvenue.bretagne.bzh/fr/financer-son-projet/bienvenue/
+- type: cloture
+  date: '2027-02-16'
+  precision: jour
+  libelle: Appel à projets « 2026 » (12 h CET)
+  source: https://bienvenue.bretagne.bzh/fr/financer-son-projet/bienvenue/
+- type: resultats
+  date: '2027-06-29'
+  precision: jour
+  libelle: 'Appel à projets « 2026 » : publication des résultats'
+  source: https://bienvenue.bretagne.bzh/fr/financer-son-projet/bienvenue/
+delai_decision:
+  mois: 4
+  libelle: 'Appel « 2026 » : clôture le 16 février 2027, résultats publiés le 29 juin 2027, soit environ 4 mois.'
+  source: https://bienvenue.bretagne.bzh/fr/financer-son-projet/bienvenue/
+  consulte_le: '2026-10-08'
+site_web: https://bienvenue.bretagne.bzh
+page_officielle: https://bienvenue.bretagne.bzh/fr/financer-son-projet/bienvenue/
+statut: actif
+sources:
+- url: https://bienvenue.bretagne.bzh/fr/financer-son-projet/bienvenue/
+  document: null
+  titre: Bienvenüe+ — Région Bretagne
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Bretagne
+financeurs_noms:
+- Union européenne — HORIZON-MSCA-COFUND
+- Région Bretagne
+- Institutions d'accueil partenaires
+resume: Recrutement de chercheurs postdoctoraux internationaux pour des projets de recherche de 24 mois en Bretagne.
+region: Bretagne
+conditions:
+- Unité de recherche d'accueil située en Bretagne

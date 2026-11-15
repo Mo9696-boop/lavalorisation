@@ -1,0 +1,62 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-shadok"
+nom: "Le Shadok"
+nom_complet: null
+sigle: null
+type: "autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "923542633"
+siret: "92354263300014"
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: "67"
+adresse: "CSC DU NEUHOF 8 RUE GEORGES EPSTEIN 67100 STRASBOURG"
+chef_de_file: null
+rattachement: null
+nature: "Association de droit local (Alsace-Moselle) (catégorie juridique 9260 au répertoire SIRENE)"
+ville:
+  - "Strasbourg"
+site_web: "https://shadok-strasbourg.eu/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Cultures numériques"
+mission: "Tiers-lieu des cultures numériques de Strasbourg, qui propose ateliers, formations et événements pour apprendre, créer et réfléchir aux usages du numérique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://shadok-strasbourg.eu/"
+    titre: "Site officiel — Le Shadok"
+    consulte_le: 2026-10-03
+  - url: "https://shadok-strasbourg.eu/mentions-legales/"
+    titre: "Le Shadok — Mentions légales (site édité par l'association La Cybergrange, 8 rue Georges Epstein 67100 Strasbourg)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/923542633"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — CYBERGRANGE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Site édité par l'association La Cybergrange (mentions légales), retrouvée au registre sous le nom CYBERGRANGE (même adresse, active). Le site ne présente aucune offre d'incubation : type passé à `autre`, pertinence de la fiche dans l'annuaire des incubateurs à revoir. Libellé au registre : « CYBERGRANGE ». Type changé de `incubateur-autre` en `autre` le 2026-10-01 (le site présente un tiers-lieu culturel et numérique, sans programme d'incubation)."
+note_publique: "Tiers-lieu culturel et numérique édité par l’association La Cybergrange, sans programme d’incubation présenté sur son site."

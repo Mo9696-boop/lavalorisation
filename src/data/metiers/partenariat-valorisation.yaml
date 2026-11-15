@@ -1,0 +1,104 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/partenariat-valorisation).
+# Ajouté le 2026-10-02 (proposition du TODO-DONNEES-metiers-2026-10-02.md, § 4) :
+# l’emploi-type générique de la recherche publique, absent du référentiel C.U.R.I.E.
+# en tant que fiche mais cité dans ses passerelles (fiche Gestionnaire PI, p. 8 :
+# « Chargé.e de partenariat et valorisation »).
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources, abrégées dans les commentaires :
+#   [REFERENS] MESR, REFERENS III, emploi-type J2B43, fiche :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43
+#              contenu lu le 2026-10-02 dans le jeu de données officiel (API records, referens_id = J2B43) :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ONISEP]   https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche
+#   [CURIE]    Réseau C.U.R.I.E., référentiel des métiers (PDF), p. 8 (passerelle).
+#
+# Phrase de mission du site (src/lib/metiers.ts) : la « mission » de J2B43,
+# « Proposer et réaliser des opérations de partenariat et de valorisation ».
+
+id: "partenariat-valorisation"
+metier: "Chargé·e de partenariat et de valorisation"
+appellations:
+  - "Chargé-e du partenariat et de la valorisation de la recherche"   # source: [REFERENS] J2B43 (intitulé officiel)
+  - "Chargé de la valorisation de la recherche"                       # source: [REFERENS] J2B43 (intitulé précédent, J2A21)
+  - "Chargé / Chargée de valorisation de la recherche"                # source: [ONISEP] (titre de la fiche)
+  - "Chargé / chargée d’affaires en valorisation"                     # source: [ONISEP] (synonyme)
+  - "Chargé·e de partenariat et valorisation"                         # source: [CURIE] p. 8 (passerelle de la fiche Gestionnaire PI)
+fiches_officielles:
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B43"
+    intitule: "Chargé-e du partenariat et de la valorisation de la recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+  - organisme: "ONISEP"
+    code: null
+    intitule: "Chargé / Chargée de valorisation de la recherche"
+    url: "https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche"
+missions:
+  - "Accompagner les scientifiques dans le montage de leurs projets."                                   # source: [REFERENS] J2B43, activités principales
+  - "Évaluer le contexte et les enjeux pour proposer un cadre adapté."                                   # source: [REFERENS] J2B43
+  - "Négocier et rédiger les contrats de partenariat et de valorisation."                                # source: [REFERENS] J2B43
+  - "Suivre les partenariats et en rendre compte : bilans, tableaux de bord, rapports d’activité."       # source: [REFERENS] J2B43
+  - "Assurer les relations entre les laboratoires et les partenaires de la valorisation, en France et à l’international."  # source: [REFERENS] J2B43
+  - "Piloter les aspects logistiques, administratifs et financiers de la valorisation de la propriété intellectuelle."      # source: [REFERENS] J2B43
+  - "Détecter les projets à potentiel de valorisation dans les laboratoires."                             # source: [REFERENS] J2B43
+  - "Sensibiliser et former les chercheurs à la protection des résultats de la recherche."                # source: [REFERENS] J2B43
+competences:
+  - "Droit des contrats et droit de la propriété intellectuelle."                                        # source: [REFERENS] J2B43, connaissances
+  - "Organisation et fonctionnement de l’enseignement supérieur et de la recherche publique."           # source: [REFERENS] J2B43, connaissances
+  - "Méthodologie de conduite de projet."                                                                # source: [REFERENS] J2B43, connaissances
+  - "Conduire une négociation ; établir des relations."                                                  # source: [REFERENS] J2B43, compétences opérationnelles
+  - "Concevoir des tableaux de bord ; élaborer des études de faisabilité."                               # source: [REFERENS] J2B43, compétences opérationnelles
+  - "Anglais de niveau B1 à B2."                                                                         # source: [REFERENS] J2B43, connaissances
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines souhaités : scientifique, juridique, conduite de projet, management de l’innovation (prérequis de l’emploi-type J2B43, catégorie A, ingénieur d’études)."  # source: [REFERENS] J2B43
+  - source: "Onisep"
+    niveau: "Bac+5 minimum : diplôme d’ingénieur ou master (domaine concerné, droit de la PI, management de l’innovation) ; doctorat demandé par certains recruteurs."                    # source: [ONISEP]
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077 (fiche nationale active, Université Paris-Saclay certificatrice)
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche"   # source: [REFERENS] J2B43 (« les laboratoires de l’établissement »)
+  - "Organisme de recherche"                                    # source: [ONISEP]
+  - "Grand groupe privé"                                        # source: [ONISEP]
+  - "Cabinet de conseil en innovation"                          # source: [ONISEP]
+  - "Association de valorisation de la recherche"              # source: [ONISEP]
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+    titre: "REFERENS III – J2B43 Chargé-e du partenariat et de la valorisation de la recherche"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json"
+    titre: "MESR – jeu de données REFERENS III (fr-esr_referentiel_metier_referens_3)"
+    consulte_le: 2026-10-02
+  - url: "https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-de-valorisation-de-la-recherche"
+    titre: "ONISEP – Chargé / Chargée de valorisation de la recherche"
+    consulte_le: 2026-10-02
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique (passerelle, p. 8)"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 Innovation et valorisation de la recherche (IVR)"
+    consulte_le: 2026-10-02
+  - url: "https://www.francecompetences.fr/recherche/rncp/41077"
+    titre: "France compétences – RNCP41077 Master Innovation, entreprise et société"
+    consulte_le: 2026-10-02
+notes: >-
+  Métier « chapeau » de la recherche publique : dans REFERENS III, J2B43 réunit la
+  détection, la sensibilisation, les contrats, la PI et la veille, que le référentiel
+  C.U.R.I.E. découpe en fiches distinctes. Rangé dans la famille « Ingénierie de
+  projet » parce que ses deux premières activités sont le montage des projets et la
+  négociation des contrats de partenariat. Pas de fiche C.U.R.I.E. propre, donc pas de
+  passerelles publiées. ROME : aucune fiche « valorisation de la recherche ». Aucune
+  enquête de rémunération publiée ; le salaire débutant affiché par l’ONISEP vise
+  « un chargé de recherche … CNRS », un autre métier (voir transfert-de-technologie.yaml),
+  non retenu.
+passerelles: []

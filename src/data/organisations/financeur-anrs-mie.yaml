@@ -1,0 +1,96 @@
+# Financeurs cités par les dispositifs (opérateurs sans fiche), fiche créée le 2026-10-12.
+# Vérifié le 2026-10-12 : site officiel (financements, l'agence en bref, organisation et gouvernance, mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-anrs-mie
+nom: ANRS MIE
+nom_complet: ANRS Maladies infectieuses émergentes
+sigle: ANRS MIE
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: null
+siret: null
+date_creation: '2021'
+remplace_par: null
+region: National
+departement: null
+adresse: PariSanté Campus, 2 rue d'Oradour-sur-Glane, 75015 Paris
+chef_de_file: null
+rattachement: Inserm (agence autonome de l'Inserm), sous la tutelle des ministères chargés de la Recherche et de la Santé
+nature: Agence autonome de l'Inserm (site officiel)
+ville:
+- Paris
+site_web: https://anrs.fr/
+page_utile: https://anrs.fr/financements/
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Projets de recherche et contrats d'initiation d'une recherche
+- Infrastructures, équipements de recherche et chaires
+- 'Jeunes chercheurs : allocations doctorales et postdoctorales, gratifications de master, mobilités, jeunes équipes'
+- Soutien aux colloques et publications
+mission: L'ANRS MIE finance et coordonne la recherche sur le VIH/sida, les hépatites virales, les infections sexuellement
+  transmissibles, la tuberculose et les maladies infectieuses émergentes. Ses appels à projets sont ouverts aux équipes de
+  recherche françaises.
+ecosysteme: null
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- maladies infectieuses
+- VIH/sida
+- hépatites virales
+- tuberculose
+effectif: 146
+label: null
+label_valide_jusqu_a: null
+chiffres:
+- indicateur: Crédits mobilisés pour la recherche, issus de la subvention d'État
+  valeur: 49000000
+  annee: 2025
+  unite: €
+  source: https://anrs.fr/qui-sommes-nous/lagence-en-bref/
+- indicateur: Montant investi dans les projets financés par appels à projets
+  valeur: 34400000
+  annee: 2025
+  unite: €
+  source: https://anrs.fr/qui-sommes-nous/lagence-en-bref/
+- indicateur: Projets financés par appels à projets
+  valeur: 67
+  annee: 2025
+  unite: null
+  source: https://anrs.fr/qui-sommes-nous/lagence-en-bref/
+direction:
+- nom: Yazdan Yazdanpanah
+  fonction: Directeur
+  source: https://anrs.fr/qui-sommes-nous/organisation-gouvernance/
+- nom: Hervé Raoul
+  fonction: Directeur adjoint
+  source: https://anrs.fr/qui-sommes-nous/organisation-gouvernance/
+sources:
+- url: https://anrs.fr/financements/
+  titre: ANRS MIE — Financements
+  consulte_le: '2026-10-12'
+- url: https://anrs.fr/qui-sommes-nous/lagence-en-bref/
+  titre: ANRS MIE — L'agence en bref (chiffres clés 2025)
+  consulte_le: '2026-10-12'
+- url: https://anrs.fr/qui-sommes-nous/organisation-gouvernance/
+  titre: ANRS MIE — Organisation et gouvernance
+  consulte_le: '2026-10-12'
+- url: https://anrs.fr/mentions-legales/
+  titre: ANRS MIE — Mentions légales
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=ANRS
+  titre: Registre (recherche-entreprises.api.gouv.fr) — aucune unité active au nom de l'ANRS MIE ; l'ancienne Agence nationale
+    de recherches sur le sida (SIREN 180089385) y figure comme cessée
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: 'SIREN et SIRET laissés vides : le registre ne contient aucune unité active au nom de l''ANRS MIE (agence autonome
+  de l''Inserm, SIREN Inserm 180036048) et l''ancienne ANRS (SIREN 180089385) y est cessée. Date de création : « née en 2021
+  de la fusion de l''ANRS et du consortium REACting de l''Inserm » (L''agence en bref). Effectif : 146 collaborateurs et
+  collaboratrices (chiffres clés 2025). Page d''accueil anrs.fr : un contrôle anti-robot s''est affiché une fois, les pages
+  internes se sont ouvertes normalement.'

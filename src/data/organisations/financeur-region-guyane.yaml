@@ -1,0 +1,60 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-guyane"
+nom: "Collectivité Territoriale de Guyane"
+nom_complet: "Collectivité Territoriale de Guyane"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200052678"
+siret: "20005267800014"
+date_creation: null
+remplace_par: null
+region: "Guyane"
+departement: null
+adresse: "Hôtel de la CTG, carrefour de Suzini, 4179 route de Montabo, 97300 Cayenne"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale à statut particulier ; catégorie juridique 7229 au répertoire SIRENE"
+ville:
+  - "Cayenne"
+site_web: "https://www.ctguyane.fr/"
+page_utile: "https://www.ctguyane.fr/la-ctg-lance-un-appel-a-candidatures-pour-4-allocations-de-recherche/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Allocations de recherche pour doctorants (histoire, cultures et patrimoines de Guyane)"
+  - "Territoire : Guyane"
+mission: "La Collectivité Territoriale de Guyane soutient des travaux de recherche sur l'histoire, les cultures et les patrimoines de Guyane, notamment par des allocations de recherche attribuées à des étudiants inscrits en thèse."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "recherche"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.ctguyane.fr/"
+    titre: "Collectivité Territoriale de Guyane — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ctguyane.fr/mentions-legales/"
+    titre: "Collectivité Territoriale de Guyane — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ctguyane.fr/la-ctg-lance-un-appel-a-candidatures-pour-4-allocations-de-recherche/"
+    titre: "Collectivité Territoriale de Guyane — Appel à candidatures pour 4 allocations de recherche (2026-2027)"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200052678"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — COLLECTIVITE TERRITORIALE DE GUYANE, SIREN 200052678, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. La Collectivité Territoriale de Guyane exerce les compétences d'une région."
+note_publique: "La Collectivité Territoriale de Guyane exerce les compétences d’une région."

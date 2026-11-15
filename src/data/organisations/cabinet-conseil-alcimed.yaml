@@ -1,0 +1,62 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-alcimed
+nom: "ALCIMED"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "393334222"
+siret: "39333422200022"
+date_creation: "1993-12-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "57 BOULEVARD DE MONTMORENCY 75016 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.alcimed.com/fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/393334222"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation"
+  - "R&D"
+  - "biotech"
+  - "pharma"
+  - "santé"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 9"
+    consulte_le: 2026-09-14
+  - url: https://www.alcimed.com/fr/
+    titre: "Site officiel — ALCIMED"
+    consulte_le: 2026-10-03
+  - url: https://www.alcimed.com/fr/mentions-legales/
+    titre: "Mentions légales du site — ALCIMED"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/393334222
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : numéro RCS donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

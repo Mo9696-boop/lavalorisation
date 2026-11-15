@@ -1,0 +1,41 @@
+---
+/**
+ * Icône au trait. Les tracés et le type vivent dans src/lib/icones.ts.
+ *
+ * Le site n'en avait AUCUNE : un seul `<svg>` dans tout le projet, le logotype.
+ * C'était la première raison pour laquelle il ressemblait à une maquette plutôt
+ * qu'à un site — des rectangles de couleur et du texte, sans repère visuel.
+ *
+ * Décorative par défaut : le libellé voisin porte déjà le sens, donc l'icône
+ * est masquée aux lecteurs d'écran plutôt que de répéter l'information.
+ */
+import { TRACES, type NomIcone } from '../lib/icones';
+
+interface Props {
+  nom: NomIcone;
+  /** Côté du carré, en px. */
+  taille?: number;
+  /** À renseigner seulement si l'icône est seule à porter le sens. */
+  titre?: string | null;
+}
+const { nom, taille = 24, titre = null } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={taille}
+  height={taille}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={titre ? 'img' : 'presentation'}
+  aria-hidden={titre ? undefined : 'true'}
+  aria-label={titre ?? undefined}
+  focusable="false"
+  style="display: block; flex-shrink: 0"
+>
+  {titre && <title>{titre}</title>}
+  <path d={TRACES[nom]} />
+</svg>

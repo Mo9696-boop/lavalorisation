@@ -1,0 +1,69 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-makesense"
+nom: "makesense"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "797715224"
+siret: "79771522400045"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "75"
+adresse: "11 RUE BISCORNET 75012 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://makesense.org/"
+page_utile: "https://france.makesense.org/entrepreneurs/rejoindre-lincubateur/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Mission sociale et environnementale"
+mission: "Association qui crée des outils et programmes de mobilisation citoyenne et accompagne, via son incubateur, des entrepreneurs dont les projets répondent à des enjeux sociaux et environnementaux."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "7. Greentech / climat / énergie / transition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://makesense.org/"
+    titre: "Site officiel — makesense"
+    consulte_le: 2026-10-03
+  - url: "https://makesense.org/mentions-legales-donnees-personnelles/"
+    titre: "makesense — Mentions légales (SIREN 797715224)"
+    consulte_le: 2026-10-01
+  - url: "https://france.makesense.org/entrepreneurs/rejoindre-lincubateur/"
+    titre: "makesense — Rejoindre l'incubateur"
+    consulte_le: 2026-10-01
+  - url: "https://medium.com/@MakeSenseorg/le-sensecube-recrute-sa-nouvelle-promotion-de-start-ups-7c532dca952c"
+    titre: "makesense (compte Medium) — Le SenseCube recrute sa nouvelle promotion de start-up"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/797715224"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — MAKESENSE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIREN donné par les mentions légales, conforme au registre. Adresse : le registre donne 11 rue Biscornet 75012 Paris, les mentions légales 36 rue Étienne Dolet 75020 Paris — l'adresse du registre est retenue. L'incubateur de makesense s'appelait SenseCube (publication de makesense sur Medium ; le site sensecube.cc ne répond plus) : l'ancienne fiche incubateur-sensecube est fusionnée ici le 2026-10-01. Une association SENSECUBE (SIREN 802145375) reste active au registre. Libellé au registre : « MAKESENSE »."
+note_publique: "L’incubateur de makesense s’appelait SenseCube. Les mentions légales indiquent le 36 rue Étienne Dolet, Paris 20e ; le registre, le 11 rue Biscornet, retenu ici."

@@ -1,0 +1,74 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: eit-health-tto-beyond-the-lab
+nom: EIT Health — appel aux bureaux de transfert (Beyond the Lab)
+nom_complet: >-
+  EIT Health, Technology Transfer Offices & Entrepreneurship Support Call (programme Beyond the Lab: From Research to Venture)
+categorie: subvention
+niveau: europeen
+operateur: null
+financeurs: []
+operateur_nom: EIT Health
+financeurs_noms:
+- Institut européen d'innovation et de technologie (EIT)
+resume: Finance des bureaux de transfert qui accompagnent des chercheurs en santé vers la création de start-up.
+region: null
+stades:
+- incubation
+beneficiaires:
+- etablissement
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Consortium de deux bureaux de transfert de technologie et d'un acteur de l'accompagnement ; jusqu'à 77 000 € en 2027 et
+  77 000 € en 2028.
+calendrier:
+  type: date-limite
+  note: Appel ouvert du 2 septembre au 2 novembre 2026.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-09-02'
+  precision: jour
+  libelle: "Ouverture de l'appel"
+  source: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
+- type: cloture
+  date: '2026-11-02'
+  precision: jour
+  libelle: "Clôture de l'appel"
+  source: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
+- type: resultats
+  date: '2026-11-06'
+  precision: jour
+  libelle: "Notification d'éligibilité"
+  source: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
+taux_reussite: null
+delai_decision: null
+site_web: https://eithealth.eu
+page_officielle: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
+statut: actif
+sources:
+- url: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
+  document: null
+  titre: Technology Transfer Offices & Entrepreneurship Support Call — EIT Health
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Consortium de deux bureaux de transfert et d'un acteur de l'accompagnement à la création
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Candidature
+    delai: null
+  - etape: eligibilite
+    libelle: Notification d'éligibilité le 6 novembre 2026
+    delai: null
+  audition: null
+  source: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
+  consulte_le: '2026-10-22'

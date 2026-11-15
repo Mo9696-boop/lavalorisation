@@ -1,0 +1,448 @@
+---
+/**
+ * Le résultat d'un parcours de « Qui contacter ? ».
+ *
+ * Deux usages, un seul gabarit :
+ *   - `reponses` absent (null) : la version de l'outil. TOUT est rendu, chaque
+ *     élément conditionnel porte sa condition (`data-si`), chaque structure
+ *     ses régions et ses secteurs ; le script de la page n'affiche que ce qui
+ *     correspond aux réponses lues dans l'adresse ;
+ *   - `reponses` fourni : la version sans JavaScript, calculée au build pour
+ *     le cas le plus courant du parcours (`defaut` dans les données).
+ *
+ * Les sept blocs, dans l'ordre demandé : Votre prochain interlocuteur,
+ * Pourquoi, Ce qu'il peut faire pour vous, Avant de le contacter, Où trouver
+ * le contact, Autres pistes, Ce qui dépend de votre situation.
+ */
+import TexteQC from './TexteQC.astro';
+import ChercherEtablissement from './ChercherEtablissement.astro';
+import type { Groupe, Morceau, Outil, Renvoi, Situation, Texte, Tuile } from '../../lib/qui-contacter';
+import { correspond, listeNoms, SECTEUR_LIBRE, type Condition } from '../../lib/qui-contacter-regles';
+import { PROFILS, TOUS_LES_STADES } from '../../lib/trouver';
+import { FAMILLES, urlMetier } from '../../lib/metiers';
+import { urlStade } from '../../lib/financement';
+import { STADES } from '../../content.config';
+import { NOMS_STADES, type CleStade } from '../../lib/stades';
+
+interface Props {
+  s: Situation;
+  outil: Outil;
+  /** null : version de l'outil (le script choisit). Sinon : les réponses du cas courant. */
+  reponses?: Record<string, string> | null;
+  /** Niveau des intertitres : 2 dans l'outil, 3 dans la liste sans JavaScript. */
+  niveau?: 2 | 3;
+}
+const { s, outil, reponses = null, niveau = 2 } = Astro.props;
+const interactif = reponses === null;
+const H = niveau === 2 ? 'h2' : 'h3';
+const H2 = niveau === 2 ? 'h3' : 'h4';
+
+const montre = (si: Condition | null) => interactif || correspond(si, reponses!);
+const cond = (si: Condition | null) => (interactif && si ? { 'data-si': JSON.stringify(si) } : {});
+const garder = <T extends { si: Condition | null }>(l: T[]) => l.filter((x) => montre(x.si));
+
+/* Une structure passe-t-elle les filtres (version sans JavaScript) ? */
+const secteur = reponses?.secteur;
+const region = reponses?.region;
+function filtrer(g: Groupe): Tuile[] | 'sans-region' | 'sans-secteur' {
+  if (g.filtres.includes('region') && !region) return 'sans-region';
+  const parSecteur = g.filtres.includes('secteur') && secteur && secteur !== SECTEUR_LIBRE;
+  if (g.filtres.includes('secteur') && !parSecteur && !g.filtres.includes('region')) return 'sans-secteur';
+  const garde = g.tuiles.filter((t) => (!region || !g.filtres.includes('region') || t.regions.includes(region)) && (!parSecteur || t.secteurs.includes(secteur!)));
+  return parSecteur ? [...garde].sort((a, b) => focus(a) - focus(b)) : garde;
+}
+/* Même secteur, autres régions (version sans JavaScript) : seulement quand
+   une région ET un secteur sont choisis. */
+function ailleurs(g: Groupe): Tuile[] {
+  if (!g.ailleurs || !region || !secteur || secteur === SECTEUR_LIBRE) return [];
+  return g.tuiles.filter((t) => !t.regions.includes(region) && t.secteurs.includes(secteur));
+}
+
+/* Sans secteur choisi, un groupe filtré par secteur ne dit jamais « de votre secteur ». */
+const sansSecteur = !secteur || secteur === SECTEUR_LIBRE;
+const titreDe = (g: Groupe) => (!interactif && sansSecteur && g.titreSansSecteur ? g.titreSansSecteur : g.titre);
+const videDe = (g: Groupe) => (!interactif && sansSecteur && g.videSansSecteur ? g.videSansSecteur : g.vide);
+
+const lienSituation = (cle: string) => (interactif ? `/qui-contacter?situation=${cle}` : `#cas-${cle}`);
+const autres = outil.situations.filter((x) => x.special !== 'carte');
+/* Le titre de la carte dit le nombre réel de parcours, en lettres. */
+const NOMBRES: Record<number, string> = { 5: 'cinq', 6: 'six', 7: 'sept', 8: 'huit', 9: 'neuf' };
+const optionsStade = [...STADES, TOUS_LES_STADES] as string[];
+const nomStade = (c: string) => (c === TOUS_LES_STADES ? null : NOMS_STADES[c as CleStade]);
+
+const interlocuteur = garder(s.interlocuteur);
+const groupes = s.groupes.filter((g) => montre(g.si));
+
+/* {premier:…}, version sans JavaScript : la première structure de ce type
+   que montrent les groupes filtrés par région (jamais une liste nationale). */
+const premierStatique = (types: string[], tous = false): string | null => {
+  const noms: string[] = [];
+  for (const g of groupes) {
+    if (!g.filtres.includes('region')) continue;
+    const f = filtrer(g);
+    if (!Array.isArray(f)) continue;
+    for (const t of f) if (types.includes(t.cleType) && !noms.includes(t.nom)) noms.push(t.nom);
+  }
+  if (!noms.length) return null;
+  return tous ? listeNoms(noms) : noms[0];
+};
+/* Sur une fiche, quand un secteur est choisi : le domaine qui l'y range,
+   et combien elle en a (« Santé (1 de ses 11 domaines) »). */
+const mentionsParSecteur = (t: Tuile) =>
+  JSON.stringify(
+    Object.fromEntries(
+      Object.entries(t.domaines).map(([s, d]) => [s, t.nbDomaines > d.length ? `${d.join(' · ')} (${d.length} de ses ${t.nbDomaines} domaines)` : d.join(' · ')]),
+    ),
+  );
+/* Ordre quand un secteur est choisi : d'abord les structures consacrées à ce
+   seul secteur, puis celles qui en couvrent le moins. */
+const focus = (t: Tuile) => t.secteurs.length * 100 + t.nbDomaines;
+const avecPremier = (t: { morceaux: Morceau[] }) => t.morceaux.some((m) => 'premier' in m);
+/* Sans JavaScript, un texte dont la structure manque n'est pas montré. */
+const montrable = (t: Texte) => !avecPremier(t) || interactif || t.morceaux.every((m) => !('premier' in m) || premierStatique(m.premier, m.tous));
+const action = garder(s.action).filter(montrable);
+const messages = interactif ? s.message : s.message.filter((m) => correspond(m.si, reponses!)).slice(0, 1);
+const attrsTexte = (t: Texte) => ({ ...cond(t.si), ...(interactif && avecPremier(t) ? { 'data-premier-requis': '' } : {}) });
+const etabStatique = !interactif && (s.chercherEtablissement || groupes.some((g) => { const f = filtrer(g); return Array.isArray(f) && f.length === 0; }));
+---
+
+{
+  s.special === 'carte' ? (
+    <section class="qc-bloc qc-carte" aria-labelledby={`${s.cle}-${niveau}-carte`}>
+      <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-carte`}>Les {NOMBRES[autres.length] ?? autres.length} parcours</H>
+      <p class="qc-bloc__chapo">Chacun pose une à trois questions, puis indique qui contacter. Prenez celui qui ressemble le plus à votre cas ; vous pourrez changer d'avis.</p>
+      <ol class="qc-carte__liste">
+        {autres.map((x, i) => (
+          <li class="qc-carte__route">
+            <span class="qc-carte__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <H2 class="qc-carte__titre">{x.choix}</H2>
+            <p class="qc-carte__resume">{x.resume}</p>
+            <a class="bouton bouton--secondaire qc-carte__aller" href={lienSituation(x.cle)} data-situation={interactif ? x.cle : undefined}>
+              Choisir ce parcours
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ) : (
+    <>
+      {/* ------------------------------------------------ 0. Votre première action */}
+      {(action.length > 0 || messages.length > 0) && (
+        <section class="qc-bloc qc-action" aria-labelledby={`${s.cle}-${niveau}-action`}>
+          <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-action`}>Votre première action</H>
+          {action.length > 0 && (
+            <ol class="qc-coches qc-action__etapes" data-etapes>
+              {action.map((t) => (
+                <li {...attrsTexte(t)}><TexteQC morceaux={t.morceaux} premier={premierStatique} /></li>
+              ))}
+              {/* Une liste de la région vide : on le dit, et on montre où chercher. */}
+              {interactif && s.groupes.some((g) => g.filtres.includes('region')) && (
+                <>
+                  <li data-vide-voisines hidden>
+                    Pour <span data-vide-quoi></span>, le site ne recense rien <span data-region-en>dans votre région</span>&nbsp;: les listes plus bas montrent les structures des régions voisines (<span data-voisines-noms></span>). Écrivez à la plus proche de chez vous.
+                  </li>
+                  <li data-vide-rien hidden>
+                    Pour <span data-vide-quoi></span>, le site ne recense rien <span data-region-en>dans votre région</span>&nbsp;: utilisez la recherche par établissement et la liste complète, plus bas.
+                  </li>
+                </>
+              )}
+            </ol>
+          )}
+          {messages.map((m) => (
+            <div class="qc-message" {...cond(m.si)} data-message>
+              <p class="qc-message__titre">Un message à adapter, puis à envoyer</p>
+              <div class="qc-message__corps" data-message-texte>
+                <p><span class="qc-message__champ">À&nbsp;:</span>{' '}<TexteQC morceaux={m.a} premier={premierStatique} /></p>
+                <p><span class="qc-message__champ">Objet&nbsp;:</span>{' '}<TexteQC morceaux={m.objet} premier={premierStatique} /></p>
+                {(interactif ? m.lignes : m.lignes.filter((l) => correspond(l.si, reponses!)).filter(montrable)).map((l) => (
+                  <p {...attrsTexte(l)}><TexteQC morceaux={l.morceaux} premier={premierStatique} /></p>
+                ))}
+              </div>
+              <p class="qc-message__aide">Remplacez les passages entre crochets [ ] avant d’envoyer.</p>
+              {interactif && (
+                <p class="qc-message__actions">
+                  <button type="button" class="bouton bouton--secondaire" data-copier-message>Copier le message</button>
+                  <span class="qc-message__etat" data-copie-message-etat aria-live="polite"></span>
+                </p>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* ------------------------------------------------ 1. Interlocuteur */}
+      <section class="qc-bloc qc-bloc--tete" aria-labelledby={`${s.cle}-${niveau}-qui`}>
+        <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-qui`}>Votre prochain interlocuteur</H>
+        <div class="qc-qui">
+          {interlocuteur.map((t: Texte) => (
+            <p class="qc-qui__nom" {...cond(t.si)}><TexteQC morceaux={t.morceaux} /></p>
+          ))}
+          {garder(s.precision).map((t) => (
+            <p class="qc-qui__precision" {...cond(t.si)}><TexteQC morceaux={t.morceaux} /></p>
+          ))}
+        </div>
+
+        {garder(s.rappel).map((t) => (
+          <p class="qc-rappel" {...cond(t.si)}>
+            <span class="qc-rappel__mot">Avant de publier</span>
+            <TexteQC morceaux={t.morceaux} />
+          </p>
+        ))}
+
+        {s.special === 'financement' && (
+          optionsStade.filter((c) => interactif || c === reponses!.stade).map((c) => (
+            <div class="qc-special" {...cond({ stade: c })}>
+              <p class="qc-special__titre">
+                {nomStade(c) ? <>Ouvrir le moteur, réglé sur le stade « {nomStade(c)} » :</> : <>Ouvrir le moteur, pour tous les stades :</>}
+              </p>
+              <ul class="qc-profils">
+                {PROFILS.map((p) => (
+                  <li><a class="bouton bouton--secondaire" href={`/financement/trouver?pour=${p.cle}&stade=${c}`}>{p.nom}</a></li>
+                ))}
+              </ul>
+              <p class="qc-special__note">Le bouton dépend de qui porte la demande ; le moteur vous demandera ensuite votre région.</p>
+              <p class="qc-special__page">
+                {nomStade(c) ? (
+                  <a href={urlStade(c)}>La page du stade « {nomStade(c)} » : ce qu'il finance, et qui finance</a>
+                ) : (
+                  <a href="/financement/par-stade">Les six stades d'un projet, et les aides de chacun</a>
+                )}
+              </p>
+            </div>
+          ))
+        )}
+
+        {s.special === 'metiers' && (
+          [...FAMILLES.map((f) => f.id), 'tout'].filter((c) => interactif || c === reponses!.famille).map((c) => {
+            const f = FAMILLES.find((x) => x.id === c);
+            return (
+              <div class="qc-special" {...cond({ famille: c })}>
+                {f ? (
+                  <>
+                    <p class="qc-special__titre">Les métiers de la famille « {f.label} »</p>
+                    <ul class="qc-metiers">
+                      {f.metiers.map((m) => (
+                        <li>
+                          <a href={urlMetier(m.slug)}>{m.titre}</a>
+                          <span>{m.mission}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="qc-special__page"><a href={`/carriere/metiers-et-parcours#fm-${f.id}`}>Cette famille sur la page Métiers et parcours</a></p>
+                  </>
+                ) : (
+                  <>
+                    <p class="qc-special__titre">Les six familles de métiers</p>
+                    <ul class="qc-metiers">
+                      {FAMILLES.map((x) => (
+                        <li>
+                          <a href={`/carriere/metiers-et-parcours#fm-${x.id}`}>{x.label}</a>
+                          <span>{x.metiers.map((m) => m.titre).join(' · ')}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="qc-special__page"><a href="/carriere/metiers-et-parcours">Tous les métiers, sur la page Métiers et parcours</a></p>
+                  </>
+                )}
+              </div>
+            );
+          })
+        )}
+
+        {groupes.map((g) => {
+          const f = interactif ? null : filtrer(g);
+          return (
+            <div class="qc-groupe" {...cond(g.si)} data-groupe={interactif ? g.filtres.join(' ') : undefined}>
+              <H2
+                class="qc-groupe__titre"
+                data-titre={interactif && g.titreSansSecteur ? g.titre : undefined}
+                data-titre-libre={interactif && g.titreSansSecteur ? g.titreSansSecteur : undefined}
+              >
+                {titreDe(g)}
+              </H2>
+              {g.intro && <p class="qc-groupe__intro"><TexteQC morceaux={g.intro} /></p>}
+              {interactif ? (
+                <>
+                  <ul class="qc-orgas" role="list">
+                    {g.tuiles.map((t) => (
+                      <li class="qc-orga" data-type={t.cleType} data-focus={focus(t)} data-mentions={g.filtres.includes('secteur') ? mentionsParSecteur(t) : undefined} data-regions={t.regions.join(' ')} data-secteurs={t.secteurs.join(' ')}>
+                        <a class="qc-orga__nom" href={t.href}>{t.nom}</a>
+                        <span class="qc-orga__type">{t.type}</span>
+                        {t.mention && <span class="qc-orga__mention" data-mention-base={t.mention}>{t.mention}</span>}
+                        <span class="qc-orga__officiel">
+                          {t.lien && <a href={t.lien.url} rel="noopener">{t.lien.hote}</a>}
+                          {t.verifie && <span class="statut statut--verifie">Vérifié le {t.verifie}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p
+                    class="qc-groupe__vide"
+                    data-vide
+                    data-vide-secteur={g.videSansSecteur ? g.vide : undefined}
+                    data-vide-libre={g.videSansSecteur ?? undefined}
+                    hidden
+                  >
+                    {g.vide}
+                  </p>
+                  {g.filtres.includes('region') && (
+                    <p class="qc-groupe__voisines" data-voisines hidden>
+                      Les plus proches, dans les régions voisines (<span data-voisines-noms></span>)&nbsp;:
+                    </p>
+                  )}
+                  {g.ailleurs && (
+                    <details class="qc-ailleurs" data-ailleurs hidden>
+                      <summary class="qc-ailleurs__titre"><span>{g.ailleurs} (<span data-ailleurs-n>0</span>)</span></summary>
+                      <ul class="qc-orgas" role="list">
+                        {g.tuiles.map((t) => (
+                          <li class="qc-orga" data-type={t.cleType} data-focus={focus(t)} data-mentions={g.filtres.includes('secteur') ? mentionsParSecteur(t) : undefined} data-regions={t.regions.join(' ')} data-secteurs={t.secteurs.join(' ')} data-hors>
+                            <a class="qc-orga__nom" href={t.href}>{t.nom}</a>
+                            <span class="qc-orga__type">{t.type}</span>
+                            {t.mention && <span class="qc-orga__mention" data-mention-base={t.mention}>{t.mention}</span>}
+                            <span class="qc-orga__officiel">
+                              {t.lien && <a href={t.lien.url} rel="noopener">{t.lien.hote}</a>}
+                              {t.verifie && <span class="statut statut--verifie">Vérifié le {t.verifie}</span>}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </>
+              ) : f === 'sans-region' ? (
+                <p class="qc-groupe__vide">Le site range ces structures par région : la liste complète les montre toutes, avec leur territoire.</p>
+              ) : f === 'sans-secteur' || (Array.isArray(f) && f.length === 0) ? (
+                <p class="qc-groupe__vide">{videDe(g)}</p>
+              ) : (
+                <ul class="qc-orgas" role="list">
+                  {f!.map((t) => (
+                    <li class="qc-orga">
+                      <a class="qc-orga__nom" href={t.href}>{t.nom}</a>
+                      <span class="qc-orga__type">{t.type}</span>
+                      {t.mention && <span class="qc-orga__mention" data-mention-base={t.mention}>{t.mention}</span>}
+                      <span class="qc-orga__officiel">
+                        {t.lien && <a href={t.lien.url} rel="noopener">{t.lien.hote}</a>}
+                        {t.verifie && <span class="statut statut--verifie">Vérifié le {t.verifie}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {!interactif && ailleurs(g).length > 0 && (
+                <details class="qc-ailleurs">
+                  <summary class="qc-ailleurs__titre"><span>{g.ailleurs} ({ailleurs(g).length})</span></summary>
+                  <ul class="qc-orgas" role="list">
+                    {ailleurs(g).map((t) => (
+                      <li class="qc-orga">
+                        <a class="qc-orga__nom" href={t.href}>{t.nom}</a>
+                        <span class="qc-orga__type">{t.type}</span>
+                        {t.mention && <span class="qc-orga__mention" data-mention-base={t.mention}>{t.mention}</span>}
+                        <span class="qc-orga__officiel">
+                          {t.lien && <a href={t.lien.url} rel="noopener">{t.lien.hote}</a>}
+                          {t.verifie && <span class="statut statut--verifie">Vérifié le {t.verifie}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {g.liste.href && <p class="qc-groupe__liste"><a href={g.liste.href}>{g.liste.texte}</a></p>}
+            </div>
+          );
+        })}
+      </section>
+
+      {/* ------------------------------------------------ 2. Pourquoi */}
+      {garder(s.pourquoi).length > 0 && (
+        <section class="qc-bloc" aria-labelledby={`${s.cle}-${niveau}-pourquoi`}>
+          <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-pourquoi`}>Pourquoi</H>
+          {garder(s.pourquoi).map((t) => (
+            <p class="qc-prose" {...cond(t.si)}><TexteQC morceaux={t.morceaux} /></p>
+          ))}
+        </section>
+      )}
+
+      {/* ------------------------------------------------ 3. Ce qu'il peut faire */}
+      {garder(s.peutFaire).length > 0 && (
+        <section class="qc-bloc" aria-labelledby={`${s.cle}-${niveau}-faire`}>
+          <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-faire`}>Ce qu'il peut faire pour vous</H>
+          <ul class="qc-liste">
+            {garder(s.peutFaire).map((t) => (
+              <li {...cond(t.si)}><TexteQC morceaux={t.morceaux} /></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ------------------------------------------------ 4. Avant de le contacter */}
+      {garder(s.avant).length > 0 && (
+        <section class="qc-bloc" aria-labelledby={`${s.cle}-${niveau}-avant`}>
+          <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-avant`}>Avant de le contacter</H>
+          <ol class="qc-coches">
+            {garder(s.avant).map((t) => (
+              <li {...cond(t.si)}><TexteQC morceaux={t.morceaux} /></li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* ------------------------------------------------ 5. Où trouver le contact */}
+      <section class="qc-bloc" aria-labelledby={`${s.cle}-${niveau}-ou`}>
+        <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-ou`}>Où trouver le contact</H>
+        {garder(s.ouTrouver).length > 0 && (
+          <ul class="qc-renvois" role="list">
+            {garder(s.ouTrouver).map((r: Renvoi) => (
+              <li class="qc-renvoi" {...cond(r.si)}>
+                {r.officiel ? (
+                  <>
+                    <p class="qc-renvoi__texte"><TexteQC morceaux={r.texte} /></p>
+                    <p class="qc-renvoi__liens">
+                      <a href={r.officiel.url} rel="noopener">{r.officiel.hote}</a>
+                      {r.officiel.verifie && <span class="statut statut--verifie">Vérifié le {r.officiel.verifie}</span>}
+                      <a class="qc-renvoi__fiche" href={r.href}>Sa fiche sur le site</a>
+                    </p>
+                  </>
+                ) : (
+                  <p class="qc-renvoi__texte">
+                    <a href={r.situation ? lienSituation(r.situation) : r.href} data-situation={interactif && r.situation ? r.situation : undefined}><TexteQC morceaux={r.texte} /></a>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {(interactif || etabStatique) && (
+          <div data-etab-bloc={interactif ? (s.chercherEtablissement ? 'toujours' : 'si-vide') : undefined} hidden={interactif && !s.chercherEtablissement ? true : undefined}>
+            <ChercherEtablissement cle={`${s.cle}-${niveau}`} entreprise={s.cle === 'collaborer' || s.cle === 'technologie'} />
+          </div>
+        )}
+      </section>
+
+      {/* ------------------------------------------------ 6. Autres pistes */}
+      {garder(s.autresPistes).length > 0 && (
+        <section class="qc-bloc" aria-labelledby={`${s.cle}-${niveau}-pistes`}>
+          <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-pistes`}>Autres pistes</H>
+          <ul class="qc-liste qc-liste--liens">
+            {garder(s.autresPistes).map((r) => (
+              <li {...cond(r.si)}>
+                <a href={r.situation ? lienSituation(r.situation) : r.href} data-situation={interactif && r.situation ? r.situation : undefined}><TexteQC morceaux={r.texte} /></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ------------------------------------------------ 7. Ce qui dépend */}
+      {garder(s.depend).length > 0 && (
+        <section class="qc-bloc" aria-labelledby={`${s.cle}-${niveau}-depend`}>
+          <H class="qc-bloc__titre" id={`${s.cle}-${niveau}-depend`}>Ce qui dépend de votre situation</H>
+          <ul class="qc-liste">
+            {garder(s.depend).map((t) => (
+              <li {...cond(t.si)}><TexteQC morceaux={t.morceaux} /></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )
+}

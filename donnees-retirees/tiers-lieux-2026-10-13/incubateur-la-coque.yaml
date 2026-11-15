@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-coque"
+nom: "La Coque"
+nom_complet: null
+sigle: null
+type: "autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "PACA"
+departement: null
+adresse: null
+chef_de_file: "Groupe One XPerience (RCS Marseille 831 964 762)"
+rattachement: null
+nature: null
+ville:
+  - "Marseille"
+site_web: "https://lacoque-numerique.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Numérique"
+mission: "Vitrine du numérique et de l'innovation d'Aix-Marseille French Tech, aujourd'hui lieu d'événements, de showroom et de démonstration à Euroméditerranée."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://lacoque-numerique.fr/"
+    titre: "Site officiel — La Coque"
+    consulte_le: 2026-10-03
+  - url: "https://lacoque-numerique.fr/mentions-legales/"
+    titre: "La Coque — Mentions légales (place Henri Verneuil 13002 Marseille ; RCS Marseille 831 964 762 00023)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. L'adresse en www et https renvoie une erreur de certificat ; le site répond sur lacoque-numerique.fr. Les mentions légales donnent un numéro RCS (831 964 762) rattaché au groupe One XPerience, non contrôlé au registre : SIREN laissé vide. Pas d'offre d'incubation visible : type passé à `autre`, pertinence de la fiche à revoir. Type changé de `incubateur-autre` en `autre` le 2026-10-01 (le site présente un lieu d'événements et de démonstration, sans programme d'incubation)."
+note_publique: "Lieu d’événements et de démonstration, sans programme d’incubation visible sur son site."

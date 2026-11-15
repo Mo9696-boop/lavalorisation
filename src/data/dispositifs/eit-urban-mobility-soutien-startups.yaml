@@ -1,0 +1,74 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: eit-urban-mobility-soutien-startups
+nom: EIT Urban Mobility — soutien financier aux start-up
+nom_complet: EIT Urban Mobility, Financial Support to Startups Open Call 2026
+categorie: equity
+niveau: europeen
+operateur: null
+financeurs: []
+operateur_nom: EIT Urban Mobility
+financeurs_noms:
+- Institut européen d'innovation et de technologie (EIT)
+resume: Co-investit jusqu'à 2,5 M€ dans le tour de table de start-up de la mobilité urbaine.
+region: null
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines:
+- mobilité
+montant_min: null
+montant_max: 2500000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Start-up de l'UE ou d'un pays associé en levée pré-amorçage, amorçage ou série A, avec prototype, valorisation pré-money
+  de 50 M€ au plus.
+calendrier:
+  type: vagues
+  note: Dépôt continu avec plusieurs dates de relève par an ; dates 2027 et 2028 dans le manuel de l'appel.
+  prochain_appel: null
+echeances:
+- type: cloture
+  date: '2026-11-16'
+  precision: jour
+  libelle: date de relève 4
+  source: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
+- type: cloture
+  date: '2026-02-23'
+  precision: jour
+  libelle: Date de relève 1
+  source: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
+- type: cloture
+  date: '2026-05-18'
+  precision: jour
+  libelle: Date de relève 2
+  source: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
+- type: cloture
+  date: '2026-08-31'
+  precision: jour
+  libelle: Date de relève 3
+  source: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
+taux_reussite: null
+delai_decision: null
+site_web: https://www.eiturbanmobility.eu
+page_officielle: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
+statut: actif
+sources:
+- url: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
+  document: null
+  titre: Financial Support To Startups Open Call 2026 — EIT
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Start-up en levée de fonds (pré-amorçage, amorçage ou série A)
+- Innovation visant le marché de la mobilité urbaine
+- Valorisation pré-money de 50 M€ au plus
+- Prototype, pilote ou produit minimum viable
+- Fondateurs ou dirigeants détenant plus de 40 % du capital avant la levée
+- Pas déjà au portefeuille d'EIT Urban Mobility
+- Pas de candidature à trois dates de relève consécutives
+- Entité établie dans un État membre de l'UE

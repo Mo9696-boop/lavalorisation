@@ -1,0 +1,27 @@
+---
+/**
+ * /financement/trouver — « Trouver mon financement », en pleine page.
+ *
+ * Trois clics, puis la liste : ouverts maintenant, bientôt, clos (repliés).
+ * Les choix vivent dans l'adresse (?pour=…&stade=…&region=…) : un lien copié
+ * rouvre la même liste. Tout le calcul est dans Trouveur.astro.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import Trouveur from '../../components/Trouveur.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+const cat = menu.categories.find((c) => c.slug === 'trouver')!;
+---
+
+<SectionPage
+  titre={cat.titre}
+  description="Répondez à trois questions : qui vous êtes, où en est votre projet, votre région. Le site affiche alors les aides qui vous correspondent, en commençant par celles où l'on peut déposer un dossier aujourd'hui."
+  fil={[{ href: '/financement', label: menu.titre }]}
+  vt="vt-trouver"
+  gabarit={false}
+>
+  <div data-pagefind-body>
+    <Trouveur resultats />
+  </div>
+</SectionPage>

@@ -1,0 +1,226 @@
+---
+/**
+ * Les bulles de définition des mots des Bases, dans « Qui contacter ? ».
+ *
+ * Un mot lié dans un texte de l'outil (TexteQC, `data-mot`) ouvre, sur
+ * place, une bulle qui montre l'intitulé du mot, sa définition — mot pour mot
+ * celle de la carte de « Les bases » (src/lib/bases.ts), avec la même
+ * typographie que le reste de l'outil (espaces insécables avant : ; ? !) — et un lien vers la
+ * carte. On ne quitte plus l'outil pour lire une définition.
+ *
+ * Une bulle par mot employé, rendue une fois au build (attribut natif
+ * `popover`) : clic dehors et Échap la ferment, le focus revient au mot.
+ * Sans JavaScript, ou dans un navigateur sans `popover`, les bulles restent
+ * cachées et le mot reste un simple lien vers /#mot-….
+ */
+import type { Mot } from '../../lib/qui-contacter';
+import Insecable from '../Insecable.astro';
+import { fr } from '../../lib/ressources';
+
+interface Props {
+  mots: Mot[];
+}
+const { mots } = Astro.props;
+---
+
+{
+  mots.map((m) => (
+    <div
+      class="qc-bulle"
+      id={`bulle-${m.ancre}`}
+      popover="auto"
+      role="dialog"
+      aria-labelledby={`bulle-${m.ancre}-terme`}
+      tabindex="-1"
+      data-pagefind-ignore
+    >
+      <p class="qc-bulle__terme" id={`bulle-${m.ancre}-terme`}><Insecable texte={fr(m.terme)} /></p>
+      <p class="qc-bulle__definition"><Insecable texte={fr(m.definition)} /></p>
+      <a class="qc-bulle__lien" href={`/#${m.ancre}`}>Voir dans Les bases</a>
+    </div>
+  ))
+}
+
+<script>
+  /* Le navigateur sait-il ouvrir une bulle ? Sinon, le mot reste un lien. */
+  const permis = typeof HTMLElement !== 'undefined' && Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
+
+  if (permis) {
+    const MARGE = 16;
+    const ECART = 8;
+    /* Le mot qui a ouvert chaque bulle (un même mot peut paraître plusieurs fois). */
+    const ouvreur = new Map<HTMLElement, HTMLAnchorElement>();
+    let derniere: HTMLElement | null = null;
+    /* Le mot pressé alors que SA bulle est ouverte : le navigateur ferme la
+       bulle (clic dehors), et le clic qui suit ne doit pas la rouvrir. */
+    let refermer: HTMLAnchorElement | null = null;
+
+    const bulleDe = (a: HTMLAnchorElement) => document.getElementById(`bulle-${a.dataset.mot}`);
+
+    /* Chaque mot devient un bouton qui ouvre sa bulle. */
+    document.querySelectorAll<HTMLAnchorElement>('a.qc-mot[data-mot]').forEach((a) => {
+      const b = bulleDe(a);
+      if (!b) return;
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.setAttribute('aria-expanded', 'false');
+      a.setAttribute('aria-controls', b.id);
+    });
+
+    const placer = (a: HTMLAnchorElement, b: HTMLElement) => {
+      /* Un mot coupé sur deux lignes : la bulle s'aligne sur son premier
+         morceau, et se pose sous le dernier (ou au-dessus du premier). */
+      const tout = a.getBoundingClientRect();
+      const premier = a.getClientRects()[0] ?? tout;
+      const r = { left: premier.left, top: tout.top, bottom: tout.bottom };
+      const larg = b.offsetWidth;
+      const haut = b.offsetHeight;
+      const vw = document.documentElement.clientWidth;
+      let x = r.left;
+      x = Math.min(x, vw - larg - MARGE);
+      x = Math.max(x, MARGE);
+      const dessous = r.bottom + ECART;
+      const dessus = r.top - ECART - haut;
+      const y = dessous + haut > window.innerHeight - MARGE && dessus >= MARGE ? dessus : dessous;
+      b.style.left = `${x + window.scrollX}px`;
+      b.style.top = `${y + window.scrollY}px`;
+    };
+
+    const ouvrir = (a: HTMLAnchorElement) => {
+      const b = bulleDe(a);
+      if (!b) return;
+      if (b.matches(':popover-open')) {
+        ouvreur.get(b)?.setAttribute('aria-expanded', 'false');
+        ouvreur.delete(b);
+        b.hidePopover();
+      }
+      ouvreur.set(b, a);
+      derniere = b;
+      b.showPopover();
+      placer(a, b);
+      a.setAttribute('aria-expanded', 'true');
+      b.focus({ preventScroll: true });
+    };
+
+    document.addEventListener(
+      'pointerdown',
+      (ev) => {
+        const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a.qc-mot[aria-controls]');
+        refermer = a && a.getAttribute('aria-expanded') === 'true' ? a : null;
+      },
+      true,
+    );
+    document.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a.qc-mot[aria-controls]');
+      if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      if (refermer === a) {
+        refermer = null;
+        return;
+      }
+      ouvrir(a);
+    });
+    /* Un rôle de bouton s'active aussi à la barre d'espace. */
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== ' ') return;
+      const a = (ev.target as HTMLElement).closest?.<HTMLAnchorElement>('a.qc-mot[aria-controls]');
+      if (!a) return;
+      ev.preventDefault();
+      ouvrir(a);
+    });
+
+    document.querySelectorAll<HTMLElement>('.qc-bulle').forEach((b) => {
+      b.addEventListener('toggle', (ev) => {
+        if ((ev as ToggleEvent).newState !== 'closed' || b.matches(':popover-open')) return;
+        const a = ouvreur.get(b);
+        ouvreur.delete(b);
+        if (!a) return;
+        a.setAttribute('aria-expanded', 'false');
+        /* Échap, ou fermeture depuis la bulle : le focus revient au mot. Un
+           clic ailleurs laisse le focus là où il a été posé. */
+        const actif = document.activeElement;
+        if (!actif || actif === document.body || b.contains(actif)) a.focus({ preventScroll: true });
+      });
+      /* Le focus quitte la bulle (Tab après le lien) : elle se ferme. */
+      b.addEventListener('focusout', (ev) => {
+        const vers = (ev as FocusEvent).relatedTarget as Node | null;
+        if (vers && !b.contains(vers) && b.matches(':popover-open')) {
+          ouvreur.get(b)?.setAttribute('aria-expanded', 'false');
+          ouvreur.delete(b);
+          b.hidePopover();
+        }
+      });
+    });
+
+    /* La page change de largeur : la bulle ouverte suit son mot. */
+    window.addEventListener('resize', () => {
+      const a = derniere && ouvreur.get(derniere);
+      if (a && derniere!.matches(':popover-open')) placer(a, derniere!);
+    });
+  }
+</script>
+
+<style>
+  /* Cachée par défaut : un navigateur sans `popover` ne la montre jamais. */
+  .qc-bulle {
+    display: none;
+  }
+  .qc-bulle:popover-open {
+    display: grid;
+    gap: var(--e-2);
+    position: absolute;
+    inset: auto;
+    margin: 0;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: var(--e-4) var(--e-5) 0;
+    background: var(--surface);
+    color: var(--texte);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    box-shadow: var(--dure-1);
+    overflow: visible;
+  }
+  .qc-bulle:focus {
+    outline: none;
+  }
+  .qc-bulle:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .qc-bulle__terme {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    line-height: var(--i-titre);
+    letter-spacing: -0.015em;
+  }
+  .qc-bulle__definition {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .qc-bulle__lien {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--e-1);
+    border-top: 1px solid var(--filet);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primaire);
+    text-decoration: none;
+  }
+  .qc-bulle__lien:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .qc-bulle__lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+</style>

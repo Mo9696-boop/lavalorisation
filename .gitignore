@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+
+# Outils et réglages locaux, pas pour le dépôt
+.claude/
+.impeccable/
+__pycache__/
+*.log

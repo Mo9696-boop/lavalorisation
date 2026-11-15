@@ -1,0 +1,31 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-factoriel
+nom: "Factoriel"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "numerique-donnees"
+mission: "Cabinet de recrutement informatique et IA créé en 2013. Il recrute surtout par chasse de têtes des profils en développement, data, IA, cloud, cybersécurité et systèmes d'information pour les DSI et DRH de start-up et de grands groupes."
+ville:
+  - "Paris"
+region: "Île-de-France"
+site_web: "https://www.factoriel.fr/"
+offres_url: "https://www.factoriel.fr/offre-demploi-informatique/"
+linkedin: "https://www.linkedin.com/company/cabinet-factoriel/"
+sources:
+  - url: "https://www.factoriel.fr/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.factoriel.fr/offre-demploi-informatique/"
+    titre: "Offres d'emploi informatique"
+    consulte_le: 2026-10-18
+  - url: "https://www.factoriel.fr/poste/expert-et-architecte-infrastructure-it/"
+    titre: "Exemple d'offre (Oberbronn, CDI, publiée le 09/10/2026)"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Accueil : Paris présenté comme siège historique, pas d'adresse. La liste d'offres se charge en JavaScript : vérifiée via le flux officiel du site (18 pages d'offres, dernières publiées en septembre-octobre 2026) et une offre ouverte (CDI en Alsace). Mentions légales : libellé présent sans lien lisible, raison sociale non lue. Propose aussi des managers de transition et du freelance."

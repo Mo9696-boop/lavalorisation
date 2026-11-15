@@ -1,0 +1,73 @@
+# Pôle universitaire d'innovation. Données établies à partir du document
+# « Les 29 Pôles Universitaires d'Innovation (PUI) — base de référence pour
+# La Valorisation », recoupé avec l'annonce du MESR et l'annexe officielle des
+# lauréats France 2030 de juillet 2023.
+#
+# Règle zéro : aucune valeur n'est déduite. Ni SIREN ni SIRET : un PUI est un
+# consortium, pas une société (voir `chef_de_file`).
+id: pui-normandie
+nom: "P.U.I Normandie"
+# Le document ne donne qu'un nom : c'est donc celui-la, et pas un « non verifie »
+# qui laisserait croire qu'une denomination plus longue attend d'etre trouvee.
+nom_complet: "P.U.I Normandie"
+sigle: null
+type: pui
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: "2021"
+remplace_par: null
+region: "Normandie"
+departement: null
+adresse: null
+chef_de_file: "Normandie Université"
+ville:
+  - "Caen"
+site_web: "https://www.normandie-univ.fr/p-u-i-normandie/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Normandie"
+mission: "Coordonne en Normandie la détection des résultats de recherche, la recherche partenariale, le transfert et la création de start-up, avec Normandie Valorisation et Normandie Incubation ; piloté par Normandie Université."
+ecosysteme: "Consortium d’établissements académiques, d’organismes de recherche et de structures d’accompagnement, dont l’Université de Caen Normandie, l’Université de Rouen Normandie, l’ENSICAEN et l’INSA Rouen Normandie."
+voies_valorisation: []
+# Un PUI coordonne la détection, la maturation et la création d'entreprise sur
+# son territoire : ce sont les trois stades décrits par l'appel France 2030.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: "Lauréat France 2030, pilote depuis 2021"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Financement maximum alloué (France 2030)"
+    valeur: 4
+    annee: 2023
+    unite: "M€"
+    source: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+direction: []
+sources:
+  - url: "https://web.archive.org/web/20260907171117/https://www.enseignementsup-recherche.gouv.fr/fr/poles-universitaires-d-innovation-24-projets-laureats-et-5-projets-complementaires-finances-pour-une-91733"
+    titre: "Pôles universitaires d'innovation : 24 projets lauréats et 5 projets complémentaires financés pour une phase d'amorçage — MESR, 10 juillet 2023 (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+    titre: "Annexe officielle : lauréats PUI, chefs de file et financements maximums alloués, juillet 2023"
+    consulte_le: 2026-10-03
+  - url: "https://web.archive.org/web/20260422213519/https://www.enseignementsup-recherche.gouv.fr/fr/succes-experimentation-poles-universitaires-innovation-160-millions-euros"
+    titre: "Succès de l'expérimentation des Pôles universitaires d'innovation — MESR, 7 décembre 2022 (copie archivée ; liste des 5 pilotes)"
+    consulte_le: 2026-10-03
+  - url: "https://www.normandie-univ.fr/p-u-i-normandie/"
+    titre: "P.U.I. Normandie — Normandie Université"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Un PUI est un consortium territorial : il ne crée pas de structure juridique nouvelle et n'a donc ni SIREN ni SIRET propre. C'est son établissement chef de file qui répond pour lui. Site pilote de l'expérimentation lancée en novembre 2021 avec cinq établissements, avant l'appel national de 2023 (MESR). La date retenue ici est celle de cette première labellisation."
+note_publique: "Consortium territorial sans structure juridique propre, donc sans SIREN : son chef de file répond pour lui. Site pilote de l’expérimentation lancée en novembre 2021, avant l’appel national de 2023."

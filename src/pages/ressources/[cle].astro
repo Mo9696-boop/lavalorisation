@@ -1,0 +1,948 @@
+---
+/**
+ * /ressources/<cle> — deux sortes de pages sous la même adresse de section :
+ *  - /ressources/<famille>  la page d’une question : la question en titre,
+ *                           l’outil par lequel commencer, la suite ;
+ *  - /ressources/<id>       la fiche d’un outil et son mode d’emploi animé.
+ * Un identifiant d’outil qui prendrait le nom d’une famille ferait échouer le
+ * build : deux pages ne peuvent pas se disputer une adresse.
+ */
+import Base from '../../layouts/Base.astro';
+import FilAriane from '../../components/FilAriane.astro';
+import QuestionRessources from '../../components/ressources/QuestionRessources.astro';
+import LigneRessource from '../../components/ressources/LigneRessource.astro';
+import DemoOutil from '../../components/ressources/DemoOutil.astro';
+import Partager from '../../components/ressources/Partager.astro';
+import {
+  ACCES,
+  FAMILLES,
+  GESTES,
+  dateLisible,
+  familleDe,
+  fr,
+  hoteDe,
+  iconePublic,
+  languesDe,
+  logoDe,
+  monogrammeRessource,
+  questionDeRessource,
+  nombreCourt,
+  stadesDe,
+  toutesLesRessources,
+  urlFamille,
+  urlOg,
+  type CleFamille,
+  type Ressource,
+} from '../../lib/ressources';
+import { lienOrganisation } from '../../lib/organisations';
+import { cheminPropre } from '../../lib/chemin';
+
+export async function getStaticPaths() {
+  const { FAMILLES: familles, toutesLesRessources: toutes } = await import('../../lib/ressources');
+  const ressources = await toutes();
+  const cles = new Set(familles.map((f) => f.cle as string));
+  for (const r of ressources) {
+    if (cles.has(r.id)) {
+      throw new Error(`Ressource « ${r.id} » : cet identifiant est celui d’une famille. Renommez la fiche.`);
+    }
+  }
+  return [
+    ...familles.map((f) => ({ params: { cle: f.cle }, props: { genre: 'famille' as const, famille: f.cle } })),
+    ...ressources.map((r) => ({ params: { cle: r.id }, props: { genre: 'outil' as const, r } })),
+  ];
+}
+
+type Props =
+  | { genre: 'famille'; famille: CleFamille; r?: undefined }
+  | { genre: 'outil'; r: Ressource; famille?: undefined };
+const props = Astro.props as Props;
+/* L'organisme : lié à sa fiche quand l'annuaire le connaît. */
+const lienOrga = await lienOrganisation();
+
+/* ---------------- Page de famille ---------------- */
+const famille = props.genre === 'famille' ? FAMILLES.find((f) => f.cle === props.famille)! : null;
+
+/* ---------------- Fiche d’outil ---------------- */
+const r = props.genre === 'outil' ? props.r : null;
+const tout = await toutesLesRessources();
+const question = r ? await questionDeRessource(r) : null;
+const fam = r ? familleDe(r.famille) : null;
+const logo = r ? logoDe(r) : null;
+const stades = r ? stadesDe(r) : [];
+const langues = r ? languesDe(r) : [];
+const suites = r ? r.liens.map((id) => tout.find((x) => x.id === id)).filter((x): x is Ressource => !!x && x.id !== r.id) : [];
+const verifie = r ? dateLisible(r.derniere_verification) : null;
+const hote = r ? hoteDe(r.url) : '';
+const pageUrl = new URL(cheminPropre(Astro.url.pathname), Astro.site).href;
+const description = r
+  ? (r.resume ??
+    [question, r.etapes.length > 0 ? `Comment l’utiliser, en ${r.etapes.length} étapes.` : null]
+      .filter(Boolean)
+      .join(' ') ??
+    r.titre) || `Comment utiliser ${r.titre}.`
+  : famille
+    ? `${famille.question} ${famille.chapo}`
+    : '';
+/* « Comment utiliser » seulement quand la fiche a un mode d'emploi. */
+const titre = r
+  ? r.etapes.length > 0
+    ? `Comment utiliser ${r.titre}`
+    : `${r.titre} : à quoi il sert`
+  : `${famille!.question} — les outils`;
+---
+
+<Base
+  titre={titre}
+  description={description}
+  ogImage={r ? urlOg(r.id) : '/og/ressources.png'}
+  ogImageAlt={r ? `${r.titre} — ${question ?? 'comment l’utiliser'}` : undefined}
+>
+
+  {famille && <QuestionRessources famille={famille} />}
+
+  {
+    r && (
+      <article class="outil" data-pagefind-body>
+        <header class="outil__heros trame">
+          <div class="enveloppe">
+            <FilAriane
+              crans={[
+                { href: '/ressources', label: 'Ressources' },
+                ...(fam ? [{ href: urlFamille(fam.cle), label: fam.titre }] : []),
+              ]}
+              courant={r.titre}
+            />
+            <div class="outil__identite">
+              <span class="outil__logo" aria-hidden="true">
+                {logo ? <img src={logo} alt="" width="64" height="64" /> : <b>{monogrammeRessource(r)}</b>}
+              </span>
+              <div>
+                <h1 class="outil__nom">{r.titre}</h1>
+                {r.organisme && (
+                  <p class="outil__orga">
+                    {lienOrga(r.organisme) ? <a href={lienOrga(r.organisme)!}>{r.organisme}</a> : r.organisme}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {question && (
+              <p class="outil__question">
+                <span>{fr(question)}</span>
+              </p>
+            )}
+
+            <ul class="outil__badges" aria-label="En bref">
+              {r.acces && <li class="outil__badge outil__badge--plein">{ACCES[r.acces]}</li>}
+              {langues.map((l) => (
+                <li class="outil__badge">{l}</li>
+              ))}
+              {fam && (
+                <li>
+                  <a class="outil__badge outil__badge--lien" href={urlFamille(fam.cle)}>
+                    {fam.titre}
+                  </a>
+                </li>
+              )}
+              {stades.map((s) => (
+                <li
+                  class="outil__badge outil__badge--stade"
+                  style={`--s: var(--stade-${s.n}); --s-sur: var(--stade-${s.n}-sur)`}
+                >
+                  <b>{String(s.n).padStart(2, '0')}</b> {s.nom}
+                </li>
+              ))}
+            </ul>
+
+            <div class="outil__actions">
+              <a class="outil__ouvrir" href={r.url} target="_blank" rel="noopener">
+                Ouvrir {r.titre}
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                  <path d={GESTES.ouvrir.icone} />
+                </svg>
+                <span class="sr-only"> (site externe, nouvel onglet)</span>
+              </a>
+              <Partager url={pageUrl} titre={titre} texte={question ?? undefined} />
+            </div>
+            <p class="outil__hote donnee">{hote}</p>
+          </div>
+        </header>
+
+        <div class="enveloppe outil__corps">
+          {r.etapes.length > 0 && <DemoOutil r={r} />}
+          {r.etapes.length === 0 && r.sans_etapes && (
+            <p class="outil__sans-etapes">
+              {r.sans_etapes === 'compte'
+                ? 'Mode d’emploi non fourni : cet outil demande un compte.'
+                : 'Mode d’emploi non fourni : cet outil a bloqué notre essai par un test anti-robot.'}
+            </p>
+          )}
+
+          {(r.publics.length > 0 || r.cas_usage.length > 0) && (
+            <div class="outil__duo">
+              {r.publics.length > 0 && (
+                <section class="outil__bloc" aria-labelledby="pour-qui">
+                  <h2 id="pour-qui" class="outil__h2">
+                    À qui ça sert
+                  </h2>
+                  <ul class="outil__publics">
+                    {r.publics.map((p) => (
+                      <li>
+                        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+                          <path d={iconePublic(p)} />
+                        </svg>
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {r.cas_usage.length > 0 && (
+                <section class="outil__bloc" aria-labelledby="pour-quoi">
+                  <h2 id="pour-quoi" class="outil__h2">
+                    Pour…
+                  </h2>
+                  <ul class="outil__cas">
+                    {r.cas_usage.map((c) => (
+                      <li>{c}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          )}
+
+          {(r.forces.length > 0 || r.limites.length > 0) && (
+            <section class="outil__bloc" aria-labelledby="forces-limites">
+              <h2 id="forces-limites" class="sr-only">
+                Forces et limites
+              </h2>
+              <div class="outil__balance">
+                {r.forces.length > 0 && (
+                  <div class="outil__colonne outil__colonne--plus">
+                    <p class="outil__h3">Ses forces</p>
+                    <ul>
+                      {r.forces.map((f) => (
+                        <li>
+                          <span class="outil__signe" aria-hidden="true">
+                            +
+                          </span>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {r.limites.length > 0 && (
+                  <div class="outil__colonne outil__colonne--moins">
+                    <p class="outil__h3">Ses limites</p>
+                    <ul>
+                      {r.limites.map((l) => (
+                        <li>
+                          <span class="outil__signe" aria-hidden="true">
+                            −
+                          </span>
+                          {l}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {r.chiffres.length > 0 && (
+            <section class="outil__bloc" aria-labelledby="chiffres">
+              <h2 id="chiffres" class="outil__h2">
+                En chiffres
+              </h2>
+              <ul class="outil__chiffres">
+                {r.chiffres.map((c) => {
+                  const n = nombreCourt(c.valeur);
+                  return (
+                    <li>
+                      <span class="outil__nombre">
+                        {n.valeur}
+                        {n.suffixe && <span class="outil__suffixe">&nbsp;{n.suffixe}</span>}
+                        {c.unite && <span class="outil__unite">&nbsp;{c.unite}</span>}
+                      </span>
+                      <span class="outil__libelle">{c.libelle}</span>
+                      <a class="outil__source donnee" href={c.source} rel="noopener">
+                        Source : {hoteDe(c.source)}, consulté le {dateLisible(c.consulte_le)}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          {suites.length > 0 && (
+            <section class="outil__bloc" aria-labelledby="enchaine">
+              <h2 id="enchaine" class="outil__h2">
+                S’enchaîne avec
+              </h2>
+              <ul class="outil__suites">
+                {suites.map((s) => (
+                  <li>
+                    <LigneRessource r={s} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {r.etapes.length > 0 && (
+            <section class="outil__bloc memo-bloc" aria-label="La carte mémo">
+              <div class="memo-bloc__tete">
+                <button type="button" class="bouton bouton--secondaire memo-bloc__imprimer" hidden data-imprimer>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path d="M6.5 9V3.5h11V9M6.5 17H4V9h16v8h-2.5M6.5 14h11v6.5h-11z" />
+                  </svg>
+                  Imprimer la carte mémo
+                </button>
+                <span class="memo-bloc__aide">Les {r.etapes.length} étapes sur une carte, à garder près de l’écran.</span>
+              </div>
+              <details class="memo-bloc__apercu" data-memo>
+                <summary>Voir la carte</summary>
+              <div class="memo">
+                <div class="memo__tete">
+                  <span class="memo__site">LaValorisation.com · Ressources</span>
+                  <span class="memo__nom">{r.titre}</span>
+                  {question && <span class="memo__question">{fr(question)}</span>}
+                </div>
+                <ol class="memo__etapes">
+                  {r.etapes.map((e, i) => (
+                    <li>
+                      <span class="memo__n">{i + 1}</span>
+                      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                        <path d={GESTES[e.geste].icone} />
+                      </svg>
+                      <span class="memo__texte">
+                        <b>{e.titre}</b>
+                        {(e.cible || e.saisie) && (
+                          <span class="memo__mots">
+                            {[e.cible ? `« ${e.cible} »` : null, e.saisie ? `→ ${e.saisie}` : null]
+                              .filter(Boolean)
+                              .join(' ')}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <span class="memo__pied donnee">
+                  {hote} · lavalorisation.com/ressources/{r.id}
+                </span>
+              </div>
+              </details>
+            </section>
+          )}
+        </div>
+
+        <footer class="outil__fin">
+          <div class="enveloppe outil__fin-corps">
+            <a class="outil__ouvrir" href={r.url} target="_blank" rel="noopener">
+              Ouvrir {r.titre}
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d={GESTES.ouvrir.icone} />
+              </svg>
+              <span class="sr-only"> (site externe, nouvel onglet)</span>
+            </a>
+            <p class="outil__trace donnee">
+              {r.sources.length > 0 && (
+                <>
+                  Sources :{' '}
+                  {r.sources.map((s, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      {s.url ? (
+                        <a href={s.url} rel="noopener">
+                          {s.titre}
+                        </a>
+                      ) : (
+                        s.titre
+                      )}
+                    </>
+                  ))}
+                  .{' '}
+                </>
+              )}
+              {verifie && `Vérifié le ${verifie}.`}
+            </p>
+          </div>
+        </footer>
+      </article>
+    )
+  }
+</Base>
+
+<script>
+  /*
+   * Imprimer la seule carte mémo, sur UNE page.
+   *
+   * L'ancienne méthode masquait le reste de la page (visibility: hidden) : la
+   * page gardait toute sa hauteur et l'impression sortait sur trois feuilles,
+   * dont deux blanches. Désormais, une copie de la carte est posée seule dans
+   * un conteneur, au bout du <body>, le temps d'imprimer ; tout le reste est
+   * retiré de la mise en page (display: none). La carte à l'écran, repliée ou
+   * non, n'est pas touchée.
+   */
+  const bouton = document.querySelector<HTMLButtonElement>('[data-imprimer]');
+  const carte = document.querySelector<HTMLElement>('[data-memo] .memo');
+  if (bouton && carte && typeof window.print === 'function') {
+    bouton.hidden = false;
+    let conteneur: HTMLDivElement | null = null;
+    const ranger = () => {
+      conteneur?.remove();
+      conteneur = null;
+      document.documentElement.classList.remove('impression-memo');
+    };
+    bouton.addEventListener('click', () => {
+      ranger();
+      conteneur = document.createElement('div');
+      conteneur.className = 'memo-impression';
+      conteneur.append(carte.cloneNode(true));
+      document.body.append(conteneur);
+      document.documentElement.classList.add('impression-memo');
+      window.print();
+    });
+    addEventListener('afterprint', ranger);
+  }
+</script>
+
+<style>
+  .outil__heros {
+    padding-block: var(--e-8) var(--e-10);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .outil__identite {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    margin-top: var(--e-6);
+  }
+  .outil__logo {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 96px;
+    height: 72px;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: #fff;
+    box-shadow: var(--dure-1);
+    overflow: hidden;
+  }
+  .outil__logo img {
+    width: 82px;
+    height: 56px;
+    object-fit: contain;
+  }
+  .outil__logo b {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-xl);
+  }
+  .outil__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: var(--i-serre);
+    overflow-wrap: anywhere;
+  }
+  .outil__orga a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .outil__orga {
+    margin: var(--e-1) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .outil__question {
+    margin: var(--e-6) 0 0;
+    max-width: 22ch;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 7vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .outil__question span {
+    background: linear-gradient(transparent 70%, color-mix(in oklab, var(--ressources) 26%, transparent) 70%);
+  }
+  .outil__badges {
+    list-style: none;
+    margin: var(--e-6) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .outil__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    min-height: 32px;
+    padding: 0 var(--e-3);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--texte);
+  }
+  .outil__badge--plein {
+    background: var(--encre);
+    color: var(--n-0);
+  }
+  .outil__badge--lien {
+    text-decoration: none;
+    color: var(--ressources-texte);
+  }
+  .outil__badge--lien:hover {
+    background: var(--n-50);
+  }
+  .outil__badge--stade {
+    background: var(--s);
+    color: var(--s-sur);
+    border-color: var(--s);
+  }
+  .outil__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3) var(--e-4);
+    margin-top: var(--e-8);
+  }
+  .outil__ouvrir {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 52px;
+    padding: 0 var(--e-6);
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    box-shadow: var(--dure-1);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .outil__ouvrir svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .outil__ouvrir:hover,
+  .outil__ouvrir:focus-visible {
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .outil__ouvrir:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .outil__hote {
+    margin: var(--e-3) 0 0;
+    color: var(--texte-2);
+  }
+
+  .outil__corps {
+    padding-block: var(--e-12) var(--e-16);
+  }
+  .outil__sans-etapes {
+    font-family: var(--f-titre);
+    font-weight: 600;
+    color: var(--texte-2);
+  }
+  .outil__bloc {
+    margin-top: var(--e-16);
+  }
+  .outil__duo {
+    display: grid;
+    gap: 0 var(--e-10);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .outil__h2 {
+    margin: 0 0 var(--e-5);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-2xl);
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .outil__publics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-4) var(--e-6);
+  }
+  .outil__publics li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--e-2);
+    width: 7.5rem;
+    text-align: center;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .outil__publics svg {
+    box-sizing: content-box;
+    padding: var(--e-3);
+    border: var(--trait) solid var(--encre);
+    border-radius: 50%;
+    background: var(--n-0);
+    color: var(--ressources-texte);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .outil__cas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .outil__cas li {
+    padding: var(--e-2) var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: 999px;
+    background: var(--n-0);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+
+  .outil__balance {
+    display: grid;
+    gap: var(--e-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .outil__colonne {
+    padding: var(--e-5);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+  }
+  .outil__h3 {
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-xl);
+  }
+  .outil__colonne ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+  .outil__colonne li {
+    display: flex;
+    gap: var(--e-3);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    line-height: var(--i-interface);
+  }
+  .outil__signe {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .outil__colonne--plus .outil__signe {
+    background: var(--ressources);
+    color: var(--ressources-sur);
+  }
+  .outil__colonne--moins .outil__signe {
+    border: var(--trait) solid var(--encre);
+  }
+  .outil__colonne--moins {
+    background: var(--n-50);
+    border-style: dashed;
+  }
+
+  .outil__chiffres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--e-8);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .outil__chiffres li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    padding-top: var(--e-3);
+    border-top: 6px solid var(--ressources);
+  }
+  .outil__nombre {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .outil__suffixe,
+  .outil__unite {
+    font-size: 0.45em;
+    letter-spacing: -0.01em;
+  }
+  .outil__libelle {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-base);
+  }
+  .outil__source {
+    color: var(--texte-2);
+  }
+
+  .outil__suites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--n-300);
+  }
+  .outil__suites > li {
+    border-top: 1px solid var(--n-300);
+  }
+
+  /* ---------------- La carte mémo ---------------- */
+  .memo-bloc__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-4);
+  }
+  .memo-bloc__imprimer[hidden] {
+    display: none;
+  }
+  .memo-bloc__aide {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .memo-bloc__apercu {
+    margin-top: var(--e-3);
+  }
+  .memo-bloc__apercu summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .memo-bloc__apercu[open] summary {
+    margin-bottom: var(--e-3);
+  }
+  .memo-bloc__imprimer svg,
+  .memo svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .memo {
+    max-width: 34rem;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-2);
+    overflow: hidden;
+  }
+  .memo__tete {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--e-4) var(--e-5);
+    background: var(--ressources);
+    color: var(--ressources-sur);
+  }
+  .memo__site {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .memo__nom {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-2xl);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .memo__question {
+    font-family: var(--f-titre);
+    font-weight: 600;
+    font-size: var(--t-base);
+  }
+  .memo__etapes {
+    list-style: none;
+    margin: 0;
+    padding: var(--e-3) var(--e-5);
+  }
+  .memo__etapes li {
+    display: flex;
+    align-items: start;
+    gap: var(--e-3);
+    padding-block: var(--e-3);
+  }
+  .memo__etapes li + li {
+    border-top: 1px dashed var(--n-300);
+  }
+  .memo__n {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--encre);
+    color: var(--n-0);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-sm);
+  }
+  .memo__etapes svg {
+    margin-top: 4px;
+    color: var(--ressources-texte);
+  }
+  .memo__texte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-family: var(--f-titre);
+    line-height: var(--i-titre);
+  }
+  .memo__texte b {
+    font-weight: 800;
+  }
+  .memo__mots {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  .memo__pied {
+    display: block;
+    padding: var(--e-2) var(--e-5) var(--e-3);
+    border-top: var(--trait) solid var(--encre);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------------- La fin ---------------- */
+  /* Clair : un filet, le bouton une seule fois, puis les sources. Partager
+     n’est proposé qu’en haut. */
+  .outil__fin {
+    border-top: var(--trait) solid var(--encre);
+    padding-block: var(--e-10) var(--e-12);
+  }
+  .outil__fin-corps {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--e-5);
+  }
+  .outil__fin .outil__ouvrir {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .outil__trace {
+    margin: 0;
+    color: var(--texte-2);
+    line-height: 1.6;
+  }
+  .outil__trace a {
+    color: var(--texte);
+  }
+  @media (max-width: 40rem) {
+    .outil__corps {
+      padding-block: var(--e-8) var(--e-10);
+    }
+    .outil__bloc {
+      margin-top: var(--e-10);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .outil__ouvrir:hover,
+    .outil__ouvrir:focus-visible {
+      transform: none;
+    }
+  }
+
+  /* Impression de la seule carte mémo (bouton « Imprimer la carte mémo ») :
+     la copie posée par le script est seule dans la mise en page. */
+  :global(.memo-impression) {
+    display: none;
+  }
+  @media print {
+    @page {
+      margin: 12mm;
+    }
+    /* Fond de page blanc : seule la carte porte de la couleur. */
+    :global(html.impression-memo),
+    :global(html.impression-memo body) {
+      background: #fff !important;
+    }
+    :global(html.impression-memo body > :not(.memo-impression)) {
+      display: none !important;
+    }
+    :global(html.impression-memo .memo-impression) {
+      display: block;
+    }
+    :global(html.impression-memo .memo-impression) .memo {
+      box-shadow: none;
+      break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>

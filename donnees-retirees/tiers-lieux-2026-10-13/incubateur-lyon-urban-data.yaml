@@ -1,0 +1,64 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-lyon-urban-data"
+nom: "TUBÀ (Lyon Urban Data)"
+nom_complet: null
+sigle: null
+type: "autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "802607564"
+siret: "80260756400068"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "254 RUE VENDOME 69003 LYON"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Lyon"
+site_web: "https://www.tuba-lyon.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Données"
+  - "Numérique responsable"
+  - "Transitions urbaines"
+mission: "Tiers-lieu grand lyonnais des données, du numérique responsable et des transitions urbaines, qui fait se rencontrer entrepreneurs, grands groupes, collectivités, enseignement supérieur, recherche et citoyens."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "7. Greentech / climat / énergie / transition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.tuba-lyon.com/"
+    titre: "Site officiel — TUBÀ (association Lyon Urban Data)"
+    consulte_le: 2026-10-03
+  - url: "https://www.tuba-lyon.com/mentions-legales/"
+    titre: "TUBÀ — Mentions légales (propriétaire : association Lyon Urban Data, 254 rue Vendôme 69003 Lyon)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/802607564"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LYON URBAN DATA"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le site TUBÀ appartient à l'association Lyon Urban Data (mentions légales), conforme au registre (active). Pas d'offre d'incubation visible : type passé à `autre`, comme les autres tiers-lieux et living labs de l'annuaire. Libellé au registre : « LYON URBAN DATA ». Type changé de `incubateur-autre` en `autre` le 2026-10-01 (le site présente un tiers-lieu et living lab, sans programme d'incubation)."
+note_publique: "Le tiers-lieu et living lab TUBÀ appartient à l’association Lyon Urban Data ; pas de programme d’incubation visible sur son site."

@@ -1,0 +1,84 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, duree_mois, echeance, montant_max, selection).
+id: aid-theses-idees
+nom: Thèses IDEES
+nom_complet: Appel à projets Thèses IDEES
+categorie: bourse
+niveau: national
+operateur: financeur-aid
+financeurs:
+- financeur-aid
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: 130000
+taux_financement: null
+duree_mois: 36
+eligibilite: Étudiants ressortissants de l'UE, du Royaume-Uni ou de la Suisse ; financement à taux plein ou cofinancé.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 30 mars 2026.
+delai_decision:
+  mois: 3
+  libelle: >-
+    Édition 2026 : date limite de dépôt le 30 mars 2026, publication des résultats prévue le 19 juin 2026, soit un peu moins
+    de 3 mois.
+  source: https://www.defense.gouv.fr/sites/default/files/aid/Note%20AAP%20the%CC%80ses%20IDEES%202026-V3.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.defense.gouv.fr/aid/
+page_officielle: https://www.defense.gouv.fr/aid/theses/appels-projets/appel-projets-theses-idees-2026
+statut: clos
+sources:
+- url: https://www.defense.gouv.fr/aid/theses/appels-projets/appel-projets-theses-idees-2026
+  document: null
+  titre: Appel à projets thèses IDEES 2026 — Ministère des Armées
+  consulte_le: '2026-11-12'
+- url: https://www.defense.gouv.fr/sites/default/files/aid/Note%20AAP%20the%CC%80ses%20IDEES%202026-V3.pdf
+  document: null
+  titre: Page officielle — Thèses IDEES
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence de l'innovation de défense
+financeurs_noms:
+- Agence de l'innovation de défense
+resume: Finance des thèses à sujet libre, décalées et à forte prise de risque.
+region: null
+echeances:
+- type: cloture
+  date: '2026-03-30'
+  precision: jour
+  libelle: 'Édition 2026 : date limite de dépôt (minuit)'
+  source: https://www.defense.gouv.fr/sites/default/files/aid/Note%20AAP%20the%CC%80ses%20IDEES%202026-V3.pdf
+- type: resultats
+  date: '2026-06-19'
+  precision: jour
+  libelle: 'Édition 2026 : publication des résultats'
+  source: https://www.defense.gouv.fr/sites/default/files/aid/Note%20AAP%20the%CC%80ses%20IDEES%202026-V3.pdf
+depenses:
+- salaire-doctorant
+- mobilite
+conditions:
+- Étudiant ressortissant de l'UE, du Royaume-Uni ou de la Suisse
+- Titulaire d'un diplôme de grade master
+- Laboratoire d'accueil situé en France
+- Les candidats salariés ne sont pas éligibles
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt sur la plateforme « Démarche numérique »
+    delai: null
+  - etape: comite
+    libelle: Commission de sélection présidée par l'AID (jeunes docteurs et officiers stagiaires)
+    delai: null
+  - etape: resultats
+    libelle: Publication des résultats sur le site de l'AID
+    delai: null
+  audition: null
+  source: https://www.defense.gouv.fr/sites/default/files/aid/Note%20AAP%20the%CC%80ses%20IDEES%202026-V3.pdf
+  consulte_le: '2026-10-22'

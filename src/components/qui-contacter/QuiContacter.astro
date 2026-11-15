@@ -1,0 +1,1829 @@
+---
+/**
+ * « Qui contacter ? » — l'outil d'orientation (/qui-contacter).
+ *
+ *   1  Quelle est votre situation ?     huit choix
+ *   2… une à trois questions            une par écran, un fieldset chacune
+ *   →  le résultat                      sept blocs (ResultatQC)
+ *
+ * Les réponses vivent dans l'adresse (?situation=…&statut=…&region=…) : un
+ * lien copié rouvre le même résultat. Rien n'est enregistré, rien n'est
+ * envoyé : ni compte, ni cookie, ni mesure d'audience.
+ *
+ * Tout est rendu au build. Le script ne fait que montrer l'étape courante,
+ * puis, pour le résultat, garder les textes et les structures qui
+ * correspondent aux réponses (`data-si`, `data-regions`, `data-secteurs`).
+ *
+ * Sans JavaScript : l'outil est masqué, et la page montre la liste des huit
+ * parcours, chacun menant à son résultat pour le cas le plus courant.
+ */
+import ResultatQC from './ResultatQC.astro';
+import RechercheSite from './RechercheSite.astro';
+import BullesMots from './BullesMots.astro';
+import { outilQuiContacter } from '../../lib/qui-contacter';
+import { REGIONS_CARTE, CARTE_LARGEUR, CARTE_HAUTEUR } from '../../lib/carte-regions';
+
+const outil = await outilQuiContacter();
+const parCle = new Map(outil.questions.map((q) => [q.cle, q]));
+const utilisees = [...new Set(outil.situations.flatMap((s) => s.questions))].map((c) => parCle.get(c)!);
+
+/* La carte : combien de structures distinctes l'outil peut montrer par région
+   (fiches des groupes filtrés par région, tous parcours confondus). */
+const idsParRegion = new Map<string, Set<string>>();
+for (const s of outil.situations)
+  for (const g of s.groupes)
+    if (g.filtres.includes('region'))
+      for (const t of g.tuiles)
+        for (const reg of t.regions) {
+          if (!idsParRegion.has(reg)) idsParRegion.set(reg, new Set());
+          idsParRegion.get(reg)!.add(t.id);
+        }
+const structuresParRegion = Object.fromEntries(REGIONS_CARTE.map((reg) => [reg.cle, idsParRegion.get(reg.cle)?.size ?? 0]));
+
+/* Ce que le script doit savoir, et rien de plus. */
+const config = {
+  carte: structuresParRegion,
+  mail: outil.mailErreur,
+  situations: outil.situations.map((s) => ({ cle: s.cle, choix: s.choix, questions: s.questions, sauter: s.sauter, recherche: s.recherche })),
+  questions: Object.fromEntries(
+    utilisees.map((q) => [q.cle, { legende: q.legende, options: q.options.map((o) => ({ cle: o.cle, libelle: o.libelle })) }]),
+  ),
+};
+
+const libelle = (q: string, v: string) => parCle.get(q)?.options.find((o) => o.cle === v)?.libelle ?? v;
+const deux = (n: number) => String(n).padStart(2, '0');
+const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://lavalorisation.com/qui-contacter');
+---
+
+<div class="qc" data-qc>
+  <script is:inline type="application/json" data-config set:html={JSON.stringify(config)} />
+  <p class="qc__precaution">{outil.precaution}</p>
+
+  {/* ============================ L'outil (JavaScript) ============================ */}
+  <div class="qc__outil" data-pagefind-ignore>
+    <div class="qc__scene">
+      {/*
+        (Remplace la vidéo « Pathfinder » du 2026-10-19, jugée décorative par
+        le propriétaire ; fichiers gardés hors du site, dans les sauvegardes.)
+        La carte des régions : elle suit les réponses. À la question « Votre
+        région », survoler une réponse la montre, et cliquer une région la
+        choisit (raccourci à la souris ou au doigt : la liste reste la façon
+        accessible de répondre, la carte est donc masquée aux lecteurs
+        d'écran). Région choisie : elle s'allume, avec le nombre de structures
+        de l'outil qui s'y trouvent. Parcours sans région : « toute la France ».
+      */}
+      <figure class="qc-carte" data-carte data-etat="neutre" aria-hidden="true">
+        <svg class="qc-carte__svg" viewBox={`0 0 ${CARTE_LARGEUR} ${CARTE_HAUTEUR}`} width={CARTE_LARGEUR} height={CARTE_HAUTEUR} focusable="false">
+          {
+            REGIONS_CARTE.map((reg) => (
+              <g>
+                {reg.cadre && <rect class="qc-carte__cadre" x={reg.cadre[0]} y={reg.cadre[1]} width={reg.cadre[2]} height={reg.cadre[3]} />}
+                <path class="qc-carte__region" data-region={reg.cle} data-nom={reg.nom} d={reg.d} />
+              </g>
+            ))
+          }
+        </svg>
+        <figcaption class="qc-carte__legende">
+          <span class="qc-carte__nom" data-carte-nom></span>
+          <span class="qc-carte__detail" data-carte-detail></span>
+          <span class="qc-carte__source">Contours&nbsp;: IGN, Admin Express (Licence ouverte). Outre-mer à d’autres échelles.</span>
+        </figcaption>
+      </figure>
+      <div class="qc__flux">
+    <form class="qc-app" data-app novalidate>
+      <div class="qc-app__tete">
+        <p class="qc-app__progres" data-progres>Question 1</p>
+        <div class="qc-app__barre" aria-hidden="true"><span data-barre></span></div>
+        <ol class="qc-app__fil" data-fil aria-label="Vos réponses"></ol>
+      </div>
+      <p class="sr-only" aria-live="polite" data-annonce></p>
+
+      <fieldset class="qc-panneau qc-panneau--accueil" data-etape="situation">
+        <legend class="qc-question" tabindex="-1">Quelle est votre situation&nbsp;?</legend>
+        <svg class="qc-panneau__dessin" viewBox="0 0 200 150" width="200" height="150" aria-hidden="true" focusable="false">
+          <path
+            d="M100 142V18 M100 30h58l12 12-12 12h-58 M100 64H42L30 76l12 12h58 M100 98h46l10 10-10 10h-46 M28 142h144"
+            fill="none"
+            stroke="var(--encre)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            pathLength="1"
+            data-trace
+          />
+          <path d="M112 42h34 M48 76h40 M112 108h26" fill="none" stroke="var(--primaire)" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <div class="qc-grille qc-grille--situations">
+          {
+            outil.situations.map((s, i) => (
+              <label class="qc-choix qc-choix--situation">
+                <input type="radio" name="situation" value={s.cle} />
+                <span class="qc-choix__num" aria-hidden="true">{deux(i + 1)}</span>
+                <span class="qc-choix__nom">{s.choix}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      {
+        utilisees.map((q) => (
+          <fieldset class="qc-panneau" data-etape={q.cle} hidden>
+            <legend class="qc-question" tabindex="-1">{q.legende}</legend>
+            <div class:list={['qc-grille', q.options.length > 8 && 'qc-grille--serree']}>
+              {q.options.map((o) => (
+                <label class="qc-choix">
+                  <input type="radio" name={q.cle} value={o.cle} />
+                  <span class="qc-choix__nom">{o.libelle}</span>
+                  {o.aide && <span class="qc-choix__aide">{o.aide}</span>}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))
+      }
+
+      <div class="qc-app__nav" data-nav>
+        <button type="button" class="bouton bouton--secondaire" data-retour hidden>Retour</button>
+        <button type="submit" class="bouton bouton--primaire" data-continuer>Continuer</button>
+        <p class="qc-app__alerte" data-alerte aria-live="assertive"></p>
+      </div>
+    </form>
+
+    <div class="qc-resultats" data-resultats hidden>
+      <div class="qc-resultats__actions">
+        <button type="button" class="bouton bouton--secondaire" data-recommencer>Recommencer</button>
+        <button type="button" class="bouton bouton--secondaire" data-copier>Copier le lien du résultat</button>
+        <span class="qc-resultats__etat" data-copie-etat aria-live="polite"></span>
+      </div>
+      {
+        outil.situations.map((s) => (
+          <article class="qc-resultat" data-resultat={s.cle} aria-label={`Résultat : ${s.choix}`} hidden>
+            <ResultatQC s={s} outil={outil} />
+          </article>
+        ))
+      }
+    </div>
+      </div>
+    </div>
+
+    <RechercheSite cle="outil" />
+    <p class="qc__erreur">
+      Une structure manque, un lien ne marche plus&nbsp;?
+      <a href={`mailto:${outil.mailErreur}?subject=${sujetErreur}`} data-erreur>Signaler une erreur</a>
+    </p>
+
+    {/* Les définitions des mots des Bases, ouvertes sur place (TexteQC). */}
+    <BullesMots mots={outil.mots} />
+  </div>
+
+  {/* ============================ Sans JavaScript ============================ */}
+  <div class="qc-sansjs">
+    <h2 class="qc-sansjs__titre">Quelle est votre situation&nbsp;?</h2>
+    <p class="qc-sansjs__chapo">Chaque parcours mène à son résultat pour le cas le plus courant.</p>
+    <ol class="qc-sansjs__routes">
+      {
+        outil.situations.map((s, i) => (
+          <li>
+            <a href={`#cas-${s.cle}`}>
+              <span class="qc-choix__num" aria-hidden="true">{deux(i + 1)}</span>
+              {s.choix}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    {
+      outil.situations.map((s) => (
+        <section class="qc-sansjs__cas" id={`cas-${s.cle}`} aria-labelledby={`cas-${s.cle}-titre`}>
+          <h2 class="qc-sansjs__cas-titre" id={`cas-${s.cle}-titre`}>{s.choix}</h2>
+          {Object.keys(s.defaut).length > 0 && (
+            <p class="qc-sansjs__reponses">
+              Cas retenu&nbsp;: {Object.entries(s.defaut).map(([q, v]) => libelle(q, v)).join(' · ')}.
+            </p>
+          )}
+          <ResultatQC s={s} outil={outil} reponses={s.defaut} niveau={3} />
+          <p class="qc-sansjs__haut"><a href="#contenu">Revenir à la liste des parcours</a></p>
+        </section>
+      ))
+    }
+    <RechercheSite cle="sansjs" />
+    <p class="qc__erreur">
+      Une structure manque, un lien ne marche plus&nbsp;?
+      <a href={`mailto:${outil.mailErreur}?subject=${sujetErreur}`}>Signaler une erreur</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  import { correspond, enRegion, listeNoms, SECTEUR_LIBRE, VOISINES, type Reponses } from '../../lib/qui-contacter-regles';
+  import { mouvementPermis } from '../../scripts/mouvement';
+
+  interface Config {
+    carte: Record<string, number>;
+    mail: string;
+    situations: { cle: string; choix: string; questions: string[]; sauter: Record<string, Record<string, string | string[]>>; recherche: string }[];
+    questions: Record<string, { legende: string; options: { cle: string; libelle: string }[] }>;
+  }
+
+  const racine = document.querySelector<HTMLElement>('[data-qc]');
+  if (racine) {
+    const config = JSON.parse(racine.querySelector('[data-config]')?.textContent ?? '{}') as Config;
+    const form = racine.querySelector<HTMLFormElement>('[data-app]')!;
+    const panneaux = Array.from(form.querySelectorAll<HTMLFieldSetElement>('[data-etape]'));
+    const fil = form.querySelector<HTMLOListElement>('[data-fil]')!;
+    const progres = form.querySelector<HTMLElement>('[data-progres]')!;
+    const barre = form.querySelector<HTMLElement>('[data-barre]')!;
+    const annonce = form.querySelector<HTMLElement>('[data-annonce]')!;
+    const alerte = form.querySelector<HTMLElement>('[data-alerte]')!;
+    const nav = form.querySelector<HTMLElement>('[data-nav]')!;
+    const retour = form.querySelector<HTMLButtonElement>('[data-retour]')!;
+    const resultats = racine.querySelector<HTMLElement>('[data-resultats]')!;
+    const champRecherche = racine.querySelector<HTMLInputElement>('[data-recherche-q="outil"]');
+    const lienErreur = racine.querySelector<HTMLAnchorElement>('[data-erreur]');
+
+    let r: Reponses = {};
+    /* L'étape montrée : un index dans etapes(), ou -1 pour le résultat. */
+    let courante = 0;
+
+    const situation = () => config.situations.find((s) => s.cle === r.situation) ?? null;
+    /* Une question que les réponses précédentes rendent inutile est sautée
+       (ex. le secteur, pour une technologie à exploiter : il ne change rien). */
+    const sautee = (q: string) => {
+      const si = situation()?.sauter?.[q];
+      return !!si && correspond(si, r);
+    };
+    const etapes = () => ['situation', ...(situation()?.questions ?? []).filter((q) => !sautee(q))];
+    /* Une réponse à une question désormais sautée est oubliée. */
+    const nettoyer = () => {
+      for (const q of situation()?.questions ?? []) if (sautee(q)) delete r[q];
+    };
+    const libelle = (q: string, v: string | undefined) =>
+      q === 'situation'
+        ? (config.situations.find((s) => s.cle === v)?.choix ?? '')
+        : (config.questions[q]?.options.find((o) => o.cle === v)?.libelle ?? '');
+    const legende = (q: string) => (q === 'situation' ? 'Votre situation' : (config.questions[q]?.legende ?? q));
+    const valide = (q: string, v: string | null) =>
+      v !== null &&
+      (q === 'situation' ? config.situations.some((s) => s.cle === v) : !!config.questions[q]?.options.some((o) => o.cle === v));
+    const premiereManquante = () => etapes().findIndex((q) => !r[q]);
+
+    /* ---------- L'adresse ---------- */
+    const adresse = () => {
+      const p = new URLSearchParams();
+      for (const q of etapes()) if (r[q]) p.set(q, r[q]!);
+      const s = p.toString();
+      return `${location.pathname}${s ? `?${s}` : ''}`;
+    };
+    const lireAdresse = () => {
+      const p = new URLSearchParams(location.search);
+      r = {};
+      const s = p.get('situation');
+      if (!valide('situation', s)) return;
+      r.situation = s!;
+      /* Dans l'ordre des questions : un saut dépend des réponses d'avant. */
+      for (const q of situation()!.questions) {
+        if (sautee(q)) continue;
+        const v = p.get(q);
+        if (valide(q, v)) r[q] = v!;
+      }
+    };
+    const ecrire = () => {
+      const a = adresse();
+      if (a !== `${location.pathname}${location.search}`) history.pushState({ qc: true }, '', a);
+    };
+
+    /* ---------- Le fil des réponses ---------- */
+    function majFil() {
+      const e = etapes();
+      const manque = premiereManquante();
+      fil.replaceChildren(
+        ...e.map((q, k) => {
+          const li = document.createElement('li');
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'qc-pas';
+          b.disabled = manque !== -1 && k > manque;
+          if (k === courante) b.setAttribute('aria-current', 'step');
+          if (r[q]) b.classList.add('est-fait');
+          const num = document.createElement('span');
+          num.className = 'qc-pas__num';
+          num.setAttribute('aria-hidden', 'true');
+          num.textContent = String(k + 1);
+          const texte = document.createElement('span');
+          texte.className = 'qc-pas__texte';
+          const nom = document.createElement('span');
+          nom.className = 'qc-pas__nom';
+          nom.textContent = legende(q);
+          texte.append(nom);
+          if (r[q]) {
+            const choix = document.createElement('span');
+            choix.className = 'qc-pas__choix';
+            choix.textContent = libelle(q, r[q]);
+            texte.append(choix);
+          }
+          b.append(num, texte);
+          b.addEventListener('click', () => montrer(k));
+          li.append(b);
+          return li;
+        }),
+      );
+    }
+
+    /* ---------- Une étape ---------- */
+    function animer(el: HTMLElement, sens: number) {
+      el.animate?.(
+        mouvementPermis()
+          ? [{ opacity: 0, transform: `translateX(${12 * sens}px)` }, { opacity: 1, transform: 'none' }]
+          : [{ opacity: 0 }, { opacity: 1 }],
+        { duration: mouvementPermis() ? 250 : 150, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
+      );
+    }
+
+    function montrer(k: number, focus = true) {
+      const e = etapes();
+      const avant = courante;
+      courante = k;
+      const q = e[k];
+      alerte.textContent = '';
+      form.classList.remove('est-resultat');
+      resultats.hidden = true;
+      nav.hidden = false;
+      panneaux.forEach((p) => (p.hidden = p.dataset.etape !== q));
+      const p = panneaux.find((x) => x.dataset.etape === q)!;
+      p.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((i) => (i.checked = i.value === r[q]));
+      retour.hidden = k === 0;
+      /* Tant que la situation n'est pas choisie, le nombre de questions n'est pas connu. */
+      const n = e.length;
+      const rang = r.situation ? `Question ${k + 1} sur ${n}` : 'Question 1';
+      progres.textContent = rang;
+      barre.style.width = `${r.situation ? (k / n) * 100 : 0}%`;
+      majFil();
+      majRecherche();
+      survol = null;
+      majCarte();
+      annonce.textContent = `${rang} :${q === 'situation' ? 'Quelle est votre situation ?' : legende(q)}`;
+      animer(p, k >= avant ? 1 : -1);
+      if (focus) p.querySelector<HTMLElement>('.qc-question')?.focus({ preventScroll: false });
+    }
+
+    /* ---------- Le résultat ---------- */
+    function montrerResultat(focus = true) {
+      const s = situation()!;
+      courante = -1;
+      panneaux.forEach((p) => (p.hidden = true));
+      form.classList.add('est-resultat');
+      nav.hidden = true;
+      resultats.hidden = false;
+      progres.textContent = 'Votre résultat';
+      barre.style.width = '100%';
+      majFil();
+
+      let article: HTMLElement | null = null;
+      resultats.querySelectorAll<HTMLElement>('[data-resultat]').forEach((a) => {
+        a.hidden = a.dataset.resultat !== s.cle;
+        if (!a.hidden) article = a;
+      });
+      if (!article) return;
+      const art = article as HTMLElement;
+
+      /* Les textes et blocs conditionnels. */
+      art.querySelectorAll<HTMLElement>('[data-si]').forEach((el) => {
+        el.hidden = !correspond(JSON.parse(el.dataset.si!), r);
+      });
+
+      /* Les structures : région et secteur. */
+      let videRegional = false;
+      const vides: { quoi: string; voisines: string[] }[] = [];
+      art.querySelectorAll<HTMLElement>('[data-groupe]').forEach((g) => {
+        const filtres = (g.dataset.groupe ?? '').split(' ').filter(Boolean);
+        const parRegion = filtres.includes('region');
+        const avecSecteur = filtres.includes('secteur');
+        const secteurChoisi = r.secteur && r.secteur !== SECTEUR_LIBRE ? r.secteur : null;
+        /* Sans secteur choisi : jamais « de votre secteur » (même dans un groupe caché). */
+        const titre = g.querySelector<HTMLElement>('.qc-groupe__titre[data-titre-libre]');
+        if (titre) titre.textContent = avecSecteur && !secteurChoisi ? titre.dataset.titreLibre! : titre.dataset.titre!;
+        const videTexte = g.querySelector<HTMLElement>('[data-vide-libre]');
+        if (videTexte) videTexte.textContent = avecSecteur && !secteurChoisi ? videTexte.dataset.videLibre! : videTexte.dataset.videSecteur!;
+        if (g.hidden) return;
+        const sansRien = avecSecteur && !secteurChoisi && !parRegion;
+        let n = 0;
+        let horsN = 0;
+        g.querySelectorAll<HTMLElement>('[data-regions]').forEach((t) => {
+          const dansRegion = (t.dataset.regions ?? '').split(' ').includes(r.region ?? '');
+          const bonSecteur = !avecSecteur || !secteurChoisi || (t.dataset.secteurs ?? '').split(' ').includes(secteurChoisi);
+          /* La sous-liste « autres régions » : même secteur (choisi), hors de la région. */
+          if (t.hasAttribute('data-hors')) {
+            const ok = !!secteurChoisi && !!r.region && !dansRegion && bonSecteur;
+            t.hidden = !ok;
+            if (ok) horsN++;
+            return;
+          }
+          const ok = !sansRien && (!parRegion || dansRegion) && bonSecteur;
+          t.hidden = !ok;
+          if (ok) n++;
+        });
+        const ul = g.querySelector<HTMLElement>(':scope > .qc-orgas');
+        /* Rien dans la région : les structures des régions voisines, signalées
+           comme telles (jamais nommées « de votre région »). */
+        const voisines = r.region ? (VOISINES[r.region] ?? []) : [];
+        const voisinesVues = new Set<string>();
+        let nv = 0;
+        g.querySelectorAll<HTMLElement>('li.est-voisine').forEach((li) => li.classList.remove('est-voisine'));
+        if (parRegion && n === 0 && voisines.length && !sansRien && ul) {
+          ul.querySelectorAll<HTMLElement>(':scope > li[data-regions]').forEach((t) => {
+            const regs = (t.dataset.regions ?? '').split(' ');
+            const bonSecteur = !avecSecteur || !secteurChoisi || (t.dataset.secteurs ?? '').split(' ').includes(secteurChoisi);
+            const proches = regs.filter((x) => voisines.includes(x));
+            if (!bonSecteur || !proches.length) return;
+            t.hidden = false;
+            t.classList.add('est-voisine');
+            proches.forEach((x) => voisinesVues.add(x));
+            nv++;
+          });
+        }
+        const pv = g.querySelector<HTMLElement>('[data-voisines]');
+        const nomsVoisines = listeNoms(voisines.filter((x) => voisinesVues.has(x)).map((x) => libelle('region', x)));
+        if (pv) {
+          pv.hidden = nv === 0;
+          const noms = pv.querySelector<HTMLElement>('[data-voisines-noms]');
+          if (noms) noms.textContent = nomsVoisines;
+          if (nv && ul) ul.before(pv);
+        }
+        if (ul) ul.hidden = n === 0 && nv === 0;
+        if (parRegion && n === 0 && !sansRien) {
+          const titreG = g.querySelector('.qc-groupe__titre')?.textContent?.trim() ?? '';
+          const quoi = titreG.replace(/ de votre (région|secteur)$/, '').replace(/^./, (c) => c.toLowerCase());
+          vides.push({ quoi, voisines: nv ? voisines.filter((x) => voisinesVues.has(x)) : [] });
+        }
+        /* Secteur choisi : d'abord les structures consacrées à ce secteur, et
+           sur chaque fiche le domaine qui l'y range ; sinon l'ordre alphabétique. */
+        const parFocus = avecSecteur && !!secteurChoisi;
+        g.querySelectorAll<HTMLElement>('.qc-orgas').forEach((liste) => {
+          const lis = Array.from(liste.children) as HTMLElement[];
+          lis.forEach((li, k) => (li.dataset.ordre ??= String(k)));
+          lis
+            .sort((a, b) => (parFocus ? Number(a.dataset.focus) - Number(b.dataset.focus) : 0) || Number(a.dataset.ordre) - Number(b.dataset.ordre))
+            .forEach((li) => liste.append(li));
+          lis.forEach((li) => {
+            const m = li.querySelector<HTMLElement>('[data-mention-base]');
+            if (!m) return;
+            const parSecteur = parFocus && li.dataset.mentions ? (JSON.parse(li.dataset.mentions) as Record<string, string>)[secteurChoisi!] : undefined;
+            m.textContent = parSecteur ?? m.dataset.mentionBase!;
+          });
+        });
+        const vide = g.querySelector<HTMLElement>('[data-vide]');
+        if (vide) vide.hidden = n > 0;
+        const ailleurs = g.querySelector<HTMLDetailsElement>('[data-ailleurs]');
+        if (ailleurs) {
+          ailleurs.hidden = horsN === 0;
+          ailleurs.open = false;
+          const compte = ailleurs.querySelector('[data-ailleurs-n]');
+          if (compte) compte.textContent = String(horsN);
+        }
+        if (n === 0 && parRegion) videRegional = true;
+      });
+      art.querySelectorAll<HTMLElement>('[data-etab-bloc]').forEach((b) => {
+        b.hidden = !(b.dataset.etabBloc === 'toujours' || videRegional);
+      });
+      /* « Votre première action » : dire ce qui manque dans la région, et où chercher. */
+      const etape = (sel: string, liste: typeof vides) => {
+        const li = art.querySelector<HTMLElement>(sel);
+        if (!li) return;
+        li.hidden = liste.length === 0;
+        const q = li.querySelector<HTMLElement>('[data-vide-quoi]');
+        if (q) q.textContent = listeNoms(liste.map((v) => v.quoi)).replace(' (liste plus bas)', '');
+        const nv = li.querySelector<HTMLElement>('[data-voisines-noms]');
+        if (nv) nv.textContent = listeNoms([...new Set(liste.flatMap((v) => v.voisines))].map((x) => libelle('region', x)));
+      };
+      etape('[data-vide-voisines]', vides.filter((v) => v.voisines.length));
+      etape('[data-vide-rien]', vides.filter((v) => !v.voisines.length));
+
+      /* La région choisie, dans les textes. */
+      const nomRegion = r.region ? libelle('region', r.region) : 'votre région';
+      art.querySelectorAll<HTMLElement>('[data-region-nom]').forEach((el) => (el.textContent = nomRegion));
+      const formeEn = enRegion(r.region, nomRegion);
+      art.querySelectorAll<HTMLElement>('[data-region-en]').forEach((el) => (el.textContent = formeEn));
+      const nomSecteur = r.secteur ? libelle('secteur', r.secteur) : '';
+      art.querySelectorAll<HTMLElement>('[data-secteur-nom]').forEach(
+        (el) => (el.textContent = nomSecteur ? nomSecteur.charAt(0).toLowerCase() + nomSecteur.slice(1) : 'votre secteur'),
+      );
+
+      /* « Votre première action » : le nom de la première structure montrée
+         (listes de la région), ou rien ; un texte sans sa structure est caché. */
+      art.querySelectorAll<HTMLElement>('[data-premier]').forEach((el) => {
+        const types = el.dataset.premier!.split(' ');
+        const noms = [
+          ...new Set(
+            Array.from(art.querySelectorAll<HTMLElement>('[data-groupe~="region"] li.qc-orga[data-type]:not([data-hors]):not(.est-voisine)'))
+              .filter((x) => types.includes(x.dataset.type!) && x.offsetParent !== null)
+              .map((x) => x.querySelector('.qc-orga__nom')?.textContent?.trim() ?? '')
+              .filter(Boolean),
+          ),
+        ];
+        el.textContent = el.hasAttribute('data-tous') ? listeNoms(noms) : (noms[0] ?? '');
+      });
+      art.querySelectorAll<HTMLElement>('[data-premier-requis]').forEach((el) => {
+        const si = el.dataset.si ? !correspond(JSON.parse(el.dataset.si), r) : false;
+        const manque = Array.from(el.querySelectorAll<HTMLElement>('[data-premier]')).some((p) => !p.textContent);
+        el.hidden = si || manque;
+      });
+      /* Le message : la première variante qui correspond aux réponses. */
+      let unMessage = false;
+      art.querySelectorAll<HTMLElement>('[data-message]').forEach((m) => {
+        const ok = !m.dataset.si || correspond(JSON.parse(m.dataset.si), r);
+        m.hidden = !ok || unMessage;
+        if (ok) unMessage = true;
+      });
+
+      majRecherche();
+      survol = null;
+      majCarte();
+      const premier = art.querySelector<HTMLElement>('.qc-bloc__titre');
+      if (premier) {
+        premier.tabIndex = -1;
+        if (focus) premier.focus({ preventScroll: true });
+      }
+      if (focus) resultats.scrollIntoView({ block: 'start', behavior: mouvementPermis() ? 'smooth' : 'auto' });
+      const qui = Array.from(art.querySelectorAll<HTMLElement>('.qc-qui__nom')).find((x) => !x.hidden)?.textContent?.trim();
+      annonce.textContent = qui ? `Votre résultat. Votre prochain interlocuteur : ${qui}.` : 'Votre résultat.';
+      animer(art, 1);
+    }
+
+    /* ---------- Le terme proposé à la recherche du site ---------- */
+    function majRecherche() {
+      if (lienErreur) {
+        const sujet = `Qui contacter ? — erreur sur ${location.origin}${adresse()}`;
+        lienErreur.href = `mailto:${config.mail}?subject=${encodeURIComponent(sujet)}`;
+      }
+      if (!champRecherche) return;
+      const s = situation();
+      let terme = '';
+      if (s && courante === -1) {
+        terme = s.recherche;
+        if (r.region && ['invention', 'collaborer', 'technologie'].includes(s.cle)) terme = libelle('region', r.region);
+        else if (r.stade && r.stade !== 'tous') terme = libelle('stade', r.stade);
+        else if (r.famille && r.famille !== 'tout') terme = libelle('famille', r.famille);
+      }
+      champRecherche.value = terme;
+    }
+
+    /* ---------- La carte des régions ---------- */
+    const carte = racine.querySelector<HTMLElement>('[data-carte]');
+    const zones = Array.from(carte?.querySelectorAll<SVGPathElement>('[data-region]') ?? []);
+    const carteNom = carte?.querySelector<HTMLElement>('[data-carte-nom]');
+    const carteDetail = carte?.querySelector<HTMLElement>('[data-carte-detail]');
+    const structures = (n: number) => `${n} structure${n > 1 ? 's' : ''}`;
+    /* La région survolée dans la liste, montrée sans être choisie. */
+    let survol: string | null = null;
+
+    function majCarte() {
+      if (!carte || !carteNom || !carteDetail) return;
+      const s = situation();
+      const avecRegion = etapes().includes('region');
+      const q = courante >= 0 ? etapes()[courante] : null;
+      let etat = 'neutre';
+      let nom = '';
+      let detail = s ? 'Votre région s’affichera ici.' : 'Si votre situation dépend de votre région, la carte vous la montrera.';
+      if (s && !avecRegion) {
+        etat = 'national';
+        nom = 'Toute la France';
+        detail = 'Ce parcours ne dépend pas de la région.';
+      } else if (avecRegion && r.region) {
+        etat = 'region';
+        nom = libelle('region', r.region);
+        if (courante === -1) {
+          const art = resultats.querySelector<HTMLElement>(`[data-resultat="${s!.cle}"]`);
+          const n = art
+            ? Array.from(art.querySelectorAll<HTMLElement>('[data-groupe~="region"] [data-regions]:not([data-hors]):not(.est-voisine)')).filter(
+                (t) => t.offsetParent !== null,
+              ).length
+            : 0;
+          detail = n ? `${structures(n)} de cette région dans votre résultat.` : 'Aucune structure de cette région dans votre résultat.';
+        } else {
+          const n = config.carte[r.region] ?? 0;
+          detail = n ? `${structures(n)} de cette région dans l’outil.` : 'Aucune structure de cette région dans l’outil.';
+        }
+        if (q === 'region' || courante === -1) detail += ' Pour changer, cliquez une autre région sur la carte.';
+      } else if (q === 'region') {
+        etat = 'choix';
+        nom = 'Votre région';
+        detail = 'Indiquez-la dans la liste ou sur la carte.';
+      }
+      carte.dataset.etat = etat;
+      /* Changer de région se fait à la question « Votre région » et sur le résultat. */
+      carte.classList.toggle('est-cliquable', avecRegion && (q === 'region' || courante === -1));
+      zones.forEach((z) => {
+        z.classList.toggle('est-choisie', avecRegion && z.dataset.region === r.region);
+        z.classList.toggle('est-survolee', !!survol && z.dataset.region === survol);
+      });
+      carteNom.textContent = survol && survol !== r.region ? libelle('region', survol) : nom;
+      carteDetail.textContent =
+        survol && survol !== r.region ? `${structures(config.carte[survol] ?? 0)} de cette région dans l’outil.` : detail;
+    }
+
+    /* Survoler une réponse « région » (souris ou clavier) la montre sur la carte. */
+    const panneauRegion = panneaux.find((p) => p.dataset.etape === 'region');
+    panneauRegion?.addEventListener('pointerover', (ev) => {
+      const i = (ev.target as HTMLElement).closest('label.qc-choix')?.querySelector<HTMLInputElement>('input');
+      survol = i?.value ?? null;
+      majCarte();
+    });
+    panneauRegion?.addEventListener('pointerleave', () => {
+      survol = null;
+      majCarte();
+    });
+    /* Survoler une région de la carte, puis la cliquer pour la choisir. */
+    carte?.addEventListener('pointerover', (ev) => {
+      if (!carte.classList.contains('est-cliquable')) return;
+      survol = (ev.target as Element).closest<SVGPathElement>('[data-region]')?.dataset.region ?? null;
+      majCarte();
+    });
+    carte?.addEventListener('pointerleave', () => {
+      survol = null;
+      majCarte();
+    });
+    carte?.addEventListener('click', (ev) => {
+      if (!carte.classList.contains('est-cliquable')) return;
+      const reg = (ev.target as Element).closest<SVGPathElement>('[data-region]')?.dataset.region;
+      if (!reg) return;
+      survol = null;
+      r.region = reg;
+      const i = form.querySelector<HTMLInputElement>(`input[name="region"][value="${reg}"]`);
+      if (i) i.checked = true;
+      if (courante === -1) suite(false);
+      else avancer();
+    });
+
+    /* ---------- Avancer ---------- */
+    function suite(focus = true) {
+      const manque = premiereManquante();
+      ecrire();
+      if (manque === -1) montrerResultat(focus);
+      else montrer(manque, focus);
+    }
+    function avancer() {
+      const e = etapes();
+      if (!r[e[courante]]) {
+        alerte.textContent = 'Cochez une réponse pour continuer.';
+        return;
+      }
+      /* La prochaine question sans réponse, après celle-ci ; sinon le résultat. */
+      const apres = e.findIndex((q, k) => k > courante && !r[q]);
+      ecrire();
+      if (apres !== -1) montrer(apres);
+      else if (premiereManquante() === -1) montrerResultat();
+      else montrer(premiereManquante());
+    }
+
+    form.addEventListener('change', (ev) => {
+      const i = ev.target as HTMLInputElement;
+      if (i.type !== 'radio') return;
+      if (i.name === 'situation' && r.situation !== i.value) r = {};
+      r[i.name] = i.value;
+      nettoyer();
+      alerte.textContent = '';
+      majFil();
+      majCarte();
+    });
+    /* Un clic (souris, doigt) sur une réponse avance tout de suite. Au clavier,
+       les flèches choisissent sans avancer : « Continuer » ou Entrée avance. */
+    form.addEventListener('click', (ev) => {
+      const label = (ev.target as HTMLElement).closest('label.qc-choix');
+      if (!label || (ev as MouseEvent).detail === 0) return;
+      const i = label.querySelector<HTMLInputElement>('input')!;
+      if (i.name === 'situation' && r.situation !== i.value) r = {};
+      r[i.name] = i.value;
+      nettoyer();
+      window.setTimeout(avancer, 0);
+    });
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      avancer();
+    });
+    retour.addEventListener('click', () => {
+      if (courante > 0) montrer(courante - 1);
+    });
+    racine.querySelector('[data-recommencer]')?.addEventListener('click', () => {
+      r = {};
+      form.reset();
+      ecrire();
+      montrer(0);
+    });
+    const copier = racine.querySelector<HTMLButtonElement>('[data-copier]');
+    const etatCopie = racine.querySelector<HTMLElement>('[data-copie-etat]');
+    copier?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        if (etatCopie) etatCopie.textContent = 'Lien copié.';
+      } catch {
+        if (etatCopie) etatCopie.textContent = 'Copie impossible : l’adresse de la page est le lien du résultat.';
+      }
+      window.setTimeout(() => etatCopie && (etatCopie.textContent = ''), 3000);
+    });
+    /* Copier le message prêt à envoyer (seulement ses lignes visibles). */
+    resultats.addEventListener('click', async (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copier-message]');
+      if (!b) return;
+      const bloc = b.closest<HTMLElement>('[data-message]')!;
+      const etat = bloc.querySelector<HTMLElement>('[data-copie-message-etat]');
+      const lignes = Array.from(bloc.querySelectorAll<HTMLElement>('[data-message-texte] > p'))
+        .filter((p) => !p.hidden)
+        .map((p) => p.textContent!.replace(/\s+/g, ' ').trim());
+      try {
+        await navigator.clipboard.writeText(lignes.join('\n\n'));
+        if (etat) etat.textContent = 'Message copié.';
+      } catch {
+        if (etat) etat.textContent = 'Copie impossible : sélectionnez le texte du message.';
+      }
+      window.setTimeout(() => etat && (etat.textContent = ''), 3000);
+    });
+    /* Un renvoi vers un autre parcours (carte « Je ne sais pas encore », autres pistes). */
+    resultats.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[data-situation]');
+      if (!a) return;
+      ev.preventDefault();
+      r = { situation: a.dataset.situation };
+      form.reset();
+      suite();
+    });
+    /* La recherche d'établissement : le nom va dans la requête, au moment de l'envoi. */
+    racine.querySelectorAll<HTMLFormElement>('[data-etab]').forEach((f) =>
+      f.addEventListener('submit', () => {
+        const nom = f.querySelector<HTMLInputElement>('[data-etab-nom]')?.value.trim().replace(/"/g, '') ?? '';
+        const q = f.querySelector<HTMLInputElement>('[data-etab-q]')!;
+        q.value = nom ? `${q.dataset.base} "${nom}"` : q.dataset.base!;
+      }),
+    );
+    window.addEventListener('popstate', () => {
+      lireAdresse();
+      const manque = premiereManquante();
+      if (manque === -1) montrerResultat(false);
+      else montrer(manque, false);
+    });
+
+    /* ---------- L'arrivée ---------- */
+    lireAdresse();
+    const manque = premiereManquante();
+    if (manque === -1) montrerResultat(false);
+    else montrer(manque, false);
+  }
+</script>
+
+<style>
+  .qc {
+    display: grid;
+    gap: var(--e-8);
+    max-width: 84rem;
+  }
+
+  /* ---------------- La carte, à côté des questions ---------------- */
+  .qc__scene {
+    display: grid;
+    gap: var(--e-5);
+    min-width: 0;
+  }
+  .qc__flux {
+    display: grid;
+    gap: var(--e-8);
+    min-width: 0;
+  }
+  .qc-carte {
+    margin: 0;
+    min-width: 0;
+    display: grid;
+    gap: var(--e-3);
+    justify-items: center;
+  }
+  .qc-carte__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .qc-carte__region {
+    fill: var(--n-100);
+    stroke: var(--encre-2);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .qc-carte__cadre {
+    fill: none;
+    stroke: var(--encre-4);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  /* Parcours sans région : toute la France, d'un même ton. */
+  .qc-carte[data-etat='national'] .qc-carte__region {
+    fill: var(--n-200);
+  }
+  /* Une région choisie : elle seule en couleur, les autres s'effacent. */
+  .qc-carte[data-etat='region'] .qc-carte__region {
+    fill: var(--n-50);
+    stroke: var(--encre-4);
+  }
+  .qc-carte .qc-carte__region.est-survolee {
+    fill: var(--n-300);
+    stroke: var(--encre-2);
+  }
+  .qc-carte .qc-carte__region.est-choisie {
+    fill: var(--primaire);
+    stroke: var(--encre-1);
+  }
+  .qc-carte.est-cliquable .qc-carte__region {
+    cursor: pointer;
+  }
+  :global(html.mouvement) .qc-carte__region {
+    transition:
+      fill 0.25s ease,
+      stroke 0.25s ease;
+  }
+  .qc-carte__legende {
+    display: grid;
+    gap: var(--e-1);
+    width: 100%;
+    text-align: center;
+  }
+  .qc-carte__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg, 1.25rem);
+    font-weight: 700;
+    color: var(--texte);
+  }
+  .qc-carte__nom:empty {
+    display: none;
+  }
+  .qc-carte__detail {
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    color: var(--texte-2);
+  }
+  .qc-carte__source {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-3);
+  }
+  /* Téléphone et tablette : carte au-dessus, la question reste visible. */
+  @media (max-width: 63.99rem) {
+    .qc-carte__svg {
+      max-height: 32svh;
+    }
+  }
+  /* Ordinateur : la carte, grande, à gauche ; les questions à droite.
+     La carte reste centrée dans l'écran pendant qu'on avance. */
+  @media (min-width: 64rem) {
+    .qc {
+      max-width: 100rem;
+    }
+    .qc__scene {
+      container-type: inline-size;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--e-8);
+      align-items: start;
+    }
+    /* Hauteur de la carte = 3/5 de la largeur (colonne) × 600/726 (son dessin),
+       soit 0,496 × (largeur − écart), plus sa légende (≈ 7rem) : elle sert à
+       la centrer dans l'écran. */
+    .qc-carte {
+      position: sticky;
+      top: max(
+        calc(var(--entete-decalage, 0px) + var(--e-4)),
+        calc(50svh + var(--entete-decalage, 0px) / 2 - (100cqi - var(--e-8)) * 0.248 - 3.5rem)
+      );
+    }
+    .qc-carte__svg {
+      max-height: calc(100svh - var(--entete-decalage, 0px) - 2 * var(--e-4) - 7rem);
+    }
+  }
+  .qc__precaution {
+    margin: 0;
+    max-width: 62ch;
+    padding-left: var(--e-4);
+    border-left: 4px solid var(--encre-3);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  :global(html:not(.js)) .qc__outil {
+    display: none;
+  }
+  :global(html.js) .qc-sansjs {
+    display: none;
+  }
+  .qc__outil {
+    display: grid;
+    gap: var(--e-8);
+    min-width: 0;
+  }
+
+  /* ---------------- Le cadre de l'outil ---------------- */
+  .qc-app {
+    min-width: 0;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-2);
+    padding: var(--e-6) var(--e-6) var(--e-8);
+  }
+  @media (max-width: 40rem) {
+    .qc-app {
+      padding: var(--e-4) var(--e-4) var(--e-6);
+      box-shadow: var(--dure-1);
+    }
+  }
+  .qc-app__tete {
+    display: grid;
+    /* minmax(0, …) : une réponse longue du fil ne peut pas élargir le cadre. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-3);
+    padding-bottom: var(--e-5);
+    margin-bottom: var(--e-6);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  /* Résultat affiché : le cadre ne garde que le fil des réponses (pour en changer). */
+  .qc-app.est-resultat {
+    padding-bottom: var(--e-5);
+  }
+  .qc-app.est-resultat .qc-app__tete {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  .qc-app__progres {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .qc-app__barre {
+    height: 6px;
+    background: var(--encre-lavis);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .qc-app__barre span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--encre-1);
+    transition: width var(--d-long) var(--courbe);
+  }
+  .qc-app__fil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Sur un très petit écran (320 px), une réponse longue se coupe (…) au
+     lieu d'élargir la page. */
+  .qc-app__fil > :global(li) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .qc-app__fil :global(.qc-pas) {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    max-width: 100%;
+    padding: var(--e-1) var(--e-3) var(--e-1) var(--e-1);
+    border: 1px solid var(--bordure-champ);
+    border-radius: 999px;
+    background: var(--n-0);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+  .qc-app__fil :global(.qc-pas:disabled) {
+    cursor: default;
+    color: var(--texte-3);
+    border-style: dashed;
+  }
+  .qc-app__fil :global(.qc-pas:not(:disabled):hover) {
+    background: var(--surface-alt);
+  }
+  .qc-app__fil :global(.qc-pas:focus-visible) {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .qc-app__fil :global(.qc-pas__num) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: var(--trait) solid currentColor;
+    border-radius: 50%;
+    font-family: var(--f-donnee);
+    font-weight: 600;
+  }
+  .qc-app__fil :global(.qc-pas[aria-current='step'] .qc-pas__num),
+  .qc-app__fil :global(.qc-pas.est-fait .qc-pas__num) {
+    background: var(--encre-1);
+    border-color: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .qc-app__fil :global(.qc-pas[aria-current='step']) {
+    border-color: var(--encre-1);
+    box-shadow: inset 0 0 0 1px var(--encre-1);
+  }
+  .qc-app__fil :global(.qc-pas__texte) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+  }
+  .qc-app__fil :global(.qc-pas__nom) {
+    font-weight: 700;
+  }
+  .qc-app__fil :global(.qc-pas__choix) {
+    max-width: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Les panneaux ---------------- */
+  .qc-panneau {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .qc-panneau--accueil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--e-8);
+  }
+  .qc-panneau--accueil .qc-grille {
+    grid-column: 1 / -1;
+  }
+  .qc-panneau__dessin {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    width: 7rem;
+    height: auto;
+    margin: calc(-1 * var(--e-4)) 0 var(--e-2);
+  }
+  @media (max-width: 40rem) {
+    .qc-panneau__dessin {
+      display: none;
+    }
+  }
+  .qc-question {
+    float: left;
+    width: 100%;
+    margin: 0 0 var(--e-5);
+    padding: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+    text-wrap: balance;
+  }
+  .qc-panneau--accueil .qc-question {
+    float: none;
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+  }
+  .qc-question:focus {
+    outline: none;
+  }
+  .qc-question:focus-visible {
+    outline: 2px solid var(--primaire);
+  }
+  .qc-question + * {
+    clear: both;
+  }
+
+  .qc-grille {
+    display: grid;
+    gap: var(--e-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .qc-grille--situations {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .qc-grille--serree {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  }
+
+  /* Une réponse : un bouton radio dans une carte franche, pressée au survol. */
+  .qc-choix {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+    color: var(--texte);
+    cursor: pointer;
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe),
+      background-color var(--d-court) var(--courbe);
+  }
+  .qc-choix--situation {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--e-3);
+    padding-block: var(--e-5);
+  }
+  .qc-choix input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+  .qc-choix:hover,
+  .qc-choix:has(input:focus-visible) {
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .qc-choix:has(input:focus-visible) {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .qc-choix:has(input:checked) {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qc-choix,
+    .qc-choix:hover,
+    .qc-choix:has(input:focus-visible) {
+      transform: none;
+    }
+  }
+  .qc-choix__num {
+    flex: none;
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: inherit;
+    opacity: 0.75;
+  }
+  .qc-choix__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+  .qc-grille--serree .qc-choix__nom {
+    font-size: var(--t-base);
+  }
+  .qc-choix__aide {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    opacity: 0.8;
+  }
+
+  .qc-app__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+    margin-top: var(--e-6);
+  }
+  .qc-app__nav [data-continuer] {
+    margin-left: auto;
+  }
+  .qc-app__nav .bouton {
+    min-height: 44px;
+  }
+  .qc-app__alerte {
+    flex-basis: 100%;
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    text-align: right;
+  }
+  .qc-app__alerte:empty {
+    display: none;
+  }
+
+  /* ---------------- Le résultat ---------------- */
+  .qc-resultats {
+    display: grid;
+    gap: var(--e-6);
+    min-width: 0;
+    scroll-margin-top: var(--e-20);
+  }
+  .qc-resultats__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+  }
+  .qc-resultats__actions .bouton {
+    min-height: 44px;
+  }
+  .qc-resultats__etat {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .qc-resultat {
+    display: grid;
+    gap: var(--e-10);
+    min-width: 0;
+  }
+  .qc-resultat[hidden] {
+    display: none;
+  }
+
+  .qc__erreur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .qc__erreur a {
+    color: var(--primaire-texte);
+    font-weight: 600;
+  }
+
+  /* ---------------- Sans JavaScript ---------------- */
+  .qc-sansjs {
+    display: grid;
+    gap: var(--e-8);
+    min-width: 0;
+  }
+  .qc-sansjs__titre,
+  .qc-sansjs__cas-titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .qc-sansjs__chapo,
+  .qc-sansjs__reponses {
+    margin: calc(-1 * var(--e-5)) 0 0;
+    font-family: var(--f-texte);
+    color: var(--texte-2);
+  }
+  .qc-sansjs__routes {
+    display: grid;
+    gap: var(--e-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .qc-sansjs__routes a {
+    display: flex;
+    gap: var(--e-3);
+    align-items: baseline;
+    min-height: 48px;
+    padding: var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+  .qc-sansjs__cas {
+    display: grid;
+    gap: var(--e-8);
+    padding-top: var(--e-8);
+    border-top: var(--trait) solid var(--encre);
+    scroll-margin-top: var(--e-6);
+  }
+  .qc-sansjs__haut {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+  }
+
+  /* ---------------- Les blocs du résultat (ResultatQC) ---------------- */
+  .qc :global(.qc-bloc) {
+    display: grid;
+    gap: var(--e-4);
+    min-width: 0;
+  }
+  .qc :global(.qc-bloc[hidden]),
+  .qc :global([data-si][hidden]) {
+    display: none;
+  }
+  .qc :global(.qc-bloc__titre) {
+    margin: 0;
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+  }
+  .qc :global(.qc-bloc__titre:focus) {
+    outline: none;
+  }
+  .qc :global(.qc-bloc__chapo),
+  .qc :global(.qc-prose) {
+    margin: 0;
+    max-width: 66ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .qc :global(.qc-qui) {
+    display: grid;
+    gap: var(--e-2);
+    padding: var(--e-5) var(--e-6);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+  }
+  .qc :global(.qc-qui__nom) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(1.375rem, 3.2vw, 1.875rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .qc :global(.qc-qui__precision) {
+    margin: 0;
+    max-width: 66ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-rappel) {
+    margin: 0;
+    max-width: 66ch;
+    padding: var(--e-3) var(--e-4);
+    border: 1px solid var(--encre);
+    border-left-width: 6px;
+    border-radius: var(--r-2);
+    background: var(--surface-alt);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .qc :global(.qc-rappel__mot) {
+    display: block;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 800;
+  }
+
+  .qc :global(.qc-special) {
+    display: grid;
+    gap: var(--e-3);
+  }
+  .qc :global(.qc-special__titre) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+  }
+  .qc :global(.qc-special__note),
+  .qc :global(.qc-special__page) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-special__page a),
+  .qc :global(.qc-groupe__liste a),
+  .qc :global(.qc-liste--liens a),
+  .qc :global(.qc-renvoi__texte a),
+  .qc :global(.qc-sansjs__haut a) {
+    color: var(--primaire-texte);
+    font-weight: 600;
+  }
+  .qc :global(.qc-profils) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .qc :global(.qc-profils .bouton) {
+    min-height: 44px;
+  }
+  .qc :global(.qc-metiers) {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .qc :global(.qc-metiers li) {
+    display: grid;
+    gap: var(--e-1);
+    padding: var(--e-3) 0;
+    border-top: 1px solid var(--filet);
+  }
+  .qc :global(.qc-metiers a) {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .qc :global(.qc-metiers span) {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+
+  /* Un groupe de structures : une liste dense, comme un annuaire. */
+  .qc :global(.qc-groupe) {
+    display: grid;
+    gap: var(--e-2);
+    margin-top: var(--e-4);
+    min-width: 0;
+  }
+  .qc :global(.qc-groupe__titre) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .qc :global(.qc-groupe__intro),
+  .qc :global(.qc-groupe__vide) {
+    margin: 0;
+    max-width: 66ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-groupe__vide) {
+    padding: var(--e-3) var(--e-4);
+    border: 1px dashed var(--bordure-champ);
+    border-radius: var(--r-2);
+  }
+  /* Rien dans la région : les régions voisines, annoncées et d'un trait pointillé. */
+  .qc :global(.qc-groupe__voisines) {
+    margin: 0;
+    max-width: 66ch;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+  }
+  .qc :global(.qc-groupe__voisines[hidden]) {
+    display: none;
+  }
+  .qc :global(.qc-orga.est-voisine) {
+    border-style: dashed;
+  }
+  /* Même secteur, autres régions : une sous-liste à part, repliée. */
+  .qc :global(.qc-ailleurs) {
+    border-top: 1px solid var(--filet);
+    padding-top: var(--e-2);
+  }
+  .qc :global(.qc-ailleurs__titre) {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .qc :global(.qc-ailleurs__titre::-webkit-details-marker) {
+    display: none;
+  }
+  .qc :global(.qc-ailleurs__titre::before) {
+    content: '+';
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: var(--trait) solid var(--encre);
+    border-radius: 6px;
+    font-family: var(--f-donnee);
+    line-height: 1;
+  }
+  .qc :global(.qc-ailleurs[open] > .qc-ailleurs__titre::before) {
+    content: '−';
+  }
+  .qc :global(.qc-ailleurs__titre:focus-visible) {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .qc :global(.qc-ailleurs > .qc-orgas) {
+    margin-top: var(--e-2);
+  }
+  .qc :global(.qc-groupe__liste) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+  }
+  .qc :global(.qc-orgas) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .qc :global(.qc-orga) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    min-width: 0;
+    padding: var(--e-3) var(--e-4);
+    border: 1px solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .qc :global(.qc-orga[hidden]) {
+    display: none;
+  }
+  .qc :global(.qc-orga__nom) {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primaire-texte);
+    overflow-wrap: anywhere;
+  }
+  .qc :global(.qc-orga__type) {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-orga__mention) {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-dense);
+    color: var(--texte);
+    overflow-wrap: anywhere;
+  }
+  .qc :global(.qc-orga__officiel),
+  .qc :global(.qc-renvoi__liens) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) var(--e-3);
+    margin: var(--e-1) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+  }
+  .qc :global(.qc-orga__officiel a),
+  .qc :global(.qc-renvoi__liens a) {
+    color: var(--primaire-texte);
+    overflow-wrap: anywhere;
+  }
+
+  .qc :global(.qc-liste),
+  .qc :global(.qc-coches) {
+    display: grid;
+    gap: var(--e-2);
+    max-width: 66ch;
+    margin: 0;
+    padding-left: var(--e-6);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .qc :global(.qc-coches) {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: coche;
+  }
+  .qc :global(.qc-coches li) {
+    position: relative;
+    padding-left: var(--e-10);
+    counter-increment: coche;
+  }
+  .qc :global(.qc-coches li::before) {
+    content: counter(coche);
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .qc :global(.qc-coches li[hidden]) {
+    display: none;
+  }
+
+  /* ---------------- Votre première action ---------------- */
+  .qc :global(.qc-action) {
+    padding: var(--e-5);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+  }
+  .qc :global(.qc-action__etapes li::before) {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+    border-color: var(--encre-1);
+  }
+  .qc :global(.qc-premier) {
+    font-weight: 700;
+  }
+  .qc :global(.qc-message) {
+    display: grid;
+    gap: var(--e-3);
+    max-width: 66ch;
+  }
+  .qc :global(.qc-message[hidden]) {
+    display: none;
+  }
+  .qc :global(.qc-message__titre) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-md);
+    font-weight: 800;
+  }
+  .qc :global(.qc-message__corps) {
+    display: grid;
+    gap: var(--e-2);
+    padding: var(--e-4);
+    border: 1px solid var(--encre-4);
+    border-left: 4px solid var(--primaire);
+    border-radius: var(--r-2);
+    background: var(--fond);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    overflow-wrap: anywhere;
+  }
+  .qc :global(.qc-message__corps p) {
+    margin: 0;
+  }
+  .qc :global(.qc-message__corps p[hidden]) {
+    display: none;
+  }
+  .qc :global(.qc-message__champ) {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 800;
+  }
+  .qc :global(.qc-message__aide),
+  .qc :global(.qc-message__etat) {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-message__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0;
+  }
+
+  .qc :global(.qc-renvois) {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .qc :global(.qc-renvoi) {
+    padding: var(--e-3) 0;
+    border-top: 1px solid var(--filet);
+  }
+  .qc :global(.qc-renvoi:last-child) {
+    border-bottom: 1px solid var(--filet);
+  }
+  .qc :global(.qc-renvoi__texte) {
+    margin: 0;
+    max-width: 66ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-interface);
+  }
+
+  /* La recherche d'établissement. */
+  .qc :global(.qc-etab) {
+    display: grid;
+    gap: var(--e-2);
+    margin-top: var(--e-2);
+    padding: var(--e-4);
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--r-2);
+    background: var(--surface-alt);
+  }
+  .qc :global(.qc-etab__ligne) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--e-3);
+  }
+  .qc :global(.qc-etab__champ) {
+    display: grid;
+    flex: 1 1 16rem;
+    gap: var(--e-1);
+    min-width: 0;
+  }
+  .qc :global(.qc-etab__champ label) {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .qc :global(.qc-etab__champ label span) {
+    font-weight: 400;
+    color: var(--texte-2);
+  }
+  :global(html:not(.js)) .qc :global(.qc-etab__champ) {
+    display: none;
+  }
+  .qc :global(.qc-etab__bouton) {
+    min-height: 44px;
+    text-align: left;
+  }
+  .qc :global(.qc-etab__note) {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  /* La carte des parcours (« Je ne sais pas encore »). */
+  .qc :global(.qc-carte__liste) {
+    display: grid;
+    gap: var(--e-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .qc :global(.qc-carte__route) {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--e-2);
+    padding: var(--e-5);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    box-shadow: var(--dure-1);
+  }
+  .qc :global(.qc-carte__num) {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-carte__titre) {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .qc :global(.qc-carte__resume) {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .qc :global(.qc-carte__aller) {
+    justify-self: start;
+    min-height: 44px;
+  }
+</style>

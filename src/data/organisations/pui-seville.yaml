@@ -1,0 +1,70 @@
+# Pôle universitaire d'innovation. Données établies à partir du document
+# « Les 29 Pôles Universitaires d'Innovation (PUI) — base de référence pour
+# La Valorisation », recoupé avec l'annonce du MESR et l'annexe officielle des
+# lauréats France 2030 de juillet 2023.
+#
+# Règle zéro : aucune valeur n'est déduite. Ni SIREN ni SIRET : un PUI est un
+# consortium, pas une société (voir `chef_de_file`).
+id: pui-seville
+nom: "SEVille"
+# Le document ne donne qu'un nom : c'est donc celui-la, et pas un « non verifie »
+# qui laisserait croire qu'une denomination plus longue attend d'etre trouvee.
+nom_complet: "SEVille"
+sigle: null
+type: pui
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: "2023"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "ComUE Paris-Est"
+ville:
+  - "Champs-sur-Marne"
+site_web: "https://www.univ-gustave-eiffel.fr/luniversite/nos-projets-transformants/pui-seville"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Paris-Est"
+mission: "Coordonne dans l’est parisien la détection de projets de laboratoire en santé, environnement et ville, la recherche partenariale, le transfert et l’entrepreneuriat ; fondateurs dont l’Université Gustave Eiffel et Erganeo."
+ecosysteme: "6 fondateurs (ComUE Paris-Est, Université Gustave Eiffel, Université Paris-Est Créteil, École des Ponts ParisTech, CNRS, SATT Erganeo) et 24 partenaires."
+voies_valorisation: []
+# Un PUI coordonne la détection, la maturation et la création d'entreprise sur
+# son territoire : ce sont les trois stades décrits par l'appel France 2030.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: "France 2030, phase d'amorçage"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Financement maximum alloué (France 2030)"
+    valeur: 2.5
+    annee: 2023
+    unite: "M€"
+    source: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+direction: []
+sources:
+  - url: "https://web.archive.org/web/20260907171117/https://www.enseignementsup-recherche.gouv.fr/fr/poles-universitaires-d-innovation-24-projets-laureats-et-5-projets-complementaires-finances-pour-une-91733"
+    titre: "Pôles universitaires d'innovation : 24 projets lauréats et 5 projets complémentaires financés pour une phase d'amorçage — MESR, 10 juillet 2023 (copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-07/annexe---laur-ats-pui-pdf-28700.pdf"
+    titre: "Annexe officielle : lauréats PUI, chefs de file et financements maximums alloués, juillet 2023"
+    consulte_le: 2026-10-03
+  - url: "https://www.univ-gustave-eiffel.fr/luniversite/nos-projets-transformants/pui-seville"
+    titre: "PUI SEVille — Université Gustave Eiffel"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Un PUI est un consortium territorial : il ne crée pas de structure juridique nouvelle et n'a donc ni SIREN ni SIRET propre. C'est son établissement chef de file qui répond pour lui. Financé en 2023 pour une phase d'amorçage, et non comme lauréat de la vague principale."
+note_publique: "Consortium territorial sans structure juridique propre, donc sans SIREN : son chef de file répond pour lui. Financé en 2023 pour une phase d’amorçage, et non comme lauréat de la vague principale."

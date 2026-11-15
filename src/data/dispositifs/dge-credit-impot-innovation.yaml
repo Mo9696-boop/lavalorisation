@@ -1,0 +1,55 @@
+# Fusion des lots lot-5, lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: dge-credit-impot-innovation
+nom: Crédit d'impôt innovation (CII)
+nom_complet: Crédit d'impôt innovation (CII)
+categorie: credit-impot
+niveau: national
+operateur: financeur-dgfip
+financeurs: []
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: 20
+duree_mois: null
+eligibilite: >-
+  PME imposée selon un régime réel, ou exonérée (JEI notamment) ; dépenses retenues plafonnées à 400 000 € ; taux majorés
+  en Corse et dans les DOM.
+calendrier:
+  type: continu
+  note: Déclaration annuelle avec la liasse fiscale ; dépenses éligibles jusqu'au 31 décembre 2027.
+site_web: https://entreprendre.service-public.gouv.fr
+page_officielle: >-
+  https://www.entreprises.gouv.fr/espace-entreprises/beneficier-d-une-aide-ou-d-un-credit-d-impot/credit-dimpot-innovation
+statut: actif
+sources:
+- url: https://entreprendre.service-public.gouv.fr/vosdroits/F35494
+  titre: Crédit d'impôt innovation (CII) — Entreprendre.service-public.gouv.fr
+  consulte_le: '2026-11-07'
+- url: >-
+    https://www.entreprises.gouv.fr/espace-entreprises/beneficier-d-une-aide-ou-d-un-credit-d-impot/credit-dimpot-innovation
+  titre: Crédit d'impôt innovation — Direction générale des entreprises
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Direction générale des Finances publiques (DGFiP)
+financeurs_noms:
+- État
+resume: Crédit d'impôt de 20 % des dépenses d'innovation d'une PME, plafonnées à 400 000 €.
+region: null
+depenses:
+- equipement
+- frais-pi
+conditions:
+- Réservé aux PME
+- Dépenses retenues plafonnées à 400 000 €
+- Dépenses faites jusqu'au 31 décembre 2027
+- Dépenses de conception de prototypes, hors phase de production

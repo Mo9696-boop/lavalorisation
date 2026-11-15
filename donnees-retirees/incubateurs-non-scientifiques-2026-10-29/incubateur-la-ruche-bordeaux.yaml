@@ -1,0 +1,60 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-la-ruche-bordeaux"
+nom: "La Ruche Bordeaux"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: null
+chef_de_file: "La Ruche (La Ruche Développement, SAS, SIREN 803048156)"
+rattachement: null
+nature: null
+ville:
+  - "Bordeaux"
+site_web: "https://la-ruche.net/"
+page_utile: "https://la-ruche.net/accompagnement-entreprise-a-bordeaux-herawi-la-ruche/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat à impact positif"
+  - "Talents sous-représentés"
+mission: "Implantation bordelaise du réseau La Ruche, qui accompagne des entrepreneurs et entrepreneuses dans la création et le développement de leur projet."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://la-ruche.net/regions/"
+    titre: "La Ruche — Régions (« Ouverture de La Ruche Bordeaux, portée par Paris », 2014)"
+    consulte_le: 2026-10-01
+  - url: "https://la-ruche.net/accompagnement-entreprise-a-bordeaux-herawi-la-ruche/"
+    titre: "La Ruche — article sur un accompagnement à Bordeaux (9 septembre 2026)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Ruche listée sur le site du réseau ; ouverte en 2014 « portée par Paris » selon la page Régions : pas d'entité juridique propre identifiée, SIREN vide, porteur indiqué. Pas de page dédiée à Bordeaux ; adresse non vue."
+note_publique: "Ruche ouverte en 2014, « portée par Paris » selon le réseau ; pas d’entité juridique propre identifiée."

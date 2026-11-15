@@ -1,0 +1,78 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - site officiel : la page du document repond 404, remplacee par la page Solutions Cirad'Innov
+#  - mission et voies : « appraisals » (communique de 2020) traduit par « évaluations »
+#  - rattachement : Pole partenariats privés et valorisation d'innovations (communique 2020 et page actuelle) ; le document parlait d'une « Direction des partenariats privés et de l'innovation »
+#  - SATT AxLR retiree : sa seule source (PDF satt.fr) repond 404, sans copie archivee
+#  - exemple « Cirad-Agrymay » retire : aucun Institut Carnot de ce nom dans les sources
+id: onr-cirad
+nom: "Cirad'Innov"
+nom_complet: "Cirad'Innov® (marque déposée)"
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: "2020-09-17"
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Centre de coopération internationale en recherche agronomique pour le développement (Cirad) — EPIC"
+nature: "Service interne (marque et offre commerciale du Cirad à destination des acteurs socio-économiques ; sans personnalité morale propre)"
+ville:
+  - "Montpellier"
+site_web: "https://www.cirad.fr/collaborer-avec-nous/solutions-cirad-innov"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Recherche agronomique tropicale et méditerranéenne : agriculture, alimentation, environnement, biodiversité, santé végétale et animale"
+mission: "Marque et offre dédiées à la promotion des expertises, solutions, évaluations et formations du Cirad auprès des entreprises, fédérations professionnelles, ONG et collectivités."
+ecosysteme: "Activité portée par le Pôle partenariats privés et valorisation d'innovations, au sein de la Direction de l'impact et du marketing de la science du Cirad."
+voies_valorisation:
+  - "Partenariats avec les entreprises"
+  - "Accords-cadres"
+  - "Expertises, évaluations et formations"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Partenaires privés"
+    valeur: 260
+    annee: 2020
+    unite: "partenaires"
+    source: "https://www.cirad.fr/en/cirad-news/news/2020/institutionnel/cirad-innov-R-launch"
+  - indicateur: "Nouveaux contrats par an"
+    valeur: 70
+    annee: 2020
+    unite: "contrats"
+    source: "https://www.cirad.fr/en/cirad-news/news/2020/institutionnel/cirad-innov-R-launch"
+direction: []
+sources:
+  - url: "https://www.cirad.fr/collaborer-avec-nous/solutions-cirad-innov"
+    titre: "Solutions CIRAD'Innov"
+    consulte_le: 2026-10-03
+  - url: "https://www.cirad.fr/en/cirad-news/news/2020/institutionnel/cirad-innov-R-launch"
+    titre: "Communiqué « CIRAD launches Cirad'Innov® »"
+    consulte_le: 2026-10-03
+  - url: "https://www.cirad.fr/en/content/download/11673/file/Charte%20d%E2%80%99utilisation%20des%20marques%20Cirad%20et%20CiradInnov.pdf"
+    titre: "Charte d'utilisation des marques Cirad et Cirad'Innov"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Cirad'Innov est une marque du Cirad, lancée le 17 septembre 2020. Les chiffres clés datent de ce lancement."
+note_publique: "Cirad’Innov est une marque du Cirad, lancée le 17 septembre 2020 ; ses chiffres clés datent de ce lancement."

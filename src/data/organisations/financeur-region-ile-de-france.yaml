@@ -1,0 +1,75 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-ile-de-france"
+nom: "Région Île-de-France"
+nom_complet: "Région Île-de-France"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "237500079"
+siret: "23750007900312"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "2 rue Simone Veil, 93400 Saint-Ouen-sur-Seine"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Saint-Ouen-sur-Seine"
+site_web: "https://www.iledefrance.fr/"
+page_utile: "https://www.iledefrance.fr/aides-et-appels-a-projets/innovup"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innov'up : aide aux projets d'innovation des TPE, PME et ETI, avec Bpifrance"
+  - "Fonds Île-de-France Réindustrialisation : fonds propres pour start-up industrielles"
+  - "Domaines de recherche et d'innovation majeurs (DIM)"
+mission: "Avec Bpifrance, la Région Île-de-France soutient via Innov'up les entreprises qui portent un projet d'innovation, à tous les stades de maturité. Elle est aussi à l'initiative d'un fonds d'investissement en fonds propres pour les start-up industrielles innovantes en amorçage ou en industrialisation."
+ecosysteme: "Innov'up est cofinancé par Bpifrance. La gestion du Fonds Île-de-France Réindustrialisation est confiée à Innovacom, société de gestion agréée."
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+  - "industrialisation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Capacité d'intervention du fonds Innov'up"
+    valeur: 40000000
+    annee: 2026
+    unite: "€"
+    source: "https://www.iledefrance.fr/presse/innovup-la-region-ile-de-france-securise-et-amplifie-son-soutien-linnovation-au-service-du-developpement-economique"
+direction: []
+sources:
+  - url: "https://www.iledefrance.fr/"
+    titre: "Région Île-de-France — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.iledefrance.fr/mentions-legales"
+    titre: "Région Île-de-France — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.iledefrance.fr/aides-et-appels-a-projets/innovup"
+    titre: "Région Île-de-France — Innov'up"
+    consulte_le: "2026-10-05"
+  - url: "https://www.iledefrance.fr/presse/innovup-la-region-ile-de-france-securise-et-amplifie-son-soutien-linnovation-au-service-du-developpement-economique"
+    titre: "Région Île-de-France — Innov'up : la Région sécurise et amplifie son soutien à l'innovation (Commission permanente du 9 avril 2026)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.iledefrance.fr/aides-et-appels-a-projets/fonds-ile-de-france-reindustrialisation"
+    titre: "Région Île-de-France — Fonds Île-de-France Réindustrialisation"
+    consulte_le: "2026-10-05"
+  - url: "https://www.iledefrance.fr/la-recherche-en-ile-de-france"
+    titre: "Région Île-de-France — La recherche en Île-de-France"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=237500079"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION ILE DE FRANCE, SIREN 237500079, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

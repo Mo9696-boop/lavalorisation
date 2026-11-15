@@ -1,0 +1,59 @@
+# Village by CA — Atlantique-Vendée (Nantes, site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-village-by-ca-atlantique"
+nom: "Le Village by CA Atlantique-Vendée"
+nom_complet: "VILLAGE BY CA ATLANTIQUE VENDEE"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "824515076"
+siret: "82451507600019"
+date_creation: null
+remplace_par: null
+region: "Pays de la Loire"
+departement: "44"
+adresse: "LA GARDE ROUTE DE PARIS 44300 NANTES"
+chef_de_file: null
+rattachement: "Crédit Agricole Atlantique Vendée ; réseau Le Village by CA"
+nature: "SAS (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Nantes"
+site_web: "https://www.levillagebyca-atlantiquevendee.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Suit pendant 24 mois des start-up de Loire-Atlantique et de Vendée (structuration, ventes, visibilité) et aide PME, ETI et grands groupes à trouver des start-up pour leurs projets."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.levillagebyca-atlantiquevendee.fr/"
+    titre: "Site officiel — Le Village by CA Atlantique-Vendée"
+    consulte_le: 2026-09-29
+  - url: "https://www.levillagebyca-atlantiquevendee.fr/accueil/mentions-legales/"
+    titre: "Mentions légales — Le Village by CA Atlantique-Vendée"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/824515076"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Les mentions légales citent le numéro « Nantes B 824 515 076 » sous la raison sociale de la Caisse régionale de Crédit Agricole Atlantique Vendée ; au registre, ce numéro est celui de la SAS « VILLAGE BY CA ATLANTIQUE VENDEE » (même adresse), retenue ici ; la Caisse régionale a son propre SIREN (440242469). Vérifié le 2026-09-29. Nom aligné sur le site (« Atlantique-Vendée ») ; l’identifiant de fiche est conservé."
+note_publique: "Porté par la SAS Village by CA Atlantique Vendée, distincte de la Caisse régionale du Crédit Agricole Atlantique Vendée."

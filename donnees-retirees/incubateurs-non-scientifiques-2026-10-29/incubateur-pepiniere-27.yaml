@@ -1,0 +1,64 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-pepiniere-27"
+nom: "Pépinière 27"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "521915983"
+siret: "52191598300022"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "27 RUE DU CHEMIN VERT 75011 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.pepiniere27.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur généraliste du quartier de la Bastille qui propose hébergement flexible, accompagnement individuel et collectif et communauté d'entrepreneurs à des start-up sélectionnées."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.pepiniere27.fr/"
+    titre: "Pépinière 27 | Incubateur et espace de coworking"
+    consulte_le: 2026-10-03
+  - url: "https://www.pepiniere27.fr/mentions-legales/"
+    titre: "Mentions légales Pépinière 27"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=521915983"
+    titre: "Registre : PEPINIERE 27"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/521915983"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — PEPINIERE 27"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "RCS Paris B 521 915 983 donné par les mentions légales = registre (27 rue du Chemin Vert 75011). Le site indique « depuis 2012 » (création registre 2010). Libellé au registre : « PEPINIERE 27 »."
+note_publique: "Active depuis 2012 selon son site."

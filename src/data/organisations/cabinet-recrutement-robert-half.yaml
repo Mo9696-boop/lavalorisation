@@ -1,0 +1,38 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-robert-half
+nom: "Robert Half"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - numerique-donnees
+mission: "Cabinet de recrutement généraliste. Son département Informatique et IT recrute en France des profils data et IA (data scientists, data analysts), développement, cloud, cybersécurité et infrastructure, en CDI, CDD, freelance ou intérim."
+ville:
+  - La Défense
+  - Lyon
+  - Massy
+  - Saint-Denis
+  - Aix-en-Provence
+region: null
+site_web: "https://www.roberthalf.com/fr/fr"
+offres_url: "https://www.roberthalf.com/fr/fr/offres-emploi?lobid=RHT"
+linkedin: "https://www.linkedin.com/company/1681"
+sources:
+  - url: "https://www.roberthalf.com/fr/fr"
+    titre: "Accueil Robert Half France"
+    consulte_le: 2026-10-18
+  - url: "https://www.roberthalf.com/fr/fr/recrutement-informatique-it"
+    titre: "Recrutement Informatique et IT"
+    consulte_le: 2026-10-18
+  - url: "https://www.roberthalf.com/fr/fr/offres-emploi?lobid=RHT"
+    titre: "Offres IT et technologie"
+    consulte_le: 2026-10-18
+  - url: "https://www.roberthalf.com/fr/fr/nos-bureaux"
+    titre: "Nos bureaux"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Seul département éligible : Informatique et IT (ni ingénierie ni sciences de la vie parmi les spécialisations lues sur l'accueil). Offres IT filtrées (lobid=RHT) le 2026-10-18 : annonces à Toulouse, Les Clayes-sous-Bois, etc. Villes lues dans les données de la page Nos bureaux (Paris La Défense, Lyon, Massy, Saint-Denis, Aix-en-Provence). Siège et raison sociale non lus. Aucune mention des docteurs."

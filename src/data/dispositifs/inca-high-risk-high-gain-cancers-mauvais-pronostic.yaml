@@ -1,0 +1,72 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+# Le texte de l'appel (PDF) n'a pas pu être lu : seules les informations de la page sont reprises.
+id: inca-high-risk-high-gain-cancers-mauvais-pronostic
+nom: High Risk/High Gain cancers de mauvais pronostic
+nom_complet: 'High Risk/High Gain Cancers de mauvais pronostic – Étape 1 : Amorçage (HRHG-CMP26)'
+categorie: subvention
+niveau: national
+operateur: financeur-inca
+financeurs:
+- financeur-inca
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- cancer
+montant_min: null
+montant_max: 250000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Chercheurs titulaires ou contractuels, une seule équipe ; 125 000 € au plus pour un coordonnateur titulaire, 250 000 € pour
+  un coordonnateur contractuel (dont son salaire, plafonné à 125 000 €).
+calendrier:
+  type: date-limite
+  note: >-
+    Étape 1 (amorçage, 2 ans) ; une étape 2 (consolidation, 4 ans) est réservée aux projets financés à l'étape 1 qui ont
+    produit des résultats préliminaires probants.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-09'
+  precision: jour
+  libelle: HRHG-CMP26, publication
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+- type: cloture
+  date: '2026-12-15'
+  precision: jour
+  libelle: HRHG-CMP26 (16 h)
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+- type: resultats
+  date: '2027-04-01'
+  precision: mois
+  libelle: HRHG-CMP26
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+taux_reussite: null
+delai_decision: null
+site_web: https://www.cancer.fr
+page_officielle: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+statut: actif
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+  document: null
+  titre: High Risk/High Gain Cancers de mauvais pronostic – Étape 1 Amorçage — Institut national du cancer
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Institut national du cancer
+financeurs_noms:
+- Institut national du cancer
+resume: Projets de recherche risqués et novateurs sur les cancers de mauvais pronostic, portés par une équipe sur 2 ans.
+region: null
+conditions:
+- 'Cancers ciblés, à survie nette à 5 ans inférieure à 33 % : poumon et plèvre, système nerveux central, pancréas, foie et voies biliaires, œsophage et estomac, leucémies aiguës myéloïdes, cancers de primitif inconnu'
+- Chercheurs titulaires et contractuels éligibles
+- Porteur en poste dans le laboratoire au démarrage du projet
+- Une seule équipe
+- Recherche fondamentale ou translationnelle, tous domaines
+- Aucun résultat préliminaire demandé
+selection: null

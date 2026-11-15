@@ -1,0 +1,57 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-incubateur-inside-em-normandie"
+nom: "Incubateur EM Normandie"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: null
+adresse: null
+chef_de_file: "EM Normandie (association, SIREN 479806630, Le Havre)"
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.em-normandie.com/experience-em-normandie/professionnalisation/incubateur"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur de l'EM Normandie qui accompagne ses étudiants et diplômés dans leur projet de création d'entreprise."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.em-normandie.com/experience-em-normandie/professionnalisation/incubateur"
+    titre: "EM Normandie — Entreprendre avec l'incubateur de l'EM Normandie"
+    consulte_le: 2026-10-03
+  - url: "https://www.em-normandie.com/mentions-legales"
+    titre: "EM Normandie — Mentions légales (siège 20 quai Frissard, 76600 Le Havre)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le nom « Inside » n'apparaît pas sur la page officielle consultée, qui parle de « l'Incubateur EM Normandie ». Programme de l'école : pas de SIREN propre ; porteur = l'association École de management de Normandie (SIREN 479806630, 20 quai Frissard, Le Havre). Campus concernés non précisés sur la page."
+note_publique: "La page officielle parle de « l’Incubateur EM Normandie ». Programme de l’école, porté par l’association École de management de Normandie."

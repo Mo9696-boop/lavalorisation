@@ -1,0 +1,58 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-rimbaud-tech"
+nom: "Rimbaud'Tech"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: null
+chef_de_file: "Quest for Change (association de droit local, SIREN 478443898, siège 9 rue de la Krutenau, Strasbourg)"
+rattachement: null
+nature: null
+ville:
+  - "Charleville-Mézières"
+site_web: "https://www.rimbaud-tech.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur d'entreprises innovantes de Charleville-Mézières, membre du réseau Quest for Change, qui accompagne la création d'entreprises innovantes dans les Ardennes."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "4. Deeptech / technologies de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.rimbaud-tech.fr/"
+    titre: "Site officiel — Rimbaud'Tech"
+    consulte_le: 2026-10-03
+  - url: "https://www.rimbaud-tech.fr/mentions-legales/"
+    titre: "Rimbaud'Tech — Mentions légales (Quest for Change / Rimbaud'Tech, 8 bis place Pompidou 08000 Charleville-Mézières, SIRET 478 443 898 00042)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le site est la propriété de « Quest for Change / Rimbaud'Tech » ; SIRET 478 443 898 00042 = établissement de l'association Quest for Change. Pas de SIREN propre, porteur indiqué. Rangement à arbitrer avec la fiche Quest for Change. Type changé de `incubateur` en `incubateur-autre` le 2026-10-01 (incubateur territorial de projets innovants, sans dédicace aux start-up issues de la recherche publique)."
+note_publique: "Établissement de l’association Quest for Change, qui a sa propre fiche ; incubateur territorial de projets innovants."

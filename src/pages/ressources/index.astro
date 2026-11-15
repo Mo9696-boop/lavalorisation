@@ -1,0 +1,18 @@
+---
+/**
+ * /ressources — « Le bon outil pour… » : les questions, la grille, la chaîne.
+ * Tout vient des fiches de src/data/ressources (lib/ressources.ts).
+ */
+import Base from '../../layouts/Base.astro';
+import ChoixRessources from '../../components/ressources/ChoixRessources.astro';
+import { MENU_RESSOURCES } from '../../lib/ressources';
+
+const description = `${MENU_RESSOURCES.chapo} Brevets, publications, aides, réglementation, essais cliniques : le bon outil pour chaque question.`;
+const og = new URL('/og/ressources.png', Astro.site);
+---
+
+<Base titre="Ressources — le bon outil pour chaque question" description={description} ogImage={og.href}>
+  <div data-pagefind-body>
+    <ChoixRessources />
+  </div>
+</Base>

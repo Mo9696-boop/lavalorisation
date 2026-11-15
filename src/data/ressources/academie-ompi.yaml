@@ -1,0 +1,71 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: academie-ompi
+titre: "Académie de l’OMPI — cours en ligne"
+type: formation
+organisme: "Organisation mondiale de la propriété intellectuelle (OMPI)"
+url: "https://welc.wipo.int/acc/index.jsf?lang=fr"
+langue: fr
+section: ressources
+resume: "Cours d’autoformation de l’OMPI sur la propriété intellectuelle, en français notamment. Les cours généraux, dont l’introduction aux brevets et à l’information brevets, sont gratuits ; les cours de perfectionnement sont souvent payants."
+stades:
+  - recherche
+  - detection-protection
+famille: formation
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: compte-gratuit
+langues:
+  - fr
+  - en
+  - multi
+question: "Par où commencer pour comprendre la propriété intellectuelle ?"
+etapes:
+  - geste: ouvrir
+    titre: "Ouvrir le catalogue des cours"
+    cible: "Catalogue des cours"
+    saisie: null
+    resultat: "Les programmes, chacun avec un bouton « Catalogue des Cours »."
+  - geste: cliquer
+    titre: "Choisir l’enseignement à distance (DL)"
+    cible: "Catalogue des Cours"
+    saisie: "Académie de l'OMPI - [DL] Programme d’enseignement à distance"
+    resultat: "« Cours généraux » puis « Cours de perfectionnement »."
+  - geste: lire
+    titre: "Repérer le cours général gratuit"
+    cible: "DL101F - DL-101 Cours Général de Propriété Intellectuelle"
+    saisie: null
+    resultat: "À côté de DL-001 et du didacticiel brevets DL-177."
+  - geste: cliquer
+    titre: "S’inscrire avec un compte OMPI"
+    cible: "Accéder au cours"
+    saisie: null
+    resultat: "« Bienvenue à l’OMPI » : se connecter ou « Créer un compte OMPI »."
+cas_usage:
+  - "Se former aux bases avant sa première déclaration d’invention"
+  - "Apprendre à lire et chercher l’information brevets"
+  - "Comprendre le dépôt international PCT"
+forces:
+  - "Cours généraux gratuits, à son rythme"
+  - "Disponibles dans plus de dix langues, dont le français"
+limites:
+  - "Compte OMPI obligatoire"
+  - "Cours de perfectionnement généralement payants"
+  - "Droit international, peu centré sur la France"
+chiffres: []
+liens:
+  - google-patents
+  - reseau-curie
+organisation: null
+logo: ressource-academie-ompi.svg
+sources:
+  - url: "https://www.wipo.int/fr/web/wipo-academy/programs/ip-elearning/index"
+    document: null
+    titre: "Académie de l’OMPI — Formation en ligne sur la propriété intellectuelle (cours généraux gratuits)"
+    consulte_le: 2026-10-09
+  - url: "https://welc.wipo.int/acc/index.jsf?lang=fr"
+    document: null
+    titre: "Académie de l’OMPI — Catalogue des cours, programme DL"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

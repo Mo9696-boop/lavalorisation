@@ -1,0 +1,64 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-eurekatech"
+nom: "Eurekatech"
+nom_complet: null
+sigle: null
+type: "technopole"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "835093758"
+siret: "83509375800018"
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "16"
+adresse: "PEPINIERE D'ENTREPRISES-PA DU GD GIRAC RUE JEAN DOUCET 16470 SAINT-MICHEL"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Angoulême"
+site_web: "https://www.eurekatech.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Image et industrie culturelle et créative"
+  - "Industrie du futur (électronique, stockage de l’énergie, procédés industriels)"
+mission: "Technopole du Grand Angoulême et de la Charente, qui accompagne porteurs de projets et entrepreneurs innovants, notamment par ses incubateurs WizzStart et InduStart."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.eurekatech.fr/"
+    titre: "Site officiel — Eurekatech"
+    consulte_le: 2026-10-03
+  - url: "https://www.eurekatech.fr/mentions-legales/"
+    titre: "Eurekatech — Mentions légales"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/835093758"
+    titre: "Annuaire des Entreprises — TECHNOPOLE EUREKATECH (association, Saint-Michel, Charente)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Implantée en Charente (Grand Angoulême), pas à Bordeaux. SIREN rattaché sur la dénomination « TECHNOPOLE EUREKATECH » (association, active). Structure non adossée à un établissement de recherche : type changé en `technopole` (catégorie des technopoles). Libellé au registre : « TECHNOPOLE EUREKATECH ». Type changé de `incubateur` en `technopole` le 2026-10-01 (se présente comme technopole (association TECHNOPOLE EUREKATECH) ; les incubateurs sont ses programmes)."
+note_publique: "Technopole implantée en Charente (Grand Angoulême), et non à Bordeaux ; les incubateurs sont ses programmes."

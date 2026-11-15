@@ -1,0 +1,80 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-anr"
+nom: "ANR"
+nom_complet: "Agence nationale de la recherche"
+sigle: "ANR"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "130002504"
+siret: "13000250400038"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "Immeuble Kadence, 86 rue Regnault, 75013 Paris"
+chef_de_file: null
+rattachement: "Ministère de l'Enseignement supérieur, de la Recherche et de l'Espace (tutelle)"
+nature: "Établissement public à caractère administratif (site officiel) ; catégorie juridique 7389 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://anr.fr/fr/"
+page_utile: "https://anr.fr/fr/lanr/instruments-de-financement/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Financement de la recherche sur projets"
+  - "Appel à projets générique (AAPG) : JCJC, PRME, PRC, PRCE, PRCI"
+  - "Partenariats de recherche public-privé"
+  - "Gestion des PIA et de France 2030 dans l'enseignement supérieur et la recherche"
+mission: "L'ANR met en œuvre le financement de la recherche sur projets, pour les opérateurs publics en coopération entre eux ou avec des entreprises. Elle est le principal opérateur de l'État pour la gestion des PIA et de France 2030 dans l'enseignement supérieur et la recherche."
+ecosysteme: "Opérateur de France 2030 avec l'ADEME, Bpifrance et la Banque des Territoires (ADEME, page Financer). Verse un préciput aux établissements gestionnaires et hébergeurs des projets sélectionnés."
+voies_valorisation:
+  - "Financement de l'innovation technique et du transfert de technologies (missions définies par décret)"
+  - "Projets de recherche collaborative entreprise (PRCE)"
+stades:
+  - "recherche"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Budget d'intervention (autorisations d'engagement)"
+    valeur: 1200000000
+    annee: 2025
+    unite: "€"
+    source: "https://anr.fr/fr/lanr/nous-connaitre/le-budget-de-lanr/"
+  - indicateur: "Préciput versé aux établissements"
+    valeur: 236200000
+    annee: 2025
+    unite: "€"
+    source: "https://anr.fr/fr/lanr/nous-connaitre/le-budget-de-lanr/"
+direction: []
+sources:
+  - url: "https://anr.fr/fr/"
+    titre: "ANR — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://anr.fr/fr/footer/mentions-legales/"
+    titre: "ANR — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://anr.fr/fr/lanr/nous-connaitre/missions/"
+    titre: "ANR — Missions"
+    consulte_le: "2026-10-05"
+  - url: "https://anr.fr/fr/lanr/nous-connaitre/le-budget-de-lanr/"
+    titre: "ANR — Le budget de l'ANR"
+    consulte_le: "2026-10-05"
+  - url: "https://anr.fr/fr/lanr/instruments-de-financement/"
+    titre: "ANR — Instruments de financement"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=130002504"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — AGENCE NATIONALE DE LA RECHERCHE (ANR), SIREN 130002504, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET repris du registre : dénomination et adresse (86 rue Regnault, Paris 13e) identiques aux mentions légales du site. Date de création laissée vide : le site indique 2005, le registre date l'établissement public de 2006."
+note_publique: "Créée en 2005 selon son site ; le registre date l’établissement public de 2006."

@@ -1,0 +1,42 @@
+# Ajouté le 2026-10-22 (lot A : les programmes des organismes nationaux).
+# Page officielle lue ce jour ; rien d'autre que ce qu'elle écrit.
+id: inserm-transfert-parcours-pre-entrepreneurial
+nom: Parcours pré-entrepreneurial
+nom_complet: Le parcours pré-entrepreneurial d'Inserm Transfert
+categorie: accompagnement
+niveau: national
+operateur: service-inserm-transfert
+financeurs: []
+stades:
+- incubation
+beneficiaires:
+- chercheur
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: 'Pour les chercheurs inventeurs qui veulent créer une entreprise à partir de leurs technologies (depuis 2017).
+  Accompagnement personnalisé sur six points : équipe, innovation, propriété intellectuelle, accès au marché, plan de développement,
+  plan de financement ; des rencontres de deux heures avec une trentaine d''experts. La page ne publie ni critère d''éligibilité
+  ni montant.'
+calendrier:
+  type: null
+  note: 'Aucune date publiée : la page renvoie vers les contacts d''Inserm Transfert.'
+  prochain_appel: null
+echeances: []
+site_web: null
+page_officielle: https://www.inserm-transfert.fr/chercheurs/reflechir-a-lentrepreneuriat/parcours-pre-entrepreneurial/
+statut: actif
+sources:
+- url: https://www.inserm-transfert.fr/chercheurs/reflechir-a-lentrepreneuriat/parcours-pre-entrepreneurial/
+  document: null
+  titre: Le parcours pré-entrepreneurial — Inserm Transfert
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Inserm Transfert
+financeurs_noms: []
+resume: Accompagnement personnalisé des chercheurs Inserm qui préparent la création d'une start-up.
+region: null

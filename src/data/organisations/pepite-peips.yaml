@@ -1,0 +1,51 @@
+# PEPITE — réseau national (33 pôles).
+id: pepite-peips
+nom: "Pépite PEIPS"
+nom_complet: "Pôle de l’Entrepreneuriat et de l’Innovation à Paris-Saclay"
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+ville: []
+site_web: https://pepite-peips.pepitizy.fr/fr
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
+stades:
+  - incubation
+  - creation-amorcage
+domaines:
+  - "2. Incubateurs universitaires / entrepreneuriat académique"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://www.pepite-france.fr/trouver-mon-pepite-pepite-france/
+    titre: "Trouver mon Pépite — Pépite France"
+    consulte_le: 2026-10-03
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: https://pepite-peips.pepitizy.fr/fr
+    titre: "Site officiel — Pépite PEIPS (Paris-Saclay)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Établissements membres listés par Pépite France, dont l’Université Paris-Saclay, l’Université d’Évry, l’Université de Versailles Saint-Quentin-en-Yvelines, l’École polytechnique et CentraleSupélec."
+note_publique: "Établissements membres, dont l’Université Paris-Saclay, l’Université d’Évry, l’Université de Versailles Saint-Quentin-en-Yvelines, l’École polytechnique et CentraleSupélec."

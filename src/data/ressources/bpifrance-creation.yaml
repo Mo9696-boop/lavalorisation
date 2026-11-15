@@ -1,0 +1,73 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: bpifrance-creation
+titre: "Bpifrance Création"
+type: guide
+organisme: "Bpifrance"
+url: "https://bpifrance-creation.fr/"
+langue: fr
+section: ressources
+resume: "Le site de Bpifrance pour créer ou reprendre une entreprise : encyclopédie de plus de 500 contenus, application pour repérer les financements possibles, et fiches dédiées aux projets deeptech."
+stades:
+  - incubation
+  - creation-amorcage
+famille: entreprises-marches
+publics:
+  - "Start-up"
+  - "Chercheur"
+  - "Doctorant"
+acces: libre
+langues:
+  - fr
+question: "Comment financer la création de ma start-up deeptech ?"
+etapes:
+  - geste: taper
+    titre: "Chercher un thème"
+    cible: "Rechercher"
+    saisie: "deeptech"
+    resultat: "Résultats classés : actualités, documents, manifestations."
+  - geste: cliquer
+    titre: "Lire la fiche financement"
+    cible: "Le financement d'un projet deeptech"
+    saisie: null
+    resultat: "Apport, concours i-PhD, i-Lab, i-Nov, levées de fonds, business angels."
+  - geste: cliquer
+    titre: "Ouvrir l’outil de financement"
+    cible: "Comment financer mon projet de création ou reprise d'entreprise ?"
+    saisie: null
+    resultat: "Présentation de l’application et bouton « Trouver le bon financement pour mon projet »."
+cas_usage:
+  - "Préparer la création d’une spin-off"
+  - "Préparer un plan de financement d’amorçage"
+  - "Comprendre les financements d’amorçage deeptech"
+forces:
+  - "En français, gratuit, très pédagogique"
+  - "Plus de 500 fiches classées par thème"
+  - "Fiches dédiées aux start-up deeptech"
+limites:
+  - "Généraliste : peu de spécificités recherche publique"
+  - "Aide au choix du statut « en cours de refonte » en octobre 2026"
+chiffres: []
+liens:
+  - aides-entreprises
+  - reseau-satt
+  - annuaire-entreprises
+organisation: organisme-bpifrance
+logo: ressource-bpifrance-creation.png
+sources:
+  - url: "https://bpifrance-creation.fr/"
+    document: null
+    titre: "Bpifrance Création — accueil (outils, encyclopédie)"
+    consulte_le: 2026-10-09
+  - url: "https://bpifrance-creation.fr/recherche?key_word=deeptech"
+    document: null
+    titre: "Bpifrance Création — résultats « deeptech »"
+    consulte_le: 2026-10-09
+  - url: "https://bpifrance-creation.fr/encyclopedie/financements/panorama-financements/financement-dun-projet-deeptech"
+    document: null
+    titre: "Bpifrance Création — Le financement d’un projet deeptech"
+    consulte_le: 2026-10-09
+  - url: "https://bpifrance-creation.fr/aideauchoixdustatut"
+    document: null
+    titre: "Bpifrance Création — Aide au choix du statut juridique (en cours de refonte)"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,68 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: fondation-de-france-maladies-cardiovasculaires
+nom: Recherche sur les maladies cardiovasculaires
+nom_complet: Recherche clinique et fondamentale sur les maladies cardiovasculaires
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-de-france
+financeurs:
+- financeur-fondation-de-france
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+- doctorant
+domaines:
+- maladies cardiovasculaires
+montant_min: 40000
+montant_max: 100000
+taux_financement: null
+duree_mois: 36
+eligibilite: Clinicien ou chercheur d'une équipe académique ; une seule demande par équipe ; projets de trois ans au plus.
+calendrier:
+  type: date-limite
+  note: L'appel 2026 a clos le 29 juillet 2026 ; décisions annoncées fin octobre 2026.
+echeances:
+- type: resultats
+  date: '2026-10-01'
+  precision: mois
+  libelle: Appel 2026, décisions communiquées fin octobre
+  source: https://fondationdefrance.org/images/pdf/2026/Cardio26.pdf
+- type: cloture
+  date: '2026-07-29'
+  precision: jour
+  libelle: Appel 2026, date limite de dépôt (17 h)
+  source: https://fondationdefrance.org/images/pdf/2026/Cardio26.pdf
+delai_decision:
+  mois: 3
+  libelle: 'Appel 2026 : candidatures jusqu''au 29 juillet 2026, décisions communiquées fin octobre 2026.'
+  source: https://fondationdefrance.org/images/pdf/2026/Cardio26.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.fondationdefrance.org
+page_officielle: https://www.fondationdefrance.org/fr/appels-a-projets/recherche-sur-les-maladies-cardiovasculaires
+statut: clos
+sources:
+- url: https://www.fondationdefrance.org/fr/appels-a-projets/recherche-sur-les-maladies-cardiovasculaires
+  document: null
+  titre: Recherche sur les maladies cardiovasculaires — Fondation de France
+  consulte_le: '2026-11-12'
+- url: https://fondationdefrance.org/images/pdf/2026/Cardio26.pdf
+  document: null
+  titre: >-
+    Appel à projets 2026 Recherche clinique et fondamentale sur les maladies cardiovasculaires — Fondation de France
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation de France
+financeurs_noms:
+- Fondation de France
+resume: Projets d'équipe ou allocations doctorales sur le lien entre maladies cardiovasculaires et métabolisme.
+region: null
+conditions:
+- Pathologie cardiovasculaire associée à un contexte métabolique (diabète, obésité, dyslipidémie)
+- Projet présenté par un clinicien ou chercheur d'une équipe de recherche académique
+- Un seul projet par équipe
+- Structure porteuse à but non lucratif

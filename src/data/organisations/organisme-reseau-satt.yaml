@@ -1,0 +1,65 @@
+# Réseau professionnel national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « Le Réseau SATT », mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-reseau-satt"
+nom: "Réseau SATT"
+nom_complet: "Association des SATT"
+sigle: null
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "804369304"
+siret: "80436930400014"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (mentions légales du site) ; catégorie juridique 9220 au répertoire SIRENE"
+ville: []
+site_web: "https://www.satt.fr/"
+page_utile: "https://www.satt.fr/le-reseau-satt/"
+email: null
+telephone: null
+linkedin: "https://fr.linkedin.com/company/reseau-satt"
+perimetre:
+  - "Membres : les sociétés d'accélération du transfert de technologies (SATT)"
+  - "Public : entreprises, chercheurs, entrepreneurs, investisseurs"
+mission: "Association des SATT, qui ouvrent aux entreprises les technologies de la recherche publique et aident à créer des start-up deeptech ; partenaire du plan Deeptech opéré par Bpifrance."
+ecosysteme: "Membres listés sur l'accueil : SATT Aquitaine, AxLR, Conectus, IDF Innov, Linksium, Ouest Valorisation, Pulsalys, SATT Lutech, SATT Nord, SATT Paris-Saclay, SATT Sud-Est, Toulouse Tech Transfer. Le réseau se présente comme partenaire du plan Deeptech de l'État opéré par Bpifrance. Il siège, avec le Réseau C.U.R.I.E., au comité des associations nationales (NAAC) de l'ASTP."
+voies_valorisation:
+  - "Accès des entreprises aux technologies issues de la recherche publique"
+  - "Transformation des résultats de recherche en produits ou services"
+  - "Accompagnement à la création de start-up deeptech"
+  - "Mise en relation avec des investisseurs"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/"
+    titre: "Site officiel — Réseau SATT"
+    consulte_le: "2026-10-02"
+  - url: "https://www.satt.fr/le-reseau-satt/"
+    titre: "Réseau SATT — Le Réseau SATT"
+    consulte_le: "2026-10-02"
+  - url: "https://www.satt.fr/mentions-legales/"
+    titre: "Réseau SATT — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://astp4kt.eu/about/naac"
+    titre: "ASTP — National Associations Advisory Committee (NAAC)"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/804369304"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau des SATT ; chaque SATT a sa propre fiche (type satt). SIREN et SIRET : registre (Annuaire des Entreprises), identiques au SIRET des mentions légales du site."
+note_publique: "Tête de réseau des SATT ; chaque SATT a sa propre fiche."

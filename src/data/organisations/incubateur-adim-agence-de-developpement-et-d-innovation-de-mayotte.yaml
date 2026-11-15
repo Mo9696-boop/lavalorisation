@@ -1,0 +1,58 @@
+# Agence régionale de développement et d'innovation.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-adim-agence-de-developpement-et-d-innovation-de-mayotte
+nom: ADIM
+nom_complet: Agence de développement et d'innovation de Mayotte
+sigle: ADIM
+type: agence-innovation
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "130022965"
+date_creation: "2016-08-26"
+siret: "13002296500011"
+remplace_par: null
+region: Mayotte
+departement: "976"
+adresse: ANCIEN SIEGE SIM PLACE MARIAGE, 97600 MAMOUDZOU
+chef_de_file: null
+rattachement: null
+nature: Groupement d'intérêt public (catégorie juridique 7410 au répertoire SIRENE)
+ville:
+  - Mamoudzou
+site_web: https://www.adim-mayotte.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/130022965
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Agence qui soutient les porteurs de projet et les entreprises de Mayotte : financement, innovation, investissement, internationalisation et observation économique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 15. Outre-mer / DROM-COM
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.adim-mayotte.fr/
+    titre: Site officiel — ADIM
+    consulte_le: "2026-10-03"
+  - url: https://www.adim-mayotte.fr/page/mentions-legales
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/130022965
+    titre: Annuaire des Entreprises (INSEE/INPI) — AGENCE DE DEVELOPPEMENT ET D'INNOVATION DE MAYOTTE, SIREN 130022965, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Type changé de « incubateur » à « agence-innovation ». Nom précédent dans la fiche : « ADIM / Agence de développement et d’innovation de Mayotte ». Mission reformulée d'après la présentation du site officiel. Retypé agence-innovation le 2026-09-29 : groupement d'intérêt public (registre), agence de développement et d'innovation du territoire, et non incubateur. Mentions légales : SIRET 13002296500011."
+note_publique: "Groupement d’intérêt public : agence de développement et d’innovation du territoire, et non incubateur."

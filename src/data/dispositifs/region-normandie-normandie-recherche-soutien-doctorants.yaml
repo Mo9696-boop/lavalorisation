@@ -1,0 +1,46 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: region-normandie-normandie-recherche-soutien-doctorants
+nom: Normandie Recherche — Soutien doctorants
+nom_complet: Normandie Recherche — Soutien Doctorants 100 % et 50 %
+categorie: bourse
+niveau: regional
+operateur: financeur-region-normandie
+financeurs:
+- financeur-region-normandie
+stades:
+- recherche
+beneficiaires:
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Universités, établissements d'enseignement supérieur et de recherche, CHU, CLCC et organismes de recherche implantés en
+  Normandie.
+calendrier:
+  type: vagues
+  note: >-
+    Calendrier annuel publié sur la page Normandie Recherche, dans le cadre d'un accord de partenariat stratégique de 3 ans.
+site_web: https://www.normandie.fr
+page_officielle: https://www.normandie.fr/normandie-recherche
+statut: actif
+sources:
+- url: https://www.normandie.fr/normandie-recherche
+  document: null
+  titre: Normandie Recherche — Région Normandie
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-07'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Normandie
+financeurs_noms:
+- Région Normandie
+resume: Financement régional de thèses à 100 % ou 50 % dans le cadre de Normandie Recherche.
+region: Normandie
+conditions:
+- Établissement bénéficiaire implanté en Normandie
+- Accord de partenariat stratégique de 3 ans signé avec la Région
+- Dans la limite des crédits votés pour l'année

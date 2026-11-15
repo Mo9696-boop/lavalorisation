@@ -1,0 +1,60 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-astalia-innovation
+nom: "ASTALIA Innovation"
+nom_complet: "ASTALIA"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "494882285"
+siret: "49488228500039"
+date_creation: "2007-02-01"
+remplace_par: null
+region: "Martinique"
+departement: "972"
+adresse: "IMMEUBLE SYNERGIE - C/O SINTORIN 2 CALIFORNIE 97232 LE LAMENTIN"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Le Lamentin"
+  - "Paris"
+site_web: "https://www.astalia.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/494882285"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "CIR/CII"
+  - "aides innovation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Financement de l’innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 15"
+    consulte_le: 2026-09-14
+  - url: https://www.astalia.fr/
+    titre: "Site officiel — ASTALIA Innovation"
+    consulte_le: 2026-10-03
+  - url: https://www.astalia.fr/mentions-legales/
+    titre: "Mentions légales du site — ASTALIA Innovation"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/494882285
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : adresse des mentions légales du site (23 rue La Boétie, Paris) identique à un établissement actif de la société ASTALIA au registre. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

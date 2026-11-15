@@ -1,0 +1,59 @@
+# Financeurs de la recherche (complements theses et fondations), fiche creee le 2026-10-08.
+# Verifie le 2026-10-08 : site officiel (appels a projets, mentions legales) et, si le SIREN est publie, registre (recherche-entreprises.api.gouv.fr).
+id: financeur-frm
+nom: FRM
+nom_complet: Fondation pour la Recherche Médicale
+sigle: FRM
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '784314064'
+siret: '78431406400048'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 54 rue de Varenne, 75007 Paris
+chef_de_file: null
+rattachement: null
+nature: Fondation reconnue d'utilité publique (site officiel) ; catégorie juridique 9300 au répertoire SIRENE
+ville:
+- Paris
+site_web: https://www.frm.org/
+page_utile: https://www.frm.org/fr/programmes
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Programme généraliste « Espoirs de la recherche » (aides individuelles, équipes)
+- Programmes thématiques
+- Programme valorisation (prématuration, maturation)
+- Prix de recherche et fondations abritées
+mission: La FRM finance la recherche en biologie et en santé selon plusieurs programmes d'appels à projets — généraliste,
+  thématiques, valorisation, partenariats — avec des aides destinées à la formation des jeunes chercheurs.
+ecosysteme: Mène avec la Fondation ARC un appel conjoint pour les quatrièmes années de thèse en cancérologie.
+voies_valorisation:
+- 'Programme valorisation : prématuration et maturation de projets déjà soutenus par la FRM'
+stades:
+- recherche
+- maturation
+domaines:
+- santé
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.frm.org/fr/programmes
+  titre: 'FRM — Programmes de financement (pied de page : SIREN et adresse)'
+  consulte_le: '2026-10-08'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=784314064
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION POUR LA RECHERCHE MEDICALE, SIREN 784314064, actif
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-10-08'
+statut_donnees: incomplet
+tier: 1
+notes: SIREN et adresse lus en pied de page du site, identiques au registre ; SIRET du siège repris du registre.

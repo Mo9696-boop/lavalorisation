@@ -1,0 +1,56 @@
+# Lot C du 2026-10-23 — cabinet de conseil en stratégie avec une offre publiée en France pour la santé et les sciences de la vie.
+# Sources : site officiel français (page Santé et sciences de la vie, bureau de Paris) et registre (annuaire-entreprises.data.gouv.fr).
+id: cabinet-conseil-oliver-wyman
+nom: "Oliver Wyman"
+nom_complet: "Oliver Wyman SNC"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "344962246"
+siret: "34496224600056"
+date_creation: "1988-05-20"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "1 RUE EULER 75008 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SNC, société en nom collectif (catégorie juridique 5202 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.oliverwyman.fr/"
+page_utile: "https://www.oliverwyman.fr/notre-expertise/secteur-dactivite/sante-et-sciences-de-la-vie.html"
+email: null
+telephone: "+33 1 45 02 30 00"
+linkedin: null
+perimetre:
+  - "Conseil stratégique"
+  - "Commercialisation et accès au marché"
+mission: "Conseille en stratégie les organismes qui remboursent les soins, les établissements de soins, la santé numérique et les entreprises des sciences de la vie."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Stratégie / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.oliverwyman.fr/notre-expertise/secteur-dactivite/sante-et-sciences-de-la-vie.html
+    titre: "Site officiel — Oliver Wyman, Santé et sciences de la vie"
+    consulte_le: 2026-10-23
+  - url: https://www.oliverwyman.fr/notre-expertise/bureaux-mondiaux/europe/france/paris.html
+    titre: "Site officiel — Oliver Wyman, bureau de Paris"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/344962246
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Domaine retenu d’après la page de l’offre : « Nos conseils stratégiques aident nos clients à concrétiser leurs objectifs organisationnels » ; la page évoque aussi « les problèmes de commercialisation et d’accès de plus en plus complexes ». Adresse et téléphone : bureau de Paris (site officiel). Entité retenue : OLIVER WYMAN SNC, seule société active au registre à l’adresse du bureau de Paris (recherche-entreprises.api.gouv.fr, 2026-10-23) ; le site ne publie pas de numéro d’immatriculation sur les pages lues."

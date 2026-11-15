@@ -1,0 +1,59 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-reunion"
+nom: "Région Réunion"
+nom_complet: "Région Réunion"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "239740012"
+siret: "23974001200012"
+date_creation: null
+remplace_par: null
+region: "La Réunion"
+departement: null
+adresse: "Hôtel de Région Pierre Lagourgue, Moufia, avenue René Cassin, 97490 Saint-Denis"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Saint-Denis"
+site_web: "https://regionreunion.com/"
+page_utile: "https://regionreunion.com/aides-services/appels-a-projets/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Territoire : La Réunion"
+  - "Appels à projets et appels à manifestation d'intérêt, dont « Programme de recherche structurant » et FEAMPA « Recherche et innovation »"
+  - "Aides et services, fonds européens"
+mission: "La Région Réunion gère les dispositifs d'aide présentés sur son site, dont des appels à projets et appels à manifestation d'intérêt dans les domaines de la recherche, de l'économie et des fonds européens."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://regionreunion.com/"
+    titre: "Région Réunion — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://regionreunion.com/administration/Mentions-legales"
+    titre: "Région Réunion — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://regionreunion.com/aides-services/appels-a-projets/"
+    titre: "Région Réunion — Appels à projets"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=239740012"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION REUNION, SIREN 239740012, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

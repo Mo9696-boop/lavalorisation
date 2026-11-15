@@ -1,0 +1,75 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-pulsalys
+nom: "PULSALYS"
+nom_complet: "PULSALYS"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "799917414"
+siret: "79991741400036"
+date_creation: "2013-12-20"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "Bâtiment I-FACTORY, 10 avenue Jean Capelle Ouest, 69100 Villeurbanne, France"
+ville:
+  - "Villeurbanne"
+site_web: "https://www.pulsalys.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/799917414"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Lyon et Saint-Étienne"
+  - "Deeptech"
+mission: "Transformer les découvertes scientifiques des laboratoires de Lyon et Saint-Étienne en produits, services et entreprises, avec une forte spécialisation dans la deeptech."
+ecosysteme: "PULSALYS s’appuie sur les innovations des laboratoires de l’Université de Lyon ; son site indique 178 laboratoires et environ 11 500 chercheurs dans cet écosystème."
+voies_valorisation:
+  - "Preuve de concept"
+  - "Maturation"
+  - "Transfert vers une entreprise"
+  - "Incubation et accélération de start-up deeptech"
+  - "Accompagnement des chercheurs, entrepreneurs et entreprises"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "4. Deeptech / technologie de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://www.pulsalys.fr/article/qui-sommes-nous"
+    titre: "Qui sommes-nous — PULSALYS"
+    consulte_le: 2026-10-03
+  - url: "https://www.pulsalys.fr/article/mentions-legales"
+    titre: "Mentions légales — PULSALYS"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/799917414"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — PULSALYS"
+    consulte_le: 2026-10-02
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Le siège est installé au 10 avenue Jean Capelle Ouest, à Villeurbanne, depuis le 1er septembre 2025 (registre SIRENE)."
+note_publique: "Siège installé au 10 avenue Jean Capelle Ouest, à Villeurbanne, depuis le 1er septembre 2025."

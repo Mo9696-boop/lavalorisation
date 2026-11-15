@@ -1,0 +1,66 @@
+# Financeurs de la recherche (fondations), fiche creee le 2026-10-12.
+# Verifie le 2026-10-12 : site officiel (fonctionnement des appels a projets, mentions legales) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-recherche-cerveau
+nom: Fondation pour la Recherche sur le Cerveau
+nom_complet: Fondation pour la Recherche sur le Cerveau
+sigle: FRC
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '430031542'
+siret: '43003154200052'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 30 rue Pasquier, 75008 Paris
+chef_de_file: null
+rattachement: null
+nature: Catégorie juridique 9220 au répertoire SIRENE
+ville:
+- Paris
+site_web: https://www.frcneurodon.org/
+page_utile: https://www.frcneurodon.org/informer-sur-la-recherche/appels-a-projet-en-cours/fonctionnement-calendrier/
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Appel à projets de recherche transversale sur le cerveau, sur une thématique fixée chaque année
+- Appel à projets « plateforme technologique » (gros équipements, surtout d'imagerie cérébrale)
+mission: La FRC finance des projets de recherche transversale sur le cerveau, sur un thème fixé chaque année, ainsi que
+  l'achat de gros équipements partagés entre équipes, surtout pour l'imagerie cérébrale.
+ecosysteme: Réunit des associations de patients comme membres fondateurs et actifs (AMADYS, ARSLA, France Sclérose en
+  Plaques, FFRE, France Alzheimer, Fondation Paralysie Cérébrale, France Parkinson, UNAFAM) ; l'appel « plateforme
+  technologique » est soutenu par les Rotariens français.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- santé
+- neurosciences
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.frcneurodon.org/informer-sur-la-recherche/appels-a-projet-en-cours/fonctionnement-calendrier/
+  titre: Fondation pour la Recherche sur le Cerveau — Fonctionnement & calendrier des appels à projets
+  consulte_le: '2026-10-12'
+- url: https://www.frcneurodon.org/mentions-legales/
+  titre: Fondation pour la Recherche sur le Cerveau — Mentions légales (éditeur, adresse)
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=430031542
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION POUR LA RECHERCHE SUR LE CERVEAU (FRC), SIREN 430031542,
+    actif
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: Adresse lue dans les mentions légales, identique au siège inscrit au registre ; SIREN et SIRET repris du registre
+  (non publiés sur le site). Les mentions légales désignent l'éditeur sous le nom « Fédération pour la recherche sur le
+  cerveau », tandis que le titre du site, le corps des mentions légales et le registre emploient « Fondation pour la
+  Recherche sur le Cerveau ». Le site n'indique pas de statut juridique ; seule la catégorie SIRENE est reprise. Date de
+  création laissée vide.

@@ -1,0 +1,59 @@
+# Programme de pré-création — Lyon Start Up (French Tech St-Etienne Lyon).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-lyon-startup-lyon-start-up"
+nom: "Lyon Start Up"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: null
+chef_de_file: "Association Lyon French Tech (French Tech St-Etienne Lyon), SIREN 812655330"
+rattachement: null
+nature: "Programme de l’association Lyon French Tech, sans personnalité juridique propre"
+ville:
+  - "Lyon"
+site_web: "https://lyonstartup.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Programme « gratuit et ouvert à tous » pour les porteurs d’idée en phase ante-création : 120 h de formation, un réseau et jusqu’à 10 000 € à gagner."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://lyonstartup.com/"
+    titre: "Site officiel — Lyon Start Up"
+    consulte_le: 2026-09-29
+  - url: "https://lyonstartup.com/mentions"
+    titre: "Mentions légales — Lyon Start Up"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/812655330"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — Lyon French Tech"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Porteur établi : le site est la propriété de l’association Lyon French Tech (French Tech St-Etienne Lyon), SIRET 81265533000015, confirmé au registre (2026-09-29) ; aucun lien avec l’Université de Lyon trouvé. Programme sans entité propre : SIREN du porteur non porté en `siren`. Retypé `incubateur-autre` (et non `accelerateur`) : il s’adresse à des projets « en phase ante-création » (société non immatriculée), donc en amont de l’incubation, alors que la page Accélérateurs couvre les programmes en aval. 20e promotion annoncée en août 2026 sur le site. Nom simplifié (« Lyon Start Up », graphie du site) ; l’identifiant de fiche est conservé."
+note_publique: "Programme de l’association Lyon French Tech pour les projets en phase ante-création ; 20e promotion annoncée en août 2026."

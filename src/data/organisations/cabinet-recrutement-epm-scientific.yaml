@@ -1,0 +1,30 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-epm-scientific
+nom: "EPM Scientific"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet de recrutement spécialisé dans les sciences de la vie, marque du groupe Phaidon International. Il place des cadres et experts en R&D, recherche clinique, qualité et réglementaire, affaires médicales et production pour la biotechnologie, la pharmacie et les dispositifs médicaux, en CDI ou en mission."
+ville: []
+region: null
+site_web: "https://www.epmscientific.com/en-fr"
+offres_url: "https://www.epmscientific.com/en-fr/jobs/lc-france"
+linkedin: "https://www.linkedin.com/company/epm-scientific/"
+sources:
+  - url: "https://www.epmscientific.com/en-fr"
+    titre: "Accueil EPM Scientific (version France)"
+    consulte_le: 2026-10-18
+  - url: "https://www.epmscientific.com/en-fr/jobs/lc-france"
+    titre: "Offres d'emploi, filtre France"
+    consulte_le: 2026-10-18
+  - url: "https://www.epmscientific.com/en-fr/contact-us"
+    titre: "Contact et bureaux"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Site en anglais, version France (en-fr). Spécialités lues sur l'accueil : Research & Development, Go-to-Market, Manufacturing, Clinical, Quality & Regulatory, Medical Affairs, Medical Communications, Corporate Functions. Le filtre « France » de la recherche d'offres (lien /jobs/lc-france) affichait 11 offres le 2026-10-18 (Lyon, Paris, Clermont-Ferrand, Dinard… ; CDI et missions freelance), sur 557 offres dans le monde. La page Contact parle de 14 bureaux sans les lister en clair : aucune ville en France confirmée, d'où ville vide. Date de création non lue (page About Us introuvable, 404). LinkedIn lié depuis le site. Aucune mention des docteurs."

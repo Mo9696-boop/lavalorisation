@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-adera
+nom: "ADERA"
+nom_complet: "ADERA"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "403280308"
+siret: "40328030800046"
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "33"
+adresse: "11 avenue de Canterane, 33600 Pessac, France"
+chef_de_file: null
+rattachement: "Université de Bordeaux, Université de Pau et des Pays de l’Adour, Bordeaux INP et La Rochelle Université"
+nature: "SAS, filiale de valorisation"
+ville:
+  - "Pessac"
+site_web: "https://adera.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Monte et gère, sur les plans administratif, juridique et financier, les contrats de recherche entre laboratoires d’Aquitaine et entreprises ; filiale des universités de Bordeaux, Pau, La Rochelle et Bordeaux INP."
+ecosysteme: "Capital détenu à 60 % par l’Université de Bordeaux, 25 % par l’Université de Pau et des Pays de l’Adour, 10 % par Bordeaux INP et 5 % par La Rochelle Université."
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://adera.fr/a-propos/"
+    titre: "À propos — ADERA"
+    consulte_le: 2026-10-03
+  - url: "https://adera.fr/mentions-legales/"
+    titre: "Mentions légales — ADERA"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/403280308"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ADERA"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022. Créée sous forme d’association en 1967, devenue ADERA SAS en juillet 2020 (site officiel)."
+note_publique: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022. Créée sous forme d’association en 1967, devenue ADERA SAS en juillet 2020."

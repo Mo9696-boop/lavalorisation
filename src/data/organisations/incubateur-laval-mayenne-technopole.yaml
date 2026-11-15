@@ -1,0 +1,54 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-laval-mayenne-technopole
+nom: Laval Mayenne Technopole
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "413812264"
+date_creation: "1997-07-01"
+siret: "41381226400021"
+remplace_par: null
+region: Pays de la Loire
+departement: "53"
+adresse: 6 RUE LEONARD DE VINCI, 53000 LAVAL
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Laval
+site_web: https://www.laval-technopole.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/413812264
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.laval-technopole.fr/
+    titre: Site officiel — Laval Mayenne Technopole
+    consulte_le: "2026-10-03"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/413812264
+    titre: Annuaire des Entreprises (INSEE/INPI) — LAVAL MAYENNE TECHNOPOLE, SIREN 413812264, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission non renseignée : aucune présentation suffisamment explicite relevée sur le site officiel lors de la vérification. La page de mentions légales du site est vide ; SIREN retenu par nom + adresse (6 rue Léonard de Vinci, Laval, adresse de la page contact)."

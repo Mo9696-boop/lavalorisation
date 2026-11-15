@@ -1,0 +1,64 @@
+# Réseau national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « Qui sommes-nous », mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-anrt"
+nom: "ANRT"
+nom_complet: "Association nationale de la recherche et de la technologie"
+sigle: "ANRT"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "784668717"
+siret: "78466871700050"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "33 rue Rennequin, 75017 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.anrt.asso.fr/"
+page_utile: "https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844"
+email: null
+telephone: "01 55 35 25 50"
+linkedin: "https://www.linkedin.com/company/anrt-association-nationale-de-la-recherche-de-la-technologie"
+perimetre:
+  - "Membres : acteurs publics et privés de la recherche"
+  - "Public : entreprises, laboratoires, doctorants (dispositif Cifre)"
+mission: "Association des acteurs publics et privés de la recherche qui gère les Cifre (thèses menées en entreprise), anime des groupes de travail public-privé, publie des études et propose des formations."
+ecosysteme: "L'association indique que ses membres représentent les trois quarts de l'effort de recherche français. Les doctorants Cifre sont présentés comme un « point pivot » de l'association, qui cultive les interactions entre laboratoires académiques et entreprises."
+voies_valorisation:
+  - "Dispositif Cifre (conventions industrielles de formation par la recherche) et plateforme d'offres et de candidatures"
+  - "Groupes thématiques et colloques public-privé"
+  - "Études et benchmark (dont comparaison internationale du coût du chercheur)"
+  - "Point de contact national (PCN) et activités Europe"
+  - "Formations"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.anrt.asso.fr/"
+    titre: "Site officiel — ANRT"
+    consulte_le: "2026-10-02"
+  - url: "https://www.anrt.asso.fr/fr/qui-sommes-nous-85"
+    titre: "ANRT — Qui sommes-nous ?"
+    consulte_le: "2026-10-02"
+  - url: "https://www.anrt.asso.fr/fr/mentions-legales-36805"
+    titre: "ANRT — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/784668717"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Retenue comme réseau national d'animation de la relation recherche publique-entreprises (gestion de la Cifre), pas comme service de valorisation. Les mentions légales ne donnent pas de SIREN : rattachement au registre par la dénomination exacte et l'adresse (33 rue Rennequin, 75017 Paris, identique). Date de création laissée vide : le registre affiche une date conventionnelle (1900-01-01) ; le site évoque « 70 ans de l'association » sans date précise. Présidence (Patrice Caine) et délégation générale (Clarisse Angelier) publiées, non reprises en `direction`. Le volet carrière des docteurs (Cifre) peut recouper le lot 2 (orientation-carrière). Département non renseigné."
+note_publique: "Réseau national de la relation entre recherche publique et entreprises, qui gère le dispositif Cifre."

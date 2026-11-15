@@ -1,0 +1,69 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: cordis
+titre: "CORDIS"
+type: dataset
+organisme: "Commission européenne"
+url: "https://cordis.europa.eu/fr"
+langue: fr
+section: ressources
+resume: "La base des projets de recherche financés par l’Union européenne : objectifs, partenaires, budget et résultats. Elle montre qui est déjà financé sur un sujet et avec quels consortiums."
+stades:
+  - recherche
+  - maturation
+famille: financement
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - multi
+question: "Quels projets européens ont déjà été financés sur mon sujet ?"
+etapes:
+  - geste: taper
+    titre: "Chercher un thème"
+    cible: "Recherche"
+    saisie: "sodium-ion"
+    resultat: "Résultats mêlés : programmes, descriptions de projet, fiches projet."
+  - geste: cliquer
+    titre: "Ouvrir un projet"
+    cible: "Les batteries sodium-ion – une alternative plus écologique"
+    saisie: null
+    resultat: "Fiche « Sodium_Ion_Batteries » : dates, coût total, contribution de l’UE."
+  - geste: lire
+    titre: "Repérer le porteur"
+    cible: "Coordonné par"
+    saisie: null
+    resultat: "Le coordinateur, ici TIAMAT (France), et la description du projet."
+cas_usage:
+  - "Repérer des partenaires européens pour un consortium"
+  - "Vérifier qu’un projet similaire n’est pas déjà financé"
+  - "Lire les résultats publiés d’un projet européen"
+forces:
+  - "Gratuit, sans compte"
+  - "Budget et contribution de l’UE affichés"
+  - "Résultats et publications des projets"
+limites:
+  - "Résultats mêlés : filtrer sur les projets demande l’habitude"
+  - "Ne sert pas à déposer une candidature"
+chiffres: []
+liens:
+  - portail-financement-ue
+  - horizon-europe-pcn
+  - scanr
+organisation: null
+logo: ressource-cordis.svg
+sources:
+  - url: "https://cordis.europa.eu/fr"
+    document: null
+    titre: "CORDIS — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://cordis.europa.eu/search/fr?q=%27sodium-ion%27&p=1&num=10&srt=Relevance:decreasing"
+    document: null
+    titre: "CORDIS — résultats « sodium-ion »"
+    consulte_le: 2026-10-09
+  - url: "https://cordis.europa.eu/project/id/856066/fr"
+    document: null
+    titre: "CORDIS — fiche du projet Sodium_Ion_Batteries (856066)"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

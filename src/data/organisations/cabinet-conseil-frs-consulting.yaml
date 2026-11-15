@@ -1,0 +1,60 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-frs-consulting
+nom: "FRS Consulting"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "531169928"
+siret: "53116992800052"
+date_creation: "2011-01-15"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "8 RUE DU GRENIER SAINT-LAZARE 75003 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.frsconsulting.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/531169928"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Financement public"
+  - "CIR/CII"
+  - "grands projets"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Financement de l’innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 49"
+    consulte_le: 2026-09-14
+  - url: https://www.frsconsulting.fr/
+    titre: "Site officiel — FRS Consulting"
+    consulte_le: 2026-10-03
+  - url: https://www.frsconsulting.fr/mentions-legales/
+    titre: "Mentions légales du site — FRS Consulting"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/531169928
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : SIRET donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

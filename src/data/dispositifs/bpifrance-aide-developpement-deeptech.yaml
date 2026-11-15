@@ -1,0 +1,46 @@
+# Fusion des lots lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-aide-developpement-deeptech
+nom: Aide au développement Deeptech
+nom_complet: Aide au développement Deeptech (ADD)
+categorie: avance-recuperable
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires:
+- pme
+- eti
+- startup
+domaines:
+- deeptech
+montant_min: null
+montant_max: 2000000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  PME au sens européen ou ETI de moins de 2 000 ETP, immatriculée en France, avec un projet de R&D d'innovation de rupture.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/aide-au-developpement-deeptech
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/aide-au-developpement-deeptech
+  document: null
+  titre: Aide au développement Deeptech — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms: []
+resume: Aide mixte subvention et avance récupérable pour la R&D de rupture avant lancement commercial.
+region: null
+conditions:
+- Aucune dépense engagée avant le dépôt de la demande n'est retenue
+- Entreprise immatriculée en France
+- ETI de 2 000 ETP au plus

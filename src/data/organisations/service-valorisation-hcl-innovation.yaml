@@ -1,0 +1,72 @@
+# Structure relevée dans un tableur transmis par le propriétaire du site, puis
+# complétée le 2026-09-28 comme les fiches chu-*.yaml : fiche du Réseau des CHU,
+# site officiel, page innovation et registre public
+# (recherche-entreprises.api.gouv.fr). L'identifiant est gardé pour ne casser aucun lien.
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: service-valorisation-hcl-innovation
+nom: "HCL (Direction de l'innovation)"
+nom_complet: "Hospices Civils de Lyon"
+sigle: "HCL"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "266900273"
+siret: "26690027300019"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "AFFAIRES FINANCIERES 3 QUAI DES CELESTINS 69002 LYON"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville: ["Lyon"]
+site_web: "https://www.chu-lyon.fr/"
+page_utile: "https://www.chu-lyon.fr/innovation"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une page dédiée à la
+# recherche en santé et une direction de l'innovation (voir sources).
+stades:
+  - recherche
+domaines:
+  - "Lyon Hospitals Innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Innovation and tech transfer »"
+    consulte_le: 2026-09-02
+  - url: "https://www.chu-media.info/33-chru/hospices-civils-de-lyon/"
+    titre: "Hospices Civils de Lyon — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-lyon.fr/"
+    titre: "Site officiel — Hospices Civils de Lyon - CHU de Lyon"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-lyon.fr/mentions-legales"
+    titre: "Mentions légales — Hospices Civils de Lyon (SIREN 266900273, siège 3 quai des Célestins, Lyon)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-lyon.fr/innovation"
+    titre: "Innovation : dessiner la médecine et l’hôpital de demain — Hospices Civils de Lyon"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-lyon.fr/recherche-en-sante"
+    titre: "La recherche en santé, cœur de métier du CHU — Hospices Civils de Lyon"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/266900273"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Le site des HCL parle d’une « direction de l’innovation », créée en avril 2021 (repérage des initiatives, conseil aux porteurs de projets, mise en relation, suivi des projets lauréats de l’appel à projets innovation interne). Elle n’a pas de personnalité juridique propre : SIREN, SIRET et adresse sont ceux des Hospices Civils de Lyon, confirmés par leurs mentions légales. Siège au registre : 3 quai des Célestins, Lyon."
+note_publique: "Direction de l’innovation des HCL, créée en avril 2021. Sans personnalité juridique propre : SIREN, SIRET et adresse sont ceux des Hospices Civils de Lyon."

@@ -1,0 +1,67 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-erganeo
+nom: "Erganeo"
+nom_complet: "ERGANEO (IDF INNOV)"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "539868224"
+siret: "53986822400046"
+date_creation: "2012-01-26"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "30 rue de Gramont, 75002 Paris, France"
+ville:
+  - "Paris"
+site_web: "https://www.erganeo.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/539868224"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Laboratoires de recherche franciliens des établissements actionnaires"
+mission: "Société de transfert de technologies spécialisée dans les innovations de rupture : elle investit au plus tôt dans les inventions issues des laboratoires franciliens de ses actionnaires et les conduit jusqu’à une forme commercialisable, pour des entreprises ou des start-up."
+ecosysteme: "Erganeo indique couvrir plus de 350 laboratoires et un écosystème d’environ 20 000 chercheurs, notamment dans les domaines Biotech, Infotech et Enertech."
+voies_valorisation:
+  - "Transfert de technologies vers les entreprises"
+  - "Création de start-up"
+  - "Accompagnement des chercheurs"
+  - "Accompagnement de la Deep Tech"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://www.erganeo.com/"
+    titre: "Site officiel — Erganeo"
+    consulte_le: 2026-10-02
+  - url: "https://www.erganeo.com/fr/mentions-legales"
+    titre: "Mentions légales — Erganeo"
+    consulte_le: 2026-10-02
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/539868224"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ERGANEO (IDF INNOV)"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: null

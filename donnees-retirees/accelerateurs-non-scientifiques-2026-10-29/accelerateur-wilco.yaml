@@ -1,0 +1,58 @@
+# Accélérateur — WILCO (Île-de-France).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "accelerateur-wilco"
+nom: "WILCO"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "441202348"
+siret: "44120234800039"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "91"
+adresse: "30 AVENUE CARNOT 91300 MASSY"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (loi 1901), catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Massy"
+site_web: "https://www.wilco-ambitions.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Suit start-up, ETI et grands groupes avec des chargés d’affaires par secteur (industrie, santé, numérique) ; programme WILCO One de six mois, objectif 1 M€ de chiffre d’affaires en trois ans."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.wilco-ambitions.com/"
+    titre: "Site officiel — WILCO"
+    consulte_le: 2026-09-29
+  - url: "https://www.wilco-ambitions.com/mentions-legales/"
+    titre: "Mentions légales — WILCO"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/441202348"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Incubators »"
+    consulte_le: 2026-09-02
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIRET repris des mentions légales (44120234800039, siège 30 avenue Carnot, Massy) ; siège identique au registre (relu le 2026-10-03). Promotions WILCO One annoncées en 2026 sur le site (e-santé, fintech, logiciels)."
+note_publique: "Promotions WILCO One annoncées en 2026 (e-santé, fintech, logiciels)."

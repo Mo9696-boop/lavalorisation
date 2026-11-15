@@ -1,0 +1,69 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: tmview
+titre: "TMview"
+type: outil
+organisme: "EUIPO et Réseau européen de la propriété intellectuelle (EUIPN)"
+url: "https://www.tmdn.org/tmview/#/tmview"
+langue: fr
+section: ressources
+resume: "Base de recherche de marques qui réunit les registres de dizaines d’offices, en Europe et au-delà. Indispensable avant de baptiser une start-up ou un produit issu du laboratoire."
+stades:
+  - incubation
+  - creation-amorcage
+famille: brevets-pi
+publics:
+  - "Start-up"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - multi
+question: "Le nom de ma future start-up est‑il déjà déposé ?"
+etapes:
+  - geste: taper
+    titre: "Taper le nom envisagé"
+    cible: "Entrer le nom de la marque"
+    saisie: "photonix"
+    resultat: "Après Entrée : marques dont le nom contient « photonix », par office."
+  - geste: lire
+    titre: "Repérer les marques vivantes"
+    cible: "Statut de la marque"
+    saisie: null
+    resultat: "Répartition des marques trouvées : clôturées, expirées, enregistrées."
+  - geste: lire
+    titre: "Regarder les classes de produits"
+    cible: "Produits et Services"
+    saisie: null
+    resultat: "Les classes de Nice concernées, avec le nombre de marques par classe."
+cas_usage:
+  - "Vérifier la disponibilité d’un nom de start-up"
+  - "Repérer une marque proche dans la même classe"
+  - "Voir dans quels pays un nom est protégé"
+forces:
+  - "Plusieurs dizaines d’offices dans une seule recherche"
+  - "Filtres par statut, office, classe de produits"
+  - "Recherche possible par image"
+limites:
+  - "Ne remplace pas l’avis d’un conseil en propriété industrielle"
+  - "Actualités et aide en partie en anglais"
+chiffres:
+  - valeur: 143131363
+    unite: null
+    libelle: "marques consultables"
+    source: "https://www.tmdn.org/tmview/#/tmview"
+    consulte_le: 2026-10-09
+liens:
+  - data-inpi
+  - annuaire-entreprises
+  - bpifrance-creation
+organisation: null
+logo: ressource-tmview.svg
+sources:
+  - url: "https://www.tmdn.org/tmview/#/tmview"
+    document: null
+    titre: "TMview — accueil (compteur, offices participants)"
+    consulte_le: 2026-10-09
+  - url: "https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=photonix"
+    document: null
+    titre: "TMview — résultats « photonix »"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

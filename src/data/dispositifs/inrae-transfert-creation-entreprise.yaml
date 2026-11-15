@@ -1,0 +1,49 @@
+# Ajouté le 2026-10-22 (lot A : les programmes des organismes nationaux).
+# Page officielle lue ce jour ; rien d'autre que ce qu'elle écrit.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: inrae-transfert-creation-entreprise
+nom: Créer une entreprise avec INRAE Transfert
+nom_complet: Accompagnement d'INRAE Transfert à la création d'entreprise
+categorie: accompagnement
+niveau: national
+operateur: service-inrae-transfert
+financeurs: []
+stades:
+- detection-protection
+- incubation
+- creation-amorcage
+beneficiaires:
+- chercheur
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Aide les chercheurs d'INRAE à chaque étape de la création d'entreprise : définir le projet, renforcer la propriété intellectuelle,
+  signer un contrat de transfert avec la nouvelle société (contrat de recherche, licence ou option de licence) et trouver
+  des fonds d'amorçage. Explique aussi les règles de la loi sur l'innovation et la recherche (mise à disposition, concours
+  scientifique, prise de participation). La page ne publie ni montant ni critère.
+calendrier:
+  type: null
+  note: null
+  prochain_appel: null
+echeances: []
+site_web: null
+page_officielle: https://www.inrae-transfert.fr/fr/espace-chercheur/creer-une-entreprise
+statut: actif
+sources:
+- url: https://www.inrae-transfert.fr/fr/espace-chercheur/creer-une-entreprise
+  document: null
+  titre: Créer une entreprise — INRAE Transfert
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: INRAE Transfert
+financeurs_noms:
+- INRAE
+resume: Appui juridique, PI et contractuel aux chercheurs d'INRAE qui créent une entreprise.
+region: null
+conditions:
+- Être l'auteur d'un résultat ou d'une technologie innovante

@@ -1,0 +1,52 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: region-ile-de-france-pret-amorcage
+nom: Prêt d'amorçage Île-de-France
+nom_complet: Prêt d'amorçage (Région Île-de-France et Bpifrance)
+categorie: pret
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+- financeur-region-ile-de-france
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: 50000
+montant_max: 300000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  Petite entreprise innovante francilienne de moins de 5 ans, en amorçage, ayant déjà bénéficié d'une aide publique à l'innovation
+  (Île-de-France).
+calendrier:
+  type: null
+  note: La page régionale indique que le dépôt des demandes est ouvert, auprès de Bpifrance.
+site_web: https://www.iledefrance.fr
+page_officielle: https://www.iledefrance.fr/aides-et-appels-a-projets/pret-damorcage
+statut: actif
+sources:
+- url: https://www.iledefrance.fr/aides-et-appels-a-projets/pret-damorcage
+  titre: Prêt d'amorçage — Région Île-de-France
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Région Île-de-France
+- Bpifrance
+resume: Prêt sans garantie personnelle de 50 000 à 300 000 € pour une jeune entreprise innovante francilienne.
+region: Île-de-France
+depenses:
+- fonctionnement
+- prestations
+conditions:
+- Entreprise francilienne de moins de 5 ans
+- Déjà bénéficiaire d'une aide publique à l'innovation
+- Aucune garantie personnelle du dirigeant
+- Retenue de garantie de 5 % au décaissement

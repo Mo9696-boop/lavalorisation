@@ -1,0 +1,62 @@
+Incubateurs « autres » retirés le 2026-10-29 à la demande du propriétaire : écoles de commerce,
+économie sociale et solidaire, publics spécifiques, culture et incubateurs généralistes, sans lien
+avec les sciences. Chaque ancienne adresse redirige (301) vers /ecosysteme/incubateurs-deeptech/autres-incubateurs.
+
+- incubateur-104factory : 104factory
+- incubateur-alter-incub-occitanie : Alter'Incub Occitanie
+- incubateur-alter-incub : Alter'Incub
+- incubateur-atis : ATIS
+- incubateur-avise-reseau-national-des-incubateurs-ess : Réseau national des incubateurs de l'ESS (Avise)
+- incubateur-bge : BGE
+- incubateur-bsb-entrepreneurial-garden : BSB — The Entrepreneurial Garden
+- incubateur-carburateur : Le Carburateur
+- incubateur-creatis : Creatis
+- incubateur-escp-business-school-incubator : Blue Factory (ESCP Business School)
+- incubateur-euratechnologies : EuraTechnologies
+- incubateur-eurodev-center : Eurodev'Center
+- incubateur-grand-nancy-innovation : Grand Nancy Innovation
+- incubateur-grenoble-ecole-management-incubator : IncubaGEM
+- incubateur-hall-24 : Hall 24
+- incubateur-ilo21 : Ilô21
+- incubateur-inco : INCO
+- incubateur-incubateur-brest-business-school : Incubateur Brest Business School
+- incubateur-incubateur-essec-ventures : ESSEC Ventures
+- incubateur-incubateur-hec-paris : Incubateur HEC Paris
+- incubateur-incubateur-inside-em-normandie : Incubateur EM Normandie
+- incubateur-incubateur-paris-dauphine-d-incubator : Incubateur Paris Dauphine-PSL
+- incubateur-iot-valley : IoT Valley
+- incubateur-katapult : Katapult
+- incubateur-kedge-entrepreneurship : KEDGE Entrepreneurship
+- incubateur-l-escalator : L'Escalator
+- incubateur-la-cantine-nantes : La Cantine x La French Tech Nantes
+- incubateur-la-plaine-images : EuraCreative
+- incubateur-la-ruche-bordeaux : La Ruche Bordeaux
+- incubateur-la-ruche : La Ruche
+- incubateur-les-canaux : Les Canaux
+- incubateur-les-ecossolies : Les Ecossolies
+- incubateur-les-premieres-guyane : Les Premières de Guyane
+- incubateur-les-premieres-normandie : Les Premières Normandie
+- incubateur-les-premieres-occitanie : Les Premières Occitanie
+- incubateur-les-premieres : Les Premières
+- incubateur-live-for-good : Live for Good
+- incubateur-lyon-startup-lyon-start-up : Lyon Start Up
+- incubateur-makesense : makesense
+- incubateur-mame : MAME
+- incubateur-matris-matrice : Matrice
+- incubateur-neoma-bs-incubateurs : NEOMA BS Incubateurs
+- incubateur-nwx : NWX
+- incubateur-paris-et-co : Paris&Co
+- incubateur-pepiniere-27 : Pépinière 27
+- incubateur-pulse : PULSE
+- incubateur-ronalpia : Ronalpia
+- incubateur-schoolab : Schoolab
+- incubateur-sciences-po-entrepreneurs : Centre pour l'entrepreneuriat de Sciences Po
+- incubateur-singa : SINGA
+- incubateur-sport-dans-la-ville-entrepreneurship : Sport dans la Ville — entrepreneuriat
+- incubateur-the-place-by-cci-18 : The Place by CCI18
+- incubateur-the-place-by-cci-36 : The Place by CCI 36
+- incubateur-thi-pi : Thi'Pi
+- incubateur-ticket-for-change : Ticket for Change
+- incubateur-via-innova : Via Innova
+- incubateur-wacano : WACANO
+- incubateur-willa : WILLA

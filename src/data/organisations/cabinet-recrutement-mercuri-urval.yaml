@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-mercuri-urval
+nom: "Mercuri Urval"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de conseil en recrutement et en direction, avec des bureaux à Paris et Lyon. Son pôle Santé et sciences de la vie recrute et évalue des dirigeants pour les laboratoires pharmaceutiques, les biotechs, les génériques, les dispositifs médicaux, le diagnostic et les établissements de santé."
+ville:
+  - Lyon
+  - Paris
+region: null
+site_web: "https://www.mercuriurval.com/fr-fr/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/6254/"
+sources:
+  - url: "https://www.mercuriurval.com/fr-fr/expertise/secteurs-dactivite/sante--sciences-de-la-vie/"
+    titre: "Santé & Sciences de la vie"
+    consulte_le: 2026-10-18
+  - url: "https://www.mercuriurval.com/fr-fr/contact/nous-trouver/"
+    titre: "Nous trouver"
+    consulte_le: 2026-10-18
+  - url: "https://www.mercuriurval.com/fr-fr/emplois-carrieres/"
+    titre: "Opportunités de carrière"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Santé & Sciences de la vie lue (en français) : produits pharmaceutiques, biotechnologie, génériques, appareils médicaux, diagnostics, consommateurs, établissements de santé privés et publics. Services du site : MU Executive Search, MU Professional Search, management de transition, évaluation. Bureaux : Paris (25 rue du 4 Septembre, 75002) et Lyon (27 rue Maurice Flandin, 69003). La page d'offres (filtre France) affichait 13 offres le 2026-10-18, aucune en sciences de la vie (direction d'usine, finance, IT, commerce…) ; le filtre « Life Sciences » ne donne pas d'adresse propre, d'où offres_url null. Logo non repris : celui du site n'existe qu'en blanc. Aucune mention des docteurs."

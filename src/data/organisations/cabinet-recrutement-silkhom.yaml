@@ -1,0 +1,42 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-silkhom
+nom: "Silkhom"
+nom_complet: "Silkhom"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "numerique-donnees"
+  - "ingenierie-industrie"
+mission: "Cabinet de recrutement spécialisé dans l'informatique, la data et l'IA, et l'électronique. Il recrute en CDI et en freelance pour des entreprises, du développement logiciel aux systèmes embarqués et à la microélectronique."
+ville:
+  - "Lyon"
+  - "Paris"
+  - "Marseille"
+  - "Nantes"
+  - "Toulouse"
+  - "Montpellier"
+  - "Bordeaux"
+  - "Strasbourg"
+  - "Dijon"
+  - "Besançon"
+  - "Lille"
+region: "Auvergne-Rhône-Alpes"
+site_web: "https://www.silkhom.com/"
+offres_url: "https://www.silkhom.com/nos-offres-demploi/"
+linkedin: "https://www.linkedin.com/company/silkhom"
+sources:
+  - url: "https://www.silkhom.com/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.silkhom.com/nos-offres-demploi/"
+    titre: "Nos offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.silkhom.com/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: complet
+notes: "Marque du Groupe LUNOPA. Siège social 12-14 avenue Antoine Dutrievoz 69100 Villeurbanne (mentions légales) ; l'accueil présente Lyon comme siège et liste 11 villes de bureaux, sans adresses. Page offres : environ 283 offres, CDI en France, datées du 18/10/2026. Fait aussi du placement freelance (pas d'intérim mentionné)."

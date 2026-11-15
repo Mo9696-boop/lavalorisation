@@ -1,0 +1,56 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-agrifoodtech-marseille-kedge-inter-made"
+nom: "Incubateur AgriFoodTech (KEDGE / Inter-Made)"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "PACA"
+departement: null
+adresse: null
+chef_de_file: "KEDGE Entrepreneurship et Inter-Made"
+rattachement: null
+nature: null
+ville:
+  - "Marseille"
+site_web: "https://entrepreneurship.kedge.edu/notre-accompagnement/incubateur-agrifoodtech"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Agriculture et alimentation durable"
+mission: "Programme d'incubation de douze mois lancé en 2024 par KEDGE Entrepreneurship et Inter-Made, pour les start-up de l'agriculture et de l'alimentation durable en région Sud, sur le campus de Marseille-Luminy."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "9. Foodtech / agritech / agriculture / nutrition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://entrepreneurship.kedge.edu/notre-accompagnement/incubateur-agrifoodtech"
+    titre: "KEDGE Entrepreneurship — Incubateur AgriFoodTech"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Programme commun à KEDGE et à l'incubateur ESS Inter-Made ; deuxième promotion annoncée pour le printemps 2026. Pas de personnalité juridique propre."
+note_publique: "Programme commun à KEDGE et à l’incubateur ESS Inter-Made, sans personnalité juridique propre."

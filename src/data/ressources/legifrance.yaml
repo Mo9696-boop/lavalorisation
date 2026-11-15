@@ -1,0 +1,71 @@
+# Ressources gratuites — lot du 2026-10-08.
+id: legifrance
+titre: "Légifrance"
+type: texte-legal
+organisme: "Secrétariat général du Gouvernement"
+url: "https://www.legifrance.gouv.fr/"
+langue: fr
+section: ressources
+resume: "Le service public de diffusion du droit : codes, Journal officiel, jurisprudence. On y lit, dans sa version en vigueur, le Code de la recherche qui encadre la création d’entreprise par un chercheur."
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+famille: reglementation
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Doctorant"
+acces: libre
+langues:
+  - fr
+question: "Que dit exactement le texte de loi en vigueur ?"
+etapes:
+  - geste: taper
+    titre: "Chercher l’article"
+    cible: "Rechercher sur Légifrance"
+    saisie: "L. 531-1 code de la recherche"
+    resultat: "Résultats de tous les fonds, triés par pertinence."
+  - geste: filtrer
+    titre: "Ne garder que les codes"
+    cible: "Codes"
+    saisie: null
+    resultat: "En tête : Code de la recherche, Article L531-1, « EN VIGUEUR »."
+  - geste: cliquer
+    titre: "Ouvrir le bon article"
+    cible: "Article L531-1"
+    saisie: null
+    resultat: "Section « Participation des personnels de la recherche à la création d’entreprises »."
+  - geste: lire
+    titre: "Vérifier la version applicable"
+    cible: "VERSION EN VIGUEUR DEPUIS LE 27 DÉCEMBRE 2020"
+    saisie: null
+    resultat: "Le texte exact, avec la loi qui l’a modifié en dernier."
+cas_usage:
+  - "Lire les règles du chercheur qui crée sa start-up"
+  - "Retrouver un décret au Journal officiel"
+  - "Vérifier la version en vigueur d’un article"
+forces:
+  - "Source officielle, gratuite, sans compte"
+  - "Versions datées de chaque article"
+  - "Abonnement gratuit au sommaire du Journal officiel"
+limites:
+  - "Langage juridique, sans explication"
+  - "Plusieurs codes ont un article L531-1 : vérifier le code"
+chiffres: []
+liens:
+  - reseau-curie
+  - clinicaltrials-gov
+  - ansm
+organisation: null
+logo: null
+sources:
+  - url: "https://www.legifrance.gouv.fr/"
+    document: null
+    titre: "Légifrance — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://www.legifrance.gouv.fr/search?typeRecherche=date&fonds=CODE&searchField=ALL&query=L.+531-1+code+de+la+recherche&searchProximity=&searchType=ALL&typePagination=DEFAUT&pageSize=25&page=1&init=true"
+    document: null
+    titre: "Légifrance — résultats « L. 531-1 code de la recherche », filtre Codes"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

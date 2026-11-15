@@ -1,0 +1,101 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: fondation-arc-programmes-labellises
+nom: Programmes labellisés Fondation ARC
+nom_complet: Programmes labellisés Fondation ARC (PGA)
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: Tout laboratoire de recherche publique ; sélection en deux étapes (dossier d'intention puis dossier complet).
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel ; pour l'édition 2026, dossiers d'intention clos le 8 décembre 2025 et sélection finale mi-mai 2026.
+delai_decision:
+  mois: 5
+  libelle: 'Édition 2026 : dossiers d''intention clos le 8 décembre 2025, sélection finale mi-mai 2026.'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+  consulte_le: '2026-10-22'
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+  document: null
+  titre: Programmes labellisés 2026 (PGA) — Fondation ARC
+  consulte_le: '2026-11-12'
+- url: https://www.fondation-arc.org/appels-a-projets/
+  document: null
+  titre: Appels à projets — Fondation ARC
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+resume: De 50 000 à 150 000 € par an pendant 3 ans pour des programmes d'envergure en cancérologie.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-10-24'
+  precision: jour
+  libelle: 'Édition 2026 : dossiers d''intention'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+- type: cloture
+  date: '2025-12-08'
+  precision: jour
+  libelle: 'Édition 2026 : dossiers d''intention (15 h)'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+- type: resultats
+  date: '2026-02-15'
+  precision: jour
+  libelle: 'Édition 2026 : notification de la présélection'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+- type: cloture
+  date: '2026-03-09'
+  precision: jour
+  libelle: 'Édition 2026 : dossiers complets (15 h)'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+- type: resultats
+  date: '2026-05-01'
+  precision: mois
+  libelle: 'Édition 2026 : sélection finale mi-mai'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+depenses:
+- fonctionnement
+- equipement
+- mobilite
+conditions:
+- Laboratoire de recherche publique
+- 'Projets sur les signatures en immunothérapie : passer par l''appel SIGN''IT'
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Dossier d'intention
+    delai: null
+  - etape: preselection
+    libelle: Présélection sur dossier d'intention
+    delai: null
+  - etape: dossier
+    libelle: Dossier complet (projets présélectionnés)
+    delai: null
+  - etape: resultats
+    libelle: Sélection finale
+    delai: null
+  audition: null
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
+  consulte_le: '2026-10-22'

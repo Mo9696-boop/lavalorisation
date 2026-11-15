@@ -1,0 +1,72 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-sud
+nom: "SATT Sud-Est"
+nom_complet: "SATT PACA CORSE"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "539768085"
+siret: "53976808500059"
+date_creation: "2012-01-23"
+remplace_par: null
+region: "Provence-Alpes-Côte d’Azur / Corse"
+departement: "13"
+adresse: "31 chemin Joseph Aiguier, 13009 Marseille, France"
+ville:
+  - "Marseille"
+  - "Sophia Antipolis"
+site_web: "https://www.sattse.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/539768085"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Région Sud"
+  - "Corse"
+mission: "Protège les inventions des universités et organismes de recherche de Provence-Alpes-Côte d’Azur et Corse, finance preuves de concept et maturation, puis les cède par licence ou via des start-up."
+ecosysteme: "Actionnaires : Aix-Marseille Université, Université Côte d’Azur, Université de Toulon, Avignon Université, Université de Corse, École Centrale Marseille, CNRS, Inserm et Bpifrance ; l’AP-HM et le CHU de Nice sont partenaires fondateurs non actionnaires. Siège à Marseille, antenne à Sophia Antipolis."
+voies_valorisation:
+  - "Propriété intellectuelle"
+  - "Preuve de concept"
+  - "Maturation"
+  - "Transfert industriel"
+  - "Licences"
+  - "Accompagnement de start-up"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://www.sattse.com/qui-sommes-nous/"
+    titre: "Découvrir la SATT Sud-Est"
+    consulte_le: 2026-10-03
+  - url: "https://www.sattse.com/contact/"
+    titre: "Contact — SATT Sud-Est (Marseille et Sophia Antipolis)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/539768085"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SATT PACA CORSE"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Dénomination au registre : SATT PACA CORSE ; nom d’usage : SATT Sud-Est. Siège au 31 chemin Joseph Aiguier, à Marseille, depuis le 8 octobre 2024 (registre SIRENE)."
+note_publique: "Dénomination au registre : SATT PACA CORSE ; nom d’usage : SATT Sud-Est. Siège au 31 chemin Joseph Aiguier, à Marseille, depuis le 8 octobre 2024."

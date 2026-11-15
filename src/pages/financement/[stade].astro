@@ -1,0 +1,2251 @@
+---
+/**
+ * La page d'un stade de financement — /financement/<stade>.
+ *
+ * Le propriétaire veut « peu de texte, des représentations » : la page se lit
+ * en figures, de haut en bas.
+ *
+ *   En-tête      le stade, sa place sur l'échelle, une ligne, la règle TRL :
+ *                neuf niveaux aux intitulés officiels (src/data/trl.yaml), la
+ *                plage du stade (lecture éditoriale, src/data/stades/<cle>.yaml)
+ *   En chiffres  3 à 5 nombres sourcés (src/data/stades/<cle>.yaml)
+ *   Qui finance  une pastille par famille de financeurs (nombre de
+ *                dispositifs, dont ouverts aujourd'hui), comptée depuis
+ *                src/data/dispositifs ; chaque pastille filtre la liste (les
+ *                cases ont été retirées le 2026-10-15)
+ *   Dispositifs  la grille de boutons, filtrable (amélioration progressive)
+ *   Attention    3 à 5 cartes courtes, chacune avec sa source
+ *   Passage      ce qu'on a en sortant, et le stade suivant
+ *   Plus loin    liens utiles et sources, repliés
+ *
+ * Financement seulement : aucune liste de structures de l'écosystème ici.
+ * Les exemples d'un financeur mènent à leur fiche (dispositif ou
+ * organisation) ; un nom sans fiche reste du texte.
+ *
+ * Le texte vient de src/data/stades (contenu sourcé) ; la prose MDX de
+ * src/content/pages/financement/<cle>.mdx, si le propriétaire en écrit une,
+ * s'affiche sous la grille.
+ */
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FilAriane from '../../components/FilAriane.astro';
+import MiniEchelle from '../../components/MiniEchelle.astro';
+import TuileDispositif from '../../components/TuileDispositif.astro';
+import Icone from '../../components/Icone.astro';
+import RaccourciTheses from '../../components/RaccourciTheses.astro';
+import { echelleTrl, textePlage, verifierPlagesStades } from '../../lib/trl';
+import { STADES } from '../../content.config';
+import { NOMS_STADES, type CleStade } from '../../lib/stades';
+import { compacter, etatDe } from '../../lib/echeances';
+import {
+  BENEFICIAIRES,
+  CATEGORIES,
+  NIVEAUX,
+  comptesParFamille,
+  differenceVariante,
+  dispositifsDuStade,
+  familleDe,
+  fourchette,
+  formatNombre,
+  nomDispositif,
+  partsChiffre,
+  rubriquesDe,
+  tousLesDispositifs,
+  VARIANTES,
+  urlDispositif,
+  urlStade,
+} from '../../lib/financement';
+
+export async function getStaticPaths() {
+  return STADES.map((cle) => ({ params: { stade: cle }, props: { cle } }));
+}
+
+const { cle } = Astro.props as { cle: CleStade };
+const n = STADES.indexOf(cle) + 1;
+const nom = NOMS_STADES[cle];
+const deux = (x: number) => String(x).padStart(2, '0');
+
+const entree = await getEntry('stades', cle);
+if (!entree) throw new Error(`Contenu de stade manquant : src/data/stades/${cle}.yaml`);
+const c = entree.data;
+
+const page = await getEntry('pages', `financement/${cle}`);
+const titrePage = page?.data.titre ?? `Financer : ${nom}`;
+const description = page?.data.description ?? c.accroche;
+const Prose =
+  page && page.body && page.body.trim().length > 0 ? (await render(page)).Content : null;
+
+/* ---------- Les dispositifs du stade ---------- */
+const liste = await dispositifsDuStade(cle);
+/* Ouvert aujourd'hui : même règle que les pages Thèses et Trouver (lib/echeances.ts, etatDe). */
+const estOuvert = (d: (typeof liste)[number]) => etatDe(d, new Date()).etat === 'ouvert';
+const actifs = liste.filter(estOuvert).length;
+
+/* ---------- La liste : rubriques, variantes, ouverts d'abord ----------
+ * Les rubriques (Thèses, Projets, Postdoc, Entreprises, Prix ; ou, aux
+ * stades où presque tout va aux entreprises, la nature de l'aide) sont un
+ * rangement du site, déduit de chaque fiche (lib/financement.ts).
+ * Les variantes presque identiques d'un même produit se rangent sous une
+ * ligne dépliable. « Ouverts maintenant » (ouvert aujourd'hui, et rien
+ * d'autre — 2026-10-15) est la vue par défaut ; elle se recalcule dans le navigateur à la date du jour. */
+type Entree =
+  | { genre: 'seul'; d: (typeof liste)[number] }
+  | { genre: 'variantes'; cle: string; nom: string; prefixe: string; liste: (typeof liste)[number][] };
+const entreesDe = (l: typeof liste): Entree[] => {
+  const sortie: Entree[] = [];
+  for (const d of l) {
+    const v = VARIANTES.find((x) => x.test(d));
+    const freres = v ? l.filter(v.test) : [];
+    if (!v || freres.length < 2) {
+      sortie.push({ genre: 'seul', d });
+      continue;
+    }
+    if (sortie.some((e) => e.genre === 'variantes' && e.cle === v.cle)) continue;
+    sortie.push({ genre: 'variantes', cle: v.cle, nom: v.nom, prefixe: v.prefixe, liste: freres });
+  }
+  return sortie;
+};
+const rubriques = rubriquesDe(liste, cle === 'recherche').map((r) => ({ ...r, entrees: entreesDe(r.liste) }));
+const fourchetteDe = (l: typeof liste) => {
+  const mins = l.map((d) => d.montant_min).filter((v): v is number => v !== null);
+  const maxs = l.map((d) => d.montant_max).filter((v): v is number => v !== null);
+  return fourchette(mins.length === l.length ? Math.min(...mins) : null, maxs.length ? Math.max(...maxs) : null);
+};
+/* Pour le navigateur : le statut et les dates de chaque fiche. */
+const etatsJson = JSON.stringify(Object.fromEntries(liste.map((d) => [d.id, [d.statut, d.echeances.map(compacter), d.calendrier.type === 'vagues' ? 1 : 0]])));
+
+/* Échelle commune des barres de montant : de la décade sous le plus petit
+   montant publié à celle au-dessus du plus grand. */
+const montants = liste.flatMap((d) => [d.montant_min, d.montant_max]).filter((v): v is number => v !== null && v > 0);
+const echelle: [number, number] = montants.length
+  ? [
+      Math.pow(10, Math.floor(Math.log10(Math.min(...montants)))),
+      Math.pow(10, Math.ceil(Math.log10(Math.max(...montants)) + 1e-9)),
+    ]
+  : [1e3, 1e8];
+if (echelle[1] / echelle[0] < 100) echelle[1] = echelle[0] * 100;
+const decades: number[] = [];
+for (let v = echelle[0]; v <= echelle[1]; v *= 10) decades.push(v);
+const nomDecade = (v: number) =>
+  v >= 1e9 ? `${v / 1e9} Md€` : v >= 1e6 ? `${v / 1e6} M€` : v >= 1e3 ? `${v / 1e3} k€` : `${v} €`;
+
+/* ---------- Qui finance : une pastille par famille ---------- */
+const familles = comptesParFamille(liste).map((f) => ({
+  ...f,
+  ouverts: liste.filter((d) => familleDe(d) === f.cle && estOuvert(d)).length,
+}));
+
+/* Les exemples des acteurs : un lien vers la fiche du dispositif ou de
+   l'organisation ; un nom sans fiche reste du texte. */
+const tousDispositifs = new Map((await tousLesDispositifs()).map((d) => [d.id, d]));
+const organisations = new Map((await getCollection('organisations')).map((o) => [o.data.id, o.data]));
+/* Un exemple écrit en toutes lettres (« Région Grand Est ») mène à sa fiche
+   si une organisation porte exactement ce nom. */
+const parNom = new Map([...organisations.values()].map((o) => [o.nom ?? o.nom_complet ?? o.id, o]));
+const slugRe = /^[a-z0-9]+(-[a-z0-9]+)+$/;
+const acteurs = c.acteurs.map((a) => ({
+  ...a,
+  exemples: a.exemples
+    .map((e) => {
+      const d = tousDispositifs.get(e);
+      if (d) return { nom: nomDispositif(d), href: urlDispositif(d.id) };
+      const o = organisations.get(e);
+      if (o) return { nom: o.nom ?? o.nom_complet ?? e, href: `/organisation/${o.id}` };
+      if (slugRe.test(e)) return null; // identifiant sans fiche : on ne l'invente pas
+      const n = parNom.get(e);
+      return { nom: e, href: n ? `/organisation/${n.id}` : null };
+    })
+    .filter((x): x is { nom: string; href: string | null } => x !== null)
+    .slice(0, 3),
+}));
+
+/* ---------- Filtres : seulement les valeurs présentes ---------- */
+const present = <T extends string>(valeurs: T[]) => [...new Set(valeurs)];
+const optCat = present(liste.map((d) => d.categorie)).map((v) => ({ v, nom: CATEGORIES[v].nom }));
+const optNiv = (['regional', 'national', 'europeen'] as const)
+  .filter((v) => liste.some((d) => d.niveau === v))
+  .map((v) => ({ v, nom: NIVEAUX[v] }));
+const optBen = (Object.keys(BENEFICIAIRES) as (keyof typeof BENEFICIAIRES)[])
+  .filter((v) => liste.some((d) => d.beneficiaires.includes(v)))
+  .map((v) => ({ v, nom: BENEFICIAIRES[v].nom }));
+const optReg = present(liste.map((d) => d.region).filter((r): r is string => !!r)).sort((a, b) =>
+  a.localeCompare(b, 'fr'),
+);
+
+/* ---------- Chiffres clés ---------- */
+const hote = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const chiffres = c.chiffres_cles.slice(0, 5).map((k) => {
+  const p = partsChiffre(k.valeur, k.unite);
+  return { ...k, ...p, affiche: formatNombre(p.nombre, p.decimales) };
+});
+
+/* ---------- TRL : intitulés officiels, plage éditoriale ---------- */
+await verifierPlagesStades();
+const echelleT = await echelleTrl();
+const trl = c.trl;
+const dansTrl = (k: number) => k >= trl.de && k <= trl.a;
+/* La légende cite la Commission (définitions) et le ministère (traduction). */
+const srcCE = echelleT.sources.find((x) => x.url?.includes('ec.europa.eu/info'))?.url ?? null;
+const srcFr = echelleT.sources.find((x) => x.url?.includes('horizon-europe.gouv.fr') && !x.url.includes('archive'))?.url ?? null;
+
+/* ---------- Voisins ---------- */
+const suivant = n < STADES.length ? { cle: STADES[n], n: n + 1, nom: NOMS_STADES[STADES[n]] } : null;
+const teinte = `--stade: var(--stade-${n}); --stade-sur: var(--stade-${n}-sur); --stade-texte: var(--stade-${n}-texte)`;
+---
+
+<Base titre={titrePage} description={description}>
+  <article class="page-stade" style={teinte} data-pagefind-body>
+    <header class="tete bandeau">
+      <div class="enveloppe">
+        <FilAriane
+          crans={[
+            { href: '/financement', label: 'Financement' },
+            { href: '/financement/par-stade', label: 'Par stade de maturité' },
+          ]}
+          courant={nom}
+        />
+
+        <div class="tete__grille">
+          <div class="tete__gauche">
+            <p class="tete__rang">Stade {deux(n)} sur {deux(STADES.length)}</p>
+            <h1 class="tete__titre">
+              <span class="tete__texte" style={`view-transition-name: vt-${cle}`}>{nom}</span>
+              <span class="tete__souligne" aria-hidden="true" style={`view-transition-name: vt-${cle}-trait`}></span>
+            </h1>
+            <p class="tete__accroche">{c.accroche}</p>
+            <MiniEchelle courant={cle} />
+          </div>
+
+          <div class="tete__droite">
+            <p class="tete__compte">
+              <b>{liste.length}</b>
+              <span>
+                dispositifs<br />
+                <small data-ouverts-tete>{actifs === 0 ? 'aucun ouvert' : `dont ${actifs} ouvert${actifs > 1 ? 's' : ''}`}</small>
+              </span>
+            </p>
+          </div>
+
+          <figure class="trl" data-fig aria-labelledby="trl-titre">
+            <p class="trl__tete" id="trl-titre">
+              <span class="trl__plage">Ce stade : {textePlage(trl)}</span>
+              <span class="trl__indicatif">Repère indicatif</span>
+            </p>
+            <p class="trl__pourquoi">{trl.pourquoi}</p>
+            <div class="trl__regle">
+              <span
+                class="trl__bande"
+                aria-hidden="true"
+                data-a="croit"
+                data-reduit="fixe"
+                data-t="200"
+                style={`--de: ${trl.de - 1}; --n: ${trl.a - trl.de + 1}`}
+              />
+              <ol class="trl__crans">
+                {echelleT.niveaux.map((v) => (
+                  <li class:list={['trl__cran', dansTrl(v.niveau) && 'est-dedans']}>
+                    <span class="trl__num">
+                      <span class="trl__sigle">TRL</span> {v.niveau}
+                    </span>
+                    <span class="trl__titre">{v.titre}</span>
+                    {dansTrl(v.niveau) && <span class="sr-only">(plage de ce stade)</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            {/* Téléphone : la plage du stade d'abord, les neuf niveaux sur demande. */}
+            <button type="button" class="tel-bascule trl__tout" aria-expanded="false" data-trl-tout>
+              <span>Voir les 9 niveaux</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <figcaption class="legende">
+              Définitions des 9 niveaux : Commission européenne{srcCE && (<> (<a href={srcCE} rel="noopener">Horizon Europe</a>)</>)},
+              traduction du ministère{srcFr && (<> (<a href={srcFr} rel="noopener">{hote(srcFr)}</a>)</>)}. Placement
+              des stades : lecture de LaValorisation ; les projets réels se chevauchent.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="enveloppe corps">
+      {/* La thèse se finance ici : le raccourci vers /financement/theses. */}
+      {
+        cle === 'recherche' && (
+          <div class="bloc raccourci-theses">
+            <RaccourciTheses />
+          </div>
+        )
+      }
+
+      {/* ---------------- En chiffres ---------------- */}
+      {
+        chiffres.length > 0 && (
+          <section class="bloc" aria-labelledby="t-chiffres" id="chiffres">
+            <h2 class="titre-bloc" id="t-chiffres">En chiffres</h2>
+            <ul class="chiffres">
+              {chiffres.map((k) => (
+                <li class="chiffre">
+                  <p class="chiffre__valeur">
+                    <span data-compte={k.nombre} data-decimales={k.decimales}>{k.affiche}</span>
+                    {k.suffixe && <span class="chiffre__unite">{k.suffixe}</span>}
+                  </p>
+                  <p class="chiffre__libelle">{k.libelle}</p>
+                  <p class="chiffre__source">
+                    {k.annee && <span>{k.annee} · </span>}
+                    <a href={k.source} rel="noopener">{hote(k.source)}</a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {/* ---------------- Qui finance ---------------- */}
+      {
+        familles.length > 0 && (
+          <section class="bloc" aria-labelledby="t-qui" id="qui-finance">
+            <h2 class="titre-bloc" id="t-qui">Qui finance</h2>
+            <div class="qui">
+              <div class="cases">
+                <ul class="cases__rangees">
+                  {familles.map((f) => (
+                    <li>
+                      <button
+                        type="button"
+                        class="cases__rangee"
+                        data-famille={f.cle}
+                        aria-pressed="false"
+                        aria-label={`${f.nom} : ${f.compte} dispositif${f.compte > 1 ? 's' : ''}, ${f.ouverts === 0 ? 'aucun ouvert' : `dont ${f.ouverts} ouvert${f.ouverts > 1 ? 's' : ''}`} aujourd’hui. Filtrer la liste.`}
+                      >
+                        <span class="cases__nom">{f.nom}</span>
+                        <span class="cases__n">{f.compte}</span>
+                        <span class="cases__ouverts" data-ouverts-famille hidden={f.ouverts === 0}>{f.ouverts === 0 ? 'aucun ouvert' : `dont ${f.ouverts} ouvert${f.ouverts > 1 ? 's' : ''}`}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p class="legende">Un clic sur une famille filtre la liste des dispositifs, plus bas.</p>
+              </div>
+
+              {acteurs.length > 0 && (
+                <div class="tel-volet">
+                <button type="button" class="tel-bascule" aria-expanded="false" aria-controls="v-roles" data-tel-bascule>
+                  <span>Le rôle de chaque financeur</span>
+                  <span class="tel-bascule__n">{acteurs.length}</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                <div class="depli tel-depli" id="v-roles">
+                <div class="depli__corps">
+                <ul class="roles">
+                  {acteurs.map((a) => (
+                    <li class="role">
+                      <p class="role__famille">{a.famille}</p>
+                      <p class="role__texte">{a.role}</p>
+                      {a.exemples.length > 0 && (
+                        <p class="role__exemples">
+                          {a.exemples.map((e) =>
+                            e.href ? (
+                              <a href={e.href}>{e.nom}</a>
+                            ) : (
+                              <span>{e.nom}</span>
+                            ),
+                          )}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                </div>
+                </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )
+      }
+
+      {/* ---------------- Les dispositifs ---------------- */}
+      <section class="bloc" aria-labelledby="t-dispositifs" id="dispositifs">
+        <script is:inline type="application/json" data-etats set:html={etatsJson} />
+        <div class="dispo__tete">
+          <h2 class="titre-bloc" id="t-dispositifs">Les dispositifs</h2>
+          <p class="dispo__compte" aria-live="polite">
+            <b data-resultat>{liste.length}</b>
+            <span data-resultat-mot>{liste.length > 1 ? 'dispositifs' : 'dispositif'}</span>
+            <span class="dispo__sur" data-resultat-sur hidden>sur {liste.length}</span>
+          </p>
+        </div>
+
+        {/* La vue : ouverts maintenant (par défaut), ou tout. Sans script, tout est là. */}
+        <div class="vue" data-vue>
+          <div class="vue__choix" role="group" aria-label="Quels dispositifs afficher">
+            <button type="button" class="vue__bouton" data-vue-bouton="ouverts" aria-pressed="true">
+              Ouverts maintenant <span class="vue__n" data-vue-n="ouverts">{actifs}</span>
+            </button>
+            <button type="button" class="vue__bouton" data-vue-bouton="tout" aria-pressed="false">
+              Tout afficher <span class="vue__n" data-vue-n="tout">{liste.length}</span>
+            </button>
+          </div>
+          <p class="vue__note">
+            Ouverts aujourd’hui. « Tout afficher » ajoute ceux qui vont ouvrir et ceux qui sont clos.
+          </p>
+        </div>
+
+        <div class="filtres" data-filtres>
+          <button type="button" class="filtres__bascule" aria-expanded="false" aria-controls="filtres-corps" data-filtres-bascule>
+            <span>Affiner la liste</span>
+            <span class="filtres__actifs" data-filtres-actifs hidden></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="filtres__corps" id="filtres-corps" data-filtres-corps hidden>
+            {
+              [
+                { g: 'cat', titre: 'Type', options: optCat },
+                { g: 'niv', titre: 'Niveau', options: optNiv },
+                { g: 'ben', titre: 'Pour', options: optBen },
+              ]
+                .filter((x) => x.options.length > 1)
+                .map((x) => (
+                  <fieldset class="filtres__groupe">
+                    <legend>{x.titre}</legend>
+                    <div class="filtres__puces">
+                      {x.options.map((o) => (
+                        <button type="button" class="filtre" data-groupe={x.g} data-valeur={o.v} aria-pressed="false">
+                          {o.nom}
+                          <span class="filtre__n" data-n />
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                ))
+            }
+            {
+              optReg.length > 0 && (
+                <label class="filtres__region">
+                  <span>Région</span>
+                  <select class="saisie" data-region>
+                    <option value="">Toutes</option>
+                    {optReg.map((r) => (
+                      <option value={r}>{r}</option>
+                    ))}
+                  </select>
+                </label>
+              )
+            }
+          </div>
+          <div class="filtres__ligne">
+            <button type="button" class="filtres__famille" data-famille-active hidden>
+              <span data-famille-nom />
+              <span aria-hidden="true">×</span>
+            </button>
+            <button type="button" class="bouton bouton--discret filtres__raz" data-raz hidden>
+              Retirer les filtres
+            </button>
+          </div>
+        </div>
+
+        {/* Une seule légende pour toute la liste : l'axe des montants et la bande des stades. */}
+        <div class="legendes-liste" aria-hidden="true">
+          <p class="echelle-montants">
+            <span class="echelle-montants__titre">Montant maximal</span>
+            <span class="echelle-montants__axe">
+              {decades.map((v, i) => (
+                <span style={`left:${(i / (decades.length - 1)) * 100}%`}>{nomDecade(v)}</span>
+              ))}
+            </span>
+          </p>
+          <p class="legende-stades">
+            <span class="legende-stades__bande">
+              {STADES.map((_, k) => (
+                <i style={`--c: var(--stade-${k + 1}); --c-sur: var(--stade-${k + 1}-sur)`}>{k + 1}</i>
+              ))}
+            </span>
+            <span>
+              Les six carrés en bas de chaque carte : les stades que couvre le dispositif, de 1 (recherche amont) à 6
+              (industrialisation).
+            </span>
+          </p>
+        </div>
+
+        {
+          rubriques.map((r) => (
+            <section class="rubrique" data-rubrique aria-labelledby={`r-${r.cle}`}>
+              <h3 class="rubrique__titre" id={`r-${r.cle}`}>
+                {r.nom} <span class="rubrique__n" data-rubrique-n>{r.liste.length}</span>
+              </h3>
+              <ul class="grille-dispo" data-grille>
+                {r.entrees.map((e) =>
+                  e.genre === 'seul' ? (
+                    <li data-item>
+                      <TuileDispositif d={e.d} echelle={echelle} axes />
+                    </li>
+                  ) : (
+                    <li data-item class="variantes-item">
+                      <details class="variantes">
+                        <summary class="variantes__tete">
+                          <span class="variantes__nom">{e.nom}</span>
+                          <span class="variantes__n">
+                            <span data-variantes-n>{e.liste.length}</span> variantes
+                          </span>
+                          {fourchetteDe(e.liste) && <span class="variantes__montant">{fourchetteDe(e.liste)}</span>}
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+                        </summary>
+                        <ul class="variantes__liste">
+                          {e.liste.map((d) => {
+                            const v = differenceVariante(d, e.prefixe);
+                            return (
+                              <li>
+                                <a
+                                  class="variante"
+                                  href={urlDispositif(d.id)}
+                                  data-id={d.id}
+                                  data-cat={d.categorie}
+                                  data-niv={d.niveau}
+                                  data-ben={d.beneficiaires.join(' ')}
+                                  data-reg={d.region ?? ''}
+                                  data-fam={familleDe(d)}
+                                >
+                                  <span class="variante__nom">{v.nom}</span>
+                                  {v.ligne && <span class="variante__ligne">{v.ligne}</span>}
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </details>
+                    </li>
+                  ),
+                )}
+              </ul>
+              {/* Téléphone : les premières lignes, le reste sur demande (posé par le script). */}
+              <button type="button" class="tel-bascule rubrique__plus" data-rubrique-plus hidden>
+                <span data-rubrique-plus-texte>Voir plus</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+            </section>
+          ))
+        }
+        <p class="grille-vide" data-vide hidden>
+          <span data-vide-texte>Aucun dispositif ne correspond à ces filtres.</span>
+          <button type="button" class="bouton bouton--secondaire" data-tout-voir hidden>Afficher aussi les appels clos</button>
+          <button type="button" class="bouton bouton--secondaire" data-raz>Retirer les filtres</button>
+        </p>
+      </section>
+
+      {/* ---------------- Points d'attention ---------------- */}
+      {
+        c.points_attention.length > 0 && (
+          <section class="bloc" aria-labelledby="t-attention" id="attention">
+            <h2 class="titre-bloc" id="t-attention">Points d'attention</h2>
+            <div class="tel-volet">
+            <button type="button" class="tel-bascule" aria-expanded="false" aria-controls="v-attention" data-tel-bascule>
+              <span>Voir les {Math.min(c.points_attention.length, 5)} points</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="depli tel-depli" id="v-attention">
+            <div class="depli__corps">
+            <ul class="attention">
+              {c.points_attention.slice(0, 5).map((p) => (
+                <li class="attention__carte">
+                  <span class="attention__icone">
+                    <Icone nom="attention" taille={22} />
+                  </span>
+                  <p class="attention__texte">{p.texte}</p>
+                  <a class="attention__source" href={p.source} rel="noopener">
+                    {hote(p.source)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            </div>
+            </div>
+            </div>
+          </section>
+        )
+      }
+
+      {/* ---------------- Le passage : sortie → stade suivant ---------------- */}
+      {
+        (c.sortie || c.suite) && (
+          <section class="bloc passage" aria-labelledby="t-passage">
+            <h2 class="sr-only" id="t-passage">Et ensuite</h2>
+            <div class="passage__ligne">
+              {c.sortie && (
+                <p class="passage__sortie">
+                  <span class="passage__etiquette">En sortie</span>
+                  {c.sortie}
+                </p>
+              )}
+              {suivant ? (
+                <a class="presse passage__suivant" href={urlStade(suivant.cle)} style={`--s: var(--stade-${suivant.n}); --s-sur: var(--stade-${suivant.n}-sur)`}>
+                  <span class="passage__etiquette">Stade suivant</span>
+                  <span class="passage__stade">
+                    <span class="passage__num">{deux(suivant.n)}</span>
+                    {suivant.nom}
+                  </span>
+                  {c.suite && <span class="passage__suite">{c.suite}</span>}
+                  <Icone nom="fleche" taille={26} />
+                </a>
+              ) : (
+                c.suite && <p class="passage__sortie">{c.suite}</p>
+              )}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        Prose && (
+          <section class="bloc prose">
+            <Prose />
+          </section>
+        )
+      }
+
+      {/* ---------------- Liens utiles et sources, repliés ---------------- */}
+      <section class="bloc plus-loin" aria-label="Pour aller plus loin">
+        {
+          c.liens_utiles.length > 0 && (
+            <div class="volet">
+              <button type="button" class="volet__bascule" aria-expanded="false" aria-controls="v-liens">
+                <span>Liens utiles</span>
+                <span class="volet__n">{c.liens_utiles.length}</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div class="depli" id="v-liens">
+                <div class="depli__corps">
+                  <ul class="volet__liste">
+                    {c.liens_utiles.map((l) => (
+                      <li>
+                        <a href={l.url} rel="noopener">{l.titre}</a>
+                        <span class="donnee">{hote(l.url)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )
+        }
+        <div class="volet">
+          <button type="button" class="volet__bascule" aria-expanded="false" aria-controls="v-sources">
+            <span>Sources</span>
+            <span class="volet__n">{c.sources.length}</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="depli" id="v-sources">
+            <div class="depli__corps">
+              <ul class="volet__liste">
+                {c.sources.map((s) => (
+                  <li>
+                    {s.url ? <a href={s.url} rel="noopener">{s.titre}</a> : <span>{s.titre}</span>}
+                    <span class="donnee">consulté le {s.consulte_le}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { animerFiguresFinancement } from '../../scripts/figures-financement';
+  import { decompacter, etatDe, type EcheanceCompacte } from '../../lib/echeances';
+  animerFiguresFinancement();
+
+  /* ---------------- Volets repliés (primitive .depli) ---------------- */
+  document.querySelectorAll<HTMLButtonElement>('.volet__bascule').forEach((b) =>
+    b.addEventListener('click', () =>
+      b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')),
+    ),
+  );
+
+  /* ---------------- Téléphone : blocs secondaires repliés ----------------
+   * Les boutons .tel-bascule ne s'affichent que sur téléphone (CSS) ; sur
+   * ordinateur, tout est ouvert. Sans script, tout est ouvert aussi. */
+  document.querySelectorAll<HTMLButtonElement>('[data-tel-bascule]').forEach((b) =>
+    b.addEventListener('click', () =>
+      b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')),
+    ),
+  );
+  /* L'échelle TRL : la plage du stade, puis les neuf niveaux sur demande. */
+  document.querySelectorAll<HTMLButtonElement>('[data-trl-tout]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const ouvre = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(ouvre));
+      b.closest('.trl')?.classList.toggle('est-complet', ouvre);
+      const t = b.querySelector('span');
+      if (t) t.textContent = ouvre ? 'Voir moins' : 'Voir les 9 niveaux';
+    }),
+  );
+
+  /* ---------------- Vue et filtres ----------------
+   * Sans script, toute la liste est là (toutes les rubriques, tous les
+   * appels) et la barre de filtres est masquée (CSS).
+   * Avec script, la vue par défaut est « Ouverts maintenant » : ouverts
+   * aujourd'hui seulement (une ouverture annoncée n'y entre pas), calculé à la date du visiteur (lib/echeances.ts,
+   * etatDe) — une page construite il y a trois semaines reste juste.
+   * Chaque puce affiche le nombre de dispositifs qu'elle donnerait, compte
+   * tenu des autres filtres. L'état vit dans l'adresse (?cat=…&tout=1).
+   */
+
+  type Groupe = 'cat' | 'niv' | 'ben' | 'fam';
+  const section = document.getElementById('dispositifs');
+  const liens = Array.from(section?.querySelectorAll<HTMLAnchorElement>('[data-grille] a[data-id]') ?? []);
+  if (section && liens.length) {
+    let etats: Record<string, ['actif' | 'suspendu' | 'clos', EcheanceCompacte[], (0 | 1)?]> = {};
+    try {
+      etats = JSON.parse(section.querySelector('[data-etats]')?.textContent ?? '{}');
+    } catch {
+      /* Données illisibles : tout est considéré ouvert, rien n'est caché à tort. */
+    }
+    const auj = new Date();
+    const fiches = liens.map((a) => {
+      const brut = etats[a.dataset.id!];
+      const ouvert = brut ? etatDe({ statut: brut[0], echeances: brut[1].map(decompacter), vagues: brut[2] === 1 }, auj).etat === 'ouvert' : true;
+      return {
+        a,
+        item: a.closest<HTMLElement>('[data-item]')!,
+        id: a.dataset.id!,
+        cat: a.dataset.cat!,
+        niv: a.dataset.niv!,
+        ben: (a.dataset.ben ?? '').split(' ').filter(Boolean),
+        reg: a.dataset.reg ?? '',
+        fam: a.dataset.fam!,
+        ouvert,
+      };
+    });
+    /* Les compteurs « dont N ouverts », recalculés à la date du visiteur :
+       la page a pu être construite il y a des semaines. */
+    const ouvertsDe = (l: typeof fiches) => new Set(l.filter((f) => f.ouvert).map((f) => f.id)).size;
+    const dire = (n: number) => (n === 0 ? 'aucun ouvert' : `dont ${n} ouvert${n > 1 ? 's' : ''}`);
+    const tete = document.querySelector<HTMLElement>('[data-ouverts-tete]');
+    if (tete) tete.textContent = dire(ouvertsDe(fiches));
+    document.querySelectorAll<HTMLElement>('.cases__rangee[data-famille]').forEach((b) => {
+      const n = ouvertsDe(fiches.filter((f) => f.fam === b.dataset.famille));
+      const el = b.querySelector<HTMLElement>('[data-ouverts-famille]');
+      if (el) {
+        el.textContent = dire(n);
+        el.hidden = n === 0;
+      }
+      const nom = b.querySelector('.cases__nom')?.textContent ?? '';
+      const total = b.querySelector('.cases__n')?.textContent ?? '';
+      b.setAttribute('aria-label', `${nom} : ${total} dispositif${Number(total) > 1 ? 's' : ''}, ${dire(n)} aujourd’hui. Filtrer la liste.`);
+    });
+    const items = [...new Set(fiches.map((f) => f.item))];
+    const rubriques = Array.from(section.querySelectorAll<HTMLElement>('[data-rubrique]'));
+    const etat: Record<Groupe, Set<string>> = { cat: new Set(), niv: new Set(), ben: new Set(), fam: new Set() };
+    let region = '';
+    let tout = false;
+    /* Téléphone : lignes montrées d'abord dans chaque rubrique. */
+    const D_ABORD = 4;
+
+    const puces = Array.from(section.querySelectorAll<HTMLButtonElement>('.filtre[data-groupe]'));
+    const rangees = Array.from(document.querySelectorAll<HTMLButtonElement>('.cases__rangee'));
+    const selRegion = section.querySelector<HTMLSelectElement>('[data-region]');
+    const chipFamille = section.querySelector<HTMLButtonElement>('[data-famille-active]');
+    const nomFamille = section.querySelector<HTMLElement>('[data-famille-nom]');
+    const razs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-raz]'));
+    const resultat = section.querySelector<HTMLElement>('[data-resultat]');
+    const resultatMot = section.querySelector<HTMLElement>('[data-resultat-mot]');
+    const resultatSur = section.querySelector<HTMLElement>('[data-resultat-sur]');
+    const vide = section.querySelector<HTMLElement>('[data-vide]');
+    const videTexte = section.querySelector<HTMLElement>('[data-vide-texte]');
+    const toutVoir = section.querySelector<HTMLButtonElement>('[data-tout-voir]');
+    const boutonsVue = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-vue-bouton]'));
+    const nVue = (k: string) => section.querySelector<HTMLElement>(`[data-vue-n="${k}"]`);
+    const bascule = section.querySelector<HTMLButtonElement>('[data-filtres-bascule]');
+    const corps = section.querySelector<HTMLElement>('[data-filtres-corps]');
+    const actifsFiltres = section.querySelector<HTMLElement>('[data-filtres-actifs]');
+    const nomsFamilles = new Map(
+      rangees.map((r) => [r.dataset.famille!, r.querySelector('.cases__nom')?.textContent ?? '']),
+    );
+
+    type Fiche = (typeof fiches)[number];
+    const valeursDe = (f: Fiche, g: Groupe) => (g === 'ben' ? f.ben : [f[g]]);
+    const passe = (f: Fiche, sauf: Groupe | null = null) => {
+      for (const g of Object.keys(etat) as Groupe[]) {
+        if (g === sauf || etat[g].size === 0) continue;
+        if (!valeursDe(f, g).some((v) => etat[g].has(v))) return false;
+      }
+      /* Une région choisie : ses dispositifs, plus les nationaux et européens. */
+      if (region && f.niv === 'regional' && f.reg !== region) return false;
+      return true;
+    };
+    const dansLaVue = (f: Fiche) => tout || f.ouvert;
+
+    const ecrireAdresse = () => {
+      const p = new URLSearchParams(location.search);
+      (Object.keys(etat) as Groupe[]).forEach((g) => {
+        const champ = g === 'fam' ? 'famille' : g;
+        if (etat[g].size) p.set(champ, [...etat[g]].join(','));
+        else p.delete(champ);
+      });
+      if (region) p.set('region', region);
+      else p.delete('region');
+      if (tout) p.set('tout', '1');
+      else p.delete('tout');
+      const q = p.toString();
+      history.replaceState(history.state, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+    };
+
+    const appliquer = (adresse = true) => {
+      let n = 0;
+      const visibles = new Set<string>();
+      for (const f of fiches) {
+        const ok = passe(f) && dansLaVue(f);
+        f.a.closest('li')!.hidden = f.a.classList.contains('variante') ? !ok : false;
+        if (ok) {
+          n++;
+          visibles.add(f.id);
+        }
+      }
+      for (const it of items) {
+        const siens = fiches.filter((f) => f.item === it && visibles.has(f.id));
+        it.hidden = siens.length === 0;
+        const k = it.querySelector<HTMLElement>('[data-variantes-n]');
+        if (k) k.textContent = String(siens.length);
+      }
+      for (const r of rubriques) {
+        const k = fiches.filter((f) => visibles.has(f.id) && r.contains(f.a)).length;
+        r.hidden = k === 0;
+        const span = r.querySelector<HTMLElement>('[data-rubrique-n]');
+        if (span) span.textContent = String(k);
+        /* Téléphone : au-delà des premières lignes, le reste sur demande
+           (la classe n'agit que sous 40rem, voir le CSS). */
+        const montres = Array.from(r.querySelectorAll<HTMLElement>(':scope > .grille-dispo > [data-item]')).filter(
+          (it) => !it.hidden,
+        );
+        const coupe = montres.length > D_ABORD + 1 ? D_ABORD : montres.length;
+        montres.forEach((it, i) => it.classList.toggle('est-au-dela', i >= coupe));
+        r.querySelectorAll<HTMLElement>('.grille-dispo > [data-item][hidden]').forEach((it) =>
+          it.classList.remove('est-au-dela'),
+        );
+        const reste = montres.length - coupe;
+        const plusR = r.querySelector<HTMLButtonElement>('[data-rubrique-plus]');
+        if (plusR) {
+          plusR.hidden = reste === 0 || r.classList.contains('est-deplie');
+          const t = plusR.querySelector<HTMLElement>('[data-rubrique-plus-texte]');
+          if (t) t.textContent = reste > 1 ? `Voir les ${reste} autres` : 'Voir le suivant';
+        }
+      }
+      for (const b of puces) {
+        const g = b.dataset.groupe as Groupe;
+        const v = b.dataset.valeur!;
+        const k = fiches.filter((f) => passe(f, g) && dansLaVue(f) && valeursDe(f, g).includes(v)).length;
+        const actif = etat[g].has(v);
+        b.setAttribute('aria-pressed', String(actif));
+        b.disabled = k === 0 && !actif;
+        const span = b.querySelector<HTMLElement>('[data-n]');
+        if (span) span.textContent = String(k);
+      }
+      const filtres = fiches.filter((f) => passe(f));
+      const nOuverts = filtres.filter((f) => f.ouvert).length;
+      const nO = nVue('ouverts');
+      const nT = nVue('tout');
+      if (nO) nO.textContent = String(nOuverts);
+      if (nT) nT.textContent = String(filtres.length);
+      boutonsVue.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.vueBouton === 'tout') === tout)));
+
+      rangees.forEach((r) => r.setAttribute('aria-pressed', String(etat.fam.has(r.dataset.famille!))));
+      const nbFiltres =
+        etat.cat.size + etat.niv.size + etat.ben.size + (region ? 1 : 0);
+      const filtre = nbFiltres + etat.fam.size > 0;
+      if (resultat) resultat.textContent = String(n);
+      if (resultatMot) resultatMot.textContent = n > 1 ? 'dispositifs' : 'dispositif';
+      if (resultatSur) resultatSur.hidden = n === fiches.length;
+      if (vide) vide.hidden = n > 0;
+      if (videTexte)
+        videTexte.textContent =
+          !tout && filtres.length > 0
+            ? 'Aucun appel ouvert aujourd’hui pour ce choix.'
+            : 'Aucun dispositif ne correspond à ces filtres.';
+      if (toutVoir) toutVoir.hidden = tout || filtres.length === 0;
+      razs.forEach((r) => (r.hidden = !filtre));
+      if (actifsFiltres) {
+        actifsFiltres.hidden = nbFiltres === 0;
+        actifsFiltres.textContent = `${nbFiltres} actif${nbFiltres > 1 ? 's' : ''}`;
+      }
+      if (chipFamille && nomFamille) {
+        const f = [...etat.fam][0];
+        chipFamille.hidden = !f;
+        if (f) {
+          nomFamille.textContent = `Financeur : ${nomsFamilles.get(f) ?? f}`;
+          chipFamille.setAttribute('aria-label', `Retirer le filtre ${nomsFamilles.get(f) ?? f}`);
+        }
+      }
+      if (adresse) ecrireAdresse();
+    };
+
+    section.querySelectorAll<HTMLButtonElement>('[data-rubrique-plus]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const r = b.closest<HTMLElement>('[data-rubrique]');
+        if (!r) return;
+        /* Le focus va à la première ligne révélée. */
+        const premiere = r.querySelector<HTMLElement>('.est-au-dela a, .est-au-dela summary');
+        r.classList.add('est-deplie');
+        b.hidden = true;
+        premiere?.focus();
+      }),
+    );
+    bascule?.addEventListener('click', () => {
+      const ouvre = bascule.getAttribute('aria-expanded') !== 'true';
+      bascule.setAttribute('aria-expanded', String(ouvre));
+      if (corps) corps.hidden = !ouvre;
+    });
+    boutonsVue.forEach((b) =>
+      b.addEventListener('click', () => {
+        tout = b.dataset.vueBouton === 'tout';
+        appliquer();
+      }),
+    );
+    toutVoir?.addEventListener('click', () => {
+      tout = true;
+      appliquer();
+    });
+    puces.forEach((b) =>
+      b.addEventListener('click', () => {
+        const s = etat[b.dataset.groupe as Groupe];
+        const v = b.dataset.valeur!;
+        if (s.has(v)) s.delete(v);
+        else s.add(v);
+        appliquer();
+      }),
+    );
+    rangees.forEach((r) =>
+      r.addEventListener('click', () => {
+        const v = r.dataset.famille!;
+        const deja = etat.fam.has(v);
+        etat.fam.clear();
+        if (!deja) etat.fam.add(v);
+        appliquer();
+        if (!deja) section.scrollIntoView({ block: 'start' });
+      }),
+    );
+    chipFamille?.addEventListener('click', () => {
+      etat.fam.clear();
+      appliquer();
+    });
+    selRegion?.addEventListener('change', () => {
+      region = selRegion.value;
+      appliquer();
+    });
+    razs.forEach((r) =>
+      r.addEventListener('click', () => {
+        (Object.keys(etat) as Groupe[]).forEach((g) => etat[g].clear());
+        region = '';
+        if (selRegion) selRegion.value = '';
+        appliquer();
+      }),
+    );
+
+    /* L'adresse d'arrivée (?famille=regions depuis l'accueil, ou un retour). */
+    const p = new URLSearchParams(location.search);
+    (Object.keys(etat) as Groupe[]).forEach((g) => {
+      const brut = p.get(g === 'fam' ? 'famille' : g);
+      brut?.split(',').filter(Boolean).forEach((v) => etat[g].add(v));
+    });
+    region = p.get('region') ?? '';
+    tout = p.get('tout') === '1';
+    if (selRegion) selRegion.value = region;
+    /* Des filtres arrivés par l'adresse : le panneau s'ouvre pour les montrer. */
+    if ((etat.cat.size || etat.niv.size || etat.ben.size || region) && bascule && corps) {
+      bascule.setAttribute('aria-expanded', 'true');
+      corps.hidden = false;
+    }
+    appliquer(false);
+  }
+</script>
+
+<style>
+  .page-stade {
+    --souligne: var(--stade);
+  }
+  /* « Stade 3 sur 6 » est déjà dit au-dessus du titre. */
+  .tete__gauche :global(.mini-echelle__ou) {
+    display: none;
+  }
+
+  /* ---------------- En-tête ---------------- */
+  .tete {
+    background: var(--n-50);
+    padding-block: var(--e-6) var(--e-10);
+    border-top: none;
+  }
+  .tete__grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-8);
+    margin-top: var(--e-6);
+  }
+  @media (min-width: 60rem) {
+    .tete__grille {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--e-12);
+      align-items: end;
+    }
+  }
+  .tete__rang {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stade-texte);
+  }
+  .tete__titre {
+    display: inline-block;
+    max-width: 100%;
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.25rem, 7vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    overflow-wrap: break-word;
+  }
+  .tete__texte {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .tete__souligne {
+    display: block;
+    height: 8px;
+    margin-top: var(--e-2);
+    background: var(--stade);
+  }
+  .tete__accroche {
+    margin: var(--e-5) 0 var(--e-6);
+    max-width: 52ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-interface);
+    color: var(--texte);
+  }
+
+  .tete__droite {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-6);
+    min-width: 0;
+  }
+  .tete__compte {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0;
+  }
+  .tete__compte b {
+    font-family: var(--f-titre);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .tete__compte span {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .tete__compte small {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--texte-2);
+  }
+
+  /* La règle TRL : neuf crans aux intitulés officiels, la bande du stade
+     se trace d'un geste (déjà tracée en mouvement réduit). */
+  .trl {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .trl__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+    margin: 0;
+  }
+  .trl__plage {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .trl__indicatif {
+    padding: 1px var(--e-2);
+    border: 1px solid var(--bordure-champ);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .trl__pourquoi {
+    margin: var(--e-1) 0 var(--e-3);
+    max-width: 70ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: 1.45;
+    color: var(--texte);
+  }
+  .trl__regle {
+    position: relative;
+    border: var(--trait) solid var(--encre);
+    background: var(--n-0);
+  }
+  /* La bande : neuf colonnes égales, elle couvre de « de » à « a ». */
+  .trl__bande {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--de) * 100% / 9);
+    width: calc(var(--n) * 100% / 9);
+    background: var(--stade);
+    transform-origin: left center;
+  }
+  .trl__crans {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+  .trl__cran {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    min-width: 0;
+    padding: var(--e-2) var(--e-2) var(--e-3);
+  }
+  .trl__cran + .trl__cran {
+    border-left: 1px solid var(--n-200);
+  }
+  .trl__num {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte-2);
+  }
+  .trl__sigle {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    vertical-align: 0.35em;
+  }
+  .trl__titre {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: 1.35;
+    color: var(--texte-2);
+    overflow-wrap: break-word;
+  }
+  .trl__cran.est-dedans .trl__num,
+  .trl__cran.est-dedans .trl__titre {
+    color: var(--stade-sur);
+  }
+  .trl__cran.est-dedans .trl__titre {
+    font-weight: 500;
+  }
+  .trl__cran.est-dedans + .trl__cran.est-dedans {
+    border-left-color: color-mix(in oklab, var(--stade-sur) 30%, transparent);
+  }
+  /* Téléphone : les neuf niveaux à la verticale, rangées égales. */
+  @media (max-width: 40rem) {
+    .trl__crans {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* À la verticale, chaque cran de la plage porte la couleur lui-même. */
+    .trl__cran.est-dedans {
+      background: var(--stade);
+    }
+    .trl__cran {
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--e-3);
+      padding: var(--e-2) var(--e-3);
+    }
+    .trl__cran + .trl__cran {
+      border-left: none;
+      border-top: 1px solid var(--n-200);
+    }
+    .trl__cran.est-dedans + .trl__cran.est-dedans {
+      border-top-color: color-mix(in oklab, var(--stade-sur) 30%, transparent);
+    }
+    .trl__num {
+      flex: 0 0 3.5rem;
+      font-size: var(--t-lg);
+    }
+    .trl__titre {
+      font-size: var(--t-sm);
+    }
+    .trl__bande {
+      display: none;
+    }
+  }
+
+  .legende {
+    margin-top: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.5;
+    color: var(--texte-2);
+  }
+  .legende a,
+  .chiffre__source a,
+  .attention__source {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .legende a:hover,
+  .chiffre__source a:hover,
+  .attention__source:hover {
+    color: var(--primaire-texte);
+  }
+
+  /* ---------------- Corps ---------------- */
+  .corps {
+    padding-block: var(--e-4) var(--e-16);
+  }
+  .bloc {
+    margin-top: var(--e-12);
+    scroll-margin-top: var(--e-20);
+  }
+  .bloc > .titre-bloc,
+  .dispo__tete .titre-bloc {
+    margin: 0 0 var(--e-5);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+
+  .raccourci-theses {
+    max-width: 44rem;
+  }
+
+  /* ---------------- En chiffres ---------------- */
+  .chiffres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--e-6) var(--e-8);
+  }
+  .chiffre {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    padding-top: var(--e-3);
+    border-top: 6px solid var(--stade);
+  }
+  .chiffre__valeur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--e-2);
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .chiffre__unite {
+    font-size: var(--t-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .chiffre__libelle {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    line-height: var(--i-titre);
+    max-width: 24ch;
+  }
+  .chiffre__source {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-3);
+  }
+
+  /* ---------------- Qui finance ---------------- */
+  .qui {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-8);
+  }
+  @media (min-width: 64rem) {
+    .qui {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--e-12);
+    }
+  }
+  .cases {
+    margin: 0;
+    min-width: 0;
+  }
+  .cases__rangees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cases__rangee {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--e-2);
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--filet);
+    border-radius: 999px;
+    background: none;
+    color: var(--texte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--d-court) var(--courbe),
+      border-color var(--d-court) var(--courbe);
+  }
+  :global(html:not(.js)) .cases__rangee {
+    cursor: default;
+  }
+  .cases__rangee:hover {
+    border-color: var(--encre);
+  }
+  .cases__rangee:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .cases__rangee[aria-pressed='true'] {
+    background: var(--encre-1);
+    border-color: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .cases__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+  }
+  .cases__n {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    color: var(--primaire-texte);
+    font-variant-numeric: tabular-nums;
+  }
+  .cases__ouverts {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .cases__rangee[aria-pressed='true'] :is(.cases__n, .cases__ouverts) {
+    color: inherit;
+  }
+  .cases .legende {
+    margin: var(--e-3) 0 0;
+  }
+  @media (max-width: 40rem) {
+    .chiffres {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--e-5) var(--e-4);
+    }
+    .chiffre__valeur {
+      font-size: 2.25rem;
+    }
+    .chiffre__unite {
+      font-size: var(--t-lg);
+    }
+  }
+
+  .roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--e-4) var(--e-6);
+    align-content: start;
+  }
+  .role {
+    padding-left: var(--e-3);
+    border-left: var(--trait) solid var(--encre);
+  }
+  .role__famille {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .role__texte {
+    margin: var(--e-1) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .role__exemples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-3);
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+  }
+  .role__exemples a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .role__exemples span {
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Dispositifs ---------------- */
+  .dispo__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-2) var(--e-6);
+    border-bottom: var(--trait) solid var(--encre);
+    margin-bottom: var(--e-5);
+  }
+  .dispo__tete .titre-bloc {
+    margin: 0;
+    padding: 0 0 var(--e-2);
+    border: 0;
+  }
+  .dispo__compte {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .dispo__compte b {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    color: var(--texte);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filtres {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    margin-bottom: var(--e-5);
+  }
+  :global(html:not(.js)) .filtres {
+    display: none;
+  }
+  .filtres__groupe {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .filtres__groupe legend {
+    float: left;
+    padding: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .filtres__puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    min-width: 0;
+  }
+  .filtre {
+    min-height: 36px;
+  }
+  .filtre:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .filtre:not(:disabled):not([aria-pressed='true']):hover {
+    background: var(--surface-alt);
+  }
+  .filtre__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .filtre[aria-pressed='true'] .filtre__n {
+    color: inherit;
+  }
+  .filtre:focus-visible,
+  .filtres__famille:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  @media (pointer: coarse) {
+    .filtre {
+      min-height: 44px;
+    }
+  }
+  .filtres__ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+  }
+  .filtres__region {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 16rem);
+    align-items: center;
+    gap: var(--e-3);
+  }
+  .filtres__region > span {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .filtres__region select {
+    min-height: 40px;
+  }
+  .filtres__famille {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 36px;
+    padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--primaire);
+    border-radius: var(--r-2);
+    background: var(--primaire);
+    color: #fff;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filtres__bascule {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    width: fit-content;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--primaire-texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filtres__bascule:hover > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .filtres__bascule:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .filtres__bascule svg {
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .filtres__bascule[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .filtres__actifs {
+    padding: 0 var(--e-2);
+    border-radius: 999px;
+    background: var(--primaire);
+    color: #fff;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+  }
+  .filtres__corps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    padding: var(--e-2) 0;
+  }
+  .filtres__corps[hidden],
+  .filtres__actifs[hidden] {
+    display: none;
+  }
+  .filtres__ligne:not(:has(> :not([hidden]))) {
+    display: none;
+  }
+  .filtres__famille[hidden],
+  .filtres__raz[hidden] {
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .filtres__groupe,
+    .filtres__region {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-2);
+    }
+  }
+
+  /* L'axe commun des barres de montant. */
+  .echelle-montants {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--e-4);
+    margin: 0 0 var(--e-4);
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.04em;
+    color: var(--texte-3);
+  }
+  .echelle-montants__titre {
+    text-transform: uppercase;
+  }
+  .echelle-montants__axe {
+    position: relative;
+    height: 1.4em;
+    margin-inline: 1.5em 2.5em;
+    border-bottom: 1px solid var(--n-300);
+  }
+  .echelle-montants__axe span {
+    position: absolute;
+    bottom: 2px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  /* Téléphone : les tuiles deviennent des lignes sans barre ni bande ; la
+     légende qui les explique n'a plus d'objet. */
+  @media (max-width: 40rem) {
+    .legendes-liste {
+      display: none;
+    }
+  }
+  .legendes-liste {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-2);
+  }
+  .legendes-liste .echelle-montants {
+    margin: 0;
+  }
+  .legende-stades {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .legende-stades__bande {
+    display: flex;
+    gap: 2px;
+    flex: none;
+  }
+  .legende-stades__bande i {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    background: var(--c);
+    color: var(--c-sur);
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* ---------------- La vue : ouverts maintenant / tout ---------------- */
+  :global(html:not(.js)) .vue {
+    display: none;
+  }
+  .vue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-4);
+    margin-bottom: var(--e-4);
+  }
+  .vue__choix {
+    display: inline-flex;
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+    overflow: hidden;
+  }
+  .vue__bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    padding: var(--e-1) var(--e-4);
+    border: 0;
+    background: var(--n-0);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .vue__bouton + .vue__bouton {
+    border-left: 1.5px solid var(--encre);
+  }
+  .vue__bouton[aria-pressed='true'] {
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .vue__bouton:not([aria-pressed='true']):hover {
+    background: var(--surface-alt);
+  }
+  .vue__bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  .vue__n {
+    font-family: var(--f-donnee);
+    font-weight: 500;
+    opacity: 0.8;
+  }
+  .vue__note {
+    margin: 0;
+    max-width: 46ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: 1.4;
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Les rubriques ---------------- */
+  .rubrique {
+    margin-top: var(--e-8);
+  }
+  .rubrique[hidden] {
+    display: none;
+  }
+  .rubrique__titre {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .rubrique__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Les variantes d'un même produit ---------------- */
+  .variantes-item {
+    grid-column: 1 / -1;
+  }
+  .variantes {
+    border: 1.5px solid var(--n-400);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+  }
+  .variantes__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-4);
+    min-height: 48px;
+    padding: var(--e-3) var(--e-5);
+    list-style: none;
+    cursor: pointer;
+  }
+  .variantes__tete::-webkit-details-marker {
+    display: none;
+  }
+  .variantes__tete:hover .variantes__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .variantes__tete:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .variantes__tete svg {
+    margin-left: auto;
+    align-self: center;
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .variantes[open] .variantes__tete svg {
+    transform: rotate(180deg);
+  }
+  .variantes__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .variantes__n,
+  .variantes__montant {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .variantes__montant {
+    color: var(--texte);
+    font-weight: 500;
+  }
+  .variantes__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--e-5) var(--e-3);
+  }
+  .variantes__liste li[hidden] {
+    display: none;
+  }
+  .variante {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px var(--e-3);
+    padding: var(--e-2) 0;
+    border-top: 1px solid var(--filet);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .variante:hover .variante__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .variante:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .variante__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .variante__ligne {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  @media (max-width: 40rem) {
+    .variantes {
+      border: 0;
+      border-bottom: 1px solid var(--filet);
+      border-radius: 0;
+      background: none;
+    }
+    .variantes__tete {
+      padding: var(--e-3) var(--e-1);
+    }
+    .variantes__nom {
+      font-size: var(--t-base);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .variantes__liste {
+      padding: 0 var(--e-1) var(--e-2) var(--e-4);
+    }
+  }
+
+  .grille-dispo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-4);
+  }
+  /* Téléphone : une liste serrée, une ligne par dispositif. */
+  @media (max-width: 40rem) {
+    .grille-dispo {
+      gap: 0;
+      border-top: 1px solid var(--filet);
+    }
+  }
+  .grille-dispo > li {
+    min-width: 0;
+  }
+  .grille-dispo > li[hidden] {
+    display: none;
+  }
+  .grille-vide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+    margin: 0;
+    padding: var(--e-6);
+    border: var(--trait) dashed var(--n-400);
+    border-radius: var(--r-brut);
+    font-family: var(--f-texte);
+    color: var(--texte-2);
+  }
+  .grille-vide[hidden] {
+    display: none;
+  }
+
+  /* ---------------- Points d'attention ---------------- */
+  .attention {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--e-4);
+  }
+  .attention__carte {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: var(--e-2) var(--e-3);
+    padding: var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--surface);
+  }
+  .attention__icone {
+    grid-row: 1 / 3;
+    color: var(--statut-a-verifier-texte);
+  }
+  .attention__texte {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+  }
+  .attention__source {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-3);
+  }
+
+  /* ---------------- Passage ---------------- */
+  .passage__ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-4);
+    align-items: stretch;
+  }
+  @media (min-width: 52rem) {
+    .passage__ligne {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--e-8);
+    }
+  }
+  .passage__etiquette {
+    display: block;
+    margin-bottom: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .passage__sortie {
+    margin: 0;
+    padding: var(--e-5) 0;
+    border-top: 6px solid var(--stade);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .passage__suivant {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-1) var(--e-4);
+    padding: var(--e-5);
+    border-top: 10px solid var(--s);
+  }
+  .passage__suivant > :not(svg) {
+    grid-column: 1;
+  }
+  .passage__suivant > :global(svg) {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .passage__stade {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .passage__num {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    padding: 0 var(--e-1);
+    background: var(--s);
+    color: var(--s-sur);
+  }
+  .passage__suite {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+
+  /* ---------------- Liens utiles, sources ---------------- */
+  .plus-loin {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+  .volet__bascule {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-2) 0;
+    border: 0;
+    border-bottom: var(--trait) solid var(--encre);
+    background: none;
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+  }
+  .volet__bascule svg {
+    margin-left: auto;
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .volet__bascule[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .volet__bascule:hover > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .volet__bascule:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .volet__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  /* Sans script, les volets restent ouverts : rien n'est caché. */
+  :global(html:not(.js)) .volet .depli {
+    grid-template-rows: 1fr;
+  }
+  :global(html:not(.js)) .volet .depli__corps {
+    visibility: visible;
+  }
+  .volet__liste {
+    list-style: none;
+    margin: 0;
+    padding: var(--e-2) 0 var(--e-4);
+  }
+  .volet__liste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--filet);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+  }
+  .volet__liste a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .volet__liste .donnee {
+    font-size: var(--t-xs);
+    color: var(--texte-3);
+  }
+
+  /* ---------------- Téléphone : une page plus courte ----------------
+   * Sous 40rem seulement, et seulement avec script : les blocs secondaires
+   * (rôle de chaque financeur, points d'attention) se replient, l'échelle TRL
+   * ne montre que la plage du stade, chaque rubrique ses premières lignes.
+   * Un bouton rouvre chacun. Au-dessus de 40rem, ou sans script, rien ne
+   * change : les boutons sont masqués, les volets ouverts. */
+  .tel-bascule {
+    display: none;
+  }
+  .tel-volet,
+  .tel-volet > .tel-depli,
+  .tel-volet > .tel-depli > .depli__corps {
+    display: contents;
+    visibility: visible;
+  }
+  @media (max-width: 40rem) {
+    :global(html.js) .tel-bascule {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--e-2);
+      width: fit-content;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--primaire-texte);
+      font-family: var(--f-titre);
+      font-size: var(--t-base);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    :global(html.js) .tel-bascule[hidden] {
+      display: none;
+    }
+    .tel-bascule:hover > span:first-child {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .tel-bascule:focus-visible {
+      outline: 3px solid var(--primaire);
+      outline-offset: 2px;
+    }
+    .tel-bascule svg {
+      transition: transform var(--d-court) var(--courbe);
+    }
+    .tel-bascule[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+    .tel-bascule__n {
+      font-family: var(--f-donnee);
+      font-size: var(--t-xs);
+      font-weight: 500;
+      color: var(--texte-2);
+    }
+
+    /* Le volet : la primitive .depli, fermée avec script seulement. */
+    :global(html.js) .tel-volet {
+      display: block;
+    }
+    :global(html.js) .tel-volet > .tel-depli {
+      display: grid;
+    }
+    :global(html.js) .tel-volet > .tel-depli > .depli__corps {
+      display: block;
+      visibility: hidden;
+    }
+    :global(html.js) .tel-volet > [aria-expanded='true'] + .tel-depli > .depli__corps {
+      visibility: visible;
+    }
+    :global(html.js) .tel-volet > .tel-depli > .depli__corps > :first-child {
+      padding-top: var(--e-3);
+    }
+
+    /* L'échelle TRL : la plage du stade seule, tant que le bouton n'est pas pressé. */
+    :global(html.js) .trl:not(.est-complet) .trl__cran:not(.est-dedans) {
+      display: none;
+    }
+    :global(html.js) .trl:not(.est-complet) .trl__cran.est-dedans {
+      border-top: 0;
+    }
+    :global(html.js) .trl:not(.est-complet) .trl__cran.est-dedans + .trl__cran.est-dedans {
+      border-top: 1px solid color-mix(in oklab, var(--stade-sur) 30%, transparent);
+    }
+    .trl__tout {
+      margin-top: var(--e-1);
+    }
+
+    /* Les rubriques : les premières lignes, puis « Voir les N autres ». */
+    .rubrique:not(.est-deplie) > .grille-dispo > li.est-au-dela {
+      display: none;
+    }
+    .rubrique__plus {
+      margin-top: var(--e-1);
+    }
+
+    /* La légende des barres et des stades : les lignes de téléphone n'ont
+       ni barre ni bande (règle déjà écrite plus haut, mais placée avant la
+       règle d'affichage générale, qui la recouvrait). */
+    .legendes-liste {
+      display: none;
+    }
+    .rubrique {
+      margin-top: var(--e-6);
+    }
+
+    /* Qui finance : pastilles plus serrées. */
+    .cases__nom {
+      font-size: var(--t-sm);
+    }
+    .cases__rangee {
+      padding: 0.45rem 0.85rem;
+    }
+
+    /* En chiffres : plus serrés. */
+    .chiffres {
+      gap: var(--e-4) var(--e-4);
+    }
+    .chiffre {
+      gap: var(--e-1);
+      padding-top: var(--e-2);
+      border-top-width: 4px;
+    }
+    .chiffre__valeur {
+      font-size: 1.875rem;
+    }
+    .chiffre__libelle {
+      font-size: var(--t-sm);
+    }
+
+    /* Le passage : moins de marge. */
+    .passage__sortie {
+      padding: var(--e-3) 0;
+      font-size: var(--t-base);
+    }
+    .passage__suivant {
+      padding: var(--e-4);
+    }
+
+    /* Moins d'air entre les blocs. */
+    .bloc {
+      margin-top: var(--e-10);
+    }
+    .tete {
+      padding-block: var(--e-5) var(--e-8);
+    }
+    .tete__grille {
+      gap: var(--e-6);
+    }
+    .tete__accroche {
+      margin-block: var(--e-4) var(--e-5);
+    }
+  }
+</style>

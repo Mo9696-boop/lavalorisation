@@ -1,0 +1,61 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-optimal-gestion
+nom: "Optimal Gestion"
+nom_complet: "Optimal Gestion"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "804576163"
+siret: "80457616300021"
+date_creation: "2014-09-09"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "22 avenue de la Grande Armée, 75017 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.optimal-gestion.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/804576163"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "CIR"
+  - "JEI"
+  - "Financement de l’innovation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Financement de l’innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 77"
+    consulte_le: 2026-09-14
+  - url: https://www.optimal-gestion.com/
+    titre: "Site officiel — Optimal Gestion"
+    consulte_le: 2026-10-03
+  - url: https://www.optimal-gestion.com/mentions-legales/
+    titre: "Site officiel — Optimal Gestion, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/804576163
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 804576163, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Siège au registre : 22 avenue de la Grande Armée. Les mentions légales du site indiquent le 67 rue de Richelieu, 75002 Paris."
+note_publique: "Siège au registre : 22 avenue de la Grande Armée ; les mentions légales du site indiquent le 67 rue de Richelieu, 75002 Paris."

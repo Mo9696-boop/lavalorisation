@@ -1,0 +1,63 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+id: ademe-grands-projets-industriels-decarbonation
+nom: AO Grands projets industriels de décarbonation
+nom_complet: Appel d'offres « Grands projets industriels de décarbonation » (GPID)
+categorie: subvention
+niveau: national
+operateur: financeur-ademe
+financeurs: []
+stades:
+  - industrialisation
+beneficiaires:
+  - pme
+  - eti
+  - grande-entreprise
+domaines:
+  - décarbonation
+  - industrie
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Réservé aux entreprises ayant répondu à la consultation publique de 2025 ou candidates non retenues du premier appel
+  d'offres.
+calendrier:
+  type: date-limite
+  note: Le deuxième appel d'offres s'est clos le 7 septembre 2026.
+echeances:
+  - type: ouverture
+    date: '2026-05-07'
+    precision: jour
+    libelle: Deuxième appel d'offres (2026)
+    source: https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/grands-projets-0
+  - type: cloture
+    date: '2026-09-07'
+    precision: jour
+    libelle: Deuxième appel d'offres (2026), 15 h
+    source: https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/grands-projets-0
+site_web: https://www.ademe.fr
+page_officielle: >-
+  https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/appel-doffres-grands-projets-industriels-de-decarbonation-2026
+statut: clos
+sources:
+  - url: https://presse.economie.gouv.fr/?p=178630
+    titre: >-
+      France 2030 : le Gouvernement relance deux dispositifs phares de décarbonation de l'industrie (communiqué du 4
+      juin 2026)
+    consulte_le: '2026-10-08'
+  - url: https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/appel-doffres-grands-projets-industriels-de-decarbonation-2026
+    titre: Appel d'offres Grands Projets Industriels de Décarbonation 2026 — ADEME
+    consulte_le: '2026-10-23'
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/grands-projets-0
+    titre: Grands projets industriels de décarbonation 2026 — Direction générale des Entreprises
+    consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ADEME
+financeurs_noms:
+  - État (France 2030)
+resume: Soutient les très grands projets de décarbonation de sites industriels par appel d'offres.
+region: null

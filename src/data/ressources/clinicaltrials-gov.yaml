@@ -1,0 +1,87 @@
+# Ressources gratuites — lot du 2026-10-08.
+id: clinicaltrials-gov
+titre: "ClinicalTrials.gov"
+type: dataset
+organisme: "National Library of Medicine (NIH, États-Unis)"
+url: "https://clinicaltrials.gov/"
+langue: en
+section: ressources
+resume: "Registre public américain des études cliniques menées dans le monde : on y voit qui teste quoi, à quelle phase, où et avec quel promoteur. Indispensable pour situer un projet santé face aux essais en cours."
+stades:
+  - recherche
+  - maturation
+  - creation-amorcage
+famille: sante-clinique
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - en
+question: "Qui teste déjà un traitement dans ma pathologie ?"
+etapes:
+  - geste: taper
+    titre: "Indiquer la pathologie"
+    cible: "Condition/disease"
+    saisie: "Glioblastoma"
+    resultat: "Le champ est rempli dans « Focus Your Search »."
+  - geste: taper
+    titre: "Choisir le pays, puis chercher"
+    cible: "Location"
+    saisie: "France"
+    resultat: "Après « Search » : liste d’études « Glioblastoma | In France »."
+  - geste: filtrer
+    titre: "Garder les études qui recrutent"
+    cible: "Recruiting"
+    saisie: "Apply Filters"
+    resultat: "Seules restent les études au statut Recruiting, avec leurs villes."
+  - geste: exporter
+    titre: "Télécharger la liste"
+    cible: "Download"
+    saisie: "CSV"
+    resultat: "Choix du format (CSV, JSON, RIS) et des champs à exporter."
+  - geste: lire
+    titre: "Ouvrir une étude"
+    cible: "Predictive Value of Soluble CD146 in Glioblastoma Patients"
+    saisie: null
+    resultat: "Fiche : promoteur, statut, Study Overview, Contacts and Locations."
+cas_usage:
+  - "Cartographier la concurrence clinique d’un candidat médicament"
+  - "Identifier promoteurs et centres investigateurs"
+  - "Choisir une indication moins encombrée"
+forces:
+  - "Couverture mondiale, consultation sans compte"
+  - "Filtres par phase, statut, type d’étude"
+  - "Export et API publique"
+limites:
+  - "Interface en anglais uniquement"
+  - "Contenu déclaré par les promoteurs, non validé scientifiquement"
+  - "Statuts parfois anciens (« Unknown status »)"
+chiffres:
+  - valeur: 606601
+    unite: null
+    libelle: "études enregistrées"
+    source: "https://clinicaltrials.gov/"
+    consulte_le: 2026-10-09
+  - valeur: 226
+    unite: null
+    libelle: "pays et territoires où se trouvent des centres"
+    source: "https://clinicaltrials.gov/"
+    consulte_le: 2026-10-09
+liens:
+  - ctis-essais-cliniques-ue
+  - legifrance
+  - france-biotech
+organisation: null
+logo: ressource-clinicaltrials-gov.svg
+sources:
+  - url: "https://clinicaltrials.gov/"
+    document: null
+    titre: "ClinicalTrials.gov — accueil (compteur d’études, champs de recherche)"
+    consulte_le: 2026-10-09
+  - url: "https://clinicaltrials.gov/search?cond=Glioblastoma&locStr=France&country=France"
+    document: null
+    titre: "ClinicalTrials.gov — Glioblastoma, France, Recruiting ; fiche NCT06001281"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

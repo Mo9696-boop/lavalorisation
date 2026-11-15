@@ -1,0 +1,63 @@
+# Lot C du 2026-10-23 — service de renseignement du ministère des Armées, ressources de contre-ingérence pour les entreprises de défense.
+# Vérifié le 2026-10-23 sur le site officiel (defense.gouv.fr/drsd) ; service sans numéro SIREN propre.
+id: acteur-public-ie-drsd
+nom: "DRSD"
+nom_complet: "Direction du renseignement et de la sécurité de la défense"
+sigle: "DRSD"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Ministère des Armées"
+nature: "Service de renseignement dont dispose le ministre des Armées (site defense.gouv.fr/drsd)"
+ville: []
+site_web: "https://www.defense.gouv.fr/drsd"
+page_utile: "https://www.defense.gouv.fr/drsd/ressources-entreprises/guides-supports-surete"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Lettre d'information économique (LIE)"
+  - "Guide de gestion de la sûreté pour PME et ETI de défense"
+  - "Guide d'analyse des risques"
+  - "Information sur la PPST"
+mission: "La DRSD protège les entreprises et la recherche liées à la défense contre l'ingérence, et publie pour elles des guides de sûreté et une lettre d'information économique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.defense.gouv.fr/drsd
+    titre: "DRSD — Page d'accueil (rubrique Ressources pour les entreprises)"
+    consulte_le: 2026-10-23
+  - url: https://www.defense.gouv.fr/drsd/nos-missions
+    titre: "DRSD — Nos missions"
+    consulte_le: 2026-10-23
+  - url: https://www.defense.gouv.fr/drsd/ressources-entreprises/lettres-dinformation-economique
+    titre: "DRSD — Lettres d'information économique"
+    consulte_le: 2026-10-23
+  - url: https://www.defense.gouv.fr/drsd/ressources-entreprises/guides-supports-surete
+    titre: "DRSD — Guides et supports pour la sûreté"
+    consulte_le: 2026-10-23
+  - url: https://www.defense.gouv.fr/drsd/ressources-entreprises/protection-du-potentiel-scientifique-technique-ppst
+    titre: "DRSD — Protection du potentiel scientifique et technique (PPST)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Public visé : la page des lettres d'information économique cite les acteurs de la base industrielle et technologique de défense (BITD) et « le monde de la recherche d'intérêt défense » ; les guides visent les PME et ETI de la BITD. L'offre concerne donc surtout les structures liées à la défense. Le domaine drsd.defense.gouv.fr ne répond plus ; le site est sous defense.gouv.fr/drsd. L'adresse publiée sur la page PPST est sur le réseau intradef (interne au ministère) : non reprise. Pas de SIREN propre ni d'adresse postale publiée."

@@ -1,0 +1,83 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: theses-fr
+titre: "theses.fr"
+type: dataset
+organisme: "Agence bibliographique de l’enseignement supérieur (Abes)"
+url: "https://theses.fr/"
+langue: fr
+section: ressources
+resume: "Le moteur de recherche des thèses françaises, soutenues depuis 1985 ou en préparation. On y repère vite les doctorants, directeurs et laboratoires qui travaillent sur une technologie."
+stades:
+  - recherche
+  - detection-protection
+  - maturation
+famille: publications-donnees
+publics:
+  - "Doctorant"
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+  - en
+  - multi
+question: "Quelles thèses portent sur ma technologie, et où ?"
+etapes:
+  - geste: taper
+    titre: "Chercher un sujet"
+    cible: "Rechercher des thèses"
+    saisie: "batterie sodium"
+    resultat: "Thèses soutenues et en préparation, triées par pertinence."
+  - geste: filtrer
+    titre: "Ne garder que les thèses en cours"
+    cible: "En préparation"
+    saisie: null
+    resultat: "Chaque sujet : doctorant, direction, discipline, établissement, année de début."
+  - geste: cliquer
+    titre: "Ouvrir une thèse"
+    cible: "Composites sodium/carbone ou métal comme anode de batterie sodium-ion tout-solide."
+    saisie: null
+    resultat: "Fiche : direction, établissement, laboratoire d’accueil, résumé, mots clés."
+cas_usage:
+  - "Trouver un futur doctorant ou un expert académique"
+  - "Repérer un laboratoire avant un partenariat"
+  - "Vérifier qu’un sujet de thèse n’est pas déjà pris"
+forces:
+  - "Thèses soutenues et en préparation au même endroit"
+  - "Filtres par établissement, école doctorale, discipline"
+  - "Données ouvertes et API"
+limites:
+  - "Thèses françaises uniquement"
+  - "Le texte intégral n’est pas toujours en ligne"
+chiffres:
+  - valeur: 486935
+    unite: null
+    libelle: "thèses soutenues"
+    source: "https://theses.fr/"
+    consulte_le: 2026-10-09
+  - valeur: 80806
+    unite: null
+    libelle: "thèses en préparation"
+    source: "https://theses.fr/"
+    consulte_le: 2026-10-09
+liens:
+  - hal
+  - scanr
+  - reseau-satt
+organisation: null
+logo: ressource-theses-fr.svg
+sources:
+  - url: "https://theses.fr/"
+    document: null
+    titre: "theses.fr — accueil (compteurs, périmètre depuis 1985)"
+    consulte_le: 2026-10-09
+  - url: "https://theses.fr/resultats?q=batterie%20sodium&page=1&nb=10&tri=pertinence&domaine=theses"
+    document: null
+    titre: "theses.fr — résultats « batterie sodium »"
+    consulte_le: 2026-10-09
+  - url: "https://theses.fr/s428656"
+    document: null
+    titre: "theses.fr — fiche de thèse en préparation s428656"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,61 @@
+# Agence régionale de développement et d'innovation.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-eurasante
+nom: Eurasanté
+nom_complet: GIE Eurasanté
+sigle: null
+type: agence-innovation
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "409044203"
+date_creation: "1996-10-01"
+siret: "40904420300050"
+remplace_par: null
+region: Hauts-de-France
+departement: "59"
+adresse: HUB EURASANTE PARC EURASANTE 350 AVENUE EUGENE AVINEE, 59120 LOOS
+chef_de_file: null
+rattachement: null
+nature: Groupement d'intérêt économique (catégorie juridique 6220 au répertoire SIRENE)
+ville:
+  - Loos
+site_web: https://www.eurasante.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/409044203
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Santé et nutrition"
+mission: Agence de développement économique de la filière santé et nutrition en Hauts-de-France, qui accompagne la création, le développement, l'implantation et le financement d'entreprises et de projets innovants.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 1. Incubateurs de la recherche publique / Allègre
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 4. Deeptech / technologie de rupture
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.eurasante.com/
+    titre: Site officiel — Eurasanté
+    consulte_le: "2026-10-03"
+  - url: https://www.eurasante.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/409044203
+    titre: Annuaire des Entreprises (INSEE/INPI) — GIE EURASANTE, SIREN 409044203, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Retypée agence-innovation par le lot 3 (2026-09-29), vérifiée par le lot 1 : le site présente « L'Agence Eurasanté » et la gouvernance du GIE ; l'incubation y est une activité parmi d'autres, et le Bio-Incubateur Eurasanté a sa propre fiche (incubateur-bio-incubateur-eurasante). Mentions légales : GIE Eurasanté, RCS Lille Métropole 409 044 203, siège 350 avenue Eugène Avinée, Parc Eurasanté, Loos. Logo existant (incubateur-eurasante.svg) conservé, non revérifié par ce lot. Historique : Fusion du 2026-09-28 : la fiche en double incubateur-eurasante-deeptech decrivait la meme organisation (meme site officiel ; la cartographie la citait sous plusieurs rubriques). Ses domaines et sources ont été réunis ici ; l’ancienne adresse redirige vers cette fiche."
+note_publique: "L’Agence Eurasanté est un GIE ; l’incubation y est une activité parmi d’autres, et le Bio-Incubateur Eurasanté a sa propre fiche."

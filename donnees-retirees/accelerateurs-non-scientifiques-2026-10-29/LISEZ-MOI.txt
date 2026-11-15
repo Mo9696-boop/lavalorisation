@@ -1,0 +1,10 @@
+Accélérateurs retirés le 2026-10-29 à la demande du propriétaire : la liste ne garde que les
+accélérateurs tournés vers les sciences de la vie, les biotechnologies ou les sciences.
+Chaque ancienne adresse redirige (301) vers /ecosysteme/incubateurs-deeptech/accelerateurs.
+
+- accelerateur-h7 : lieu lyonnais pour start-up de tous secteurs et location d’espaces pour événements
+- accelerateur-wilco : accélérateur généraliste (promotions e-santé, fintech, logiciels)
+- incubateur-antropia-essec : entrepreneuriat social et environnemental
+- incubateur-orange-fab-france : start-up qui travaillent avec le groupe Orange (télécoms)
+- incubateur-station-f-founders-program : start-up tech de tous secteurs
+- incubateur-vinci-leonard : construction, mobilités, énergie et immobilier (groupe VINCI)

@@ -1,0 +1,65 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-agap2-life-sciences
+nom: "agap2 Life Sciences"
+nom_complet: "MOONGY"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "488404823"
+siret: "48840482300269"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "30 COURS DE L'ILE SEGUIN 92100 BOULOGNE-BILLANCOURT"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Boulogne-Billancourt"
+site_web: "https://www.agap2.fr/"
+page_utile: "https://www.agap2.fr/secteur-life-sciences"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Pharma"
+  - "biotech"
+  - "R&D"
+  - "industrialisation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 5"
+    consulte_le: 2026-09-14
+  - url: https://www.agap2.fr/
+    titre: "Site officiel — agap2 Life Sciences"
+    consulte_le: 2026-10-03
+  - url: https://www.agap2.fr/secteur-life-sciences
+    titre: "Site officiel — agap2 Life Sciences, page consultée"
+    consulte_le: 2026-10-03
+  - url: https://www.agap2.fr/mentions-legales
+    titre: "Mentions légales du site — agap2 Life Sciences"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/488404823
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : SIRET donné par les mentions légales du site agap2.fr ; « agap2 Life Sciences » est le nom employé par agap2 pour son secteur Life Sciences (actualités du site). Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03). Secteur Life Sciences d’agap2, dont la société porte au registre la dénomination Moongy."
+note_publique: "« agap2 Life Sciences » est le nom du secteur Life Sciences d’agap2, société inscrite au registre sous la dénomination Moongy."

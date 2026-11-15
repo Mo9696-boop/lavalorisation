@@ -1,0 +1,776 @@
+---
+/**
+ * La boussole de la section Carrières — le grand visuel de l’en-tête.
+ *
+ * Une grande boussole gravée, entière, dont l’aiguille est VIVANTE : elle désigne la porte que l’on survole ou que l’on
+ * atteint au clavier, suit le curseur quand il passe dans l’en-tête, et
+ * revient au nord quand on s’en va. Aucune étiquette : les deux portes, juste
+ * à côté, disent déjà où l’on va ; la boussole ne fait que les montrer.
+ *
+ * Trois couches, exactement superposées (même boîte, même échelle) :
+ *  1. le CADRAN SANS AIGUILLE (/media/carriere-boussole-cadran.jpg) — la
+ *     dernière image de la vidéo, aiguille et moyeu repeints couleur fond ;
+ *  2. la VIDÉO (/media/carriere-boussole.mp4, 7 s) qui dessine la boussole
+ *     une fois, aiguille comprise, et s’arrête aiguille au nord ;
+ *  3. l’AIGUILLE en SVG (losange double, moitié droite hachurée, moyeu à
+ *     trois cercles), dessinée dans le repère de l’image : viewBox 840 × 840
+ *     = le cadrage de la vidéo source, avant sa mise à l’échelle en 900.
+ *
+ * La vidéo, son affiche et le cadran sortent de la même chaîne ffmpeg (même
+ * cadrage pair 840 × 840 à 206,154 dans la source 1254, même correction de
+ * couleur lutrgb r×251/239, g×249/230, b×245/217, même mise à l’échelle 900).
+ * Le fond devient un peu PLUS CLAIR que le papier ; avec `mix-blend-mode:
+ * darken`, le papier l’emporte et seule la gravure se voit.
+ *
+ * L’enchaînement : la vidéo dessine la boussole ; à sa fin (`ended`), elle
+ * s’efface pendant que le cadran et l’aiguille SVG apparaissent, au même
+ * angle (nord) et au même pixel : le relais ne se voit pas. La vidéo se
+ * joue une fois, y compris en mouvement réduit, à la demande du propriétaire
+ * du site (courte, sans boucle, déclenchée à l’entrée dans l’écran). Sans
+ * JavaScript, ou si la vidéo ne démarre pas : directement le cadran et
+ * l’aiguille — l’état fixe est complet.
+ *
+ * Trois touches autour : un fond cartographique (courbes de niveau tracées
+ * une fois à l’entrée dans l’écran, canevas fixe), une LIGNE DE CAP en
+ * pointillé qui prolonge l’aiguille jusqu’à sa cible, et une LECTURE du cap
+ * en chiffres (« CAP 287° — Entrepreneuriat étudiant », « CAP 000° — NORD » au repos).
+ * Quand une porte est visée, la moitié nord de l’aiguille et la ligne
+ * prennent le bleu du site (--primaire) ; au repos, tout revient à l’encre.
+ *
+ * Toute la figure est `aria-hidden` : les deux portes (de vrais liens) sont
+ * le contenu accessible ; la boussole n’en est que l’écho visuel.
+ */
+
+/* Le moyeu dans le repère 840 × 840 (source 1254 : 626,4 ; 624,8 moins le
+   cadrage 206,154). Le script en déduit le centre de rotation à l’écran. */
+const MOYEU = { x: 420.4, y: 470.8 };
+
+/* Le losange : pointes à 204 (nord) et 199 (sud) du moyeu, demi-largeurs
+   22,5 et 20,5 à hauteur du moyeu (cachées par lui), comme la gravure. Les
+   hachures de la moitié droite partent de la pointe en éventail. */
+const NORD = -204;
+const SUD = 199;
+const LARGE_N = 22.5;
+const LARGE_S = 20.5;
+const hachures = (pointe: number, large: number) =>
+  Array.from({ length: 9 }, (_, i) => {
+    const x = ((i + 1) * large) / 10.5;
+    // Départ à 10 % de la pointe, dans le losange : les traits ne s’y
+    // empâtent pas en une tache noire.
+    return `M${(x * 0.1).toFixed(2)} ${(pointe * 0.9).toFixed(1)}L${x.toFixed(2)} 0`;
+  }).join('');
+
+/*
+ * Le fond cartographique : deux reliefs en courbes de niveau, irréguliers
+ * mais calculés (aucun hasard : le dessin est le même à chaque visite), et
+ * un canevas de deux méridiens et deux parallèles légèrement courbes.
+ * Repère 840 × 840, celui de l’aiguille. Les courbes forment UN SEUL tracé
+ * (`data-trace`) : elles se dessinent l’une après l’autre, une fois.
+ */
+const courbe = (cx: number, cy: number, r: number, k: number) => {
+  const n = 72;
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    const f = 1 + 0.09 * Math.sin(3 * a + k) + 0.05 * Math.sin(5 * a + 2 * k) + 0.03 * Math.cos(7 * a - k);
+    return `${(cx + Math.cos(a) * r * f).toFixed(1)} ${(cy + Math.sin(a) * r * f * 0.82).toFixed(1)}`;
+  });
+  return `M${pts.join('L')}Z`;
+};
+const RELIEFS = [
+  { cx: 150, cy: 700, rayons: [55, 105, 160, 220, 285, 350], k: 0.6 },
+  { cx: 735, cy: 165, rayons: [45, 90, 140, 195, 255], k: 2.1 },
+];
+const COURBES = RELIEFS.flatMap(({ cx, cy, rayons, k }) =>
+  rayons.map((r, i) => courbe(cx, cy, r, k + i * 0.35)),
+).join('');
+const CANEVAS =
+  'M290 -20Q245 420 290 860M590 -20Q650 420 590 860M-20 250Q420 205 860 250M-20 640Q420 600 860 640';
+---
+
+<div class="boussole" aria-hidden="true">
+  <div class="boussole__scene">
+    <svg class="boussole__carte" viewBox="0 0 840 840" focusable="false">
+      <path class="boussole__canevas" d={CANEVAS} />
+      <path class="boussole__niveaux" d={COURBES} pathLength="1" data-trace />
+    </svg>
+    <img
+      class="boussole__cadran"
+      src="/media/carriere-boussole-cadran.jpg"
+      width="900"
+      height="900"
+      alt=""
+      decoding="async"
+    />
+    <video
+      class="boussole__video"
+      muted
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      width="900"
+      height="900"
+      data-affiche="/media/carriere-boussole.jpg"
+      tabindex="-1"
+    >
+      <source src="/media/carriere-boussole.mp4" type="video/mp4" />
+    </video>
+    <svg
+      class="boussole__aiguille"
+      viewBox="0 0 840 840"
+      data-moyeu-x={MOYEU.x / 840}
+      data-moyeu-y={MOYEU.y / 840}
+      focusable="false"
+    >
+      <g transform={`translate(${MOYEU.x} ${MOYEU.y})`}>
+        <!-- Ce groupe seul tourne (attribut `transform`, posé par le script). -->
+        <g class="boussole__pivot">
+          <!-- La ligne de cap : de la pointe nord vers la cible, en pointillé.
+               Sa longueur (attribut y2) est posée à chaque image. -->
+          <line class="boussole__ligne" x1="0" y1={NORD - 16} x2="0" y2={NORD - 16} />
+          <path class="boussole__hachure" d={hachures(SUD, LARGE_S)} />
+          <path class="boussole__trait" d={`M${-LARGE_S} 0L0 ${SUD}L${LARGE_S} 0M0 ${SUD}V0`} />
+          <!-- La moitié nord : celle qui prend le bleu quand une porte est visée. -->
+          <path class="boussole__hachure boussole__nord" d={hachures(NORD, LARGE_N)} />
+          <path class="boussole__trait boussole__nord" d={`M${-LARGE_N} 0L0 ${NORD}L${LARGE_N} 0M0 ${NORD}V0`} />
+        </g>
+        <!-- Le moyeu ne tourne pas (des cercles) ; rempli couleur fond, il
+             cache la base des deux losanges comme sur la gravure. -->
+        <circle class="boussole__moyeu" r="35.8" />
+        <circle class="boussole__trait boussole__trait--fin" r="27.9" />
+        <circle class="boussole__trait" r="12.1" />
+        <path class="boussole__ombre" d="M10.2 -1.8A10.4 10.4 0 0 1 -1.8 10.2" />
+        <path class="boussole__ombre boussole__ombre--large" d="M33 0A33 33 0 0 1 -16.5 28.6" />
+      </g>
+    </svg>
+    <!-- La lecture du cap, mise à jour avec l’aiguille. -->
+    <p class="boussole__lecture">CAP 000° — NORD</p>
+  </div>
+</div>
+<button class="bouton bouton--secondaire boussole__activer" type="button" hidden>Activer la boussole</button>
+
+<script>
+  import { mouvementPermis, quandVisible } from '../scripts/mouvement';
+
+  /*
+   * L’aiguille vivante.
+   *
+   * Ce qu’elle vise, par ordre de priorité :
+   *  1. la porte qui a le focus clavier, puis celle que survole la souris —
+   *     l’aiguille vise le CENTRE du bouton (getBoundingClientRect, relu à
+   *     chaque image tant qu’elle bouge : défilement et redimensionnement
+   *     compris) ;
+   *  2. sinon, le curseur, tant qu’il est dans l’en-tête de la section ;
+   *  3. sinon, le nord (0°), après un court délai — avec, si le mouvement est
+   *     permis, une hésitation lente de ±2,5° comme une vraie aiguille.
+   * Sur écran tactile (hover: none), pas de survol : au défilement, elle vise
+   * la porte la plus proche du centre de l’écran.
+   * Sur téléphone muni d’une boussole (capteur d’orientation), elle devient
+   * une VRAIE boussole : elle montre le nord quand on tourne le téléphone
+   * (demande du propriétaire, 2026-10-16). Le capteur est écouté d’emblée ;
+   * s’il reste muet (iPhone : Apple exige un geste pour l’ouvrir), un VRAI
+   * bouton « Activer la boussole » apparaît sous elle : Safari ne donne pas
+   * toujours le clic d’une simple image, un bouton le reçoit toujours.
+   *
+   * Le mouvement : le CURSEUR est suivi exactement (angle calculé depuis le
+   * centre du moyeu à l’écran, relu à chaque image ; lissage de 25 ms, sans
+   * dépassement). Pour une porte ou le retour au nord : un ressort amorti
+   * (léger dépassement, ~0,7 s) quand le mouvement est permis ; en mouvement
+   * réduit, l’aiguille tourne quand même (c’est le visiteur qui la commande)
+   * mais par une approche simple, sans dépassement, en ~250 ms, et sans
+   * hésitation au repos.
+   */
+  const boussole = document.querySelector<HTMLElement>('.boussole');
+  const video = boussole?.querySelector<HTMLVideoElement>('.boussole__video');
+  const svg = boussole?.querySelector<SVGSVGElement>('.boussole__aiguille');
+  const pivot = boussole?.querySelector<SVGGElement>('.boussole__pivot');
+  const ligne = boussole?.querySelector<SVGLineElement>('.boussole__ligne');
+  const lecture = boussole?.querySelector<HTMLElement>('.boussole__lecture');
+
+  if (boussole && video && svg && pivot && ligne && lecture) {
+    const zone = boussole.closest<HTMLElement>('[data-boussole-zone]') ?? boussole;
+    const portes = [...zone.querySelectorAll<HTMLElement>('[data-boussole-cibles] > *')];
+    const moyeuX = Number(svg.dataset.moyeuX);
+    const moyeuY = Number(svg.dataset.moyeuY);
+    const tactile = window.matchMedia('(hover: none)');
+    const nomDe = (el: HTMLElement) =>
+      (el.querySelector('.bouton-nav__titre')?.textContent ?? '').trim();
+    const POINTE = -Number(ligne.getAttribute('y1')); // départ de la ligne, unités SVG
+
+    let vivante = false; // vrai une fois la vidéo relayée par le SVG
+    let visible = false;
+    let angle = 0;
+    let vitesse = 0;
+    let focus: HTMLElement | null = null;
+    let survol: HTMLElement | null = null;
+    let proche: HTMLElement | null = null;
+    let curseur: { x: number; y: number } | null = null;
+    let delaiFocus = 0;
+    let delaiCurseur = 0;
+    let boucle = 0;
+    let avant = 0;
+
+    const moyeu = () => {
+      const r = svg.getBoundingClientRect();
+      return { x: r.left + r.width * moyeuX, y: r.top + r.height * moyeuY };
+    };
+    /* 0° = nord, sens horaire : le sens de `rotate()` en SVG. */
+    const versPoint = (x: number, y: number): number | null => {
+      const m = moyeu();
+      const dx = x - m.x;
+      const dy = y - m.y;
+      if (dx * dx + dy * dy < 100) return null; // sur le moyeu : on garde le cap
+      return (Math.atan2(dx, -dy) * 180) / Math.PI;
+    };
+
+    /* Distance (px) du moyeu au bord d’un rectangle, le long du cap visé :
+       la ligne de cap s’arrête au bord du bouton, jamais sur son texte. */
+    const jusquAuBord = (r: DOMRect, m: { x: number; y: number }, ux: number, uy: number) => {
+      let entree = 0;
+      let sortie = Infinity;
+      for (const [o, u, a, b] of [
+        [m.x, ux, r.left, r.right],
+        [m.y, uy, r.top, r.bottom],
+      ]) {
+        if (Math.abs(u) < 1e-6) {
+          if (o < a || o > b) return null;
+          continue;
+        }
+        const t1 = (a - o) / u;
+        const t2 = (b - o) / u;
+        entree = Math.max(entree, Math.min(t1, t2));
+        sortie = Math.min(sortie, Math.max(t1, t2));
+      }
+      return entree <= sortie ? entree : null;
+    };
+
+    type Mode = 'porte' | 'curseur' | 'repos' | 'nord';
+    /* La consigne du moment, et si elle est « immobile » (la boucle peut
+       alors s’arrêter une fois l’aiguille posée). `portee` : jusqu’où va la
+       ligne de cap, en px depuis le moyeu. */
+    const consigne = (t: number): { cap: number; fixe: boolean; mode: Mode; portee: number; nom: string } => {
+      /* Téléphone à boussole : le vrai nord remplace la porte la plus proche
+         (le clavier garde la priorité). */
+      const porte = focus ?? survol ?? (capTelephone === null ? proche : null);
+      if (porte) {
+        const r = porte.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const cap = versPoint(cx, cy);
+        if (cap !== null) {
+          const m = moyeu();
+          const d = Math.hypot(cx - m.x, cy - m.y);
+          const bord = jusquAuBord(r, m, (cx - m.x) / d, (cy - m.y) / d);
+          return { cap, fixe: true, mode: 'porte', portee: (bord ?? d) - 14, nom: nomDe(porte) };
+        }
+      }
+      if (capTelephone !== null) {
+        // Le téléphone vise `capTelephone` : le nord est de l’autre côté.
+        return { cap: -capTelephone, fixe: true, mode: 'nord', portee: 0, nom: '' };
+      }
+      if (curseur) {
+        const cap = versPoint(curseur.x, curseur.y);
+        const m = moyeu();
+        const portee = Math.hypot(curseur.x - m.x, curseur.y - m.y) - 18;
+        return { cap: cap ?? angle, fixe: true, mode: 'curseur', portee, nom: '' };
+      }
+      /* Au repos, l'aiguille se pose et ne bouge plus : l'hésitation sans fin
+         était une boucle de plus, hors des trois que garde le propriétaire
+         (relecture du 2026-10-15). Elle bouge encore quand on la vise. */
+      void t;
+      return { cap: 0, fixe: true, mode: 'repos', portee: 0, nom: '' };
+    };
+
+    /* L’aiguille, la ligne de cap et la lecture, posées ensemble dans la
+       MÊME image (une seule boucle requestAnimationFrame pour tout). */
+    let texte = 'CAP 000° — NORD';
+    const texteRepos = 'CAP 000° — NORD';
+    const DIRECTIONS = ['NORD', 'NORD-EST', 'EST', 'SUD-EST', 'SUD', 'SUD-OUEST', 'OUEST', 'NORD-OUEST'];
+    let modeAffiche: Mode = 'repos';
+    const dessiner = (mode: Mode, portee: number, nom: string) => {
+      pivot.setAttribute('transform', `rotate(${angle.toFixed(2)})`);
+      if (mode === 'nord') {
+        ligne.setAttribute('y2', (-POINTE).toFixed(1));
+      } else if (mode !== 'repos') {
+        // px → unités du repère 840 ; cible trop proche (sur le cadran) :
+        // la ligne se réduit à rien.
+        const unites = (portee * 840) / svg.getBoundingClientRect().width;
+        ligne.setAttribute('y2', (-Math.max(POINTE, unites)).toFixed(1));
+      }
+      if (mode !== modeAffiche) {
+        svg.classList.toggle('vise', mode !== 'repos' && mode !== 'nord');
+        svg.classList.toggle('vise-porte', mode === 'porte');
+        modeAffiche = mode;
+      }
+      const cap = String(Math.round(((angle % 360) + 360) % 360) % 360).padStart(3, '0');
+      let nouveau = mode === 'repos' ? texteRepos : `CAP ${cap}°${nom ? ` — ${nom}` : ''}`;
+      if (mode === 'nord') {
+        // Le cap du TÉLÉPHONE (l’opposé de l’angle de l’aiguille), et sa direction.
+        const c = Math.round((((-angle) % 360) + 360) % 360) % 360;
+        nouveau = `CAP ${String(c).padStart(3, '0')}° — ${DIRECTIONS[Math.round(c / 45) % 8]}`;
+      }
+      if (nouveau !== texte) {
+        lecture.textContent = nouveau;
+        texte = nouveau;
+      }
+    };
+
+    /* Ressort amorti : ω (raideur) et ζ (amortissement) selon ce qui est visé.
+       ζ < 1 : un léger dépassement, comme une aiguille aimantée qui se pose. */
+    const RESSORT = {
+      porte: { w: 10, z: 0.6 },
+      repos: { w: 7, z: 0.6 },
+    } as const;
+
+    const image = (t: number) => {
+      boucle = 0;
+      const dt = Math.min(0.05, avant ? (t - avant) / 1000 : 1 / 60);
+      avant = t;
+      const { cap: brut, fixe, mode, portee, nom } = consigne(t);
+      // Le plus court chemin : jamais un tour complet pour aller de -170° à 170°.
+      let cap = brut;
+      while (cap - angle > 180) cap -= 360;
+      while (cap - angle < -180) cap += 360;
+
+      if (mode === 'nord') {
+        // Le téléphone : lissage de 120 ms, sans rebond. Le capteur tremble
+        // d’un degré ou deux ; le lissage le cache sans retard visible.
+        vitesse = 0;
+        angle += (cap - angle) * (1 - Math.exp(-dt / 0.12));
+      } else if (mode === 'curseur') {
+        // Le curseur : l’aiguille le suit EXACTEMENT. Un lissage de 25 ms
+        // seulement (pas de ressort, aucun dépassement), dans les deux modes :
+        // à l’arrêt du curseur, la pointe est sur lui au dixième de degré.
+        vitesse = 0;
+        angle += (cap - angle) * (1 - Math.exp(-dt / 0.025));
+      } else if (mouvementPermis()) {
+        const { w, z } = RESSORT[mode as 'porte' | 'repos'];
+        const pas = Math.ceil(dt / 0.008);
+        const h = dt / pas;
+        for (let i = 0; i < pas; i++) {
+          vitesse += (w * w * (cap - angle) - 2 * z * w * vitesse) * h;
+          angle += vitesse * h;
+        }
+      } else {
+        // Approche exponentielle, τ = 60 ms : posée en ~250 ms, sans rebond.
+        vitesse = 0;
+        angle += (cap - angle) * (1 - Math.exp(-dt / 0.06));
+      }
+      dessiner(mode, portee, nom);
+
+      const pose = Math.abs(cap - angle) < 0.05 && Math.abs(vitesse) < 0.05;
+      if (pose && fixe) {
+        // Posée : on ramène l’angle dans ]-180°, 180°] (même position).
+        angle = ((((cap + 180) % 360) + 360) % 360) - 180;
+        vitesse = 0;
+        dessiner(mode, portee, nom);
+        avant = 0;
+        return;
+      }
+      if (visible) boucle = requestAnimationFrame(image);
+      else avant = 0;
+    };
+    const relancer = () => {
+      if (vivante && visible && !boucle) boucle = requestAnimationFrame(image);
+    };
+
+    /* --- Souris et clavier --------------------------------------------- */
+    const souris = (e: PointerEvent) => e.pointerType !== 'touch';
+    for (const porte of portes) {
+      porte.addEventListener('pointerenter', (e) => {
+        if (!souris(e)) return;
+        survol = porte;
+        reveiller();
+        relancer();
+      });
+      porte.addEventListener('pointerleave', (e) => {
+        if (!souris(e) || survol !== porte) return;
+        survol = null;
+        relancer();
+      });
+      porte.addEventListener('focusin', () => {
+        window.clearTimeout(delaiFocus);
+        focus = porte;
+        reveiller();
+        relancer();
+      });
+      porte.addEventListener('focusout', () => {
+        delaiFocus = window.setTimeout(() => {
+          if (focus === porte) focus = null;
+          relancer();
+        }, 350);
+      });
+    }
+    /* Le relais vidéo → aiguille vivante. Appelé à la fin du dessin, OU dès
+       que le visiteur interagit (souris dans la zone, bouton survolé ou
+       sélectionné) : l’aiguille répond tout de suite, sans attendre la fin
+       de la vidéo — le cadran complet remplace le dessin en cours. */
+    const reveiller = () => {
+      if (vivante) return;
+      vivante = true;
+      boussole.classList.add('fini');
+      if (!video.paused) video.pause();
+      relancer();
+    };
+
+    /* La zone du curseur : l’en-tête de la section, PROLONGÉ jusqu’au bord
+       droit de l’écran — la boussole déborde de l’en-tête dans la marge, et
+       le curseur posé sur sa partie débordante doit aussi être suivi. D’où
+       un écouteur sur la fenêtre (passif) et un test de rectangle, plutôt
+       que pointerenter/leave sur l’en-tête. */
+    let dedans = false;
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!souris(e) || !visible) return;
+        const r = zone.getBoundingClientRect();
+        const ici = e.clientY >= r.top && e.clientY <= r.bottom && e.clientX >= r.left;
+        if (ici) {
+          reveiller();
+          window.clearTimeout(delaiCurseur);
+          dedans = true;
+          curseur = { x: e.clientX, y: e.clientY };
+          relancer();
+        } else if (dedans) {
+          dedans = false;
+          window.clearTimeout(delaiCurseur);
+          delaiCurseur = window.setTimeout(() => {
+            curseur = null;
+            relancer();
+          }, 500);
+        }
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () => {
+      if (!dedans) return;
+      dedans = false;
+      window.clearTimeout(delaiCurseur);
+      delaiCurseur = window.setTimeout(() => {
+        curseur = null;
+        relancer();
+      }, 500);
+    });
+
+    /* --- Tactile : la porte la plus proche du centre de l’écran --------- */
+    let attenteDefilement = 0;
+    const plusProche = () => {
+      attenteDefilement = 0;
+      if (!tactile.matches) {
+        proche = null;
+      } else {
+        const milieu = window.innerHeight / 2;
+        let meilleure: HTMLElement | null = null;
+        let ecart = Infinity;
+        for (const porte of portes) {
+          const r = porte.getBoundingClientRect();
+          const d = Math.abs(r.top + r.height / 2 - milieu);
+          if (d < ecart) {
+            ecart = d;
+            meilleure = porte;
+          }
+        }
+        proche = meilleure;
+      }
+      relancer();
+    };
+    /* Le défilement déplace aussi le moyeu sous un curseur immobile, et les
+       portes : on recalcule (une fois par image au plus). */
+    const auDefilement = () => {
+      if (!visible || attenteDefilement) return;
+      attenteDefilement = requestAnimationFrame(plusProche);
+    };
+    window.addEventListener('scroll', auDefilement, { passive: true });
+    window.addEventListener('resize', auDefilement, { passive: true });
+
+    /* --- Téléphone : la vraie boussole ----------------------------------- */
+    /* Cap du téléphone en degrés (0 = nord, sens horaire), ou null tant que
+       le capteur n'a rien donné (ordinateur, téléphone sans boussole, refus).
+       Le capteur n'est écouté que boussole à l'écran : pas de batterie usée
+       ailleurs sur la page. */
+    let capTelephone: number | null = null;
+    type Orientation = DeviceOrientationEvent & { webkitCompassHeading?: number };
+    type AvecPermission = { requestPermission?: () => Promise<'granted' | 'denied'> };
+    const permission = (window.DeviceOrientationEvent as unknown as AvecPermission | undefined)
+      ?.requestPermission;
+    const evenement =
+      'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+    const angleEcran = () => screen.orientation?.angle ?? 0;
+    const surCapteur = (e: Event) => {
+      const o = e as Orientation;
+      let c: number | null = null;
+      if (typeof o.webkitCompassHeading === 'number' && o.webkitCompassHeading >= 0) {
+        c = o.webkitCompassHeading; // iPhone : déjà par rapport au nord
+      } else if (o.absolute && o.alpha !== null) {
+        c = 360 - o.alpha; // Android : alpha tourne dans l'autre sens
+      }
+      if (c === null) return;
+      c = (c + angleEcran()) % 360;
+      // Sous un demi-degré, rien ne bouge : l'aiguille peut se poser.
+      if (capTelephone !== null && Math.abs((((c - capTelephone) % 360) + 540) % 360 - 180) < 0.5) return;
+      capTelephone = c;
+      invite = false;
+      if (activer) activer.hidden = true;
+      reveiller();
+      relancer();
+    };
+    let ecoute = false;
+    let invite = false; // le bouton « Activer la boussole » est proposé
+    let attenteCapteur = 0;
+    const ecouter = (oui: boolean) => {
+      if (oui === ecoute || !tactile.matches) return;
+      ecoute = oui;
+      window.clearTimeout(attenteCapteur);
+      if (!oui) {
+        window.removeEventListener(evenement, surCapteur);
+        return;
+      }
+      window.addEventListener(evenement, surCapteur);
+      // Muet au bout d'une seconde alors qu'une autorisation existe : il
+      // faut la demander, et seul un toucher le peut.
+      attenteCapteur = window.setTimeout(() => {
+        if (capTelephone === null && permission) {
+          invite = true;
+          if (activer) activer.hidden = false;
+        }
+      }, 1000);
+    };
+    const activer = boussole.parentElement?.querySelector<HTMLButtonElement>('.boussole__activer') ?? null;
+    /* La demande d'accès : appelée DIRECTEMENT dans le geste (rien
+       d'asynchrone avant), sinon Safari la refuse sans rien demander. */
+    const demander = () => {
+      if (!invite || !permission) return;
+      permission
+        .call(window.DeviceOrientationEvent)
+        .then((r) => {
+          invite = false;
+          if (activer) activer.hidden = true;
+          if (r !== 'granted') return;
+          // Réabonnement : certains navigateurs n'envoient rien aux écouteurs
+          // posés avant l'autorisation.
+          ecoute = false;
+          window.removeEventListener(evenement, surCapteur);
+          ecouter(visible);
+          relancer();
+        })
+        .catch(() => {});
+    };
+    activer?.addEventListener('click', demander);
+    boussole.addEventListener('click', demander);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entrees) => {
+        visible = entrees.some((e) => e.isIntersecting);
+        ecouter(visible);
+        if (visible) plusProche();
+      }).observe(boussole);
+    } else {
+      visible = true;
+      ecouter(true);
+    }
+
+    /* --- La vidéo, puis le relais ---------------------------------------- */
+
+    // Mouvement réduit compris (décision du propriétaire) : seule l’hésitation
+    // au repos et le ressort de l’aiguille dépendent du réglage.
+    if ('IntersectionObserver' in window) {
+      // L’affiche (dernière image) n’est chargée que si la vidéo va jouer.
+      boussole.classList.add('joue');
+      video.poster = video.dataset.affiche ?? '';
+      video.preload = 'auto';
+      video.addEventListener('ended', reveiller);
+      video.addEventListener('error', reveiller, true);
+      quandVisible(video, () => {
+        // Dessin un peu plus vif (≈ 4,7 s au lieu de 7) : l’aiguille devient
+        // vivante plus tôt, même si personne ne touche à la souris.
+        video.playbackRate = 1.5;
+        video.play().catch(reveiller);
+        // Filet : lecture refusée (économie d’énergie, réseau) → l’état fixe.
+        window.setTimeout(() => {
+          if (video.currentTime === 0 || video.paused) {
+            if (!video.ended) reveiller();
+          }
+        }, 2500);
+      });
+    } else {
+      reveiller();
+    }
+  }
+</script>
+
+<style>
+  .boussole {
+    margin: 0;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* `pointer-events: auto` : le conteneur (.carrieres__boussole) laisse
+     passer les touchers vers les portes ; sans cette ligne, le doigt
+     tombait sur l'en-tête et le bouton ne recevait rien (diagnostic sur
+     iPhone, 2026-10-16). */
+  .boussole__activer {
+    display: block;
+    margin: var(--e-3) auto 0;
+    pointer-events: auto;
+    position: relative;
+  }
+  .boussole__scene {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  /* Le cadran et la vidéo : même boîte, même fondu. Le fond de l'image est
+     encodé un peu PLUS CLAIR que le papier, et `darken` garde la plus sombre
+     des deux couleurs : le fond devient exactement le papier, la gravure
+     reste intacte. Aucun transform/filter/opacity/z-index sur les ANCÊTRES,
+     sinon le fondu se fait sur du transparent et le fond réapparaît. */
+  .boussole__cadran,
+  .boussole__video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: darken;
+    -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+  }
+  /* Le fond cartographique : sous le cadran (le `darken` du cadran le laisse
+     voir à travers son papier), très clair, effacé vers les bords pour ne
+     rester que derrière la boussole. */
+  .boussole__carte {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  }
+  .boussole__niveaux,
+  .boussole__canevas {
+    fill: none;
+    stroke: var(--encre-4);
+    stroke-linejoin: round;
+  }
+  .boussole__niveaux {
+    stroke-width: 1.5;
+    opacity: 0.75;
+  }
+  .boussole__canevas {
+    stroke-width: 1;
+    stroke-dasharray: 2 7;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  .boussole__aiguille {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* Les traits de la gravure : encre, 2,6 unités (≈ 2,6 px de la source). */
+  .boussole__trait {
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .boussole__trait--fin {
+    stroke-width: 2.3;
+  }
+  .boussole__hachure {
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    opacity: 0.65;
+  }
+  .boussole__moyeu {
+    fill: var(--fond);
+    stroke: var(--encre);
+    stroke-width: 2.8;
+  }
+  .boussole__ombre {
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 1.4;
+    opacity: 0.6;
+    stroke-linecap: round;
+  }
+  .boussole__ombre--large {
+    stroke-width: 1.2;
+    opacity: 0.45;
+  }
+
+  /* La ligne de cap : pointillé d'encre, bleu quand une porte est visée ;
+     elle n'existe que quand l'aiguille vise quelque chose. */
+  .boussole__ligne {
+    fill: none;
+    stroke: var(--encre-2);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0 11;
+    opacity: 0;
+    transition:
+      opacity var(--d-long) var(--courbe),
+      stroke var(--d-court) var(--courbe);
+  }
+  .boussole__aiguille.vise .boussole__ligne {
+    opacity: 1;
+  }
+  .boussole__nord {
+    transition: stroke var(--d-court) var(--courbe);
+  }
+  .boussole__aiguille.vise-porte .boussole__nord,
+  .boussole__aiguille.vise-porte .boussole__ligne {
+    stroke: var(--primaire);
+  }
+
+  /* La lecture du cap, sous le boîtier, alignée sur le bord GAUCHE du
+     cadran : elle reste lisible quand la boussole sort de l'écran à droite. */
+  .boussole__lecture {
+    position: absolute;
+    top: 93.6%;
+    left: 14%;
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--texte-2);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  /* La vidéo n'existe que si le script la fait jouer (`.joue`) : sans
+     JavaScript, le cadran et l'aiguille suffisent. */
+  .boussole__video {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .boussole.joue .boussole__video {
+    visibility: visible;
+    opacity: 1;
+  }
+  .boussole.joue .boussole__cadran,
+  .boussole.joue .boussole__aiguille {
+    opacity: 0;
+  }
+  /* Le relais : la vidéo s'efface, le cadran et l'aiguille SVG apparaissent,
+     au même angle et au même pixel. */
+  .boussole.joue.fini .boussole__video {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--d-long) var(--courbe),
+      visibility 0s linear var(--d-long);
+  }
+  .boussole.joue.fini .boussole__cadran,
+  .boussole.joue.fini .boussole__aiguille {
+    opacity: 1;
+    transition: opacity var(--d-long) var(--courbe);
+  }
+</style>

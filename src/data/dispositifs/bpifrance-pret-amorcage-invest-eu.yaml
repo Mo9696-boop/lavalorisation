@@ -1,0 +1,48 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-pret-amorcage-invest-eu
+nom: Prêt d'amorçage Invest EU
+nom_complet: Prêt amorçage Invest EU (Bpifrance)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: 50000
+montant_max: 300000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  PME innovante de moins de 5 ans en amorçage, ayant récemment reçu une aide à l'innovation (régime RDI) ; 300 000 € avec
+  garantie régionale.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-invest-eu
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-invest-eu
+  titre: Prêt amorçage Invest EU — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- Fonds européen d'investissement (garantie InvestEU)
+resume: Prêt sans garantie de 50 000 à 100 000 € pour la trésorerie avant une levée de fonds.
+region: null
+conditions:
+- PME innovante de moins de 5 ans, en amorçage
+- Avoir récemment reçu une aide à l'innovation (régime RDI)
+- Prêt limité aux fonds propres et quasi-fonds propres de l'entreprise
+- Au-delà de 100 000 €, garantie de la Région nécessaire

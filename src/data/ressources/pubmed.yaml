@@ -1,0 +1,85 @@
+# Ressources — lot E du 2026-10-23.
+id: pubmed
+titre: "PubMed"
+type: outil
+organisme: "National Library of Medicine (NCBI, NIH)"
+url: "https://pubmed.ncbi.nlm.nih.gov/"
+langue: en
+section: ressources
+resume: "Base gratuite de références et résumés en biomédecine et sciences de la vie, tenue par la bibliothèque nationale de médecine américaine. Elle renvoie souvent vers le texte intégral chez l’éditeur ou dans PubMed Central."
+stades:
+  - recherche
+  - detection-protection
+  - maturation
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Que dit la littérature biomédicale sur ce sujet ?"
+etapes:
+  - geste: taper
+    titre: Taper sujet et affiliation
+    cible: null
+    saisie: Institut Pasteur[ad] AND dengue
+    resultat: 765 résultats, triés par « Best match ».
+    adresse: null
+  - geste: filtrer
+    titre: Garder les revues récentes
+    cible: Review, puis 5 years
+    saisie: null
+    resultat: Il reste 20 résultats, dont une méta-analyse du Lancet Microbe (2025).
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir la revue en français
+    cible: Dengue treatments and vaccines
+    saisie: null
+    resultat: Med Sci (Paris) 2025, unité Arbovirus et insectes vecteurs, Institut Pasteur ; « Free article ».
+    adresse: null
+  - geste: lire
+    titre: Lire le résumé
+    cible: Abstract
+    saisie: null
+    resultat: Aucun traitement spécifique ; vaccins existants limités ; 86 références citées.
+    adresse: null
+cas_usage:
+  - "Faire l’état de l’art d’un projet en santé"
+  - "Vérifier une divulgation avant un dépôt de brevet"
+  - "Retrouver les publications d’une équipe biomédicale"
+forces:
+  - "Gratuit, maintenu par un organisme public"
+  - "Indexation MeSH dans MEDLINE"
+  - "Liens vers le texte intégral quand il existe"
+limites:
+  - "Pas de texte intégral dans PubMed lui-même"
+  - "Centré sur la biomédecine et les sciences de la vie"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 40000000
+    unite: null
+    libelle: "références et résumés au minimum"
+    source: "https://pubmed.ncbi.nlm.nih.gov/about/"
+    consulte_le: 2026-10-23
+liens:
+  - clinicaltrials-gov
+  - hal
+  - google-patents
+organisation: null
+logo: null
+sources:
+  - url: "https://pubmed.ncbi.nlm.nih.gov/about/"
+    document: null
+    titre: "PubMed — About"
+    consulte_le: 2026-10-23
+  - url: "https://pubmed.ncbi.nlm.nih.gov/?term=Institut+Pasteur%5Bad%5D+AND+dengue"
+    document: null
+    titre: PubMed — résultats « Institut Pasteur[ad] AND dengue »
+    consulte_le: 2026-10-23
+  - url: "https://pubmed.ncbi.nlm.nih.gov/?term=Institut+Pasteur%5Bad%5D+AND+dengue&filter=pubt.review&filter=datesearch.y_5&format=abstract"
+    document: null
+    titre: PubMed — mêmes résultats filtrés Review et 5 years, format Abstract
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

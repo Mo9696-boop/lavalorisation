@@ -1,0 +1,61 @@
+# Village by CA — Champagne-Bourgogne (Dijon, site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-le-village-by-ca-champagne-bourgogne"
+nom: "Village by CA Champagne-Bourgogne"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "833973001"
+siret: "83397300100039"
+date_creation: null
+remplace_par: null
+region: "Bourgogne-Franche-Comté"
+departement: "21"
+adresse: "16 RUE DE L'HOPITAL 21000 DIJON"
+chef_de_file: null
+rattachement: "Réseau Le Village by CA (Crédit Agricole)"
+nature: "SAS (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Dijon"
+site_web: "https://dijon.levillagebyca.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Héberge et suit des start-up à Dijon, dans la Cité internationale de la gastronomie et du vin : bureaux, coworking, salles de réunion et mises en relation avec les entreprises partenaires."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://dijon.levillagebyca.com/"
+    titre: "Site officiel — Village by CA Champagne-Bourgogne"
+    consulte_le: 2026-09-29
+  - url: "https://dijon.levillagebyca.com/mentions-legales/"
+    titre: "Mentions légales — Village by CA Champagne-Bourgogne"
+    consulte_le: 2026-09-29
+  - url: "https://levillagebyca.com/le-reseau/"
+    titre: "Le réseau — Le Village by CA"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/833973001"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — VILLAGE BY CA CB"
+    consulte_le: 2026-10-03
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Les mentions légales donnent l’éditeur et l’adresse (16 rue de l’Hôpital, 21000 Dijon) ; le registre inscrit la SAS « VILLAGE BY CA CB » à cette même adresse (recherche-entreprises.api.gouv.fr, relu le 2026-10-03) : SIREN, SIRET et siège en sont repris."

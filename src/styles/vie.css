@@ -1,0 +1,86 @@
+/* ==================================================================
+   « Vie » de l'accueil — essai du 2026-10-14 (demande du propriétaire :
+   la page défilait « comme un document », sans couleur ni mouvement).
+
+   RÉVERSIBLE : ce fichier et src/scripts/vie.ts ne font effet que si
+   <html> porte data-vie (posé par Base.astro sur l'accueil seulement).
+   Pour revenir en arrière : retirer data-vie dans Base.astro.
+
+   Quatre choses :
+   1. des disques de couleur pâle, par touches (ni derrière les planètes, ni
+      dans Les bases, ni dans Financement : retirés à la demande du
+      propriétaire, 2026-10-14) ;
+   2. une barre de progression aux couleurs des six stades, en haut ;
+   3. titres, cartes et textes glissent en place quand on arrive dessus
+      (vie.ts, une seule fois) ;
+   4. les grands nombres comptent jusqu'à leur valeur (vie.ts, une fois).
+   Le haut de page (dessin du chercheur) n'est pas touché : son fondu
+   (mix-blend-mode) ne supporte ni opacité ni déplacement sur ses parents.
+   ================================================================== */
+
+/* --- 1. Des formes de couleur, par touches ------------------------- */
+/*
+ * Le fond reste le papier beige partout (retour du 2026-10-14 : des sections
+ * entièrement colorées, « c'est brutal »). La couleur vient en grands disques
+ * pâles, posés derrière une figure ou dans un coin, et coupés par le bord.
+ *
+ * Ce sont des images de fond (radial-gradient) : pas de pseudo-élément ni de
+ * z-index, donc rien ne passe devant le texte et le fondu des dessins
+ * (mix-blend-mode) reste intact — la plante et la boussole se posent même
+ * directement sur leur disque.
+ */
+html[data-vie] {
+  --vie-vert: #dcefe5;
+  --vie-rose: #f5e1eb;
+}
+html[data-vie] :is(#ecosysteme, #carriere) {
+  background-repeat: no-repeat;
+}
+/* Écosystème : un disque vert derrière la plante. */
+html[data-vie] #ecosysteme {
+  background-image: radial-gradient(circle, var(--vie-vert) 69.5%, transparent 70%);
+  background-size: min(42rem, 90vw) min(42rem, 90vw);
+  background-position: 92% 60%;
+}
+/* Carrière : un disque rose derrière la boussole, sous la trame de points. */
+html[data-vie] #carriere {
+  background-image:
+    radial-gradient(var(--n-400) 1.5px, transparent 1.5px),
+    radial-gradient(circle, var(--vie-rose) 69.5%, transparent 70%);
+  background-size:
+    32px 32px,
+    min(38rem, 90vw) min(38rem, 90vw);
+  background-position:
+    -1px -1px,
+    88% 35%;
+  background-repeat: repeat, no-repeat;
+}
+
+/* --- 2. La barre de progression ------------------------------------ */
+.vie-progression {
+  display: none;
+}
+html[data-vie] .vie-progression {
+  display: block;
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--stade-1),
+    var(--stade-2),
+    var(--stade-3),
+    var(--stade-4),
+    var(--stade-5),
+    var(--stade-6)
+  );
+  transform-origin: 0 50%;
+  transform: scaleX(var(--vie-avance, 0));
+}
+
+/* --- 3. Les apparitions : état de départ, posé par vie.ts ----------- */
+html[data-vie] .vie-attente {
+  opacity: 0;
+}

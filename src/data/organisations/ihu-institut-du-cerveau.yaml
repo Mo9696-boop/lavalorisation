@@ -1,0 +1,78 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - SIREN, SIRET, adresse et date de creation de la fondation lus dans le registre des entreprises (absents du document)
+id: ihu-institut-du-cerveau
+nom: "Institut du Cerveau"
+nom_complet: "Institut du Cerveau et de la Moelle Épinière"
+sigle: "ICM"
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "501616122"
+siret: "50161612200013"
+date_creation: "2006-09-13"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "47 boulevard de l’Hôpital, 75013 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Fondation reconnue d’utilité publique"
+ville:
+  - "Paris"
+site_web: "https://institutducerveau.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Maladies du système nerveux"
+mission: "Comprendre le cerveau et accélérer la découverte de nouveaux traitements pour les maladies du système nerveux, en associant recherche fondamentale, recherche clinique et innovation à l’hôpital Pitié-Salpêtrière."
+ecosysteme: "Partenaires du projet déclarés à l’ANR : Sorbonne Université, AP-HP, Inserm, CNRS, Fondation pour la recherche sur Alzheimer (IFRAD). Situé à l’hôpital Pitié-Salpêtrière (AP-HP). Membre du noyau opérationnel du biocluster Brain & Mind. Membre du consortium MEDITWIN (jumeaux numériques), annoncé le 11 décembre 2023."
+voies_valorisation:
+  - "Création de start-up (incubation)"
+  - "Partenariats industriels"
+  - "Essais cliniques"
+  - "Plateformes"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — premier appel IHU (Investissements d’avenir), sélection 2011 ; projet « Institut de Neurosciences Translationnelles de Paris » (IHU-A-ICM)"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (Investissements d’avenir), montant cumulé, juin 2011 – décembre 2028"
+    valeur: 82213973
+    annee: 2026
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-10-IAHU-0006"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-10-IAHU-0006"
+    titre: "ANR, fiche du projet 10-IAHU-0006 (IHU-A-ICM)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/501616122"
+    titre: "Annuaire des entreprises, fiche SIREN 501616122"
+    consulte_le: 2026-10-03
+  - url: "https://www.vie-publique.fr/files/rapport/pdf/300110.pdf"
+    titre: "Cour des comptes, « La Fondation Institut du Cerveau et de la Moelle épinière – ICM », exercices 2020 à 2023 (septembre 2025)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2024/France2030-IHU-synthese-suivi_2011-2022.pdf"
+    titre: "ANR, synthèse du suivi de l’action IHU 2011-2022"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/7-ihu-lies-lap-hp-laureats-dans-le-cadre-de-lappel-projets"
+    titre: "AP-HP, « 7 IHU liés à l’AP-HP lauréats dans le cadre de l’appel à projets “Instituts Hospitalo-Universitaires – IHU 3” de l’Agence Nationale de la Recherche » (16 mai 2023)"
+    consulte_le: 2026-09-26
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 1
+notes: "Créé en fondation reconnue d’utilité publique par décret du 13 septembre 2006 ; l’institut abrite l’« IHU-A-ICM » (Cour des comptes). Sa Direction de l’Innovation a sa propre fiche parmi les services de valorisation."
+note_publique: "Fondation reconnue d’utilité publique créée par décret du 13 septembre 2006 ; l’institut abrite l’« IHU-A-ICM ». Sa Direction de l’Innovation a sa propre fiche."

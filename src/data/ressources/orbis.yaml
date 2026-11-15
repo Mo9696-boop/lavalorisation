@@ -1,0 +1,51 @@
+# Ressources — lot E du 2026-10-23.
+id: orbis
+titre: "Orbis"
+type: outil
+organisme: "Moody’s (ex-Bureau van Dijk)"
+url: "https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis.html"
+langue: en
+section: ressources
+resume: "Base mondiale de Moody’s sur les entreprises, cotées ou non : données financières comparables d’un pays à l’autre, liens d’actionnariat, bénéficiaires effectifs, fusions-acquisitions. Utile pour évaluer un partenaire industriel étranger et son groupe."
+stades:
+  - maturation
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Juriste"
+  - "Chercheur"
+acces: payant
+langues:
+  - en
+question: "Ce partenaire étranger est-il solide, et qui le contrôle ?"
+etapes: []
+sans_etapes: compte
+cas_usage:
+  - "Remonter la chaîne d’actionnaires d’un licencié"
+  - "Comparer les comptes d’industriels de plusieurs pays"
+  - "Contrôler sanctions et personnes exposées avant signature"
+forces:
+  - "Couverture mondiale, sociétés privées comprises"
+  - "Structures de groupe et bénéficiaires effectifs"
+  - "Données financières standardisées entre pays"
+limites:
+  - "Payant : l’accès passe souvent par la bibliothèque de votre établissement"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 650000000
+    unite: null
+    libelle: "entreprises dans le monde, au minimum"
+    source: "https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis.html"
+    consulte_le: 2026-10-23
+liens:
+  - annuaire-entreprises
+  - cordis
+organisation: null
+logo: null
+sources:
+  - url: "https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis.html"
+    document: null
+    titre: "Moody’s — Orbis (contenu, couverture, accès)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

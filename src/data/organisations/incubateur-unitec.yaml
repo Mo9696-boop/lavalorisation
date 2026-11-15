@@ -1,0 +1,58 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-unitec
+nom: Unitec
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "377964044"
+date_creation: "1990-03-06"
+siret: "37796404400061"
+remplace_par: null
+region: Nouvelle-Aquitaine
+departement: "33"
+adresse: PARC SCIENTIFIQUE UNITEC 1 2 ALLEE DU DOYEN GEORGES BRUS, 33600 PESSAC
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Pessac
+site_web: https://unitec.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/377964044
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Structure d'accompagnement de start-up de l'agglomération bordelaise, sans prise de participation.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 4. Deeptech / technologie de rupture
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://unitec.fr/
+    titre: Site officiel — Unitec
+    consulte_le: "2026-10-03"
+  - url: https://unitec.fr/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/377964044
+    titre: Annuaire des Entreprises (INSEE/INPI) — UNITEC, SIREN 377964044, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Nom précédent dans la fiche : « UNITEC ». Mission reformulée d'après la présentation du site officiel. Les mentions légales donnent le SIRET 37796404400038 (ancien établissement) ; le siège actuel au registre est le SIRET 37796404400061 (parc scientifique Unitec, Pessac)."

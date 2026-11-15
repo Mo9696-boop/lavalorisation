@@ -1,0 +1,47 @@
+# PEPITE — réseau national (33 pôles).
+id: pepite-3ef
+nom: "Pépite 3EF"
+nom_complet: null
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+ville: []
+site_web: "https://pepite-3ef.pepitizy.fr/fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
+stades: 
+  - incubation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://www.pepite-france.fr/trouver-mon-pepite-pepite-france/
+    titre: "Trouver mon Pépite — Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://pepite-3ef.pepitizy.fr/fr
+    titre: "Site officiel — Pépite 3EF"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Établissements membres listés par Pépite France : Université Paris-Est Créteil (UPEC), Université Gustave Eiffel, École des Ponts ParisTech, École nationale vétérinaire d’Alfort, ESIEE Paris, ESTP, EIVP, ENSG-Géomatique, ENSA Paris-Belleville, ICAM Grand Paris Sud."
+note_publique: "Établissements membres : Université Paris-Est Créteil, Université Gustave Eiffel, École des Ponts ParisTech, École nationale vétérinaire d’Alfort, ESIEE Paris, ESTP, EIVP, ENSG-Géomatique, ENSA Paris-Belleville et ICAM Grand Paris Sud."

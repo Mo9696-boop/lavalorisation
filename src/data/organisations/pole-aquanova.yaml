@@ -1,0 +1,66 @@
+# Pôle de compétitivité — annuaire DGE des pôles labellisés (phase V, 2023-2026).
+# Vérifié le 2026-09-29 : fiche DGE, site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+id: pole-aquanova
+nom: Aquanova
+nom_complet: Aquanova, pôle Eau de la Loire au Rhin
+sigle: null
+type: pole-competitivite
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "509637815"
+date_creation: "2008-05-15"
+siret: "50963781500069"
+remplace_par: null
+region: Île-de-France
+departement: "92"
+adresse: AGENCE DE L EAU SEINE NORMANDIE 12 RUE DE L'INDUSTRIE, 92400 COURBEVOIE
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Courbevoie
+site_web: https://www.poleaquanova.fr/
+page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/aquanova
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - Centre-Val de Loire
+  - Grand Est
+mission: "Pôle de compétitivité de l’eau (Centre-Val de Loire, Grand Est), issu de DREAM et HYDREOS : monte des projets d’innovation sur la quantité et la qualité de l’eau."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - Eau
+effectif: null
+label: Pôle de compétitivité labellisé par l'État et les Régions pour la phase V (2023-2026)
+label_valide_jusqu_a: "2026"
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/aquanova
+    titre: "DGE — Annuaire des pôles de compétitivité : fiche Aquanova"
+    consulte_le: "2026-09-29"
+  - url: https://www.entreprises.gouv.fr/priorites-et-actions/autonomie-strategique/soutenir-linnovation-dans-les-secteurs-strategiques-de-5
+    titre: DGE — Présentation des pôles de compétitivité (52 pôles labellisés ; page mise à jour le 27 juillet 2026)
+    consulte_le: "2026-09-29"
+  - url: https://presse.economie.gouv.fr/bruno-le-maire-et-christophe-bechu-annoncent-la-labellisation-de-deux-poles-de-competitivite-sur-la-thematique-eau-pour-la-phase-v-2023-2026/
+    titre: Communiqué de presse n°1533 du 7 février 2024 — labellisation de deux pôles Eau pour la phase V (2023-2026)
+    consulte_le: "2026-09-29"
+  - url: https://www.poleaquanova.fr/
+    titre: Site officiel — Aquanova
+    consulte_le: "2026-09-29"
+  - url: https://www.poleaquanova.fr/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/509637815
+    titre: Annuaire des Entreprises (INSEE/INPI) — AQUANOVA POLE EAU DE LA LOIRE AU RHIN, SIREN 509637815, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Régions d'intervention (périmètre) et domaines repris de la fiche DGE ; pôle présent dans l'annuaire DGE des 52 pôles labellisés. Fin de label : 2026, fin de la phase V. Mission reformulée d'après la présentation du site officiel et de la fiche DGE. Le communiqué du 7 février 2024 annonce la labellisation du « Pôle Eau Nord », issu de la fusion de DREAM Eau et Milieux et de HYDREOS (Centre-Val de Loire, Grand Est) ; l'annuaire DGE de 2026 le nomme Aquanova et cite encore les deux équipes DREAM et HYDREOS. Le siège déclaré au registre (et dans les mentions légales) est à Courbevoie, à l'adresse de l'Agence de l'eau Seine-Normandie."
+note_publique: "Issu de la fusion de DREAM Eau et Milieux et d’HYDREOS, labellisé sous le nom « Pôle Eau Nord » (7 février 2024). Siège déclaré à Courbevoie, à l’adresse de l’Agence de l’eau Seine-Normandie."

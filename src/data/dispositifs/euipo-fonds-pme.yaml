@@ -1,0 +1,61 @@
+# Fusion des lots lot-2 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance).
+id: euipo-fonds-pme
+nom: Fonds pour les PME
+nom_complet: Fonds pour les PME 2026 (EUIPO)
+categorie: subvention
+niveau: europeen
+operateur: null
+financeurs:
+- financeur-commission-europeenne
+stades:
+- detection-protection
+beneficiaires:
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: 75
+duree_mois: null
+eligibilite: >-
+  PME établies dans l'Union européenne ou en Ukraine ; remboursement par chèques PI des demandes de brevets, marques, dessins
+  ou modèles et obtentions végétales.
+calendrier:
+  type: date-limite
+  note: >-
+    Édition annuelle ; en 2026, les chèques IP Scan et marques-dessins sont épuisés, les chèques brevets et obtentions végétales
+    restent ouverts.
+echeances:
+- type: cloture
+  date: '2026-12-04'
+  precision: jour
+  libelle: Fin du Fonds pour les PME 2026 (chèques brevets et obtentions végétales encore ouverts)
+  source: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
+- type: ouverture
+  date: '2026-02-02'
+  precision: jour
+  libelle: Début du Fonds pour les PME 2026
+  source: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
+site_web: https://www.euipo.europa.eu
+page_officielle: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
+statut: actif
+sources:
+- url: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
+  document: null
+  titre: Fonds pour les PME 2026 — EUIPO
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: EUIPO
+financeurs_noms:
+- Commission européenne
+resume: Rembourse aux PME européennes une partie des frais de dépôt de titres de propriété intellectuelle.
+region: null
+depenses:
+- frais-pi
+conditions:
+- PME de l'Union européenne
+- Chèques IP Scan et marques-dessins épuisés en 2026 ; chèques brevets et obtentions végétales encore ouverts
+- 'Indications géographiques : 50 % des frais, au plus 2 000 € par bénéficiaire'

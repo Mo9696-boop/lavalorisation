@@ -1,0 +1,59 @@
+---
+/**
+ * Logotype LaValorisation.com — lecture tricolore, direction A (par mot).
+ *
+ * `La` bleu · `Valorisation` encre · `.com` rouge.
+ *
+ * La couleur EST la référence : aucun drapeau n'est dessiné, ni hexagone, ni
+ * bannière. Les deux teintes sont mesurablement autres que celles de l'État —
+ * plus lumineuses et plus saturées (voir scripts/couleurs.mjs, qui refuse
+ * d'écrire si un contraste régresse).
+ *
+ * Le texte est tracé en <text> avec la police du site plutôt qu'en contours :
+ * les polices sont auto-hébergées, donc le rendu est déterministe, et le
+ * logotype reste sélectionnable, traduisible et lisible par un lecteur d'écran.
+ *
+ * Le rouge n'atteint 3:1 sur fond clair qu'en GRAND texte : `hauteur` ne
+ * descend donc pas sous 24 px, seuil au-delà duquel WCAG admet 3:1.
+ */
+interface Props {
+  hauteur?: number;
+  /** Une seule couleur : impression, favicon, fond coloré. */
+  mono?: boolean;
+  /** Force le clair quel que soit le thème — logotype dans un bandeau d'encre. */
+  surSombre?: boolean;
+  /** Décoratif quand le nom du site est déjà annoncé à côté. */
+  decoratif?: boolean;
+}
+const { hauteur = 32, mono = false, surSombre = false, decoratif = false } = Astro.props;
+
+// La part neutre suit le thème : figée sur l'encre, elle disparaissait en sombre.
+const neutre = mono ? 'currentColor' : surSombre ? 'var(--n-0)' : 'var(--logo-neutre)';
+const bleu = mono ? 'currentColor' : surSombre ? '#7f9dff' : 'var(--lv-bleu)';
+const rouge = mono ? 'currentColor' : 'var(--lv-rouge)';
+
+const BOITE = [0, 0, 300, 40];
+const largeur = Math.round((hauteur * BOITE[2]) / BOITE[3]);
+const etiquette = 'LaValorisation.com';
+---
+
+<svg
+  viewBox={BOITE.join(' ')}
+  width={largeur}
+  height={hauteur}
+  role={decoratif ? 'presentation' : 'img'}
+  aria-label={decoratif ? undefined : etiquette}
+  aria-hidden={decoratif ? 'true' : undefined}
+  focusable="false"
+  style="display: block; overflow: visible"
+>
+  {!decoratif && <title>{etiquette}</title>}
+  <text
+    x="0"
+    y="30"
+    font-family="Archivo, Segoe UI, Arial, sans-serif"
+    font-weight="700"
+    font-size="30"
+    letter-spacing="-0.9"
+  ><tspan fill={bleu}>La</tspan><tspan fill={neutre}>Valorisation</tspan><tspan fill={rouge}>.com</tspan></text>
+</svg>

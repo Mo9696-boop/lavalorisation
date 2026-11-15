@@ -1,0 +1,62 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - trois chiffres ecartes : sans annee (600 brevets/an, 650 M€) ou fourchette 2015-2016
+id: service-valorisation-cea-tech
+nom: "CEA Tech"
+nom_complet: "Direction de la recherche technologique (DRT) du CEA, opérant sous la marque CEA Tech"
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Commissariat à l'énergie atomique et aux énergies alternatives (CEA) — EPIC"
+nature: "Service interne (direction opérationnelle du CEA, sans personnalité morale propre)"
+ville:
+  - "Grenoble"
+  - "Paris-Saclay"
+site_web: "https://www.cea-tech.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Micro et nanotechnologies (Leti), systèmes numériques intelligents (List), nouvelles technologies de l’énergie et nanomatériaux (Liten)"
+mission: "Recherche technologique : produire des technologies génériques, issues des instituts Leti, List et Liten, et les diffuser à l’industrie, quelle que soit la taille ou le secteur des entreprises."
+ecosysteme: "Trois instituts : Leti, List et Liten ; plateformes technologiques à Grenoble et Paris-Saclay."
+voies_valorisation:
+  - "Brevets"
+  - "Plateformes technologiques"
+  - "Partenariats industriels"
+  - "Start-up"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.cea-tech.fr/cea-tech"
+    titre: "Direction de la recherche technologique, CEA Tech — site officiel"
+    consulte_le: 2026-10-03
+  - url: "https://www.cea.fr/cea-tech/Documents/Flyer%20pr%C3%A9sentation%20CEA%20Tech%20FR.pdf"
+    titre: "Flyer de présentation CEA Tech"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: null

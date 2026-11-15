@@ -1,0 +1,38 @@
+---
+/**
+ * /newsletters — trois grandes portes, une par newsletter.
+ *
+ * Remplace l’ancienne page MDX « à rédiger » : le contenu existe désormais
+ * (src/data/newsletters, lu par lib/newsletters.ts).
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import PorteNewsletter from '../../components/PorteNewsletter.astro';
+import { toutesLesNewsletters } from '../../lib/newsletters';
+
+const newsletters = await toutesLesNewsletters();
+---
+
+<SectionPage
+  titre="Les newsletters"
+  description="Les trois newsletters de LaValorisation sont publiées sur LinkedIn. Cette page réunit tous leurs articles, avec un lien vers chacun."
+  vt="vt-newsletters"
+  gabarit={false}
+>
+  <div class="enveloppe portes-nl" data-pagefind-body>
+    {newsletters.map((n, i) => <PorteNewsletter newsletter={n} prioritaire={i === 0} />)}
+  </div>
+</SectionPage>
+
+<style>
+  .portes-nl {
+    display: grid;
+    gap: var(--e-8);
+    padding-block: var(--e-8) var(--e-16);
+  }
+  @media (max-width: 48rem) {
+    .portes-nl {
+      gap: var(--e-6);
+      padding-block: var(--e-6) var(--e-12);
+    }
+  }
+</style>

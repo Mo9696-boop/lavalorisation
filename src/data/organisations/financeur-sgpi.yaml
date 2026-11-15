@@ -1,0 +1,57 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-sgpi"
+nom: "SGPI"
+nom_complet: "Secrétariat général pour l'investissement"
+sigle: "SGPI"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "130019201"
+siret: "13001920100016"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "Hôtel de Cassini, 32 rue de Babylone, 75007 Paris"
+chef_de_file: null
+rattachement: "Premier ministre"
+nature: "Service placé sous l'autorité du Premier ministre (info.gouv.fr) ; catégorie juridique 7120 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.info.gouv.fr/organisation/secretariat-general-pour-l-investissement-sgpi"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Pilotage du plan France 2030 (54 Md€)"
+  - "Cohérence et suivi de la politique d'investissement de l'État"
+  - "Évaluation socio-économique des grands projets d'investissement public"
+mission: "Le SGPI assure, sous l'autorité du Premier ministre, la cohérence et le suivi de la politique d'investissement de l'État à travers le déploiement du plan France 2030. Il conduit aussi l'évaluation socio-économique des grands projets d'investissement public."
+ecosysteme: "Opérateurs de France 2030 cités par l'ADEME : ADEME, Agence nationale de la recherche (ANR), Bpifrance et Banque des Territoires."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.info.gouv.fr/organisation/secretariat-general-pour-l-investissement-sgpi"
+    titre: "info.gouv.fr — Secrétariat général pour l'investissement (SGPI) : présentation et coordonnées"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe.fr/nos-missions/financement/"
+    titre: "ADEME — Financer (France 2030 piloté par le SGPI, quatre opérateurs)"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=130019201"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — SECRETARIAT GENERAL POUR L'INVESTISSEMENT (SGPI), SIREN 130019201, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET repris du registre : dénomination et adresse (Hôtel de Cassini, 32 rue de Babylone, Paris) identiques à la fiche du SGPI sur info.gouv.fr. Le SGPI n'a pas de site propre : site_web pointe vers sa page sur le portail du Gouvernement."
+note_publique: "Le SGPI n’a pas de site propre : le lien mène à sa page sur le portail du Gouvernement."

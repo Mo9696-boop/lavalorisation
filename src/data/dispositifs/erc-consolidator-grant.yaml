@@ -1,0 +1,91 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: erc-consolidator-grant
+nom: ERC Consolidator Grant
+nom_complet: ERC Consolidator Grant
+categorie: subvention
+niveau: europeen
+operateur: financeur-erc
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 2000000
+taux_financement: 100
+duree_mois: 60
+eligibilite: >-
+  Chercheur de toute nationalité, 5 à 15 ans après la soutenance de thèse, hébergé dans un État membre ou pays associé.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; la date limite de l'édition en cours est publiée sur la page de l'ERC.
+echeances:
+- type: resultats
+  date: '2026-12-01'
+  precision: mois
+  libelle: Résultats finaux de l'appel 2026 (étape 2)
+  source: https://erc.europa.eu/timeframe-consolidator-grant-2026-evaluation
+- type: cloture
+  date: '2027-01-12'
+  precision: jour
+  libelle: Appel 2027
+  source: https://erc.europa.eu/apply-grant/consolidator-grant
+- type: resultats
+  date: '2027-12-01'
+  precision: mois
+  libelle: Résultats finaux de l'appel 2027 (étape 2)
+  source: https://erc.europa.eu/timeframe-consolidator-grant-2027-evaluation
+- type: ouverture
+  date: '2026-09-24'
+  precision: jour
+  libelle: Appel 2027
+  source: https://erc.europa.eu/apply-grant/consolidator-grant
+taux_reussite:
+  valeur: 11.2
+  perimetre: 'Appel 2025 : 349 projets sélectionnés sur 3 121 propositions (taux publié par l''ERC : environ 11,2 %).'
+  source: https://erc.europa.eu/system/files/2025-12/erc-2025-cog-statistics.pdf
+  consulte_le: '2026-10-08'
+delai_decision:
+  mois: 11
+  libelle: >-
+    Appel 2027 : date limite le 12 janvier 2027, résultats finaux prévus en décembre 2027 selon le calendrier d'évaluation
+    de l'ERC.
+  source: https://erc.europa.eu/timeframe-consolidator-grant-2027-evaluation
+  consulte_le: '2026-10-08'
+site_web: https://erc.europa.eu
+page_officielle: https://erc.europa.eu/apply-grant/consolidator-grant
+statut: actif
+sources:
+- url: https://erc.europa.eu/apply-grant/consolidator-grant
+  document: null
+  titre: ERC Consolidator Grant — European Research Council
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de la recherche (ERC)
+financeurs_noms:
+- Union européenne — Horizon Europe
+resume: Projet de recherche exploratoire d'un chercheur qui consolide son équipe, sur cinq ans.
+region: null
+conditions:
+- Entre 5 et 15 ans après la soutenance de thèse
+- Recherche menée dans un organisme de recherche public ou privé
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: vérification de l'éligibilité par l'ERC
+    delai: null
+  - etape: comite
+    libelle: évaluation par des experts externes
+    delai: null
+  - etape: resultats
+    libelle: financement des propositions les mieux classées dans la limite du budget
+    delai: null
+  audition: null
+  source: https://erc.europa.eu/apply-grant/consolidator-grant
+  consulte_le: '2026-10-22'

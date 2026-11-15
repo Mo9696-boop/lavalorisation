@@ -1,0 +1,88 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: ligue-contre-le-cancer-quatrieme-annee-de-these
+nom: Allocations doctorales 4e année de thèse
+nom_complet: Allocations doctorales 4e année de thèse
+categorie: bourse
+niveau: national
+operateur: financeur-ligue-contre-le-cancer
+financeurs:
+- financeur-ligue-contre-le-cancer
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Doctorants inscrits en 3e année de thèse dans une université française au dépôt du dossier, sur un sujet en cancérologie.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 10 février 2026.
+delai_decision:
+  mois: 4
+  libelle: 'Édition 2026 : clôture le 10 février 2026, résultats officiels le 17 juin 2026, soit environ 4 mois.'
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.ligue-cancer.net
+page_officielle: https://www.ligue-cancer.net/espace-chercheur
+statut: clos
+sources:
+- url: https://www.ligue-cancer.net/espace-chercheur
+  document: null
+  titre: Espace chercheur — Ligue contre le cancer
+  consulte_le: '2026-11-12'
+- url: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
+  document: null
+  titre: Appel à projets 2026 — Allocations doctorales 4e année de thèse — Ligue contre le cancer
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Ligue nationale contre le cancer
+financeurs_noms:
+- Ligue nationale contre le cancer
+resume: Finance six ou douze mois pour finaliser une thèse en cancérologie.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-01-02'
+  precision: jour
+  libelle: Appel 2026
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
+- type: cloture
+  date: '2026-02-10'
+  precision: jour
+  libelle: Appel 2026 (23 h 59)
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
+- type: resultats
+  date: '2026-06-17'
+  precision: jour
+  libelle: Résultats officiels 2026
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
+depenses:
+- salaire-doctorant
+- mobilite
+conditions:
+- Inscrit en 3e année de thèse dans une université française au dépôt
+- Contrat de travail à durée déterminée en France pendant les 3 premières années de thèse
+- Laboratoire d'accueil situé en France
+- Aucune autre source de financement pour la thèse
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en ligne et envoi du dossier par courriel
+    delai: null
+  - etape: comite
+    libelle: Évaluation par les Commissions d'Expertise Nationales
+    delai: null
+  - etape: resultats
+    libelle: Attribution par le Conseil Scientifique National
+    delai: null
+  audition: null
+  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
+  consulte_le: '2026-10-22'

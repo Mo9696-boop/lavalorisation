@@ -1,0 +1,68 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-avrul
+nom: "AVRUL"
+nom_complet: "AVRUL"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "939407615"
+siret: "93940761500011"
+date_creation: "2025-01-08"
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "87"
+adresse: "33 rue François Mitterrand, 87000 Limoges, France"
+chef_de_file: null
+rattachement: "Université de Limoges"
+nature: "SAS, filiale de valorisation"
+ville:
+  - "Limoges"
+site_web: "https://www.avrul.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Limousin"
+mission: "Filiale de valorisation de l’université de Limoges : accompagnement du transfert des travaux de recherche universitaire et incubation de projets innovants."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.avrul.fr/"
+    titre: "Site officiel — AVRUL"
+    consulte_le: 2026-10-03
+  - url: "https://www.avrul.fr/mentions-legales/"
+    titre: "Mentions légales — AVRUL SAS"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/939407615"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — AVRUL"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022. Le site officiel est celui de l’AVRUL SAS, présidée par le président de l’université de Limoges. Également recensée dans la cartographie des incubateurs sous le nom « AVRUL / ESTER » : c'est la même organisation (même site), une seule fiche la porte."
+note_publique: "Membre fondateur du réseau RENAFI (2022). AVRUL SAS est présidée par le président de l’université de Limoges ; aussi recensée sous le nom « AVRUL / ESTER »."

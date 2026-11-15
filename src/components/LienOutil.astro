@@ -1,0 +1,214 @@
+---
+/**
+ * Renvoi vers un outil hébergé ailleurs.
+ * Volontairement pas une iframe : l'outil a sa propre mise en page, sa propre
+ * langue et son propre domaine ; l'encastrer casserait le mobile et masquerait
+ * au visiteur qu'il change de site. L'adresse réelle est donc toujours écrite
+ * sous le bouton : on sait où l'on va avant d'y aller.
+ *
+ * `etapes` : ce que l'outil annonce de lui-même (« 8 questions → 8 profils →
+ * 80+ voies »), en une bande de trois étapes étiquetée « annoncé par l'outil ».
+ * Ce ne sont pas des chiffres du site. Sans `etapes`, la bande est lue dans la
+ * note qui les énonce déjà (« L'outil annonce 8 questions, 8 profils … et plus
+ * de 80 voies … »), et cette note n'est alors plus répétée en puce.
+ */
+interface Etape {
+  valeur: string;
+  libelle: string;
+}
+interface Props {
+  titre: string;
+  url: string;
+  duree?: string | null;
+  langue?: 'fr' | 'en';
+  notes?: string[];
+  etapes?: Etape[];
+}
+const { titre, url, duree = null, langue = 'fr', notes = [], etapes: donnees = [] } = Astro.props;
+const adresse = new URL(url);
+const hote = adresse.host;
+/* L'adresse telle qu'on la lit, sans le protocole ni la barre finale. */
+const adresseLisible = `${adresse.host}${adresse.pathname}`.replace(/\/$/, '');
+
+let etapes = donnees;
+let notesAffichees = notes;
+if (etapes.length === 0) {
+  const ANNONCE = /annonce\s+(\d+)\s+questions?,\s*(\d+)\s+profils?.*?plus de\s+(\d+)\s+voies/i;
+  const source = notes.find((n) => ANNONCE.test(n));
+  const m = source?.match(ANNONCE);
+  if (source && m) {
+    etapes = [
+      { valeur: m[1], libelle: 'questions' },
+      { valeur: m[2], libelle: 'profils' },
+      { valeur: `${m[3]}+`, libelle: 'voies' },
+    ];
+    notesAffichees = notes.filter((n) => n !== source);
+  }
+}
+---
+
+<div class="outil">
+  <p class="outil__titre">
+    <a href={url} rel="noopener">{titre}</a>
+  </p>
+
+  <ul class="outil__meta donnee">
+    <li>{hote}</li>
+    {duree && <li>{duree}</li>}
+    <li lang={langue}>{langue === 'en' ? 'En anglais' : 'En français'}</li>
+  </ul>
+
+  {
+    etapes.length > 0 && (
+      <figure class="outil__etapes">
+        <ol>
+          {etapes.map((e) => (
+            <li>
+              <span class="outil__valeur">{e.valeur}</span> {e.libelle}
+            </li>
+          ))}
+        </ol>
+        <figcaption>annoncé par l'outil</figcaption>
+      </figure>
+    )
+  }
+
+  {
+    notesAffichees.length > 0 && (
+      <ul class="outil__notes">
+        {notesAffichees.map((n) => (
+          <li>{n}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  <p class="outil__action">
+    <a class="presse outil__bouton" href={url} rel="noopener">Ouvrir l'outil</a>
+    <span class="outil__adresse donnee">{adresseLisible}</span>
+  </p>
+</div>
+
+<style>
+  .outil {
+    background: var(--n-0);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    padding: var(--e-6);
+    margin-block: var(--e-8);
+  }
+  .outil__titre {
+    margin: 0;
+  }
+  .outil__titre a {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .outil__titre a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .outil__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-3);
+    list-style: none;
+    margin: var(--e-2) 0 0;
+    padding: 0;
+    color: var(--texte-2);
+  }
+  .outil__meta li + li::before {
+    content: '· ';
+  }
+
+  /* La bande des trois étapes : statique, à l'encre. */
+  .outil__etapes {
+    margin: var(--e-5) 0 0;
+  }
+  .outil__etapes ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-2) 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    color: var(--texte-2);
+  }
+  .outil__etapes li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3em;
+  }
+  .outil__etapes li + li::before {
+    content: '→';
+    margin-inline: var(--e-3);
+    color: var(--encre-3);
+  }
+  .outil__valeur {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte);
+  }
+  .outil__etapes figcaption {
+    margin-top: var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+
+  .outil__notes {
+    list-style: none;
+    margin: var(--e-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--e-2);
+  }
+  .outil__notes li {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    padding-left: var(--e-4);
+    position: relative;
+  }
+  .outil__notes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 8px;
+    height: 2px;
+    background: var(--encre-2);
+  }
+  .outil__action {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--e-2);
+    margin: var(--e-6) 0 0;
+  }
+  .outil__bouton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--e-2) var(--e-5);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+  }
+  .outil__adresse {
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,282 @@
+---
+/**
+ * Le bloc « Ressources » de la page d’accueil, juste après Conseil.
+ *
+ * Une barre de recherche dessinée — « Le bon outil pour… » — et dessous les
+ * grandes questions, chacune menant à sa famille d’outils. La barre tape
+ * les questions une fois, l’une après l’autre, puis se pose sur la première
+ * (mouvement accepté seulement ; sinon la première question est écrite).
+ * Les nombres viennent des fiches (lib/ressources.ts) ; sans fiche, le bloc
+ * le dit au lieu de promettre. Chaque question mène à SA page, qui répond.
+ */
+import { famillesPeuplees, toutesLesRessources, urlFamille, MENU_RESSOURCES } from '../../lib/ressources';
+
+const familles = await famillesPeuplees();
+const tout = await toutesLesRessources();
+const premiere = familles[0]?.question ?? 'Mon invention existe-t-elle déjà ?';
+---
+
+<section class="res-accueil" id="ressources" data-section-nav="ressources" aria-labelledby="ressources-titre">
+  <div class="enveloppe">
+    <div class="res-accueil__tete">
+      <h2 id="ressources-titre" class="res-accueil__titre">
+        <span class="res-accueil__mot"
+          >Ressources<svg
+            class="res-accueil__trait"
+            viewBox="0 0 280 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              data-trace
+              d="M3 8.2c46.7-3.6 93.3 2.4 143.5-1.2 43.9-3.3 87.8 3.1 130.5-0.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"></path>
+          </svg></span
+        >
+      </h2>
+      <p class="res-accueil__chapo chapo-section">{MENU_RESSOURCES.chapo}</p>
+    </div>
+
+    <a class="res-accueil__barre" href="/ressources" data-frappe={JSON.stringify(familles.map((f) => f.question))}>
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+        <path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.5 15.5 21 21"></path>
+      </svg>
+      <span class="res-accueil__amorce">Le bon outil pour…</span>
+      <span class="res-accueil__tape" aria-hidden="true"><span data-texte>{premiere}</span><i></i></span>
+      <span class="sr-only">Voir toutes les ressources</span>
+    </a>
+
+    {
+      familles.length > 0 ? (
+        <>
+          <ul class="res-accueil__questions">
+            {familles.map((f) => (
+              <li>
+                <a class="res-accueil__q" href={urlFamille(f.cle)}>
+                  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+                    <path d={f.icone} />
+                  </svg>
+                  <span class="res-accueil__q-texte">{f.question}</span>
+                  <span class="res-accueil__q-nb donnee">{f.ressources.length}<span class="sr-only"> outils</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="res-accueil__pied">
+            <a class="bouton bouton--primaire" href="/ressources">
+              Les {tout.length} outils
+            </a>
+          </p>
+        </>
+      ) : (
+        <p class="res-accueil__vide">Les premières fiches arrivent.</p>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { mouvementPermis, quandVisible } from '../../scripts/mouvement';
+
+  const barre = document.querySelector<HTMLElement>('.res-accueil__barre');
+  const cible = barre?.querySelector<HTMLElement>('[data-texte]');
+  let questions: string[] = [];
+  try {
+    questions = JSON.parse(barre?.dataset.frappe ?? '[]');
+  } catch {
+    questions = [];
+  }
+  const pause = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+
+  /* Une seule traversée des questions, puis retour à la première. */
+  async function taper() {
+    if (!barre || !cible) return;
+    barre.classList.add('est-frappe');
+    const suite = [...questions.slice(1, 4), questions[0]];
+    for (const q of suite) {
+      await pause(1600);
+      for (let i = cible.textContent!.length; i >= 0; i -= 2) {
+        cible.textContent = cible.textContent!.slice(0, i);
+        await pause(14);
+      }
+      for (let i = 1; i <= q.length; i++) {
+        cible.textContent = q.slice(0, i);
+        await pause(38);
+      }
+    }
+    barre.classList.remove('est-frappe');
+  }
+  if (barre && cible && questions.length > 1 && mouvementPermis()) {
+    quandVisible(barre, () => void taper());
+  }
+</script>
+
+<style>
+  .res-accueil {
+    /* Le papier se fond dans le bronze, puis le bronze revient au papier :
+       aucune coupure nette entre la page et la section. */
+    padding-block: calc(var(--e-16) + 4rem);
+    background: linear-gradient(
+      to bottom,
+      var(--fond) 0,
+      var(--ressources-doux) 14rem,
+      var(--ressources-doux) calc(100% - 14rem),
+      var(--fond) 100%
+    );
+    color: var(--texte);
+  }
+  .res-accueil__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+  }
+  .res-accueil__mot {
+    position: relative;
+    display: inline-block;
+  }
+  .res-accueil__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    /* Le même trait bleu que les autres titres de l'accueil. */
+    color: var(--lv-bleu);
+  }
+
+  /* La barre de recherche dessinée. */
+  .res-accueil__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-4);
+    margin-top: var(--e-10);
+    padding: var(--e-5) var(--e-6);
+    background: var(--n-0);
+    color: var(--texte);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    box-shadow: 8px 8px 0 0 var(--encre);
+    text-decoration: none;
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .res-accueil__barre:hover,
+  .res-accueil__barre:focus-visible {
+    transform: translate(4px, 4px);
+    box-shadow: 4px 4px 0 0 var(--encre);
+  }
+  .res-accueil__barre:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+  }
+  .res-accueil__barre svg {
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--ressources);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+  }
+  .res-accueil__amorce {
+    font-family: var(--f-titre);
+    font-weight: 600;
+    font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+    color: var(--texte-2);
+  }
+  .res-accueil__tape {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.2em;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3.6vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .res-accueil__tape i {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    margin-left: 4px;
+    background: var(--ressources);
+    opacity: 0;
+  }
+  .res-accueil__barre.est-frappe .res-accueil__tape i {
+    opacity: 1;
+  }
+
+  /* Les questions : des lignes, pas des boîtes. */
+  .res-accueil__questions {
+    list-style: none;
+    margin: var(--e-10) 0 0;
+    padding: 0;
+    display: grid;
+    column-gap: var(--e-12);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  }
+  .res-accueil__questions li {
+    border-top: 1.5px solid rgba(109, 66, 4, 0.22);
+  }
+  .res-accueil__q {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-4);
+    padding-block: var(--e-4);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .res-accueil__q:hover .res-accueil__q-texte,
+  .res-accueil__q:focus-visible .res-accueil__q-texte {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .res-accueil__q:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .res-accueil__q svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .res-accueil__q-texte {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .res-accueil__q-nb {
+    opacity: 0.8;
+  }
+  .res-accueil__pied {
+    margin: var(--e-10) 0 0;
+  }
+  .res-accueil__vide {
+    margin-top: var(--e-8);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  /* Mouvement réduit : la barre ne se déplace pas au survol. */
+  @media (prefers-reduced-motion: reduce) {
+    .res-accueil__barre:hover,
+    .res-accueil__barre:focus-visible {
+      transform: none;
+    }
+  }
+</style>

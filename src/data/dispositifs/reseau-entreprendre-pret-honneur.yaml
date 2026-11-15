@@ -1,0 +1,60 @@
+# Fusion des lots lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: reseau-entreprendre-pret-honneur
+nom: Prêt d'honneur Réseau Entreprendre
+nom_complet: Prêt d'honneur Réseau Entreprendre
+categorie: pret
+niveau: national
+operateur: incubateur-reseau-entreprendre
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires: []
+domaines: []
+montant_min: 15000
+montant_max: 50000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Personnes qui créent, reprennent ou développent une entreprise, devenues lauréates après le comité d'engagement d'une association
+  Réseau Entreprendre.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.reseau-entreprendre.org
+page_officielle: https://www.reseau-entreprendre.org/fr/entreprendre/
+statut: actif
+sources:
+- url: https://www.reseau-entreprendre.org/fr/entreprendre/
+  document: null
+  titre: Entreprendre — Réseau Entreprendre
+  consulte_le: '2026-11-12'
+- url: https://bpifrance-creation.fr/encyclopedie/financements/financement-fonds-propres/pret-dhonneur
+  titre: Prêt d'honneur — Bpifrance Création
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Réseau Entreprendre (associations locales)
+financeurs_noms:
+- Réseau Entreprendre
+resume: Prêt d'honneur aux lauréats, couplé à l'accompagnement par des chefs d'entreprise.
+region: null
+conditions:
+- Créer, reprendre ou développer une entreprise
+- Accompagnement par un chef d'entreprise pendant 2 ans
+selection:
+  etapes:
+  - etape: dossier
+    libelle: premier contact avec des chefs d'entreprise de la région
+    delai: null
+  - etape: audition
+    libelle: présentation du projet au comité d'engagement
+    delai: null
+  - etape: comite
+    libelle: décision à l'unanimité du comité d'engagement
+    delai: null
+  audition: true
+  source: https://www.reseau-entreprendre.org/fr/entreprendre/
+  consulte_le: '2026-10-22'

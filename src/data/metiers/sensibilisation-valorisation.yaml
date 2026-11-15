@@ -1,0 +1,94 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/sensibilisation-valorisation).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "sensibilisation-valorisation"
+metier: "Chargé·e de sensibilisation à la valorisation"
+appellations:
+  - "Référent·e valorisation / sensibilisation"              # source: [CURIE] p. 4
+  - "Chargé·e d’animation innovation"                        # source: [CURIE] p. 4
+  - "Chargé·e de médiation scientifique et innovation"       # source: [CURIE] p. 4
+  - "Chargé·e de formation à la valorisation"                # source: [CURIE] p. 4
+  - "Animateur·trice de sensibilisation à l’innovation"      # source: [CURIE] p. 4
+  - "Facilitateur·trice de transfert de technologie"         # source: [CURIE] p. 4
+  - "Chargé·e de sensibilisation à l’entrepreneuriat"        # source: [CURIE] p. 4
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de sensibilisation à la valorisation"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B43"
+    intitule: "Chargé-e du partenariat et de la valorisation de la recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J3B43"
+    intitule: "Assistant-e en partenariat, valorisation de la recherche et coopération internationale"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J3B43"
+missions:
+  - "Identifier les besoins des laboratoires en sensibilisation et en formation."                               # source: [CURIE] p. 4
+  - "Organiser et animer des actions d’acculturation à la valorisation : ateliers, séminaires, formations, webinaires."  # source: [CURIE] p. 4
+  - "Coordonner la production de supports vulgarisés (PI, transfert, partenariats public-privé, création de start-up)."  # source: [CURIE] p. 4
+  - "Présenter les dispositifs d’accompagnement et de valorisation existants."                                  # source: [CURIE] p. 4
+  - "Promouvoir l’innovation et l’entrepreneuriat auprès des personnels de recherche."                          # source: [CURIE] p. 4
+  - "Représenter la structure dans les événements de médiation scientifique et d’innovation."                   # source: [CURIE] p. 4
+competences:
+  - "Connaissance de l’écosystème d’innovation."                                                    # source: [CURIE] p. 4
+  - "Compréhension des dispositifs de valorisation et de transfert."                                 # source: [CURIE] p. 4
+  - "Pédagogie et conception de programmes de formation."                                            # source: [CURIE] p. 4
+  - "Maîtrise des outils numériques et des technologies éducatives."                                 # source: [CURIE] p. 4
+  - "Communication événementielle."                                                                  # source: [CURIE] p. 4
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines : scientifique, juridique, conduite de projet, management de l’innovation (emploi-type J2B43, catégorie A)."  # source: [REFERENS] J2B43
+  - source: "Fonction publique (REFERENS)"
+    niveau: "DUT, BTS (emploi-type d’assistant J3B43)."                                                      # source: [REFERENS] J3B43
+formations_exemples: []
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche"   # source: [CURIE] p. 4 (« stratégie de valorisation de l’établissement ») ; [REFERENS] J2B43
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+    titre: "REFERENS III – J2B43"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J3B43"
+    titre: "REFERENS III – J3B43"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé présent seulement dans le référentiel C.U.R.I.E. Dans REFERENS III, la
+  sensibilisation est une activité de J2B43 et de J3B43, pas un emploi-type. Aucune
+  fiche ROME, APEC ou ONISEP. Aucune formation diplômante trouvée qui y mène
+  explicitement. Aucune enquête de rémunération publiée.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 4), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de détection de l’innovation"   # source: [CURIE] p. 4
+    metier: "detection-innovation"
+  - libelle: "Chargé·e d’accompagnement à l’entrepreneuriat"   # source: [CURIE] p. 4
+    metier: "accompagnement-entrepreneuriat"
+  - libelle: "Chargé·e de développement des partenariats"   # source: [CURIE] p. 4
+    metier: "developpement-partenariats"

@@ -1,0 +1,73 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: scanr
+titre: "scanR"
+type: outil
+organisme: "Ministère de l’Enseignement supérieur, de la Recherche et de l’Espace"
+url: "https://scanr.enseignementsup-recherche.gouv.fr/"
+langue: fr
+section: ressources
+resume: "Le moteur du ministère pour explorer la recherche et l’innovation françaises : laboratoires, entreprises, chercheurs, financements, publications, brevets et essais cliniques, reliés entre eux. Idéal pour trouver un partenaire académique ou industriel."
+stades:
+  - recherche
+  - detection-protection
+  - maturation
+  - creation-amorcage
+famille: publications-donnees
+publics:
+  - "Chargé de valorisation"
+  - "Chercheur"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+  - en
+question: "Quels laboratoires et entreprises travaillent sur ce sujet ?"
+etapes:
+  - geste: cliquer
+    titre: "Choisir la recherche de structures"
+    cible: "Rechercher"
+    saisie: "Structures"
+    resultat: "Page « Rechercher des structures »."
+  - geste: taper
+    titre: "Taper une technologie"
+    cible: "\"UMR 7522\", \"climate change\" AND \"ocean floor\", ..."
+    saisie: "batterie sodium"
+    resultat: "Laboratoires et entreprises, avec ville et type de structure."
+  - geste: lire
+    titre: "Lire la répartition"
+    cible: "Répartition par secteur"
+    saisie: null
+    resultat: "Part des structures de recherche, du secteur privé et du public."
+  - geste: cliquer
+    titre: "Ouvrir les filtres"
+    cible: "Ajouter des filtres"
+    saisie: null
+    resultat: "« Filtrer les structures » : région, secteur, type d’organisme, financement."
+cas_usage:
+  - "Trouver un laboratoire partenaire pour une start-up"
+  - "Repérer les entreprises lauréates i-Lab d’un domaine"
+  - "Voir les financements obtenus par une équipe"
+forces:
+  - "Laboratoires, entreprises et financements reliés"
+  - "Inclut brevets et essais cliniques"
+  - "Données ouvertes et API"
+limites:
+  - "Centré sur la France"
+  - "Résultats larges : des homonymes remontent aussi"
+chiffres: []
+liens:
+  - theses-fr
+  - hal
+  - annuaire-entreprises
+organisation: organisme-scanr
+logo: null
+sources:
+  - url: "https://scanr.enseignementsup-recherche.gouv.fr/"
+    document: null
+    titre: "scanR — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://scanr.enseignementsup-recherche.gouv.fr/search/organizations?q=batterie%20sodium"
+    document: null
+    titre: "scanR — structures pour « batterie sodium »"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

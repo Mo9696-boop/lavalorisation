@@ -1,0 +1,77 @@
+# Biocluster France 2030 — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - SIREN, SIRET, adresse et date confirmes par le registre ; site brainandmind.fr verifie en ligne
+#  - membres academiques repris de la page de l'Institut du Cerveau ; nom complet « Biocluster Paris Cerveau, Esprit et Sens » passe en note (forme du dossier de presse, pas une denomination)
+id: biocluster-brain-mind
+nom: "Brain & Mind"
+nom_complet: "Brain & Mind"
+sigle: "B&M"
+type: biocluster
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "923771729"
+siret: "92377172900020"
+date_creation: "2023-05-27"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "30 rue de Campo-Formio, 75013 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée"
+ville:
+  - "Paris"
+site_web: "https://brainandmind.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Neurosciences : neurologie, psychiatrie, troubles sensoriels"
+mission: "Opérer le biocluster Brain & Mind : guichet unique, plateformes technologiques de niveau industriel et accompagnement des entrepreneurs en neurosciences, en Île-de-France et au niveau national."
+ecosysteme: "Noyau opérationnel : Institut du Cerveau, Institut de la Vision et Fondation FondaMental ; au total, vingt cofondateurs selon l’ANR. Membres académiques et de soin cités par l’Institut du Cerveau : Sorbonne Université, Université Paris Cité, Université Paris-Est Créteil, Inserm, AP-HP, Centre national hospitalier des XV-XX, GHU Sainte-Anne, Fondation Hôpital A. de Rothschild, NeuroSpin, IHU Imagine. Partenaires industriels cités par l’ANR : UCB Pharma, Siemens, Roche, Biogen, Malakoff. Soutenu par la Région Île-de-France et la Ville de Paris."
+voies_valorisation:
+  - "Plateformes technologiques"
+  - "Programmes de réduction précoce des risques"
+  - "Création de start-up"
+  - "Partenariats industriels"
+  - "Formation à l’innovation"
+stades: []
+domaines:
+  - "santé mentale, troubles sensoriels, neuropsychiatrie"
+effectif: null
+label: "Biocluster France 2030 — lauréat de l’AMI « Biocluster », annoncé le 16 mai 2023"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Contributions publiques et privées réunies (« plus de 135 M€ », tous financeurs)"
+    valeur: 135
+    annee: 2023
+    unite: "M€"
+    source: "https://institutducerveau.org/actualites/projet-brain-mind-laureat-lappel-projets-biocluster-france-2030"
+direction: []
+sources:
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/923771729"
+    titre: "Annuaire des entreprises, fiche BRAIN & MIND"
+    consulte_le: 2026-10-03
+  - url: "https://institutducerveau.org/actualites/projet-brain-mind-laureat-lappel-projets-biocluster-france-2030"
+    titre: "Institut du Cerveau, « Le projet Brain & Mind lauréat de l’appel à projets Biocluster »"
+    consulte_le: 2026-10-03
+  - url: "https://www.sorbonne-universite.fr/actualites/le-projet-brain-mind-laureat-de-lami-biocluster"
+    titre: "Sorbonne Université, « Le projet Brain & Mind lauréat de l’AMI Biocluster »"
+    consulte_le: 2026-10-03
+  - url: "https://brainandmind.fr/"
+    titre: "Site de Brain & Mind"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 1
+notes: "Forme longue employée par le dossier de presse de l’ANR : « Biocluster Paris Cerveau, Esprit et Sens ». Plus de cinquante partenaires scientifiques, médicaux et industriels selon l’Institut du Cerveau et Sorbonne Université."
+note_publique: "Nom long : « Biocluster Paris Cerveau, Esprit et Sens ». Plus de cinquante partenaires scientifiques, médicaux et industriels selon l’Institut du Cerveau et Sorbonne Université."

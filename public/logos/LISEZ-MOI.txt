@@ -1,0 +1,5 @@
+Logos des organisations.
+
+Un fichier par fiche, nomme par son id : satt-pulsalys.svg, carnot-cetim.png...
+SVG de preference, sinon PNG a fond transparent, 400px de large minimum.
+Le dossier est lu au build : deposer un fichier suffit a le faire apparaitre.

@@ -1,0 +1,52 @@
+# Village by CA — Martinique-Guyane (site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert, sans mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-le-village-by-ca-martinique"
+nom: "Le Village by CA Martinique-Guyane"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Martinique / Guyane"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Réseau Le Village by CA (Crédit Agricole)"
+nature: null
+ville: []
+site_web: "https://levillagebycamartinique.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Village by CA de Martinique et de Guyane : programme individuel et collectif pour les start-up du territoire, club d’entreprises partenaires et location de salles pour séminaires et événements."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "15. Outre-mer / DROM-COM"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://levillagebycamartinique.com/"
+    titre: "Site officiel — Le Village by CA Martinique-Guyane"
+    consulte_le: 2026-10-03
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Nom et territoire (Martinique et Guyane) tels que le site les donne. Le site n’affiche ni numéro d’immatriculation ni adresse (page des mentions légales vide le 2026-10-03) : SIREN, siège et ville non renseignés."
+note_publique: "Couvre la Martinique et la Guyane."

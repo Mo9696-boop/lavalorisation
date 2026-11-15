@@ -1,0 +1,11 @@
+{
+ "genere_le": "2026-10-01",
+ "note": "Lot 2 (accélérateurs). Aucune fiche nouvelle créée : aucun logo ajouté. Logos supprimés avec leurs fiches : public/logos/incubateur-bouygues-construction-innovation.png, incubateur-bouygues-telecom-initiatives.svg, incubateur-entrepreneur-first-paris.png, incubateur-the-family.png. Les entrées correspondantes de scripts/logos-provenance.json (et les entrées 'sans logo' de accelerateur-50-partners-sante, incubateur-founders-future, incubateur-le-village-by-ca-besancon) sont à retirer lors de la fusion.",
+ "logos": {},
+ "supprimes": [
+  "incubateur-bouygues-construction-innovation",
+  "incubateur-bouygues-telecom-initiatives",
+  "incubateur-entrepreneur-first-paris",
+  "incubateur-the-family"
+ ]
+}

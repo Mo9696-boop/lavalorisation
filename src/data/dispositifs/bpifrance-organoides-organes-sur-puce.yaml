@@ -1,0 +1,68 @@
+# Vérification mensuelle du 2026-10-22 : nouvel appel, page officielle Bpifrance lue ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-organoides-organes-sur-puce
+nom: Organoïdes et organes sur puce
+nom_complet: Appel à projets France 2030 « Démonstration de la valeur des organoïdes et organes sur puce »
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- maturation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Entreprises et acteurs non économiques ; démonstrateurs fondés sur des organoïdes ou organes sur puce, TRL 6 à 7 minimum,
+  assiette de dépenses de 2 à 6 M€.
+calendrier:
+  type: vagues
+  note: Appel ouvert jusqu'au 10 juin 2027, avec une relève intermédiaire le 3 novembre 2026.
+echeances:
+- type: ouverture
+  date: '2026-07-03'
+  precision: jour
+  libelle: Ouverture de l'appel à projets
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-demonstration-de-la-valeur-des-organoides-et-organes-sur-puce
+- type: cloture
+  date: '2026-11-03'
+  precision: jour
+  libelle: Relève intermédiaire (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-demonstration-de-la-valeur-des-organoides-et-organes-sur-puce
+- type: cloture
+  date: '2027-06-10'
+  precision: jour
+  libelle: Dernière relève et fin de l'appel à projets (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-demonstration-de-la-valeur-des-organoides-et-organes-sur-puce
+site_web: https://www.bpifrance.fr
+page_officielle: >-
+  https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-demonstration-de-la-valeur-des-organoides-et-organes-sur-puce
+statut: actif
+sources:
+- url: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-demonstration-de-la-valeur-des-organoides-et-organes-sur-puce
+  titre: Appel à projets « Démonstration de la valeur des organoïdes et organes sur puce » — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+resume: Finance des preuves de concept montrant la valeur des organoïdes et organes sur puce face aux modèles animaux.
+region: null
+conditions:
+- Niveau TRL 6 à 7 minimum
+- Assiette de dépenses de 2 à 6 M€
+- 'Pour les entreprises : moitié subvention, moitié avance remboursable'

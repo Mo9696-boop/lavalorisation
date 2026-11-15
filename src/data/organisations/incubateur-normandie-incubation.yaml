@@ -1,0 +1,66 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-normandie-incubation"
+nom: "Normandie Incubation"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "432789014"
+siret: "43278901400052"
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: "76"
+adresse: "74 ROUTE DE LYONS LA FORET 76000 ROUEN"
+chef_de_file: null
+rattachement: "Membres : universités de Caen, du Havre et de Rouen, Normandie Université, écoles (ENSICAEN, INSA Rouen, ESIGELEC…), CNRS, GANIL, CHU de Caen et de Rouen, entre autres (page « Nos membres »)"
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Caen"
+  - "Rouen"
+site_web: "https://www.normandie-incubation.com/"
+page_utile: "https://www.normandie-incubation.com/nos-membres/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+mission: "Incubateur d'entreprises innovantes en Normandie qui accompagne notamment des projets issus ou liés aux laboratoires de recherche de ses membres."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+  - "4. Deeptech / technologie de rupture"
+  - "8. Industrie / hardware / robotique / mobilité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://www.normandie-incubation.com/"
+    titre: "Site officiel — Normandie Incubation"
+    consulte_le: 2026-10-03
+  - url: "https://www.normandie-incubation.com/nos-membres/"
+    titre: "Normandie Incubation — Nos membres"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/432789014"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — NORMANDIE INCUBATION"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Compté parmi les 19 incubateurs de la recherche publique par RETIS (2023) ; absent de la liste PDF du ministère de 2017. SIREN retenu par correspondance exacte du nom au registre (association active en Normandie) : les mentions légales du site ne donnent aucun numéro. Le site cite Caen et Rouen ; une start-up est domiciliée au registre « Normandie Incubation, 17 rue Claude Bloch, Caen ». Date de création laissée vide : le registre porte le 2000-09-12 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur."
+note_publique: "Compté parmi les 19 incubateurs de la recherche publique par RETIS (2023). Le site cite Caen et Rouen."

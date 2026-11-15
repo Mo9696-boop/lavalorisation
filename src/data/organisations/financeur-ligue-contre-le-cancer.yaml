@@ -1,0 +1,60 @@
+# Financeurs de la recherche (complements theses et fondations), fiche creee le 2026-10-08.
+# Verifie le 2026-10-08 : site officiel (appels a projets, mentions legales) et, si le SIREN est publie, registre (recherche-entreprises.api.gouv.fr).
+id: financeur-ligue-contre-le-cancer
+nom: Ligue contre le cancer
+nom_complet: Ligue nationale contre le cancer
+sigle: LNCC
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '775664717'
+siret: '77566471700052'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 14 rue Corvisart, 75013 Paris
+chef_de_file: null
+rattachement: null
+nature: Association ; catégorie juridique 9220 au répertoire SIRENE
+ville:
+- Paris
+site_web: https://www.ligue-cancer.net/
+page_utile: https://www.ligue-cancer.net/espace-chercheur
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Appels à projets nationaux de soutien à la recherche sur les cancers
+- Allocations doctorales et de quatrième année de thèse
+- Appels régionaux et interrégionaux des comités départementaux
+mission: La Ligue finance des équipes de la recherche publique et de jeunes chercheurs par des appels à projets nationaux,
+  et par des appels régionaux ou interrégionaux portés par ses comités départementaux.
+ecosysteme: Les projets nationaux sont évalués par un Conseil scientifique national et des commissions d'expertise nationales
+  ; les appels régionaux par des conseils scientifiques régionaux ou interrégionaux.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- cancer
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.ligue-cancer.net/espace-chercheur
+  titre: Ligue contre le cancer — Espace chercheur
+  consulte_le: '2026-10-08'
+- url: https://www.ligue-cancer.net/mentions-legales
+  titre: Ligue contre le cancer — Mentions légales
+  consulte_le: '2026-10-08'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=775664717
+  titre: Registre (recherche-entreprises.api.gouv.fr) — LIGUE NATIONALE CONTRE LE CANCER (LNCC), SIREN 775664717, actif
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-10-08'
+statut_donnees: incomplet
+tier: 1
+notes: SIRET et adresse lus dans les mentions légales, identiques au registre.

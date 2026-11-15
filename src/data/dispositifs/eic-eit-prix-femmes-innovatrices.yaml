@@ -1,0 +1,58 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: eic-eit-prix-femmes-innovatrices
+nom: Prix européen des femmes innovatrices
+nom_complet: European Prize for Women Innovators 2027 (EIC et EIT)
+categorie: bourse
+niveau: europeen
+operateur: financeur-eic
+financeurs:
+- financeur-eic
+operateur_nom: Conseil européen de l'innovation (EIC) et Institut européen d'innovation et de technologie (EIT)
+financeurs_noms:
+- Union européenne (Horizon Europe)
+resume: Prix de 20 000 à 100 000 € pour des fondatrices d'entreprises innovantes en Europe.
+region: null
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+domaines: []
+montant_min: 20000
+montant_max: 100000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Fondatrices ou cofondatrices de l'UE ou d'un pays associé ; catégorie « Rising Innovators » pour les moins de 35 ans.
+calendrier:
+  type: date-limite
+  note: 'Édition 2027 : candidatures du 2 septembre au 1er décembre 2026, remise des prix au 2e trimestre 2027.'
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-09-02'
+  precision: jour
+  libelle: null
+  source: https://www.eit.europa.eu/our-activities/opportunities/2027-european-prize-women-innovators-apply-now
+- type: cloture
+  date: '2026-12-01'
+  precision: jour
+  libelle: null
+  source: https://www.eit.europa.eu/our-activities/opportunities/2027-european-prize-women-innovators-apply-now
+taux_reussite: null
+delai_decision: null
+site_web: https://www.eit.europa.eu
+page_officielle: https://www.eit.europa.eu/our-activities/opportunities/2027-european-prize-women-innovators-apply-now
+statut: actif
+sources:
+- url: https://www.eit.europa.eu/our-activities/opportunities/2027-european-prize-women-innovators-apply-now
+  document: null
+  titre: 2027 European Prize for Women Innovators — EIT
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Fondatrice ou cofondatrice, de l'UE ou d'un pays associé à Horizon Europe
+- Moins de 35 ans pour la catégorie Rising Innovators

@@ -1,0 +1,63 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-ad-normandie"
+nom: "AD Normandie"
+nom_complet: "Agence de Développement pour la Normandie"
+sigle: "AD Normandie"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200006500"
+siret: "20000650000025"
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: null
+adresse: "2 esplanade Anton Philips, 14460 Colombelles"
+chef_de_file: null
+rattachement: null
+nature: "Catégorie juridique 7378 au répertoire SIRENE"
+ville:
+  - "Colombelles"
+site_web: "https://adnormandie.fr/"
+page_utile: "https://adnormandie.fr/lagence-et-ses-missions/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Guichet unique du développement économique en Normandie"
+  - "Soutiens financiers « Impulsions » mis en place par la Région"
+  - "Renforcement des fonds propres via Normandie Participations, fonds d'investissement régional"
+mission: "L'Agence de Développement pour la Normandie est le guichet unique en matière de développement économique et de soutien aux entreprises normandes ; elle les aide à formaliser leurs projets et à mobiliser les soutiens financiers mis en place par la Région."
+ecosysteme: "Agit avec la Région Normandie, dont elle porte les soutiens financiers « Impulsions » ; renforcement des fonds propres via Normandie Participations. Son logo figure sur la page Impulsion Innovation de la Région."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://adnormandie.fr/"
+    titre: "AD Normandie — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://adnormandie.fr/lagence-et-ses-missions/"
+    titre: "AD Normandie — L'agence et ses missions"
+    consulte_le: "2026-10-05"
+  - url: "https://adnormandie.fr/mentions-legales/"
+    titre: "AD Normandie — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.normandie.fr/impulsion-innovation"
+    titre: "Région Normandie — Impulsion Innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200006500"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — AGENCE DE DEVELOPPEMENT POUR LA NORMANDIE (AD NORMANDIE), SIREN 200006500, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIRET du siège donné par les mentions légales du site (200 006 500 00025) ; SIREN et adresse repris du registre. Date de création laissée vide : le site situe la création de l'agence en 2016, le registre date l'unité légale de 2006."
+note_publique: "Agence créée en 2016 selon son site ; l’unité légale inscrite au registre date de 2006."

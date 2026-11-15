@@ -1,0 +1,2354 @@
+{
+ "genere_le": "2026-10-05",
+ "note": "Provenance des logos de public/logos ajoutés le 28/09/2026, chacun vérifié à l'œil. Les logos antérieurs sont documentés dans scripts/logos.mjs (DIRECTS). Fusion du 05/10/2026 : logos des operateurs et financeurs (lot 7 financement, scripts/logos-provenance-financeurs.json).",
+ "logos": {
+  "filiale-adera": {
+   "source": "https://adera.fr/wp-content/themes/yootheme/cache/4f/adera_logo_RVB_fond_clair-4ff70759.webp",
+   "fichier": "public/logos/filiale-adera.webp",
+   "note": "version fond clair, 400px (le PNG d'en-tete ne fait que 90px)"
+  },
+  "filiale-adrinord": {
+   "source": "https://www.adrinord.fr/wp-content/uploads/2020/05/cropped-cropped-Plan-de-travail-1.png",
+   "fichier": "public/logos/filiale-adrinord.png",
+   "note": "custom-logo de l'en-tete, alt 'Logo ADRINORD'"
+  },
+  "filiale-armines": {
+   "source": "https://www.armines.net/sites/all/themes/armines/assets/images/armines-logo.png",
+   "fichier": "public/logos/filiale-armines.png",
+   "note": "en-tete"
+  },
+  "filiale-avrul": {
+   "source": "https://www.avrul.fr/wp-content/uploads/2026/01/AVRUL_LOGO.png",
+   "fichier": "public/logos/filiale-avrul.png",
+   "note": "en-tete"
+  },
+  "filiale-capacites": {
+   "source": "https://capacites.fr/wp-content/uploads//2025/02/capacite-logo-color.webp",
+   "fichier": "public/logos/filiale-capacites.webp",
+   "note": "version couleur"
+  },
+  "filiale-centrale-innovation": {
+   "source": "https://www.centrale-innovation.fr/wp-content/themes/pilot-theme/assets/images/logo-centrale-innovation-transparent.png",
+   "fichier": "public/logos/filiale-centrale-innovation.png",
+   "note": "logo du pied de page ; l'image 'GRADIENT-LogoIcon' du site est la marque MIURA Simulation (refusee)"
+  },
+  "filiale-clermont-auvergne-innovation": {
+   "source": "https://www.clermontauvergneinnovation.com/wp-content/uploads/2022/12/logo_cai-1-1.png",
+   "fichier": "public/logos/filiale-clermont-auvergne-innovation.png",
+   "note": "en-tete"
+  },
+  "filiale-ezus-lyon": {
+   "source": "https://ezuslyon.fr/wp-content/uploads/2025/02/ezus-lyon300.png",
+   "fichier": "public/logos/filiale-ezus-lyon.png",
+   "note": "en-tete (le site_web redirige vers ezuslyon.fr)"
+  },
+  "filiale-floralis": {
+   "source": "https://www.floralis.fr/assets/img/logo3.svg",
+   "fichier": "public/logos/filiale-floralis.svg",
+   "note": "la mention 'UGA FILIALE' fait partie de la marque"
+  },
+  "filiale-grenoble-inp-entreprise": {
+   "source": "https://entreprise.grenoble-inp.fr/uas/alias27/LOGO/logo+Grenoble+INP+Entreprise.png",
+   "fichier": "public/logos/filiale-grenoble-inp-entreprise.png",
+   "note": "banniere, marque propre 'Grenoble INP Entreprise'"
+  },
+  "filiale-insavalor": {
+   "source": "https://www.insavalor.fr/themes/custom/insavalor/images/logo.png",
+   "fichier": "public/logos/filiale-insavalor.png",
+   "note": "en-tete"
+  },
+  "filiale-protisvalor": {
+   "source": "https://www.protisvalor.com/images/logo_Protisvalor.png",
+   "fichier": "public/logos/filiale-protisvalor.png",
+   "note": "en-tete"
+  },
+  "filiale-uteam": {
+   "source": "https://uteam.fr/img/logo.png",
+   "fichier": "public/logos/filiale-uteam.png",
+   "note": "en-tete"
+  },
+  "filiale-valutec": {
+   "source": "https://www.valutec.fr/wp-content/uploads/2018/05/valutec-actu-2.png",
+   "fichier": "public/logos/filiale-valutec.png",
+   "note": "logo de l'en-tete de valutec.fr (alt 'Valutec, centre d'innovation et d'essais technologiques'), 580x160"
+  },
+  "pui-campus-innov": {
+   "source": "https://campus-innovation.univ-rennes.fr/sites/campus-innovation.univ-rennes.fr/files/logoCampus-2.png",
+   "fichier": "public/logos/pui-campus-innov.png",
+   "note": "marque propre 'Campus Innovation Universite de Rennes', site dedie"
+  },
+  "pui-montpellier": {
+   "source": "https://poleinnovation.umontpellier.fr/files/2025/01/cropped-cropped-HD_75px_logo_um_France-2030_2022-PUI_rouge_CMJN.jpg",
+   "fichier": "public/logos/pui-montpellier.jpg",
+   "note": "custom-logo du site du PUI : bloc officiel France 2030 + sceau UM + 'Pole universitaire d'innovation'. Co-marque ; a retirer si l'on ne veut aucun co-marquage"
+  },
+  "pui-pole-psl-innovation": {
+   "source": "https://pole-innovation.psl.eu/uas/PUI/LOGO/Visuel-Pole-PSL-Innovation-BLEU.png",
+   "fichier": "public/logos/pui-pole-psl-innovation.png",
+   "note": "marque propre ; reduit a 600px"
+  },
+  "service-cnrs-innovation": {
+   "source": "https://www.cnrsinnovation.com/ (SVG en ligne du pied de page)",
+   "fichier": "public/logos/service-cnrs-innovation.svg",
+   "note": "SVG extrait de la page ; celui de l'en-tete a des parties blanches"
+  },
+  "service-inrae-transfert": {
+   "source": "https://www.inrae-transfert.fr/images/logo_inrae_new.png",
+   "fichier": "public/logos/service-inrae-transfert.png",
+   "note": "en-tete, alt 'Inrae Transfert'"
+  },
+  "service-inserm-transfert": {
+   "source": "https://www.inserm-transfert.fr/wp-content/uploads/2024/04/logo.png",
+   "fichier": "public/logos/service-inserm-transfert.png",
+   "note": "logo declare dans le schema Organization du site ; reduit a 600px"
+  },
+  "service-valorisation-cea-tech": {
+   "source": "https://www.cea-tech.fr/cea-tech/SiteAssets/CEA_tech_logo.png",
+   "fichier": "public/logos/service-valorisation-cea-tech.png",
+   "note": "fichier 'CEA_tech_logo' du site CEA Tech ; montre le logo 'cea' (institution nommee dans la fiche)"
+  },
+  "service-valorisation-ihu-ican": {
+   "source": "https://ihuican.org/wp-content/uploads/2025/01/logo-ihu-ican-v2-entete-1.png",
+   "fichier": "public/logos/service-valorisation-ihu-ican.png",
+   "note": "en-tete ; reduit a 600px"
+  },
+  "service-valorisation-ihu-strasbourg": {
+   "source": "https://www.ihu-strasbourg.eu/wp-content/uploads/2024/02/logo_ihu_fr_2.svg",
+   "fichier": "public/logos/service-valorisation-ihu-strasbourg.svg",
+   "note": "en-tete"
+  },
+  "service-valorisation-imagine-institute": {
+   "source": "https://www.institutimagine.org/sites/default/files/logo-institut-imagine_0.png",
+   "fichier": "public/logos/service-valorisation-imagine-institute.png",
+   "note": "logo de l'Institut Imagine, nomme dans la fiche (le departement n'a pas de marque propre)"
+  },
+  "service-valorisation-institut-curie-valo": {
+   "source": "https://curie.fr/_nuxt/logo-color.DJwC55FV.svg",
+   "fichier": "public/logos/service-valorisation-institut-curie-valo.svg",
+   "note": "logo de l'Institut Curie, nomme dans la fiche"
+  },
+  "service-valorisation-institut-du-cerveau": {
+   "source": "https://institutducerveau.org/themes/custom/brain_institute/public/icm-logo-fr.png",
+   "fichier": "public/logos/service-valorisation-institut-du-cerveau.png",
+   "note": "logo de l'Institut du Cerveau (declinaison '15 ans'), nomme dans la fiche ; reduit a 600px"
+  },
+  "service-valorisation-institut-pasteur-innovation": {
+   "source": "https://www.pasteur.fr/fr/nous-connaitre/nos-missions/les-applications-de-la-recherche (SVG en ligne de l'en-tete)",
+   "fichier": "public/logos/service-valorisation-institut-pasteur-innovation.svg",
+   "note": "logo de l'Institut Pasteur ; currentColor remplace par noir pour rester visible en <img>"
+  },
+  "accelerateur-future4care": {
+   "source": "https://future4care.com/apple-touch-icon.png",
+   "fichier": "public/logos/accelerateur-future4care.png",
+   "note": "Pastille « Future 4 Care » servie comme icône du site (apple-touch-icon) ; la version en-tête est blanche."
+  },
+  "accelerateur-h7": {
+   "source": "https://h-7.eu/wp-content/uploads/2023/10/h7-dark-logo.svg",
+   "fichier": "public/logos/accelerateur-h7.svg",
+   "note": "Fichier h7-dark-logo.svg de l'en-tête : le monogramme « H » de H7 (le logo n'a pas de mot-symbole)."
+  },
+  "accelerateur-wilco": {
+   "source": "https://www.wilco-ambitions.com/wp-content/uploads/2023/09/Logo-WILCO.png",
+   "fichier": "public/logos/accelerateur-wilco.png",
+   "note": "Site officiel wilco-ambitions.com (wilco.com = Wilco AG suisse, wilco.fr = menuisier : écartés). Marges transparentes rognées."
+  },
+  "biocluster-bcf2i": {
+   "source": "https://www.id-cluster.org/wp-content/uploads/2025/07/ID-CLUSTER-RVB.svg",
+   "fichier": "public/logos/biocluster-bcf2i.svg",
+   "note": "Logo « Infectious Diseases Cluster » (IDCLUSTER) de l'en-tête."
+  },
+  "biocluster-brain-mind": {
+   "source": "https://brainandmind.fr/ (SVG en ligne dans la page)",
+   "fichier": "public/logos/biocluster-brain-mind.svg",
+   "note": "Logo « Brain & Mind » de l'en-tête."
+  },
+  "biocluster-genother": {
+   "source": "https://www.genother.org/ (SVG en ligne de l'en-tête)",
+   "fichier": "public/logos/biocluster-genother.svg",
+   "note": "Logo « GenoTher Gene Therapy Biocluster », SVG inline de l'en-tête."
+  },
+  "biocluster-marseille-immunology-biocluster": {
+   "source": "https://mibiocluster.com/wp-content/uploads/2024/11/logo-mib-couleur.png",
+   "fichier": "public/logos/biocluster-marseille-immunology-biocluster.png",
+   "note": "Logo de l'en-tête."
+  },
+  "biocluster-paris-saclay-cancer-cluster": {
+   "source": "https://www.parissaclaycancercluster.org/ (SVG en ligne dans la page)",
+   "fichier": "public/logos/biocluster-paris-saclay-cancer-cluster.svg",
+   "note": "Logo PSCC de l'en-tête."
+  },
+  "carnot-3bcar": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-09/3BCAR.png",
+   "fichier": "public/logos/carnot-3bcar.png",
+   "note": "Logo propre de l'institut (« Institut Carnot 3BCAR ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-agrifood-transition": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-09/Carnot_Agrifood.png",
+   "fichier": "public/logos/carnot-agrifood-transition.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Agrifood ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-ap-hp": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2022-09/CARNOT_AP-HP_06-2020.jpg",
+   "fichier": "public/logos/carnot-ap-hp.png",
+   "note": "Logo propre de l'institut (« Institut Carnot AP HP ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-arts": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_ARTS_1.jpg",
+   "fichier": "public/logos/carnot-arts.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT ARTS ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-calym": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_CALYM.jpg",
+   "fichier": "public/logos/carnot-calym.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT CALYM ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-cea-leti": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_CEA-LETI.jpg",
+   "fichier": "public/logos/carnot-cea-leti.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CEA LETI ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-cea-list": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_CEA-LIST.jpg",
+   "fichier": "public/logos/carnot-cea-list.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT CEA LIST ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-cetim": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_Cetim.jpg",
+   "fichier": "public/logos/carnot-cetim.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT Cetim ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-chimie-balard-cirimat": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_Chimie-Balard-Cirimat_0.jpg",
+   "fichier": "public/logos/carnot-chimie-balard-cirimat.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Chimie Balard Cirimat ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-clim-adapt": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_Clim%27adapt_06-2020.jpg",
+   "fichier": "public/logos/carnot-clim-adapt.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT Clim&#039;adapt ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-cognition": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/Carnot_cognition.png",
+   "fichier": "public/logos/carnot-cognition.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Carnot Cognition ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-curie-cancer": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2023-09/CARNOT_Curie-Cancer_06-2020.jpg",
+   "fichier": "public/logos/carnot-curie-cancer.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CURIE CANCER ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-eau-environnement": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_Eau_Environnement_09-2020.png",
+   "fichier": "public/logos/carnot-eau-environnement.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT Eau &amp; Environnement ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-energies-du-futur": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2024-10/CARNOT_%C3%89nergies%20du%20Futur_06-2020.jpg",
+   "fichier": "public/logos/carnot-energies-du-futur.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Logo Énergies du Futur ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-esp": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/Carnot_esp.png",
+   "fichier": "public/logos/carnot-esp.png",
+   "note": "Logo propre de l'institut (« Institut Carnot ESP ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-france-futur-elevage": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2022-09/CARNOT_FFE_06-2020.png",
+   "fichier": "public/logos/carnot-france-futur-elevage.png",
+   "note": "Logo propre de l'institut (« Institut Carnot FFE ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-i2c": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/Carnot_I2C.png",
+   "fichier": "public/logos/carnot-i2c.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Carnot I2C ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-iceel": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2022-02/CARNOT_Ic%C3%A9el_06-2020.png",
+   "fichier": "public/logos/carnot-iceel.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Icéel ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-ifpen-ressources-energetiques": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_IFPEN-RE.png",
+   "fichier": "public/logos/carnot-ifpen-ressources-energetiques.png",
+   "note": "Logo propre de l'institut (« Institut Carnot IFPEN Ressources Energétiques ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-ifpen-transports-energie": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_IFPEN-TE_06-2020.png",
+   "fichier": "public/logos/carnot-ifpen-transports-energie.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT IFPEN Transports Energie ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-imagine": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/Carnot_Imagine.png",
+   "fichier": "public/logos/carnot-imagine.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Imagine ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-ingenierie-lyon": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_Ingenierie%40Lyon_06-2020.png",
+   "fichier": "public/logos/carnot-ingenierie-lyon.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT Ingénierie@Lyon ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-inria": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_INRIA.jpg",
+   "fichier": "public/logos/carnot-inria.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT Inria ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-institut-du-cerveau": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_Institut_Cerveau.png",
+   "fichier": "public/logos/carnot-institut-du-cerveau.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Institut du Cerveau ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-ipgg-microfluidique": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/Carnot_IPGG.png",
+   "fichier": "public/logos/carnot-ipgg-microfluidique.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Carnot IPGG Microfluidique ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-isifor": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_ISIFoR.jpg",
+   "fichier": "public/logos/carnot-isifor.png",
+   "note": "Logo propre de l'institut (« Institut Carnot ISIFoR ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-lsi": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_LSI.jpg",
+   "fichier": "public/logos/carnot-lsi.png",
+   "note": "Logo propre de l'institut (« Institut Carnot LSI ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-m-i-n-e-s": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_M.I.N.E.S.jpg",
+   "fichier": "public/logos/carnot-m-i-n-e-s.png",
+   "note": "Logo propre de l'institut (« Institut Carnot M.I.N.E.S ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-mecd": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/Carnot_MECD.png",
+   "fichier": "public/logos/carnot-mecd.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Carnot MECD ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-mers": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_MERS.png",
+   "fichier": "public/logos/carnot-mers.png",
+   "note": "Logo propre de l'institut (« Institut Carnot MERS ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-mica": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_MICA.jpg",
+   "fichier": "public/logos/carnot-mica.png",
+   "note": "Logo propre de l'institut (« Institut Carnot CARNOT MICA ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-opale": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_OPALE.png",
+   "fichier": "public/logos/carnot-opale.png",
+   "note": "Logo propre de l'institut (« Institut Carnot OPALE ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-pasteur-ms": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_Pasteur-MS.jpg",
+   "fichier": "public/logos/carnot-pasteur-ms.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Pasteur MS ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-plant2pro": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2023-03/logo-CARNOT-PLANT2PRO_06-2020.jpg",
+   "fichier": "public/logos/carnot-plant2pro.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Plant2Pro ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-polynat": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_PolyNat.jpg",
+   "fichier": "public/logos/carnot-polynat.png",
+   "note": "Logo propre de l'institut (« Institut Carnot PolyNat ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-qualiment": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/LOGO_QUALIMENT-SIGN_CARNOT_QUADRI_2020.jpg",
+   "fichier": "public/logos/carnot-qualiment.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Carnot Qualiment ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-star": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_STAR.jpg",
+   "fichier": "public/logos/carnot-star.png",
+   "note": "Logo propre de l'institut (« Institut Carnot STAR ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-telecom-societe-numerique": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_T%C3%A9l%C3%A9com-et-Soci%C3%A9t%C3%A9-Num%C3%A9rique.jpg",
+   "fichier": "public/logos/carnot-telecom-societe-numerique.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Télécom &amp; Société numérique ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "carnot-voir-et-entendre": {
+   "source": "https://www.lereseaudescarnot.fr/system/files/2021-11/CARNOT_1105_Voir-et-Entendre.jpg",
+   "fichier": "public/logos/carnot-voir-et-entendre.png",
+   "note": "Logo propre de l'institut (« Institut Carnot Voir et Entendre ») publié sur sa fiche du Réseau des Carnot, pas le logo générique du réseau."
+  },
+  "chu-girci-auvergne-rhone-alpes": {
+   "source": "https://www.girci-aura.fr/assets/img/logo_girci_aura.png",
+   "fichier": "public/logos/chu-girci-auvergne-rhone-alpes.png",
+   "note": "Site trouvé : girci-aura.fr (fiche sans site_web). Logo « Girci Auvergne-Rhône-Alpes »."
+  },
+  "ihu-healthage": {
+   "source": "https://inspire.chu-toulouse.fr/wp-content/uploads/2024/03/logo-IHU-HealthAge-2024-e1711901043559.jpg",
+   "fichier": "public/logos/ihu-healthage.png",
+   "note": "L'en-tête n'a que la version blanche ; cette version couleur, même dessin, vient de la médiathèque du site ihuhealthage.fr (hébergée sur inspire.chu-toulouse.fr)."
+  },
+  "ihu-imagine": {
+   "source": "https://www.institutimagine.org/sites/default/files/logo-institut-imagine_0.png",
+   "fichier": "public/logos/ihu-imagine.png",
+   "note": "Logo « Institut Imagine » de l'en-tête."
+  },
+  "ihu-immun4cure": {
+   "source": "https://www.immun4cure.fr/wp-content/uploads/2024/08/immun4cure-logo.svg",
+   "fichier": "public/logos/ihu-immun4cure.svg",
+   "note": "Logo « Immun4Cure » de l'en-tête."
+  },
+  "ihu-infiny": {
+   "source": "https://www.ihu-infiny.fr/wp-content/uploads/2024/07/logo-ihu-infiny-horizontal.svg",
+   "fichier": "public/logos/ihu-infiny.svg",
+   "note": "Logo « IHU Infiny » de l'en-tête."
+  },
+  "ihu-institut-du-cerveau": {
+   "source": "https://institutducerveau.org/themes/custom/brain_institute/public/icm-logo-fr.png",
+   "fichier": "public/logos/ihu-institut-du-cerveau.png",
+   "note": "Logo « Institut du Cerveau / ICM » de l'en-tête — variante anniversaire « 15 ans » actuellement en ligne."
+  },
+  "ihu-liryc": {
+   "source": "https://www.ihu-liryc.fr/wp-content/uploads/2023/01/Logo_Liryc_rvb.png",
+   "fichier": "public/logos/ihu-liryc.png",
+   "note": "Logo RVB publié dans la médiathèque du site (l'en-tête n'a qu'une icône)."
+  },
+  "ihu-mediterranee-infection": {
+   "source": "https://ihu-medinfection.com/wp-content/uploads/2025/09/Capture-decran-2025-10-02-141939-1024x340.jpg",
+   "fichier": "public/logos/ihu-mediterranee-infection.png",
+   "note": "Logo « IHU Méditerranée Infection » de l'en-tête (fond crème d'origine)."
+  },
+  "ihu-reconnect": {
+   "source": "https://www.ihu-reconnect.org/assets/institut_reconnect_couleur-modif.png",
+   "fichier": "public/logos/ihu-reconnect.png",
+   "note": "Logo « Institut reConnect » de l'en-tête."
+  },
+  "ihu-respirera": {
+   "source": "https://ihu-respirera.fr/wp-content/uploads/2024/11/IHU-respirea-Logo-signature.png",
+   "fichier": "public/logos/ihu-respirera.png",
+   "note": "Logo « RespirERA IHU Côte d'Azur » de l'en-tête."
+  },
+  "ihu-robert-debre-cerveau-enfant": {
+   "source": "https://cerveau-enfant.org/wp-content/uploads/2024/04/ICE.png",
+   "fichier": "public/logos/ihu-robert-debre-cerveau-enfant.png",
+   "note": "Logo de l'en-tête."
+  },
+  "ihu-sepsis": {
+   "source": "https://ihu-sepsis.fr/themes/custom/foundation_framework/images/logo/cpc_rvb_header.svg",
+   "fichier": "public/logos/ihu-sepsis.svg",
+   "note": "Logo de l'en-tête d'ihu-sepsis.fr (alt « Logo IHU SEPSIS ») : marque « Comprehensive Sepsis Center ». À confirmer si l'on veut le libellé IHU."
+  },
+  "ihu-thema": {
+   "source": "https://www.institut-leucemie.fr/wp-content/uploads/2025/10/logo-institut-de-la-leucemie-1.svg",
+   "fichier": "public/logos/ihu-thema.svg",
+   "note": "Site institut-leucemie.fr : l'IHU THEMA porte le nom « Institut de la Leucémie Paris Saint-Louis »."
+  },
+  "ihu-vbhi": {
+   "source": "https://vbhi-institute.org/wp-content/uploads/2024/04/vbhi-logo.svg",
+   "fichier": "public/logos/ihu-vbhi.svg",
+   "note": "Logo « VBHI Vascular Brain Health Institute » de l'en-tête."
+  },
+  "irt-b-com": {
+   "source": "https://b-com.com/assets/images/logos/b-com.svg",
+   "fichier": "public/logos/irt-b-com.svg",
+   "note": "Logo « b<>com » de l'en-tête (les chevrons sont formés par les encoches du b et du c)."
+  },
+  "irt-bioaster": {
+   "source": "https://www.bioaster.org/composants/themes/bioaster/inc/assets/img/logo-bioaster.png",
+   "fichier": "public/logos/irt-bioaster.png",
+   "note": "Logo de l'en-tête."
+  },
+  "irt-jules-verne": {
+   "source": "https://www.irt-jules-verne.fr/wp-content/uploads/irt-bloc-marque-rvb-couleurs.png",
+   "fichier": "public/logos/irt-jules-verne.png",
+   "note": "Bloc-marque couleur de la médiathèque du site ; l'en-tête n'affiche que la version blanche. Marges rognées."
+  },
+  "irt-m2p": {
+   "source": "https://www.irt-m2p.fr/sites/default/files/logo-irtm2p%402x.png",
+   "fichier": "public/logos/irt-m2p.png",
+   "note": "Logo de l'en-tête."
+  },
+  "irt-nanoelec": {
+   "source": "https://irtnanoelec.fr/wp-content/uploads/2025/07/irt-nanoelec.svg",
+   "fichier": "public/logos/irt-nanoelec.svg",
+   "note": "Logo de l'en-tête."
+  },
+  "irt-railenium": {
+   "source": "https://railenium.eu/wp-content/uploads/2020/02/RAILENIUM_logo2020_RVB.png",
+   "fichier": "public/logos/irt-railenium.png",
+   "note": "Logo de l'en-tête."
+  },
+  "irt-saint-exupery": {
+   "source": "https://www.irt-saintexupery.com/wp-content/uploads/logo-IRT-St-Ex-x2.png",
+   "fichier": "public/logos/irt-saint-exupery.png",
+   "note": "Logo de l'en-tête (version haute définition)."
+  },
+  "irt-systemx": {
+   "source": "https://www.irt-systemx.fr/wp-content/themes/systemx/assets/medias/logo-systemx.svg",
+   "fichier": "public/logos/irt-systemx.svg",
+   "note": "Logo de l'en-tête."
+  },
+  "ite-efficacity": {
+   "source": "https://efficacity.com/wp-content/uploads/2023/07/logo.png",
+   "fichier": "public/logos/ite-efficacity.png",
+   "note": "Logo de l'en-tête."
+  },
+  "ite-france-energies-marines": {
+   "source": "https://www.france-energies-marines.org/wp-content/uploads/2026/03/fem-logo.jpg",
+   "fichier": "public/logos/ite-france-energies-marines.png",
+   "note": "Version couleur de la médiathèque du site (même dessin que le logo blanc de l'en-tête). Petit : 180 px."
+  },
+  "ite-ipvf": {
+   "source": "https://www.ipvf.fr/wp-content/uploads/2021/03/logo_IPVF_2020-1024x302.jpg",
+   "fichier": "public/logos/ite-ipvf.png",
+   "note": "Logo de l'en-tête."
+  },
+  "ite-nobatek-inef4": {
+   "source": "https://www.nobatek.com/app/uploads/2026/01/logo-2026.png",
+   "fichier": "public/logos/ite-nobatek-inef4.png",
+   "note": "Logo « nobatek » de l'en-tête."
+  },
+  "ite-supergrid-institute": {
+   "source": "https://www.supergrid-institute.com/wp-content/uploads/2018/01/logo_supergrid_new_RGB_png_200_normal-1.png",
+   "fichier": "public/logos/ite-supergrid-institute.png",
+   "note": "Logo de l'en-tête."
+  },
+  "ite-vedecom": {
+   "source": "https://www.vedecom.fr/wp-content/uploads/Logo-Horizontal-Standard-scaled.png",
+   "fichier": "public/logos/ite-vedecom.png",
+   "note": "Logo horizontal « Institut VEDECOM » actuel (Logo-Horizontal-Standard)."
+  },
+  "onr-brgm": {
+   "source": "https://www.brgm.fr/sites/default/files/logos/2020-12/logo-brgm-etat-fr-couleurs.svg",
+   "fichier": "public/logos/onr-brgm.svg",
+   "note": "Logo BRGM couleur avec le bloc République française (marque officielle d'un établissement public)."
+  },
+  "onr-cirad": {
+   "source": "https://www.cirad.fr/var/cirad/storage/images/_aliases/reference/9/1/0/3/3019-17-fre-FR/ddb97f6d95c4-logo-cirad-fr.png",
+   "fichier": "public/logos/onr-cirad.png",
+   "note": "Logo du Cirad (Cirad'Innov est le service de valorisation du Cirad, sans marque propre sur la page)."
+  },
+  "onr-cnes": {
+   "source": "https://cnes.fr/sites/default/files/logos/logo-cnes-bleu-header.png",
+   "fichier": "public/logos/onr-cnes.png",
+   "note": "Logo CNES de l'en-tête."
+  },
+  "onr-ifremer": {
+   "source": "https://www.ifremer.fr/fr (SVG en ligne de l'en-tête)",
+   "fichier": "public/logos/onr-ifremer.svg",
+   "note": "SVG de l'en-tête ; sa couleur est une variable CSS, remplacée par la valeur du site lui-même (--color-brand:#0032c6)."
+  },
+  "onr-ird": {
+   "source": "https://innovation.ird.fr/images/custom/logo_custom.png",
+   "fichier": "public/logos/onr-ird.png",
+   "note": "Logo IRD de l'en-tête (avec sa signature)."
+  },
+  "onr-onera": {
+   "source": "https://www.onera.fr/fr/valorisation (SVG en ligne dans la page)",
+   "fichier": "public/logos/onr-onera.svg",
+   "note": "Logo ONERA de l'en-tête, avec le bloc République française (marque officielle)."
+  },
+  "organisme-bpifrance": {
+   "source": "https://www.bpifrance.fr/themes/custom/bpi_main/images/svg/logo-bpi-dark.svg",
+   "fichier": "public/logos/organisme-bpifrance.svg",
+   "note": "logo-bpi-dark.svg de l'en-tête."
+  },
+  "organisme-reseau-curie": {
+   "source": "https://www.curie.asso.fr/themes/custom/curietheme/assets-curie/logo-curie.svg",
+   "fichier": "public/logos/organisme-reseau-curie.svg",
+   "note": "Logo « Réseau C.U.R.I.E. » de l'en-tête."
+  },
+  "technopole-axelera": {
+   "source": "https://www.axelera.org/img/site-axelera-20/home/logo-axelera.svg",
+   "fichier": "public/logos/technopole-axelera.svg",
+   "note": "Site trouvé : axelera.org. Logo de l'en-tête."
+  },
+  "technopole-lyonbiopole": {
+   "source": "https://lyonbiopole.com/wp-content/uploads/2021/12/Lyonbiopole-logo-FR.png",
+   "fichier": "public/logos/technopole-lyonbiopole.png",
+   "note": "Site trouvé : lyonbiopole.com. Logo couleur référencé par la page."
+  },
+  "technopole-systematic-paris-region": {
+   "source": "https://systematic-paris-region.org/wp-content/uploads/2026/07/systematic-1.png",
+   "fichier": "public/logos/technopole-systematic-paris-region.png",
+   "note": "Site trouvé : systematic-paris-region.org. Version couleur de la médiathèque du site (l'en-tête est blanc)."
+  },
+  "pepite-a2u": {
+   "source": "https://www.pepitea2u.fr/wp-content/uploads/2025/10/LOGO_PEPITE_A2U_RVB_BLEU.png",
+   "fichier": "public/logos/pepite-a2u.png",
+   "note": "Current 2025 logo from the site header; older 'Pepite Hauts-de-France A2U' logo not used. Trimmed, reduced to 600px."
+  },
+  "pepite-beelys": {
+   "source": "https://centre-entrepreneuriat.universite-lyon.fr/uas/CENTREENT/LOGO/PEPITE_UDL_BLEU.png",
+   "fichier": "public/logos/pepite-beelys.png",
+   "note": "beelys.org now redirects here. Header logo reads 'pépite Université de Lyon', the current name of the former Beelys."
+  },
+  "pepite-bfc": {
+   "source": "http://pepite.univ-fcomte.fr/sites/all/themes/pepite/logo.png",
+   "fichier": "public/logos/pepite-bfc.png",
+   "note": "PÉPITE-BFC 'Laboratoire d'idées' header logo."
+  },
+  "pepite-centre-val-de-loire": {
+   "source": "https://www.pepite-centre.fr/wp-content/uploads/2025/01/logo-pepite-centre-val-de-loire.jpg",
+   "fichier": "public/logos/pepite-centre-val-de-loire.jpg",
+   "note": "Coloured version; the white variant was not used."
+  },
+  "pepite-champagne-ardenne": {
+   "source": "https://www.pepite-champagne-ardenne.fr/images/logo.png",
+   "fichier": "public/logos/pepite-champagne-ardenne.png",
+   "note": "Low resolution (97px) but it is the only file the site offers."
+  },
+  "pepite-corse": {
+   "source": "https://pepite-corse.pepitizy.fr/storage/upload/images/pages/664cb71d5b4a5.png",
+   "fichier": "public/logos/pepite-corse.png",
+   "note": "The site_web field is null. The pepitizy header logo is white, so this was cropped from a visual on its own pepitizy page. Background is near-white (254)."
+  },
+  "pepite-creaj-idf": {
+   "source": "https://creaj-idf.univ-paris13.fr/wp-content/uploads/LOGO_PEPITE_CREAJIDF_BLEU_detoure.png",
+   "fichier": "public/logos/pepite-creaj-idf.png",
+   "note": "site_web (pepite-creteil.fr) no longer resolves. Taken from the record's page_utile, the CréaJ IDF site."
+  },
+  "pepite-cy-entreprendre": {
+   "source": "https://cy-entreprendre.cyu.fr/uas/entreprendre/LOGO_COULEUR/CY-entreprendre_coul_240.png",
+   "fichier": "public/logos/pepite-cy-entreprendre.png",
+   "note": "cy-entreprendre.fr returns 404; the official site is now cy-entreprendre.cyu.fr. The 'CY Entreprendre' mark is the org's own name/brand."
+  },
+  "pepite-eca": {
+   "source": "https://pepite-eca.fr/wp-content/uploads/2021/11/logo_pepite_blue.svg",
+   "fichier": "public/logos/pepite-eca.svg",
+   "note": "www.pepite-eca.fr no longer resolves, but pepite-eca.fr without www works. Blue SVG; the white one was not used."
+  },
+  "pepite-etena": {
+   "source": "https://etena.unistra.fr/wp-content/uploads/2026/09/Logo-Pepite-Etena-bleu.png",
+   "fichier": "public/logos/pepite-etena.png",
+   "note": "www.pepite-etena.fr no longer resolves; official site is etena.unistra.fr. Blue version."
+  },
+  "pepite-guyane": {
+   "source": "https://pepite-guyane.pepitizy.fr/storage/upload/images/centres/5f63ad3c7aed7.png",
+   "fichier": "public/logos/pepite-guyane.png",
+   "note": "site_web is null. Logo from the header of its own pepitizy site."
+  },
+  "pepite-hesam-entreprendre": {
+   "source": "https://pepite-hesam.pepitizy.fr/storage/upload/images/centres/6834621c706c0.jpg",
+   "fichier": "public/logos/pepite-hesam-entreprendre.jpg",
+   "note": "www.pepite-hesam.fr no longer exists (NXDOMAIN). Header logo from pepite-hesam.pepitizy.fr."
+  },
+  "pepite-lille-hauts-de-france": {
+   "source": "https://pepite-hautsdefrance.univ-lille.fr/fileadmin/user_upload/pepite-lillehdf/user_upload/bandeau_et_logos/LOGO_PEPITE_HAUTS-DE-FRANCE_RVB_BLEU.png",
+   "fichier": "public/logos/pepite-lille-hauts-de-france.png",
+   "note": "Full-size original of the header thumbnail (csm_…). The Université de Lille SVG was not used."
+  },
+  "pepite-lr": {
+   "source": "https://www.pepite-lr.fr/uas/pepite/LOGO/LOGO_PEPITE_LR_BLEU_RVB.png",
+   "fichier": "public/logos/pepite-lr.png",
+   "note": "'pépite Languedoc-Roussillon'."
+  },
+  "pepite-nord-aquitain": {
+   "source": "https://pepite.unilim.fr/wp-content/themes/pepite-nord-aquitain/images/LOGO_PEPITE_bleu.svg",
+   "fichier": "public/logos/pepite-nord-aquitain.svg",
+   "note": "Header SVG; contains no script or external reference."
+  },
+  "pepite-normandie": {
+   "source": "https://www.pepite-normandie.fr/wp-content/uploads/sites/61/2024/02/LOGO_PEPITE_normandie_RVB.png",
+   "fichier": "public/logos/pepite-normandie.png",
+   "note": "5995px original reduced to 600px."
+  },
+  "pepite-oz-er": {
+   "source": "https://www.ozer-entrepreneuriat.fr/uas/POZER/UGA_LOGO_ACCUEIL/logo-pepite-ozer-web.png",
+   "fichier": "public/logos/pepite-oz-er.png",
+   "note": "'PÉPITE OZER Entrepreneuriat étudiant'. The UGA logo and UGA favicons were not used."
+  },
+  "pepite-paca-est": {
+   "source": "https://www.univ-tln.fr/wp-content/uploads/pepite-logo.jpg",
+   "fichier": "public/logos/pepite-paca-est.jpg",
+   "note": "www.pepite-paca-est.fr no longer resolves. The pepitizy address pepite-pacaest redirects to pepite-mediterranee, run by Université Côte d'Azur and Université de Toulon, which is the Paca Est area. The logo reads 'pépite Méditerranée'. The record's name may need updating."
+  },
+  "pepite-peel": {
+   "source": "https://peel.univ-lorraine.fr/wp-content/uploads/2022/01/LOGO_UL_peel-1-sans-fond.png",
+   "fichier": "public/logos/pepite-peel.png",
+   "note": "The source is a combined 'Université de Lorraine | peel' logo. It was cropped to keep only the PeeL wordmark and drop the host university."
+  },
+  "pepite-pon": {
+   "source": "https://www.pepite-pon.fr/images/logos/log-pepitepon-2021.svg",
+   "fichier": "public/logos/pepite-pon.svg",
+   "note": "'pépite Paris Ouest Nord'. The bare 'p' icon was not used."
+  },
+  "pepite-provence": {
+   "source": "https://pepiteprovence.fr/wp-content/uploads/2023/02/logo_pepite.svg",
+   "fichier": "public/logos/pepite-provence.svg",
+   "note": "Header SVG. Partner university logos on the page were not used."
+  },
+  "pepite-psl": {
+   "source": "https://pepite-psl.pepitizy.fr/storage/upload/images/centres/6138d9b196f83.jpg",
+   "fichier": "public/logos/pepite-psl.jpg",
+   "note": "www.pepite-psl.com no longer resolves. The official header logo is a combined 'PSL | pépite' mark. It includes the PSL name but is PSL-Pépite's own mark as a whole. Small (225px)."
+  },
+  "pepite-reunion": {
+   "source": "https://pepite-reunion.pepitizy.fr/storage/upload/images/centres/6911ca3909d32.png",
+   "fichier": "public/logos/pepite-reunion.png",
+   "note": "site_web now redirects to the university site (s2er.univ-reunion.fr), which only shows the UR logo. Logo taken from the Pépite's own pepitizy site."
+  },
+  "pepite-sorbonne-universite": {
+   "source": "https://pepite.sorbonne-universite.fr/sites/default/files/media/2025-12/logo_pepite_su_bleu_rvb.png",
+   "fichier": "public/logos/pepite-sorbonne-universite.png",
+   "note": "entreprendre.sorbonne-universite.fr no longer resolves; the current site is pepite.sorbonne-universite.fr."
+  },
+  "incubateur-104factory": {
+   "source": "https://www.104factory.fr/app/uploads/2024/02/104factory-logo-mobile.svg",
+   "fichier": "public/logos/incubateur-104factory.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-adecal-technopole": {
+   "source": "https://www.technopole.nc/sites/all/themes/technopole/images/logo-mobile-v2.png",
+   "fichier": "public/logos/incubateur-adecal-technopole.png",
+   "note": "marque « Technopole Nouvelle-Calédonie », nom d'usage de l'ADECAL Technopole"
+  },
+  "incubateur-adim-agence-de-developpement-et-d-innovation-de-mayotte": {
+   "source": "https://www.adim-mayotte.fr/adimv2/img/logo-footer.png",
+   "fichier": "public/logos/incubateur-adim-agence-de-developpement-et-d-innovation-de-mayotte.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-agoranov": {
+   "source": "https://cdn.prod.website-files.com/5d1395ae389a340b0cc7a0d6/5d1487f986e4be3da7e0cca0_Agoranov_Logo_webclip.png",
+   "fichier": "public/logos/incubateur-agoranov.png",
+   "note": "icone officielle du site (fichier Agoranov_Logo_webclip)"
+  },
+  "incubateur-atis": {
+   "source": "https://atis-asso.org/wp-content/uploads/2020/04/LOGOTYPE-ATIS_Plan-de-travail-1.png",
+   "fichier": "public/logos/incubateur-atis.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-atlanpole": {
+   "source": "https://www.atlanpole.fr/wp-content/themes/atlanpole/atlanpole_img/logo_atlanpole.png",
+   "fichier": "public/logos/incubateur-atlanpole.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-avise-reseau-national-des-incubateurs-ess": {
+   "source": "https://www.avise.org/sites/default/files/styles/visual_body/public/media/image/LOGO%20RESEAU%20INCUB%20%2B%20LABEL%20RVB%20MD.jpg?itok=4Ff3fqi9",
+   "fichier": "public/logos/incubateur-avise-reseau-national-des-incubateurs-ess.png",
+   "note": "logo du Réseau national des incubateurs de l'ESS animé par l'Avise"
+  },
+  "incubateur-bge": {
+   "source": "https://www.bge.asso.fr/wp-content/themes/bge/assets/images/logo-bge.svg",
+   "fichier": "public/logos/incubateur-bge.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-bic-montpellier": {
+   "source": "https://www.bic-montpellier.com/themes/custom/bic/logo-footer.svg",
+   "fichier": "public/logos/incubateur-bic-montpellier.svg",
+   "note": "lockup officiel Montpellier BIC (avec la marque Métropole qui fait partie du logo)"
+  },
+  "incubateur-bio-incubateur-eurasante": {
+   "source": "https://www.eurasante.com/wp-content/uploads/2020/09/ES-couleur-horizontal.svg",
+   "fichier": "public/logos/incubateur-bio-incubateur-eurasante.svg",
+   "note": "marque Eurasanté"
+  },
+  "incubateur-biopole-clermont-limagne": {
+   "source": "https://www.biopole-clermont.com/wp-content/uploads/2021/10/logo-biopole-clermont-limagne.jpg",
+   "fichier": "public/logos/incubateur-biopole-clermont-limagne.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-bsb-entrepreneurial-garden": {
+   "source": "https://cdn.prod.website-files.com/6541022990ddd7ce590d1fb4/654e4362d7ec84cce54b4783_logo.bsb-WBIY-burgundy.svg",
+   "fichier": "public/logos/incubateur-bsb-entrepreneurial-garden.svg",
+   "note": "marque BSB (Burgundy School of Business), porteuse"
+  },
+  "incubateur-busi-biopole-clermont-limagne": {
+   "source": "https://www.busi.fr/wp-content/uploads/2023/09/logo-busi-480x175.png",
+   "fichier": "public/logos/incubateur-busi-biopole-clermont-limagne.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-creinnov-universite-de-lille": {
+   "source": "https://creinnov.univ-lille.fr/fileadmin/user_upload/cre-innov/logos/logo-creinnov.jpg",
+   "fichier": "public/logos/incubateur-creinnov-universite-de-lille.jpg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-da-vinci-labs": {
+   "source": "https://www.davincilabs.eu/images/layout/da-vinci-labs-logo.svg",
+   "fichier": "public/logos/incubateur-da-vinci-labs.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-deca-bfc": {
+   "source": "https://deca-bfc.com/api/media/file/logo-deca-bfc.png",
+   "fichier": "public/logos/incubateur-deca-bfc.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-dev-up-centre-val-de-loire": {
+   "source": "https://www.devup-centrevaldeloire.fr/wp-content/uploads/logo-devup-region-centrevl-1024x287.png",
+   "fichier": "public/logos/incubateur-dev-up-centre-val-de-loire.png",
+   "note": "lockup officiel dev'up Région Centre-Val de Loire"
+  },
+  "incubateur-euralimentaire": {
+   "source": "https://www.euralimentaire.com/wp-content/uploads/2023/01/Euralimentaire-logo-quadri-01-1-300x88.png",
+   "fichier": "public/logos/incubateur-euralimentaire.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-euramaterials": {
+   "source": "https://euramaterials.eu/wp-content/uploads/2025/07/Logo-eura-color-300x60.png",
+   "fichier": "public/logos/incubateur-euramaterials.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-eurasante": {
+   "source": "https://www.eurasante.com/wp-content/uploads/2020/09/ES-couleur-horizontal.svg",
+   "fichier": "public/logos/incubateur-eurasante.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-euratechnologies": {
+   "source": "https://www.euratechnologies.com/_next/image?url=%2Fimages%2Flogo-black.svg&w=3840&q=75",
+   "fichier": "public/logos/incubateur-euratechnologies.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-eurekatech": {
+   "source": "https://www.eurekatech.fr/wp-content/uploads/2021/06/LOGO-EUREKATECH-2021.png",
+   "fichier": "public/logos/incubateur-eurekatech.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-georgia-agro-innovation": {
+   "source": "https://georgia-agro-innovation.fr/wp-content/uploads/2024/07/georgia-credit-agricole-logo-violet-300x82.png",
+   "fichier": "public/logos/incubateur-georgia-agro-innovation.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-grenoble-alpes-innovation-giant": {
+   "source": "https://www.giant-grenoble.org/3ce/themes/giant/imgs/logo-giant.svg",
+   "fichier": "public/logos/incubateur-grenoble-alpes-innovation-giant.svg",
+   "note": "marque GIANT Innovation Campus"
+  },
+  "incubateur-grenoble-ecole-management-incubator": {
+   "source": "https://www.grenoble-em.com/wp-content/uploads/GEM_logo_RVB_H_BLEU-2.png",
+   "fichier": "public/logos/incubateur-grenoble-ecole-management-incubator.png",
+   "note": "marque GEM, porteuse"
+  },
+  "incubateur-imt-atlantique-incubateur": {
+   "source": "https://www.imt-atlantique.fr/sites/default/files/ecole/IMT_Atlantique_logo.png",
+   "fichier": "public/logos/incubateur-imt-atlantique-incubateur.png",
+   "note": "marque IMT Atlantique (og:image = logo seul)"
+  },
+  "incubateur-impulse": {
+   "source": "https://incubateur-impulse.fr/wp-content/uploads/2024/07/logo_header_impulse.png",
+   "fichier": "public/logos/incubateur-impulse.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-incubateur-arts-et-metiers": {
+   "source": "https://assets.ensam.eu/logo/fr/logo-trans-322x84.png",
+   "fichier": "public/logos/incubateur-incubateur-arts-et-metiers.png",
+   "note": "marque Arts et Métiers, porteuse"
+  },
+  "incubateur-incubateur-hec-paris": {
+   "source": "https://hec-prod-drupalfiles.oos.cloudgouv-eu-west-1.outscale.com/s3fs-public/inline-images/Logo%20Incubateur%20HEC%20Paris%20Blue.png",
+   "fichier": "public/logos/incubateur-incubateur-hec-paris.png",
+   "note": "lockup HEC Paris | Incubateur"
+  },
+  "incubateur-incubateur-inside-em-normandie": {
+   "source": "inline",
+   "fichier": "public/logos/incubateur-incubateur-inside-em-normandie.svg",
+   "note": "marque EM Normandie, porteuse"
+  },
+  "incubateur-incubateur-lorrain": {
+   "source": "https://incubateurlorrain.org/wp-content/themes/incubateur/dist/images/logo.svg",
+   "fichier": "public/logos/incubateur-incubateur-lorrain.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-incuballiance": {
+   "source": "https://www.incuballiance.fr/wp-content/uploads/2025/04/logo-incuballiance.svg",
+   "fichier": "public/logos/incubateur-incuballiance.svg",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-inizia": {
+   "source": "https://www.inizia.corsica/sites/default/files/logo_inizia_home_transparent_v3.png",
+   "fichier": "public/logos/incubateur-inizia.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-inter-made": {
+   "source": "https://www.inter-made.org/squelettes/images/logo_im.png",
+   "fichier": "public/logos/incubateur-inter-made.png",
+   "note": "logo propre, pris sur son site"
+  },
+  "incubateur-katapult": {
+   "source": "https://adress-normandie.org/wp-content/uploads/2019/10/logo-compact-quadri-1.png",
+   "fichier": "public/logos/incubateur-katapult.png",
+   "note": "og:image = logo Katapult, recadré"
+  },
+  "incubateur-kedge-entrepreneurship": {
+   "source": "https://entrepreneurship.kedge.edu/bundles/kedgecore/images/kbs-logo.png",
+   "fichier": "public/logos/incubateur-kedge-entrepreneurship.png",
+   "note": "marque KEDGE Business School"
+  },
+  "incubateur-l-escalator": {
+   "source": "https://lescalator.com/wp-content/uploads/2025/12/logo-escalator.svg",
+   "fichier": "public/logos/incubateur-l-escalator.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-la-coque": {
+   "source": "https://lacoque-numerique.fr/wp-content/uploads/2018/03/Logo-La-Coque-300x91.png",
+   "fichier": "public/logos/incubateur-la-coque.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-laval-mayenne-technopole": {
+   "source": "https://www.laval-technopole.fr/wp-content/uploads/2022/12/lmt-logo-couleur.png",
+   "fichier": "public/logos/incubateur-laval-mayenne-technopole.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-le-village-by-ca": {
+   "source": "https://levillagebyca.com/app/themes/village-by-ca/public/dist/images/logo.svg",
+   "fichier": "public/logos/incubateur-le-village-by-ca.svg",
+   "note": "Marque Le Village by CA"
+  },
+  "incubateur-les-ecossolies": {
+   "source": "https://www.ecossolies.fr/wp-content/themes/rc2c/dist/images/logos/logo-txt.svg",
+   "fichier": "public/logos/incubateur-les-ecossolies.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-live-for-good": {
+   "source": "https://framerusercontent.com/images/AdISYUM3Gr36ph7UGEbIsxI4kE.png",
+   "fichier": "public/logos/incubateur-live-for-good.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-lyon-startup-lyon-start-up": {
+   "source": "https://lyonstartup.com/images/new_home/logo_black.png",
+   "fichier": "public/logos/incubateur-lyon-startup-lyon-start-up.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-makesense": {
+   "source": "https://makesense.org/wp-content/uploads/sites/4/2026/05/dark.png",
+   "fichier": "public/logos/incubateur-makesense.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-mame": {
+   "source": "https://mame-tours.com/sites/all/themes/t_mame/img/website-logo.svg",
+   "fichier": "public/logos/incubateur-mame.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-matris-matrice": {
+   "source": "https://www.matrice.io/_nuxt/logo_2x.0f476619.png",
+   "fichier": "public/logos/incubateur-matris-matrice.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-mines-saint-etienne-team": {
+   "source": "https://www.mines-stetienne.fr/wp-content/uploads/2024/09/cropped-fav-mine-180x180.png",
+   "fichier": "public/logos/incubateur-mines-saint-etienne-team.png",
+   "note": "Marque de l ecole Mines Saint-Etienne (TEAM est son incubateur) ; apple-touch-icon 180px"
+  },
+  "incubateur-neoma-bs-incubateurs": {
+   "source": "https://neoma-bs.com/sites/default/files/uploaded_images/neoma_logo.svg",
+   "fichier": "public/logos/incubateur-neoma-bs-incubateurs.svg",
+   "note": "Marque NEOMA Business School (incubateur de l ecole)"
+  },
+  "incubateur-normandie-incubation": {
+   "source": "https://www.normandie-incubation.com/wp-content/themes/normandie-incubation-v2/assets/images/logo-normandie-incubation.svg",
+   "fichier": "public/logos/incubateur-normandie-incubation.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-nubbo": {
+   "source": "https://nubbo.co/wp-content/uploads/2023/12/logo_numerique-1.svg",
+   "fichier": "public/logos/incubateur-nubbo.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-nwx": {
+   "source": "https://www.nwx.fr/wp-content/uploads/2024/11/cropped-favicon-180x180.jpg",
+   "fichier": "public/logos/incubateur-nwx.png",
+   "note": "apple-touch-icon (le logo de l en-tete est blanc)"
+  },
+  "incubateur-orange-fab-france": {
+   "source": "https://hellofuture.orange.com/wp-content/uploads/sites/56/2020/02/cropped-Small_Logo_RGB_512pxx512px.jpg",
+   "fichier": "public/logos/incubateur-orange-fab-france.png",
+   "note": "Carre Orange (og:image) : programme d Orange"
+  },
+  "incubateur-paca-est": {
+   "source": "https://incubateurpca.org/wp-content/uploads/2023/01/Logo_IPCA.png",
+   "fichier": "public/logos/incubateur-paca-est.png",
+   "note": "Nom actuel : Incubateur Provence Cote d Azur (site incubateurpca.org)"
+  },
+  "incubateur-pc-up": {
+   "source": "https://incubateur.espci.fr/wp-content/themes/pcup/media/PC_UP_logotext.svg",
+   "fichier": "public/logos/incubateur-pc-up.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-pepiniere-27": {
+   "source": "https://www.pepiniere27.fr/wp-content/uploads/2024/05/HD-LOGO_PRIMAIRE-_SANS-BASELINE-1-min-300x121.png",
+   "fichier": "public/logos/incubateur-pepiniere-27.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-pulse": {
+   "source": "https://www.pulse-group.org/wp-content/uploads/2023/08/PULSE_LOGO_COULEUR.svg",
+   "fichier": "public/logos/incubateur-pulse.svg",
+   "note": "PULSE Groupe SOS (JSON-LD), reduit a 600px"
+  },
+  "incubateur-quest-for-change": {
+   "source": "https://questforchange.eu/wp-content/themes/questforchange/assets/svg/logo_black.svg",
+   "fichier": "public/logos/incubateur-quest-for-change.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-reseau-entreprendre": {
+   "source": "https://www.reseau-entreprendre.org/wp-content/uploads/2025/06/logo_federation_horizontal_quadri-scaled.png",
+   "fichier": "public/logos/incubateur-reseau-entreprendre.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-ronalpia": {
+   "source": "https://www.ronalpia.fr/wp-content/uploads/2024/01/logo-ronalpia-trapeze-vert-sauge.png",
+   "fichier": "public/logos/incubateur-ronalpia.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-shadok": {
+   "source": "https://shadok-strasbourg.eu/wp-content/uploads/2026/06/Shadok_Logo.svg",
+   "fichier": "public/logos/incubateur-shadok.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-sport-dans-la-ville-entrepreneurship": {
+   "source": "https://sportdanslaville.com/wp-content/uploads/logo-Sport-dans-la-ville.png",
+   "fichier": "public/logos/incubateur-sport-dans-la-ville-entrepreneurship.png",
+   "note": "Programme de Sport dans la Ville : marque de l association"
+  },
+  "incubateur-station-f": {
+   "source": "https://stationf.co/apple-icon.png?apple-icon.23skdebtzvocz.png",
+   "fichier": "public/logos/incubateur-station-f.png",
+   "note": "apple-touch-icon (le mot-symbole de l en-tete est blanc)"
+  },
+  "incubateur-station-f-founders-program": {
+   "source": "https://stationf.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffounders.1-0dihyox45we.png&w=1080&q=75",
+   "fichier": "public/logos/incubateur-station-f-founders-program.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-technopole-brest-iroise": {
+   "source": "https://www.tech-brest-iroise.fr/files/2828/tbi3/tbi_logo_2022_signe.png",
+   "fichier": "public/logos/incubateur-technopole-brest-iroise.png",
+   "note": "Symbole seul (tbi_logo_2022_signe.png, 92px)"
+  },
+  "incubateur-technopole-de-l-aube": {
+   "source": "https://technopole-aube.fr/wp-content/uploads/2025/04/logo-technopole-aube.svg",
+   "fichier": "public/logos/incubateur-technopole-de-l-aube.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-technopole-de-l-environnement-arbois-mediterranee": {
+   "source": "https://www.arbois-med.com/wp-content/uploads/cropped-logo-arbois-favicon-300x300.jpg",
+   "fichier": "public/logos/incubateur-technopole-de-l-environnement-arbois-mediterranee.png",
+   "note": "Icone 300px, qualite moyenne"
+  },
+  "incubateur-technopole-de-la-reunion": {
+   "source": "https://www.technopole-reunion.com/wp-content/uploads/2023/08/logo-technopole-300x195.png",
+   "fichier": "public/logos/incubateur-technopole-de-la-reunion.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-technopole-grand-poitiers": {
+   "source": "https://www.neoloji.fr/themes/neoloji/images/logo-neoloji.png",
+   "fichier": "public/logos/incubateur-technopole-grand-poitiers.png",
+   "note": "neoloji Technopole Grand Poitiers"
+  },
+  "incubateur-technowest": {
+   "source": "https://technowest.com/wp-content/uploads/2021/02/btw_logo-1.png",
+   "fichier": "public/logos/incubateur-technowest.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-the-place-by-cci-18": {
+   "source": "http://www.cher.cci.fr/sites/cher.cci.fr/files/styles/cci_logo/public/cci/logo//Logo-CCI18-323.gif?itok=2fn0x988",
+   "fichier": "public/logos/incubateur-the-place-by-cci-18.png",
+   "note": "Marque CCI Cher (porteur de The Place), 164px"
+  },
+  "incubateur-the-place-by-cci-36": {
+   "source": "https://www.theplacebycci36.fr/wp-content/uploads/cropped-theplacebycci36-carre.jpg",
+   "fichier": "public/logos/incubateur-the-place-by-cci-36.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-ticket-for-change": {
+   "source": "https://ticketforchange.org/wp-content/uploads/2025/01/cropped-favicon-180x180.png",
+   "fichier": "public/logos/incubateur-ticket-for-change.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-transalley": {
+   "source": "https://www.transalley.com/wp-content/uploads/transalley-icon.png",
+   "fichier": "public/logos/incubateur-transalley.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-vipe-vannes": {
+   "source": "https://www.vipe.bzh/app/uploads/2026/06/200x66-px-logo-vipe-2026.png",
+   "fichier": "public/logos/incubateur-vipe-vannes.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-wacano": {
+   "source": "https://wacano.co/wp-content/uploads/2025/08/CCI_wacano_logo_RVB_couleur.svg",
+   "fichier": "public/logos/incubateur-wacano.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-willa": {
+   "source": "https://hellowilla.co/wp-content/uploads/2025/08/Logo-willa-bleu-fond-transparent-1.png",
+   "fichier": "public/logos/incubateur-willa.png",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-la-ruche": {
+   "source": "https://la-ruche.net/wp-content/uploads/2022/12/la-ruche-n-r.svg",
+   "fichier": "public/logos/incubateur-la-ruche.svg",
+   "note": "SVG noir (la-ruche-n-r.svg), la version b-r est blanche"
+  },
+  "incubateur-paris-et-co": {
+   "source": "https://www.parisandco.com/wp-content/uploads/2023/06/logo-parisandco-bleu.svg",
+   "fichier": "public/logos/incubateur-paris-et-co.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-unitec": {
+   "source": "https://unitec.fr/wp-content/uploads/2023/08/Groupe-635-2.svg",
+   "fichier": "public/logos/incubateur-unitec.svg",
+   "note": "Logo de l en-tete du site"
+  },
+  "incubateur-lorient-technopole": {
+   "source": "https://lorient-technopole.fr/wp-content/uploads/2017/01/Lorient-Technopole.svg",
+   "fichier": "public/logos/incubateur-lorient-technopole.svg",
+   "note": "Pastille Lorient Technopole (inclut la mention Audelor, structure porteuse)"
+  },
+  "incubateur-vinci-leonard": {
+   "source": "inline-svg@https://leonard.vinci.com/",
+   "fichier": "public/logos/incubateur-vinci-leonard.svg",
+   "note": "SVG en ligne de l en-tete (LEONARD powered by VINCI)"
+  },
+  "cabinet-conseil-abf-decisions": {
+   "source": "https://www.abfdecisions.fr/wp-content/uploads/2026/01/Logocarre_ABF_Bleu.png",
+   "fichier": "public/logos/cabinet-conseil-abf-decisions.png",
+   "note": "square logo from their site (ABF + Tinexta Innovation Hub, the group they belong to); header wordmark is white-only; downscale600"
+  },
+  "cabinet-conseil-abgi": {
+   "source": "https://abgi-france.com/wp-content/uploads/abgi-logo-couleur-noir.svg",
+   "fichier": "public/logos/cabinet-conseil-abgi.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-across-science-consulting": {
+   "source": "https://across-consulting.com/wp-content/uploads/2025/11/Logo-Files_For-Web_png_Color-logo-no-background-scaled.png",
+   "fichier": "public/logos/cabinet-conseil-across-science-consulting.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-actemis": {
+   "source": "https://www.actemis.com/wp-content/uploads/2021/06/Logo-Actemis-dark.png",
+   "fichier": "public/logos/cabinet-conseil-actemis.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-agap2-life-sciences": {
+   "source": "https://cdn.prod.website-files.com/69285191c63ac93f93235f4a/694410547583dfda986ee2bf_agap2_logo-blue.svg",
+   "fichier": "public/logos/cabinet-conseil-agap2-life-sciences.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-agatheon-advisory": {
+   "source": "https://agatheon.com/favicon.svg",
+   "fichier": "public/logos/cabinet-conseil-agatheon-advisory.svg",
+   "note": "site favicon.svg mark; header wordmark is near-white (#E2DCDA)"
+  },
+  "cabinet-conseil-aktehom": {
+   "source": "https://aktehom.com/wp-content/themes/aktehom/img/logo-aktehom.svg",
+   "fichier": "public/logos/cabinet-conseil-aktehom.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-alcimed": {
+   "source": "https://www.alcimed.com/wp-content/uploads/2023/12/alcimed_logo_baseline_fr-min.svg",
+   "fichier": "public/logos/cabinet-conseil-alcimed.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-antaria": {
+   "source": "https://www.antaria-consulting.com/hs-fs/hubfs/Antaria%20logo%20vect.%20couleur_page-0001-1.jpg?width=175&height=122&name=Antaria%20logo%20vect.%20couleur_page-0001-1.jpg",
+   "fichier": "public/logos/cabinet-conseil-antaria.webp",
+   "note": "header logo"
+  },
+  "cabinet-conseil-ap-innovation": {
+   "source": "http://www.apinnovation.fr/wp-content/uploads/2016/12/AP_Innovation-1.jpg",
+   "fichier": "public/logos/cabinet-conseil-ap-innovation.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-aread": {
+   "source": "https://www.aread.eu/wp-content/uploads/2025/10/Logo-Principal-Couleurs-sans-ombre.png.webp",
+   "fichier": "public/logos/cabinet-conseil-aread.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-arsene-innovation": {
+   "source": "inline <svg> in https://arsene-innovation.com/",
+   "fichier": "public/logos/cabinet-conseil-arsene-innovation.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-arthur-d-little": {
+   "source": "https://www.adlittle.com/themes/custom/adl_theme/logo2.svg",
+   "fichier": "public/logos/cabinet-conseil-arthur-d-little.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-asteryos": {
+   "source": "https://asteryos.com/wp-content/uploads/2023/09/logo_asteryos_2023.svg",
+   "fichier": "public/logos/cabinet-conseil-asteryos.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-atryon": {
+   "source": "https://atryon-group.com/wp-content/uploads/2025/01/cropped-Atryon_logos-transparent_Page_17-270x270.jpg",
+   "fichier": "public/logos/cabinet-conseil-atryon.jpg",
+   "note": "site icon (mark only); header wordmark is very light grey"
+  },
+  "cabinet-conseil-auvalie": {
+   "source": "https://auvalie.com/wp-content/uploads/2024/10/logo-Auvalie-innovation.svg",
+   "fichier": "public/logos/cabinet-conseil-auvalie.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-axess-developpement": {
+   "source": "https://www.axess-dvpt.com/wp-content/uploads/2023/04/logo-axess.png",
+   "fichier": "public/logos/cabinet-conseil-axess-developpement.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-ayming": {
+   "source": "https://www.ayming.fr/wp-content/uploads/sites/3/2025/07/Ayming.png",
+   "fichier": "public/logos/cabinet-conseil-ayming.webp",
+   "note": "header logo"
+  },
+  "cabinet-conseil-b-conseil": {
+   "source": "https://cdn.prod.website-files.com/64d20364445c8af250cd63d7/64f0ab21e337c9daeddec76c_webclip.png",
+   "fichier": "public/logos/cabinet-conseil-b-conseil.png",
+   "note": "webclip 256px (header png only 48px)"
+  },
+  "cabinet-conseil-bain-et-company": {
+   "source": "https://www.bain.com/contentassets/0b88e3e10a7b4592809517c28b75847e/logo_red_bain_homepage.svg",
+   "fichier": "public/logos/cabinet-conseil-bain-et-company.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-bdo": {
+   "source": "https://cdn.bdo.global/images/bdo_logo/1.0.0/bdo_logo_color.png",
+   "fichier": "public/logos/cabinet-conseil-bdo.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-benkei": {
+   "source": "https://www.benkei.eu/wp-content/uploads/2023/10/benkei-logo.png",
+   "fichier": "public/logos/cabinet-conseil-benkei.webp",
+   "note": "header logo"
+  },
+  "cabinet-conseil-bespoke-biotech-advisory": {
+   "source": "https://www.bespokebiotech.com/wp-content/uploads/2022/07/bba_bianco_01.png",
+   "fichier": "public/logos/cabinet-conseil-bespoke-biotech-advisory.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-boston-consulting-group": {
+   "source": "https://web-assets.bcg.com/dims4/default/81a30d2/2147483647/strip/true/crop/843x443+0+199/resize/1200x630!/format/webp/quality/80/?url=http%3A%2F%2Fboston-consulting-group-brightspot.s3.amazonaws.com%2Fc7%2F61%2F278ef73b486fa33e88de8ef2491c%2Fsource-homepage-thumbnail.jpg",
+   "fichier": "public/logos/cabinet-conseil-boston-consulting-group.png",
+   "note": "og:image = BCG logo on green (header logo is an SVG symbol without colour); downscale600"
+  },
+  "cabinet-conseil-business-performance-accelerator": {
+   "source": "https://dldevel.com/bpa/bpa_images/apple-touch-icon.png",
+   "fichier": "public/logos/cabinet-conseil-business-performance-accelerator.png",
+   "note": "BPA apple-touch-icon from its site (dldevel.com/bpa, a DL Developpement programme)"
+  },
+  "cabinet-conseil-buzzup": {
+   "source": "https://static.wixstatic.com/media/dfb214_ed8b6dbd51474162a6c129253adab592~mv2.png/v1/crop/x_0,y_131,w_500,h_204/fill/w_400,h_163,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%20buzzUP.png",
+   "fichier": "public/logos/cabinet-conseil-buzzup.png",
+   "note": "header logo; convert-png"
+  },
+  "cabinet-conseil-cbo-conseil": {
+   "source": "https://static.wixstatic.com/media/e89241_e4f678bce6624072afd4dd4313623dc8.jpg/v1/fill/w_127,h_99,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/e89241_e4f678bce6624072afd4dd4313623dc8.jpg",
+   "fichier": "public/logos/cabinet-conseil-cbo-conseil.png",
+   "note": "header logo; convert-png"
+  },
+  "cabinet-conseil-cepton": {
+   "source": "https://ceptonstrategies.com/wp-content/uploads/2026/05/favicon-480x480.png",
+   "fichier": "public/logos/cabinet-conseil-cepton.png",
+   "note": "site icon (C mark); wordmark text is near-white"
+  },
+  "cabinet-conseil-cmi-strategies": {
+   "source": "https://cmi-strategies.com/wp-content/themes/CMI/assets/img/logo.png",
+   "fichier": "public/logos/cabinet-conseil-cmi-strategies.png",
+   "note": "theme logo.png (other images are clients: Orange, Nestle, RTE)"
+  },
+  "cabinet-conseil-coopteo-innovation": {
+   "source": "https://www.coopteo.fr/img/layout/logo-Coopteo-2024.png",
+   "fichier": "public/logos/cabinet-conseil-coopteo-innovation.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-deloitte": {
+   "source": "https://www.deloitte.com/content/dam/assets-shared/logos/png/a-d/deloitte-print.png",
+   "fichier": "public/logos/cabinet-conseil-deloitte.png",
+   "note": "avif header logo converted to PNG (svg version has white text); convert-png"
+  },
+  "cabinet-conseil-digital-pharma-lab": {
+   "source": "https://www.digitalpharmalab.com/_next/image?url=%2Fbrand%2Flogo-navy.png&w=256&q=75&dpl=dpl_3Roon65MSxzDVgMVYTvHs9EgTBC3",
+   "fichier": "public/logos/cabinet-conseil-digital-pharma-lab.png",
+   "note": "header logo; convert-png"
+  },
+  "cabinet-conseil-dix-septembre": {
+   "source": "https://www.dixseptembre.fr/wp-content/uploads/2022/10/17/logo-dix-septembre.svg",
+   "fichier": "public/logos/cabinet-conseil-dix-septembre.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-dl-developpement": {
+   "source": "https://dldevel.com/wp-content/uploads/2023/11/logo-DLD.png",
+   "fichier": "public/logos/cabinet-conseil-dl-developpement.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-dynergie": {
+   "source": "inline <svg> in https://www.dynergie.fr/",
+   "fichier": "public/logos/cabinet-conseil-dynergie.svg",
+   "note": "header inline SVG (other images on page are clients)"
+  },
+  "cabinet-conseil-elyas-conseil": {
+   "source": "https://elyas-conseil.fr/wp-content/uploads/elementor/thumbs/LOGO-TRANSP-nuto796n6ll7jct4oneleb77cy3uy2ly5nr6tpu25w.png",
+   "fichier": "public/logos/cabinet-conseil-elyas-conseil.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-epsa": {
+   "source": "inline <svg> in https://www.epsa.com/fr/",
+   "fichier": "public/logos/cabinet-conseil-epsa.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-euronovia": {
+   "source": "https://euronovia.eu/wp-content/uploads/2023/05/Logo-HD-sans-baseline-copie.png",
+   "fichier": "public/logos/cabinet-conseil-euronovia.png",
+   "note": "fetched ignoring an expired TLS cert; site redirects to euronovia.eu; downscale600"
+  },
+  "cabinet-conseil-ey": {
+   "source": "inline <svg> in https://www.ey.com/fr_fr/industries/life-sciences",
+   "fichier": "public/logos/cabinet-conseil-ey.svg",
+   "note": "header inline SVG with official tagline"
+  },
+  "cabinet-conseil-fineco-eurofinancement": {
+   "source": "https://www.fineco.fr/wp-content/themes/fineco/img/fineco.svg",
+   "fichier": "public/logos/cabinet-conseil-fineco-eurofinancement.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-france-europe-innovation": {
+   "source": "https://static.wixstatic.com/media/30af1c_370ead262e084e459a500e22290f7b47%7Emv2.jpg/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/30af1c_370ead262e084e459a500e22290f7b47%7Emv2.jpg",
+   "fichier": "public/logos/cabinet-conseil-france-europe-innovation.jpg",
+   "note": "site icon, identical to header logo"
+  },
+  "cabinet-conseil-fv-conseil-innovation": {
+   "source": "https://www.fvconseilinnovation.fr/wp-content/uploads/SYMBOLE_bleu-sur-blanc.webp",
+   "fichier": "public/logos/cabinet-conseil-fv-conseil-innovation.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-gac-group": {
+   "source": "https://group-gac.com/wp-content/uploads/2021/06/LOGO_GAC_COLOR_TAGLINE_SegoeUI.svg",
+   "fichier": "public/logos/cabinet-conseil-gac-group.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-gi-group-consulting-life-sciences": {
+   "source": "https://fr.gigroup.com/wp-content/uploads/sites/28/logo-gi-group.png",
+   "fichier": "public/logos/cabinet-conseil-gi-group-consulting-life-sciences.png",
+   "note": "Gi Group header logo (parent brand, used as the site brand)"
+  },
+  "cabinet-conseil-huron-consulting-group": {
+   "source": "https://edge.sitecorecloud.io/huronconsule9d4-hurone7d4-prod317d-47fe/media/project/hcg/shared/huron-dark.svg?iar=0",
+   "fichier": "public/logos/cabinet-conseil-huron-consulting-group.svg",
+   "note": "huron-dark.svg on their CDN (header uses huron-light.svg, white)"
+  },
+  "cabinet-conseil-in-extenso-innovation-croissance": {
+   "source": "https://www.inextenso-innovation.fr/wp-content/uploads/2024/06/logo-ie-innovation-croissance.png.webp",
+   "fichier": "public/logos/cabinet-conseil-in-extenso-innovation-croissance.webp",
+   "note": "header logo"
+  },
+  "cabinet-conseil-inneance": {
+   "source": "https://www.inneance.fr/wp-content/uploads/logo_inneance.svg",
+   "fichier": "public/logos/cabinet-conseil-inneance.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-iqvia": {
+   "source": "https://www.iqvia.com/-/media/iqvia/iqvia-logo-color.svg",
+   "fichier": "public/logos/cabinet-conseil-iqvia.svg",
+   "note": "iqvia-logo-color.svg on their site (header uses white version)"
+  },
+  "cabinet-conseil-istrium": {
+   "source": "https://istrium.fr/wp-content/uploads/2021/06/logo-istrium.svg",
+   "fichier": "public/logos/cabinet-conseil-istrium.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-ixeo-conseil": {
+   "source": "https://www.ixeo-conseil.com/custom/themes/ixeo/img/logo.jpg",
+   "fichier": "public/logos/cabinet-conseil-ixeo-conseil.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-kli-consulting": {
+   "source": "https://kli-consulting.com/wp-content/uploads/2025/08/KLI-main-horizontal-logo@4x.png",
+   "fichier": "public/logos/cabinet-conseil-kli-consulting.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-kpmg": {
+   "source": "https://kpmg.com/content/experience-fragments/kpmgpublic/fr/fr/site/header/master/_jcr_content/root/header_v2_copy/logo.coreimg.svg/1784730137021/logo.svg",
+   "fichier": "public/logos/cabinet-conseil-kpmg.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-l-e-k-consulting": {
+   "source": "https://www.lek.com/themes/custom/lekdaisy/favicons/favicon.svg",
+   "fichier": "public/logos/cabinet-conseil-l-e-k-consulting.svg",
+   "note": "favicon.svg mark; header wordmark letters are white"
+  },
+  "cabinet-conseil-laboxy": {
+   "source": "https://www.laboxy.fr/wp-content/uploads/2018/04/logo-laboxy-petit.png",
+   "fichier": "public/logos/cabinet-conseil-laboxy.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-larka": {
+   "source": "https://www.larka.com/logos/og-image-home.png",
+   "fichier": "public/logos/cabinet-conseil-larka.png",
+   "note": "wordmark from /logos/og-image-home.png (their own file, not a client logo); downscale600"
+  },
+  "cabinet-conseil-leyton": {
+   "source": "https://leyton.com/wp-content/blogs.dir/2/files/2026/01/logo.svg",
+   "fichier": "public/logos/cabinet-conseil-leyton.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-lgi-sustainable-innovation": {
+   "source": "https://www.lgi.earth/images/logo-color-alt.webp",
+   "fichier": "public/logos/cabinet-conseil-lgi-sustainable-innovation.webp",
+   "note": "header logo"
+  },
+  "cabinet-conseil-lifescience-dynamics": {
+   "source": "https://www.lifesciencedynamics.com/wp-content/themes/lsdtheme/static/min/img/logo.svg",
+   "fichier": "public/logos/cabinet-conseil-lifescience-dynamics.svg",
+   "note": "logo.svg in their theme (header uses animated white version)"
+  },
+  "cabinet-conseil-lila-consulting": {
+   "source": "https://static.wixstatic.com/media/9e5a46_fb114992e8f949b4af6dcfaf0e4eb46d~mv2.jpg/v1/fill/w_149,h_88,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/171124%20LOGO_edited.jpg",
+   "fichier": "public/logos/cabinet-conseil-lila-consulting.png",
+   "note": "header logo; convert-png"
+  },
+  "cabinet-conseil-myriagone-conseil": {
+   "source": "https://www.myriagone-conseil.fr/wp-content/uploads/2025/05/img-logo-myriagone-conseil.svg",
+   "fichier": "public/logos/cabinet-conseil-myriagone-conseil.svg",
+   "note": "header logo svg"
+  },
+  "cabinet-conseil-neovia-innovation": {
+   "source": "https://neovia-innovation.eu/wp-content/uploads/2026/09/logo-neovia-innovation-2026.png",
+   "fichier": "public/logos/cabinet-conseil-neovia-innovation.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-neto-innovation": {
+   "source": "https://static.wixstatic.com/media/eb47c9_9888abed412c406b92a5b2f410f24b9a~mv2.png/v1/crop/x_0,y_144,w_500,h_203/fill/w_290,h_118,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/eb47c9_9888abed412c406b92a5b2f410f24b9a~mv2.png",
+   "fichier": "public/logos/cabinet-conseil-neto-innovation.png",
+   "note": "header logo; convert-png"
+  },
+  "cabinet-conseil-nextep-health": {
+   "source": "https://nextep-health.com/wp-content/uploads/2023/07/Logo-Nextep-PLG-1-768x273.png",
+   "fichier": "public/logos/cabinet-conseil-nextep-health.png",
+   "note": "header logo (mentions A ProductLifeGroup Company); PLG images rejected; downscale600"
+  },
+  "cabinet-conseil-odalia-conseil": {
+   "source": "https://www.odaliaconseil.com/wp-content/uploads/2022/03/LOGO_OC_RVB.png",
+   "fichier": "public/logos/cabinet-conseil-odalia-conseil.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-ol-et-di-consulting": {
+   "source": "https://oldiconsulting.fr/wp-content/uploads/2022/08/logo-detoure.png",
+   "fichier": "public/logos/cabinet-conseil-ol-et-di-consulting.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-optimal-gestion": {
+   "source": "https://www.optimal-gestion.com/wp-content/uploads/2021/10/Sigle-Optimal-Gestion.png",
+   "fichier": "public/logos/cabinet-conseil-optimal-gestion.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-pg-consulting": {
+   "source": "https://www.pgconsultingpharma.com/wp-content/uploads/2021/01/logo-1024x516.png",
+   "fichier": "public/logos/cabinet-conseil-pg-consulting.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-piv-one": {
+   "source": "https://piv-one.com/wp-content/uploads/2025/09/Capture-decran-2025-09-09-a-10.02.08.png",
+   "fichier": "public/logos/cabinet-conseil-piv-one.png",
+   "note": "header logo; downscale600"
+  },
+  "cabinet-conseil-pno-innovation": {
+   "source": "https://www.pnoinnovation.com/wp-content/uploads/2024/09/cropped-PNO-192x192.png",
+   "fichier": "public/logos/cabinet-conseil-pno-innovation.png",
+   "note": "site icon (sun mark); og image is a grey banner"
+  },
+  "cabinet-conseil-pwc-france": {
+   "source": "https://www.pwc.fr/content/pwc/script/network/apple-touch-icon.png",
+   "fichier": "public/logos/cabinet-conseil-pwc-france.webp",
+   "note": "header logo"
+  },
+  "cabinet-conseil-r4innov": {
+   "source": "https://cdn.prod.website-files.com/68d144d3c1600bae35880963/68d3d91c4ba883ffc96ef5a1_r4innov%20logo.svg",
+   "fichier": "public/logos/cabinet-conseil-r4innov.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-reucirs": {
+   "source": "https://www.reucirs.fr/wp-content/uploads/2019/02/cropped-logo_reucirs-01-e1549369242745.png",
+   "fichier": "public/logos/cabinet-conseil-reucirs.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-scineo": {
+   "source": "https://www.scineo-consulting.com/sites/scineo-consulting.com/themes/scineo/logo.svg",
+   "fichier": "public/logos/cabinet-conseil-scineo.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-sia-partners": {
+   "source": "inline <svg> in https://www.sia-partners.com/fr",
+   "fichier": "public/logos/cabinet-conseil-sia-partners.svg",
+   "note": "header inline SVG"
+  },
+  "cabinet-conseil-simon-kucher": {
+   "source": "inline <svg> in https://www.simon-kucher.com/fr/industries/sante-et-industrie-pharmaceutique",
+   "fichier": "public/logos/cabinet-conseil-simon-kucher.svg",
+   "note": "header inline SVG with tagline"
+  },
+  "cabinet-conseil-syneos-health-consulting": {
+   "source": "inline <svg> in https://www.syneoshealth.com/solutions/consulting",
+   "fichier": "public/logos/cabinet-conseil-syneos-health-consulting.svg",
+   "note": "header inline SVG (IDC image rejected: award)"
+  },
+  "cabinet-conseil-talas-partners": {
+   "source": "https://www.talaspartners.fr/wp-content/uploads/cropped-favicon.v3-300x300.webp",
+   "fichier": "public/logos/cabinet-conseil-talas-partners.webp",
+   "note": "site icon (tp mark); full wordmark file is tiny inside a square; other page images are partners (Bpifrance, Cap Digital, MEDEF...)"
+  },
+  "cabinet-conseil-tgs-france-consultants": {
+   "source": "inline <svg> in https://www.tgs-france.fr/",
+   "fichier": "public/logos/cabinet-conseil-tgs-france-consultants.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-trust-life-sciences": {
+   "source": "https://www.trust-ls.fr/_vercel/image?url=/logo.png&w=320&q=100",
+   "fichier": "public/logos/cabinet-conseil-trust-life-sciences.png",
+   "note": "header logo"
+  },
+  "cabinet-conseil-vauban-128": {
+   "source": "https://static.wixstatic.com/media/931e7b_5d6e98c5b1e44244988d736affcf01ac%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/931e7b_5d6e98c5b1e44244988d736affcf01ac%7Emv2.jpg",
+   "fichier": "public/logos/cabinet-conseil-vauban-128.png",
+   "note": "og:image of the logo, whitespace trimmed; trim+convert-png"
+  },
+  "cabinet-conseil-zabala-conseil-en-innovation": {
+   "source": "inline <svg> in https://www.zabala.fr/",
+   "fichier": "public/logos/cabinet-conseil-zabala-conseil-en-innovation.svg",
+   "note": "current header inline SVG (40th-anniversary version of the Zabala Innovation logo)"
+  },
+  "cabinet-conseil-zaz-ventures": {
+   "source": "https://www.zazventures.com/images/layout/ZazVenturesLogoFullColour.svg",
+   "fichier": "public/logos/cabinet-conseil-zaz-ventures.svg",
+   "note": "header logo"
+  },
+  "cabinet-conseil-zs": {
+   "source": "https://www.zs.com/media_1d38fe7dbd3eb48608b0e2e53968196a86d5adb4a.jpg?width=1200&#x26;format=pjpg&#x26;optimize=medium",
+   "fichier": "public/logos/cabinet-conseil-zs.png",
+   "note": "og:image of ZS logo, whitespace trimmed; trim+downscale600"
+  },
+  "cti-cetiat": {
+   "source": "https://www.cetiat.fr/wp-content/themes/cetiat/dist/images/logo-cetiat.svg",
+   "fichier": "public/logos/cti-cetiat.svg",
+   "note": "en-tete du site, verifie a l oeil le 29/09/2026"
+  },
+  "cti-cticm": {
+   "source": "https://www.cticm.com/wp-content/uploads/2024/09/logo-cticm-rvb-ok.svg",
+   "fichier": "public/logos/cti-cticm.svg",
+   "note": "version RVB de l en-tete"
+  },
+  "cti-cttn-iren": {
+   "source": "https://www.cttn-iren.com/media/logo.svg",
+   "fichier": "public/logos/cti-cttn-iren.svg",
+   "note": "en-tete (version couleur, pas logo-blc)"
+  },
+  "cti-ctp": {
+   "source": "https://www.webctp.com/assets/home/img/fr/webctp-logo.svg",
+   "fichier": "public/logos/cti-ctp.svg",
+   "note": "en-tete"
+  },
+  "cti-iterg": {
+   "source": "https://iterg.com/wp-content/uploads/2023/09/Logo-ITERG-Web.webp",
+   "fichier": "public/logos/cti-iterg.webp",
+   "note": "en-tete, 161px"
+  },
+  "cti-ifth": {
+   "source": "https://www.ifth.org/wp-content/uploads/2021/07/ifth_retina.png",
+   "fichier": "public/logos/cti-ifth.png",
+   "note": "version retina de l en-tete"
+  },
+  "cti-ctmnc": {
+   "source": "https://ctmnc.fr/wp-content/uploads/2025/05/LOGO-CTMNC-AVEC-BASELINE_LOGO-CTMNC-AVEC-BASELINE-COULEUR_11222-CTMNC-Logo-avec-baseline-couleur.jpg",
+   "fichier": "public/logos/cti-ctmnc.jpg",
+   "note": "version couleur avec baseline (la version blanc-mix est refusee)"
+  },
+  "critt-ctipc": {
+   "source": "https://www.ct-ipc.com/wp-content/themes/ipc/images/logo-ipc.jpg",
+   "fichier": "public/logos/critt-ctipc.jpg",
+   "note": "en-tete, 120px seulement"
+  },
+  "critt-agroalimentaire-nouvelle-aquitaine": {
+   "source": "https://crittiaa.com/wp-content/uploads/2021/09/logo-critt-agroalimentaire-2.png",
+   "fichier": "public/logos/critt-agroalimentaire-nouvelle-aquitaine.png",
+   "note": "en-tete, 255px"
+  },
+  "critt-agroalimentaire-sud": {
+   "source": "https://critt-iaa-paca.com/wp-content/uploads/2015/02/logo_critt.jpg",
+   "fichier": "public/logos/critt-agroalimentaire-sud.jpg",
+   "note": "logo CRITT Agroalimentaire Sud PACA de l en-tete (lien http sur le site, recupere en https)"
+  },
+  "pole-alpha-rlh": {
+   "source": "https://cdn.prod.website-files.com/66339ab7f988ed57f8ac4eb3/6744ae609679b1c8e987f466_new-logo-alpha-rlh.png",
+   "fichier": "public/logos/pole-alpha-rlh.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-aquanova": {
+   "source": "https://www.poleaquanova.fr/wp-content/uploads/2025/02/LOGO_AQUANOVA.png",
+   "fichier": "public/logos/pole-aquanova.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-aquimer": {
+   "source": "https://www.poleaquimer.com/wp-content/uploads/2026/07/cropped-logo_SD_white_EN.pdf-5.png",
+   "fichier": "public/logos/pole-aquimer.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-astech-paris-region": {
+   "source": "https://www.pole-astech.org/web/site/images/logo.png",
+   "fichier": "public/logos/pole-astech-paris-region.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-atlanpole-biotherapies": {
+   "source": "https://www.atlanpolebiotherapies.com/wp-content/themes/abt/img/logo_atlanpole_biotherapies.jpg",
+   "fichier": "public/logos/pole-atlanpole-biotherapies.jpg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-bioeconomy-for-change": {
+   "source": "https://www.bioeconomyforchange.eu/wp-content/uploads/2023/01/Logo_b4c_horizontal_bleu_marine_vect.png",
+   "fichier": "public/logos/pole-bioeconomy-for-change.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-capenergies": {
+   "source": "https://www.capenergies.fr/wp-content/uploads/2019/05/capenergie_logohorizontal_cmjn.png",
+   "fichier": "public/logos/pole-capenergies.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-cimes": {
+   "source": "https://www.cimes-hub.com/sites/default/files/logo_cimes-aura-couleur_dans_reserve.jpg",
+   "fichier": "public/logos/pole-cimes.jpg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-clubster-nsl": {
+   "source": "https://www.clubster-nsl.com/wp-content/uploads/sites/2/2020/06/logo-clubster-nsl.png",
+   "fichier": "public/logos/pole-clubster-nsl.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-cosmetic-valley": {
+   "source": "https://mobicheckin-assets.s3.eu-west-1.amazonaws.com/uploads/events/69df947ea63d9e7ddb3c693e/assets-folder69df9547cd8b2d0ffb10723a/Logo_Cosmetic_Valley1_4dda6cfd-b131-442f-962f-bfddcba29b18.png",
+   "fichier": "public/logos/pole-cosmetic-valley.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-derbi-cemater": {
+   "source": "https://pole-derbi.com/wp-content/uploads/2025/12/logo-derbi-cemater-h64.webp#8030",
+   "fichier": "public/logos/pole-derbi-cemater.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-emc2": {
+   "source": "https://www.pole-emc2.fr/app/uploads/2019/09/emc2-logo.png",
+   "fichier": "public/logos/pole-emc2.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-enter": {
+   "source": "https://pole-enter.org/wp-content/uploads/2024/07/logo_enter_WP_2025.png",
+   "fichier": "public/logos/pole-enter.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-eurobiomed": {
+   "source": "https://www.eurobiomed.org/wp-content/uploads/2024/04/Logo-Eurobiomed.webp",
+   "fichier": "public/logos/pole-eurobiomed.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-finance-innovation": {
+   "source": "https://finance-innovation.org/wp-content/themes/yagami-adveris/web/src/img/global/logo-fi-gradiant.svg",
+   "fichier": "public/logos/pole-finance-innovation.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-hippolia": {
+   "source": "https://pole-hippolia.org/wp-content/uploads/2019/02/pole-hippolia-logo.jpg",
+   "fichier": "public/logos/pole-hippolia.jpg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-i-trans": {
+   "source": "https://itrans.ovh/wp-content/uploads/2021/04/logo-i-TRANS-HP.png",
+   "fichier": "public/logos/pole-i-trans.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-id4mobility": {
+   "source": "https://cdn.prod.website-files.com/6395b00ed27fb6543253ba4d/6395b9779834c1c938baea70_logo.svg",
+   "fichier": "public/logos/pole-id4mobility.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-images-et-reseaux": {
+   "source": "https://www.images-et-reseaux.com/voy_content/uploads/2021/11/logo_ir_100.png.png",
+   "fichier": "public/logos/pole-images-et-reseaux.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-infra2050": {
+   "source": "https://infra2050.fr/wp-content/uploads/2024/09/cropped-infra2050_Couleur-scaled-1-300x128.webp",
+   "fichier": "public/logos/pole-infra2050.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-innov-alliance": {
+   "source": "https://pole-innovalliance.com/uploads/company/logo_896fab4b1bf08cd8194ff4abcaf3506d.svg",
+   "fichier": "public/logos/pole-innov-alliance.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-pmt-microtechniques": {
+   "source": "https://www.pmt-innovation.com/app/themes/lumberjack/build/images/logo_pmt.png?id=7645ad73bb89ea7009390675ef694a86",
+   "fichier": "public/logos/pole-pmt-microtechniques.png",
+   "note": "logo de l en-tete de pmt-innovation.com (site vers lequel redirige polemicrotechniques.fr), verifie a l oeil le 2026-10-01"
+  },
+  "pole-europeen-de-la-ceramique": {
+   "source": "https://www.cerameurop.com/wp-content/uploads/2025/12/LOGO_POLE_EUROPEEN_DE_LA_CERAMIQUE-1024x450-1.webp",
+   "fichier": "public/logos/pole-europeen-de-la-ceramique.webp",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-mer-mediterranee": {
+   "source": "https://polemermediterranee.com/app/uploads/2023/09/logo-1.png",
+   "fichier": "public/logos/pole-mer-mediterranee.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-safe": {
+   "source": "https://www.safecluster.com/wp-content/uploads/2023/07/Logo-SAFE-fd-blanc-1.png",
+   "fichier": "public/logos/pole-safe.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-team2": {
+   "source": "https://www.team2.fr/img/logo/logo_team2.png",
+   "fichier": "public/logos/pole-team2.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-vehicule-du-futur": {
+   "source": "https://www.vehiculedufutur.com/assets/images/facebook-share.png",
+   "fichier": "public/logos/pole-vehicule-du-futur.png",
+   "note": "version couleur trouvee sur la page d accueil (le logo de l en-tete est blanc), verifie a l oeil le 2026-10-01"
+  },
+  "pole-polymeris": {
+   "source": "https://www.polymeris.fr/files/structure/LOGO-POLYMERIS.png",
+   "fichier": "public/logos/pole-polymeris.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-qualitropic": {
+   "source": "https://www.qualitropic.fr/Assets/img/logo.png",
+   "fichier": "public/logos/pole-qualitropic.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-smart-power": {
+   "source": "https://www.polesmartpower.fr/wp-content/uploads/2026/03/logo_smart_power_black.svg",
+   "fichier": "public/logos/pole-smart-power.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-techtera": {
+   "source": "https://www.techtera.org/wp-content/uploads/2021/07/logo-techtera.jpg",
+   "fichier": "public/logos/pole-techtera.jpg",
+   "note": "version couleur trouvee sur la page d accueil (le logo de l en-tete est blanc), verifie a l oeil le 2026-10-01"
+  },
+  "pole-tenerrdis": {
+   "source": "https://www.tenerrdis.fr/wp-content/themes/tenerrdis-child/resources/img/logo_tenerrdis.svg",
+   "fichier": "public/logos/pole-tenerrdis.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-valorial": {
+   "source": "https://www.pole-valorial.fr/voy_content/uploads/2024/12/logo-horizontal-fond-blanc.svg",
+   "fichier": "public/logos/pole-valorial.svg",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-vegepolys-valley": {
+   "source": "https://www.vegepolys-valley.eu/media/vegepolys-valley-logo-vertical-coul-png.png",
+   "fichier": "public/logos/pole-vegepolys-valley.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "pole-xylofutur": {
+   "source": "https://xylofutur.fr/logo.png",
+   "fichier": "public/logos/pole-xylofutur.png",
+   "note": "logo de l en-tete du site officiel, verifie a l oeil le 2026-10-01"
+  },
+  "incubateur-castres-mazamet-technopole": {
+   "source": "https://www.castres-mazamet-technopole.fr/sites/default/files/logo.png",
+   "fichier": "public/logos/incubateur-castres-mazamet-technopole.png",
+   "note": "logo de l en-tete de castres-mazamet-technopole.fr, verifie a l oeil le 2026-10-01"
+  },
+  "technopole-digital-league": {
+   "source": "https://digital-league.odoo.com/web/image/923-a49f7d61/LOGO%20DIGITAL%20LEAGUE%20NOIR.png",
+   "fichier": "public/logos/technopole-digital-league.png",
+   "note": "version noire trouvee sur la page d accueil (le logo de l en-tete est blanc), verifie a l oeil le 2026-10-01"
+  },
+  "incubateur-ipeps": {
+   "source": "https://ipeps.institutducerveau-icm.org/assets/images/logo-ipeps-v2.svg",
+   "fichier": "public/logos/incubateur-ipeps.svg",
+   "note": "logo d'en-tête du site iPEPS (alt « iPEPS Incubateur »), consulté le 2026-10-01"
+  },
+  "incubateur-avrul": {
+   "source": "https://www.avrul.fr/wp-content/uploads/2026/01/AVRUL_LOGO.png",
+   "fichier": "public/logos/incubateur-avrul.png",
+   "note": "en-tête du site AVRUL ; même fichier que filiale-avrul (l'incubateur est une activité de la filiale)"
+  },
+  "organisme-pepite-france": {
+   "source": "https://www.pepite-france.fr/wp-content/uploads/2021/08/logosite.svg",
+   "fichier": "public/logos/organisme-pepite-france.svg",
+   "note": "fichier repris de l'ancienne fiche incubateur-pepite-france (même source, voir scripts/logos-provenance.json)"
+  },
+  "incubateur-carburateur": {
+   "source": "https://www.le-carburateur.fr/images/LOGO-CARBU-2016-web-160x52.201ba88.png",
+   "fichier": "public/logos/incubateur-carburateur.png",
+   "note": "logo d'en-tête du site (LOGO-CARBU-2016), 160 px"
+  },
+  "incubateur-clu-ster-jura": {
+   "source": "https://www.cluster-jura.coop/wp-content/themes/understrap-child-master/images/logos/cluster-jura-color.svg",
+   "fichier": "public/logos/incubateur-clu-ster-jura.svg",
+   "note": "logo couleur de l'en-tête (cluster-jura-color.svg)"
+  },
+  "incubateur-eurodev-center": {
+   "source": "https://pepiniere-forbach.fr/wp-content/uploads/2022/06/logo-eurodev-center-copie-e1655888061779.png",
+   "fichier": "public/logos/incubateur-eurodev-center.png",
+   "note": "logo de la pépinière Eurodev Center affiché sur le site"
+  },
+  "incubateur-grand-nancy-innovation": {
+   "source": "https://grandnancy-innovation.eu/wp-content/uploads/2026/04/logo-GNI-Bleu.svg",
+   "fichier": "public/logos/incubateur-grand-nancy-innovation.svg",
+   "note": "version bleue du logo (logo-GNI-Bleu.svg) ; l'en-tête utilise la version blanche"
+  },
+  "incubateur-hall-24": {
+   "source": "https://www.hall-24.com/wp-content/uploads/2022/07/cropped-HALL24Logo_Seul-80x80.png",
+   "fichier": "public/logos/incubateur-hall-24.png",
+   "note": "pictogramme du site (cropped-HALL24Logo_Seul), 80 px : seule version trouvée"
+  },
+  "incubateur-la-cantine-nantes": {
+   "source": "https://www.lacantine.co/app/uploads/2024/11/ftn-x-cantine-logo-couleur.png",
+   "fichier": "public/logos/incubateur-la-cantine-nantes.png",
+   "note": "logo couleur « La Cantine x La French Tech Nantes »"
+  },
+  "incubateur-la-turbine": {
+   "source": "https://turbine.coop/wp-content/uploads/2021/01/LogoTURBINE-TR.png",
+   "fichier": "public/logos/incubateur-la-turbine.png",
+   "note": "logo de l'en-tête (LogoTURBINE-TR.png)"
+  },
+  "incubateur-les-premieres": {
+   "source": "https://res.cloudinary.com/dh8wnctea/image/upload/f_auto,q_auto/v1782810734/small_logo_lespremieres_final_f310187717.png",
+   "fichier": "public/logos/incubateur-les-premieres.png",
+   "note": "logo d'en-tête du site de la fédération (small_logo_lespremieres_final)"
+  },
+  "incubateur-les-premieres-guyane": {
+   "source": "https://www.lespremieresdeguyane.com/wp-content/uploads/2017/04/logo-pionnieres-long.png",
+   "fichier": "public/logos/incubateur-les-premieres-guyane.png",
+   "note": "logo de l'en-tête du site (fichier logo-pionnieres-long.png, mention « Les Premières Guyane »)"
+  },
+  "incubateur-les-premieres-normandie": {
+   "source": "https://res.cloudinary.com/dh8wnctea/image/upload/v1732536955/thumbnail_Logo_Les_Premieres_Normandie_989c23897f.png",
+   "fichier": "public/logos/incubateur-les-premieres-normandie.png",
+   "note": "logo d'en-tête (Logo_Les_Premieres_Normandie)"
+  },
+  "incubateur-les-premieres-occitanie": {
+   "source": "https://res.cloudinary.com/dh8wnctea/image/upload/v1668465951/thumbnail_occitanie_2cab07f3ed.png",
+   "fichier": "public/logos/incubateur-les-premieres-occitanie.png",
+   "note": "logo d'en-tête (vignette occitanie)"
+  },
+  "incubateur-lyon-urban-data": {
+   "source": "https://www.tuba-lyon.com/wp-content/uploads/logo-tuba.svg",
+   "fichier": "public/logos/incubateur-lyon-urban-data.svg",
+   "note": "logo TUBÀ du site (logo-tuba.svg)"
+  },
+  "incubateur-thi-pi": {
+   "source": "https://www.thi-pi.eu/wp-content/themes/section4-ThiPi/img/logo.png",
+   "fichier": "public/logos/incubateur-thi-pi.png",
+   "note": "logo de l'en-tête (img/logo.png)"
+  },
+  "incubateur-antropia-essec": {
+   "source": "https://antropia-essec.fr/wp-content/uploads/2019/01/logo_antropia_ESSEC-1-300x53.png",
+   "fichier": "public/logos/incubateur-antropia-essec.png",
+   "note": "logo d'en-tête Antropia ESSEC, 300 px"
+  },
+  "incubateur-les-canaux": {
+   "source": "https://lescanaux.com/wp-content/themes/les-canaux/assets/images/les-canaux_logo.svg",
+   "fichier": "public/logos/incubateur-les-canaux.svg",
+   "note": "logo d'en-tête (les-canaux_logo.svg)"
+  },
+  "organisme-plug-in-labs": {
+   "source": "https://www.pluginlabs.fr/wp-content/uploads/2020/12/ancien-logo-pil-uai-258x78.png",
+   "fichier": "public/logos/organisme-plug-in-labs.png",
+   "note": "logo d'en-tête (version claire affichée par défaut, malgré le nom de fichier « ancien ») ; la version logo-pil-white est blanche, illisible. Ajouté le 2026-10-02 (lot 2 animation)."
+  },
+  "organisme-association-bernard-gregory": {
+   "source": "https://www.abg.asso.fr/images/logo.png",
+   "fichier": "public/logos/organisme-association-bernard-gregory.png",
+   "note": "logo d'en-tête « ABG Association Bernard Gregory », 151x74. Ajouté le 2026-10-02 (lot 2 animation)."
+  },
+  "organisme-apec": {
+   "source": "https://www.apec.fr/modules/apec-jahia-module/assets/img/logo_apec/texte/horizontal/blue.svg",
+   "fichier": "public/logos/organisme-apec.svg",
+   "note": "logo horizontal version bleue d'apec.fr ; les logos de corporate.apec.fr ont un texte blanc, illisible sur fond clair. Ajouté le 2026-10-02 (lot 2 animation)."
+  },
+  "organisme-reseau-satt": {
+   "source": "https://www.satt.fr/wp-content/themes/aka_theme/images/logo_satt.png",
+   "fichier": "public/logos/organisme-reseau-satt.png",
+   "note": "logo d'en-tete, couleurs, 800px (vu le 2026-10-02)"
+  },
+  "organisme-french-institutes-of-technology": {
+   "source": "https://www.french-institutes-technology.fr/wp-content/uploads/2021/05/logo.png",
+   "fichier": "public/logos/organisme-french-institutes-of-technology.png",
+   "note": "logo d'en-tete (id=logo), 398px"
+  },
+  "organisme-association-des-instituts-carnot": {
+   "source": "https://www.lereseaudescarnot.fr/sites/all/themes/karyans/logo_carnot.jpg",
+   "fichier": "public/logos/organisme-association-des-instituts-carnot.jpg",
+   "note": "logo Carnot avec signature 'La recherche pour l'innovation des entreprises', 149px seulement (le logo.png d'en-tete fait 108px, sans texte)"
+  },
+  "organisme-reseau-cti": {
+   "source": "https://reseau-cti.com/wp-content/themes/RCTI/images/logo.svg",
+   "fichier": "public/logos/organisme-reseau-cti.svg",
+   "note": "logo d'en-tete, SVG bleu marine"
+  },
+  "organisme-retis": {
+   "source": "https://www.retis-innovation.fr/wp-content/themes/retis/assets/images/png/RETISLogo_FR.png",
+   "fichier": "public/logos/organisme-retis.png",
+   "note": "logo avec signature 'Reseau francais de l'innovation', 1550px"
+  },
+  "organisme-afpc": {
+   "source": "https://www.afpc.eu/img/global/logo.png",
+   "fichier": "public/logos/organisme-afpc.png",
+   "note": "logo d'en-tete, 327px, couleurs sur fond transparent"
+  },
+  "organisme-anrt": {
+   "source": "https://www.anrt.asso.fr/themes/custom/anrt/images/logos/anrt.png",
+   "fichier": "public/logos/organisme-anrt.png",
+   "note": "logo d'en-tete (alt 'Logo ANRT'), 150px seulement"
+  },
+  "organisme-les-france": {
+   "source": "https://www.les-france.org/f/e25748466470d105c973d267ff987429a652f541/logo_2021.png",
+   "fichier": "public/logos/organisme-les-france.png",
+   "note": "logo d'en-tete logo_2021, 628px"
+  },
+  "organisme-aspie": {
+   "source": "https://www.aspie-pi.fr/app/themes/aspi_2021/assets/img/common/logo/logo.png",
+   "fichier": "public/logos/organisme-aspie.png",
+   "note": "logo d'en-tete, 237px"
+  },
+  "financeur-ad-normandie": {
+   "source": "https://adnormandie.fr/wp-content/uploads/2026/05/Logo-ADNormandie-quadri-H@2x.png",
+   "fichier": "public/logos/financeur-ad-normandie.png",
+   "note": "version quadri horizontale de la page « Logo et charte graphique » du site ; le logo d'en-tete a une partie blanche illisible sur fond clair"
+  },
+  "financeur-anr": {
+   "source": "https://anr.fr/typo3conf/ext/anr_skin/Resources/Public/assets/img/anr-logo-2021-complet.png",
+   "fichier": "public/logos/financeur-anr.png",
+   "note": "en-tete (le bloc Republique francaise voisin n'est pas repris)"
+  },
+  "financeur-bei": {
+   "source": "https://tech.eib.org/_tools/front/css/framework/images/logos/fr-eib-logogroup.svg",
+   "fichier": "public/logos/financeur-bei.svg",
+   "note": "en-tete de eib.org (version francaise, mention Groupe)"
+  },
+  "financeur-caisse-des-depots": {
+   "source": "https://www.caissedesdepots.fr/sites/cdc.fr/files/accueil_CDC.png",
+   "fichier": "public/logos/financeur-caisse-des-depots.png",
+   "note": "en-tete, alt 'Groupe Caisse des Depots'"
+  },
+  "financeur-commission-europeenne": {
+   "source": "https://commission.europa.eu/themes/contrib/oe_theme/dist/ec/images/logo/positive/logo-ec--fr.svg",
+   "fichier": "public/logos/financeur-commission-europeenne.svg",
+   "note": "version positive francaise du logo d'en-tete (le site affiche la version negative)"
+  },
+  "financeur-eic": {
+   "source": "https://eic.ec.europa.eu/sites/default/files/site-logo-overrides/logo-eic.svg",
+   "fichier": "public/logos/financeur-eic.svg",
+   "note": "en-tete"
+  },
+  "financeur-erc": {
+   "source": "https://erc.europa.eu/themes/custom/erc_theme/ERC_logo.png",
+   "fichier": "public/logos/financeur-erc.png",
+   "note": "en-tete"
+  },
+  "financeur-region-auvergne-rhone-alpes": {
+   "source": "https://www.auvergnerhonealpes.fr/themes/custom/aura_region_theme/logo.svg",
+   "fichier": "public/logos/financeur-region-auvergne-rhone-alpes.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-bourgogne-franche-comte": {
+   "source": "https://www.bourgognefranchecomte.fr/themes/custom/bourg/logo.svg",
+   "fichier": "public/logos/financeur-region-bourgogne-franche-comte.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-centre-val-de-loire": {
+   "source": "https://www.centre-valdeloire.fr/sites/default/files/logo-rcvl-2025-392x30-header-site_0.png",
+   "fichier": "public/logos/financeur-region-centre-val-de-loire.png",
+   "note": "en-tete (version 2025)"
+  },
+  "financeur-region-corse": {
+   "source": "https://www.isula.corsica/var/style/logo.jpg?v=1511278410",
+   "fichier": "public/logos/financeur-region-corse.png",
+   "note": "image de partage du site (fichier PNG malgre l'extension .jpg) ; le logo du pied de page est blanc"
+  },
+  "financeur-region-grand-est": {
+   "source": "https://www.grandest.fr/wp-content/uploads/2024/04/sd-logo-2.png",
+   "fichier": "public/logos/financeur-region-grand-est.png",
+   "note": "en-tete"
+  },
+  "financeur-region-guadeloupe": {
+   "source": "https://www.regionguadeloupe.fr/",
+   "fichier": "public/logos/financeur-region-guadeloupe.svg",
+   "note": "SVG integre a la page d'accueil (bloc main-logo), extrait tel quel"
+  },
+  "financeur-region-guyane": {
+   "source": "https://www.ctguyane.fr/www/wp-content/uploads/2016/02/logo-ctg-label2.png",
+   "fichier": "public/logos/financeur-region-guyane.png",
+   "note": "en-tete, alt 'Collectivite Territoriale de Guyane'"
+  },
+  "financeur-region-hauts-de-france": {
+   "source": "https://www.hautsdefrance.fr/app/uploads/2016/09/logo-HDF-300x300.png",
+   "fichier": "public/logos/financeur-region-hauts-de-france.png",
+   "note": "icone declaree par le site ; l'en-tete affiche des variantes evenementielles (10 ans, rev3) non retenues"
+  },
+  "financeur-region-ile-de-france": {
+   "source": "https://www.iledefrance.fr/sites/default/files/logo/2026-05/logo-header-50.svg",
+   "fichier": "public/logos/financeur-region-ile-de-france.svg",
+   "note": "logo d'en-tete actuel, version « 50 ans » ; la version standard du site est blanche, illisible sur fond clair"
+  },
+  "financeur-region-martinique": {
+   "source": "https://www.collectivitedemartinique.mq/wp-content/uploads/2024/03/LogoCTM.png",
+   "fichier": "public/logos/financeur-region-martinique.png",
+   "note": "en-tete"
+  },
+  "financeur-region-mayotte": {
+   "source": "https://www.mayotte.fr/assets/themes/img/logo-dark.png",
+   "fichier": "public/logos/financeur-region-mayotte.png",
+   "note": "en-tete, alt 'Logo du Departement-Region de Mayotte'"
+  },
+  "financeur-region-nouvelle-aquitaine": {
+   "source": "https://www.nouvelle-aquitaine.fr/themes/dsnaq/logo.svg",
+   "fichier": "public/logos/financeur-region-nouvelle-aquitaine.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-pays-de-la-loire": {
+   "source": "https://www.paysdelaloire.fr/themes/custom/drup_theme/images/logo-2022.svg",
+   "fichier": "public/logos/financeur-region-pays-de-la-loire.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-provence-alpes-cote-d-azur": {
+   "source": "https://www.maregionsud.fr/typo3conf/ext/e_magineurs/region_sud/Resources/Public/Images/Logo.svg",
+   "fichier": "public/logos/financeur-region-provence-alpes-cote-d-azur.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-reunion": {
+   "source": "https://regionreunion.com/IMG/images/logo-region-reunion-institutionnel-02.png",
+   "fichier": "public/logos/financeur-region-reunion.png",
+   "note": "en-tete (logo institutionnel)"
+  },
+  "investisseur-ademe-investissement": {
+   "source": "https://www.ademe-investissement.fr/",
+   "fichier": "public/logos/investisseur-ademe-investissement.svg",
+   "note": "SVG integre a l'en-tete de la page d'accueil, extrait tel quel (comprend le bloc Republique francaise, qui fait partie du logo)"
+  },
+  "investisseur-france-angels": {
+   "source": "https://www.franceangels.org/wp-content/uploads/2025/07/France-Angels-fonds-transparent.png",
+   "fichier": "public/logos/investisseur-france-angels.png",
+   "note": "en-tete, version fond transparent"
+  },
+  "financeur-fondation-arc": {
+   "source": "https://www.fondation-arc.org/wp-content/uploads/2025/02/logo-fondation-arc.png",
+   "fichier": "public/logos/financeur-fondation-arc.png",
+   "note": "logo d'en-tete du site, verifie a l'oeil (complements financement 08/10/2026)"
+  },
+  "financeur-ligue-contre-le-cancer": {
+   "source": "https://www.ligue-cancer.net/themes/lncc/logo_LNCC.png",
+   "fichier": "public/logos/financeur-ligue-contre-le-cancer.png",
+   "note": "logo d'en-tete (alt 'Accueil'), verifie a l'oeil (complements financement 08/10/2026)"
+  },
+  "financeur-frm": {
+   "source": "https://www.frm.org/logo.png",
+   "fichier": "public/logos/financeur-frm.png",
+   "note": "logo declare par le site (donnees structurees), verifie a l'oeil (complements financement 08/10/2026)"
+  },
+  "financeur-afm-telethon": {
+   "source": "https://www.afm-telethon.fr/sites/default/files/logo/AFM_TELETHON_Q.png",
+   "fichier": "public/logos/financeur-afm-telethon.png",
+   "note": "logo d'en-tete (original PNG de la version webp), verifie a l'oeil (complements financement 08/10/2026)"
+  },
+  "financeur-inca": {
+   "source": "https://www.cancer.fr/var/site/storage/images/_aliases/logoHeader_desktop/0/3/3/0/330-15-fre-FR/b37f136df227-logo2025-charteEtat-v-1-00.png",
+   "fichier": "public/logos/financeur-inca.png",
+   "note": "logo d'en-tete (bloc Republique francaise + INCa), verifie a l'oeil (complements financement 08/10/2026)"
+  },
+  "ressource-academie-ompi": {
+   "source": "https://www.wipo.int/fr/web/wipo-academy",
+   "fichier": "public/logos/ressource-academie-ompi.svg",
+   "note": "logotype OMPI de l'en-tête (SVG en ligne de wipo.int, version française) ; couleur fixée à #151515, relevée sur la page (le SVG hérite de la couleur du texte) (vu le 2026-10-09)"
+  },
+  "ressource-ansm": {
+   "source": "https://ansm.sante.fr/img/logo/180x180.png",
+   "fichier": "public/logos/ressource-ansm.png",
+   "note": "icône officielle 180 px (mot-symbole ansm) ; blanc rogné (vu le 2026-10-09)"
+  },
+  "ressource-bpifrance-creation": {
+   "source": "https://bpifrance-creation.fr/themes/custom/bpi/assets/dist/images/top-nav--logoBPI.svg",
+   "fichier": "public/logos/ressource-bpifrance-creation.png",
+   "note": "logo d'en-tête alt « Bpifrance Création » ; SVG qui enveloppe une image PNG, converti en PNG (vu le 2026-10-09)"
+  },
+  "ressource-bpifrance-le-lab": {
+   "source": "https://lelab.bpifrance.fr/storage/sites/31/2025/12/logo-le-lab-bpi-france.png",
+   "fichier": "public/logos/ressource-bpifrance-le-lab.png",
+   "note": "logo d'en-tête, fond transparent (vu le 2026-10-09)"
+  },
+  "ressource-clinicaltrials-gov": {
+   "source": "https://clinicaltrials.gov/assets/favicons/favicon.svg?v=2",
+   "fichier": "public/logos/ressource-clinicaltrials-gov.svg",
+   "note": "marque (chevron) du logo ClinicalTrials.gov, vectorielle ; le mot-symbole seul (ctg-header-logo.svg) serait illisible en vignette (vu le 2026-10-09)"
+  },
+  "ressource-conseillers-entreprises": {
+   "source": "https://conseillers-entreprises.service-public.gouv.fr/assets/logo-ce-7848c7805377445c8bfa802eadb461752dfb49b316a2ccec351f1ef7ccf0a589.png",
+   "fichier": "public/logos/ressource-conseillers-entreprises.png",
+   "note": "logo d'en-tête Service Public Conseillers-Entreprises (vu le 2026-10-09)"
+  },
+  "ressource-cordis": {
+   "source": "https://cordis.europa.eu/favicon.svg",
+   "fichier": "public/logos/ressource-cordis.svg",
+   "note": "emblème de la Commission européenne (éditeur) servi par cordis.europa.eu ; CORDIS n'a pas de logo propre sur son site (vu le 2026-10-09)"
+  },
+  "ressource-ip-helpdesk": {
+   "source": "https://cordis.europa.eu/favicon.svg",
+   "fichier": "public/logos/ressource-ip-helpdesk.svg",
+   "note": "emblème de la Commission européenne (éditeur), même fichier que CORDIS ; le site de l'IP Helpdesk n'affiche que le logo de la Commission (vu le 2026-10-09)"
+  },
+  "ressource-portail-financement-ue": {
+   "source": "https://cordis.europa.eu/favicon.svg",
+   "fichier": "public/logos/ressource-portail-financement-ue.svg",
+   "note": "emblème de la Commission européenne (éditeur), même fichier que CORDIS ; le portail n'affiche que le logo de la Commission (vu le 2026-10-09)"
+  },
+  "ressource-euraxess": {
+   "source": "https://cordis.europa.eu/favicon.svg",
+   "fichier": "public/logos/ressource-euraxess.svg",
+   "note": "emblème de la Commission européenne (éditeur), même fichier que CORDIS ; le seul logo EURAXESS publié (image de partage EURAXESS_Logo1200x630.png) a le « e » initial rogné : refusé (vu le 2026-10-09)"
+  },
+  "ressource-ctis-essais-cliniques-ue": {
+   "source": "https://euclinicaltrials.eu/image/journal/article/1643121377598.png",
+   "fichier": "public/logos/ressource-ctis-essais-cliniques-ue.png",
+   "note": "logo d'en-tête « Clinical Trials » (drapeau UE), 308 px (vu le 2026-10-09)"
+  },
+  "ressource-france-biotech": {
+   "source": "https://france-biotech.fr/wp-content/themes/france-biotech/img/logo-france-biotech-simple.svg",
+   "fichier": "public/logos/ressource-france-biotech.svg",
+   "note": "version simple du logo (sans signature) (vu le 2026-10-09)"
+  },
+  "ressource-google-patents": {
+   "source": "https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png",
+   "fichier": "public/logos/ressource-google-patents.png",
+   "note": "logo Google affiché sur patents.google.com (le service n'a pas de logo propre) (vu le 2026-10-09)"
+  },
+  "ressource-hal": {
+   "source": "https://www.ccsd.cnrs.fr/wp-content/uploads/2021/11/HAL_2021_SVG.zip",
+   "fichier": "public/logos/ressource-hal.svg",
+   "note": "charte du CCSD (ccsd.cnrs.fr/en/brand-guidelines), fichier HAL_logo-seul-rvb_fond-clair.svg ; hal.science bloque les navigateurs automatisés (vu le 2026-10-09)"
+  },
+  "ressource-horizon-europe-pcn": {
+   "source": "https://www.horizon-europe.gouv.fr/sites/default/files/2021-05/Logo_Horizon_Europe_1_2.png",
+   "fichier": "public/logos/ressource-horizon-europe-pcn.png",
+   "note": "logo Horizon Europe de l'en-tête, 257 px, blanc rogné (vu le 2026-10-09)"
+  },
+  "ressource-les-deeptech-tandem": {
+   "source": "https://www.lesdeeptech.fr/assets/images/v-2024/logos/logo-deeptech.svg",
+   "fichier": "public/logos/ressource-les-deeptech-tandem.png",
+   "note": "version couleur (rond marine) ; SVG qui enveloppe une image PNG, converti en PNG (vu le 2026-10-09)"
+  },
+  "ressource-registre-europeen-brevets": {
+   "source": "https://www.epo.org/themes/custom/epo_org/logo_mobile.svg",
+   "fichier": "public/logos/ressource-registre-europeen-brevets.svg",
+   "note": "marque de l'OEB (logo d'en-tête mobile d'epo.org) ; register.epo.org refuse les navigateurs automatisés (403) (vu le 2026-10-09)"
+  },
+  "ressource-reseau-curie": {
+   "source": "https://www.curie.asso.fr/themes/custom/curietheme/assets-curie/logo-curie.svg",
+   "fichier": "public/logos/ressource-reseau-curie.svg",
+   "note": "même logo que organisme-reseau-curie, recadré (vu le 2026-10-09)"
+  },
+  "ressource-reseau-satt": {
+   "source": "https://www.satt.fr/wp-content/themes/aka_theme/images/logo_satt.png",
+   "fichier": "public/logos/ressource-reseau-satt.png",
+   "note": "même logo que organisme-reseau-satt, rogné et réduit (vu le 2026-10-09)"
+  },
+  "ressource-theses-fr": {
+   "source": "https://theses.fr/icone-theses-beta.svg",
+   "fichier": "public/logos/ressource-theses-fr.svg",
+   "note": "logo d'en-tête (rond theses.fr) (vu le 2026-10-09)"
+  },
+  "ressource-tmview": {
+   "source": "https://www.tmdn.org/tmview/TMview-logo.82b305f0.svg",
+   "fichier": "public/logos/ressource-tmview.svg",
+   "note": "logo d'en-tête (vu le 2026-10-09)"
+  },
+  "ressource-valodeck": {
+   "source": "https://89070b01dba529aa440ad4245b82768c.cdn.bubble.io/f1769620670725x595719793289482000/valodeck_favicon_ongletweb.svg",
+   "fichier": "public/logos/ressource-valodeck.svg",
+   "note": "marque Valodeck (icône vectorielle déclarée par valodeck.fr, identique au symbole du logo long) (vu le 2026-10-09)"
+  }
+ },
+ "refuses": {
+  "filiale-agroparistech-innovation": "site_web = agroparistech.fr (ecole mere) ; aucune marque propre trouvee",
+  "filiale-fx-conseil": "site_web = polytechnique.edu (ecole mere) ; aucune marque propre",
+  "filiale-lyon-3-valorisation": "site_web = univ-lyon3.fr (universite mere) ; aucune marque propre",
+  "filiale-telovalor": "site_web = univ-tln.fr (universite mere) ; aucune marque propre",
+  "filiale-amvalor": "www.amvalor.fr et amvalor.fr injoignables (le DNS ne resout pas)",
+  "pui-a": "site_web = unistra.fr ; seul le logo de l'universite",
+  "pui-asu": "le logo du site est celui de l'Alliance Sorbonne Universite (structure mere), pas du PUI",
+  "pui-bfc": "page universite (umlp.fr) ; seuls les logos UMLP / France 2030",
+  "pui-bluebox": "seule image = affiche de page, pas un logo",
+  "pui-bordeaux": "page universite ; seuls les logos Universite de Bordeaux / France 2030",
+  "pui-cap-i-terr": "seule image = schema, pas un logo",
+  "pui-fitinnove": "site_web = univ-grenoble-alpes.fr ; aucune marque du PUI",
+  "pui-innorem": "marque propre publiee uniquement en blanc (invisible sur blanc), 139px",
+  "pui-innovation-alliance": "site_web = universite-paris-saclay.fr ; aucune marque propre",
+  "pui-ip3": "site_web = ip-paris.fr ; seul le logo IP Paris",
+  "pui-l-vorteks": "site_web = univ-lille.fr ; seul le logo de l'universite",
+  "pui-loire-valley-innov": "le fichier appele 'Logo Loire Valley Innov' montre en fait 'Universite de Tours' ; la version de pied de page est toute blanche",
+  "pui-nantes-universite": "l'image nommee 'PUI' est une photo de groupe ; sinon logo Nantes Universite",
+  "pui-normandie": "site_web = normandie-univ.fr ; seul le logo Normandie Universite",
+  "pui-opencampusinnov": "page Universite de La Rochelle ; aucune marque du PUI",
+  "pui-polaris": "page Universite de Lorraine ; aucune marque du PUI",
+  "pui-predict": "site_web = univ-angers.fr ; aucune marque du PUI",
+  "pui-provence": "page France 2030 d'AMU ; seul le logo AMU",
+  "pui-seville": "page Universite Gustave Eiffel ; aucune marque du PUI",
+  "pui-sud-aquitaine-innovation": "seul un visuel d'illustration avec logos partenaires, pas une marque",
+  "pui-universite-toulouse-innovation": "page Universite de Toulouse ; seul le logo de l'universite",
+  "pui-valiotech": "l'image nommee 'PUI' est une photo ; sinon logo Universite de La Reunion",
+  "pui-valo-cite": "site_web = u-paris.fr ; seul le logo de l'universite",
+  "service-valorisation-inria": "inria.fr renvoie une page anti-robot (Anubis) ; aucun logo recupere",
+  "service-valorisation-ap-hp-ddrci": "pas de site_web dans la fiche",
+  "service-valorisation-gustave-roussy-transfert": "pas de site_web dans la fiche",
+  "service-valorisation-hcl-innovation": "pas de site_web dans la fiche",
+  "accelerateur-50-partners-sante": "Site 50partners.fr : le logo de l'en-tête est blanc ; seule autre image, une icône carrée noire de « 50 Partners » (la structure mère, pas le programme Santé). Identité de la fiche non confirmée.",
+  "accelerateur-matrice": "Aucun site sur la fiche, identité non confirmée (nom ambigu) : rien cherché pour ne pas attribuer une marque au hasard.",
+  "accelerateur-station-f-health": "stationf.co : logo blanc uniquement (SVG fill=white) ; et c'est la marque de Station F, pas celle du programme Health.",
+  "critt-agroalimentaire": "Aucun site ; plusieurs CRITT Agroalimentaire régionaux existent — impossible de savoir lequel.",
+  "critt-ctipc": "Aucun site ni ville sur la fiche ; identité non confirmée.",
+  "critt-materiaux": "Aucun site ; plusieurs CRITT Matériaux régionaux existent — impossible de savoir lequel.",
+  "ihu-everest": "Le site ihu-hepatolyon.fr n'affiche que la marque « Institut d'Hépatologie de Lyon (IHL) », qui ne porte pas le nom EVEREST.",
+  "ihu-foresight": "La page n'affiche que le logo de l'Institut de la Vision (organisation porteuse) et de partenaires, aucune marque FOReSIGHT.",
+  "ihu-institut-des-cancers-des-femmes": "Seule image de la marque : un bloc composite qui inclut les logos de l'Institut Curie, de l'Inserm et d'autres partenaires ; l'en-tête est le logo Curie.",
+  "ihu-prism": "La page gustaveroussy.fr n'affiche que le logo de Gustave Roussy (établissement porteur), pas de marque PRISM.",
+  "ite-ines-2s": "Le site n'affiche que le logo INES (l'institut porteur) ; aucune marque propre à INES.2S.",
+  "pepite-3ef": "www.pepite3ef.fr does not respond. The pepitizy header logo (pepite-3ef.pepitizy.fr) is white only and invisible on white.",
+  "pepite-antilles": "site_web is null. The pepitizy logo is white only, and pari.univ-antilles.fr returns a 500 error.",
+  "pepite-bretagne": "pepitebretagne.fr is behind an anti-bot challenge (Anubis), which was not bypassed. The pepitizy logo is white only. The only coloured version found is an old 200px logo taken from Facebook and hosted on the Université de Rennes site, probably out of date, so it was not used.",
+  "pepite-clermont-auvergne": "www.pepite-clermont.fr no longer resolves. The pepitizy logo is white only. On entrepreneuriat.uca.fr the logo is a combined lockup with the UCA (host university) logo, so it was not used.",
+  "pepite-ecrin": "site_web is null. The pepitizy logo is white only and includes the Université de Toulouse logo. The catalyseur site only shows the Université de Toulouse logo.",
+  "pepite-mayotte": "The inook.website site does not resolve. The pepitizy logo is white only.",
+  "pepite-nouvelle-caledonie": "site_web is null. The pepitizy logo (pepite-nc) is white only.",
+  "pepite-pays-de-la-loire": "Header logo (inline SVG) and logo.png are white only. The pepitizy logo is also white. The other 'logo' images on the page belong to other organisations (Région, Nantes Métropole, Angers).",
+  "pepite-peips": "The pepitizy header logo is white only. No other logo on the page.",
+  "incubateur-50-partners": "site redirige vers une page de connexion Intralinks, aucun logo",
+  "incubateur-7-technopoles-bretagne": "logo publie en partie blanc (points et nom invisibles sur fond blanc)",
+  "incubateur-aerospace-valley-ecosystem": "logo SVG a texte blanc : « aero » et « valley » invisibles sur blanc",
+  "incubateur-agri-sud-ouest-innovation-ecosystem": "logo publie uniquement en blanc",
+  "incubateur-agrifoodtech-marseille-kedge-inter-made": "le site est celui de KEDGE : marque d'un seul des deux porteurs, pas celle du programme",
+  "incubateur-agropole": "seule l'icone (pomme) visible, le logo complet n'est publie qu'en blanc ; marque incomplete",
+  "incubateur-airbus-bizlab-startup-ecosystem-france": "page Airbus sans logo exploitable ; Airbus n'est de toute facon pas la marque BizLab",
+  "incubateur-alter-incub-grand-est": "site protege par un anti-robot (Anubis), logo inaccessible",
+  "incubateur-alter-incub-occitanie": "site protege par un anti-robot (Anubis), logo inaccessible",
+  "incubateur-alter-incub": "site protege par un anti-robot (Anubis), logo inaccessible",
+  "incubateur-angers-technopole": "domaine introuvable (DNS)",
+  "incubateur-antler-france": "seul logo trouve : une societe du portefeuille (simplyblock)",
+  "incubateur-antropia-essec": "domaine introuvable (DNS)",
+  "incubateur-b3-village-by-ca-vierzon": "logo generique du reseau Le Village by CA, pas celui du Village de Vierzon",
+  "incubateur-belle-de-mai": "site refuse l'acces (HTTP 403)",
+  "incubateur-bioincubateur-ceei-biomedical": "seul logo : Montpellier BIC (structure mere), pas la marque du BioIncubateur",
+  "incubateur-bivwak-by-bnp-paribas": "seul logo : BNP Paribas (groupe), pas Bivwak!",
+  "incubateur-blanchemaille-by-euratechnologies": "seul logo : EuraTechnologies (maison mere), pas Blanchemaille",
+  "incubateur-boost10x": "page vide (114 octets), aucun logo",
+  "incubateur-cara-mobility-ecosystem": "logo CARA publie uniquement en blanc",
+  "incubateur-carburateur": "domaine introuvable (DNS)",
+  "incubateur-castres-mazamet-technopole": "site de l'agglomeration : logo de l'Agglo Castres-Mazamet, pas de la technopole",
+  "incubateur-ceei-nice-cote-d-azur": "domaine introuvable (DNS)",
+  "incubateur-cetim-startup-industrial-ecosystem": "logo d'en-tete combine CETIM + macaron Carnot + Mecallians (marques tierces incluses)",
+  "incubateur-clu-ster-jura": "domaine introuvable (DNS)",
+  "incubateur-cnam-incubateur": "logo « le cnam » publie uniquement en blanc",
+  "incubateur-creatis": "domaine introuvable (DNS)",
+  "incubateur-creativ-labz-universite-de-reims-champagne-ardenne": "site de l'universite (certificat invalide) ; logo de l'universite, pas de Creativ'Labz",
+  "incubateur-dauphine-psl-entrepreneurial-center": "logo de l'universite, publie en blanc ; pas la marque du centre",
+  "incubateur-defstart": "seuls logos : societes accompagnees (Pangolin Defense, Vistory), en blanc",
+  "incubateur-diagora-incub": "domaine redirige vers une page perso 404",
+  "incubateur-digital-league-ecosystem": "logo Digital League publie uniquement en blanc ; autres logos = membres",
+  "incubateur-emergys": "domaine introuvable (DNS)",
+  "incubateur-engie-new-ventures-ecosystem": "seulement l'icone « e » d'Engie et des photos ; pas la marque New Ventures",
+  "incubateur-ensta-paris-incubateur": "seuls logos : accreditations (Republique francaise, CTI, CDEFI, Hceres)",
+  "incubateur-enstartups-ensta-bretagne": "seuls logos : accreditations (Republique francaise, CTI, CDEFI, Hceres)",
+  "incubateur-escp-business-school-incubator": "logo ESCP publie uniquement en blanc",
+  "incubateur-eurodev-center": "domaine introuvable (DNS)",
+  "incubateur-food-inov-clermont-ecosystem": "seul logo : Biopole Clermont-Limagne, pas Food'Inov",
+  "incubateur-founders-future": "seuls logos : societes du portefeuille",
+  "incubateur-french-tech-antilles-ecosystem": "logo national La French Tech (reseau), pas celui de la communaute locale",
+  "incubateur-french-tech-guyane-ecosystem": "logo national La French Tech (reseau), pas celui de la communaute locale",
+  "incubateur-french-tech-polynesie-ecosystem": "logo national La French Tech (reseau), pas celui de la communaute locale",
+  "incubateur-french-tech-rennes-saint-malo-ecosystem-le-poool": "seule une lettre « O » isolee du logo ; autres = Region, Metropole, Etat",
+  "incubateur-grand-e-nov": "le site affiche « Grand Est Developpement » (structure issue d'une fusion), nom different de la fiche",
+  "incubateur-grand-nancy-innovation": "domaine en page de parking OVHcloud",
+  "incubateur-greentech-innovation-ecosystem": "logos du ministere / Marianne, pas du programme",
+  "incubateur-grenoble-angels-giant-entrepreneurship-ecosystem": "seul logo : GIANT (campus), pas Grenoble Angels",
+  "incubateur-hall-24": "domaine introuvable (DNS)",
+  "incubateur-helioparc": "logo en fond CSS non trouve ; seules des icones de reseaux sociaux",
+  "incubateur-hemera": "site hemera.fr = « hemera analyzers » (societe), correspondance avec l'incubateur non etablie",
+  "incubateur-i-phd-deeptech-ecosystem": "seuls logos Bpifrance (financeur)",
+  "incubateur-ilo21": "site de Saint-Lo Agglo ; images sans le nom Ilo21",
+  "incubateur-inco": "logo INCO publie uniquement en blanc",
+  "incubateur-incubateur-au-feminin": "domaine introuvable (DNS)",
+  "incubateur-incubateur-belle-de-mai-1024-deeptech": "site refuse l'acces (HTTP 403)",
+  "incubateur-incubateur-brest-business-school": "seuls logos : 4Digital, AACSB, visa Licence (tiers / accreditations)",
+  "incubateur-incubateur-centralesupelec": "logo associe a Universite Paris-Saclay (autre organisation), version seule en blanc",
+  "incubateur-incubateur-essec-ventures": "logo ESSEC publie uniquement en blanc",
+  "incubateur-incubateur-paris-dauphine-d-incubator": "logo de l'universite, publie en blanc ; pas la marque D-Incubator",
+  "incubateur-incubateur-universite-lyon-1-pole-entrepreneuriat": "domaine introuvable (DNS)",
+  "incubateur-initium-universite-de-montpellier": "logo de l'Universite de Montpellier, pas la marque INITIUM",
+  "incubateur-innovact": "logo Innovact a lettres blanches, illisible sur blanc",
+  "incubateur-iot-valley": "logo IoT Valley publie uniquement en blanc",
+  "incubateur-iterra": "logo iTerra publie uniquement en blanc ; autres = collectivites partenaires",
+  "incubateur-kpsul": "domaine en page de parking OVHcloud",
+  "incubateur-la-cantine-nantes": "Seul logo : lockup La Cantine x La French Tech Nantes (marque tierce incluse)",
+  "incubateur-la-cavalerie-pole-capital": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-la-fabrique-rennes": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-la-nurserie-numerique": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-la-plaine-images": "Site euracreative.fr : logos blancs ou marque Euracreative, lien avec La Plaine Images non etabli",
+  "incubateur-la-ruche-bordeaux": "Site la-ruche.net = reseau La Ruche, pas la declinaison bordelaise",
+  "incubateur-la-turbine": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-le-catalyseur": "HTTP 404",
+  "incubateur-le-liberte-living-lab": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-le-village-by-ca-besancon": "Site levillagebyca.com : logo du reseau, pas du Village local",
+  "incubateur-le-village-by-ca-champagne-bourgogne": "idem : logo du reseau",
+  "incubateur-le-village-by-ca-martinique": "idem : logo du reseau",
+  "incubateur-le-village-by-ca-paris": "idem : logo du reseau",
+  "incubateur-le-village-by-ca-reunion": "idem : logo du reseau",
+  "incubateur-les-canaux": "Site inaccessible : fetch failed UND_ERR_CONNECT_TIMEOUT",
+  "incubateur-les-premieres": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-les-premieres-guadeloupe": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-les-premieres-guyane": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-les-premieres-normandie": "Site national lespremieres.com : marque du reseau, pas l antenne regionale",
+  "incubateur-les-premieres-occitanie": "idem",
+  "incubateur-lyon-urban-data": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-m3-technopole-bordeaux-montesquieu": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-marseille-innovation": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-n7-enseeiht-toulouse-inp": "Seulement icone Toulouse INP 57px (autre entite, trop petite)",
+  "incubateur-nfactory-invest": "HTTP 403",
+  "incubateur-orleans-val-de-loire-technopole": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-paris-biotech-sante": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-paris-saclay-innovation-ecosystem": "Logo de la Communaute d agglomeration Paris-Saclay, pas de l ecosysteme",
+  "incubateur-premice": "Favicon rogne (\"remic\"), pas de logo complet",
+  "incubateur-pulsalys-life-sciences": "Pulsalys ne publie que son logo blanc (voir scripts/logos.mjs)",
+  "incubateur-rimbaud-tech": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-scal-e-nov": "Aucun candidat propre a l organisation",
+  "incubateur-schoolab": "Logo blanc uniquement ; le reste = logos clients",
+  "incubateur-sciences-po-entrepreneurs": "Aucun candidat propre a l organisation",
+  "incubateur-sensecube": "Site inaccessible : fetch failed UND_ERR_CONNECT_TIMEOUT",
+  "incubateur-singa": "site_web (women-alive.org) sert aujourd hui un site de jeux d argent : domaine detourne",
+  "incubateur-singa-france": "idem : domaine women-alive.org detourne",
+  "incubateur-skema-ventures": "Aucun candidat propre a l organisation",
+  "incubateur-sncf-574-invest-innovation-ecosystem": "HTTP 403",
+  "incubateur-technopole-quimper-cornouaille": "Site inaccessible : fetch failed UND_ERR_CONNECT_TIMEOUT",
+  "incubateur-telecom-paris-entrepreneurs": "Aucun logo propre : logos de startups/partenaires",
+  "incubateur-telecom-paris-imt-starter": "Logo IMT Starter publie en blanc uniquement",
+  "incubateur-thi-pi": "Aucun candidat propre a l organisation",
+  "incubateur-tvt-innovation": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-universite-incubateur-sorbonne-paris-cite": "Site inaccessible : fetch failed ENOTFOUND",
+  "incubateur-via-innova": "Page chez Lunel Agglo : seul logo = celui de l agglomeration",
+  "incubateur-village-by-ca-atlantique": "idem : logo du reseau",
+  "incubateur-village-by-ca-chateauroux": "idem : logo du reseau",
+  "incubateur-vivalley": "Fichier logotype vide (PNG 1x1)",
+  "incubateur-x-up": "HTTP 404",
+  "cabinet-conseil-akteo": "site dead (ECONNREFUSED on https; http returns an empty 747-byte page)",
+  "cabinet-conseil-toplink-innovation": "site dead (ENOTFOUND)",
+  "cabinet-conseil-finovup": "TLS cert invalid and HTTP 503: site down",
+  "cabinet-conseil-mckinsey-et-company": "site_web returns 404 and homepage 403 to scripts; only McKinsey.com touch icons found, no logo file",
+  "cabinet-conseil-capgemini-invent": "site_web 404; header shows the parent Capgemini logo, not the Capgemini Invent lockup",
+  "cabinet-conseil-astalia-innovation": "logo-astalia.png has white text (only the mark shows); favicon only 47px",
+  "cabinet-conseil-d-et-consultants": "header logo is white-only (ABGi-DC co-brand); favicons 16/32px only",
+  "cabinet-conseil-erdyn": "logo-erdyn-small.svg is white-only; other images are partners (SVP, EAIC, indxces)",
+  "cabinet-conseil-f-initiatives": "logo.svg is mostly white (invisible); og image is a photo",
+  "cabinet-conseil-frs-consulting": "only client logos on the page (Euralis, Val de Gascogne, Agronutris...); no own logo found",
+  "cabinet-conseil-neva": "only a combined NEVA x R4INNOV logo; no NEVA-only mark",
+  "cabinet-conseil-noulin-bioconsulting": "wordmark is CSS text (white); only a generic N favicon",
+  "cabinet-conseil-valmy-conseil": "only a combined VALMY Conseil + VALMY Innovation image and a blurry 1 KB favicon",
+  "organisme-scanr": "icône du site = Marianne de l'État, pas de marque propre à scanR (2026-10-02)",
+  "organisme-open-data-esr": "en-tête = bloc-marque du ministère (MESRE_RVB.png), pas de marque propre à la plateforme (2026-10-02)",
+  "organisme-data-inpi": "mentions légales de DATA INPI : marques et logos de l'INPI déposés, reproduction encadrée ; non repris par prudence (2026-10-02)",
+  "organisme-afcrt": "logo AFCRT du site (LogoAFCRTfooter, LogoAFCRTaccueil) en lettres blanches, illisible sur fond clair; aucune version couleur trouvee",
+  "organisme-astp": "astp-logo.webp: symbole en couleurs mais mot 'ASTP' blanc, illisible sur fond clair; aucune autre version trouvee"
+ },
+ "non_recuperes": {
+  "financeur-ademe": "le site bloque les telechargements automatises (403) ; monogramme",
+  "financeur-region-normandie": "le site bloque les telechargements automatises (403) ; monogramme",
+  "financeur-region-occitanie": "logo integre a texte blanc, illisible sur fond clair ; monogramme",
+  "financeur-fei": "seule une version blanche est publiee sur eif.org ; monogramme",
+  "financeur-sgpi": "pas de logo propre sur sa page info.gouv.fr ; monogramme",
+  "financeur-aid": "la page defense.gouv.fr/aid affiche le logo du ministere, pas celui de l'agence ; monogramme",
+  "investisseur-eic-fund": "pas de logo propre distinct de celui de l'EIC ; monogramme",
+  "ressource-aides-entreprises": "aides-entreprises.fr n'affiche que le logo CMA en blanc (illisible sur fond clair) ; la version couleur d'artisanat.fr ne fait que 166 px ; monogramme (2026-10-09)",
+  "ressource-annuaire-entreprises": "annuaire-entreprises.data.gouv.fr refuse les téléchargements automatisés (403) ; monogramme (2026-10-09)",
+  "ressource-legifrance": "legifrance.gouv.fr bloque les navigateurs automatisés (page de vérification) ; monogramme (2026-10-09)",
+  "ressource-scanr": "scanR n'a pas de logo propre (titre en texte sous le bloc-marque du ministère) ; monogramme (2026-10-09)",
+  "ressource-data-inpi": "data.inpi.fr bloqué (Cloudflare) et mentions légales : marques et logos INPI déposés, déjà refusé pour organisme-data-inpi ; monogramme (2026-10-09)"
+ },
+ "retires": []
+}

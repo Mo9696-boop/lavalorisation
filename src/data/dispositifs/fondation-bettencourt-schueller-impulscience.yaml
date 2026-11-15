@@ -1,0 +1,63 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: fondation-bettencourt-schueller-impulscience
+nom: Impulscience
+nom_complet: Impulscience®
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-bettencourt-schueller
+financeurs:
+- financeur-fondation-bettencourt-schueller
+stades:
+- recherche
+beneficiaires:
+- chercheur
+domaines:
+- sciences de la vie
+montant_min: null
+montant_max: 2300000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Chef d'équipe en laboratoire public en France, docteur depuis 5 à 25 ans, classé A mais non financé à l'ERC 2025 (StG, CoG,
+  AdG).
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 21 mai (ERC Starting, Consolidator) et le 22 juin 2026 (ERC Advanced).
+site_web: https://www.fondationbs.org
+page_officielle: https://www.fondationbs.org/fr/ce-que-nous-faisons/sciences-de-la-vie/impulscience
+statut: clos
+sources:
+- url: https://www.fondationbs.org/fr/ce-que-nous-faisons/sciences-de-la-vie/impulscience
+  document: null
+  titre: Impulscience — Fondation Bettencourt Schueller
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation Bettencourt Schueller
+financeurs_noms:
+- Fondation Bettencourt Schueller
+resume: Soutient pendant 5 ans, jusqu'à 2,3 M€, des chercheurs en milieu de carrière en sciences de la vie.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-04-07'
+  precision: jour
+  libelle: Édition 2026
+  source: https://www.fondationbs.org/fr/ce-que-nous-faisons/sciences-de-la-vie/impulscience
+- type: cloture
+  date: '2026-05-21'
+  precision: jour
+  libelle: Édition 2026 (candidatures ERC Starting et Consolidator)
+  source: https://www.fondationbs.org/fr/ce-que-nous-faisons/sciences-de-la-vie/impulscience
+- type: cloture
+  date: '2026-06-22'
+  precision: jour
+  libelle: Édition 2026 (candidatures ERC Advanced)
+  source: https://www.fondationbs.org/fr/ce-que-nous-faisons/sciences-de-la-vie/impulscience
+conditions:
+- Projet de recherche en sciences de la vie
+- Chef d'équipe, ou chef de projet au sein d'une équipe
+- Entre 5 et 25 ans après la soutenance de thèse
+- Projet ERC non financé malgré sa qualité

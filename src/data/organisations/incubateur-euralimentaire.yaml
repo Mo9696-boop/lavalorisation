@@ -1,0 +1,65 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-euralimentaire"
+nom: "Euralimentaire"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: null
+adresse: null
+chef_de_file: "GIE Eurasanté (SIREN 409044203, Loos)"
+rattachement: null
+nature: null
+ville:
+  - "Lille"
+site_web: "https://www.euralimentaire.com/"
+page_utile: "https://www.euralimentaire.com/incubateur/programmes-daccompagnement/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Foodtech"
+  - "Alimentation durable"
+  - "Nutrition et santé"
+mission: "Incubateur et accélérateur du site d'excellence de la Métropole européenne de Lille consacré à l'alimentation, qui accompagne chercheurs, entrepreneurs et PME dans la création de start-up innovantes du secteur."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+  - "9. Foodtech / agritech / agriculture / nutrition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.euralimentaire.com/"
+    titre: "Site officiel — Euralimentaire"
+    consulte_le: 2026-10-03
+  - url: "https://www.euralimentaire.com/mentions-legales/"
+    titre: "Euralimentaire — Mentions légales (site publié par le GIE Eurasanté, RCS Lille Métropole 409 044 203)"
+    consulte_le: 2026-10-01
+  - url: "https://www.euralimentaire.com/incubateur/programmes-daccompagnement/"
+    titre: "Euralimentaire — Programmes d'accompagnement"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le site est publié par le GIE Eurasanté (mentions légales) : pas de SIREN propre, porteur indiqué. À ne pas confondre avec la SAEM EURALIMENTAIRE (SIREN 775624455), société du marché d'intérêt national de Lille. Ville : Lille (site d'excellence de la Métropole européenne de Lille)."
+note_publique: "Site publié par le GIE Eurasanté, sans SIREN propre. À ne pas confondre avec la SAEM Euralimentaire, société du marché d’intérêt national de Lille."

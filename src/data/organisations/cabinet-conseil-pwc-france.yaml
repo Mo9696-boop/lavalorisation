@@ -1,0 +1,59 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-pwc-france
+nom: "PwC France"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.pwc.fr/"
+page_utile: "https://www.pwc.fr/fr/industries/sante.html"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Industrie pharmaceutique"
+  - "Stratégie (Strategy&)"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Conseil / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 81"
+    consulte_le: 2026-09-14
+  - url: https://www.pwc.fr/
+    titre: "Site officiel — PwC France"
+    consulte_le: 2026-10-03
+  - url: https://www.pwc.fr/fr/legal/informations-legales.html
+    titre: "Site officiel — PwC France, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://www.pwc.fr/fr/industries/sante.html
+    titre: "Site officiel — PwC France, secteur santé"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Le site est édité par l’Association PricewaterhouseCoopers France et Maghreb (63 rue de Villiers, Neuilly-sur-Seine). Les activités sont portées par plusieurs sociétés du réseau ; aucune n’est désignée pour le conseil en santé, d’où l’absence de SIREN."
+note_publique: "Le site est édité par l’Association PricewaterhouseCoopers France et Maghreb ; aucune société du réseau n’y est désignée pour le conseil en santé, d’où l’absence de SIREN."

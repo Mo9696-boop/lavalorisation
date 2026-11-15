@@ -1,0 +1,81 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: region-bourgogne-franche-comte-contrats-doctoraux
+nom: Contrats doctoraux (Soutien aux projets de recherche)
+nom_complet: Soutien aux projets de recherche — contrats doctoraux
+categorie: bourse
+niveau: regional
+operateur: financeur-region-bourgogne-franche-comte
+financeurs:
+- financeur-region-bourgogne-franche-comte
+stades:
+- recherche
+beneficiaires:
+- etablissement
+- doctorant
+domaines: []
+montant_min: null
+montant_max: 117000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Thèse liée à un projet « envergure » ou « amorçage », réalisée en Bourgogne-Franche-Comté, non commencée, avis favorable
+  de l'école doctorale.
+calendrier:
+  type: date-limite
+  note: Dépôt chaque année entre le 1er décembre et le 15 janvier sur la plateforme régionale AiR.
+echeances:
+- type: ouverture
+  date: '2026-12-01'
+  precision: jour
+  libelle: Campagne 2027 (dépôt du 1er décembre N-1 au 15 janvier N, selon le règlement)
+  source: https://www.bourgognefranchecomte.fr/file-download?fid=17713
+- type: cloture
+  date: '2027-01-15'
+  precision: jour
+  libelle: Campagne 2027 (dépôt du 1er décembre N-1 au 15 janvier N, selon le règlement)
+  source: https://www.bourgognefranchecomte.fr/file-download?fid=17713
+site_web: https://www.bourgognefranchecomte.fr
+page_officielle: https://www.bourgognefranchecomte.fr/file-download?fid=17713
+statut: actif
+sources:
+- url: https://www.bourgognefranchecomte.fr/file-download?fid=17713
+  document: null
+  titre: >-
+    Règlement d'intervention « Soutien aux projets de recherche » — Région Bourgogne-Franche-Comté (transmis au contrôle de
+    légalité le 27 novembre 2025)
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Bourgogne-Franche-Comté
+financeurs_noms:
+- Région Bourgogne-Franche-Comté
+resume: Jusqu'à 117 000 € par contrat doctoral lié à un projet de recherche régional.
+region: Bourgogne-Franche-Comté
+depenses:
+- salaire-doctorant
+conditions:
+- Thèse liée à un projet « envergure » ou « amorçage »
+- Recherche réalisée et soutenue en Bourgogne-Franche-Comté
+- Thèse non commencée au dépôt de la demande
+- Avis favorable de l'école doctorale
+- Au moins 30 heures d'actions de culture scientifique pendant la thèse
+- Dossier déposé par le responsable de l'établissement, entre le 1er décembre et le 15 janvier
+selection:
+  etapes:
+  - etape: dossier
+    libelle: dossier complet sur la plateforme AiR ou papier
+    delai: null
+  - etape: eligibilite
+    libelle: instruction par le service Recherche-Valorisation
+    delai: null
+  - etape: comite
+    libelle: comité technique régional, sur la base d'une expertise extérieure (avis non décisionnel)
+    delai: null
+  - etape: resultats
+    libelle: délibération de la Commission permanente du Conseil régional
+    delai: null
+  audition: null
+  source: https://www.bourgognefranchecomte.fr/file-download?fid=17713
+  consulte_le: '2026-10-22'

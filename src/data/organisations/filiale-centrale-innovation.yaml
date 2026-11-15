@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-centrale-innovation
+nom: "Centrale Innovation"
+nom_complet: "Centrale Innovation"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "389743469"
+siret: "38974346900022"
+date_creation: "1993"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "64 chemin des Mouilles, 69130 Écully, France"
+chef_de_file: null
+rattachement: "École Centrale de Lyon, Centrale Nantes et Centrale Méditerranée"
+nature: "SA, filiale de valorisation de la recherche"
+ville:
+  - "Écully"
+site_web: "https://www.centrale-innovation.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Filiale de valorisation de la recherche des écoles Centrale : facilitation de la recherche partenariale et participation au capital de start-up technologiques."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.centrale-innovation.fr/"
+    titre: "Site officiel — Centrale Innovation"
+    consulte_le: 2026-10-03
+  - url: "https://www.centrale-innovation.fr/mentions-legales/"
+    titre: "Mentions légales — Centrale Innovation SA"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/389743469"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — CENTRALE INNOVATION"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."
+note_publique: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."

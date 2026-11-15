@@ -1,0 +1,145 @@
+---
+/**
+ * La liste des PEPITE, rangée par région : une liste aérée, pas une grille
+ * de tuiles. Retour du propriétaire (2026-10-09) : 33 rectangles à boutons
+ * donnaient une impression de vitrine. Ici, un titre par région, puis le nom
+ * de chaque pôle (le seul lien) et sa ville.
+ *
+ * Toutes les régions sont visibles — c’est par elle qu’on cherche le sien.
+ * Une région qui compte beaucoup de pôles en montre les premiers ; les autres
+ * s’ouvrent d’un geste (« Voir les N autres »). Sans script, <details>
+ * fonctionne seul. Rien n’est retiré : chaque fiche reste à un clic.
+ */
+import { getCollection } from 'astro:content';
+import { ZONES, zoneDe } from '../../lib/incubateurs';
+import type { Bouton } from '../../lib/organisations';
+
+interface Props {
+  boutons: Bouton[];
+  /** Combien de pôles montrer par région avant « Voir les autres ». */
+  parRegion?: number;
+}
+const { boutons, parRegion = 3 } = Astro.props;
+
+const regions = new Map(
+  (await getCollection('organisations')).map((o) => [o.data.id, o.data.region ?? null] as const),
+);
+const OUTRE_MER = ZONES.find((z) => z.cle === 'outre-mer')!;
+const cleDe = (b: Bouton) => {
+  const r = regions.get(b.id);
+  if (!r) return 'autres';
+  /* « Guadeloupe / Martinique » : deux territoires d’outre-mer, rangés ensemble. */
+  const parties = r.split(' / ').map((v) => v.trim());
+  if (parties.every((v) => OUTRE_MER.valeurs.includes(v))) return 'outre-mer';
+  return zoneDe(r)?.cle ?? 'autres';
+};
+
+const groupes = [...ZONES.map((z) => ({ cle: z.cle, nom: z.nom })), { cle: 'autres', nom: 'Autres' }]
+  .map((z) => ({ ...z, boutons: boutons.filter((b) => cleDe(b) === z.cle) }))
+  .filter((g) => g.boutons.length > 0);
+---
+
+<div class="lp">
+  {
+    groupes.map((g) => {
+      const visibles = g.boutons.length > parRegion + 1 ? g.boutons.slice(0, parRegion) : g.boutons;
+      const suite = g.boutons.slice(visibles.length);
+      const ligne = (b: Bouton) => (
+        <li>
+          <a href={b.href}>{b.nom}</a>
+          {b.ville && <span class="lp__ville">{b.ville}</span>}
+        </li>
+      );
+      return (
+        <section class="lp__groupe" aria-labelledby={`lp-${g.cle}`}>
+          <h3 class="lp__region" id={`lp-${g.cle}`}>{g.nom}</h3>
+          <ul class="lp__liste">{visibles.map(ligne)}</ul>
+          {suite.length > 0 && (
+            <details class="lp__plus">
+              <summary>{`Voir les ${suite.length} autres`}</summary>
+              <ul class="lp__liste">{suite.map(ligne)}</ul>
+            </details>
+          )}
+        </section>
+      );
+    })
+  }
+</div>
+
+<style>
+  .lp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-8) var(--e-10);
+    align-items: start;
+  }
+  @media (min-width: 40rem) {
+    .lp {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .lp {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .lp__groupe {
+    min-width: 0;
+  }
+  .lp__region {
+    margin: 0 0 var(--e-1);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .lp__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lp__liste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--e-3);
+    padding: var(--e-1) 0;
+  }
+  .lp__liste li + li,
+  .lp__plus .lp__liste li:first-child {
+    border-top: 1px solid var(--filet);
+  }
+  .lp__liste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    color: var(--primaire-texte);
+    text-decoration: none;
+  }
+  .lp__liste a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lp__ville {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .lp__plus > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    color: var(--primaire-texte);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

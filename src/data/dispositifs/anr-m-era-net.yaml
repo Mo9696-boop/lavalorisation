@@ -1,0 +1,81 @@
+# Fiche créée lors de la veille mensuelle du 2026-11-02 : page officielle ANR lue ce jour.
+# La page ne publie ni budget ANR, ni montant par projet, ni durée, ni date de résultats : champs laissés vides.
+id: anr-m-era-net
+nom: M-ERA.NET
+nom_complet: Appel à projets M-ERA.NET 2026/27 — Science et ingénierie des matériaux pour l'innovation en Europe
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- matériaux
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Projets transnationaux de R&D sur les matériaux avancés ; chaque partenaire est financé par son organisation nationale ou
+  régionale. Quatre des six thèmes de l'appel sont éligibles à l'aide de l'ANR.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel du réseau européen M-ERA.NET, en deux étapes évaluées par M-ERA.NET : pré-propositions, puis propositions
+    complètes réservées aux pré-propositions retenues. Thèmes ouverts à l'ANR : stockage et distribution de l'énergie,
+    conversion de l'énergie, matériaux fonctionnels à architectures définies, électronique de nouvelle génération.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-03-31'
+  precision: jour
+  libelle: M-ERA.NET 2026/27
+  source: https://anr.fr/fr/detail/call/appel-a-projets-m-eranet-202627-science-et-ingenierie-des-materiaux-pour-linnovation-en-europe/
+- type: cloture
+  date: '2026-05-12'
+  precision: jour
+  libelle: Étape 1, pré-propositions (12 h)
+  source: https://anr.fr/fr/detail/call/appel-a-projets-m-eranet-202627-science-et-ingenierie-des-materiaux-pour-linnovation-en-europe/
+- type: cloture
+  date: '2026-11-18'
+  precision: jour
+  libelle: Étape 2, propositions complètes (12 h)
+  source: https://anr.fr/fr/detail/call/appel-a-projets-m-eranet-202627-science-et-ingenierie-des-materiaux-pour-linnovation-en-europe/
+  etape2: true
+taux_reussite: null
+delai_decision: null
+site_web: https://www.m-era.net/joint-calls/joint-call-2026
+page_officielle: https://anr.fr/fr/detail/call/appel-a-projets-m-eranet-202627-science-et-ingenierie-des-materiaux-pour-linnovation-en-europe/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/appel-a-projets-m-eranet-202627-science-et-ingenierie-des-materiaux-pour-linnovation-en-europe/
+  document: null
+  titre: Appel à projets M-ERA.NET 2026/27 — Science et ingénierie des matériaux pour l'innovation en Europe — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+resume: Projets européens de R&D sur les matériaux avancés pour l'énergie et l'électronique.
+region: null
+conditions:
+- Aide de l'ANR limitée aux thèmes 1, 2, 4 et 6 de l'appel
+- Propositions rédigées en anglais et déposées par le coordinateur
+- Une proposition comptant un partenaire financé par l'ANR est aussi déposée sur le site de l'ANR
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-proposition
+    delai: null
+  - etape: dossier
+    libelle: Proposition complète, réservée aux pré-propositions retenues
+    delai: null
+  audition: null
+  source: https://anr.fr/fr/detail/call/appel-a-projets-m-eranet-202627-science-et-ingenierie-des-materiaux-pour-linnovation-en-europe/
+  consulte_le: '2026-11-02'

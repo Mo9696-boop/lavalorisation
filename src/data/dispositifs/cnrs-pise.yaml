@@ -1,0 +1,89 @@
+# Ajouté le 2026-10-22 (retour d'un lecteur). Page officielle lue ce jour.
+# Montant : la page annonce « 150 à 180 k€ HT », ajustable selon le nombre de
+# lauréats : montant_max = 180 000, la fourchette est dite dans l'éligibilité.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: cnrs-pise
+nom: PISE
+nom_complet: PISE — Projets à impacts sociétaux et environnementaux du CNRS
+categorie: subvention
+niveau: national
+operateur: service-cnrs-innovation
+financeurs: []
+stades:
+- maturation
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- impact sociétal
+- environnement
+montant_min: null
+montant_max: 180000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Personnels titulaires (chercheurs, enseignants-chercheurs, ingénieurs) d'une unité sous tutelle du CNRS (UMR, UAR). Thème
+  de l'appel 2027 : « penser les crises ». Exclus : les projets déjà engagés ou en négociation avec un industriel, ou portés
+  par une start-up. Aide de 150 à 180 k€ HT selon le nombre de lauréats ; elle paie des personnes (hors doctorants), du fonctionnement
+  et du petit équipement ; les frais de brevet ou de protection du logiciel sont pris en charge par l'établissement gestionnaire.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel 2026-2027 (calendrier prévisionnel) : dépôt jusqu'au 11 octobre 2026 sur la plateforme NOA du CNRS ; vérification
+    de l'éligibilité par les instituts jusqu'au 6 novembre 2026 ; présélection le 1er février 2027 ; comité de sélection la
+    semaine du 22 au 26 mars 2027.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-07-18'
+  precision: jour
+  libelle: Appel PISE 2026-2027
+  source: https://www.cnrsinnovation.com/pise/
+- type: cloture
+  date: '2026-10-11'
+  precision: jour
+  libelle: Appel PISE 2026-2027
+  source: https://www.cnrsinnovation.com/pise/
+site_web: https://www.cnrsinnovation.com
+page_officielle: https://www.cnrsinnovation.com/pise/
+statut: actif
+sources:
+- url: https://www.cnrsinnovation.com/pise/
+  document: null
+  titre: PISE — CNRS Innovation
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: CNRS Innovation
+financeurs_noms:
+- CNRS
+resume: Jusqu'à 180 k€ sur 36 mois pour valoriser un projet CNRS à impact sociétal ou environnemental.
+region: null
+depenses:
+- fonctionnement
+- equipement
+conditions:
+- Personnel statutaire d'une unité de recherche
+- Projet sur le thème 2027 « penser les crises »
+- Pas de projet engagé avec un industriel ni porté par une start-up
+- Aucun frais de gestion prélevé sur l'aide
+- Peut payer du personnel recruté pour le projet, sauf des doctorants
+- 'Équipement : petit matériel non amorti seulement'
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt jusqu'au 11 octobre 2026
+    delai: null
+  - etape: eligibilite
+    libelle: Vérification par les instituts, 11 octobre au 6 novembre 2026
+    delai: null
+  - etape: preselection
+    libelle: Présélection le 1er février 2027
+    delai: null
+  - etape: comite
+    libelle: Comité de sélection, semaine du 22 au 26 mars 2027
+    delai: null
+  audition: null
+  source: https://www.cnrsinnovation.com/pise/
+  consulte_le: '2026-10-22'

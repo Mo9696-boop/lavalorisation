@@ -1,0 +1,57 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-skema-ventures"
+nom: "SKEMA Ventures"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "PACA"
+departement: null
+adresse: null
+chef_de_file: "SKEMA Business School (association, SIREN 783705841)"
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.skema.edu/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Généraliste, innovation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.skema.edu/"
+    titre: "SKEMA Business School — site officiel"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/783705841"
+    titre: "Annuaire des Entreprises — SKEMA BUSINESS SCHOOL (association, Lille)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "a-verifier"
+tier: 3
+notes: "Vérifié le 2026-10-01 sans pouvoir ouvrir la page de l'incubateur : le site ventures.skema.edu ne répond plus (nom de domaine introuvable) et les pages skema.edu correspondantes s'affichent vides. Programme de l'école : pas de SIREN propre, porteur indiqué. Activité actuelle non confirmée sur une source officielle : données à vérifier."

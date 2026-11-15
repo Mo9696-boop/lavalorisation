@@ -1,0 +1,82 @@
+# Ressources — lot E du 2026-10-23.
+id: arxiv
+titre: "arXiv"
+type: dataset
+organisme: "arXiv (hébergé historiquement par Cornell University)"
+url: "https://arxiv.org/"
+langue: en
+section: ressources
+resume: "Archive de prépublications en physique, mathématiques, informatique, biologie quantitative, finance quantitative, statistique, ingénierie électrique et économie. Les textes sont modérés mais pas évalués par les pairs. Le dépôt est gratuit."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Ce résultat a-t-il déjà été prépublié ?"
+etapes:
+  - geste: filtrer
+    titre: Chercher dans les titres
+    cible: Title
+    saisie: null
+    resultat: La recherche portera sur le seul titre des prépublications.
+    adresse: null
+  - geste: taper
+    titre: Taper le titre de l’article
+    cible: null
+    saisie: Energy-resolved transport of ultracold atoms across the Anderson transition
+    resultat: '« Showing 1–1 of 1 results » : arXiv:2602.22063, équipe d’Alain Aspect et Vincent Josse.'
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir la notice
+    cible: arXiv:2602.22063
+    saisie: null
+    resultat: '« Journal reference » : New Journal of Physics 28 084510, publié le 24 août 2026.'
+    adresse: null
+  - geste: lire
+    titre: Dater la prépublication
+    cible: Submission history
+    saisie: null
+    resultat: '[v1] 25 février 2026 : six mois avant la revue ; [v2] 25 août 2026.'
+    adresse: null
+cas_usage:
+  - "Vérifier une divulgation avant un dépôt de brevet"
+  - "Suivre les prépublications récentes d’un domaine"
+  - "Déposer un article sans frais"
+forces:
+  - "Dépôt et lecture gratuits"
+  - "Huit domaines, de la physique à l’économie"
+  - "Modération par des spécialistes du domaine"
+limites:
+  - "Textes non évalués par les pairs"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 3000000
+    unite: null
+    libelle: "articles scientifiques hébergés au minimum"
+    source: "https://info.arxiv.org/about/index.html"
+    consulte_le: 2026-10-23
+liens:
+  - hal
+  - google-patents
+organisation: null
+logo: null
+sources:
+  - url: "https://info.arxiv.org/about/index.html"
+    document: null
+    titre: "arXiv — About arXiv"
+    consulte_le: 2026-10-23
+  - url: "https://arxiv.org/search/?query=Energy-resolved+transport+of+ultracold+atoms+across+the+Anderson+transition&searchtype=title"
+    document: null
+    titre: arXiv — résultats titre « Energy-resolved transport of ultracold atoms across the Anderson transition »
+    consulte_le: 2026-10-23
+  - url: "https://arxiv.org/abs/2602.22063"
+    document: null
+    titre: arXiv — notice 2602.22063
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

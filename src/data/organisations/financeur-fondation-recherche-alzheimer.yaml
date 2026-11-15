@@ -1,0 +1,61 @@
+# Financeurs de la recherche (fondations), fiche creee le 2026-10-12.
+# Verifie le 2026-10-12 : site officiel (appel a projets, mentions legales) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-recherche-alzheimer
+nom: Fondation Recherche Alzheimer
+nom_complet: Fondation pour la Recherche sur Alzheimer
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '828743807'
+siret: '82874380700012'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: Groupe Hospitalier de la Pitié-Salpêtrière, 83 boulevard de l'Hôpital, 75013 Paris
+chef_de_file: null
+rattachement: null
+nature: Fondation reconnue d'utilité publique (site officiel) ; catégorie juridique 9300 au répertoire SIRENE
+ville:
+- Paris
+site_web: https://alzheimer-recherche.org/
+page_utile: https://alzheimer-recherche.org/appel-a-projets/
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Appel à projets annuel (recherche clinique, fondamentale ou translationnelle)
+- Maladie d'Alzheimer et syndromes apparentés
+mission: La Fondation Recherche Alzheimer finance, par un appel à projets annuel évalué par un comité scientifique européen,
+  des recherches cliniques, fondamentales ou translationnelles sur les mécanismes, le diagnostic et le traitement de la
+  maladie d'Alzheimer.
+ecosysteme: null
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- santé
+- maladie d'Alzheimer
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://alzheimer-recherche.org/appel-a-projets/
+  titre: Fondation Recherche Alzheimer — Appel à projets
+  consulte_le: '2026-10-12'
+- url: https://alzheimer-recherche.org/mentions-legales/
+  titre: Fondation Recherche Alzheimer — Mentions légales (éditeur, adresse ; fondation reconnue d'utilité publique)
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=828743807
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION POUR LA RECHERCHE SUR ALZHEIMER, SIREN 828743807, actif
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: Nom complet et adresse lus dans les mentions légales, identiques au registre ; SIREN et SIRET du siège repris du
+  registre (non publiés sur le site). Date de création laissée vide (non lue sur le site).

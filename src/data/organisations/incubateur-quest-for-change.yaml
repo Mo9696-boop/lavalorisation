@@ -1,0 +1,81 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-quest-for-change"
+nom: "Quest for change"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "478443898"
+siret: "47844389800075"
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: "67"
+adresse: "9 RUE DE LA KRUTENAU 67000 STRASBOURG"
+chef_de_file: null
+rattachement: null
+nature: "Association de droit local (catégorie juridique 9260 au répertoire SIRENE)"
+ville:
+  - "Strasbourg"
+  - "Mulhouse"
+  - "Metz"
+  - "Reims"
+  - "Épinal"
+  - "Charleville-Mézières"
+site_web: "https://questforchange.eu/"
+page_utile: "https://questforchange.eu/mentions-legales/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Réseau d'incubateurs du Grand Est qui accompagne la structuration et le développement de start-up innovantes selon une méthodologie commune."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+  - "4. Deeptech / technologie de rupture"
+  - "4. Deeptech / technologies de rupture"
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+  - "7. Greentech / climat / énergie / transition"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://questforchange.eu/"
+    titre: "Site officiel — Quest for change"
+    consulte_le: 2026-10-03
+  - url: "https://questforchange.eu/mentions-legales/"
+    titre: "Quest for change — Mentions légales (SEMIA, SIRET 478 443 898 00026)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/478443898"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — QUEST FOR CHANGE"
+    consulte_le: 2026-10-01
+  - url: "https://startup-semia.com/mentions-legales/"
+    titre: "SEMIA — Mentions légales (SIRET 478 443 898 00026)"
+    consulte_le: 2026-10-01
+  - url: "https://www.startup-semia.com/incubateur/"
+    titre: "SEMIA — Incubateur"
+    consulte_le: 2026-10-01
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "RETIS compte « Quest for change » parmi les 19 incubateurs de la recherche publique (2023). La personne morale est celle de SEMIA : les mentions légales de questforchange.eu nomment l'association SEMIA (SIRET 478 443 898 00026), et le registre porte aujourd'hui ce SIREN sous le nom QUEST FOR CHANGE, avec un siège au 9 rue de la Krutenau (SIRET 478 443 898 00075). Fusion du 2026-10-02 : l'ancienne fiche incubateur-semia est réunie ici, les deux portant la même personne morale. SEMIA (Sciences, Entreprise et Marché, Incubateur d'Alsace, site startup-semia.com) est l'incubateur alsacien du réseau : fondé en 1999 dans le cadre de la loi Allègre (site officiel), cité par la liste MESR de 2017, implanté 9 rue de la Krutenau à Strasbourg et 30 rue François Spoerry à Mulhouse. Le réseau réunit des incubateurs territoriaux (Rimbaud'Tech, Innovact, Quai Alpha, The Pool, SEMIA) dont tous ne sont pas adossés à la recherche, et des incubateurs thématiques (Quest for Health, Industry, Bioeconomy). Date de création laissée vide : le registre porte le 2004-06-18 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur."
+note_publique: "Ex-SEMIA, incubateur alsacien fondé en 1999 dans le cadre de la loi Allègre. Le réseau réunit des incubateurs territoriaux et thématiques, pas tous adossés à la recherche."

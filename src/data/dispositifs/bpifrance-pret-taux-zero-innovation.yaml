@@ -1,0 +1,54 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, duree_mois).
+id: bpifrance-pret-taux-zero-innovation
+nom: Prêt à taux zéro pour l'innovation (PTZI)
+nom_complet: Prêt à taux zéro pour l'innovation — PTZI (Bpifrance et Régions partenaires)
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+- Régions Bourgogne-Franche-Comté, Auvergne-Rhône-Alpes, Normandie et Grand Est
+resume: Prêt sans intérêt pour un projet d'innovation, dans quatre Régions partenaires de Bpifrance.
+region: null
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+domaines: []
+montant_min: null
+montant_max: 3000000
+taux_financement: null
+duree_mois: 96
+eligibilite: >-
+  Entreprise immatriculée en France depuis plus de 3 ans (PME, ou jusqu'à 2 000 salariés) ; projet en Bourgogne-Franche-Comté,
+  Auvergne-Rhône-Alpes, Normandie ou Grand Est.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-a-taux-zero-pour-linnovation-ptzi
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-a-taux-zero-pour-linnovation-ptzi
+  document: null
+  titre: Prêt à taux zéro pour l'innovation - PTZI — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- Immatriculée en France depuis plus de 3 ans
+- Grande entreprise de 2 000 ETP au plus
+- Prêt limité au double des fonds propres et quasi-fonds propres
+- Aucune dépense engagée avant le dépôt de la demande
+- Projet en Bourgogne-Franche-Comté, Auvergne-Rhône-Alpes, Normandie ou Grand Est

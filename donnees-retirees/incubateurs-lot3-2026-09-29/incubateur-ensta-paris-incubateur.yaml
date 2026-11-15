@@ -1,0 +1,42 @@
+# Incubateur repris de la cartographie transmise par le proprietaire du site
+# (voir `sources`). Le nom, la zone, le positionnement et l adresse sont
+# recopies tels quels. La colonne « Verification » du document n est PAS
+# reprise : elle affirme un controle que ce site n a pas refait lui-meme.
+id: incubateur-ensta-paris-incubateur
+nom: "ENSTA Paris – Incubateur"
+nom_complet: null
+sigle: null
+type: incubateur
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+ville: []
+site_web: "https://www.ensta-paris.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech, industrie"
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: null
+statut_donnees: a-verifier
+tier: 3
+notes: "Fiche etablie a partir de la seule cartographie transmise : nom, zone, positionnement et site officiel. Les adresses n ont pas ete rouvertes une a une par le site."

@@ -1,0 +1,70 @@
+# Incubateur de la recherche publique (vérifié par le lot 3, relu par le lot 1 le 2026-09-29).
+id: incubateur-technopole-de-la-reunion
+nom: Technopole de La Réunion
+nom_complet: null
+sigle: null
+type: incubateur
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "442780243"
+date_creation: null
+siret: "44278024300048"
+remplace_par: null
+region: La Réunion
+departement: "974"
+adresse: LE KUB BATIMENT B PARC TECHNOR 6 RUE ALBERT LOUGNON, 97490 SAINT-DENIS
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Saint-Denis
+site_web: https://www.technopole-reunion.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/442780243
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Association qui accompagne la création d'entreprises innovantes par son incubateur de la recherche publique et anime les parcs technologiques Technor et Techsud.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 1. Incubateurs de la recherche publique / Allègre
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 15. Outre-mer / DROM-COM
+  - 7. Greentech / climat / énergie / transition
+  - 9. Foodtech / agritech / agriculture / nutrition
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf
+    titre: MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)
+    consulte_le: "2026-09-29"
+  - url: https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/
+    titre: RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)
+    consulte_le: "2026-10-01"
+  - url: https://www.technopole-reunion.com/incubateur/
+    titre: Technopole de La Réunion — L'incubateur
+    consulte_le: "2026-10-01"
+  - url: https://www.technopole-reunion.com/
+    titre: Site officiel — Technopole de La Réunion
+    consulte_le: "2026-10-03"
+  - url: https://www.technopole-reunion.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/442780243
+    titre: Annuaire des Entreprises (INSEE/INPI) — TECHNOPOLE DE LA REUNION, SIREN 442780243, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 2
+notes: "Le ministère liste l'« Incubateur régional de La Réunion (Technopole de La Réunion) » (2017) ; la page de l'incubateur le dit agréé par le ministère de l'Enseignement supérieur. La fiche représente l'incubateur porté par la technopole (qui est aussi une technopole, lot 1). Adresse du site : Le KUB, 6 rue Albert Lougnon, Parc Technor, 97490 Sainte-Clotilde ; le registre l'écrit avec la commune de Saint-Denis. Date de création laissée vide : le registre porte le 2001-10-11 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur. Relu par le lot 1 (technopoles) le 2026-09-29 : type incubateur confirmé (service « Incubateur de la Recherche Publique » sur la page d'accueil) ; la structure anime aussi les parcs technologiques Technor et Techsud ; aucune fiche technopole en double créée."
+note_publique: "Incubateur régional agréé par le ministère, porté par la Technopole de La Réunion, qui anime aussi les parcs technologiques Technor et Techsud."

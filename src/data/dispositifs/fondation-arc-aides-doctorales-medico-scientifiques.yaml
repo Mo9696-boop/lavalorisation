@@ -1,0 +1,72 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: fondation-arc-aides-doctorales-medico-scientifiques
+nom: Aides doctorales médico-scientifiques
+nom_complet: Aides doctorales médico-scientifiques
+categorie: bourse
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Internes ou anciens internes en médecine ou pharmacie, étudiants en double cursus MD-PhD, vétérinaires ; laboratoire français
+  ou étranger.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 3 février 2026.
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/aides-doctorales-medico-scientifiques/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/aides-doctorales-medico-scientifiques/
+  document: null
+  titre: Aides doctorales médico-scientifiques — Fondation ARC
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+resume: Finance la thèse de sciences d'internes, de doubles cursus MD-PhD ou de vétérinaires en cancérologie.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-10'
+  precision: jour
+  libelle: Édition 2026, lancement
+  source: https://www.fondation-arc.org/appels-a-projets/aides-doctorales-medico-scientifiques/
+- type: cloture
+  date: '2026-02-03'
+  precision: jour
+  libelle: Édition 2026, retour des dossiers (15 h)
+  source: https://www.fondation-arc.org/appels-a-projets/aides-doctorales-medico-scientifiques/
+conditions:
+- Interne ou ancien interne en médecine ou pharmacie (filière internat), double cursus MD-PhD ou vétérinaire
+- Laboratoire en France ou à l'étranger
+- 24 mois si la demande est faite en 2e année de thèse
+- 3e année versée après validation d'un rapport intermédiaire
+selection:
+  etapes:
+  - etape: dossier
+    libelle: dossier de candidature
+    delai: null
+  - etape: comite
+    libelle: examen par les instances scientifiques de la Fondation ARC
+    delai: null
+  - etape: resultats
+    libelle: vote du Conseil d'administration
+    delai: null
+  audition: null
+  source: https://www.fondation-arc.org/appels-a-projets/aides-doctorales-medico-scientifiques/
+  consulte_le: '2026-10-22'

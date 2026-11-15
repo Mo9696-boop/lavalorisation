@@ -1,0 +1,87 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: frm-fin-de-these
+nom: Fin de thèse de sciences FRM
+nom_complet: Fin de thèse de sciences — hors cancérologie (Espoirs de la recherche)
+categorie: bourse
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Doctorant de formation scientifique inscrit en 4e année de thèse en 2026-2027 dans une université française ; cancérologie
+  exclue.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 21 janvier 2026.
+delai_decision:
+  mois: 3
+  libelle: >-
+    Édition 2026 : clôture le 21 janvier 2026, sélection par le Conseil scientifique les 21 et 22 avril 2026, soit 3 mois.
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  consulte_le: '2026-10-22'
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  document: null
+  titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Finance six ou douze mois de quatrième année de thèse en biologie-santé, hors cancérologie.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-10'
+  precision: jour
+  libelle: Édition 2026, début de saisie (15 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+- type: cloture
+  date: '2026-01-21'
+  precision: jour
+  libelle: Édition 2026, date limite (16 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+- type: resultats
+  date: '2026-04-21'
+  precision: jour
+  libelle: Édition 2026, sélection par le Conseil scientifique (21 et 22 avril)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+depenses:
+- salaire-doctorant
+- mobilite
+conditions:
+- Inscrit en 4e année de thèse en 2026-2027 dans une université française
+- Formation scientifique ; cursus médical exclu sauf lauréats du Poste de thèse pour internes de la FRM
+- Contrat à durée déterminée à temps plein
+- Une seule demande par encadrant et par équipe d'accueil
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Saisie du dossier en ligne
+    delai: null
+  - etape: comite
+    libelle: Sélection par le Conseil scientifique
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  consulte_le: '2026-10-22'

@@ -1,0 +1,9 @@
+/organisation/accelerateur-50-partners-sante /organisation/incubateur-50-partners 301
+/organisation/accelerateur-matrice /organisation/incubateur-matris-matrice 301
+/organisation/accelerateur-station-f-health /organisation/incubateur-station-f 301
+/organisation/incubateur-le-village-by-ca-besancon /organisation/incubateur-le-village-by-ca 301
+/organisation/incubateur-bouygues-construction-innovation /ecosysteme/incubateurs-deeptech/accelerateurs 301
+/organisation/incubateur-bouygues-telecom-initiatives /ecosysteme/incubateurs-deeptech/accelerateurs 301
+/organisation/incubateur-entrepreneur-first-paris /ecosysteme/incubateurs-deeptech/accelerateurs 301
+/organisation/incubateur-founders-future /ecosysteme/incubateurs-deeptech/accelerateurs 301
+/organisation/incubateur-the-family /ecosysteme/incubateurs-deeptech/accelerateurs 301

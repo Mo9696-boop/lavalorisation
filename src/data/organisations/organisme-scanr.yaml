@@ -1,0 +1,57 @@
+# Réseaux et portails nationaux — lot 2 (portails, annuaires, cartographies).
+# Créé le 2026-10-02 : site officiel ouvert (accueil, mentions légales).
+# Pas de personnalité juridique propre : service édité par le ministère.
+id: organisme-scanr
+nom: "scanR"
+nom_complet: null
+sigle: null
+type: organisme
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "1 rue Descartes, 75231 Paris cedex 05 (adresse de l'éditeur indiquée dans les mentions légales)"
+chef_de_file: "Ministère chargé de l'Enseignement supérieur et de la Recherche (DGESIP, DGRI, Délégation au numérique et aux données — département Ingénierie et science des données)"
+rattachement: null
+nature: "Moteur de recherche public édité par le ministère chargé de l'Enseignement supérieur et de la Recherche"
+ville: []
+site_web: "https://scanr.enseignementsup-recherche.gouv.fr/"
+page_utile: "https://scanr.enseignementsup-recherche.gouv.fr/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Portail et annuaire public de la recherche"
+  - "Public : entreprises, chercheurs, établissements, grand public"
+mission: "scanR propose d'explorer les données publiques de la recherche et de l'innovation françaises : structures, auteurs, financements, publications, brevets et essais cliniques."
+ecosysteme: "La page d'accueil renvoie vers d'autres outils du ministère : le Baromètre de la science ouverte, CurieXplore, #dataESR et la plateforme open data du ministère (fiche organisme-open-data-esr)."
+voies_valorisation:
+  - "Recherche de structures de recherche, d'auteurs et de financements"
+  - "Recherche de publications et de brevets"
+  - "Recherche d'essais cliniques"
+  - "Outil d'exploration des réseaux de la recherche à partir des publications"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://scanr.enseignementsup-recherche.gouv.fr/
+    titre: "scanR — Accueil"
+    consulte_le: 2026-10-02
+  - url: https://scanr.enseignementsup-recherche.gouv.fr/about/legal-notices
+    titre: "scanR — Mentions légales"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-10-02 (lot 2 animation, rubrique du prompt : portail-cartographie). Justification : moteur public qui recense structures de recherche, brevets et financements, utile pour repérer un laboratoire ou un titulaire de brevet. Pas de SIREN : scanR est un service édité par le ministère (mentions légales) ; l'adresse est celle de l'éditeur. Le site est une application JavaScript : la page FAQ ne s'est pas affichée lors de la consultation, aucun chiffre (nombre de structures, de brevets) n'y a été lu. Date de lancement non trouvée sur le site. Contenus sous licence ouverte Etalab 2.0 (mentions légales). Logo non repris : l'icône du site est la Marianne de l'État, pas une marque propre à scanR."
+note_publique: "Service édité par le ministère, sans SIREN propre : l’adresse est celle de l’éditeur. Contenus sous licence ouverte Etalab 2.0."

@@ -1,0 +1,59 @@
+# Institut de Recherche Technologique — liste FIT (8 IRT).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: irt-b-com
+nom: "IRT b<>com"
+nom_complet: "Fondation b-com (b<>com)"
+sigle: null
+type: irt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "751468943"
+siret: "75146894300038"
+date_creation: "2012-05-03"
+remplace_par: null
+region: "Bretagne"
+departement: null
+adresse: "ZAC des Champs Blancs, 1219 avenue des Champs Blancs, 35510 Cesson-Sévigné"
+chef_de_file: null
+rattachement: null
+nature: "Fondation (catégorie juridique 9300 au répertoire SIRENE)"
+ville:
+  - "Cesson-Sévigné"
+site_web: "https://b-com.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/751468943"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines:
+  - "numérique et technologies de l'image"
+effectif: null
+label: "Institut de recherche technologique (IRT), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://b-com.com/
+    titre: "Site officiel — IRT b<>com"
+    consulte_le: 2026-09-28
+  - url: https://b-com.com/mentions-legales
+    titre: "Mentions légales du site officiel"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/751468943
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence)."

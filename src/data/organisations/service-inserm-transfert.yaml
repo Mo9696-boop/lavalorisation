@@ -1,0 +1,95 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - date de creation 2000-12-01 : registre des entreprises
+#  - adresse du Biopark : etablissement 434 033 619 00025 ferme le 2023-05-09 (registre)
+id: service-inserm-transfert
+nom: "Inserm Transfert"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "434033619"
+siret: "43403361900033"
+date_creation: "2000-12-01"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "10 rue d'Oradour-sur-Glane, 75015 Paris"
+chef_de_file: null
+rattachement: "Institut national de la santé et de la recherche médicale (Inserm) — EPST"
+nature: "Filiale (société anonyme à directoire et conseil de surveillance), détenue à 100 % par l'Inserm"
+ville:
+  - "Paris"
+site_web: "https://www.inserm-transfert.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Ensemble des unités mixtes de recherche de l'Inserm en santé humaine et sciences de la vie"
+mission: "Gère, sous délégation de service public, la valorisation et le transfert des innovations des laboratoires de l'Inserm vers l'industrie : détection, protection intellectuelle, licences, montage de projets collaboratifs."
+ecosysteme: "Équipes présentes à Paris, Bordeaux, Lyon, Marseille, Montpellier, Nantes et Toulouse ; anime la Cellule de développement précoce (CDP) et le Parcours pré-entrepreneurial (PPE) ; membre fondateur du site ValoCité (avec CNRS, Inria, APHP, Institut Pasteur, Paris Biotech Santé, Erganeo)."
+voies_valorisation:
+  - "Brevets"
+  - "Licences industrielles"
+  - "Partenariats public-privé"
+  - "Montage de projets collaboratifs européens et internationaux"
+  - "Création de start-up"
+  - "Valorisation des données de santé et de la recherche clinique"
+stades:
+  - "detection-protection"
+  - "maturation"
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Revenus cumulés générés pour l'Inserm depuis 2006 (montant approximatif)"
+    valeur: 840
+    annee: 2023
+    unite: "M€"
+    source: "https://cdn-assets.inwink.com/88c89a96-8a8b-494a-9386-b66cb4b081b1/b51e6e1d-3e88-484c-8fe6-8976901f6409"
+  - indicateur: "Portefeuille de brevets"
+    valeur: 2492
+    annee: 2023
+    unite: "familles"
+    source: "https://cdn-assets.inwink.com/88c89a96-8a8b-494a-9386-b66cb4b081b1/b51e6e1d-3e88-484c-8fe6-8976901f6409"
+  - indicateur: "Effectif (environ)"
+    valeur: 100
+    annee: 2024
+    unite: "collaborateurs"
+    source: "https://cdn-assets.inwink.com/88c89a96-8a8b-494a-9386-b66cb4b081b1/b51e6e1d-3e88-484c-8fe6-8976901f6409"
+direction: []
+sources:
+  - url: "https://www.curie.asso.fr/"
+    titre: "Réseau C.U.R.I.E. — organisation de la valorisation"
+    consulte_le: 2026-09-02
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Innovation and tech transfer »"
+    consulte_le: 2026-09-02
+  - url: "https://www.lejournaldesentreprises.com/entreprise/inserm-transfert"
+    titre: "Fiche entreprise Inserm Transfert"
+    consulte_le: 2026-09-24
+  - url: "https://cdn-assets.inwink.com/88c89a96-8a8b-494a-9386-b66cb4b081b1/b51e6e1d-3e88-484c-8fe6-8976901f6409"
+    titre: "Document institutionnel Inserm Transfert, septembre 2024"
+    consulte_le: 2026-09-24
+  - url: "https://www.selectscience.net/company/inserm-transfert"
+    titre: "Fiche Inserm Transfert (adresse Paris Biopark)"
+    consulte_le: 2026-09-24
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/434033619"
+    titre: "Fiche Inserm Transfert — Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-24
+derniere_verification: 2026-09-25
+statut_donnees: incomplet
+tier: 2
+notes: "Le registre des entreprises situe le siège au 10 rue d'Oradour-sur-Glane, 75015 Paris, depuis le 9 mai 2023 ; l'établissement du Paris Biopark, 7 rue Watt, 75013 Paris, a fermé à cette date. Le registre date la création du 1er décembre 2000 ; un document d'Inserm Transfert la situe en juin 2000."
+note_publique: "Siège au 10 rue d’Oradour-sur-Glane, Paris 15e, depuis le 9 mai 2023."

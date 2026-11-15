@@ -1,0 +1,54 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales.
+id: cabinet-conseil-capgemini-invent
+nom: "Capgemini Invent"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.capgemini.com/fr-fr/notre-groupe/nous-connaitre/nos-marques/capgemini-invent/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation"
+  - "transformation"
+  - "Life Sciences"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / transformation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 29"
+    consulte_le: 2026-09-14
+  - url: https://www.capgemini.com/fr-fr/notre-groupe/nous-connaitre/nos-marques/capgemini-invent/
+    titre: "Site officiel — Capgemini Invent"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."
+note_publique: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."

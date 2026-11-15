@@ -1,0 +1,62 @@
+# Pôle de compétitivité — annuaire DGE des pôles labellisés (phase V, 2023-2026).
+# Vérifié le 2026-09-29 : fiche DGE, site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+id: pole-images-et-reseaux
+nom: Images & Réseaux
+nom_complet: null
+sigle: null
+type: pole-competitivite
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "487612368"
+date_creation: "2005-12-20"
+siret: "48761236800059"
+remplace_par: null
+region: Bretagne
+departement: "22"
+adresse: ESPACE CORINNE ERHEL 4 RUE LOUIS DE BROGLIE, 22300 LANNION
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Lannion
+site_web: https://www.images-et-reseaux.com/
+page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/images-reseaux
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - Pays de la Loire
+  - Bretagne
+mission: Pôle de compétitivité de l'innovation numérique en Bretagne et en Pays de la Loire.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - Numérique
+effectif: null
+label: Pôle de compétitivité labellisé par l'État et les Régions pour la phase V (2023-2026)
+label_valide_jusqu_a: "2026"
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/images-reseaux
+    titre: "DGE — Annuaire des pôles de compétitivité : fiche Images & Réseaux"
+    consulte_le: "2026-09-29"
+  - url: https://www.entreprises.gouv.fr/priorites-et-actions/autonomie-strategique/soutenir-linnovation-dans-les-secteurs-strategiques-de-5
+    titre: DGE — Présentation des pôles de compétitivité (52 pôles labellisés ; page mise à jour le 27 juillet 2026)
+    consulte_le: "2026-09-29"
+  - url: https://www.images-et-reseaux.com/
+    titre: Site officiel — Images & Réseaux
+    consulte_le: "2026-09-29"
+  - url: https://www.images-et-reseaux.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/487612368
+    titre: Annuaire des Entreprises (INSEE/INPI) — IMAGES & RESEAUX, SIREN 487612368, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Régions d'intervention (périmètre) et domaines repris de la fiche DGE ; pôle présent dans l'annuaire DGE des 52 pôles labellisés. Fin de label : 2026, fin de la phase V. Mission reformulée d'après la présentation du site officiel et de la fiche DGE. Les mentions légales ne donnent pas de numéro ; SIREN retenu par le nom exact au registre, siège à Lannion (ville que donne aussi la DGE)."

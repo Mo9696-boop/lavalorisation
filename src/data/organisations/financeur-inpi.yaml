@@ -1,0 +1,73 @@
+# Financeurs cités par les dispositifs (opérateurs sans fiche), fiche créée le 2026-10-12.
+# Vérifié le 2026-10-12 : site officiel (missions, gouvernance, solutions de financement, mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-inpi
+nom: INPI
+nom_complet: Institut national de la propriété industrielle
+sigle: INPI
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '180080012'
+siret: '18008001200248'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 15 rue des Minimes, CS 50001, 92677 Courbevoie Cedex
+chef_de_file: null
+rattachement: Ministère chargé de la propriété industrielle (tutelle)
+nature: Établissement public autofinancé (site officiel) ; catégorie juridique 7382 au répertoire SIRENE
+ville:
+- Courbevoie
+site_web: https://www.inpi.fr/
+page_utile: https://www.inpi.fr/nos-solutions/financer-sa-propriete-intellectuelle/solutions-de-financement-de-propriete-intellectuelle
+email: null
+telephone: +33 1 56 65 89 98
+linkedin: null
+perimetre:
+- 'Délivrance des titres de propriété industrielle : brevets, marques, dessins et modèles'
+- 'Pass PI : prise en charge de 50 % d''une prestation d''expert en propriété intellectuelle, jusqu''à 3 000 €'
+- Prédiagnostic PI gratuit
+- Accompagnement des start-up et PME dans leur stratégie de propriété intellectuelle
+mission: L'INPI enregistre et délivre en France les brevets, marques, dessins et modèles. Il aide aussi les entreprises à
+  protéger leurs innovations, avec des diagnostics, des formations et une aide au financement de prestations d'experts.
+ecosysteme: null
+voies_valorisation: []
+stades:
+- detection-protection
+- incubation
+- creation-amorcage
+domaines:
+- propriété intellectuelle
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction:
+- nom: Jean-Marc Le Parco
+  fonction: Directeur général par intérim, directeur général délégué
+  source: https://www.inpi.fr/decouvrir-inpi/notre-organisation/gouvernance
+sources:
+- url: https://www.inpi.fr/decouvrir-inpi/missions-et-strategie/missions-et-strategie
+  titre: INPI — Missions & stratégie
+  consulte_le: '2026-10-12'
+- url: https://www.inpi.fr/nos-solutions/financer-sa-propriete-intellectuelle/solutions-de-financement-de-propriete-intellectuelle
+  titre: INPI — Les solutions de financement de la propriété intellectuelle
+  consulte_le: '2026-10-12'
+- url: https://www.inpi.fr/decouvrir-inpi/notre-organisation/gouvernance
+  titre: INPI — Gouvernance (organigramme au 1er octobre 2026)
+  consulte_le: '2026-10-12'
+- url: https://www.inpi.fr/mentions-legales
+  titre: INPI — Mentions légales
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=180080012
+  titre: Registre (recherche-entreprises.api.gouv.fr) — INST NAT DE LA PROPRIETE INDUSTRIELLE (INPI), SIREN 180080012, actif
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: 'SIRET du siège repris du registre (15 rue des Minimes, Courbevoie), même adresse que les mentions légales. Date de
+  création laissée vide : le site dit seulement « depuis plus de 70 ans » et le registre date l''unité de 1983, ce qui n''est
+  pas la date de naissance de l''institut. Effectif laissé vide : le site écrit « plus de 800 », pas un nombre exact.'

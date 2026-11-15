@@ -1,0 +1,61 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-transalley
+nom: Transalley
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "831286745"
+date_creation: "2017-08-07"
+siret: "83128674500037"
+remplace_par: null
+region: Hauts-de-France
+departement: "59"
+adresse: 251 RUE JOSEPH LOUIS LAGRANGE, 59300 FAMARS
+chef_de_file: null
+rattachement: null
+nature: Société publique locale (SPL), selon les mentions légales
+ville:
+  - Famars
+site_web: https://www.transalley.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/831286745
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Mobilités et transports durables"
+  - "Industrie du futur"
+mission: Technopôle des mobilités et des transports durables, à Famars près de Valenciennes.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 6. French Tech / numérique / IA / digital
+  - 8. Industrie / hardware / robotique / mobilité
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.transalley.com/
+    titre: Site officiel — Transalley
+    consulte_le: "2026-10-03"
+  - url: https://www.transalley.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/831286745
+    titre: Annuaire des Entreprises (INSEE/INPI) — TRANSALLEY, SIREN 831286745, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Les mentions légales désignent deux entités : la SPL Transalley (SIRET 831 286 745 00037), retenue ici, et l'association Technopôle du Valenciennois (SIRET 529 693 137 00026)."
+note_publique: "Les mentions légales désignent deux entités : la SPL Transalley, retenue ici, et l’association Technopôle du Valenciennois."

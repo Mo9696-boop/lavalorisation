@@ -1,0 +1,59 @@
+# Programme corporate — Leonard (groupe VINCI).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-vinci-leonard"
+nom: "Leonard"
+nom_complet: "Leonard, plate-forme de prospective et d’innovation du groupe VINCI"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "VINCI SA (propriétaire du site selon ses mentions légales)"
+rattachement: null
+nature: "Plate-forme d’innovation du groupe VINCI ; site édité par VINCI SA selon ses mentions légales"
+ville:
+  - "Paris"
+site_web: "https://leonard.vinci.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Plate-forme d’innovation du groupe VINCI à Paris : programmes pour start-up et pour salariés porteurs de projets (Parcours Intrapreneurs, Scale up!) dans la construction, les mobilités, l’énergie et l’immobilier."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "13. Incubateurs / programmes corporate"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://leonard.vinci.com/"
+    titre: "Site officiel — Leonard"
+    consulte_le: 2026-10-03
+  - url: "https://leonard.vinci.com/mentions-legales/"
+    titre: "Mentions légales — Leonard"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/552037806"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — VINCI"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Nom aligné sur le site (« Leonard ») ; l’identifiant de fiche est conservé. Le site est la propriété de VINCI SA (RCS Nanterre 552 037 806) selon ses mentions légales : ce SIREN, celui du groupe, n’est pas porté en `siren`. Région et ville : adresse de Leonard donnée par les mentions légales (6 place du Colonel Bourgoin, 75012 Paris, lues le 2026-10-03)."
+note_publique: "Le site appartient à VINCI SA ; le SIREN du groupe n’est pas celui du programme."

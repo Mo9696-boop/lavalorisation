@@ -1,0 +1,77 @@
+# Ressources — lot E du 2026-10-23.
+id: euipo-esearch-plus
+titre: "eSearch plus (EUIPO)"
+type: outil
+organisme: "Office de l’Union européenne pour la propriété intellectuelle (EUIPO)"
+url: "https://euipo.europa.eu/eSearch/"
+langue: fr
+section: ressources
+resume: "Base de l’office européen des marques : marques et dessins ou modèles de l’Union européenne, titulaires, mandataires, bulletins et décisions dans un seul outil. Recherche possible à partir d’une image."
+stades:
+  - detection-protection
+  - creation-amorcage
+famille: brevets-pi
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - multi
+question: "Ce nom ou ce design est-il déjà protégé dans l’UE ?"
+etapes:
+  - geste: taper
+    titre: Taper le nom à tester
+    cible: Search
+    saisie: CNRS
+    resultat: Onglets « Trade marks (9) », « Designs (0) », « Owners (2) ».
+    adresse: null
+  - geste: comparer
+    titre: Comparer les statuts des marques
+    cible: Trade mark status
+    saisie: null
+    resultat: 001735430 « Registered » ; 001735661, logo CNRS, « Registration expired ».
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir la marque verbale du CNRS
+    cible: 001735430 - CNRS CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE
+    saisie: null
+    resultat: 'Fiche « EUTM file information » : déposée le 03/07/2000, 0 opposition reçue.'
+    adresse: null
+  - geste: lire
+    titre: Lire classes et date d’expiration
+    cible: Expiry date
+    saisie: null
+    resultat: Classes 16, 41, 42 (dont recherche scientifique) ; expiration le 03/07/2030.
+    adresse: null
+cas_usage:
+  - "Vérifier un nom de start-up avant de déposer"
+  - "Retrouver les marques d’un titulaire"
+  - "Comparer un logo à des marques existantes"
+forces:
+  - "Marques, dessins, titulaires et décisions au même endroit"
+  - "Recherche à partir d’une image"
+  - "Interface traduite dans les langues de l’UE"
+limites:
+  - "Titres de l’Union européenne seulement : pas les marques françaises"
+  - "Ne remplace pas une recherche d’antériorité professionnelle"
+chiffres: []
+liens:
+  - tmview
+  - data-inpi
+  - ip-helpdesk
+organisation: null
+logo: null
+sources:
+  - url: "https://euipo.europa.eu/eSearch/"
+    document: null
+    titre: "EUIPO — eSearch plus, page d’accueil"
+    consulte_le: 2026-10-23
+  - url: "https://euipo.europa.eu/eSearch/#basic/1+1+1+1/100+100+100+100/CNRS"
+    document: null
+    titre: EUIPO eSearch plus — résultats « CNRS »
+    consulte_le: 2026-10-23
+  - url: "https://euipo.europa.eu/eSearch/#details/trademarks/001735430"
+    document: null
+    titre: EUIPO eSearch plus — notice de la marque 001735430
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

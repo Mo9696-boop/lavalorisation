@@ -1,0 +1,69 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: valodeck
+titre: "Valodeck"
+type: outil
+organisme: "Réseau C.U.R.I.E."
+url: "https://valodeck.fr/"
+langue: fr
+section: ressources
+resume: "La plateforme d’offres d’emploi du Réseau C.U.R.I.E. pour les métiers de la valorisation : transfert de technologie, propriété intellectuelle, accompagnement de start-up. Filtres par métier, secteur, contrat et région."
+stades: []
+famille: reseaux-communautes
+publics:
+  - "Doctorant"
+  - "Chargé de valorisation"
+  - "Chercheur"
+acces: libre
+langues:
+  - fr
+question: "Quels postes s’ouvrent dans la valorisation de la recherche ?"
+etapes:
+  - geste: taper
+    titre: "Chercher un poste, puis valider"
+    cible: "Poste, métier"
+    saisie: "brevets"
+    resultat: "Après « Rechercher » : offres liées aux brevets, avec structure et contrat."
+  - geste: cliquer
+    titre: "Ouvrir une offre (exemple du jour)"
+    cible: "Assistant.e brevets F/H"
+    saisie: null
+    resultat: "L’offre : le poste, missions et activités, bouton « Postuler »."
+  - geste: cliquer
+    titre: "Voir toutes les offres"
+    cible: "Offres"
+    saisie: null
+    resultat: "« Toutes les offres », filtres : secteur, famille métier, contrat, région."
+cas_usage:
+  - "Trouver un premier poste après la thèse"
+  - "Comparer les familles de métiers de la valorisation"
+forces:
+  - "Offres propres au secteur de la valorisation"
+  - "Consultation sans compte"
+limites:
+  - "Espace communauté réservé aux inscrits"
+  - "Ne couvre que les métiers de la valorisation"
+chiffres:
+  - valeur: 88
+    unite: null
+    libelle: "offres en ligne"
+    source: "https://valodeck.fr/"
+    consulte_le: 2026-10-09
+liens:
+  - reseau-curie
+  - euraxess
+organisation: organisme-reseau-curie
+logo: ressource-valodeck.svg
+sources:
+  - url: "https://valodeck.fr/"
+    document: null
+    titre: "Valodeck × Réseau C.U.R.I.E. — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://valodeck.fr/offres"
+    document: null
+    titre: "Valodeck — Toutes les offres"
+    consulte_le: 2026-10-09
+  - url: "https://valodeck.fr/offres?poste=brevets&emplacement="
+    document: null
+    titre: "Valodeck — offres pour « brevets »"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

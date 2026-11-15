@@ -1,0 +1,54 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-adecal-technopole
+nom: ADECAL-Technopole
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: null
+date_creation: null
+siret: null
+remplace_par: null
+region: Nouvelle-Calédonie
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: Association loi de 1901 (selon ses mentions légales)
+ville: []
+site_web: https://www.technopole.nc/fr
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 15. Outre-mer / DROM-COM
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.technopole.nc/fr
+    titre: Site officiel — ADECAL-Technopole
+    consulte_le: "2026-10-03"
+  - url: https://www.technopole.nc/fr/content/mentions-legales-0
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. Mission non renseignée : aucune présentation suffisamment explicite relevée sur le site officiel lors de la vérification. Technopole de Nouvelle-Calédonie. SIREN sans objet : les entreprises calédoniennes sont immatriculées au RIDET, non au répertoire SIRENE ; aucun numéro RIDET n'est affiché dans les mentions légales. Ville non renseignée : l'adresse des mentions légales (1 bis rue Berthelot, BP 4702) n'indique pas la commune."
+note_publique: "Technopole de Nouvelle-Calédonie : les entreprises calédoniennes sont immatriculées au RIDET, et non au répertoire SIRENE, d’où l’absence de SIREN."

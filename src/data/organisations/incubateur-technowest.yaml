@@ -1,0 +1,60 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-technowest
+nom: Bordeaux Technowest
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "377818521"
+date_creation: "1989-09-29"
+siret: "37781852100058"
+remplace_par: null
+region: Nouvelle-Aquitaine
+departement: "33"
+adresse: 58 AVENUE MARCEL DASSAULT, 33700 MERIGNAC
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Mérignac
+site_web: https://technowest.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/377818521
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Technopole de la métropole bordelaise qui accompagne des start-up au sein de plusieurs incubateurs thématiques.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 6. French Tech / numérique / IA / digital
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 5. Healthtech / biotech / medtech / sciences de la vie
+  - 7. Greentech / climat / énergie / transition
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://technowest.com/
+    titre: Site officiel — Bordeaux Technowest
+    consulte_le: "2026-10-03"
+  - url: https://technowest.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/377818521
+    titre: Annuaire des Entreprises (INSEE/INPI) — BORDEAUX TECHNOWEST, SIREN 377818521, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Nom précédent dans la fiche : « Technowest ». Mission reformulée d'après la présentation du site officiel. Mentions légales : association, RNA W332004926, TVA FR02377818521 (qui contient le SIREN 377818521). Historique : Fusion du 2026-09-28 : la fiche en double incubateur-bordeaux-technowest, incubateur-bordeaux-technowest-health-ecosystem, incubateur-technowest-industrial-ecological-transition decrivait la meme organisation (meme site officiel ; la cartographie la citait sous plusieurs rubriques). Ses domaines et sources ont été réunis ici ; l’ancienne adresse redirige vers cette fiche."

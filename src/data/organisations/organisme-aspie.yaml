@@ -1,0 +1,62 @@
+# Réseau professionnel PI (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « L'association », contact) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-aspie"
+nom: "ASPIE"
+nom_complet: "Association française des spécialistes en propriété intellectuelle d'entreprise"
+sigle: "ASPIE"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "912019577"
+siret: "91201957700010"
+date_creation: "1970-10-26"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "34 rue Vignon, 75009 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (page « L'association ») ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.aspie-pi.fr/"
+page_utile: "https://www.aspie-pi.fr/association/"
+email: "contact@aspi-asso.fr"
+telephone: "01 42 66 18 19"
+linkedin: "https://www.linkedin.com/company/aspi-asso/"
+perimetre:
+  - "Public : spécialistes en propriété industrielle exerçant en entreprise ou dans un organisme public de recherche"
+mission: "Association loi 1901 créée en 1970 pour rassembler les spécialistes en propriété industrielle exerçant en entreprise ou dans un organisme public de recherche ; elle représente ses membres auprès des autorités nationales et internationales et diffuse l'information utile dans ce domaine."
+ecosysteme: "L'association indique compter près de 600 membres (chiffre non daté), en très grande majorité des salariés de l'industrie."
+voies_valorisation:
+  - "Représentation des spécialistes PI auprès des autorités"
+  - "Formation (préparation à l'examen européen de qualification, EQE)"
+  - "Conférences et rencontres régionales"
+  - "Information sur les métiers de la propriété intellectuelle"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.aspie-pi.fr/"
+    titre: "Site officiel — ASPIE"
+    consulte_le: "2026-10-02"
+  - url: "https://www.aspie-pi.fr/association/"
+    titre: "ASPIE — L'association"
+    consulte_le: "2026-10-02"
+  - url: "https://www.aspie-pi.fr/contact/"
+    titre: "ASPIE — Contact"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/912019577"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Retenue parce que sa présentation (page « L'association ») vise aussi les spécialistes PI des organismes publics de recherche (métiers d'ingénieur brevet et de gestionnaire PI de la rubrique Carrière) ; son public reste majoritairement industriel. Ancien nom ASPI : l'adresse aspi-asso.fr redirige vers aspie-pi.fr et l'e-mail de contact reste en @aspi-asso.fr. Rattachement au registre par la dénomination exacte (« ASSOCIATION FRANCAISE DES SPECIALISTES EN PROPRIETE INTELLECTUELLE D'ENTREPRISE A.S.P.I.E. ») et l'adresse (34bis rue Vignon sur la page contact, 34 rue Vignon au registre) ; la date du registre (1970-10-26) concorde avec « créée en 1970 ». La page des mentions légales n'affiche pas de texte lisible hors bandeau cookies. Département non renseigné."
+note_publique: "Ancien nom : ASPI. Créée en 1970, l’association s’adresse aussi aux spécialistes PI des organismes publics de recherche ; son public reste majoritairement industriel."

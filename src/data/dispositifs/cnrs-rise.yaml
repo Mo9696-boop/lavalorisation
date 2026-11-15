@@ -1,0 +1,85 @@
+# Ajouté le 2026-10-22 (retour d'un lecteur : « RISE ne fait pas de
+# financement, mais il vaut le coup d'être mentionné »). Page officielle lue
+# ce jour. La page n'annonce aucune somme versée : rangé en accompagnement.
+# Le nombre d'appels par an n'est pas écrit sur la page : non repris.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: cnrs-rise
+nom: RISE
+nom_complet: RISE — programme d'accompagnement à la création de start-up de CNRS Innovation
+categorie: accompagnement
+niveau: national
+operateur: service-cnrs-innovation
+financeurs: []
+stades:
+- incubation
+- creation-amorcage
+beneficiaires:
+- chercheur
+- startup
+domaines:
+- deeptech
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Projets de start-up qui valorisent une technologie CNRS : vous y contribuez comme fondateur, conseiller scientifique ou
+  actionnaire ; la start-up a moins d'un an ou sera créée dans les prochains mois ; la technologie est deeptech (beaucoup
+  de R&D et de financement). RISE apporte un an d'accompagnement par une équipe dédiée et des mentors (stratégie de PI, business
+  plan, préparation des levées de fonds, recherche d'incubateur) ; la page n'annonce aucune somme versée.
+calendrier:
+  type: vagues
+  note: >-
+    Appel 2026 : dépôt jusqu'au 12 octobre 2026 sur la plateforme de CNRS Innovation ; présélection annoncée le 12 novembre
+    ; comités de sélection en présentiel les 25 novembre (sciences de la vie) et 26 novembre (sciences des matériaux) ; résultats
+    le 27 novembre 2026.
+  prochain_appel: null
+echeances:
+- type: cloture
+  date: '2026-10-12'
+  precision: jour
+  libelle: Appel RISE 2026 (16e promotion)
+  source: https://www.cnrsinnovation.com/rise/
+- type: resultats
+  date: '2026-11-27'
+  precision: jour
+  libelle: Résultats de l'appel RISE 2026
+  source: https://www.cnrsinnovation.com/rise/
+site_web: https://www.cnrsinnovation.com
+page_officielle: https://www.cnrsinnovation.com/rise/
+statut: actif
+sources:
+- url: https://www.cnrsinnovation.com/rise/
+  document: null
+  titre: RISE — CNRS Innovation
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: CNRS Innovation
+financeurs_noms:
+- CNRS
+resume: Un an d'accompagnement par CNRS Innovation pour créer une start-up deeptech à partir d'une technologie CNRS.
+region: null
+conditions:
+- Valoriser une technologie CNRS
+- Contribuer au développement de la start-up
+- Start-up créée depuis moins d'un an ou à créer dans les prochains mois
+- Technologie deeptech demandant beaucoup de R&D et de financements
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Candidature sur la plateforme de CNRS Innovation
+    delai: null
+  - etape: preselection
+    libelle: Annonce des présélectionnés
+    delai: null
+  - etape: comite
+    libelle: Comités de sélection en présentiel (sciences de la vie, sciences de la matière)
+    delai: null
+  - etape: resultats
+    libelle: Annonce des résultats
+    delai: null
+  audition: null
+  source: https://www.cnrsinnovation.com/rise/
+  consulte_le: '2026-10-22'

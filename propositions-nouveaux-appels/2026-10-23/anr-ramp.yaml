@@ -1,0 +1,90 @@
+# Proposition nouvel appel (2026-10-23) : page officielle ANR et annexe ANR lues ce jour ; étape 1 close, étape 2 en cours.
+id: anr-ramp
+nom: RAMP
+nom_complet: Premier appel à projets transnational du partenariat européen sur les matières premières (RAMP) — appel 2026
+categorie: subvention
+niveau: europeen
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+- pme
+domaines:
+- matières premières
+- économie circulaire
+montant_min: 15000
+montant_max: 500000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Au moins trois entités indépendantes demandant un financement dans trois pays différents, dont deux d'États membres de
+  l'UE ou pays associés ; au moins un établissement français de recherche publique demandant une aide ANR.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel transnational en deux étapes, en six modules (sources primaires et secondaires, conception, circularité, chaînes
+    de valeur) ; la proposition complète est réservée aux pré-propositions retenues.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-07-27'
+  precision: jour
+  libelle: Appel RAMP 2026, ouverture
+  source: https://anr.fr/fr/detail/call/premier-appel-a-projets-transnational-du-partenariat-europeen-sur-les-matieres-premieres-ramp-ap/
+- type: cloture
+  date: '2026-09-22'
+  precision: jour
+  libelle: Étape 1 (pré-proposition)
+  source: https://anr.fr/fr/detail/call/premier-appel-a-projets-transnational-du-partenariat-europeen-sur-les-matieres-premieres-ramp-ap/
+- type: cloture
+  date: '2027-02-15'
+  precision: jour
+  libelle: 'Étape 2 : proposition complète (projets retenus)'
+  source: https://anr.fr/fr/detail/call/premier-appel-a-projets-transnational-du-partenariat-europeen-sur-les-matieres-premieres-ramp-ap/
+taux_reussite: null
+delai_decision: null
+site_web: https://ramprawmaterials.eu
+page_officielle: https://anr.fr/fr/detail/call/premier-appel-a-projets-transnational-du-partenariat-europeen-sur-les-matieres-premieres-ramp-ap/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/premier-appel-a-projets-transnational-du-partenariat-europeen-sur-les-matieres-premieres-ramp-ap/
+  document: null
+  titre: Premier appel à projets transnational du partenariat européen RAMP — ANR
+  consulte_le: '2026-10-23'
+- url: https://anr.fr/fileadmin/aap/2027/aap-ramp-2027-annexe-fr.pdf
+  document: null
+  titre: Modalités de participation pour les partenaires sollicitant une aide de l'ANR — RAMP
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- CNRT Nickel (Nouvelle-Calédonie)
+- Union européenne (Horizon Europe)
+resume: Projets européens de recherche sur toute la chaîne des matières premières, de la mine au recyclage.
+region: null
+depenses: []
+conditions:
+- Au moins trois entités juridiques indépendantes demandant un financement dans trois pays différents
+- Au moins deux entités d'États membres de l'UE ou de pays associés à Horizon Europe
+- Au moins un établissement français de recherche publique demandant une aide ANR
+- Projet de 36 mois au plus
+- Aide ANR d'au moins 15 000 euros par partenaire
+- Un partenaire ne dépasse pas 50 % de l'implication du projet, un même pays 60 %
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-proposition sur le portail RAMP (étape 1)
+    delai: null
+  - etape: dossier
+    libelle: Proposition détaillée pour les projets retenus, avec dépôt complémentaire sur le site de l'ANR (étape 2)
+    delai: null
+  audition: null
+  source: https://anr.fr/fr/detail/call/premier-appel-a-projets-transnational-du-partenariat-europeen-sur-les-matieres-premieres-ramp-ap/
+  consulte_le: '2026-10-23'

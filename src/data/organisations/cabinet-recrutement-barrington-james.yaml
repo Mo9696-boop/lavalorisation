@@ -1,0 +1,33 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-barrington-james
+nom: "Barrington James"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet de recrutement britannique spécialisé dans les sciences de la vie. Il recrute pour la pharmacie, les biotechs, les dispositifs médicaux et les CRO, du préclinique aux essais cliniques, aux affaires réglementaires et à la production, en CDI, en contrat ou en recherche de dirigeants."
+ville: []
+region: null
+site_web: "https://www.barringtonjames.com/"
+offres_url: "https://www.barringtonjames.com/job-search/?keyword=France"
+linkedin: "https://www.linkedin.com/company/barrington-james"
+sources:
+  - url: "https://www.barringtonjames.com/"
+    titre: "Accueil Barrington James"
+    consulte_le: 2026-10-18
+  - url: "https://www.barringtonjames.com/about/"
+    titre: "About us"
+    consulte_le: 2026-10-18
+  - url: "https://www.barringtonjames.com/job-search/?keyword=France"
+    titre: "Recherche d'offres, mot-clé France"
+    consulte_le: 2026-10-18
+  - url: "https://www.barringtonjames.com/contact-us/"
+    titre: "Contact et bureaux"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Spécialités lues dans le menu « Who We Hire » : découverte du médicament et préclinique, développement et opérations cliniques, affaires réglementaires, pharmacovigilance, assurance qualité, production, biométrie, affaires médicales, IA. Recherche d'offres avec le mot-clé France le 2026-10-18 : 5 offres, toutes en France (Paris surtout : Director of Translational Biology, In Vivo Team Leader, market access, business development), sur 81 offres dans le monde. Bureaux listés : Horsham (siège), Raleigh, New York, Singapour, Tokyo, Glasgow, Chelmsford, Birmingham, Francfort, Zurich (Baar), Westerham ; aucun en France, d'où ville vide. Date de création non lue. LinkedIn lié depuis le site. Aucune mention des docteurs."

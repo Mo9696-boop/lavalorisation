@@ -1,0 +1,101 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/accompagnement-entrepreneuriat).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "accompagnement-entrepreneuriat"
+metier: "Chargé·e d’accompagnement à l’entrepreneuriat"
+appellations:
+  - "Chargé·e de mission création d’entreprise"      # source: [CURIE] p. 21
+  - "Référent·e entrepreneuriat / Deeptech"          # source: [CURIE] p. 21
+  - "Startup manager / Venture support officer"      # source: [CURIE] p. 21
+  - "Chargé·e de projet incubation"                  # source: [CURIE] p. 21
+  - "Conseiller / Conseillère en création d’entreprise"   # source: [ROME] K1804
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e d’accompagnement à l’entrepreneuriat"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "France Travail – ROME 4.0"
+    code: "K1804"
+    intitule: "Conseiller / Conseillère en création d’entreprise"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/K1804"
+  - organisme: "APEC"
+    code: null
+    intitule: "Conseiller développement économique F/H (autre intitulé : « Conseiller en création d’entreprise »)"
+    url: "https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/conseiller-developpement-economique.html"
+missions:
+  - "Accompagner les porteurs dans la structuration de leur projet : pitch, feuille de route, business plan."      # source: [CURIE] p. 21
+  - "Contribuer à la définition du business model et à l’évaluation de l’adéquation du projet au marché."         # source: [CURIE] p. 21
+  - "Animer des formations à l’entrepreneuriat et contribuer à révéler la posture entrepreneuriale des porteurs."  # source: [CURIE] p. 21
+  - "Participer à l’élaboration et au suivi des dossiers d’incubation ; animer les comités."                      # source: [CURIE] p. 21
+  - "Animer un réseau de porteurs de projets et un réseau de mentors, coachs et formateurs."                     # source: [CURIE] p. 21
+  - "Favoriser la constitution de la future équipe."                                                              # source: [CURIE] p. 21
+competences:
+  - "Connaissance de l’écosystème entrepreneurial (incubateurs, deeptech, fonds publics et privés, statuts juridiques)."  # source: [CURIE] p. 21
+  - "Maîtrise des outils de modélisation : Business Model Canvas, Lean Startup."                                   # source: [CURIE] p. 21
+  - "Notions de finance d’entreprise, de propriété intellectuelle et de droit des sociétés."                       # source: [CURIE] p. 21
+  - "Animation de sessions collectives ou d’accompagnement individuel."                                            # source: [CURIE] p. 21
+  - "Capacité à créer et animer un réseau de partenaires."                                                         # source: [CURIE] p. 21
+formations_acces:
+  - source: "France Travail (ROME)"
+    niveau: "Bac+3 en économie, gestion ou entrepreneuriat ; une formation en gestion d’entreprise peut être un atout (fiche K1804)."   # source: [ROME] K1804
+  - source: "Apec, fiche métier"
+    niveau: "Bac+3 (licence) en droit, économie, finance, gestion, ou bac+5 (master, IEP, école de commerce ou d’ingénieurs)."         # source: https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/conseiller-developpement-economique.html
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types: []
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome"
+    titre: "ROME 4.0 v61 – fiche K1804 (export open data)"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/conseiller-developpement-economique.html"
+    titre: "APEC – Conseiller développement économique F/H"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR (« Accompagner la création de start-ups »)"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé exact présent seulement dans le référentiel C.U.R.I.E. ROME K1804 et APEC
+  décrivent le conseil à la création d’entreprise en général (réseaux consulaires,
+  collectivités), pas la création d’entreprise issue de la recherche. REFERENS III : pas
+  d’emploi-type ; l’activité « Accompagner les porteurs de projets issus de la recherche à
+  la création d’entreprise » figure dans J1B43 (responsable, catégorie A, IR). La fiche
+  C.U.R.I.E. ne nomme pas d’employeur. Rémunération : APEC conseiller développement
+  économique, « 80 % entre 26 k€ et 43 k€ (moyenne 31 k€) » proposés dans les offres ;
+  pas une enquête, non retenu.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 21), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e d’investissement au sein d’un fonds d’investissement"   # source: [CURIE] p. 21
+    metier: null
+  - libelle: "Start-up studio project manager"   # source: [CURIE] p. 21
+    metier: null

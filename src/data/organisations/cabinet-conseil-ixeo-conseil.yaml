@@ -1,0 +1,64 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-ixeo-conseil
+nom: "IXEO-Conseil"
+nom_complet: "IXEO-Conseil"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "539285775"
+siret: "53928577500034"
+date_creation: "2012-01-03"
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: "33"
+adresse: "388 boulevard Jean-Jacques Bosc, 33130 Bègles"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Bègles"
+site_web: "https://www.ixeo-conseil.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/539285775"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "CIR, CII"
+  - "JEI"
+  - "EIC Accelerator"
+  - "I-Nov, i-Lab"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Financement de l’innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 58"
+    consulte_le: 2026-09-14
+  - url: https://www.ixeo-conseil.com/
+    titre: "Site officiel — IXEO-Conseil"
+    consulte_le: 2026-10-03
+  - url: https://www.ixeo-conseil.com/mentions-legales/
+    titre: "Site officiel — IXEO-Conseil, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://www.ixeo-conseil.com/contact/
+    titre: "Site officiel — IXEO-Conseil, contact"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/539285775
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 539285775, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Le site publie l’adresse (388 boulevard Jean-Jacques Bosc, Bègles) mais pas le numéro SIREN ; le SIREN est celui de la société IXEO-CONSEIL inscrite au registre à cette adresse. Le SIREN 423 093 459 cité dans les mentions légales est celui de l’hébergeur (Gandi)."

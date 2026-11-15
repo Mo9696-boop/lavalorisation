@@ -1,0 +1,58 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-bourgogne-franche-comte"
+nom: "Région Bourgogne-Franche-Comté"
+nom_complet: "Région Bourgogne-Franche-Comté"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200053726"
+siret: "20005372600028"
+date_creation: null
+remplace_par: null
+region: "Bourgogne-Franche-Comté"
+departement: null
+adresse: "4 square Castan, 25000 Besançon"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Besançon"
+site_web: "https://www.bourgognefranchecomte.fr/"
+page_utile: "https://www.bourgognefranchecomte.fr/node/386"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Fonds régional d'aide à l'innovation (FRI) : subvention, avance récupérable ou prêt à taux zéro"
+  - "Projets de recherche, développement et innovation et partenariats technologiques"
+mission: "Par son Fonds régional d'aide à l'innovation, la Région Bourgogne-Franche-Comté soutient les projets d'innovation et de développement des entreprises et associations implantées sur son territoire, de la faisabilité au développement."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.bourgognefranchecomte.fr/"
+    titre: "Région Bourgogne-Franche-Comté — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.bourgognefranchecomte.fr/mentions-legales"
+    titre: "Région Bourgogne-Franche-Comté — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.bourgognefranchecomte.fr/node/386"
+    titre: "Région Bourgogne-Franche-Comté — Fonds régional d'aide à l'innovation (FRI)"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200053726"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION BOURGOGNE-FRANCHE-COMTE, SIREN 200053726, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

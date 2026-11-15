@@ -1,0 +1,57 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-biopole-clermont-limagne
+nom: Biopôle Clermont-Limagne
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "200035012"
+date_creation: "2012-12-04"
+siret: "20003501200018"
+remplace_par: null
+region: Auvergne-Rhône-Alpes
+departement: "63"
+adresse: BIOPOLE CLERMONT-LIMAGNE RUE MICHEL RENAUD, 63360 SAINT-BEAUZIRE
+chef_de_file: null
+rattachement: null
+nature: Syndicat mixte ouvert (catégorie juridique 7355 au répertoire SIRENE)
+ville:
+  - Saint-Beauzire
+site_web: https://www.biopole-clermont.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/200035012
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Syndicat mixte ouvert qui gère le Biopôle Clermont-Limagne, site d'accueil et réseau d'entreprises des sciences du vivant à Saint-Beauzire.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 5. Healthtech / biotech / medtech / sciences de la vie
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.biopole-clermont.com/
+    titre: Site officiel — Biopôle Clermont-Limagne
+    consulte_le: "2026-10-03"
+  - url: https://www.biopole-clermont.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/200035012
+    titre: Annuaire des Entreprises (INSEE/INPI) — BIOPOLE CLERMONT-LIMAGNE, SIREN 200035012, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Fusion du 2026-09-29 : la pseudo-fiche incubateur-food-inov-clermont-ecosystem (« Food'Inov / Clermont ecosystem ») pointait vers ce même site, qui ne mentionne aucune structure « Food'Inov » (pages d'accueil et écosystème consultées). Supprimée. Les mentions légales donnent l'adresse 2 rue Michel Renaud."

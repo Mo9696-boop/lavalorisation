@@ -1,0 +1,50 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-fed-group
+nom: "FED Group"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - ingenierie-industrie
+  - numerique-donnees
+mission: "Groupe de cabinets de recrutement et d'intérim spécialisés, créé en 2001. Sa marque FED Engineering (ex-Fed Ingénierie) recrute ingénieurs et techniciens (R&D, bureau d'études, production, qualité, laboratoire) et FED IT recrute en développement, data, infrastructure et gestion de projet."
+ville:
+  - Lille
+  - Paris
+  - Lognes
+  - Versailles
+  - Toulouse
+  - Rouen
+  - Nantes
+  - Nice
+  - Aix-en-Provence
+  - Lyon
+region: null
+site_web: "https://www.fed-group.fr/"
+offres_url: "https://www.fed-group.fr/fed-engineering/offres"
+linkedin: "https://www.linkedin.com/company/group-fed/"
+sources:
+  - url: "https://www.fed-group.fr/"
+    titre: "Accueil FED Group"
+    consulte_le: 2026-10-18
+  - url: "https://www.fed-group.fr/fed-engineering"
+    titre: "FED Engineering"
+    consulte_le: 2026-10-18
+  - url: "https://www.fed-group.fr/fed-engineering/offres"
+    titre: "Offres FED Engineering"
+    consulte_le: 2026-10-18
+  - url: "https://www.fed-group.fr/fed-it"
+    titre: "FED IT"
+    consulte_le: 2026-10-18
+  - url: "https://www.fed-group.fr/fed-medical"
+    titre: "FED Medical"
+    consulte_le: 2026-10-18
+  - url: "https://www.fed-group.fr/bureaux-fed"
+    titre: "Nos bureaux"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Le site se présente comme cabinet de recrutement ET d'intérim (CDI, CDD, intérim) : retenu comme cabinet de recrutement, à rediscuter si toute activité d'intérim doit exclure. Pas de marque « Fed Scientifique » sur le site ; FED Medical couvre sanitaire et médico-social (soins), donc non retenu comme sciences de la vie. Offres FED Engineering le 2026-10-18 : 188 résultats en France (CDI). Offres FED IT : https://www.fed-group.fr/fed-it/offres. 10 villes lues sur la page Bureaux ; siège non indiqué. LinkedIn lié depuis l'accueil (lien nettoyé du paramètre viewAsMember). Aucune mention des docteurs."

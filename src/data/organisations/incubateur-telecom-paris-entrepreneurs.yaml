@@ -1,0 +1,64 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-telecom-paris-entrepreneurs"
+nom: "Incubateur Télécom Paris"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Télécom Paris (IMT, Institut Polytechnique de Paris)"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Paris"
+site_web: "https://incubateur-telecomparis.fr/"
+page_utile: "https://www.telecom-paris.fr/fr/innovation-entrepreneuriat/accompagnement-de-start-up"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Technologies du numérique"
+  - "Deeptech"
+mission: "Accompagne pendant dix-huit mois des start-up du numérique et de la deeptech en phase d'amorçage, avec accès aux laboratoires et au réseau de Télécom Paris."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://incubateur-telecomparis.fr/"
+    titre: "Site officiel — Incubateur Télécom Paris"
+    consulte_le: 2026-10-03
+  - url: "https://incubateur-telecomparis.fr/mentions-legales"
+    titre: "Incubateur Télécom Paris — Mentions légales"
+    consulte_le: 2026-09-29
+  - url: "https://www.telecom-paris.fr/paristech-entrepreneurs-20-ans-devient-telecom-paris-novation-center"
+    titre: "Télécom Paris — ParisTech Entrepreneurs, 20 ans, devient Télécom Paris Novation Center"
+    consulte_le: 2026-09-29
+  - url: "https://www.ensta.fr/recherche-et-innovation/incubateurs/les-incubateurs-ip-paris"
+    titre: "ENSTA — Les incubateurs IP Paris"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Historique des noms (source Télécom Paris) : créé en 1999 par Télécom Paris, renommé ParisTech Entrepreneurs en 2009, puis Télécom Paris Novation Center le 9 décembre 2019 ; le site actuel se présente comme « Incubateur Télécom Paris ». Implantations indiquées par le site : Magnetik (3 boulevard Romain Rolland, Paris 14e) et Station F. Pas de personnalité juridique propre. Le 2026-09-29, la fiche incubateur-paristech-entrepreneurs (ancien nom) a été retirée et redirige ici ; attention, le domaine paristech-entrepreneurs.fr héberge aujourd'hui un blog sans lien avec l'incubateur."
+note_publique: "Créé en 1999 par Télécom Paris, renommé ParisTech Entrepreneurs en 2009 puis Télécom Paris Novation Center en 2019. Implantations : Magnetik (Paris 14e) et Station F."

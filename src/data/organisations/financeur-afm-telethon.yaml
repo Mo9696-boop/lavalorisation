@@ -1,0 +1,57 @@
+# Financeurs de la recherche (complements theses et fondations), fiche creee le 2026-10-08.
+# Verifie le 2026-10-08 : site officiel (appels a projets, mentions legales) et, si le SIREN est publie, registre (recherche-entreprises.api.gouv.fr).
+id: financeur-afm-telethon
+nom: AFM-Téléthon
+nom_complet: AFM-Téléthon
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: AFM - Institut de Myologie, 47-83 boulevard de l'Hôpital, 75651 Paris Cedex 13
+chef_de_file: null
+rattachement: null
+nature: Association régie par la loi du 1er juillet 1901, reconnue d'utilité publique (mentions légales)
+ville:
+- Paris
+site_web: https://www.afm-telethon.fr/
+page_utile: https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Appels d'offres scientifiques et médicaux annuels
+- Maladies neuromusculaires et maladies génétiques rares
+- Bourses doctorales et post-doctorales
+mission: Par ses appels d'offres annuels, l'AFM-Téléthon soutient des projets de recherche en France et à l'international,
+  notamment de jeunes chercheurs, sur les maladies rares et neuromusculaires, après évaluation par son Conseil scientifique.
+ecosysteme: null
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- maladies rares
+- maladies neuromusculaires
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.afm-telethon.fr/fr/espace-professionnels-de-sante-et-chercheurs/les-appels-doffres-et-opportunites-de-financement
+  titre: AFM-Téléthon — Les appels d'offres et opportunités de financement
+  consulte_le: '2026-10-08'
+- url: https://www.afm-telethon.fr/fr/mentions-legales
+  titre: AFM-Téléthon — Mentions légales
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-10-08'
+statut_donnees: incomplet
+tier: 1
+notes: 'SIREN absent des mentions légales et non retrouvé avec certitude au registre : laissé vide.'

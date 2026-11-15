@@ -1,0 +1,47 @@
+# PEPITE — réseau national (33 pôles).
+id: pepite-antilles
+nom: "Pépite Antilles"
+nom_complet: null
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Guadeloupe / Martinique"
+departement: null
+ville: []
+site_web: "https://pepite-antilles.pepitizy.fr/fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
+stades: 
+  - incubation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://www.pepite-france.fr/trouver-mon-pepite-pepite-france/
+    titre: "Trouver mon Pépite — Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://pepite-antilles.pepitizy.fr/fr
+    titre: "Site officiel — Pépite Antilles"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Pôles en Guadeloupe et en Martinique (Pépite France)."
+note_publique: "Pôles en Guadeloupe et en Martinique."

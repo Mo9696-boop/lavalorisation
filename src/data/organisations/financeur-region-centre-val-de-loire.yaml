@@ -1,0 +1,63 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-centre-val-de-loire"
+nom: "Région Centre-Val de Loire"
+nom_complet: "Région Centre-Val de Loire"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "234500023"
+siret: "23450002300028"
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: null
+adresse: "9 rue Saint-Pierre Lentin, 45000 Orléans"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Orléans"
+site_web: "https://www.centre-valdeloire.fr/"
+page_utile: "https://www.centre-valdeloire.fr/comprendre/recherche-et-innovation/priorites-et-enjeux/les-aides-destination-des-laboratoires-et-chercheurs-publics"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Appel à projets de Recherche d'Intérêt Régional"
+  - "Appel à projets annuel pour les équipements scientifiques moyens"
+  - "Stratégie régionale d'innovation et de spécialisation intelligente (SRI-SI)"
+mission: "La Région Centre-Val de Loire soutient les laboratoires et les chercheurs, notamment par son appel à projets de Recherche d'Intérêt Régional, qui finance des partenariats entre acteurs académiques et socio-économiques, et par l'aide à l'acquisition d'équipements scientifiques."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "recherche"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.centre-valdeloire.fr/"
+    titre: "Région Centre-Val de Loire — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.centre-valdeloire.fr/mentions-legales"
+    titre: "Région Centre-Val de Loire — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.centre-valdeloire.fr/comprendre/recherche-et-innovation/priorites-et-enjeux"
+    titre: "Région Centre-Val de Loire — Recherche et innovation : priorités et enjeux"
+    consulte_le: "2026-10-05"
+  - url: "https://www.centre-valdeloire.fr/comprendre/recherche-et-innovation/priorites-et-enjeux/les-aides-destination-des-laboratoires-et-chercheurs-publics"
+    titre: "Région Centre-Val de Loire — Les aides à destination des laboratoires et chercheurs publics"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=234500023"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION CENTRE-VAL DE LOIRE, SIREN 234500023, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

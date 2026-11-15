@@ -1,0 +1,69 @@
+# Financeurs de la recherche (fondations), fiche creee le 2026-10-12.
+# Verifie le 2026-10-12 : site officiel (appels a projets, mentions legales, qui sommes-nous) et registre (recherche-entreprises.api.gouv.fr).
+id: financeur-fondation-de-france
+nom: Fondation de France
+nom_complet: Fondation de France
+sigle: null
+type: financeur
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: '784314908'
+siret: '78431490800020'
+date_creation: null
+remplace_par: null
+region: National
+departement: null
+adresse: 40 avenue Hoche, 75008 Paris
+chef_de_file: null
+rattachement: null
+nature: Fondation reconnue d'utilité publique (site officiel) ; catégorie juridique 9300 au répertoire SIRENE
+ville:
+- Paris
+site_web: https://www.fondationdefrance.org/fr
+page_utile: https://www.fondationdefrance.org/fr/appels-a-projets
+email: null
+telephone: null
+linkedin: null
+perimetre:
+- Appels à projets, dont la recherche sur les maladies cardiovasculaires
+- Recherche médicale (cancer, maladies neurodégénératives, maladies cardiovasculaires, psychiatrie, santé et environnement)
+- Fondations abritées, dont certaines attribuent des bourses à de jeunes chercheurs
+mission: La Fondation de France finance des projets d'intérêt général portés par des structures à but non lucratif ; en
+  recherche médicale, elle soutient, avec ses fondations abritées, des travaux sur le cancer, les maladies neurodégénératives,
+  les maladies cardiovasculaires, la psychiatrie, la santé et l'environnement.
+ecosysteme: Abrite de nombreuses fondations, dont plusieurs financent des travaux de recherche.
+voies_valorisation: []
+stades:
+- recherche
+domaines:
+- santé
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+- url: https://www.fondationdefrance.org/fr/mentions-legales
+  titre: Fondation de France — Mentions légales (éditeur, adresse ; fondation reconnue d'utilité publique)
+  consulte_le: '2026-10-12'
+- url: https://www.fondationdefrance.org/fr/qui-sommes-nous
+  titre: Fondation de France — Qui sommes-nous
+  consulte_le: '2026-10-12'
+- url: https://www.fondationdefrance.org/fr/cat-recherche-medicale-sante/soutenir-la-recherche-medicale-pour-repondre-aux-grands-enjeux-de-sante
+  titre: Fondation de France — Soutenir la recherche médicale pour répondre aux grands enjeux de santé
+  consulte_le: '2026-10-12'
+- url: https://www.fondationdefrance.org/fr/appels-a-projets/recherche-sur-les-maladies-cardiovasculaires
+  titre: Fondation de France — Recherche sur les maladies cardiovasculaires
+  consulte_le: '2026-10-12'
+- url: https://recherche-entreprises.api.gouv.fr/search?q=784314908
+  titre: Registre (recherche-entreprises.api.gouv.fr) — FONDATION DE FRANCE, SIREN 784314908, actif, siège 40 avenue Hoche
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-10-12'
+statut_donnees: incomplet
+tier: 1
+notes: Adresse lue dans les mentions légales, identique au siège inscrit au registre ; SIREN et SIRET du siège repris du
+  registre (non publiés sur le site). Le registre contient une autre unité nommée FONDATION DE FRANCE (SIREN 405408279, Lyon)
+  inscrite comme cessée, non retenue. Date de création laissée vide (le site dit seulement « depuis plus de 50 ans » ; la
+  date du registre, 1900-01-01, est une valeur par défaut).

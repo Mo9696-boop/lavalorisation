@@ -1,0 +1,69 @@
+# Ressources gratuites — lot du 2026-10-08, vérifié le 2026-10-09.
+id: france-biotech
+titre: "France Biotech"
+type: autre
+organisme: "France Biotech (association)"
+url: "https://france-biotech.fr/"
+langue: fr
+section: ressources
+resume: "Association fondée en 1997 qui fédère les entrepreneurs de l’innovation en santé. Son annuaire public des adhérents et sa bourse à l’emploi aident à repérer start-up, investisseurs et conseils du secteur."
+stades:
+  - creation-amorcage
+  - industrialisation
+famille: reseaux-communautes
+publics:
+  - "Start-up"
+  - "Chargé de valorisation"
+  - "Doctorant"
+acces: libre
+langues:
+  - fr
+question: "Quelles start-up de santé pourraient devenir partenaires ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir l’annuaire"
+    cible: "Nos adhérents"
+    saisie: null
+    resultat: "« Annuaire des adhérents », filtrable par type d’activité."
+  - geste: filtrer
+    titre: "Choisir un type d’activité"
+    cible: "Type d'activité"
+    saisie: "Medtech"
+    resultat: "Seuls restent les adhérents medtech, avec adresse et site web."
+  - geste: cliquer
+    titre: "Parcourir les offres d’emploi"
+    cible: "Offres d’emploi"
+    saisie: null
+    resultat: "Postes des entreprises du réseau, filtrables par ville et type de contrat."
+cas_usage:
+  - "Repérer des start-up santé partenaires potentielles"
+  - "Trouver un poste dans une healthtech"
+  - "Suivre les positions du secteur auprès des pouvoirs publics"
+forces:
+  - "Annuaire public filtrable par type d’activité"
+  - "Bourse à l’emploi ouverte à tous"
+limites:
+  - "Webinaires et espace adhérent réservés aux membres"
+  - "Annuaire limité aux adhérents de l’association"
+  - "« Voir la fiche » renvoyait à la liste le jour du test"
+chiffres: []
+liens:
+  - clinicaltrials-gov
+  - reseau-curie
+  - bpifrance-creation
+organisation: null
+logo: ressource-france-biotech.svg
+sources:
+  - url: "https://france-biotech.fr/"
+    document: null
+    titre: "France Biotech — accueil (association fondée en 1997)"
+    consulte_le: 2026-10-09
+  - url: "https://france-biotech.fr/annuaire/adherents/"
+    document: null
+    titre: "France Biotech — Annuaire des adhérents (filtre Medtech)"
+    consulte_le: 2026-10-09
+  - url: "https://france-biotech.fr/offres-emploi/"
+    document: null
+    titre: "France Biotech — Offres d’emploi"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

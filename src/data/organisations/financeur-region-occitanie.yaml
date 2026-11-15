@@ -1,0 +1,61 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-occitanie"
+nom: "Région Occitanie / Pyrénées-Méditerranée"
+nom_complet: "Région Occitanie"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200053791"
+siret: "20005379100014"
+date_creation: null
+remplace_par: null
+region: "Occitanie"
+departement: null
+adresse: "22 boulevard du Maréchal Juin, 31400 Toulouse"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Toulouse"
+  - "Montpellier"
+site_web: "https://www.laregion.fr/"
+page_utile: "https://www.laregion.fr/Les-aides-et-appels-a-projets"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "FEDER-FSE+ 2021-2027 : infrastructures de recherche et d'innovation, volet équipement (avec l'Europe)"
+  - "AD'OCC, agence de développement économique d'Occitanie : projets de développement, d'implantation, d'innovation ou d'export"
+mission: "Avec l'Europe, la Région Occitanie soutient l'acquisition d'équipements de pointe et le recrutement dans les centres de recherche et d'innovation ; elle oriente les entreprises porteuses d'un projet d'innovation vers son agence de développement économique, AD'OCC."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "recherche"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.laregion.fr/"
+    titre: "Région Occitanie / Pyrénées-Méditerranée — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.laregion.fr/Mentions-legales"
+    titre: "Région Occitanie / Pyrénées-Méditerranée — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.laregion.fr/Les-aides-et-appels-a-projets"
+    titre: "Région Occitanie — Les aides et appels à projets"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200053791"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION OCCITANIE, SIREN 200053791, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. Hôtels de Région à Toulouse (22 boulevard du Maréchal Juin) et à Montpellier (201 avenue de la Pompignane), selon les mentions légales."
+note_publique: "Hôtels de Région à Toulouse (22 boulevard du Maréchal Juin) et à Montpellier (201 avenue de la Pompignane)."

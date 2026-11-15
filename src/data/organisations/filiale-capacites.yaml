@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-capacites
+nom: "CAPACITÉS"
+nom_complet: "CAPACITÉS"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "483434247"
+siret: "48343424700019"
+date_creation: "2005-07-19"
+remplace_par: null
+region: "Pays de la Loire"
+departement: "44"
+adresse: "1 quai de Tourville, 44300 Nantes, France"
+chef_de_file: null
+rattachement: "Nantes Université"
+nature: "SAS, filiale d'ingénierie et de valorisation de la recherche"
+ville:
+  - "Nantes"
+site_web: "https://capacites.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Filiale d’ingénierie et de valorisation de la recherche de Nantes Université : prestations de R&D menées avec les laboratoires, au profit des entreprises et des collectivités."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://capacites.fr/a-propos/"
+    titre: "À propos — CAPACITÉS"
+    consulte_le: 2026-10-03
+  - url: "https://capacites.fr/mention-legal/"
+    titre: "Mentions légales — CAPACITÉS SAS"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/483434247"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — CAPACITES"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."
+note_publique: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."

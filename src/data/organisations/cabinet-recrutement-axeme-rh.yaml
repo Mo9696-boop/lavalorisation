@@ -1,0 +1,36 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-axeme-rh
+nom: "Axeme RH"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+mission: "Cabinet de recrutement créé en 2004, spécialisé dans les sciences de la vie, les dispositifs médicaux, le diagnostic in vitro, les biotechnologies et l'e-santé. Il recrute par approche directe pour des PME et des groupes internationaux en France et en Europe."
+ville: []
+region: null
+site_web: "https://www.axemerh.fr/"
+offres_url: "https://jobs.axemerh.fr/jobs"
+linkedin: "https://www.linkedin.com/company/axeme-conseil/"
+sources:
+  - url: "https://www.axemerh.fr/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.axemerh.fr/notre-expertise/"
+    titre: "Notre expertise"
+    consulte_le: 2026-10-18
+  - url: "https://www.axemerh.fr/contact/"
+    titre: "Contact"
+    consulte_le: 2026-10-18
+  - url: "https://www.axemerh.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+  - url: "https://jobs.axemerh.fr/jobs"
+    titre: "Offres d'emploi"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page offres liée depuis le site (lien teamtailor redirigé vers jobs.axemerh.fr) : 14 offres et 1 candidature spontanée en France (Rouen, Le Mans, Paris, La Rochelle) le 2026-10-18. Aucune adresse de bureau ni raison sociale sur les pages lues (la page mentions légales ne contient que la politique de confidentialité). LinkedIn lié depuis le site sous le nom « axeme-conseil »."

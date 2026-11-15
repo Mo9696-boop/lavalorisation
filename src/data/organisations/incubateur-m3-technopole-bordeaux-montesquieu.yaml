@@ -1,0 +1,55 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-m3-technopole-bordeaux-montesquieu
+nom: Technopole Bordeaux Montesquieu
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: null
+date_creation: null
+siret: null
+remplace_par: null
+region: Nouvelle-Aquitaine
+departement: "33"
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - Martillac
+site_web: null
+page_utile: https://www.cc-montesquieu.fr/entreprendre/simplanter-sagrandir/
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Technopole de 45 hectares paysagers à Martillac qui accueille les entreprises avec bureaux, laboratoires, incubateur et pépinière (présentation de la Communauté de communes de Montesquieu)."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: https://www.cc-montesquieu.fr/carte-interactive-/technopole-bordeaux-montesquieu/
+    titre: Communauté de communes de Montesquieu — Technopole Bordeaux Montesquieu (33650 Martillac)
+    consulte_le: "2026-10-03"
+  - url: https://www.cc-montesquieu.fr/entreprendre/simplanter-sagrandir/
+    titre: Communauté de communes de Montesquieu — S'implanter, s'agrandir
+    consulte_le: "2026-10-03"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Ancien nom dans l'annuaire : « M3 Technopole Bordeaux Montesquieu »."
+note_publique: "Ancien nom : « M3 Technopole Bordeaux Montesquieu »."

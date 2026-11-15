@@ -1,0 +1,83 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-eic"
+nom: "EIC"
+nom_complet: "European Innovation Council (Conseil européen de l'innovation)"
+sigle: "EIC"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Commission européenne (programme Horizon Europe)"
+nature: "Programme de l'Union européenne créé dans le cadre d'Horizon Europe"
+ville: []
+site_web: "https://eic.ec.europa.eu/index_en"
+page_utile: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovations de rupture et technologies deeptech"
+  - "EIC Pathfinder, EIC Transition, EIC Accelerator, STEP Scale Up (programme de travail 2026)"
+  - "Subventions et investissements en fonds propres (via l'EIC Fund)"
+mission: "Créé dans le cadre d'Horizon Europe, l'EIC soutient les innovations de rupture tout au long de leur cycle de vie, de la recherche amont à la preuve de concept, au transfert de technologie, puis au financement et au changement d'échelle des start-up et PME."
+ecosysteme: "Activités mises en œuvre par l'Agence exécutive pour le Conseil européen de l'innovation et les PME (EISMEA), sous la direction d'un conseil (EIC Board) aux membres indépendants. Les investissements en fonds propres sont gérés par l'EIC Fund. EIC Transition prend notamment le relais de résultats issus d'EIC Pathfinder et des ERC Proof of Concept."
+voies_valorisation:
+  - "Transformation de résultats de recherche en opportunités d'innovation (EIC Transition)"
+stades:
+  - "recherche"
+  - "maturation"
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "EIC Pathfinder (budget du programme de travail)"
+    valeur: 262000000
+    annee: 2026
+    unite: "€"
+    source: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+  - indicateur: "EIC Transition (budget du programme de travail)"
+    valeur: 100000000
+    annee: 2026
+    unite: "€"
+    source: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+  - indicateur: "EIC Accelerator (budget du programme de travail)"
+    valeur: 634000000
+    annee: 2026
+    unite: "€"
+    source: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+  - indicateur: "STEP Scale Up (budget du programme de travail)"
+    valeur: 300000000
+    annee: 2026
+    unite: "€"
+    source: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+direction: []
+sources:
+  - url: "https://eic.ec.europa.eu/index_en"
+    titre: "European Innovation Council — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://eic.ec.europa.eu/about-european-innovation-council_en"
+    titre: "EIC — About the European Innovation Council"
+    consulte_le: "2026-10-05"
+  - url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+    titre: "EIC — 2026 Work Programme"
+    consulte_le: "2026-10-05"
+  - url: "https://commission.europa.eu/legal-notice_fr"
+    titre: "Commission européenne — Avis juridique (sites europa.eu)"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "Union européenne. Budget de l'EIC sous Horizon Europe : 10,1 Md€ (page « About » du site) ; le programme de travail 2026 ouvre plus de 1,4 Md€ d'opportunités."
+note_publique: "Budget de l’EIC sous Horizon Europe : 10,1 Md€ ; le programme de travail 2026 ouvre plus de 1,4 Md€ d’opportunités."

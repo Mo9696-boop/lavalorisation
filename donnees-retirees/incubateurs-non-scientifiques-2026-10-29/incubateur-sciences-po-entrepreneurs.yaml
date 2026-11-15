@@ -1,0 +1,58 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-sciences-po-entrepreneurs"
+nom: "Centre pour l'entrepreneuriat de Sciences Po"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Sciences Po"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+site_web: "https://www.sciencespo.fr/centre-entrepreneuriat/fr/accompagnement-startups/programmes/incubateur/"
+page_utile: "https://www.sciencespo.fr/centre-entrepreneuriat/fr/accompagnement-startups/programmes/incubateur/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Programme d'incubation de 12 mois de Sciences Po pour les start-up de ses étudiants et jeunes diplômés, de la phase bêta à la traction commerciale."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.sciencespo.fr/centre-entrepreneuriat/fr/accompagnement-startups/programmes/incubateur/"
+    titre: "Programme d'incubation | Sciences Po Centre pour l'entrepreneuriat"
+    consulte_le: 2026-10-03
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=fondation%20nationale%20des%20sciences%20politiques"
+    titre: "Registre : FNSP"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Le nom « Sciences Po Entrepreneurs » n'apparaît pas sur la source consultée ; dénomination actuelle : Centre pour l'entrepreneuriat. Adresse : 27 rue Saint-Guillaume 75007. porteur_siren laissé vide : Sciences Po recouvre la FNSP (SIREN 784308249, fondation) et l'IEP de Paris ; entité exacte non indiquée. Logo = logo Sciences Po, non retenu. Type changé de `incubateur` en `incubateur-autre` le 2026-09-29 (Adossé à Sciences Po (grand établissement public) mais réservé aux startups des étudiants/jeunes diplômés, pas aux projets issus de travaux de recherche (règle : incubateur seulement si public ET dédié à la valorisation de la recherche). https://www.sciencespo.fr/centre-entrepreneuriat/fr/accompagnement-startups/programmes/incubateur/)."
+note_publique: "Dénomination actuelle : Centre pour l’entrepreneuriat, 27 rue Saint-Guillaume, Paris 7e ; réservé aux start-up des étudiants et jeunes diplômés."

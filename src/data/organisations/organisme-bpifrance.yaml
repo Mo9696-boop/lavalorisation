@@ -1,0 +1,67 @@
+# Réseaux et portails nationaux — vérification rapide (lot 2, 2026-10-02) :
+# site officiel ouvert (accueil, mentions légales) et registre
+# (recherche-entreprises.api.gouv.fr).
+id: organisme-bpifrance
+nom: "Bpifrance"
+nom_complet: "Bpifrance (société anonyme)"
+sigle: null
+type: organisme
+expertise: []
+secteur: []
+section: financement
+statut: active
+siren: "320252489"
+siret: "32025248901075"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "27-31 avenue du Général Leclerc, 94700 Maisons-Alfort"
+chef_de_file: null
+rattachement: null
+nature: "Société anonyme, société du groupe Bpifrance (mentions légales du site)"
+ville:
+  - "Maisons-Alfort"
+site_web: https://www.bpifrance.fr/
+page_utile: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-phd
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Opérateur de financement"
+  - "Public : entreprises, créateurs, doctorants et docteurs porteurs de projets deeptech (concours i-PhD)"
+mission: "Banque publique qui finance les entreprises par prêts, aides à l’innovation et prises de participation, de la création à l’entrée en bourse ; opère pour l’État le concours i-PhD pour doctorants."
+ecosysteme: null
+voies_valorisation:
+  - "Financement de l'innovation et de la création d'entreprise"
+  - "Opération pour l'État du concours d'innovation i-PhD"
+stades:
+  - creation-amorcage
+  - incubation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+  - url: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-phd
+    titre: "Bpifrance — Concours d'innovation : i-PhD"
+    consulte_le: 2026-09-29
+  - url: https://www.bpifrance.fr/
+    titre: "Bpifrance — Site officiel (accueil)"
+    consulte_le: 2026-10-02
+  - url: https://www.bpifrance.fr/mentions-legales
+    titre: "Bpifrance — Mentions légales"
+    consulte_le: 2026-10-02
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/320252489
+    titre: "Annuaire des Entreprises — Bpifrance (SA)"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-02
+statut_donnees: incomplet
+tier: 1
+notes: "Vérification rapide du 2026-10-02 (lot 2) : l'éditeur du site bpifrance.fr est « la société anonyme Bpifrance, société du groupe Bpifrance », RCS Créteil 320 252 489, siège 27/31 avenue du Général Leclerc à Maisons-Alfort (mentions légales) ; SIREN, SIRET du siège et adresse concordent au registre (recherche-entreprises.api.gouv.fr). Ne pas confondre avec l'EPIC Bpifrance (SIREN 483790069), autre entité du groupe au registre. Date de création laissée vide : le registre affiche 1980-11-01 pour l'unité légale, date que le site officiel ne confirme pas comme date de création de Bpifrance ; la page « qui sommes-nous » renvoie une erreur 403 aux visites automatisées. Mission reprise de la description de la page d'accueil. Rappel du 2026-09-29 (fusion de la pseudo-fiche incubateur-i-phd-deeptech-ecosystem, qui redirige ici) : Bpifrance opère pour l'État le concours d'innovation i-PhD, ouvert aux doctorants dès la deuxième année de thèse et aux docteurs ayant soutenu depuis moins de cinq ans, porteurs d'un projet de start-up deeptech issu de leurs travaux et accompagnés par un organisme de transfert de technologie ou un incubateur de la recherche publique ; les lauréats suivent un programme d'accompagnement d'un an (page Bpifrance consultée le 2026-09-29)."
+note_publique: "Ne pas confondre la société anonyme Bpifrance, décrite ici, avec l’EPIC Bpifrance, autre entité du groupe. Bpifrance opère pour l’État le concours i-PhD, ouvert aux doctorants et jeunes docteurs."

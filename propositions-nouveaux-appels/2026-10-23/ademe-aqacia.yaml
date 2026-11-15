@@ -1,0 +1,92 @@
+# Proposition nouvel appel (2026-10-23) : page officielle ADEME lue ce jour, appel en cours.
+id: ademe-aqacia
+nom: AQACIA
+nom_complet: AQACIA 2026 – Particules, ozone, produits phytopharmaceutiques et pollutions sectorielles
+categorie: subvention
+niveau: national
+operateur: financeur-ademe
+financeurs:
+- financeur-ademe
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+- pme
+domaines:
+- qualité de l'air
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Laboratoires publics ou privés, centres de recherche, centres techniques, entreprises, associations, collectivités ; le
+  consortium doit comporter au moins un partenaire académique.
+calendrier:
+  type: date-limite
+  note: >-
+    Quatrième appel à propositions de recherche du programme AQACIA, en cinq volets (particules, ozone, produits
+    phytopharmaceutiques, air extérieur, air intérieur). Aide moyenne indicative de 150 000 à 250 000 euros par projet, sur
+    24 à 36 mois.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-07-17'
+  precision: jour
+  libelle: Édition 2026, ouverture du dépôt
+  source: >-
+    https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/aqacia-2026-particules-ozone-produits-phytopharmaceutiques-et-pollutions-sectorielles
+- type: cloture
+  date: '2026-11-19'
+  precision: jour
+  libelle: Dépôt des projets (12 h)
+  source: >-
+    https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/aqacia-2026-particules-ozone-produits-phytopharmaceutiques-et-pollutions-sectorielles
+- type: resultats
+  date: '2027-04-09'
+  precision: jour
+  libelle: Annonce des lauréats
+  source: >-
+    https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/aqacia-2026-particules-ozone-produits-phytopharmaceutiques-et-pollutions-sectorielles
+taux_reussite: null
+delai_decision: null
+site_web: https://www.ademe.fr
+page_officielle: >-
+  https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/aqacia-2026-particules-ozone-produits-phytopharmaceutiques-et-pollutions-sectorielles
+statut: actif
+sources:
+- url: >-
+    https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/aqacia-2026-particules-ozone-produits-phytopharmaceutiques-et-pollutions-sectorielles
+  document: null
+  titre: AQACIA 2026 – Particules, ozone, produits phytopharmaceutiques et pollutions sectorielles — ADEME
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ADEME
+financeurs_noms:
+- ADEME
+resume: Projets de recherche pour comprendre et réduire la pollution de l'air intérieur et extérieur.
+region: null
+depenses: []
+conditions:
+- Au moins un partenaire académique dans le consortium
+- Recherche finalisée en appui aux politiques publiques
+- Opérations d'investissement exclues
+- Dépôt sur la plateforme Agir de l'ADEME (compte nécessaire)
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt du dossier complet (volet technique, volet budgétaire, pièces administratives)
+    delai: null
+  - etape: comite
+    libelle: Expertise des projets
+    delai: décembre 2026 à mars 2027
+  - etape: resultats
+    libelle: Annonce des lauréats
+    delai: 9 avril 2027
+  audition: null
+  source: >-
+    https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/aqacia-2026-particules-ozone-produits-phytopharmaceutiques-et-pollutions-sectorielles
+  consulte_le: '2026-10-23'

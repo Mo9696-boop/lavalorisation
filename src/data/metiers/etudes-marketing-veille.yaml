@@ -1,0 +1,129 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/etudes-marketing-veille).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "etudes-marketing-veille"
+metier: "Chargé·e d’études marketing / veille stratégique"
+appellations:
+  - "Analyste valorisation"     # source: [CURIE] p. 19
+  - "Veilleur·se"               # source: [CURIE] p. 19
+  - "Analyste marketing"        # source: [CURIE] p. 19
+  - "Responsable de veille stratégique"     # source: [ROME] M1403 (appellation)
+  - "Chargé de veille et intelligence économique"   # source: https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/charge-dintelligence-economique.html
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e d’études marketing / veille stratégique"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "France Travail – ROME 4.0"
+    code: "M1430"
+    intitule: "Chargé / Chargée d’études commerciales (appellations « Chargé d’études de marché », « Chargé d’études en marketing »)"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/M1430"
+  - organisme: "France Travail – ROME 4.0"
+    code: "M1420"
+    intitule: "Responsable en intelligence économique"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/M1420"
+  - organisme: "APEC"
+    code: null
+    intitule: "Chargé d’intelligence économique F/H"
+    url: "https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/charge-dintelligence-economique.html"
+  - organisme: "APEC"
+    code: null
+    intitule: "Chargé d’études marketing F/H"
+    url: "https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/charge-detudes-marketing.html"
+  - organisme: "ONISEP"
+    code: null
+    intitule: "Veilleur / Veilleuse stratégique"
+    url: "https://www.onisep.fr/ressources/univers-metier/metiers/veilleur-veilleuse-strategique"
+  - organisme: "ONISEP"
+    code: null
+    intitule: "Chargé / Chargée d’études en marketing (mercatique)"
+    url: "https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-d-etudes-en-marketing"
+missions:
+  - "Réaliser des études de marché sur les résultats de la recherche et des analyses de positionnement concurrentiel et scientifique."  # source: [CURIE] p. 19
+  - "Identifier les besoins et la chaîne de valeur de chacun : usages, segments de marché, acteurs clés."                              # source: [CURIE] p. 19
+  - "Fournir des données stratégiques pour les décisions de partenariat, de maturation, de transfert ou de création d’entreprise."     # source: [CURIE] p. 19
+  - "Mettre en place des outils de veille et de cartographie sectorielle (appels à projets, tendances)."                              # source: [CURIE] p. 19
+  - "Élaborer fiches de synthèse, cartographies d’acteurs et analyses SWOT."                                                         # source: [CURIE] p. 19
+  - "Participer aux argumentaires de prospection, de négociation ou de valorisation."                                                # source: [CURIE] p. 19
+competences:
+  - "Capacité à comprendre les enjeux scientifiques et industriels."                       # source: [CURIE] p. 19
+  - "Maîtrise des outils et méthodes d’intelligence économique et de veille."              # source: [CURIE] p. 19
+  - "Connaissance des bases de données sectorielles et de financements."                   # source: [CURIE] p. 19
+  - "Compétences en marketing de l’innovation, étude de marché, segmentation."             # source: [CURIE] p. 19
+  - "Maîtrise des outils de visualisation et de traitement de données."                    # source: [CURIE] p. 19
+formations_acces:
+  - source: "Onisep"
+    niveau: "Bac+5 : master en intelligence économique, en information-documentation, école de commerce ou d’ingénieurs."   # source: https://www.onisep.fr/ressources/univers-metier/metiers/veilleur-veilleuse-strategique
+  - source: "Apec, fiche métier"
+    niveau: "Bac+2/3 spécialisé en gestion de l’information, veille ou intelligence économique, ou bac+5 (sciences de l’information, intelligence économique, marketing, IEP, école de commerce)."  # source: https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/charge-dintelligence-economique.html
+  - source: "France Travail (ROME)"
+    niveau: "Bac+5 dans les domaines de l’économie, de la finance ou de la stratégie d’entreprise, ou école de commerce spécialisée en intelligence économique (fiche M1420)."   # source: [ROME] M1420
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types: []
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome"
+    titre: "ROME 4.0 v61 – fiches M1430, M1420, M1403 (export open data)"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/charge-dintelligence-economique.html"
+    titre: "APEC – Chargé d’intelligence économique F/H"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/charge-detudes-marketing.html"
+    titre: "APEC – Chargé d’études marketing F/H"
+    consulte_le: 2026-10-02
+  - url: "https://www.onisep.fr/ressources/univers-metier/metiers/veilleur-veilleuse-strategique"
+    titre: "ONISEP – Veilleur / Veilleuse stratégique"
+    consulte_le: 2026-10-02
+  - url: "https://www.onisep.fr/ressources/univers-metier/metiers/charge-chargee-d-etudes-en-marketing"
+    titre: "ONISEP – Chargé / Chargée d’études en marketing (mercatique)"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR (« Identifier le potentiel, les marchés porteurs » ; veille et intelligence économique)"
+    consulte_le: 2026-10-02
+notes: >-
+  Le métier C.U.R.I.E. réunit deux fiches que les référentiels publics séparent :
+  études de marché (ROME M1430, APEC et ONISEP « chargé d’études marketing ») et veille /
+  intelligence économique (ROME M1420 et appellation de M1403, APEC « chargé
+  d’intelligence économique », ONISEP « veilleur stratégique »). Toutes ces fiches visent
+  l’entreprise, pas la recherche publique ; aucun emploi-type REFERENS (la veille est une
+  activité de J2B43 et de J1B43). La fiche C.U.R.I.E. ne nomme pas d’employeur. Chiffres
+  non retenus (offres d’emploi ou salaire débutant sans enquête, et hors recherche
+  publique) : APEC intelligence économique « 80 % entre 29 k€ et 44 k€ (moyenne 37 k€) » ;
+  APEC études marketing « 80 % entre 28 k€ et 48 k€ (moyenne 38 k€) » ; ONISEP veilleur
+  « entre 2400 et 3300 euros brut par mois » ; ONISEP études marketing « à partir de
+  1888 euros ».
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 19), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de développement des partenariats"   # source: [CURIE] p. 19
+    metier: "developpement-partenariats"

@@ -1,0 +1,73 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (duree_mois, echeance, selection).
+id: fondation-arc-signit
+nom: SIGN'IT
+nom_complet: SIGN'IT — Signatures en immunothérapie
+categorie: subvention
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- cancer
+- immunothérapie
+montant_min: null
+montant_max: 1000000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Projets de recherche sur les signatures de réponse à l'immunothérapie ; modalités détaillées dans la notice de l'appel.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 16 mars 2026.
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/signit-2026-signatures-en-immunotherapie/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/signit-2026-signatures-en-immunotherapie/
+  document: null
+  titre: SIGN'IT 2026 — Signatures en immunothérapie — Fondation ARC
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+resume: Finance l'identification et la validation clinique de signatures de réponse à l'immunothérapie.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-02'
+  precision: jour
+  libelle: Ouverture de l'appel SIGN'IT 2026
+  source: https://www.fondation-arc.org/appels-a-projets/signit-2026-signatures-en-immunotherapie/
+- type: cloture
+  date: '2026-03-16'
+  precision: jour
+  libelle: Limite de dépôt des dossiers (14 h)
+  source: https://www.fondation-arc.org/appels-a-projets/signit-2026-signatures-en-immunotherapie/
+- type: resultats
+  date: '2026-06-30'
+  precision: mois
+  libelle: Notification des résultats fin juin 2026
+  source: https://www.fondation-arc.org/appels-a-projets/signit-2026-signatures-en-immunotherapie/
+selection:
+  etapes:
+  - etape: dossier
+    libelle: dossier déposé sur la plateforme de la Fondation ARC
+    delai: null
+  - etape: comite
+    libelle: sélection des dossiers en juin 2026
+    delai: null
+  - etape: resultats
+    libelle: notification fin juin 2026
+    delai: null
+  audition: null
+  source: https://www.fondation-arc.org/appels-a-projets/signit-2026-signatures-en-immunotherapie/
+  consulte_le: '2026-10-22'

@@ -1,0 +1,377 @@
+---
+/**
+ * Témoignages CVLab : une bande qui défile horizontalement, carte par carte.
+ *
+ * Défilement automatique (une carte toutes les 6 s), un seul passage puis
+ * arrêt ; mis en pause dès que le visiteur survole, touche, fait défiler ou
+ * met le focus dans la bande, et par le bouton Pause (critère WCAG 2.2.2).
+ * Mouvement réduit : aucun défilement automatique, flèches sans glissé.
+ * Sans JavaScript : une bande qu’on fait défiler à la main (scroll-snap).
+ */
+import { TEMOIGNAGES } from '../lib/cvlab-temoignages';
+
+interface Props {
+  titre?: string;
+  /** Identifiant unique, si le composant apparaît deux fois sur une page. */
+  prefixe?: string;
+}
+const { titre = 'Ils en parlent', prefixe = 'temoins' } = Astro.props;
+
+const initiales = (nom: string) =>
+  nom
+    .replace(/,.*$/, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((m) => m[0]!.toUpperCase())
+    .join('');
+---
+
+<section class="temoins" aria-labelledby={`${prefixe}-titre`} data-temoins>
+  <div class="temoins__tete">
+    <h2 class="temoins__titre" id={`${prefixe}-titre`}>{titre}</h2>
+    <div class="temoins__commandes" data-commandes hidden>
+      <button type="button" class="temoins__btn" data-prec aria-label="Témoignage précédent">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+      </button>
+      <button type="button" class="temoins__btn" data-pause aria-label="Mettre en pause le défilement">
+        <svg class="temoins__ico-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+        <svg class="temoins__ico-lecture" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+      </button>
+      <button type="button" class="temoins__btn" data-suiv aria-label="Témoignage suivant">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <ul class="temoins__piste" data-piste tabindex="0" aria-label="Témoignages, faire défiler horizontalement">
+    {
+      TEMOIGNAGES.map((t) => (
+        <li class="temoin">
+          <span class="temoin__guillemet" aria-hidden="true">“</span>
+          <blockquote class="temoin__texte" lang="en">
+            <p>{t.texte}</p>
+          </blockquote>
+          <button type="button" class="temoin__plus" data-plus hidden aria-expanded="false">
+            Lire la suite
+          </button>
+          <footer class="temoin__qui">
+            <span class="temoin__initiales" aria-hidden="true">{initiales(t.nom)}</span>
+            <span class="temoin__ident">
+              <cite class="temoin__nom">{t.nom}</cite>
+              <span class="temoin__poste">{t.poste}</span>
+            </span>
+          </footer>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="temoins__source">Recommandations LinkedIn, en version originale.</p>
+</section>
+
+<script>
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-temoins]').forEach((bloc) => {
+    const piste = bloc.querySelector<HTMLElement>('[data-piste]')!;
+    const cartes = [...piste.querySelectorAll<HTMLElement>('.temoin')];
+    const commandes = bloc.querySelector<HTMLElement>('[data-commandes]')!;
+    const btnPause = bloc.querySelector<HTMLButtonElement>('[data-pause]')!;
+    commandes.hidden = false;
+
+    /* « Lire la suite » : seulement sur les textes vraiment coupés. */
+    cartes.forEach((c) => {
+      const texte = c.querySelector<HTMLElement>('.temoin__texte')!;
+      const plus = c.querySelector<HTMLButtonElement>('[data-plus]')!;
+      if (texte.scrollHeight > texte.clientHeight + 2) {
+        plus.hidden = false;
+        plus.addEventListener('click', () => {
+          const ouvert = c.classList.toggle('est-ouvert');
+          plus.setAttribute('aria-expanded', String(ouvert));
+          plus.textContent = ouvert ? 'Réduire' : 'Lire la suite';
+          arreter();
+        });
+      }
+    });
+
+    /* Mouvement réduit : un saut net, jamais un glissé. */
+    const comportement = (): ScrollBehavior => (reduit.matches ? 'auto' : 'smooth');
+    const pas = () => (cartes[1] ? cartes[1].offsetLeft - cartes[0]!.offsetLeft : piste.clientWidth);
+    const auBout = () => piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4;
+    const aller = (sens: 1 | -1) => {
+      if (sens === 1 && auBout()) piste.scrollTo({ left: 0, behavior: comportement() });
+      else if (sens === -1 && piste.scrollLeft <= 4) piste.scrollTo({ left: piste.scrollWidth, behavior: comportement() });
+      else piste.scrollBy({ left: sens * pas(), behavior: comportement() });
+    };
+
+    /*
+     * Défilement automatique : un seul passage (DESIGN.md : rien ne boucle
+     * plus de 3 fois). À la dernière carte, la bande s’arrête ; le bouton
+     * Lecture relance un nouveau passage depuis le début.
+     * Mouvement réduit : aucun défilement automatique, pas de bouton Pause.
+     */
+    let minuterie: number | undefined;
+    let enPause = false;
+    let survol = false;
+    let visible = false;
+    const etatBouton = () => {
+      btnPause.classList.toggle('est-en-pause', enPause);
+      btnPause.setAttribute('aria-label', enPause ? 'Relancer le défilement' : 'Mettre en pause le défilement');
+    };
+    function arreter() {
+      enPause = true;
+      clearInterval(minuterie);
+      etatBouton();
+    }
+    const lancer = () => {
+      clearInterval(minuterie);
+      if (enPause || reduit.matches || !visible) return;
+      minuterie = window.setInterval(() => {
+        if (survol || document.hidden) return;
+        aller(1);
+        /* Dernière carte atteinte : fin du passage. */
+        window.setTimeout(() => {
+          if (auBout()) arreter();
+        }, 900);
+      }, 6000);
+    };
+    const appliquerMouvement = () => {
+      btnPause.hidden = reduit.matches;
+      if (reduit.matches) clearInterval(minuterie);
+      else lancer();
+    };
+    btnPause.addEventListener('click', () => {
+      if (enPause) {
+        enPause = false;
+        etatBouton();
+        if (auBout()) piste.scrollTo({ left: 0, behavior: comportement() });
+        lancer();
+      } else arreter();
+    });
+    bloc.querySelector('[data-prec]')!.addEventListener('click', () => {
+      arreter();
+      aller(-1);
+    });
+    bloc.querySelector('[data-suiv]')!.addEventListener('click', () => {
+      arreter();
+      aller(1);
+    });
+    piste.addEventListener('pointerenter', () => (survol = true));
+    piste.addEventListener('pointerleave', () => (survol = false));
+    piste.addEventListener('focusin', () => (survol = true));
+    piste.addEventListener('focusout', () => (survol = false));
+    piste.addEventListener('touchstart', arreter, { passive: true });
+    piste.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) arreter();
+    }, { passive: true });
+    reduit.addEventListener('change', appliquerMouvement);
+
+    /* Ne défile que lorsque la bande est à l’écran. */
+    new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      if (visible) lancer();
+      else clearInterval(minuterie);
+    }).observe(bloc);
+    appliquerMouvement();
+  });
+</script>
+
+<style>
+  .temoins {
+    --teal: #0e6f6b;
+    --teal-clair: #1aada8;
+    /* Largeur fixée par le parent, jamais par la piste : sans cela, dans un
+       parent en `justify-items: start`, les cartes côte à côte élargissent
+       toute la page (3 108 px mesurés à 390 px sur l'accueil). */
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    contain: inline-size;
+  }
+  .temoins__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--e-4);
+    margin-bottom: var(--e-5);
+  }
+  .temoins__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-xl);
+    letter-spacing: -0.02em;
+  }
+  .temoins__commandes {
+    display: flex;
+    gap: var(--e-2);
+  }
+  .temoins__commandes[hidden],
+  .temoins__btn[hidden] {
+    display: none;
+  }
+  .temoins__btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: var(--trait) solid var(--encre);
+    border-radius: 999px;
+    background: var(--n-0);
+    color: var(--encre);
+    cursor: pointer;
+  }
+  .temoins__btn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .temoins__btn:hover {
+    background: var(--surface-alt);
+  }
+  .temoins__btn:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .temoins__ico-lecture,
+  .est-en-pause .temoins__ico-pause {
+    display: none;
+  }
+  .est-en-pause .temoins__ico-lecture {
+    display: block;
+    fill: currentColor;
+  }
+
+  .temoins__piste {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86%, 24rem);
+    /* « Lire la suite » n’agrandit que la carte ouverte. */
+    align-items: start;
+    gap: var(--e-5);
+    margin: 0;
+    padding: var(--e-1) var(--e-1) var(--e-5);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .temoins__piste {
+      scroll-behavior: auto;
+    }
+  }
+  .temoins__piste:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+  }
+  .temoin {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    padding: var(--e-5) var(--e-5) var(--e-4);
+    background: var(--n-0);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    border-top: 6px solid var(--teal-clair);
+  }
+  .temoin__guillemet {
+    font-family: var(--f-titre);
+    font-size: 3.5rem;
+    line-height: 0.6;
+    height: 1.6rem;
+    color: var(--teal-clair);
+  }
+  .temoin__texte {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-prose);
+    color: var(--texte);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  .temoin__texte p {
+    margin: 0;
+  }
+  .est-ouvert .temoin__texte {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+  .temoin__plus {
+    align-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-sm);
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .temoin__plus[hidden] {
+    display: none;
+  }
+  .temoin__qui {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    margin-top: auto;
+    padding-top: var(--e-3);
+    border-top: 1px solid var(--filet);
+  }
+  .temoin__initiales {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--teal);
+    color: #fff;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-sm);
+  }
+  .temoin__ident {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .temoin__nom {
+    font-family: var(--f-titre);
+    font-style: normal;
+    font-weight: 800;
+    font-size: var(--t-base);
+    color: var(--texte);
+  }
+  .temoin__poste {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: 1.4;
+    color: var(--texte-2);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .temoins__source {
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

@@ -1,0 +1,63 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-gac-group
+nom: "G.A.C. Group"
+nom_complet: "G.A.C. Group"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "509820502"
+siret: "50982050200060"
+date_creation: "2008-12-15"
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "11-13 rue René Jacques, 92130 Issy-les-Moulineaux"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Issy-les-Moulineaux"
+site_web: "https://group-gac.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/509820502"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "CIR, CII, CICo, JEI"
+  - "IP Box"
+  - "Aides et subventions"
+  - "Stratégie d’innovation"
+  - "Projets européens"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / financement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 51"
+    consulte_le: 2026-09-14
+  - url: https://group-gac.com/
+    titre: "Site officiel — G.A.C. Group"
+    consulte_le: 2026-10-03
+  - url: https://group-gac.com/mentions-legales/
+    titre: "Site officiel — G.A.C. Group, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/509820502
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 509820502, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Dénomination au registre : GAC. Nom « G.A.C. Group » repris des mentions légales du site."
+note_publique: "Inscrit au registre sous la dénomination GAC ; « G.A.C. Group » est le nom donné par les mentions légales."

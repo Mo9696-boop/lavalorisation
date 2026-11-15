@@ -1,0 +1,52 @@
+# Institut pour la Transition Énergétique — liste FIT (7 ITE).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: ite-ines-2s
+nom: "INES.2S"
+nom_complet: "INES.2S"
+sigle: null
+type: ite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: null
+chef_de_file: "CEA (Commissariat à l'énergie atomique et aux énergies alternatives)"
+rattachement: null
+nature: "Institut porté par le CEA"
+ville: []
+site_web: "https://www.ines-solaire.org/ines-2s/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines: []
+effectif: null
+label: "Institut pour la transition énergétique (ITE, anciennement IEED), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.ines-solaire.org/ines-2s/
+    titre: "Site officiel — INES.2S"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). La page INES.2S du site de l’INES indique un ITE lancé en 2019, « porté par le CEA », reconnu par l’État et aidé au titre du PIA (ANR-10-IEED-0014-01), et le situe en Savoie. Aucune entité INES.2S au registre le 2026-09-28 ; la ville (Le Bourget-du-Lac, adresse de l’INES) n’est pas reprise comme siège."
+note_publique: "ITE lancé en 2019, porté par le CEA et situé en Savoie, à l’INES ; aucune entité INES.2S propre au registre. L’appellation ITE a remplacé celle d’IEED."

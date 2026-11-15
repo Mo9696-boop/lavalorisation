@@ -1,0 +1,447 @@
+---
+/**
+ * /cvlab — le projet du propriétaire du site (remplace l’ancienne entrée
+ * « Services » et la page MDX « à rédiger » src/content/pages/cvlab.mdx).
+ *
+ * Très visuelle, peu de texte : le logo et la mission, le schéma en trois
+ * étapes, les publics, les activités, trois chiffres, une limite.
+ * Tout le texte vient de src/lib/cvlab.ts (règle zéro : rien d’inventé).
+ *
+ * Teinte : le sarcelle du logo. Clair (#1aada8, 2,4:1 sur le papier) : il ne
+ * porte JAMAIS de texte, seulement des traits décoratifs. Foncé (#0e6f6b,
+ * 5,2:1 sur le papier) : icônes, nombres, liens.
+ */
+import Base from '../layouts/Base.astro';
+import Chemin from '../components/carriere/Chemin.astro';
+import Icone from '../components/Icone.astro';
+import TemoignagesCVLab from '../components/TemoignagesCVLab.astro';
+import {
+  LIEN_RDV, MISSION,
+  CADRE,
+  LEGENDE_CADRE,
+  PUBLICS,
+  ACTIVITES,
+  CHIFFRES,
+  NOTE_CHIFFRES,
+  LIMITE,
+} from '../lib/cvlab';
+---
+
+<Base titre="CVLab" description={MISSION}>
+  <div class="cvlab" data-pagefind-body>
+    <!-- Le héros : le logo EST le titre (alt « CVLab »), puis la mission. -->
+    <header class="cvlab-tete">
+      <div class="enveloppe">
+        <nav class="cvlab-fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            <li aria-current="page">CVLab</li>
+          </ol>
+        </nav>
+        <div class="cvlab-tete__grille">
+        <div class="cvlab-tete__gauche">
+        <!-- Pas de view-transition-name sur le titre : il isolerait le logo et
+             annulerait son mix-blend-mode (le fond du fichier redeviendrait une boîte). -->
+        <h1 class="cvlab-tete__titre">
+          <img
+            class="cvlab-logo"
+            src="/logos/cvlab.webp"
+            alt="CVLab"
+            width="861"
+            height="304"
+            decoding="async"
+          />
+        </h1>
+        <span class="cvlab-tete__trait" aria-hidden="true" style="view-transition-name: vt-cvlab-trait"></span>
+        <p class="cvlab-tete__mission">{MISSION}</p>
+        <a class="bouton bouton--primaire cvlab-rdv" href={LIEN_RDV} target="_blank" rel="noopener">
+          Prendre rendez-vous<span class="sr-only"> (formulaire, nouvel onglet)</span>
+        </a>
+        </div>
+        <!-- La démarche, à droite du héros : remplit la largeur de l’écran. -->
+        <section class="cvlab-tete__droite" aria-labelledby="cvlab-demarche">
+          <h2 class="cvlab-titre" id="cvlab-demarche">La démarche</h2>
+          <div class="cvlab-cadre">
+            <Chemin etapes={CADRE} legende={LEGENDE_CADRE} />
+          </div>
+        </section>
+        </div>
+      </div>
+    </header>
+
+    <div class="enveloppe cvlab-corps">
+      <!-- Pour qui -->
+      <section class="cvlab-bloc" aria-labelledby="cvlab-publics">
+        <h2 class="cvlab-titre" id="cvlab-publics">Pour qui</h2>
+        <ul class="cvlab-publics">
+          {
+            PUBLICS.map((p) => (
+              <li>
+                <span class="cvlab-pastille">
+                  <Icone nom={p.icone} taille={26} />
+                </span>
+                <span>{p.texte}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Ce que fait CVLab -->
+      <section class="cvlab-bloc" aria-labelledby="cvlab-activites">
+        <h2 class="cvlab-titre" id="cvlab-activites">Ce que fait CVLab</h2>
+        <ul class="cvlab-activites">
+          {
+            ACTIVITES.map((a) => (
+              <li class="cvlab-activite">
+                <span class="cvlab-activite__icone">
+                  <Icone nom={a.icone} taille={28} />
+                </span>
+                <div>
+                  <h3 class="cvlab-activite__titre" lang={a.titreLang}>{a.titre}</h3>
+                  <p class="cvlab-activite__texte">
+                    {a.texte}
+                    {a.liens && (
+                      <span class="cvlab-activite__liens">
+                        {a.liens.map((l) =>
+                          l.externe ? (
+                            <a href={l.href} target="_blank" rel="noopener" lang={l.lang}>
+                              {l.texte}
+                              <Icone nom="externe" taille={14} />
+                              <span class="sr-only"> (nouvel onglet)</span>
+                            </a>
+                          ) : (
+                            <a href={l.href} lang={l.lang}>{l.texte}</a>
+                          ),
+                        )}
+                      </span>
+                    )}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Témoignages : bande qui défile (TemoignagesCVLab.astro). -->
+      <div class="cvlab-bloc cvlab-temoins">
+        <TemoignagesCVLab titre="Ils en parlent" />
+      </div>
+
+      <!-- En chiffres : trois nombres, trois bilans, jamais additionnés. -->
+      <section class="cvlab-bloc" aria-labelledby="cvlab-chiffres">
+        <h2 class="cvlab-titre" id="cvlab-chiffres">En chiffres</h2>
+        <ul class="cvlab-chiffres">
+          {
+            CHIFFRES.map((c) => (
+              <li>
+                <span class="cvlab-chiffre__plus">plus de</span>
+                <span class="cvlab-chiffre__nombre donnee">{c.nombre}</span>
+                <span class="cvlab-chiffre__libelle">{c.libelle}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="cvlab-note">{NOTE_CHIFFRES}</p>
+      </section>
+
+      <p class="cvlab-limite">{LIMITE}</p>
+
+      <p class="cvlab-fin">
+        <a class="bouton bouton--primaire cvlab-rdv" href={LIEN_RDV} target="_blank" rel="noopener">
+          Prendre rendez-vous<span class="sr-only"> (formulaire, nouvel onglet)</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cvlab-rdv {
+    margin-top: var(--e-6);
+    min-height: 48px;
+    padding: var(--e-3) var(--e-6);
+    font-size: var(--t-base);
+  }
+  .cvlab-fin {
+    margin: var(--e-8) 0 0;
+  }
+  .cvlab {
+    --cvlab: #1aada8; /* décoratif uniquement : 2,4:1 sur le papier */
+    --cvlab-texte: #0e6f6b; /* 5,2:1 sur le papier : texte, icônes */
+    /* Le schéma Chemin prend sa seule couleur d'accent ici. */
+    --lv-bleu: var(--cvlab-texte);
+    --lv-bleu-texte: var(--cvlab-texte);
+  }
+
+  /* ---------------- Le héros ---------------- */
+  .cvlab-tete {
+    background: var(--n-50);
+    padding-block: var(--e-8) var(--e-12);
+  }
+  .cvlab-fil ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-2);
+  }
+  .cvlab-fil li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--e-2);
+    color: var(--n-400);
+  }
+  .cvlab-fil a {
+    color: var(--texte-2);
+    text-decoration: none;
+  }
+  .cvlab-fil a:hover {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+  }
+  .cvlab-fil [aria-current='page'] {
+    color: var(--texte);
+    font-weight: 600;
+  }
+  .cvlab-tete__titre {
+    margin: var(--e-6) 0 0;
+    width: fit-content;
+  }
+  .cvlab-logo {
+    display: block;
+    width: clamp(14rem, 42vw, 26rem);
+    height: auto;
+    /* Le fond presque blanc du fichier se fond dans le papier. */
+    mix-blend-mode: multiply;
+  }
+  .cvlab-tete__trait {
+    display: block;
+    width: clamp(14rem, 42vw, 26rem);
+    height: 6px;
+    margin-top: var(--e-3);
+    background: var(--cvlab);
+  }
+  .cvlab-tete__mission {
+    margin: var(--e-6) 0 0;
+    max-width: 40ch;
+    font-family: var(--f-titre);
+    font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--texte);
+  }
+
+  /* ---------------- Le corps ---------------- */
+  .cvlab-corps {
+    padding-block: var(--e-12) var(--e-20);
+  }
+  .cvlab-bloc + .cvlab-bloc {
+    margin-top: var(--e-16);
+  }
+  .cvlab-titre {
+    margin: 0 0 var(--e-6);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+  }
+  .cvlab-cadre {
+    max-width: 48rem;
+  }
+  /* Héros sur deux colonnes en grand écran : logo et mission à gauche,
+     la démarche à droite, pour ne pas laisser la moitié droite vide. */
+  .cvlab-tete__droite {
+    margin-top: var(--e-12);
+  }
+  @media (min-width: 64rem) {
+    .cvlab-tete__grille {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--e-12);
+      align-items: center;
+    }
+    .cvlab-tete__droite {
+      margin-top: 0;
+      padding: var(--e-8);
+      background: var(--n-0);
+      border: var(--trait) solid var(--encre);
+      border-radius: var(--r-2);
+    }
+  }
+
+  /* Pour qui : icône dans une pastille, un libellé court. */
+  .cvlab-publics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-5) var(--e-8);
+  }
+  @media (min-width: 40rem) {
+    .cvlab-publics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .cvlab-publics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .cvlab-publics li {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    line-height: var(--i-titre);
+  }
+  .cvlab-pastille {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border: 1.8px solid currentColor;
+    border-radius: 50%;
+    color: var(--cvlab-texte);
+  }
+
+  /* Ce que fait CVLab : des lignes séparées par un filet, sans cadre. */
+  .cvlab-activites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--e-12);
+  }
+  @media (min-width: 64rem) {
+    .cvlab-activites {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cvlab-activite:nth-last-child(2):nth-child(odd) {
+      border-bottom: 1px solid var(--filet);
+    }
+  }
+  .cvlab-activite {
+    display: flex;
+    gap: var(--e-5);
+    padding-block: var(--e-5);
+    border-top: 1px solid var(--filet);
+  }
+  .cvlab-activite:last-child {
+    border-bottom: 1px solid var(--filet);
+  }
+  .cvlab-activite__icone {
+    color: var(--cvlab-texte);
+    padding-top: 2px;
+  }
+  .cvlab-activite__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .cvlab-activite__texte {
+    margin: var(--e-1) 0 0;
+    max-width: 60ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  .cvlab-activite__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-5);
+    margin-top: var(--e-2);
+  }
+  .cvlab-activite__liens a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    min-height: 32px;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    color: var(--cvlab-texte);
+    text-decoration: underline;
+    text-decoration-color: var(--cvlab);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .cvlab-activite__liens a:hover {
+    color: var(--texte);
+  }
+
+  /* En chiffres : trois nombres côte à côte, chacun seul. */
+  .cvlab-chiffres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-8);
+  }
+  @media (min-width: 48rem) {
+    .cvlab-chiffres {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .cvlab-chiffres li {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--e-3);
+    border-top: 4px solid var(--cvlab);
+  }
+  .cvlab-chiffre__plus {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .cvlab-chiffre__nombre {
+    font-family: var(--f-titre);
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--cvlab-texte);
+    font-variant-numeric: tabular-nums;
+  }
+  .cvlab-chiffre__libelle {
+    margin-top: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    line-height: var(--i-titre);
+  }
+  .cvlab-note {
+    margin: var(--e-6) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+
+  .cvlab-limite {
+    margin: var(--e-16) 0 0;
+    max-width: 62ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+</style>

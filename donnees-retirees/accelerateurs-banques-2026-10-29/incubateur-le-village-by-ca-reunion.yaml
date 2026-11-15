@@ -1,0 +1,58 @@
+# Village by CA — La Réunion (site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-le-village-by-ca-reunion"
+nom: "Le Village by CA Réunion"
+nom_complet: "LE VILLAGE BY CA REUNION"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "824259238"
+siret: "82425923800023"
+date_creation: null
+remplace_par: null
+region: "La Réunion"
+departement: "974"
+adresse: "PARC TECHNOR 20 RUE MAXIME RIVIERE 97490 SAINT-DENIS"
+chef_de_file: null
+rattachement: "Réseau Le Village by CA (Crédit Agricole)"
+nature: "SAS (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Saint-Denis"
+site_web: "https://reunion.levillagebyca.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Bâtiment de 4 000 m² au Parc Technor où des start-up de moins de cinq ans sont suivies jusqu’à 36 mois : chargé de suivi, experts, mentor et bureaux."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "15. Outre-mer / DROM-COM"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://reunion.levillagebyca.com/"
+    titre: "Site officiel — Le Village by CA Réunion"
+    consulte_le: 2026-09-29
+  - url: "https://reunion.levillagebyca.com/mentions-legales"
+    titre: "Mentions légales — Le Village by CA Réunion"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/824259238"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN repris des mentions légales (RCS Saint-Denis de La Réunion 824 259 238). Adresse : siège au registre (Parc Technor, 20 rue Maxime Rivière ; recherche-entreprises.api.gouv.fr, relu le 2026-10-03)."

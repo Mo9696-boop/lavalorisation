@@ -1,0 +1,65 @@
+# Campus de start-up — STATION F (Paris).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-station-f"
+nom: "Station F"
+nom_complet: "STATION F"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "794493841"
+siret: "79449384100017"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "16 RUE DE LA VILLE L'EVEQUE 75008 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS à associé unique selon ses mentions légales ; catégorie juridique 5710 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://stationf.co/"
+page_utile: "https://stationf.co/programs"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: "Le campus accueille plus de 30 programmes, conduits par STATION F ou par des partenaires ; la page des programmes en range plusieurs sous la thématique santé (par exemple Care Forward, porté par Doctolib, l’AP-HP et Roche, et un programme Sanofi)."
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://stationf.co/"
+    titre: "Site officiel — STATION F"
+    consulte_le: 2026-09-29
+  - url: "https://stationf.co/programs"
+    titre: "STATION F — All Programs"
+    consulte_le: 2026-09-29
+  - url: "https://stationf.co/legal-information"
+    titre: "STATION F — Legal Information"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/794493841"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Incubators »"
+    consulte_le: 2026-09-02
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN et siège repris des mentions légales (RCS Paris 794 493 841, 16 rue de la Ville-l’Évêque) et confirmés au registre (2026-09-29). Le campus lui-même est au 5 parvis Alan Turing, 75013 Paris (pied de page du site). Type `incubateur-autre` maintenu : campus privé ; la fiche de son Founders Program a été retirée le 2026-10-29 (accélérateur sans lien avec les sciences). Mission non reprise (site en anglais). Fusion du 2026-09-29 : la fiche accelerateur-station-f-health (tableur sans source primaire) désignait les programmes santé du campus, pas une organisation distincte ; son contenu est repris dans `ecosysteme` et sa source documentaire conservée ; l’ancienne adresse redirige vers cette fiche."
+note_publique: "Campus privé, au 5 parvis Alan Turing, Paris 13e."

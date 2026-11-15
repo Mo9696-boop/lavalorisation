@@ -1,0 +1,54 @@
+---
+/**
+ * Statut de fraîcheur d'une fiche.
+ *
+ * Principe : le cas normal n'a pas besoin de couleur. Une fiche vérifiée porte
+ * une pastille d'encre pleine ; seules les exceptions sont colorées. Effet de
+ * bord heureux, aucune collision possible avec le spectre des stades.
+ *
+ * Affiché en tête de fiche, jamais enterré en pied de page. Les valeurs
+ * viennent de la fiche elle-même (derniere_verification, tier, statut_donnees).
+ */
+interface Props {
+  derniereVerification: string | null;
+  tier: 1 | 2 | 3;
+  statutDonnees: 'complet' | 'incomplet' | 'a-verifier';
+}
+const { derniereVerification } = Astro.props;
+
+const MOIS = [
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
+function formatFr(iso: string): string {
+  const [a, m, j] = iso.split('-').map(Number);
+  return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+}
+---
+
+<p class="statuts">
+  {
+    derniereVerification ? (
+      <span class="statut statut--verifie">Vérifié le {formatFr(derniereVerification)}</span>
+    ) : (
+      <span class="statut statut--non-verifie">Jamais vérifié</span>
+    )
+  }
+  {/* Ni « Vérification au fil de l'eau » (tier 3) ni « À vérifier » : la règle
+      du propriétaire interdit toute mention de ce genre sur le site, et la
+      première contredisait « Vérifié le … » juste à côté (relecture du
+      2026-10-15). Une donnée douteuse est retirée, pas signalée. */}
+</p>
+
+<style>
+  .statuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+  }
+  /* Un statut se LIT : 12 px au moins (--t-min-cible), pas 11. */
+  .statuts :global(.statut) {
+    font-size: var(--t-min-cible);
+  }
+</style>

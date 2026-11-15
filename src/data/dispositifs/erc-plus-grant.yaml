@@ -1,0 +1,86 @@
+# Vérification mensuelle du 2026-10-12 : page officielle lue ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: erc-plus-grant
+nom: ERC Plus Grant
+nom_complet: ERC Plus Grant
+categorie: subvention
+niveau: europeen
+operateur: financeur-erc
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 7000000
+taux_financement: null
+duree_mois: 84
+eligibilite: >-
+  Chercheur de tout pays et tout stade de carrière au parcours remarquable, hébergé dans l'UE ou un pays associé ; une seule
+  ERC Plus par carrière.
+calendrier:
+  type: date-limite
+  prochain_appel: null
+  note: >-
+    Appel annuel créé en 2026 dans le cadre de « Choose Europe », pour une trentaine de projets transformants par an.
+echeances:
+- type: ouverture
+  date: '2027-06-01'
+  precision: jour
+  libelle: Appel 2027
+  source: >-
+    https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2027/wp_horizon-erc-2027_en.pdf
+- type: cloture
+  date: '2027-09-01'
+  precision: jour
+  libelle: Appel 2027
+  source: >-
+    https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2027/wp_horizon-erc-2027_en.pdf
+taux_reussite: null
+delai_decision: null
+site_web: https://erc.europa.eu
+page_officielle: https://erc.europa.eu/apply-grant/erc-plus-grant
+statut: clos
+sources:
+- url: https://erc.europa.eu/apply-grant/erc-plus-grant
+  document: null
+  titre: ERC Plus Grant — European Research Council
+  consulte_le: '2026-11-12'
+- url: >-
+    https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2027/wp_horizon-erc-2027_en.pdf
+  document: null
+  titre: ERC Work Programme 2027 — Commission européenne
+  consulte_le: '2026-10-23'
+- url: https://erc.europa.eu/news-events/news/applications-erc-plus-grants-facts-and-figures
+  document: null
+  titre: Applications for ERC Plus Grants — European Research Council
+  consulte_le: '2026-10-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de la recherche (ERC)
+financeurs_noms:
+- Union européenne — Horizon Europe
+resume: Jusqu'à 7 M€ sur quatre à sept ans pour un projet de recherche transformant, au-delà d'une bourse ERC.
+region: null
+conditions:
+- Au moins 30 % du temps de travail consacré au projet
+- Au moins 50 % du temps de travail passé dans l'UE ou un pays associé
+- Une seule ERC Plus par carrière
+- Candidature déposée par un seul porteur au nom de son établissement d'accueil
+selection:
+  etapes:
+  - etape: dossier
+    libelle: 'Étape 1 : évaluation de la version courte du projet'
+    delai: null
+  - etape: preselection
+    libelle: Seuls les meilleurs projets passent à l'étape 2
+    delai: null
+  - etape: audition
+    libelle: 'Étape 2 : le porteur présente son projet en entretien'
+    delai: null
+  audition: true
+  source: https://erc.europa.eu/apply-grant/erc-plus-grant
+  consulte_le: '2026-10-22'

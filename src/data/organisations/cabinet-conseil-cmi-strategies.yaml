@@ -1,0 +1,63 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-cmi-strategies
+nom: "CMI Strategies"
+nom_complet: "CM INTERNATIONAL"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "337952915"
+siret: "33795291500078"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "2-8 RUE DES ITALIENS 24 BOULEVARD DES ITALIENS 75009 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://cmi-strategies.com/"
+page_utile: "https://cmi-strategies.com/type-expertise/innovation/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "innovation"
+  - "transfert"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / valorisation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 32"
+    consulte_le: 2026-09-14
+  - url: https://cmi-strategies.com/
+    titre: "Site officiel — CMI Strategies"
+    consulte_le: 2026-10-03
+  - url: https://cmi-strategies.com/type-expertise/innovation/
+    titre: "Site officiel — CMI Strategies, page consultée"
+    consulte_le: 2026-10-03
+  - url: https://cmi-strategies.com/mentions-legales/
+    titre: "Mentions légales du site — CMI Strategies"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/337952915
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : numéro RCS donné par les mentions légales du site (au registre : CM International). Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."
+note_publique: "Inscrit au registre sous le nom CM International."

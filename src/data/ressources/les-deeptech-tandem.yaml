@@ -1,0 +1,76 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: les-deeptech-tandem
+titre: "Les Deeptech (Bpifrance) et Tandem"
+type: outil
+organisme: "Bpifrance"
+url: "https://www.lesdeeptech.fr/"
+langue: fr
+section: ressources
+resume: "Le site deeptech de Bpifrance pour chercheurs et entrepreneurs. Son service Tandem publie les projets de start-up issus des laboratoires qui cherchent un associé, et permet de proposer son profil ou de recruter un cofondateur."
+stades:
+  - maturation
+  - incubation
+  - creation-amorcage
+famille: reseaux-communautes
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Start-up"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - fr
+question: "Où trouver un cofondateur pour ma start-up deeptech ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir Tandem"
+    cible: "Offres Tandem"
+    saisie: null
+    resultat: "« Devenez ou recrutez un associé avec Tandem » et le bilan du service."
+  - geste: cliquer
+    titre: "Lire comment ça marche"
+    cible: "Devenir associé"
+    saisie: null
+    resultat: "« Tandem, comment ça marche ? » : explorer, proposer son profil, rencontrer l’équipe."
+  - geste: cliquer
+    titre: "Parcourir les offres d’associé"
+    cible: "Voir les offres"
+    saisie: null
+    resultat: "« Toutes les offres » de projets deeptech, filtrables par ville."
+cas_usage:
+  - "Chercheur qui cherche un profil business"
+  - "Docteur qui veut rejoindre une start-up de labo"
+  - "Structure de valorisation qui publie un besoin d’associé"
+forces:
+  - "Projets issus de laboratoires français"
+  - "Mise en relation par la structure d’accompagnement"
+  - "Atlas et observatoire de la deeptech sur le même site"
+limites:
+  - "Offres de cofondateur, rarement salariées"
+  - "Chiffres de l’accueil en partie issus de Dealroom"
+chiffres:
+  - valeur: 408
+    unite: null
+    libelle: "équipes formées via Tandem"
+    source: "https://www.lesdeeptech.fr/tandem"
+    consulte_le: 2026-10-09
+liens:
+  - bpifrance-creation
+  - reseau-satt
+  - valodeck
+organisation: organisme-bpifrance
+logo: ressource-les-deeptech-tandem.png
+sources:
+  - url: "https://www.lesdeeptech.fr/"
+    document: null
+    titre: "Les Deeptech (Bpifrance) — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://www.lesdeeptech.fr/tandem"
+    document: null
+    titre: "Les Deeptech — Tandem : devenez ou recrutez un associé"
+    consulte_le: 2026-10-09
+  - url: "https://www.lesdeeptech.fr/tandem/tous-les-projets.html"
+    document: null
+    titre: "Les Deeptech — Tandem, toutes les offres"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,58 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-syneos-health-consulting
+nom: "Syneos Health Consulting"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: "25 boulevard Romain Rolland, 75014 Paris"
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+site_web: "https://www.syneoshealth.com/solutions/consulting"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Conseil en sciences de la vie"
+  - "Stratégie R&D et clinique"
+  - "Biopharma"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Life Sciences consulting"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 87"
+    consulte_le: 2026-09-14
+  - url: https://www.syneoshealth.com/solutions/consulting
+    titre: "Site officiel — Syneos Health Consulting"
+    consulte_le: 2026-10-03
+  - url: https://www.syneoshealth.com/office-locations
+    titre: "Site officiel — Syneos Health, implantations"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Adresse du bureau de Paris reprise de la page des implantations du site. Trois sociétés Syneos Health actives sont inscrites au registre à cette adresse ; le site ne dit pas laquelle porte l’activité de conseil, d’où l’absence de SIREN."
+note_publique: "Trois sociétés Syneos Health sont inscrites au registre à l’adresse du bureau de Paris ; le site ne dit pas laquelle porte l’activité de conseil, d’où l’absence de SIREN."

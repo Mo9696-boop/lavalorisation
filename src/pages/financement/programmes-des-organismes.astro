@@ -1,0 +1,181 @@
+---
+/**
+ * /financement/programmes-des-organismes — les programmes que les organismes
+ * nationaux de recherche (CNRS, Inserm, INRAE, Inria, CEA) proposent à leurs
+ * chercheurs : prématuration, maturation, projets à impact, logiciels libres,
+ * création de start-up. Une section par organisme ; dans une section, ouverts
+ * d'abord, puis les dates à venir, puis le reste.
+ *
+ * Sélection : un dispositif dont l'opérateur est la structure de transfert de
+ * l'organisme (ou, sans fiche, dont `operateur_nom` est l'organisme). Ajouté
+ * le 2026-10-22, à la suite d'un retour de lecteur sur les programmes de
+ * CNRS Innovation (RISE, PISE, OPEN).
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import TuileDispositif from '../../components/TuileDispositif.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+import { echelleDe, nomDispositif, tousLesDispositifs } from '../../lib/financement';
+import { comparerEtats, etatDe } from '../../lib/echeances';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+const cat = menu.categories.find((c) => c.slug === 'programmes-des-organismes')!;
+
+/* Chaque organisme : ses structures de transfert (ids d'opérateur) et les noms
+   d'opérateur des programmes qui n'ont pas de fiche d'opérateur. */
+const ORGANISMES = [
+  { cle: 'cnrs', nom: 'CNRS', operateurs: ['service-cnrs-innovation'], noms: ['CNRS Innovation', 'CNRS'] },
+  { cle: 'inserm', nom: 'Inserm', operateurs: ['service-inserm-transfert'], noms: ['Inserm Transfert', 'Inserm'] },
+  { cle: 'inrae', nom: 'INRAE', operateurs: ['service-inrae-transfert'], noms: ['INRAE Transfert', 'INRAE'] },
+  { cle: 'inria', nom: 'Inria', operateurs: ['service-valorisation-inria'], noms: ['Inria'] },
+  { cle: 'cea', nom: 'CEA', operateurs: ['service-valorisation-cea-tech'], noms: ['CEA', 'CEA Tech'] },
+];
+
+const auj = new Date();
+const tous = await tousLesDispositifs();
+const organismes = ORGANISMES.map((o) => ({
+  ...o,
+  liste: tous
+    .filter((d) => (d.operateur && o.operateurs.includes(d.operateur)) || (!d.operateur && d.operateur_nom && o.noms.includes(d.operateur_nom)))
+    .map((d) => ({ d, ...etatDe(d, auj) }))
+    .sort((a, b) => comparerEtats(a, b) || nomDispositif(a.d).localeCompare(nomDispositif(b.d), 'fr')),
+})).filter((o) => o.liste.length > 0);
+const programmes = organismes.flatMap((o) => o.liste.map((x) => x.d));
+const echelle = echelleDe(programmes);
+---
+
+<SectionPage
+  titre={cat.titre}
+  description="Ce que le CNRS, l’Inserm, INRAE, Inria et le CEA proposent aux chercheurs de leurs laboratoires : financer une preuve de concept, faire mûrir un projet, valoriser un logiciel libre, créer une start-up. Chaque programme a sa fiche, faite à partir de la page officielle de l’organisme."
+  fil={[{ href: '/financement', label: menu.titre }]}
+  vt="vt-programmes"
+  gabarit={false}
+>
+  <div class="programmes" data-pagefind-body>
+    <p class="programmes__compte">
+      <b>{programmes.length}</b>
+      <span>programmes, dans {organismes.length} organismes</span>
+    </p>
+
+    <nav class="sommaire" aria-label="Par organisme">
+      <ul>
+        {organismes.map((o) => (
+          <li>
+            <a href={`#o-${o.cle}`}>
+              {o.nom} <b>{o.liste.length}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {organismes.map((o) => (
+      <section class="famille" id={`o-${o.cle}`} aria-labelledby={`t-${o.cle}`}>
+        <h2 class="famille__titre" id={`t-${o.cle}`}>
+          {o.nom} <span class="famille__n">{o.liste.length}</span>
+        </h2>
+        <ul class="grille-dispo">
+          {o.liste.map((x) => (
+            <li>
+              <TuileDispositif d={x.d} echelle={echelle} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</SectionPage>
+
+<script>
+  import { mettreAJourTuiles } from '../../scripts/tuiles-a-jour';
+  mettreAJourTuiles();
+</script>
+
+<style>
+  .programmes__compte {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0 0 var(--e-8);
+  }
+  .programmes__compte b {
+    font-family: var(--f-titre);
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .programmes__compte span {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 700;
+  }
+  .sommaire {
+    margin: 0 0 var(--e-10);
+  }
+  .sommaire ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sommaire a {
+    display: inline-flex;
+    gap: var(--e-2);
+    min-height: 44px;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--filet);
+    border-radius: 999px;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .sommaire a:hover {
+    border-color: var(--encre);
+  }
+  .sommaire a:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .sommaire b {
+    color: var(--primaire-texte);
+    font-weight: 800;
+  }
+  .famille {
+    margin-top: var(--e-12);
+    scroll-margin-top: var(--e-20);
+  }
+  .famille__titre {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0 0 var(--e-5);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .famille__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-base);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .grille-dispo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-5);
+  }
+  .grille-dispo > li {
+    min-width: 0;
+  }
+</style>

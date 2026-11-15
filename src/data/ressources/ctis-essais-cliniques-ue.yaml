@@ -1,0 +1,69 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: ctis-essais-cliniques-ue
+titre: "Clinical Trials (CTIS) — registre européen des essais cliniques"
+type: dataset
+organisme: "Agence européenne des médicaments (EMA)"
+url: "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=fr"
+langue: fr
+section: ressources
+resume: "La recherche publique du système européen d’information sur les essais cliniques : essais autorisés dans l’Union, statut de recrutement par pays et décisions des autorités. Le complément européen de ClinicalTrials.gov."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: sante-clinique
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+  - en
+  - multi
+question: "Quels essais sont autorisés en Europe dans cette pathologie ?"
+etapes:
+  - geste: taper
+    titre: "Saisir la pathologie en anglais"
+    cible: "Contient tous ces termes:"
+    saisie: "glioblastoma"
+    resultat: "La page conseille de traduire ses mots-clés en anglais."
+  - geste: cliquer
+    titre: "Lancer la recherche"
+    cible: "Rechercher"
+    saisie: null
+    resultat: "Onglet « Résultats de la recherche », trié par date de la décision."
+  - geste: lire
+    titre: "Lire statut et pays"
+    cible: "Localisations:"
+    saisie: null
+    resultat: "Par pays : « Autorisé, recrutement non commencé », « Non autorisé »…"
+  - geste: alerter
+    titre: "Suivre la recherche"
+    cible: "S’abonner à la recherche"
+    saisie: null
+    resultat: "Un lien de flux RSS : essais ajoutés ou modifiés sur 7 jours."
+cas_usage:
+  - "Vérifier qu’un essai est autorisé dans un pays européen"
+  - "Suivre les essais concurrents d’une indication"
+  - "Télécharger une liste d’essais pour une étude de marché"
+forces:
+  - "Données officielles des autorités européennes"
+  - "Statut par pays et date de décision"
+  - "Suivi par flux RSS, sans compte"
+limites:
+  - "Recherche plus efficace en anglais"
+  - "Menus du site en anglais, formulaire traduit"
+chiffres: []
+liens:
+  - clinicaltrials-gov
+  - ansm
+  - legifrance
+organisation: null
+logo: ressource-ctis-essais-cliniques-ue.png
+sources:
+  - url: "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=fr"
+    document: null
+    titre: "Clinical Trials (EMA) — Search for clinical trials, recherche « glioblastoma »"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

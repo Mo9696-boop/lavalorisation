@@ -1,0 +1,63 @@
+# Structure relevée dans un tableur transmis par le propriétaire du site, puis
+# vérifiée le 2026-09-28 sur le site de Gustave Roussy et au registre public
+# (recherche-entreprises.api.gouv.fr).
+id: service-valorisation-gustave-roussy-transfert
+nom: "Gustave Roussy Transfert"
+nom_complet: null
+rattachement: "Gustave Roussy"
+nature: "Société anonyme à conseil d'administration (catégorie juridique 5599 au répertoire SIRENE), filiale de Gustave Roussy"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "432439776"
+siret: "43243977600019"
+date_creation: "2000"
+remplace_par: null
+region: "Île-de-France"
+departement: "94"
+adresse: "39 RUE CAMILLE DESMOULINS 94800 VILLEJUIF"
+ville: ["Villejuif"]
+site_web: "https://www.gustaveroussy.fr/recherche-innovation/accompagner-linnovation/gustave-roussy-transfert-accelerer-linnovation-contre"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+stades: []
+domaines:
+  - "Europe's #1 Cancer Center"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Innovation and tech transfer »"
+    consulte_le: 2026-09-02
+  - url: "https://gustaveroussy.fr/en/technology-transfer-overview"
+    titre: "Technology Transfer — Gustave Roussy"
+    consulte_le: 2026-09-28
+  - url: "https://join.com/companies/gustaveroussyfr/15637355-charge-e-d-affaires-contrats-et-consortiums-h-f-cdi"
+    titre: "Offre d'emploi publiée par Gustave Roussy (statut de la filiale)"
+    consulte_le: 2026-09-24
+  - url: "https://www.gustaveroussy.fr/fr/grt"
+    titre: "Gustave Roussy Transfert — Gustave Roussy (« assure la valorisation des actifs générés par la communauté scientifique et médicale de Gustave Roussy, dont elle est la filiale »)"
+    consulte_le: 2026-09-28
+  - url: "https://www.gustaveroussy.fr/recherche-innovation/accompagner-linnovation/gustave-roussy-transfert-accelerer-linnovation-contre"
+    titre: "Gustave Roussy Transfert : accélérer l’innovation contre le cancer — Gustave Roussy (« filiale de Gustave Roussy dédiée au transfert de technologie et à la valorisation de la recherche » ; l’ancienne adresse /fr/grt renvoie désormais vers « Équipes de recherche »)"
+    consulte_le: 2026-10-19
+  - url: "https://www.gustaveroussy.fr/"
+    titre: "Site officiel — Gustave Roussy, « 1er centre de lutte contre le cancer en Europe »"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/432439776"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — Gustave Roussy Transfert, 432439776"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-10-19
+statut_donnees: incomplet
+tier: 3
+notes: "Structure de valorisation d’un centre de lutte contre le cancer (CLCC), pas d’un CHU : Gustave Roussy se présente comme le « 1er centre de lutte contre le cancer en Europe ». Rangée avec les structures hospitalières (type chu) jusqu'au 2026-10-11, puis reclassée en filiale-valorisation : c'est une société filiale dont l'objet déclaré est la valorisation des actifs de sa maison mère, pas une structure de soins. Gustave Roussy Transfert est une filiale créée en 2000 (immatriculée le 2000-07-10), dont Gustave Roussy est actionnaire majoritaire, au capital de 200 200 euros (site officiel). Forme juridique au registre : société anonyme à conseil d’administration (catégorie 5599)."
+note_publique: "Filiale créée en 2000, dont Gustave Roussy, centre de lutte contre le cancer (et non CHU), est l’actionnaire majoritaire."

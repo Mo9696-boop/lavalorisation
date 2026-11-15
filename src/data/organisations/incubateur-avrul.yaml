@@ -1,0 +1,60 @@
+# Fiche vérifiée le 2026-10-01 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+# Fiche créée le 2026-10-01 : incubateur de la recherche publique du Limousin, présent sur les listes MESR et RETIS mais absent de cette page.
+id: "incubateur-avrul"
+nom: "Incubateur AVRUL"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: null
+chef_de_file: "AVRUL, filiale de valorisation de l'Université de Limoges (voir la fiche filiale-avrul)"
+rattachement: null
+nature: "Activité d'incubation d'une filiale de valorisation universitaire"
+ville:
+  - "Limoges"
+site_web: "https://www.avrul.fr/"
+page_utile: "https://www.avrul.fr/porteurs-de-projets-2/porteurs-de-projets/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne la création d'entreprises à partir des travaux des unités de recherche de l'Université de Limoges."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "incubation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.retis-innovation.fr/les-incubateurs-de-la-recherche-publique-se-reunissent/"
+    titre: "RETIS — 19 incubateurs de la recherche publique réunis (15 septembre 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://www.avrul.fr/porteurs-de-projets-2/porteurs-de-projets/"
+    titre: "AVRUL — Présentation de l'incubateur"
+    consulte_le: 2026-10-01
+  - url: "https://www.pocmedia.fr/lavrul-se-recentre-sur-son-territoire/"
+    titre: "POC Media — L’AVRUL se recentre sur son territoire (19 mai 2026)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur installé à Ester Technopole, 1 avenue d'Ester, 87069 Limoges cedex (site AVRUL). AVRUL est la filiale de valorisation de l'Université de Limoges ; elle est passée en 2025 du statut d'association à celui de SAS (POC Media). Au registre figurent une SAS « AVRUL » (SIREN 939407615, créée le 2025-01-08) et l'ancienne association (SIREN 503371965), toutes deux à l'Hôtel de l'Université, 33 rue François Mitterrand ; aucun SIREN n'est reporté ici, l'incubateur n'étant pas une personne morale distincte. La fiche filiale-avrul décrit la filiale elle-même."
+note_publique: "Incubateur de l’AVRUL, filiale de valorisation de l’Université de Limoges (qui a sa propre fiche), installé à Ester Technopole ; il n’est pas une personne morale distincte."

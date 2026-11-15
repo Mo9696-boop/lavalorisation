@@ -1,0 +1,49 @@
+# PEPITE — réseau national (33 pôles).
+id: pepite-champagne-ardenne
+nom: "Pépite Champagne-Ardenne"
+nom_complet: null
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+ville:
+  - "Reims"
+  - "Charleville-Mézières"
+site_web: https://www.pepite-champagne-ardenne.fr/
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
+stades: 
+  - incubation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://www.pepite-france.fr/trouver-mon-pepite-pepite-france/
+    titre: "Trouver mon Pépite — Pépite France"
+    consulte_le: 2026-10-03
+  - url: "https://www.pepite-champagne-ardenne.fr/"
+    titre: "Site officiel — Pépite Champagne-Ardenne"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 2
+notes: "Sites de l’Université de Reims Champagne-Ardenne à Reims et à Charleville-Mézières (Pépite France)."
+note_publique: "Sites de l’Université de Reims Champagne-Ardenne à Reims et à Charleville-Mézières."

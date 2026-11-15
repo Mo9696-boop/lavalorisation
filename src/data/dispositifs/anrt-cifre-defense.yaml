@@ -1,0 +1,79 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: anrt-cifre-defense
+nom: Cifre-Défense
+nom_complet: Convention industrielle de formation par la recherche Défense
+categorie: subvention
+niveau: national
+operateur: organisme-anrt
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- laboratoire
+- startup
+- pme
+- eti
+- grande-entreprise
+domaines:
+- défense
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Entreprise de droit français, sujet d'intérêt défense ; doctorant ressortissant de l'Union européenne, du Royaume-Uni ou
+  de la Suisse.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel à projets annuel de l'Agence de l'innovation de défense, qui sélectionne puis confie la gestion à l'ANRT ; l'édition
+    2026 est close (résultats publiés en juillet 2026).
+site_web: https://www.anrt.asso.fr
+page_officielle: https://www.anrt.asso.fr/index.php/node/7952
+statut: clos
+sources:
+- url: https://www.anrt.asso.fr/index.php/node/7952
+  document: null
+  titre: 'Cifre-Défense : définition, mode d''emploi — ANRT'
+  consulte_le: '2026-11-12'
+- url: https://www.defense.gouv.fr/aid/theses/appels-projets/theses-aid-cifre-defense-2026
+  document: null
+  titre: Thèses AID Cifre-Défense 2026 — Agence de l'innovation de défense
+  consulte_le: '2026-11-07'
+- url: https://www.anrt.asso.fr/sites/default/files/2026-03/Cifre_2026.pdf
+  document: null
+  titre: Les dispositifs Cifre (mars 2026) — ANRT
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANRT
+financeurs_noms:
+- Agence de l'innovation de défense (ministère des Armées)
+resume: Thèse en entreprise sur un sujet défense, avec le même financement qu'une Cifre classique.
+region: null
+echeances:
+- type: resultats
+  date: '2026-07-07'
+  precision: jour
+  libelle: Résultats de l'appel AID 2026
+  source: https://www.defense.gouv.fr/aid/theses/appels-projets/theses-aid-cifre-defense-2026
+conditions:
+- Entreprise de droit français
+- Doctorant titulaire d'un master
+- Laboratoire en France (université, école ou organisme public de recherche)
+- Salaire d'embauche d'au moins 23 484 € bruts par an
+selection:
+  etapes:
+  - etape: dossier
+    libelle: sélection des dossiers par l'Agence de l'innovation de défense
+    delai: null
+  - etape: contractualisation
+    libelle: transfert des dossiers retenus à l'ANRT
+    delai: null
+  audition: null
+  source: https://www.defense.gouv.fr/aid/theses/appels-projets/theses-aid-cifre-defense-2026
+  consulte_le: '2026-10-22'

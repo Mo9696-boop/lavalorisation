@@ -1,0 +1,225 @@
+---
+/**
+ * La trame de points du héros.
+ *
+ * Partout, c'est du papier imprimé : la trame CSS (`.trame`, brut.css) posée
+ * sur le parent. Avec une souris fine seulement, et si le visiteur accepte le
+ * mouvement, un canvas la remplace et les points gonflent doucement sous le
+ * curseur — la seule exception « qui suit la souris » du site (DESIGN.md,
+ * « Mouvement »), et elle est tenue :
+ *
+ *  - l'écoute se fait sur le HÉROS, jamais sur la fenêtre ;
+ *  - hors de l'écran, plus rien n'est redessiné ni écouté ;
+ *  - au doigt, rien n'est installé (un appui ne survole pas) ;
+ *  - chaque image se dessine en deux remplissages (Path2D), pas un par point.
+ *
+ * Sans JavaScript, ou si le canvas ne démarre pas, la trame CSS reste : la
+ * page ne perd jamais son fond.
+ */
+---
+
+<canvas class="trame-vive" aria-hidden="true"></canvas>
+
+<script>
+  /* Géométrie : le pas reprend celui de la trame CSS (32 px), pour que le
+     remplacement soit invisible au chargement. */
+  const PAS = 32;
+  const RAYON_POINT = 1.5;
+
+  /* Le renflement : jusqu'où il porte, et de combien il grossit. Contenu —
+     c'est une réaction du fond, pas un effet. */
+  const PORTEE = 150;
+  const GONFLE_MAX = 3.1;
+
+  /* Lissage : la position suivie rattrape le curseur, avec une légère inertie. */
+  const RATTRAPAGE = 0.18;
+
+  const sourisFine = matchMedia('(hover: hover) and (pointer: fine)');
+  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function couleur(el: Element, nom: string) {
+    return getComputedStyle(el).getPropertyValue(nom).trim();
+  }
+
+  function installer(canvas: HTMLCanvasElement) {
+    const hote = canvas.parentElement;
+    const ctx = canvas.getContext('2d');
+    if (!hote || !ctx) return;
+
+    /* La trame CSS n'est retirée que maintenant : si le canvas n'avait pas pu
+       démarrer, le fond d'origine serait resté en place. */
+    hote.classList.add('trame--vive');
+
+    let largeur = 0;
+    let hauteur = 0;
+    let teinteCalme = '#a69d8e';
+    let teinteVive = '#797164';
+
+    let viseX = -9999;
+    let viseY = -9999;
+    let suiviX = -9999;
+    let suiviY = -9999;
+    /* Force : 1 quand le curseur est sur le héros, 0 quand il l'a quitté. */
+    let viseForce = 0;
+    let force = 0;
+
+    let animation = 0;
+    let visible = true;
+
+    function mesurer() {
+      const r = hote!.getBoundingClientRect();
+      largeur = r.width;
+      hauteur = r.height;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(largeur * dpr);
+      canvas.height = Math.round(hauteur * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      teinteCalme = couleur(hote!, '--n-400') || teinteCalme;
+      teinteVive = couleur(hote!, '--n-500') || teinteVive;
+      dessiner();
+    }
+
+    function dessiner() {
+      ctx!.clearRect(0, 0, largeur, hauteur);
+      const calmes = new Path2D();
+      const vifs = new Path2D();
+
+      /* Décalage d'un pixel : même calage que la trame CSS. */
+      for (let y = -1; y < hauteur + PAS; y += PAS) {
+        for (let x = -1; x < largeur + PAS; x += PAS) {
+          let rayon = RAYON_POINT;
+          let vivacite = 0;
+
+          if (force > 0.001) {
+            const d = Math.hypot(x - suiviX, y - suiviY);
+            if (d < PORTEE) {
+              const t = 1 - d / PORTEE;
+              /* Lissage cubique : pas de bord net au disque d'influence. */
+              vivacite = t * t * (3 - 2 * t) * force;
+              rayon = RAYON_POINT * (1 + (GONFLE_MAX - 1) * vivacite);
+            }
+          }
+
+          const chemin = vivacite > 0.25 ? vifs : calmes;
+          chemin.moveTo(x + rayon, y);
+          chemin.arc(x, y, rayon, 0, Math.PI * 2);
+        }
+      }
+
+      ctx!.fillStyle = teinteCalme;
+      ctx!.fill(calmes);
+      ctx!.fillStyle = teinteVive;
+      ctx!.fill(vifs);
+    }
+
+    function boucle() {
+      suiviX += (viseX - suiviX) * RATTRAPAGE;
+      suiviY += (viseY - suiviY) * RATTRAPAGE;
+      force += (viseForce - force) * RATTRAPAGE;
+
+      dessiner();
+
+      const bouge =
+        Math.abs(viseX - suiviX) > 0.5 ||
+        Math.abs(viseY - suiviY) > 0.5 ||
+        Math.abs(viseForce - force) > 0.002;
+
+      if (bouge && visible) {
+        animation = requestAnimationFrame(boucle);
+      } else {
+        /* Arrêt franc dès que tout est stabilisé : aucune boucle sur une page
+           immobile. */
+        animation = 0;
+        if (viseForce === 0 || !visible) {
+          force = 0;
+          dessiner();
+        }
+      }
+    }
+
+    function relancer() {
+      if (!animation && visible) animation = requestAnimationFrame(boucle);
+    }
+
+    function actif() {
+      return visible && sourisFine.matches && !mouvementReduit.matches;
+    }
+
+    /*
+     * Écouté sur le héros lui-même. Les enfants (titre, dessin, liens) sont
+     * dans le héros : le survol d'un bouton ne fait donc pas « sortir » le
+     * curseur — pas besoin d'écouter toute la fenêtre pour ça.
+     */
+    hote.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !actif()) return;
+      /* Juste sur un texte ou un bouton (dont Pause et Rejouer), la trame se
+         calme : les points ne gonflent jamais sous ce qu'on lit ou ce qu'on
+         clique. Partout ailleurs, fond et dessin compris, ils réagissent
+         (retours du propriétaire, 2026-10-14). */
+      if ((e.target as Element | null)?.closest('h1, p, li, a, button, label, figcaption')) {
+        sortie();
+        return;
+      }
+      const r = hote.getBoundingClientRect();
+      viseX = e.clientX - r.left;
+      viseY = e.clientY - r.top;
+      if (viseForce === 0) {
+        /* Première entrée : la position suivie part sous le curseur, sinon le
+           renflement traverserait le héros depuis son dernier point connu. */
+        suiviX = viseX;
+        suiviY = viseY;
+      }
+      viseForce = 1;
+      relancer();
+    });
+    function sortie() {
+      viseForce = 0;
+      relancer();
+    }
+    hote.addEventListener('pointerleave', sortie);
+    addEventListener('blur', sortie);
+
+    /* Hors de l'écran : plus d'image, plus de réaction. */
+    new IntersectionObserver((entrees) => {
+      for (const e of entrees) {
+        visible = e.isIntersecting;
+        if (!visible) {
+          viseForce = 0;
+          if (animation) cancelAnimationFrame(animation);
+          animation = 0;
+          if (force > 0) {
+            force = 0;
+            dessiner();
+          }
+        }
+      }
+    }).observe(hote);
+
+    new ResizeObserver(mesurer).observe(hote);
+    mesurer();
+
+    /* Le réglage change en cours de visite : la trame s'apaise. */
+    mouvementReduit.addEventListener('change', () => {
+      if (mouvementReduit.matches) sortie();
+    });
+  }
+
+  /* Au doigt ou en mouvement réduit : rien n'est installé, la trame CSS
+     imprimée suffit. */
+  if (sourisFine.matches && !mouvementReduit.matches && 'IntersectionObserver' in window) {
+    for (const c of document.querySelectorAll<HTMLCanvasElement>('.trame-vive')) installer(c);
+  }
+</script>
+
+<style>
+  .trame-vive {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    /* Le canvas ne doit jamais intercepter un clic destiné au contenu. */
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>

@@ -1,0 +1,72 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (echeance).
+id: inserm-cnrs-atip-avenir
+nom: ATIP-Avenir
+nom_complet: Programme ATIP-Avenir
+categorie: subvention
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- chercheur
+domaines:
+- sciences de la vie
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Docteurs depuis plus de 2 ans et moins de 8 ans, sans condition de nationalité ; équipe en structure Inserm ou CNRS.
+calendrier:
+  type: date-limite
+  note: Campagne 2027 ouverte du 1er octobre au 2 novembre 2026 (10 h).
+echeances:
+- type: cloture
+  date: '2026-11-02'
+  precision: jour
+  libelle: Campagne 2027 (10 h)
+  source: https://pro.inserm.fr/rubriques/appels-a-projets/programmes-de-linserm/atip-avenir/atip-avenir-2027
+- type: resultats
+  date: '2027-04-01'
+  precision: mois
+  libelle: 'Campagne 2027 : présélection sur dossier'
+  source: https://pro.inserm.fr/rubriques/appels-a-projets/programmes-de-linserm/atip-avenir/atip-avenir-2027
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: 'Campagne 2027 : publication de la liste des lauréats'
+  source: https://pro.inserm.fr/wp-content/uploads/2026/09/Appel-doffres-Atip-Avenir-2027.pdf
+- type: ouverture
+  date: '2026-10-01'
+  precision: jour
+  libelle: Campagne 2027, ouverture
+  source: https://www.inserm.fr/nous-connaitre/programme-atip-avenir/
+delai_decision:
+  mois: 8
+  libelle: 'Campagne 2027 : clôture le 2 novembre 2026, liste des lauréats publiée en juillet 2027, soit environ 8 mois.'
+  source: https://pro.inserm.fr/wp-content/uploads/2026/09/Appel-doffres-Atip-Avenir-2027.pdf
+  consulte_le: '2026-10-08'
+site_web: https://www.inserm.fr
+page_officielle: https://www.inserm.fr/nous-connaitre/programme-atip-avenir/
+statut: actif
+sources:
+- url: https://www.inserm.fr/nous-connaitre/programme-atip-avenir/
+  document: null
+  titre: Programme Atip-Avenir — Inserm
+  consulte_le: '2026-11-12'
+- url: https://pro.inserm.fr/rubriques/appels-a-projets/programmes-de-linserm/atip-avenir/le-programme-atip-avenir
+  document: null
+  titre: Le programme Atip-Avenir — Inserm pro
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Inserm et CNRS
+financeurs_noms:
+- Inserm
+- CNRS
+resume: Dotation annuelle de 60 000 € pendant cinq ans pour créer sa propre équipe en sciences du vivant.
+region: null

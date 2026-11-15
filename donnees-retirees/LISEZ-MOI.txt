@@ -1,0 +1,26 @@
+Fiches retirees du site, conservees ici plutot qu'effacees (src/data n'est pas
+suivi par git : un fichier supprime serait perdu).
+
+filiale-sorbonne-universite-developpement.yaml — retiree le 2026-09-24.
+  Absente de la liste des 19 filiales transmise par le proprietaire du site,
+  qui fait reference pour cette categorie. Seul le nom etait atteste, par un
+  document de synthese. Pour la remettre : redeposer le fichier dans
+  src/data/organisations/.
+
+pages-cachees-2026-10-13/ — retirees le 2026-10-13 (demande du proprietaire,
+  audit avant publication).
+  - academie-industrie.mdx : page encore « a rediger », retiree.
+  - outils.mdx et outils/whats-my-path.mdx : page Outils et What's My Path,
+    cachees (elles n'etaient reliees a aucun menu).
+  Redirections 301 dans netlify.toml : /academie-industrie, /outils et
+  /outils/* vers /carriere. Pour les remettre : redeposer les fichiers dans
+  src/content/pages/ (meme chemin) et retirer les redirections.
+
+tiers-lieux-2026-10-13/ — retirees le 2026-10-13 (audit avant publication).
+  Six fiches de type « autre » qu'aucune liste ne montrait : Clus'Ter Jura,
+  La Coque, La Turbine.coop, Liberte Living-lab, TUBA (Lyon Urban Data),
+  Le Shadok. Leurs propres notes le disent : ce sont des tiers-lieux ou des
+  poles de cooperation, sans offre d'incubation visible. Logos ranges dans
+  logos/. Redirections 301 vers /ecosysteme/incubateurs-deeptech/autres-incubateurs.
+  Pour les remettre : redeposer les .yaml dans src/data/organisations/ et les
+  logos dans public/logos/, puis retirer les redirections.

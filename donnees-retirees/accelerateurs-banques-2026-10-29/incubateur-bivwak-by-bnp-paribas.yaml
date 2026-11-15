@@ -1,0 +1,62 @@
+# Programme corporate — BivwAk! by BNP Paribas.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-bivwak-by-bnp-paribas"
+nom: "BivwAk! by BNP Paribas"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "BNP Paribas SA (éditeur du site)"
+rattachement: null
+nature: "Programme interne du groupe BNP Paribas (« Open Innovation Hub »), sans personnalité juridique propre trouvée"
+ville:
+  - "Paris"
+site_web: "https://bivwak.bnpparibas/"
+page_utile: "https://bivwak.bnpparibas/en/offers/startups"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://bivwak.bnpparibas/"
+    titre: "Site officiel — BivwAk! by BNP Paribas"
+    consulte_le: 2026-09-29
+  - url: "https://bivwak.bnpparibas/en/offers/startups"
+    titre: "BivwAk! — Our offer for Startups"
+    consulte_le: 2026-09-29
+  - url: "https://bivwak.bnpparibas/en/legal/terms-of-use/"
+    titre: "BivwAk! — Terms of use (éditeur : BNP Paribas SA)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/662042449"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — BNP Paribas"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Programme sans entité propre : le site est édité par BNP Paribas SA selon ses conditions d’utilisation (SIREN de BNP Paribas : 662042449, non porté en `siren` car ce n’est pas celui du programme). La page start-up présente les programmes « B! UP Accelerate » (6 à 12 mois) et « B! UP Impact » (12 mois) à Station F, Paris (consulté le 2026-09-29) : ville et région en proviennent. Adresse laissée vide (pas de siège propre). Mission non reprise (page en anglais ; version française rendue en JavaScript non lue)."
+note_publique: "Programme sans entité propre, édité par BNP Paribas : « B! UP Accelerate » (6 à 12 mois) et « B! UP Impact » (12 mois), à Station F."

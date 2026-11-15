@@ -1,0 +1,31 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-mcg-life-sciences
+nom: "MCG Life Sciences"
+nom_complet: "McG & Bird"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+mission: "Division sciences de la vie du cabinet de recrutement MCG&BIRD. Elle recrute par approche directe des cadres dirigeants et des experts pour des biotech, des medtech, des CDMO et des groupes internationaux."
+ville:
+  - "Paris"
+region: "Île-de-France"
+site_web: "https://www.mcg-lifesciences.fr/"
+offres_url: "https://www.mcg-lifesciences.fr/nos-offres-emploi/"
+linkedin: null
+sources:
+  - url: "https://www.mcg-lifesciences.fr/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.mcg-lifesciences.fr/nos-offres-emploi/"
+    titre: "Nos offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.mcg-lifesciences.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Siège 1 rue de Stockholm 75008 Paris (mentions légales, éditeur McG & Bird). Page offres : 4 offres en ligne, dont 2 en France (Paris) le 2026-10-18 ; l'une est un poste interne de consultant(e) du cabinet. Peu d'offres : à surveiller. Pas de lien LinkedIn trouvé sur le site."

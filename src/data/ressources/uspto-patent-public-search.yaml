@@ -1,0 +1,44 @@
+# Ressources — lot E du 2026-10-23.
+id: uspto-patent-public-search
+titre: "Patent Public Search (USPTO)"
+type: outil
+organisme: "Office américain des brevets et des marques (USPTO)"
+url: "https://www.uspto.gov/patents/search/patent-public-search"
+langue: en
+section: ressources
+resume: "L’outil de l’office américain pour chercher dans les brevets et demandes publiées aux États-Unis. Mode simple par mots ou numéro, mode avancé avec requêtes complexes, filtres et classement des documents."
+stades:
+  - recherche
+  - detection-protection
+famille: brevets-pi
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Ce brevet américain existe-t-il, et que revendique-t-il ?"
+etapes: []
+sans_etapes: compte
+cas_usage:
+  - "Lire un brevet américain à sa source"
+  - "Retrouver les brevets d’un inventeur aux États-Unis"
+  - "Préparer une extension de protection aux États-Unis"
+forces:
+  - "Source officielle des brevets américains"
+  - "Mode simple et mode avancé avec filtres"
+limites:
+  - "Compte USPTO obligatoire à partir du 7 novembre 2026"
+  - "Brevets américains seulement, interface en anglais"
+chiffres: []
+liens:
+  - google-patents
+  - registre-europeen-brevets
+organisation: null
+logo: null
+sources:
+  - url: "https://www.uspto.gov/patents/search/patent-public-search"
+    document: null
+    titre: "USPTO — Patent Public Search, page de présentation"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

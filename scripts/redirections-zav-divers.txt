@@ -1,0 +1,12 @@
+/organisation/critt-agroalimentaire /ecosysteme/transfert-applique/critt-et-centres-techniques 301
+/organisation/critt-materiaux /ecosysteme/transfert-applique/critt-et-centres-techniques 301
+/organisation/incubateur-boost10x /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-diagora-incub /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-hemera /ecosysteme/incubateurs-deeptech/accelerateurs 301
+/organisation/incubateur-la-cavalerie-pole-capital /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-la-fabrique-rennes /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-la-nurserie-numerique /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-les-premieres-guadeloupe /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-nfactory-invest /ecosysteme/incubateurs-deeptech/autres-incubateurs 301
+/organisation/incubateur-scal-e-nov /ecosysteme/incubateurs-deeptech/accelerateurs 301
+/organisation/incubateur-skema-ventures /ecosysteme/incubateurs-deeptech/autres-incubateurs 301

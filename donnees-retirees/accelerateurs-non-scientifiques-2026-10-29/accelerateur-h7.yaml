@@ -1,0 +1,61 @@
+# Accélérateur — H7 (Lyon).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "accelerateur-h7"
+nom: "H7"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "844791418"
+siret: "84479141800024"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "70 QUAI PERRACHE 69002 LYON"
+chef_de_file: null
+rattachement: null
+nature: "SAS (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Lyon"
+site_web: "https://h-7.eu/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Lieu lyonnais du quai Perrache qui suit des start-up par des programmes de conseil, réunit entrepreneurs, grands groupes et investisseurs, et loue 1 000 m² d’espaces pour événements."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://h-7.eu/"
+    titre: "Site officiel — H7"
+    consulte_le: 2026-09-29
+  - url: "https://h-7.eu/mentions-legales/"
+    titre: "Mentions légales — H7"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/844791418"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Incubators »"
+    consulte_le: 2026-09-02
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Les mentions légales donnent l’éditeur « H7 – 70 quai Perrache – 69002 Lyon » ; le registre inscrit l’entité « H7 » à cette même adresse (recherche-entreprises.api.gouv.fr, relu le 2026-10-03) : SIREN, SIRET et siège en sont repris. Figure aussi dans la cartographie des incubateurs transmise par le propriétaire du site : une seule fiche, pour ne pas dédoubler l’organisation."

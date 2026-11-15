@@ -1,0 +1,27 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-proclinical
+nom: "Proclinical"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+mission: "Cabinet international de recrutement spécialisé dans les sciences de la vie. En France, il recrute des professionnels expérimentés pour des postes en biopharmacie et en technologies médicales, auprès de grands groupes, de laboratoires français et de start-up."
+ville: []
+region: null
+site_web: "https://www.proclinical.com"
+offres_url: "https://proclinical.com/france-life-science-jobs"
+linkedin: "https://www.linkedin.com/company/proclinical-group"
+sources:
+  - url: "https://proclinical.com/france-life-science-jobs"
+    titre: "Life science jobs in France"
+    consulte_le: 2026-10-18
+  - url: "https://www.proclinical.com/job-opportunities"
+    titre: "Job opportunities"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page France lue : offres en France (Paris, Toulouse, Lyon, Île-de-France, Normandie). Aucun bureau en France indiqué sur les pages lues. Le cabinet propose aussi des missions en contrat (contract), pas d'intérim mentionné. Mentions légales non lues."

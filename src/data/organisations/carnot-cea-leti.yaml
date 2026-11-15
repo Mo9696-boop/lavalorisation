@@ -1,0 +1,67 @@
+# Institut Carnot — liste nationale du Réseau des Carnot (39 instituts).
+# Vérifié le 2026-09-28 sur la fiche de l'institut (lereseaudescarnot.fr), son site
+# officiel (ouvert) et le communiqué MESRI/ANR du 7 février 2020 (Carnot 4).
+id: carnot-cea-leti
+nom: "CEA LETI"
+nom_complet: null
+sigle: null
+type: carnot
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: "CEA (Commissariat à l'énergie atomique et aux énergies alternatives)"
+rattachement: null
+nature: "Label Carnot (sans personnalité morale propre)"
+ville:
+  - "Grenoble"
+site_web: "https://www.leti-cea.fr/cea-tech/leti"
+page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/cea-leti
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Commissariat à l'Énergie Atomique et aux Énergies Alternatives (CEA)."
+voies_valorisation: []
+stades:
+  - recherche
+  - maturation
+domaines:
+  - "Aéronautique Spatial"
+  - "Automobile et mobilité"
+  - "Défense"
+  - "Industrie électronique Infrastructures numériques"
+effectif: null
+label: "Institut Carnot — labellisé pour 4 ans, annonce du 7 février 2020 (appel Carnot 4)"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/cea-leti
+    titre: "Fiche de l’institut Carnot CEA LETI — Le réseau des Carnot"
+    consulte_le: 2026-09-28
+  - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
+    titre: "Les 39 instituts Carnot — Le réseau des Carnot"
+    consulte_le: 2026-09-28
+  - url: https://anr.fr/fileadmin/documents/2020/CP_-_annonce_Carnot_4.pdf
+    titre: "Communiqué MESRI/ANR du 7 février 2020 « 37 Instituts Carnot seront labellisés pour 4 ans »"
+    consulte_le: 2026-09-28
+  - url: https://anr.fr/fr/detail/call/appel-a-candidatures-programme-carnot-2026/
+    titre: "ANR — Appel à candidatures Programme Carnot 2026 (clos, résultats non publiés)"
+    consulte_le: 2026-09-28
+  - url: https://www.leti-cea.fr/cea-tech/leti
+    titre: "Site officiel — CEA LETI"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année."
+note_publique: "Un institut Carnot est un label, sans personnalité morale propre : il n’a pas de SIREN. Label obtenu en 2020 ; les résultats de l’appel Carnot 2026 n’étaient pas publiés au 28 septembre 2026."

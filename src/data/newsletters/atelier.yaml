@@ -1,0 +1,20 @@
+# Newsletter « La Valorisation : l’Atelier » : un article par entrée, dans l’ordre des captures d’écran.
+# Pour rendre un article cliquable : remplacer « lien: null » par « lien: https://… ».
+# Tant que lien vaut null, la carte n’est pas un lien.
+id: atelier
+nom: "La Valorisation : l’Atelier"
+accroche: "Comment utiliser l’IA pour multiplier votre productivité en valorisation : Elicit, n8n, veille automatique."
+ordre: 3
+articles:
+  - titre: Pourquoi l’Atelier
+    image: /newsletters/atelier/01.webp
+    lien: "https://www.linkedin.com/pulse/pourquoi-latelier-mohamad-al-hajj-ph-d--zjxoe/"
+  - titre: Elicit pour évaluer le potentiel d’une techno
+    image: /newsletters/atelier/02.webp
+    lien: "https://www.linkedin.com/pulse/elicit-pour-%C3%A9valuer-le-potentiel-dune-techno-mohamad-al-hajj-ph-d--cglre/"
+  - titre: Pendant que vous surveillez vos tableaux à la main, un outil gratuit pourrait le faire à votre place
+    image: /newsletters/atelier/03.webp
+    lien: "https://www.linkedin.com/pulse/pendant-que-vous-surveillez-vos-tableaux-%C3%A0-la-main-un-al-hajj-ph-d--tnefe/"
+  - titre: "n8n : l’automatisation souveraine pour la recherche publique et son déploiement assisté par Claude"
+    image: /newsletters/atelier/04.webp
+    lien: "https://www.linkedin.com/pulse/n8n-lautomatisation-souveraine-pour-la-recherche-et-al-hajj-ph-d--xgawe/"

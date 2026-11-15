@@ -1,0 +1,31 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-spencer-stuart
+nom: "Spencer Stuart"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes de dirigeants et d'administrateurs, avec un bureau à Paris. Son pôle Santé recrute notamment pour les laboratoires pharmaceutiques et les biotechs, avec une expertise par fonction : recherche et développement, production et qualité, accès au marché, ressources humaines."
+ville:
+  - Paris
+region: null
+site_web: "https://www.spencerstuart.com/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/spencer-stuart"
+sources:
+  - url: "https://www.spencerstuart.com/what-we-do/industries-we-serve/healthcare"
+    titre: "Healthcare (pôle santé)"
+    consulte_le: 2026-10-18
+  - url: "https://www.spencerstuart.com/what-we-do/industries-we-serve/healthcare/biopharma"
+    titre: "Biopharma"
+    consulte_le: 2026-10-18
+  - url: "https://www.spencerstuart.com/locations/paris"
+    titre: "Bureau de Paris"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Biopharma lue : « functional expertise in research and development, manufacturing and quality, managed markets and reimbursements and human resources » ; plus de 700 missions biotech et pharma en trois ans (chiffre du cabinet, non repris dans la description). Bureau de Paris : 23 avenue Franklin Roosevelt, 75008. Aucune page d'offres d'emploi publique trouvée (le lien Careers concerne les postes chez Spencer Stuart), d'où offres_url null. Aucune mention des docteurs."

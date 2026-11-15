@@ -1,0 +1,87 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, depenses, echeance, selection).
+id: frm-aide-au-retour-en-france
+nom: Aide au retour en France
+nom_complet: Aide individuelle pour un retour en France après un stage postdoctoral à l'étranger
+categorie: bourse
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- postdoc
+domaines:
+- santé
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Doctorat soutenu en France depuis 6 ans au plus et postdoctorat d'au moins 2 ans à l'étranger dans le même laboratoire.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 20 mai 2026.
+delai_decision:
+  mois: 4
+  libelle: >-
+    Édition 2026 : clôture le 20 mai 2026, sélection par le Conseil scientifique le 25 septembre 2026, soit environ 4 mois.
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  consulte_le: '2026-10-22'
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  document: null
+  titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Finance 2 ou 3 ans de postdoctorat en France après un postdoctorat à l'étranger.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-04-09'
+  precision: jour
+  libelle: Édition 2026, ouverture de saisie (15 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+- type: cloture
+  date: '2026-05-20'
+  precision: jour
+  libelle: Édition 2026, clôture de saisie (16 h)
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+- type: resultats
+  date: '2026-09-25'
+  precision: jour
+  libelle: Édition 2026, sélection par le Conseil scientifique
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+depenses:
+- salaire-postdoc
+conditions:
+- Doctorat soutenu en France depuis 6 ans au plus
+- Postdoctorat d'au moins 2 ans à l'étranger dans le même laboratoire
+- Au moins une publication acceptée ou en révision liée au postdoctorat à l'étranger
+- Laboratoire d'accueil en France
+- Une seule demande par équipe d'accueil
+selection:
+  etapes:
+  - etape: dossier
+    libelle: saisie en ligne sur le portail Synto
+    delai: null
+  - etape: comite
+    libelle: sélection par le Conseil scientifique
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  consulte_le: '2026-10-22'

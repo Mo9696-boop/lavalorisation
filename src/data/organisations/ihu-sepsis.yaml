@@ -1,0 +1,76 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - nom : IHU SEPSIS, adopte le 7 juillet 2025 (resume ANR) ; le document le nommait Prometheus ; fiche renommee (ancien identifiant ihu-prometheus)
+#  - fondateurs : les quatre membres du communique de lancement ; IDMIT retire (departement du CEA, pas un partenaire)
+id: ihu-sepsis
+nom: "IHU SEPSIS"
+nom_complet: "IHU SEPSIS"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Université Paris-Saclay"
+rattachement: null
+nature: null
+ville:
+  - "Garches"
+site_web: "https://ihu-sepsis.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Sepsis"
+mission: "Réduire de moitié en dix ans la mortalité et les séquelles du sepsis grâce à des tests diagnostiques rapides, des traitements personnalisés et un écosystème réunissant soin, recherche et industrie."
+ecosysteme: "Fondé par l’Université Paris-Saclay, l’AP-HP, le CEA et l’Inserm (les quatre membres fondateurs selon le communiqué de lancement de 2024). Situé à l’hôpital Raymond-Poincaré (AP-HP). Partenaires industriels cités en 2024 : Arkhn, Baxter, bioMérieux, Biothelis, Pfizer, Primadiag, Sphingotec, Volition ; association de patients : France Sepsis Association."
+voies_valorisation:
+  - "Plateforme de tests rapides à commercialiser"
+  - "Nouveaux médicaments"
+  - "Programme de valorisation dédié"
+  - "Partenariats industriels"
+stades: []
+domaines: []
+effectif: null
+label: "IHU — troisième appel IHU (France 2030), sélection 2023 ; projet « Approche par médecine de précision pour la prise en charge thérapeutique du sepsis communautaire et lié aux soins »"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (France 2030), mai 2023 – mai 2033"
+    valeur: 40000000
+    annee: 2023
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-23-IAHU-0004"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-23-IAHU-0004"
+    titre: "ANR, fiche du projet 23-IAHU-0004 (SEPSIS)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://www.aphp.fr/espace-medias/liste-ressources-presse/7-ihu-lies-lap-hp-laureats-dans-le-cadre-de-lappel-projets"
+    titre: "AP-HP, « 7 IHU liés à l’AP-HP lauréats dans le cadre de l’appel à projets “Instituts Hospitalo-Universitaires – IHU 3” de l’Agence Nationale de la Recherche » (16 mai 2023)"
+    consulte_le: 2026-09-26
+  - url: "https://universite-paris-saclay.fr/sites/default/files/2024-12/CP%20Kick%20off%20de%20l%27IHU%20Prometheus.pdf"
+    titre: "Université Paris-Saclay, communiqué de lancement de l’IHU Prometheus (17 septembre 2024)"
+    consulte_le: 2026-10-03
+  - url: "https://www.universite-paris-saclay.fr/actualites/lancement-de-lihu-prometheus-1er-centre-mondial-integrant-recherche-formation-et-soins-pour-vaincre-le-sepsis"
+    titre: "Université Paris-Saclay, « Lancement de l’IHU Prometheus, 1er centre mondial intégrant recherche, formation et soins pour vaincre le sepsis »"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Anciennement IHU Prometheus (dossier de presse de 2023, lancement de 2024) : le conseil de surveillance a adopté le nom « IHU SEPSIS » le 7 juillet 2025 (résumé de l’ANR)."
+note_publique: "Anciennement IHU Prometheus : le conseil de surveillance a adopté le nom « IHU SEPSIS » le 7 juillet 2025."

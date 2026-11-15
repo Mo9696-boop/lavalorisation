@@ -1,0 +1,59 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (beneficiaires, conditions, echeance).
+id: commission-europeenne-fonds-europeen-defense
+nom: Fonds européen de la défense
+nom_complet: Fonds européen de la défense (European Defence Fund)
+categorie: subvention
+niveau: europeen
+operateur: financeur-commission-europeenne
+financeurs: []
+stades:
+- recherche
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+- startup
+domaines:
+- défense
+montant_min: null
+montant_max: null
+taux_financement: 100
+duree_mois: null
+eligibilite: >-
+  Consortiums d'entités d'au moins trois États membres ou pays associés (deux pour les technologies de rupture), établies
+  et dirigées dans l'UE.
+calendrier:
+  type: vagues
+  note: Appels annuels définis par un programme de travail ; dates par sujet sur le portail européen.
+site_web: https://defence-industry-space.ec.europa.eu
+page_officielle: >-
+  https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf-official-webpage-european-commission_en
+statut: actif
+sources:
+- url: >-
+    https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf-official-webpage-european-commission_en
+  titre: European Defence Fund (EDF) — Commission européenne, DG DEFIS
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Commission européenne (DG DEFIS)
+financeurs_noms:
+- Union européenne
+resume: Subventionne la recherche et le développement collaboratifs de capacités de défense européennes.
+region: null
+echeances:
+- type: cloture
+  date: '2026-11-16'
+  precision: jour
+  libelle: Appels du programme de travail 2026
+  source: >-
+    https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf-official-webpage-european-commission_en
+conditions:
+- Consortium d'au moins trois États membres (plus petit pour les technologies de rupture)
+- Bénéficiaires et sous-traitants établis dans l'UE, avec leur direction dans l'UE
+- Pas de contrôle par un pays tiers non associé, sauf garanties approuvées

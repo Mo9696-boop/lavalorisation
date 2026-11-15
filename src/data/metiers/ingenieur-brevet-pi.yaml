@@ -1,0 +1,140 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/ingenieur-brevet-pi).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "ingenieur-brevet-pi"
+metier: "Ingénieur·e brevet / PI"
+appellations:
+  - "Expert·e propriété intellectuelle"                                 # source: [CURIE] p. 7
+  - "Patent engineer / IP analyst"                                      # source: [CURIE] p. 7
+  - "Ingénieur·e en transfert de technologie"                           # source: [CURIE] p. 7
+  - "Responsable portefeuille de brevets"                               # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+  - "Ingénieur / responsable / consultant en propriété industrielle"    # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+  - "Juriste brevets"                                                   # source: https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-ingenieure-brevets
+  - "Ingénieur / Ingénieure brevet en industrie"                        # source: [ROME] H1212
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Ingénieur·e brevet / propriété intellectuelle"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "France Travail – ROME 4.0"
+    code: "H1212"
+    intitule: "Ingénieur / Ingénieure brevet en industrie"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/H1212"
+  - organisme: "APEC"
+    code: null
+    intitule: "Ingénieur brevets F/H"
+    url: "https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html"
+  - organisme: "ONISEP"
+    code: null
+    intitule: "Ingénieur / Ingénieure brevets"
+    url: "https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-ingenieure-brevets"
+missions:
+  - "Analyser la brevetabilité des inventions : recherches d’antériorité et de liberté d’exploitation."   # source: [CURIE] p. 7 ; APEC ingenieur-brevets
+  - "Rédiger ou superviser la rédaction des demandes de brevet, en lien avec des cabinets spécialisés."    # source: [CURIE] p. 7
+  - "Gérer les échanges avec les offices de PI (INPI, OEB, OMPI)."                                       # source: [CURIE] p. 7
+  - "Conseiller les chercheurs et l’établissement sur la stratégie de protection et de transfert."        # source: [CURIE] p. 7
+  - "Contribuer aux stratégies de licensing et aux négociations de transfert."                            # source: [CURIE] p. 7
+  - "Assurer une veille technologique et concurrentielle en matière de PI."                               # source: [CURIE] p. 7 ; APEC ingenieur-brevets
+competences:
+  - "Droit de la PI (brevets, marques, logiciels, droits d’auteur, dessins et modèles)."     # source: [CURIE] p. 7
+  - "Maîtrise des bases de données brevets."                                                # source: [CURIE] p. 7
+  - "Capacité à comprendre et analyser des résultats scientifiques complexes."              # source: [CURIE] p. 7
+  - "Compétences en rédaction."                                                             # source: [CURIE] p. 7
+  - "Maîtrise de l’anglais à l’écrit et à l’oral pour les dépôts en Europe."                # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+formations_acces:
+  - source: "France Travail (ROME)"
+    niveau: "Diplôme d’ingénieur ou master en sciences de l’ingénierie, complété par un master en propriété intellectuelle ou en droit de la propriété industrielle."  # source: [ROME] H1212
+  - source: "Apec, fiche métier"
+    niveau: "Bac+5 (master scientifique, master en droit de la propriété industrielle, école d’ingénieurs) ou doctorat (bac+8)."                                   # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+  - source: "Apec, fiche métier"
+    niveau: "Conseil en propriété industrielle : profession réglementée, examen de l’INPI (EQF) ou européen (EQE), après diplôme du CEIPI ou master « droit de la PI » reconnu et trois ans de pratique."  # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+formations_exemples:
+  - nom: "Diplôme d’études internationales de la propriété industrielle – option « brevets d’invention » (cycle accéléré)"
+    etablissement: "Université de Strasbourg – CEIPI"
+    niveau: "DU"
+    rncp: null
+    url: "https://formations.unistra.fr/fr/formations/diplome-d-universite-du-diu-DU/du-ceipi-FH181/diplome-d-etudes-internationales-de-la-propriete-industrielle-option-brevets-d-invention-cycle-accelere-PR1151.html"
+  - nom: "Master Droit de la propriété intellectuelle – parcours Propriété industrielle (M2, formation continue)"
+    etablissement: "Université de Strasbourg"
+    niveau: "Master"
+    rncp: "RNCP38193"   # source: https://www.francecompetences.fr/recherche/rncp/38193/
+    url: "https://formations.unistra.fr/fr/formations/master-MAS/master-droit-de-la-propriete-intellectuelle-ME97/propriete-industrielle-m2-uniquement-formation-continue-PR597.html"
+  - nom: "Master Management de l’innovation – parcours Stratégie de la propriété intellectuelle et innovation (SP2I)"
+    etablissement: "Université de Strasbourg"
+    niveau: "Master"
+    rncp: "RNCP42365"   # source: https://www.francecompetences.fr/recherche/rncp/42365/ (active depuis le 03/04/2026, Université de Strasbourg certificatrice)
+    url: "https://formations.unistra.fr/fr/formations/master-MAS/master-management-de-l-innovation-ME172/strategie-de-la-propriete-intellectuelle-et-innovation-sp2i-sfc-PR860.html"
+employeurs_types:
+  - "Établissement de recherche (accompagnement des personnels de recherche)"   # source: [CURIE] p. 7
+  - "Entreprise (service PI, R&D ou juridique)"                                 # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+  - "Cabinet de conseil en propriété industrielle"                              # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html
+  - "Organisme de délivrance des brevets"                                       # source: https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html ; ONISEP ingenieur-ingenieure-brevets
+remuneration:
+  valeur: "Médiane 52 k€ brut annuel (fixe + variable) ; 80 % entre 38 et 75 k€"   # source: APEC, « Les rémunérations des cadres dans 111 familles de métiers – Édition 2025 », p. 94
+  annee: 2025
+  population: "Cadres en poste du secteur privé, famille « Les métiers des brevets et affaires réglementaires » (ingénieur·e brevets, chargé·e des affaires réglementaires, homologateur·rice) ; enquêtes APEC 2021-2025 fusionnées, 26 000 cadres interrogés en 2025"
+  source: "https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Les%20remunerations%20des%20cadres%20dans%20111%20familles%20de%20metiers%202025.pdf"
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome"
+    titre: "ROME 4.0 v61 – fiche H1212 (export open data)"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/services-techniques/ingenieur-brevets.html"
+    titre: "APEC – Ingénieur brevets F/H"
+    consulte_le: 2026-10-02
+  - url: "https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-ingenieure-brevets"
+    titre: "ONISEP – Ingénieur / Ingénieure brevets"
+    consulte_le: 2026-10-02
+  - url: "https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Les%20remunerations%20des%20cadres%20dans%20111%20familles%20de%20metiers%202025.pdf"
+    titre: "APEC – Les rémunérations des cadres dans 111 familles de métiers, édition 2025 (décembre 2025)"
+    consulte_le: 2026-10-02
+  - url: "https://formations.unistra.fr/fr/formations/diplome-d-universite-du-diu-DU/du-ceipi-FH181/diplome-d-etudes-internationales-de-la-propriete-industrielle-option-brevets-d-invention-cycle-accelere-PR1151.html"
+    titre: "Université de Strasbourg (CEIPI) – DU brevets d’invention, cycle accéléré (2026-2027)"
+    consulte_le: 2026-10-02
+  - url: "https://formations.unistra.fr/fr/formations/master-MAS/master-management-de-l-innovation-ME172/strategie-de-la-propriete-intellectuelle-et-innovation-sp2i-sfc-PR860.html"
+    titre: "Université de Strasbourg – Master Management de l’innovation, parcours SP2I (2026-2027)"
+    consulte_le: 2026-10-02
+  - url: "https://www.francecompetences.fr/recherche/rncp/42365/"
+    titre: "France compétences – RNCP42365 Master Management de l’innovation"
+    consulte_le: 2026-10-02
+notes: >-
+  Pas d’emploi-type REFERENS III dédié (la PI est une activité de J2B43). ROME : fiche
+  H1212 ; l’appellation « Ingénieur / Ingénieure en propriété industrielle » est rattachée,
+  elle, à la fiche H1206 (Ingénieur R&D en industrie). Rémunération : chiffre de famille
+  de métiers du privé (qui inclut les affaires réglementaires), pas du seul ingénieur
+  brevet ni de la recherche publique. Indications non retenues : APEC fiche métier,
+  « 80 % entre 33 k€ et 68 k€ (moyenne 49 k€) » proposés dans les offres d’emploi
+  (pas une enquête) ; ONISEP, salaire débutant « à partir de 2750 euros brut par mois »
+  sans source ni population. Le DU du CEIPI exige un master et un an d’expérience en PI ;
+  un DU n’a pas de code RNCP.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 7), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Ingénieur·e brevet en cabinet de conseil en PI"   # source: [CURIE] p. 7
+    metier: null
+  - libelle: "Conseil en PI"   # source: [CURIE] p. 7
+    metier: "conseil-propriete-industrielle"
+  - libelle: "Ingénieur·e PI en entreprise"   # source: [CURIE] p. 7
+    metier: null
+  - libelle: "Chargé·e de transfert technologique"   # source: [CURIE] p. 7
+    metier: "transfert-de-technologie"

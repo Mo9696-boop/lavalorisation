@@ -1,0 +1,51 @@
+# Ressources — lot E du 2026-10-23.
+id: semantic-scholar
+titre: "Semantic Scholar"
+type: outil
+organisme: "Ai2"
+url: "https://www.semanticscholar.org/"
+langue: en
+section: ressources
+resume: "Moteur de recherche gratuit de littérature scientifique, appuyé sur l’intelligence artificielle, créé par l’institut à but non lucratif Ai2. Il propose une liseuse d’articles et ouvre ses données par une API."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Quels articles comptent sur ce sujet ?"
+etapes: []
+sans_etapes: blocage
+cas_usage:
+  - "Faire un état de l’art rapide"
+  - "Lire un article avec la liseuse intégrée"
+  - "Extraire des données par l’API"
+forces:
+  - "Gratuit, porté par un institut à but non lucratif"
+  - "Liseuse d’articles (Semantic Reader)"
+  - "API et jeux de données ouverts"
+limites:
+  - "Interface en anglais"
+  - "Compte nécessaire pour certaines fonctions"
+chiffres:
+  - valeur: 200000000
+    unite: null
+    libelle: "articles scientifiques indexés au minimum"
+    source: "https://www.semanticscholar.org/about"
+    consulte_le: 2026-10-23
+liens:
+  - hal
+  - google-patents
+organisation: null
+logo: null
+sources:
+  - url: "https://www.semanticscholar.org/about"
+    document: null
+    titre: "Semantic Scholar — About"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

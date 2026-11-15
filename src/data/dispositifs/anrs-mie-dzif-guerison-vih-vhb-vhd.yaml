@@ -1,0 +1,84 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+id: anrs-mie-dzif-guerison-vih-vhb-vhd
+nom: AAP ANRS MIE-DZIF guérison VIH, VHB, VHD
+nom_complet: Appel à projets conjoint ANRS MIE-DZIF pour la recherche sur la guérison du VIH, du VHB et du VHD
+categorie: subvention
+niveau: national
+operateur: financeur-anrs-mie
+financeurs:
+- financeur-anrs-mie
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- maladies infectieuses
+montant_min: 300000
+montant_max: 500000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Projet co-coordonné par une équipe française et une équipe allemande, visant explicitement la guérison du VIH ou du
+  VHB/VHD, avec une trajectoire translationnelle.
+calendrier:
+  type: date-limite
+  note: Appel conjoint franco-allemand, budget total de 2 millions d'euros ; dépôt en anglais sur la plateforme Apogée de l'ANRS MIE.
+echeances:
+  - type: ouverture
+    date: '2026-10-26'
+    precision: jour
+    libelle: Appel conjoint ANRS MIE-DZIF
+    source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+  - type: cloture
+    date: '2027-01-12'
+    precision: jour
+    libelle: Appel conjoint ANRS MIE-DZIF (23 h 59)
+    source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+  - type: resultats
+    date: '2027-05-01'
+    precision: mois
+    libelle: Notification des résultats
+    source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+delai_decision:
+  mois: 4
+  libelle: "Clôture le 12 janvier 2027, notification des résultats en mai 2027."
+  source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+  consulte_le: '2026-10-28'
+site_web: https://anrs.fr
+page_officielle: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+statut: actif
+sources:
+- url: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+  document: null
+  titre: Appel à projets conjoint pour la recherche sur la guérison du VIH, du VHB et du VHD — ANRS MIE
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANRS Maladies infectieuses émergentes
+financeurs_noms:
+- ANRS Maladies infectieuses émergentes
+- German Center for Infection Research (DZIF)
+resume: Projets franco-allemands de 300 000 à 500 000 € vers la guérison du VIH et des hépatites B et Delta.
+region: null
+conditions:
+- Une équipe française et une équipe allemande co-coordonnent le projet
+- Au plus deux équipes partenaires supplémentaires par pays
+- Objectif explicite de guérison du VIH ou du VHB/VHD
+- Trajectoire translationnelle claire vers une application clinique
+- Projet de 24 ou 36 mois
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en anglais sur la plateforme Apogée
+    delai: null
+  - etape: comite
+    libelle: Évaluation par un comité d'experts internationaux indépendants
+    delai: null
+  - etape: resultats
+    libelle: Notification des résultats
+    delai: mai 2027
+  audition: null
+  source: https://anrs.fr/financements/tous-les-appels-a-projets/appel-projets-conjoint-recherche-vih-vhb-vhd/
+  consulte_le: '2026-10-28'

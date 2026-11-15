@@ -1,0 +1,771 @@
+---
+/**
+ * La page d’un métier de la valorisation : /carriere/metiers/<slug>.
+ *
+ * Deux sources, chacune à sa place :
+ *  - la LISTE (famille, ordre, titre, phrase de mission) : src/lib/metiers.ts,
+ *    la même que lisent l’accordéon de l’accueil et /carriere/metiers-et-parcours ;
+ *  - le DÉTAIL (missions, compétences, formations, fiches officielles, sources) :
+ *    la collection `metiers`, une fiche YAML par métier dans src/data/metiers.
+ *
+ * Les deux doivent concorder : un métier sans fiche, une fiche sans métier, un
+ * titre qui diffère ou une passerelle vers une fiche inconnue font échouer le
+ * build, plutôt que de publier une page fausse ou un lien mort.
+ *
+ * Règle zéro à l’écran : un bloc vide n’est pas comblé. Il reste visible et dit
+ * ce qui manque — c’est une information pour qui cherche ce métier
+ * (« Aucune enquête de rémunération publiée » n’est pas un oubli du site).
+ *
+ * Même grammaire que la fiche d’une organisation : une colonne principale qui
+ * se lit, une colonne latérale qui se vérifie (fiches officielles, sources).
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import SectionPage from '../../../layouts/SectionPage.astro';
+import { ARCHITECTURE } from '../../../lib/architecture';
+import { TOUS_LES_METIERS, urlMetier } from '../../../lib/metiers';
+import FigureMetier from '../../../components/FigureMetier.astro';
+import { motsDe } from '../../../lib/carriere';
+import { dateLongue } from '../../../lib/fiche-orga';
+
+export async function getStaticPaths() {
+  const fiches = await getCollection('metiers');
+  const parSlug = new Map(fiches.map((f) => [f.data.id, f]));
+  const erreurs: string[] = [];
+
+  for (const f of fiches) {
+    if (f.id !== f.data.id) erreurs.push(`${f.id}.yaml : id « ${f.data.id} » différent du nom de fichier`);
+    if (!TOUS_LES_METIERS.some((m) => m.slug === f.data.id))
+      erreurs.push(`${f.data.id}.yaml : aucune entrée dans src/lib/metiers.ts`);
+    for (const p of f.data.passerelles)
+      if (p.metier && !parSlug.has(p.metier))
+        erreurs.push(`${f.data.id}.yaml : passerelle vers « ${p.metier} », fiche inconnue`);
+  }
+  for (const m of TOUS_LES_METIERS) {
+    const f = parSlug.get(m.slug);
+    if (!f) erreurs.push(`metiers.ts : « ${m.titre} » n’a pas de fiche src/data/metiers/${m.slug}.yaml`);
+    else if (f.data.metier !== m.titre)
+      erreurs.push(`${m.slug} : titre « ${f.data.metier} » (YAML) ≠ « ${m.titre} » (metiers.ts)`);
+  }
+  if (erreurs.length) throw new Error(`Fiches métiers incohérentes :\n- ${erreurs.join('\n- ')}`);
+
+  return TOUS_LES_METIERS.map((m) => ({
+    params: { slug: m.slug },
+    props: { slug: m.slug },
+  }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const metier = TOUS_LES_METIERS.find((m) => m.slug === slug)!;
+const fiches = await getCollection('metiers');
+const fiche = fiches.find((f) => f.data.id === slug)!.data;
+const titreDe = (s: string) => TOUS_LES_METIERS.find((m) => m.slug === s)?.titre ?? s;
+
+/* Le fil : Accueil / Carrière / Métiers et parcours / <métier>, lu dans l’arborescence. */
+const menu = ARCHITECTURE.find((m) => m.slug === 'carriere')!;
+const categorie = menu.categories.find((c) => c.metiers)!;
+const fil = [
+  { href: `/${menu.slug}`, label: menu.titre },
+  { href: `/${menu.slug}/${categorie.slug}`, label: categorie.titre },
+];
+
+/* Évolutions : les passerelles de la fiche, et les fiches qui citent celle-ci. */
+const passerelles = fiche.passerelles;
+const citeePar = fiches
+  .filter((f) => f.data.id !== slug && f.data.passerelles.some((p) => p.metier === slug))
+  .map((f) => f.data.id)
+  .sort((a, b) => TOUS_LES_METIERS.findIndex((m) => m.slug === a) - TOUS_LES_METIERS.findIndex((m) => m.slug === b));
+const voisins = metier.famille.metiers.filter((m) => m.slug !== slug);
+/* « Et après ? » : chaque métier une seule fois — la passerelle d’abord, puis
+   « cité par », puis « même famille ». */
+const passerellesSeules = passerelles.filter(
+  (p, i) => !p.metier || passerelles.findIndex((q) => q.metier === p.metier) === i,
+);
+const dejaVus = new Set(passerelles.map((p) => p.metier).filter((m): m is string => !!m));
+const citeeParSeuls = citeePar.filter((s) => !dejaVus.has(s));
+citeeParSeuls.forEach((s) => dejaVus.add(s));
+const voisinsSeuls = voisins.filter((m) => !dejaVus.has(m.slug));
+/* Niveau d’accès : chaque ligne avec sa source (deux sources peuvent différer). */
+const niveaux = fiche.formations_acces.map((n) =>
+  typeof n === 'string' ? { source: null as string | null, niveau: n } : n,
+);
+/* Après « Source : », minuscule initiale (« licence »), sauf sigle (« DUT »). */
+const apresDeuxPoints = (t: string) => (/^[A-ZÉ][a-zé]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
+
+/* Provenance : la fiche C.U.R.I.E. quand elle existe, sinon les organismes cités. */
+const ficheCurie = fiche.fiches_officielles.find((f) => f.organisme === 'Réseau C.U.R.I.E.') ?? null;
+const autresOrganismes = [
+  ...new Set(
+    fiche.fiches_officielles
+      .filter((f) => f !== ficheCurie)
+      .map((f) =>
+        f.organisme.includes('REFERENS')
+          ? 'REFERENS III'
+          : f.organisme.includes('ROME')
+            ? 'ROME'
+            : f.organisme.startsWith('Légifrance')
+              ? 'code de la propriété intellectuelle'
+              : f.organisme,
+      ),
+  ),
+];
+const dates = fiche.sources.map((s) => s.consulte_le).sort();
+const derniereConsultation = dateLongue(dates[dates.length - 1] ?? null);
+
+/* Les sources affichées sont les pages publiques ; un document interne n’est pas montré. */
+const sources = fiche.sources.filter((s) => s.url);
+const lienRncp = (code: string) => `https://www.francecompetences.fr/recherche/rncp/${code.replace(/^RNCP/, '')}/`;
+const hoteDe = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+type Rem = CollectionEntry<'metiers'>['data']['remuneration'];
+const rem: Rem = fiche.remuneration;
+
+/* Les mots à connaître : ceux qui figurent dans le titre ou la phrase du métier. */
+const mots = motsDe(`${metier.titre} ${metier.mission}`);
+---
+
+<SectionPage
+  titre={metier.titre}
+  description={metier.mission}
+  fil={fil}
+  gabarit={false}
+  etiquetteChapo="En une phrase"
+>
+  <p slot="tete" class="rattachement" data-pagefind-meta="section:Carrière et orientation">
+    <span class="rattachement__famille">Famille : {metier.famille.label}</span>
+    {metier.evolution && <span class="rattachement__evolution">Évolution de carrière</span>}
+  </p>
+  <div slot="tete" class="metier-fig">
+    <FigureMetier slug={slug} />
+  </div>
+
+  <div
+    class="colonnes"
+    data-pagefind-body
+    data-pagefind-meta={`title:${metier.titre}`}
+  >
+    <div class="principal">
+      {
+        (mots.length > 0 || fiche.appellations.length > 0) && (
+          <div class="reperes">
+            {fiche.appellations.length > 0 && (
+              <p class="reperes__aussi">
+                <span class="reperes__label">Aussi appelé</span>
+                {fiche.appellations.join(' · ')}
+              </p>
+            )}
+            {mots.length > 0 && (
+              <div class="reperes__mots">
+                <span class="reperes__label">Les mots à connaître</span>
+                <dl>
+                  {mots.map((m) => (
+                    <div>
+                      <dt>{m.terme}</dt>
+                      <dd>{m.sens}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+          </div>
+        )
+      }
+
+      <section aria-labelledby="t-missions">
+        <h2 class="titre-bloc" id="t-missions">Ce que fait ce métier</h2>
+        <ul class="tirets">
+          {fiche.missions.map((m) => <li>{m}</li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-competences">
+        <h2 class="titre-bloc" id="t-competences">Ce qu’il faut savoir faire</h2>
+        {
+          fiche.competences.length > 0 ? (
+            <ul class="tirets">
+              {fiche.competences.map((c) => <li>{c}</li>)}
+            </ul>
+          ) : (
+            <p class="manque">Aucune des sources consultées ne publie de liste de compétences pour ce métier.</p>
+          )
+        }
+      </section>
+
+      <section aria-labelledby="t-acces">
+        <h2 class="titre-bloc" id="t-acces">Comment y arriver</h2>
+        <h3 class="sous-titre">Niveau demandé</h3>
+        {
+          niveaux.length > 0 ? (
+            <ul class="tirets">
+              {niveaux.map((n) => (
+                <li>
+                  {n.source && <span class="niveau__source">{n.source} : </span>}
+                  {n.source ? apresDeuxPoints(n.niveau) : n.niveau}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="manque">Aucun niveau d’accès n’est publié pour ce métier.</p>
+          )
+        }
+        <h3 class="sous-titre">Exemples de formations</h3>
+        {
+          fiche.formations_exemples.length > 0 ? (
+            <ul class="formations">
+              {fiche.formations_exemples.map((f) => (
+                <li class="formation">
+                  <a class="formation__nom" href={f.url} rel="noopener">
+                    {f.nom}
+                  </a>
+                  <span class="formation__meta">
+                    <span>{f.etablissement}</span>
+                    <span class="formation__niveau">{f.niveau}</span>
+                    {f.rncp ? (
+                      <a class="formation__rncp" href={lienRncp(f.rncp)} rel="noopener">
+                        {f.rncp}
+                      </a>
+                    ) : (
+                      <span class="formation__rncp formation__rncp--sans">sans code RNCP</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="manque">Aucune formation diplômante trouvée qui mène explicitement à ce métier.</p>
+          )
+        }
+      </section>
+
+      <section aria-labelledby="t-employeurs">
+        <h2 class="titre-bloc" id="t-employeurs">Où travailler</h2>
+        {
+          fiche.employeurs_types.length > 0 ? (
+            <ul class="tirets">
+              {fiche.employeurs_types.map((e) => <li>{e}</li>)}
+            </ul>
+          ) : (
+            <p class="manque">La fiche de référence ne nomme pas d’employeur pour ce métier.</p>
+          )
+        }
+      </section>
+
+      {
+        rem.valeur ? (
+          <section aria-labelledby="t-remuneration">
+            <h2 class="titre-bloc" id="t-remuneration">Salaire</h2>
+            <div class="remuneration">
+              <p class="remuneration__valeur">{rem.valeur}</p>
+              {rem.population && <p class="remuneration__population">{rem.population}</p>}
+              {rem.source && (
+                <a class="remuneration__source" href={rem.source} rel="noopener">
+                  source{rem.annee ? ` ${rem.annee}` : ''} : {hoteDe(rem.source)}
+                </a>
+              )}
+            </div>
+          </section>
+        ) : (
+          /* Aucune enquête : une ligne, pas un bloc. Les fourchettes d’offres
+             d’emploi ou de fiches d’orientation ne sont pas des enquêtes. */
+          <p class="salaire-vide">
+            <b>Salaire</b> : aucune enquête de rémunération publiée pour ce métier.
+          </p>
+        )
+      }
+
+      {
+        (passerellesSeules.length > 0 || citeeParSeuls.length > 0 || voisinsSeuls.length > 0) && (
+          <section aria-labelledby="t-evolutions">
+            <h2 class="titre-bloc" id="t-evolutions">Et après ?</h2>
+            {passerellesSeules.length > 0 && (
+              <>
+                <p class="consigne">Vers où ce métier peut mener, selon le référentiel C.U.R.I.E. :</p>
+                <ul class="liens-metiers">
+                  {passerellesSeules.map((p) =>
+                    p.metier ? (
+                      <li>
+                        <a href={urlMetier(p.metier)}>{titreDe(p.metier)}</a>
+                      </li>
+                    ) : (
+                      <li class="liens-metiers__hors">
+                        {p.libelle}
+                        <span class="liens-metiers__note">pas de fiche sur le site</span>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </>
+            )}
+            {citeeParSeuls.length > 0 && (
+              <>
+                <p class="consigne">Métiers dont la fiche cite celui-ci comme passerelle :</p>
+                <ul class="liens-metiers">
+                  {citeeParSeuls.map((s) => (
+                    <li>
+                      <a href={urlMetier(s)}>{titreDe(s)}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {voisinsSeuls.length > 0 && (
+              <>
+                <p class="consigne">Dans la même famille :</p>
+                <ul class="liens-metiers">
+                  {voisinsSeuls.map((m) => (
+                    <li>
+                      <a href={urlMetier(m.slug)}>{m.titre}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="lateral" aria-label="Fiches officielles et sources">
+      <h2 class="titre-bloc">Fiches officielles</h2>
+      <ul class="fiches">
+        {
+          fiche.fiches_officielles.map((f) => (
+            <li class="fiche-off">
+              <span class="fiche-off__organisme">
+                {f.organisme}
+                {f.code && <span class="fiche-off__code">{f.code}</span>}
+              </span>
+              <a href={f.url} rel="noopener">
+                {f.intitule}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="titre-bloc">Sources</h2>
+      <ul class="sources">
+        {
+          sources.map((s) => (
+            <li>
+              <a href={s.url!} rel="noopener">
+                {s.titre}
+              </a>
+              <span class="sources__date">consulté le {dateLongue(s.consulte_le)}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="provenance">
+        {
+          ficheCurie ? (
+            <>
+              Description d’après la fiche « {ficheCurie.intitule} » du référentiel des métiers du{' '}
+              <a href="/organisation/organisme-reseau-curie">Réseau C.U.R.I.E.</a>
+              {/* « C.U.R.I.E. » finit déjà par un point : on n’en ajoute un
+                  que derrière la liste des équivalences. */}
+              {autresOrganismes.length > 0 && <> ; équivalences : {autresOrganismes.join(', ')}.</>}
+            </>
+          ) : (
+            <>
+              Ce métier n’a pas de fiche propre dans le référentiel du{' '}
+              <a href="/organisation/organisme-reseau-curie">Réseau C.U.R.I.E.</a> : page établie
+              d’après {autresOrganismes.join(', ')}.
+            </>
+          )
+        }{' '}
+        Sources consultées le {derniereConsultation}.
+      </p>
+    </aside>
+  </div>
+</SectionPage>
+
+<style>
+  .rattachement {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-3);
+    margin: var(--e-4) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  /* La figure du métier : sous le chapô au téléphone, à droite du titre
+     sur grand écran (la bande d'en-tête devient une grille à deux colonnes,
+     sur cette page seulement). */
+  .metier-fig {
+    margin-top: var(--e-6);
+  }
+  @media (min-width: 60rem) {
+    :global(.tete > .enveloppe) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      column-gap: var(--e-12);
+      align-items: start;
+    }
+    :global(.tete > .enveloppe > *) {
+      grid-column: 1;
+    }
+    .metier-fig {
+      grid-column: 2;
+      grid-row: 1 / span 5;
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+  .rattachement__evolution {
+    padding: 0 var(--e-1);
+    border: 1px solid var(--encre-3);
+    border-radius: var(--r-2);
+  }
+
+  .colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--e-10);
+  }
+  .principal,
+  .lateral {
+    min-width: 0;
+  }
+  /* Les liens de la page : le bleu d'interaction du site, comme dans la prose
+     (systeme.css, .prose a), jamais le bleu par défaut du navigateur. */
+  .colonnes :where(a) {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .colonnes :where(a):hover {
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 60rem) {
+    .colonnes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-8);
+    }
+  }
+
+  .titre-bloc {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: var(--e-8) 0 var(--e-4);
+  }
+  .principal > section:first-child > .titre-bloc,
+  .lateral > .titre-bloc:first-child {
+    margin-top: 0;
+  }
+  .sous-titre {
+    margin: var(--e-5) 0 var(--e-3);
+    padding-bottom: var(--e-2);
+    border-bottom: 1.5px solid var(--encre);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .titre-bloc + .sous-titre {
+    margin-top: 0;
+  }
+
+  /* Listes à tiret : le même geste que les voies de valorisation des fiches. */
+  .tirets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    max-width: 72ch;
+  }
+  .tirets li {
+    position: relative;
+    padding-left: var(--e-5);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+  }
+  .tirets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 12px;
+    height: 2px;
+    background: var(--encre-2);
+  }
+
+  /* Un bloc vide dit ce qui manque : signalé aussi par la forme (pointillé),
+     la couleur seule ne suffirait pas. */
+  .manque {
+    margin: 0;
+    padding-left: var(--e-5);
+    font-style: italic;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 72ch;
+  }
+
+  /* Les repères : deux lignes de lecture, sans cadre. */
+  .reperes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-5);
+    margin: 0 0 var(--e-10);
+    padding-bottom: var(--e-6);
+    border-bottom: 1px solid var(--filet);
+    max-width: 72ch;
+  }
+  .reperes__label {
+    display: block;
+    margin-bottom: var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .reperes__aussi {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+  }
+  .reperes__mots dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-interface);
+  }
+  .reperes__mots dt {
+    display: inline;
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .reperes__mots dt::after {
+    content: ' : ';
+    font-weight: 400;
+  }
+  .reperes__mots dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .appellations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .appellations li {
+    padding: 2px var(--e-2);
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    overflow-wrap: anywhere;
+  }
+
+  .formations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .formation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    padding: var(--e-3) 0;
+    border-bottom: 1px solid var(--filet);
+  }
+  .formation__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    overflow-wrap: anywhere;
+  }
+  .formation__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-3);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .formation__niveau,
+  .formation__rncp {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+  }
+  .formation__rncp--sans {
+    color: var(--texte-2);
+  }
+
+  .remuneration {
+    max-width: 72ch;
+  }
+  .salaire-vide {
+    margin: var(--e-8) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .salaire-vide b {
+    font-family: var(--f-titre);
+    color: var(--texte);
+  }
+  .niveau__source {
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .remuneration--vide .remuneration__valeur {
+    font-size: var(--t-base);
+    color: var(--texte-2);
+  }
+  .remuneration__valeur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .remuneration__population {
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .remuneration__source {
+    display: inline-block;
+    margin-top: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  .remuneration__source:hover {
+    color: var(--primaire-texte);
+  }
+
+  .consigne {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .consigne:not(:first-of-type) {
+    margin-top: var(--e-5);
+  }
+  .liens-metiers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 0 var(--e-6);
+  }
+  .liens-metiers li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--filet);
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .liens-metiers a {
+    text-underline-offset: 3px;
+  }
+  .liens-metiers__hors {
+    color: var(--texte-2);
+    font-weight: 600;
+  }
+  .liens-metiers__note {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 400;
+  }
+
+  /* ---------------- Colonne latérale ---------------- */
+  .fiches,
+  .sources {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+  }
+  .fiche-off {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: var(--e-3);
+    border-bottom: 1px solid var(--filet);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    overflow-wrap: anywhere;
+  }
+  .fiche-off__organisme {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .fiche-off__code {
+    padding: 0 var(--e-1);
+    border: 1px solid var(--encre-3);
+    border-radius: var(--r-2);
+    color: var(--texte);
+  }
+  .sources li {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    overflow-wrap: anywhere;
+  }
+  .sources__date {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .provenance {
+    margin-top: var(--e-6);
+    padding: var(--e-3) 0 0;
+    border-top: 1px solid var(--encre-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .provenance a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .provenance a:hover {
+    color: var(--primaire-texte);
+  }
+</style>

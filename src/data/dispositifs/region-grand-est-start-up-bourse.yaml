@@ -1,0 +1,62 @@
+# Fusion des lots lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: region-grand-est-start-up-bourse
+nom: Grand Est Start-Up — Bourse
+nom_complet: Grand Est Start-Up — volet 1 Bourse
+categorie: subvention
+niveau: regional
+operateur: financeur-region-grand-est
+financeurs:
+- financeur-region-grand-est
+stades:
+- incubation
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: 30000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Porteur de projet dans les six mois avant l'immatriculation, prescrit par un incubateur du réseau des incubateurs d'excellence
+  du Grand Est.
+calendrier:
+  type: null
+  note: >-
+    La page régionale indique que la Bourse Start-up (volet 1) est toujours mobilisable ; le dispositif sera remplacé par
+    de nouvelles aides régionales disponibles à compter du 11 janvier 2027.
+site_web: https://www.grandest.fr
+page_officielle: https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/
+statut: actif
+sources:
+- url: https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/
+  document: null
+  titre: Grand Est Start-Up — Région Grand Est
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Grand Est
+financeurs_noms:
+- Région Grand Est
+resume: Bourse régionale versée au porteur juste avant la création de sa start-up.
+region: Grand Est
+conditions:
+- Incubé dans un incubateur d'excellence du Grand Est
+- Apport personnel en capital d'au moins 5 000 €, ou 1 000 € pour un étudiant entrepreneur
+- Projet dans les thèmes prioritaires de la stratégie de spécialisation intelligente (S3) du Grand Est
+- Implantation de l'activité dans le Grand Est
+- Plan de financement cohérent
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: lettre d'intention adressée au Président de la Région
+    delai: null
+  - etape: dossier
+    libelle: dépôt du dossier sur la plateforme dédiée si le projet répond aux critères
+    delai: null
+  audition: null
+  source: https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/
+  consulte_le: '2026-10-22'

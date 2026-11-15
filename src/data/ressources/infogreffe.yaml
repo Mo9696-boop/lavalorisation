@@ -1,0 +1,82 @@
+# Ressources — lot E du 2026-10-23.
+id: infogreffe
+titre: "Infogreffe"
+type: outil
+organisme: "Greffiers des tribunaux de commerce"
+url: "https://www.infogreffe.fr/"
+langue: fr
+section: ressources
+resume: "Le site des greffes des tribunaux de commerce. On y cherche une entreprise et on y commande ses documents certifiés : extrait Kbis, statuts, comptes annuels, état d’endettement, procédures collectives. Utile pour un dossier de licence ou d’entrée au capital."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+  - "Juriste"
+acces: freemium
+langues:
+  - fr
+question: "Quels documents officiels prouvent la solidité de ce partenaire ?"
+etapes:
+  - geste: taper
+    titre: Chercher Aledia par son SIREN
+    cible: SIREN / SIRET*
+    saisie: '537455982'
+    resultat: '« Entreprises (1) » : Aledia, Champagnier, 2611Z - Fabrication de composants électroniques.'
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir la fiche de l’entreprise
+    cible: Aledia
+    saisie: null
+    resultat: « Active », inscrite au R.C.S Grenoble, première immatriculation le 24/10/2011.
+    adresse: null
+  - geste: lire
+    titre: Lire l’activité et les dirigeants
+    cible: Activité de Aledia
+    saisie: null
+    resultat: 'Chiffre d’affaires 2024 : 527 K€ ; 9 dirigeants et représentants listés.'
+    adresse: null
+  - geste: lire
+    titre: Repérer les documents certifiés utiles
+    cible: Situation judiciaire
+    saisie: null
+    resultat: « Aucun document disponible » ; Kbis, état d’endettement, comptes annuels à commander.
+    adresse: null
+cas_usage:
+  - "Joindre un Kbis certifié à un contrat de licence"
+  - "Vérifier les nantissements avant une cession de brevet"
+  - "Lire les statuts d’une start-up avant d’entrer au capital"
+forces:
+  - "Documents certifiés par les greffiers"
+  - "État d’endettement : privilèges, nantissements, sûretés"
+  - "Historique complet des modifications au RCS"
+limites:
+  - "Documents officiels payants, à commander à l’unité ou en pack"
+  - "Limité aux entreprises inscrites au RCS"
+chiffres: []
+liens:
+  - annuaire-entreprises
+  - bpifrance-creation
+organisation: null
+logo: null
+sources:
+  - url: "https://www.infogreffe.fr/"
+    document: null
+    titre: "Infogreffe — accueil (recherche, liste des documents)"
+    consulte_le: 2026-10-23
+  - url: "https://www.infogreffe.fr/kbis-documents"
+    document: null
+    titre: "Infogreffe — Kbis & documents (extraits officiels, copies certifiées, packs)"
+    consulte_le: 2026-10-23
+  - url: "https://www.infogreffe.fr/recherche-entreprise-dirigeant/resultats-de-recherche?recherche=Entreprises&sirenOrSiret=537455982"
+    document: null
+    titre: 'Infogreffe — résultats « SIREN / SIRET : 537455982 »'
+    consulte_le: 2026-10-23
+  - url: "https://www.infogreffe.fr/entreprise/aledia/537455982/5848d20b-bb09-4f08-afc5-361b3b05fb79"
+    document: null
+    titre: Infogreffe — fiche Aledia (537 455 982)
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

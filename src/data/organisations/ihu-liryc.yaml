@@ -1,0 +1,76 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - ville : Pessac (adresse publiee par l'institut) et non Bordeaux
+id: ihu-liryc
+nom: "IHU Liryc"
+nom_complet: "Institut de rythmologie et modélisation cardiaque"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: null
+chef_de_file: "Fondation Bordeaux Université"
+rattachement: null
+nature: null
+ville:
+  - "Pessac"
+site_web: "https://www.ihu-liryc.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Rythmologie et modélisation cardiaque"
+mission: "Étudier les troubles du rythme cardiaque et améliorer leur prise en charge en combinant clinique, imagerie et modélisation numérique."
+ecosysteme: "Partenaires du projet déclarés à l’ANR : CNRS, Inria, Inserm, CHU de Bordeaux, Université de Bordeaux. Membre du consortium MEDITWIN (jumeaux numériques), annoncé le 11 décembre 2023."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: "IHU — premier appel IHU (Investissements d’avenir), sélection 2011"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (Investissements d’avenir), montant cumulé, juin 2011 – décembre 2028"
+    valeur: 69113151
+    annee: 2026
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-10-IAHU-0004"
+  - indicateur: "Financement complémentaire de l’ANR pour 2020-2024, après l’évaluation internationale"
+    valeur: 16
+    annee: 2019
+    unite: "M€"
+    source: "https://web.archive.org/web/20220929004825/https://ihu-liryc.fr/fr/actualites/b/liryc-financement-complementaire-de-16m-par-anr/"
+direction: []
+sources:
+  - document: "cartographie_valorisation_recherche_france.pdf"
+    titre: "Cartographie écosystémique de la valorisation de la recherche en France"
+    consulte_le: 2026-09-04
+  - url: "https://anr.fr/ProjetIA-10-IAHU-0004"
+    titre: "ANR, fiche du projet 10-IAHU-0004 (LIRYC)"
+    consulte_le: 2026-10-03
+  - url: "https://web.archive.org/web/20220929004825/https://ihu-liryc.fr/fr/actualites/b/liryc-financement-complementaire-de-16m-par-anr/"
+    titre: "IHU Liryc, « 16 M€ complémentaires attribués par l’ANR » (12 novembre 2019, copie archivée)"
+    consulte_le: 2026-10-03
+  - url: "https://anr.fr/fileadmin/documents/2024/France2030-IHU-synthese-suivi_2011-2022.pdf"
+    titre: "ANR, synthèse du suivi de l’action IHU 2011-2022"
+    consulte_le: 2026-10-03
+  - url: "https://www.ihu-liryc.fr/"
+    titre: "Site de l’IHU Liryc"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Adresse indiquée par l’institut : hôpital Xavier-Arnozan, avenue du Haut-Lévêque, 33604 Pessac."
+note_publique: "Adresse indiquée par l’institut : hôpital Xavier-Arnozan, avenue du Haut-Lévêque, 33604 Pessac."

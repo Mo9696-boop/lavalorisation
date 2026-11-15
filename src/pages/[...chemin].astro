@@ -1,0 +1,1515 @@
+---
+/**
+ * Route unique de l'arborescence.
+ *
+ * Un seul catch-all résout les trois niveaux de pages, dans cet ordre :
+ *   /<menu>                       — les catégories, en boutons
+ *   /<menu>/<categorie>           — les sous-catégories, en boutons
+ *   /<menu>/<categorie>/<sous>    — la grille des organisations
+ * puis, en dernier recours, les pages éditoriales MDX.
+ *
+ * Les trois niveaux partagent une seule route parce qu'ils partagent une seule
+ * logique : descendre d'un cran en pressant un bouton. Les éclater en trois
+ * fichiers ferait dériver leur mise en page l'un de l'autre. Toutes, MDX
+ * comprises, portent le même en-tête : celui de SectionPage.astro.
+ *
+ * Transition entre pages : le titre et la barre du bouton pressé portent
+ * `view-transition-name: vt-<slug>` (et `vt-<slug>-trait`), le titre et le
+ * soulignement de la page d'arrivée les mêmes noms. Le slug est le dernier
+ * segment de l'adresse, des deux côtés — c'est ce qui les fait se rejoindre.
+ */
+import { getCollection, render } from 'astro:content';
+import SectionPage from '../layouts/SectionPage.astro';
+import BoutonNav from '../components/BoutonNav.astro';
+import TuileOrga from '../components/TuileOrga.astro';
+import ListeOrgas from '../components/ListeOrgas.astro';
+import MiniEchelle from '../components/MiniEchelle.astro';
+import {
+  ARCHITECTURE,
+  toutesLesSousCategories,
+  categorieUnique,
+  sousUnique,
+  urlCategorie,
+  urlSous,
+  LIBELLES_TYPE,
+  compteEnClair,
+  type Categorie,
+  type Menu,
+  type SousCategorie,
+} from '../lib/architecture';
+import { boutonsParTypes, compterParTypes, estRecensee, type Bouton } from '../lib/organisations';
+import { FAMILLES, familleDuDomaine } from '../lib/familles-conseil';
+import { FAMILLES_RECRUTEMENT } from '../lib/recrutement';
+import { ZONES, zoneDe } from '../lib/incubateurs';
+import { STADES } from '../content.config';
+import { FAMILLES as FAMILLES_METIERS, NOMBRE_METIERS, urlMetier } from '../lib/metiers';
+import FigureMetier from '../components/FigureMetier.astro';
+import { NOMS_STADES, type CleStade } from '../lib/stades';
+import Echelle from '../components/Echelle.astro';
+import PorteStades from '../components/PorteStades.astro';
+import Operateurs from '../components/Operateurs.astro';
+import { financeursRecenses, tousLesDispositifs } from '../lib/financement';
+import Calendrier from '../components/Calendrier.astro';
+import ParcoursTypes from '../components/ParcoursTypes.astro';
+/* Rubrique Carrière seulement : l'explication « C'est quoi ? » et des listes
+   aérées à la place des grilles de tuiles (retour du propriétaire, 2026-10-09). */
+import CestQuoi from '../components/carriere/CestQuoi.astro';
+import { PICTOS, couleurFamille, couleurGroupe } from '../lib/ecosysteme-visuel';
+import Chemin from '../components/carriere/Chemin.astro';
+import SchemaCarriere from '../components/carriere/SchemaCarriere.astro';
+import ListePepite from '../components/carriere/ListePepite.astro';
+import Icone from '../components/Icone.astro';
+import {
+  CARRIERE,
+  ENTREPRENEURIAT,
+  PEPITE,
+  METIERS,
+  FAMILLES_EN_CLAIR,
+  TROUVER_MON_PEPITE,
+  FAIRE_LA_DEMANDE,
+} from '../lib/carriere';
+/* Écosystème et Conseil : le même « C'est quoi ? » en tête (2026-10-11). */
+import { ECOSYSTEME, CATEGORIES_ECOSYSTEME, CONSEIL, BESOINS_CONSEIL } from '../lib/explications-ecosysteme';
+
+export async function getStaticPaths() {
+  /*
+   * Pages MDX rendues obsolètes par la nouvelle arborescence : leurs annuaires
+   * sont désormais servis par /ecosysteme et /conseil. Les fichiers restent
+   * sur le disque — leur prose n'est pas perdue — mais ils ne produisent plus
+   * d'URL, pour qu'un même annuaire n'existe pas à deux adresses.
+   *
+   * Déclaré DANS getStaticPaths : Astro hoiste cette fonction hors du
+   * frontmatter, elle ne voit donc aucune constante déclarée à côté d'elle.
+   */
+  const remplacee = (id: string) =>
+    id === 'valorisation' ||
+    id.startsWith('valorisation/') ||
+    id === 'innovation' ||
+    id === 'incubateurs' ||
+    /* Les six pages de stade ont leur propre route, faite de figures :
+       src/pages/financement/[stade].astro (le MDX y reste lu, pour son titre,
+       sa description et une prose éventuelle). */
+    id.startsWith('financement/');
+
+  const chemins: { params: { chemin: string }; props: Record<string, unknown> }[] = [];
+
+  for (const menu of ARCHITECTURE) {
+    if (menu.lienDirect) continue; // servi par sa page MDX
+    /* Écosystème et Conseil : pas de page à une seule porte (voir
+       urlSous dans lib/architecture.ts). Un menu dont l'unique catégorie n'a
+       qu'une sous-catégorie montre directement la liste : /conseil. */
+    const seule = categorieUnique(menu);
+    if (seule) {
+      chemins.push({
+        params: { chemin: menu.slug },
+        props: { genre: 'sous', menu, categorie: seule, sous: seule.sous[0] },
+      });
+      continue;
+    }
+    chemins.push({ params: { chemin: menu.slug }, props: { genre: 'menu', menu } });
+
+    for (const categorie of menu.categories) {
+      /* Un outil a sa propre page (src/pages/<menu>/<slug>.astro). */
+      if (categorie.page) continue;
+      /* Une catégorie à une seule sous-catégorie montre sa liste chez elle :
+         /ecosysteme/organismes-nationaux. */
+      const unique = sousUnique(menu, categorie);
+      if (unique) {
+        chemins.push({
+          params: { chemin: `${menu.slug}/${categorie.slug}` },
+          props: { genre: 'sous', menu, categorie, sous: unique },
+        });
+        continue;
+      }
+      chemins.push({
+        params: { chemin: `${menu.slug}/${categorie.slug}` },
+        props: { genre: 'categorie', menu, categorie },
+      });
+
+      for (const sous of categorie.sous) {
+        chemins.push({
+          params: { chemin: `${menu.slug}/${categorie.slug}/${sous.slug}` },
+          props: { genre: 'sous', menu, categorie, sous },
+        });
+      }
+    }
+  }
+
+  const pris = new Set(chemins.map((c) => c.params.chemin));
+  const pages = await getCollection('pages');
+  for (const page of pages) {
+    if (pris.has(page.id) || remplacee(page.id)) continue;
+    chemins.push({ params: { chemin: page.id }, props: { genre: 'mdx', page } });
+  }
+
+  return chemins;
+}
+
+interface Props {
+  genre: 'menu' | 'categorie' | 'sous' | 'mdx';
+  menu?: Menu;
+  categorie?: Categorie;
+  sous?: SousCategorie;
+  page?: Awaited<ReturnType<typeof getCollection<'pages'>>>[number];
+}
+const { genre, menu, categorie, sous, page } = Astro.props as Props;
+/* Les pages de la rubrique Carrière ont leur propre présentation ; toutes les
+   autres rubriques restent exactement comme avant. */
+const carriere = genre !== 'mdx' && menu?.slug === 'carriere';
+/* Cabinets de recrutement : en Carrière, mais listés comme l'annuaire
+   (groupés par famille), pas région par région comme les Pépite. */
+const recrutement = genre === 'sous' && !!sous?.types.includes('cabinet-recrutement');
+
+/* Les six stades, dans l'ordre du schéma ; libellés dans src/lib/stades.ts. */
+const numeroDuStade = (cle: string) => STADES.indexOf(cle as CleStade) + 1; // 0 = inconnu
+
+/** Le nom de transition d'une page : son dernier segment d'adresse. */
+const vtDe = (chemin: string) => `vt-${chemin.split('/').filter(Boolean).pop()}`;
+
+/** Le stade d'une page MDX de /financement, lu dans sa propre déclaration. */
+const stadeDePage = (p: NonNullable<Props['page']>) => {
+  const cle = p.data.annuaire?.stades?.[0];
+  const n = cle ? numeroDuStade(cle) : 0;
+  return n > 0 ? { cle: cle!, n, nom: NOMS_STADES[cle as CleStade] } : null;
+};
+
+/* ---------- Niveau 1 : la page d'un menu ---------- */
+let categoriesAvecCompte: {
+  c: Categorie;
+  compte: number | null;
+  types: string[];
+  vide: boolean;
+}[] = [];
+if (genre === 'menu' && menu) {
+  categoriesAvecCompte = await Promise.all(
+    menu.categories.map(async (c) => {
+      /* Les types sont CONSERVÉS, et non plus seulement comptés : c'est eux
+         qui donnent son mot au compte affiché (« 13 SATT »). */
+      const types = c.sous.flatMap((s) => s.types);
+      const compte = types.length ? await compterParTypes(types) : null;
+      /* Une porte vide : ni sous-catégorie à compter, ni page fille. */
+      const vide = (compte === null || compte === 0) && !c.mdxEnfants && !c.metiers && !c.financeurs && !c.page;
+      return { c, compte, types, vide };
+    }),
+  );
+}
+
+/*
+ * L'explication d'une famille de l'Écosystème (2026-10-13) : la phrase
+ * d'ouverture, puis ce que le site en présente — « Voici les principales,
+ * présentées sur le site : 13 SATT, 29 PUI… », comptée sur les fiches —, puis
+ * les définitions. Pas de schéma : le texte s'étale sur deux colonnes
+ * (retour du propriétaire, 2026-10-14 : le schéma en cases ne servait à rien).
+ */
+let familleEco: { phrases: string[]; sources: { titre: string; url: string; court?: string }[] } | null = null;
+if (menu?.slug === 'ecosysteme' && categorie && CATEGORIES_ECOSYSTEME[categorie.slug]) {
+  const ex = CATEGORIES_ECOSYSTEME[categorie.slug];
+  const parts = (
+    await Promise.all(
+      categorie.sous.map(async (s) => {
+        const compte = await compterParTypes(s.types);
+        /* « 13 SATT » ; une sous-catégorie qui mêle plusieurs types (technopoles
+           et pôles) garde son titre plutôt que le mot générique « organisations ». */
+        const clair = compteEnClair(s.types, compte).replace(/^\d+\s+/, '');
+        const libelle = /^organisations?$/.test(clair) ? s.titre.charAt(0).toLowerCase() + s.titre.slice(1) : clair;
+        return { compte, libelle, titre: s.titre };
+      }),
+    )
+  )
+    /* L'ordre du menu (13 SATT, 29 PUI…), celui des boutons plus bas. */
+    .filter((p) => p.compte > 0);
+  /* Deux sous-catégories au même mot (« incubateurs » et « incubateurs ») :
+     chacune reprend alors son titre, pour qu'on les distingue (« 32
+     incubateurs de la recherche publique, 74 autres incubateurs… »). */
+  const doublons = new Set(parts.map((p) => p.libelle).filter((l, i, t) => t.indexOf(l) !== i));
+  categorie.sous.forEach((s) => {
+    const p = parts.find((x) => x.titre === s.titre);
+    if (p && doublons.has(p.libelle)) p.libelle = s.titre.charAt(0).toLowerCase() + s.titre.slice(1);
+  });
+  const liste = parts.map((p) => `${p.compte} ${p.libelle}`);
+  /* « 14 CRITT et CTI, et 83 technopoles… » : une virgule avant le dernier
+     « et » quand l'avant-dernier élément en contient déjà un. */
+  const dernierEt = liste.length > 1 && liste.at(-2)!.includes(' et ') ? ', et ' : ' et ';
+  const enumeration = liste.length > 1 ? `${liste.slice(0, -1).join(', ')}${dernierEt}${liste.at(-1)}` : (liste[0] ?? '');
+  familleEco = {
+    phrases: [
+      ex.intro,
+      ...(enumeration ? [`Voici les principales, présentées sur le site : ${enumeration}.`] : []),
+      ...ex.phrases,
+    ],
+    sources: ex.sources ?? [],
+  };
+}
+
+/* Les comptes en clair des portes de /financement, calculés depuis les données. */
+const mesures: Record<string, string> = {};
+/* Carrière : les deux portes portent chacune leur compte. */
+if (genre === 'menu' && menu?.slug === 'carriere') mesures['metiers-et-parcours'] = `${NOMBRE_METIERS} métiers`;
+if (genre === 'menu' && menu?.slug === 'financement') {
+  const dispositifs = await tousLesDispositifs();
+  mesures['par-stade'] = `${dispositifs.length} dispositifs · 6 stades`;
+  /* Le même calcul que la page /financement/operateurs (lib/financement.ts). */
+  const financeurs = (await financeursRecenses()).nombre;
+  /* Ceux qui ont au moins un dispositif recensé (la page nomme aussi les autres). */
+  if (financeurs > 0) mesures['operateurs'] = `${financeurs} financeurs avec dispositif`;
+}
+
+/* ---------- Niveau 2 : la page d'une catégorie ---------- */
+let sousAvecCompte: { s: SousCategorie; compte: number }[] = [];
+let mdxEnfants: {
+  href: string;
+  titre: string;
+  description: string;
+  stade: { n: number; nom: string } | null;
+}[] = [];
+if (genre === 'categorie' && menu && categorie) {
+  sousAvecCompte = await Promise.all(
+    categorie.sous.map(async (s) => ({ s, compte: await compterParTypes(s.types) })),
+  );
+  if (categorie.mdxEnfants) {
+    const pages = await getCollection('pages');
+    mdxEnfants = pages
+      .filter((p) => p.id.startsWith(`${menu.slug}/`))
+      .sort((a, b) => a.data.ordre - b.data.ordre || a.id.localeCompare(b.id, 'fr'))
+      .map((p) => {
+        const s = stadeDePage(p);
+        return {
+          href: `/${p.id}`,
+          titre: p.data.titre,
+          description: p.data.description,
+          stade: s ? { n: s.n, nom: s.nom } : null,
+        };
+      });
+  }
+}
+
+/* ---------- Niveau 3 : la grille des organisations ---------- */
+const boutons = genre === 'sous' && sous ? await boutonsParTypes(sous.types) : [];
+/* Fiches d'autres types, montrées sous la grille (voir SousCategorie.aussi). */
+const boutonsAussi = genre === 'sous' && sous?.aussi
+  ? (await boutonsParTypes((await getCollection('organisations')).filter((o) => sous.aussi!.ids.includes(o.data.id)).map((o) => o.data.type)))
+      .filter((b) => sous.aussi!.ids.includes(b.id))
+  : [];
+
+/* Ce que la grille lit en plus du bouton : stades déclarés, domaine, région. */
+const fiches = new Map<
+  string,
+  {
+    stades: number[];
+    domaine: string | null;
+    domaines: string[];
+    perimetre: string[];
+    region: string | null;
+    type: string;
+    famille: string | null;
+    cibleDocteurs: boolean | null;
+  }
+>();
+if (boutons.length) {
+  for (const o of await getCollection('organisations')) {
+    fiches.set(o.data.id, {
+      stades: o.data.stades.map(numeroDuStade).filter((n) => n > 0).sort((a, b) => a - b),
+      domaine: o.data.domaines[0] ?? null,
+      domaines: o.data.domaines,
+      perimetre: o.data.perimetre,
+      region: o.data.region,
+      type: o.data.type,
+      famille: o.data.famille_recrutement,
+      cibleDocteurs: o.data.cible_docteurs,
+    });
+  }
+}
+const stadesDe = (b: Bouton) => fiches.get(b.id)?.stades ?? [];
+const avecStades = boutons.some((b) => stadesDe(b).length > 0);
+
+/*
+ * Étape 2 (2026-10-11), rubriques Écosystème et Conseil seulement — les
+ * autres rubriques gardent leur présentation :
+ *  - au-delà de quinze fiches, une liste en lignes (ListeOrgas) plutôt que
+ *    des tuiles ;
+ *  - quand toutes les fiches déclarent les mêmes stades, la page le dit une
+ *    fois en tête de liste, et aucune ligne ne répète la bande ;
+ *  - quand moins de la moitié des fiches ont un logo, pas de monogrammes.
+ */
+const allege = genre === 'sous' && ['ecosysteme', 'conseil'].includes(menu?.slug ?? '');
+const enLignes = allege && boutons.length > 15;
+const signatureStades = (b: Bouton) => stadesDe(b).join(',');
+const stadesCommuns =
+  allege && boutons.length > 1 && avecStades && boutons.every((b) => signatureStades(b) === signatureStades(boutons[0]))
+    ? stadesDe(boutons[0])
+    : null;
+const stadesVariables = avecStades && !stadesCommuns;
+const avecLogos = !allege || boutons.filter((b) => b.logo).length * 2 >= boutons.length;
+/* « Détection et protection, maturation, création et amorçage » : dans un
+   nom de stade, la virgule devient « et », pour que la liste se lise. */
+const phraseStades = stadesCommuns
+  ? `Toutes couvrent les mêmes stades : ${stadesCommuns
+      .map((n) => NOMS_STADES[STADES[n - 1] as CleStade].replace(', ', ' et ').toLowerCase())
+      .join(', ')}.`
+  : null;
+/*
+ * La précision d'une ligne : le périmètre déclaré (sans la région, déjà dite
+ * par le groupe ou la ville), sinon les domaines. Trois éléments au plus.
+ */
+const detailDe = (b: Bouton): string | null => {
+  const f = fiches.get(b.id);
+  if (!f) return null;
+  const perimetre = f.perimetre.filter((p) => p !== f.region);
+  /* Les domaines des incubateurs gardent, dans les fiches, le numéro de leur
+     rubrique dans la cartographie d'origine (« 12. Incubateurs privés… ») :
+     c'est lui qui les range (lib/incubateurs.ts). On ne l'affiche pas. */
+  const mots = (perimetre.length ? perimetre : f.domaines.map((d) => d.replace(/^\s*\d{1,2}\.\s+/, ''))).slice(0, 3);
+  return mots.length ? mots.join(' · ') : null;
+};
+const lignes = enLignes ? boutons.map((b) => ({ bouton: b, detail: detailDe(b), stades: stadesDe(b) })) : [];
+
+/*
+ * Les longues listes se rangent en groupes : les cabinets par famille (la
+ * cartographie des cabinets), les incubateurs par zone (celle des
+ * incubateurs). Les deux listes de groupes sont celles de l'accueil, jamais
+ * redites ici. Une fiche qu'aucun groupe ne reconnaît n'est pas perdue : elle
+ * tombe dans un dernier groupe, nommé comme tel.
+ */
+type Groupe = { cle: string; nom: string; boutons: Bouton[] };
+function grouper(cles: { cle: string; nom: string }[], cleDe: (b: Bouton) => string | undefined, reste: string) {
+  const par = new Map<string, Bouton[]>(cles.map((c) => [c.cle, []]));
+  const orphelins: Bouton[] = [];
+  for (const b of boutons) {
+    const cle = cleDe(b);
+    if (cle && par.has(cle)) par.get(cle)!.push(b);
+    else orphelins.push(b);
+  }
+  const out: Groupe[] = cles
+    .map((c) => ({ cle: c.cle, nom: c.nom, boutons: par.get(c.cle)! }))
+    .filter((g) => g.boutons.length > 0);
+  if (orphelins.length) out.push({ cle: 'autres', nom: reste, boutons: orphelins });
+  return out;
+}
+let groupes: Groupe[] | null = null;
+if (genre === 'sous' && sous && boutons.length) {
+  if (sous.types.length === 1 && sous.types[0] === 'cabinet-recrutement') {
+    /* Cabinets de recrutement : par famille, dans l'ordre de la rubrique
+       (spécialistes des docteurs d'abord). */
+    groupes = grouper(
+      [...FAMILLES_RECRUTEMENT],
+      (b) => fiches.get(b.id)?.famille ?? undefined,
+      'Autres',
+    );
+  } else if (sous.types.length === 1 && sous.types[0] === 'cabinet-conseil') {
+    groupes = grouper(
+      FAMILLES,
+      (b) => {
+        const d = fiches.get(b.id)?.domaine;
+        return d ? familleDuDomaine(d)?.cle : undefined;
+      },
+      'Autres',
+    );
+  } else if (sous.types.includes('acteur-public-ie')) {
+    /* Intelligence économique : les services publics d'abord, puis les cabinets. */
+    groupes = grouper(
+      sous.types.map((t) => {
+        const des = LIBELLES_TYPE[t]?.des ?? t;
+        return { cle: t, nom: des.charAt(0).toUpperCase() + des.slice(1) };
+      }),
+      (b) => fiches.get(b.id)?.type,
+      'Autres',
+    );
+  } else if (sous.types.length === 1 && ['incubateur', 'incubateur-autre'].includes(sous.types[0])) {
+    groupes = grouper(
+      ZONES,
+      (b) => {
+        const r = fiches.get(b.id)?.region;
+        return r ? zoneDe(r)?.cle : undefined;
+      },
+      'Autres',
+    );
+  } else if (enLignes && boutons.length > 20 && sous.types.length > 1) {
+    /* Plusieurs natures dans une même liste (technopoles, pôles, agences) :
+       un groupe par nature, avec son nom en clair. */
+    groupes = grouper(
+      sous.types.map((t) => {
+        const des = LIBELLES_TYPE[t]?.des ?? t;
+        return { cle: t, nom: des.charAt(0).toUpperCase() + des.slice(1) };
+      }),
+      (b) => fiches.get(b.id)?.type,
+      'Autres',
+    );
+  } else if (enLignes && boutons.length > 20 && boutons.filter((b) => fiches.get(b.id)?.region).length * 2 > boutons.length) {
+    /* Une seule nature, plus de vingt fiches dont la plupart situées : par
+       zone, comme les incubateurs. Sans région connue (instituts Carnot), la
+       liste reste d'un seul tenant, par ordre alphabétique. */
+    groupes = grouper(
+      ZONES,
+      (b) => {
+        const r = fiches.get(b.id)?.region;
+        return r ? zoneDe(r)?.cle : undefined;
+      },
+      'Autres',
+    );
+  }
+  if (groupes && groupes.length < 2) groupes = null;
+}
+const pluriel = (n: number) =>
+  recrutement ? `${n} ${n === 1 ? 'cabinet' : 'cabinets'}` : `${n} ${n === 1 ? 'structure' : 'structures'}`;
+
+/* ---------- MDX ---------- */
+const Contenu = genre === 'mdx' && page ? (await render(page)).Content : null;
+const stadeIci = genre === 'mdx' && page ? stadeDePage(page) : null;
+
+/*
+ * Les pages voisines d'une page encore à rédiger : 1 à 3 boutons vers ce qui
+ * existe déjà, avec leur compte.
+ *
+ * - Page de stade : les sous-catégories dont les fiches DÉCLARENT ce stade,
+ *   les plus nombreuses d'abord. Le choix vient des données ; le compte
+ *   affiché est celui de la sous-catégorie entière, pas un compte par stade
+ *   (trop peu de fiches renseignent leurs stades pour en publier un).
+ * - Pages de carrière : une courte table éditoriale, ci-dessous.
+ */
+const VOISINES: Record<string, string[]> = {
+  cvlab: ['carriere/entrepreneuriat-etudiant/pepite'],
+};
+type Porte = { href: string; titre: string; chapo: string; compte: number | null; types: string[] };
+let portes: Porte[] = [];
+if (genre === 'mdx' && page && page.data.statut_contenu === 'a-rediger') {
+  const sousCats = toutesLesSousCategories();
+  if (stadeIci) {
+    const organisations = await getCollection('organisations');
+    const classees = await Promise.all(
+      sousCats.map(async (b) => ({
+        b,
+        declarent: organisations.filter(
+          (o) =>
+            estRecensee(o) &&
+            b.sous.types.includes(o.data.type) &&
+            o.data.stades.includes(stadeIci.cle as CleStade),
+        ).length,
+        compte: await compterParTypes(b.sous.types),
+      })),
+    );
+    portes = classees
+      .filter((x) => x.declarent > 0 && x.compte > 0)
+      .sort((a, b) => b.declarent - a.declarent || b.compte - a.compte)
+      .slice(0, 3)
+      .map(({ b, compte }) => ({
+        href: `/${b.chemin}`,
+        titre: b.sous.titre,
+        chapo: b.sous.chapo,
+        compte,
+        types: b.sous.types,
+      }));
+  } else if (VOISINES[page.id]) {
+    const pages = await getCollection('pages');
+    for (const chemin of VOISINES[page.id]) {
+      const b = sousCats.find((x) => x.chemin === chemin);
+      if (b) {
+        const compte = await compterParTypes(b.sous.types);
+        if (compte > 0)
+          portes.push({ href: `/${chemin}`, titre: b.sous.titre, chapo: b.sous.chapo, compte, types: b.sous.types });
+        continue;
+      }
+      const p = pages.find((x) => x.id === chemin && x.data.statut_contenu !== 'a-rediger');
+      if (p) portes.push({ href: `/${p.id}`, titre: p.data.titre, chapo: p.data.description, compte: null, types: [] });
+    }
+  }
+}
+
+/* ---------- En-tête ---------- */
+/** L'adresse de la page affichée (menus, catégories, listes). */
+function adresseIci(): string {
+  if (genre === 'menu') return `/${menu!.slug}`;
+  if (genre === 'categorie') return urlCategorie(menu!, categorie!);
+  if (genre === 'sous') return urlSous(menu!, categorie!, sous!);
+  return `/${page!.id}`;
+}
+const titre =
+  genre === 'menu'
+    ? menu!.titre
+    : genre === 'categorie'
+      ? categorie!.titre
+      : genre === 'sous'
+        ? /* Liste montrée à l'adresse de sa catégorie : le nom que le menu
+             a fait presser (« Organismes nationaux de recherche »). */
+          sousUnique(menu!, categorie!) === sous
+          ? categorie!.titre
+          : menu!.slug === 'carriere' && sous!.slug === 'pepite' && boutons.length > 0
+            ? `Les ${boutons.length} Pépite`
+            : sous!.titre
+        : page!.data.titre;
+
+const chapo =
+  genre === 'menu'
+    ? menu!.intro ?? menu!.chapo
+    : genre === 'categorie'
+      ? categorie!.intro ?? categorie!.chapo
+      : genre === 'sous'
+        ? sous!.types.length === 1 && sous!.types[0] === 'cabinet-conseil'
+          ? /* Conseil : une phrase courte et la neutralité du site. La
+               définition (cabinet ou SATT) est dans le bloc « C'est quoi ? »
+               (lib/explications-ecosysteme.ts, CONSEIL) : un seul texte
+               d'introduction par page (audit avant publication, 2026-10-13). */
+            "Les cabinets privés qui interviennent dans la valorisation de la recherche. Ce site ne classe ni ne recommande aucun cabinet."
+          : sous!.chapo
+        : page!.data.description;
+
+/*
+ * Le fil d'Ariane : indispensable dès qu'on descend de trois crans.
+ *
+ * `genre !== 'menu'` : sans cette garde, la page d'un menu affichait son
+ * propre nom deux fois de suite (« Accueil / Écosystème / Écosystème »).
+ *
+ * Une page MDX retrouve sa place dans l'arbre par son adresse : le premier
+ * segment est son menu, et la catégorie qui présente les pages filles de ce
+ * menu (`mdxEnfants`) est le cran intermédiaire — /financement/maturation se
+ * lit donc « Financement / Par stade de maturité ».
+ */
+const fil: { href: string; label: string }[] = [];
+if (genre === 'mdx' && page) {
+  const segments = page.id.split('/');
+  const parent = segments.length > 1 ? ARCHITECTURE.find((m) => m.slug === segments[0]) : undefined;
+  if (parent) {
+    fil.push({ href: `/${parent.slug}`, label: parent.titre });
+    const hote = parent.categories.find((c) => c.mdxEnfants);
+    if (hote) fil.push({ href: `/${parent.slug}/${hote.slug}`, label: hote.titre });
+  }
+} else {
+  /* Les crans du fil sont les adresses RÉELLES, moins celle de la page
+     elle-même : /conseil montre les cabinets, son fil s'arrête à l'accueil. */
+  const ici = adresseIci();
+  if (menu && `/${menu.slug}` !== ici) fil.push({ href: `/${menu.slug}`, label: menu.titre });
+  if (categorie && genre !== 'categorie' && urlCategorie(menu!, categorie) !== ici)
+    fil.push({ href: urlCategorie(menu!, categorie), label: categorie.titre });
+}
+
+const vt =
+  genre === 'menu'
+    ? vtDe(menu!.slug)
+    : genre === 'categorie'
+      ? vtDe(categorie!.slug)
+      : genre === 'sous'
+        ? vtDe(adresseIci())
+        : vtDe(page!.id);
+
+/* Seule une page de stade prend une couleur : celle de son stade. */
+const teinte = stadeIci ? `var(--stade-${stadeIci.n})` : null;
+/* Écosystème : la page d'un groupe (SATT, PUI…) reprend sous son titre la
+   couleur de sa carte sur la page de la famille (lib/ecosysteme-visuel.ts). */
+const teinteGroupe =
+  genre === 'sous' && menu?.slug === 'ecosysteme' && categorie && sous ? couleurGroupe(categorie, sous) : null;
+---
+
+{
+  genre === 'mdx' ? (
+    <SectionPage
+      titre={titre}
+      description={chapo}
+      fil={fil}
+      teinte={teinte}
+      vt={vt}
+      statutContenu={page!.data.statut_contenu}
+      liensUtiles={page!.data.liens_utiles}
+      avecAnnuaire={false}
+      portes={portes}
+    >
+      {stadeIci && <MiniEchelle slot="tete" courant={stadeIci.cle} />}
+      {Contenu && <Contenu />}
+    </SectionPage>
+  ) : (
+    <SectionPage
+      titre={titre}
+      description={chapo}
+      fil={fil}
+      vt={vt}
+      gabarit={false}
+      teinte={teinteGroupe}
+      chapoVisible={!familleEco}
+    >
+      {/* Niveau 1 — les catégories */}
+      {/* Financement : la même flèche qu'à l'accueil, pour qu'on reconnaisse
+          la page d'où l'on vient — puis les autres entrées du menu. */}
+      {genre === 'menu' && menu!.slug === 'financement' && (
+        <>
+          {/* Toutes les entrées du Financement d'abord (2026-10-23 : la page
+              s'ouvrait sur l'outil « Trouver mon financement », et l'on croyait
+              ne pas avoir quitté sa page). L'outil vit sur /financement/trouver. */}
+          <div class="pile pile--legere financement-entrees">
+            {[...categoriesAvecCompte].sort((a, b) => Number(b.c.slug === 'trouver') - Number(a.c.slug === 'trouver')).map(({ c, compte, types, vide }) => (
+              <BoutonNav
+                href={`/${menu!.slug}/${c.slug}`}
+                titre={c.titre}
+                chapo={c.chapo}
+                compte={c.page || vide ? null : compte}
+                types={types}
+                vide={false}
+                mesure={mesures[c.slug] ?? null}
+                vt={vtDe(c.slug)}
+                couleur={null}
+                picto={null}
+              />
+            ))}
+          </div>
+          <div class="financement-raccourcis financement-raccourcis--bas">
+            <Calendrier compact />
+          </div>
+          <div class="financement-echelle">
+            <Echelle />
+          </div>
+        </>
+      )}
+      {genre === 'menu' && carriere && (
+        <CestQuoi {...CARRIERE}>
+          <SchemaCarriere slot="schema" />
+        </CestQuoi>
+      )}
+      {genre === 'menu' && menu!.slug === 'ecosysteme' && (
+        <CestQuoi {...ECOSYSTEME}>
+          <Chemin
+            slot="schema"
+            etapes={[
+              { icone: 'fiole', titre: 'Le laboratoire', note: 'un résultat de recherche' },
+              { icone: 'boussole', titre: 'Détecter', note: 'repérer, évaluer' },
+              { icone: 'brevet', titre: 'Protéger', note: 'brevet, propriété intellectuelle', accent: true },
+              { icone: 'usine', titre: 'Le marché', note: 'licence, start-up, collaboration' },
+            ]}
+            legende="Le chemin d’une invention, du laboratoire au marché."
+          />
+        </CestQuoi>
+      )}
+      {genre === 'menu' && menu!.slug !== 'financement' &&
+        (categoriesAvecCompte.length > 0 ? (
+          <div class:list={['pile', { 'pile--haut': carriere, 'pile--legere': menu!.slug === 'financement' }]}>
+            {/* Écosystème : « N organisations » sur chacune des six familles,
+                plutôt qu'un libellé par famille, parfois très long (« réseaux
+                professionnels et portails et opérateurs nationaux »). */}
+            {categoriesAvecCompte.filter(({ c }) => !c.page).map(({ c, compte, types, vide }) => (
+              <BoutonNav
+                href={`/${menu!.slug}/${c.slug}`}
+                titre={c.titre}
+                chapo={c.chapo}
+                compte={vide ? null : compte}
+                types={menu!.slug === 'ecosysteme' ? [] : types}
+                vide={vide}
+                mesure={mesures[c.slug] ?? null}
+                vt={vtDe(c.slug)}
+                couleur={menu!.slug === 'ecosysteme' ? couleurFamille(c.slug) : null}
+                picto={menu!.slug === 'ecosysteme' ? (PICTOS[c.slug] ?? null) : null}
+              />
+            ))}
+          </div>
+        ) : (
+          /* Le chapô dit déjà que rien n'est défini : on ne le répète pas. */
+          <p class="a-venir">À venir</p>
+        ))}
+      {genre === 'menu' && carriere && (
+        <p class="carriere-note">
+          Un CV à préparer pour ces métiers ? <a href="/cvlab">CVLab</a> vous aide à l’écrire.
+        </p>
+      )}
+
+      {/* Financement : les parcours types, sous les entrées du menu. */}
+      {genre === 'menu' && menu!.slug === 'financement' && (
+        <div style="margin-top: var(--e-12)">
+          <ParcoursTypes compact prefixe="hub-pt" />
+        </div>
+      )}
+
+      {/* Niveau 2 — les sous-catégories */}
+      {genre === 'categorie' && (
+        <>
+          {familleEco && (
+            <CestQuoi phrases={familleEco.phrases} sources={familleEco.sources} colonnes />
+          )}
+          {carriere && categorie!.slug === 'entrepreneuriat-etudiant' && (
+            <>
+              <CestQuoi {...ENTREPRENEURIAT}>
+                <Chemin
+                  slot="schema"
+                  etapes={[
+                    { icone: 'personne', titre: 'Vous', note: 'une idée de projet' },
+                    { icone: 'etablissement', titre: 'Un Pépite', note: 'étudie la demande' },
+                    { icone: 'label', titre: 'Le statut', note: 'national', accent: true },
+                    { icone: 'accompagnement', titre: 'L’accompagnement', note: 'mentor, réseau' },
+                    { icone: 'pousse', titre: 'Le projet', note: 'créer ou reprendre une activité' },
+                  ]}
+                  legende="Le statut national d’étudiant-entrepreneur, de l’idée au projet."
+                />
+              </CestQuoi>
+              <section class="carriere-agir" aria-labelledby="carriere-agir">
+                <h2 class="carriere-suite" id="carriere-agir">Passer à l’action</h2>
+                <div class="carriere-agir__boutons">
+                  <a class="bouton bouton--primaire" href={TROUVER_MON_PEPITE.url} rel="noopener">
+                    Trouver mon Pépite
+                  </a>
+                  <a class="bouton bouton--secondaire" href={FAIRE_LA_DEMANDE.url} rel="noopener">
+                    Faire la demande de statut
+                  </a>
+                </div>
+                <p class="carriere-note">
+                  Le premier lien mène à l’annuaire officiel de Pépite France, le second à la plateforme du
+                  ministère. Ou parcourez ici{' '}
+                  <a href={`/${menu!.slug}/${categorie!.slug}/pepite`}>les {sousAvecCompte.find(({ s }) => s.slug === 'pepite')?.compte ?? 33} Pépite, région par région</a>.
+                </p>
+              </section>
+            </>
+          )}
+          {sousAvecCompte.length > 0 && !(carriere && categorie!.slug === 'entrepreneuriat-etudiant') && (
+            <div class="pile">
+              {sousAvecCompte.map(({ s, compte }) => (
+                <BoutonNav
+                  href={urlSous(menu!, categorie!, s)}
+                  titre={s.titre}
+                  chapo={s.chapo}
+                  compte={compte === 0 ? null : compte}
+                  types={s.types}
+                  vide={compte === 0}
+                  vt={vtDe(s.slug)}
+                  couleur={menu!.slug === 'ecosysteme' ? couleurGroupe(categorie!, s) : null}
+                />
+              ))}
+            </div>
+          )}
+          {categorie!.slug === 'par-stade' && menu!.slug === 'financement' ? (
+            <PorteStades />
+          ) : mdxEnfants.length > 0 && (
+            <div class="pile">
+              {mdxEnfants.map((p) => (
+                <BoutonNav
+                  href={p.href}
+                  titre={p.titre}
+                  chapo={p.description}
+                  stade={p.stade}
+                  vt={vtDe(p.href)}
+                />
+              ))}
+            </div>
+          )}
+          {/* Métiers et parcours : les familles, et un lien par métier. */}
+          {categorie!.metiers && (
+            <>
+              <CestQuoi {...METIERS}>
+                <Chemin
+                  slot="schema"
+                  fleches={false}
+                  grille
+                  etapes={FAMILLES_METIERS.map((f) => ({
+                    icone: FAMILLES_EN_CLAIR[f.id]?.icone ?? 'boussole',
+                    titre: f.label,
+                    note: `${f.metiers.length} métiers`,
+                    href: `#fm-${f.id}`,
+                  }))}
+                  legende={`${NOMBRE_METIERS} métiers en ${FAMILLES_METIERS.length} familles : chacune mène à ses métiers.`}
+                />
+              </CestQuoi>
+              <div class="familles-metiers">
+                {FAMILLES_METIERS.map((f) => {
+                  /* Au-delà de quatre métiers, trois visibles ; la suite s'ouvre d'un geste. */
+                  const visibles = f.metiers.length > 4 ? f.metiers.slice(0, 3) : f.metiers;
+                  const suite = f.metiers.slice(visibles.length);
+                  const ligne = (m: (typeof f.metiers)[number]) => (
+                    <li>
+                      <a class="metier-ligne" href={urlMetier(m.slug)}>
+                        <FigureMetier slug={m.slug} taille="petit" />
+                        <span class="metier-ligne__texte">
+                          <span class="metier-ligne__titre">
+                            {m.titre}
+                            {m.evolution && <span class="metier-ligne__evolution">Évolution</span>}
+                          </span>
+                          <span class="metier-ligne__mission">{m.mission}</span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                  return (
+                    <section class="famille-metiers" id={`fm-${f.id}`} aria-labelledby={`fmt-${f.id}`}>
+                      <h2 class="famille-metiers__titre" id={`fmt-${f.id}`}>
+                        <span class="famille-metiers__icone">
+                          <Icone nom={FAMILLES_EN_CLAIR[f.id]?.icone ?? 'boussole'} taille={22} />
+                        </span>
+                        {f.label}
+                      </h2>
+                      {FAMILLES_EN_CLAIR[f.id] && (
+                        <p class="famille-metiers__phrase">{FAMILLES_EN_CLAIR[f.id].phrase}</p>
+                      )}
+                      <ul class="famille-metiers__liste">{visibles.map(ligne)}</ul>
+                      {suite.length > 0 && (
+                        <details class="famille-metiers__plus">
+                          <summary>
+                            {suite.length === 1 ? 'Voir l’autre métier' : `Voir les ${suite.length} autres métiers`}
+                          </summary>
+                          <ul class="famille-metiers__liste">{suite.map(ligne)}</ul>
+                        </details>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+              <p class="metiers-provenance">
+                Familles et intitulés d'après le référentiel des métiers du{' '}
+                <a href="/organisation/organisme-reseau-curie">Réseau C.U.R.I.E.</a> ; chaque fiche
+                donne ses équivalences officielles (REFERENS III, ROME, APEC, ONISEP) et ses sources.
+              </p>
+            </>
+          )}
+          {categorie!.financeurs && <Operateurs />}
+          {sousAvecCompte.length === 0 && mdxEnfants.length === 0 && !categorie!.metiers && !categorie!.financeurs && (
+            <p class="a-definir">
+              Le contenu de cette catégorie reste à définir. Rien n'y est encore publié.
+            </p>
+          )}
+        </>
+      )}
+
+      {/* Niveau 3 — la grille des organisations */}
+      {genre === 'sous' && carriere && !recrutement && (
+        <>
+          {sous!.slug === 'pepite' && (
+            <CestQuoi {...PEPITE}>
+              <Chemin
+                slot="schema"
+                etapes={[
+                  { icone: 'personne', titre: 'Pour qui ?', note: 'étudiants, diplômés, doctorants' },
+                  { icone: 'etablissement', titre: 'Le Pépite', note: 'sensibilise, forme, accompagne', accent: true },
+                  { icone: 'accompagnement', titre: 'Ce que vous obtenez', note: 'le statut, un mentor, un réseau' },
+                ]}
+                legende="Un Pépite, en une ligne : qui il aide, ce qu’il fait, ce qu’il apporte."
+              />
+            </CestQuoi>
+          )}
+          {sous!.slug === 'pepite' && (
+            <div class="carriere-agir">
+              <div class="carriere-agir__boutons">
+                <a class="bouton bouton--primaire" href={TROUVER_MON_PEPITE.url} rel="noopener">
+                  Trouver mon Pépite
+                </a>
+              </div>
+              <p class="carriere-note">
+                Vous ne savez pas lequel est le vôtre ? L’annuaire officiel de Pépite France le donne à partir
+                du nom de votre établissement.
+              </p>
+            </div>
+          )}
+          {boutons.length > 0 ? (
+            <>
+              <h2 class="carriere-suite">
+                {sous!.slug === 'pepite' ? 'Région par région' : `${boutons.length} structures, région par région`}
+              </h2>
+              <ListePepite boutons={boutons} parRegion={sous!.slug === 'pepite' ? Infinity : 3} />
+            </>
+          ) : (
+            <p class="a-definir">Aucune structure recensée pour l'instant dans cette sous-catégorie.</p>
+          )}
+        </>
+      )}
+      {/* Une catégorie d'Écosystème montrée comme liste (/ecosysteme/organismes-nationaux). */}
+      {genre === 'sous' && menu!.slug === 'ecosysteme' && sousUnique(menu!, categorie!) === sous &&
+        familleEco && (
+          <CestQuoi phrases={familleEco.phrases} sources={familleEco.sources} colonnes />
+        )}
+      {genre === 'sous' && menu!.slug === 'conseil' && sous!.types.includes('cabinet-conseil') && (
+        <CestQuoi {...CONSEIL}>
+          <Chemin
+            slot="schema"
+            fleches={false}
+            grille
+            etapes={BESOINS_CONSEIL.map((b) => ({ icone: b.icone, titre: b.titre, note: b.note, href: `#g-${b.cle}` }))}
+            legende="Quatre besoins parmi d’autres : chacun mène aux cabinets de sa famille."
+          />
+        </CestQuoi>
+      )}
+      {genre === 'sous' && (!carriere || recrutement) &&
+        (boutons.length > 0 ? (
+          <>
+            <div class="annuaire__tete">
+              <p class="compte">
+                <span class="etiquette etiquette--compte">
+                  {/* Une seule expression : entre deux expressions, la compression
+                      HTML d'Astro supprime l'espace et l'on obtient « 13structures ». */}
+                  {pluriel(boutons.length)}
+                </span>
+              </p>
+              {/* Des stades identiques partout : dits une fois, en clair. */}
+              {phraseStades && <p class="annuaire__stades">{phraseStades}</p>}
+              {stadesVariables && (
+                <div class="legende-stades">
+                  <p class="legende-stades__titre">Stades déclarés par les fiches</p>
+                  <MiniEchelle actifs={[...STADES]} />
+                </div>
+              )}
+            </div>
+
+            {groupes ? (
+              <>
+                <nav class="sommaire" aria-label="Groupes de la liste">
+                  <ul>
+                    {groupes.map((g) => (
+                      <li>
+                        <a href={`#g-${g.cle}`}>
+                          {g.nom}
+                          <span class="sommaire__n">{g.boutons.length}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <div class="groupes">
+                  {groupes.map((g) => (
+                    <section class="groupe" id={`g-${g.cle}`} aria-labelledby={`gt-${g.cle}`} data-ouvert="true" data-depart>
+                      <h2 class="groupe__titre">
+                        <button
+                          type="button"
+                          class="groupe__bascule"
+                          id={`gt-${g.cle}`}
+                          aria-expanded="true"
+                          aria-controls={`gc-${g.cle}`}
+                        >
+                          <span class="groupe__nom">{g.nom}</span>
+                          <span class="etiquette etiquette--compte">{pluriel(g.boutons.length)}</span>
+                          <svg class="groupe__chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M6 9l6 6 6-6" />
+                          </svg>
+                        </button>
+                      </h2>
+                      <div class="depli" id={`gc-${g.cle}`}>
+                        <div class="depli__corps">
+                          {enLignes ? (
+                            <ListeOrgas lignes={lignes.filter((l) => g.boutons.includes(l.bouton))} logos={avecLogos} stades={stadesVariables} />
+                          ) : (
+                            <ul class="grille-orgas">
+                              {g.boutons.map((b) => (
+                                <li>
+                                  <TuileOrga bouton={b} stades={stadesVariables ? stadesDe(b) : []} plaque={avecLogos} mention={fiches.get(b.id)?.cibleDocteurs ? 'Vise les docteurs' : null} />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </>
+            ) : enLignes ? (
+              <ListeOrgas lignes={lignes} logos={avecLogos} stades={stadesVariables} />
+            ) : (
+              <ul class="grille-orgas">
+                {boutons.map((b) => (
+                  <li>
+                    <TuileOrga bouton={b} stades={stadesVariables ? stadesDe(b) : []} plaque={avecLogos} />
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {boutonsAussi.length > 0 && (
+              <section class="aussi" aria-labelledby="aussi-titre">
+                <h2 id="aussi-titre" class="aussi__titre">{sous!.aussi!.titre}</h2>
+                <p class="aussi__intro">{sous!.aussi!.intro}</p>
+                <ul class="grille-orgas">
+                  {boutonsAussi.map((b) => (
+                    <li>
+                      <TuileOrga bouton={b} stades={[]} plaque={avecLogos} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        ) : (
+          <p class="a-definir">
+            Aucune structure recensée pour l'instant dans cette sous-catégorie.
+          </p>
+        ))}
+    </SectionPage>
+  )
+}
+
+<script>
+  /*
+   * Groupes repliables. Sans script, tout est ouvert : rien n'est caché. Sur
+   * téléphone, les groupes s'ouvrent fermés — 98 cabinets deviennent sept
+   * lignes à ouvrir — et chaque titre bascule son groupe (primitive .depli).
+   */
+  const groupes = document.querySelectorAll<HTMLButtonElement>('.groupe__bascule');
+  if (groupes.length) {
+    const regler = (b: HTMLButtonElement, ouvert: boolean) => {
+      b.setAttribute('aria-expanded', String(ouvert));
+      b.closest<HTMLElement>('.groupe')?.setAttribute('data-ouvert', String(ouvert));
+    };
+    const telephone = matchMedia('(max-width: 40rem)').matches;
+    groupes.forEach((b) => {
+      if (telephone) regler(b, false);
+      b.closest('.groupe')?.removeAttribute('data-depart');
+    });
+    groupes.forEach((b) =>
+      b.addEventListener('click', () => regler(b, b.getAttribute('aria-expanded') !== 'true')),
+    );
+    /* Un lien du sommaire ouvre le groupe qu'il vise. */
+    document.querySelectorAll<HTMLAnchorElement>('.sommaire a, .cq a[href^="#g-"]').forEach((a) =>
+      a.addEventListener('click', () => {
+        const b = document.querySelector(a.getAttribute('href')!)?.querySelector<HTMLButtonElement>('.groupe__bascule');
+        if (b) regler(b, true);
+      }),
+    );
+  }
+</script>
+
+<style is:global>
+  /*
+   * Transition entre pages (l'adhésion @view-transition vit dans Base.astro,
+   * sous prefers-reduced-motion: no-preference). Ici, seulement sa durée et sa
+   * courbe : les jetons du site. Mouvement réduit : aucune animation.
+   */
+  ::view-transition-group(*) {
+    animation-duration: var(--d-long);
+    animation-timing-function: var(--courbe);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<style>
+  /* Deux boutons par rangée dès 60 rem : la page montre tout son choix d'un
+     coup au lieu d'une pile de lignes de tableau. */
+  .pile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-5);
+  }
+  @media (min-width: 60rem) {
+    .pile {
+      grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    }
+  }
+  /* Carrière : deux portes alignées en haut, pas centrées. */
+  .pile--haut :global(.bouton-nav) {
+    align-items: start;
+  }
+  .pile--haut :global(.bouton-nav__fleche) {
+    align-self: center;
+  }
+  .pile + .pile {
+    margin-top: var(--e-5);
+  }
+  /* Financement : les deux entrées (par stade, opérateurs) sont des liens
+     posés sur la page, pas des boîtes à ombre dure — un filet au-dessus, le
+     titre en couleur de lien, la flèche. */
+  .pile--legere :global(.bouton-nav) {
+    border: 0;
+    border-top: var(--trait) solid var(--encre);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pile--legere :global(.bouton-nav:hover),
+  .pile--legere :global(.bouton-nav:focus-visible) {
+    transform: none;
+    box-shadow: none;
+    background: var(--surface-alt);
+  }
+  .pile--legere :global(.bouton-nav__barre) {
+    display: none;
+  }
+  .pile--legere :global(.bouton-nav__corps) {
+    padding: var(--e-3) 0 var(--e-4);
+  }
+  .pile--legere :global(.bouton-nav__titre) {
+    color: var(--primaire-texte);
+  }
+  .pile--legere :global(.bouton-nav:hover .bouton-nav__titre) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pile--legere :global(.bouton-nav__fleche) {
+    color: var(--primaire-texte);
+  }
+  .financement-echelle {
+    margin: var(--e-12) 0 var(--e-12);
+  }
+  /* Financement : les entrées, puis les prochaines dates. */
+  .financement-raccourcis--bas {
+    margin-top: var(--e-10);
+  }
+
+  /* ---------------- Annuaire ---------------- */
+  /* Le compte, puis juste à côté ce qui vaut pour toute la liste : la phrase
+     des stades communs, ou la légende des stades quand ils varient. */
+  /* Fiches d'un autre type, sous la grille (SousCategorie.aussi). */
+  .aussi {
+    margin-top: var(--e-8);
+    padding-top: var(--e-5);
+    border-top: var(--trait) solid var(--encre);
+  }
+  .aussi__titre {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+  }
+  .aussi__intro {
+    margin: 0 0 var(--e-5);
+    max-width: 44rem;
+    font-family: var(--f-texte);
+    color: var(--texte-2);
+  }
+  .annuaire__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3) var(--e-6);
+    margin-bottom: var(--e-6);
+  }
+  .annuaire__stades {
+    margin: 0;
+    max-width: 60ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .compte {
+    margin: 0;
+  }
+  .legende-stades {
+    flex: 0 1 22rem;
+    min-width: 0;
+  }
+  .legende-stades__titre {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+
+  /* Dense et tabulaire : un annuaire se consulte (DESIGN.md). */
+  .grille-orgas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: var(--e-5);
+  }
+  .grille-orgas > li {
+    min-width: 0;
+  }
+
+  .sommaire ul {
+    list-style: none;
+    margin: 0 0 var(--e-6);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .sommaire a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--r-2);
+    background: var(--surface);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte);
+    text-decoration: none;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .sommaire a:hover {
+    background: var(--surface-alt);
+  }
+  .sommaire__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    color: var(--texte-2);
+  }
+  /* Sur téléphone, les groupes repliés SONT le sommaire. */
+  @media (max-width: 40rem) {
+    .sommaire {
+      display: none;
+    }
+  }
+
+  .groupes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-8);
+  }
+  .groupe {
+    /* Longues listes (250 incubateurs) : le navigateur ne peint pas les
+       groupes hors de l'écran. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 40rem;
+    scroll-margin-top: var(--e-20);
+  }
+  .groupe__titre {
+    margin: 0 0 var(--e-3);
+  }
+  .groupe__bascule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-3);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--e-2) 0;
+    border: 0;
+    border-bottom: var(--trait) solid var(--encre);
+    background: none;
+    color: var(--texte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .groupe__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+  }
+  .groupe__chevron {
+    margin-left: auto;
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .groupe__bascule[aria-expanded='false'] .groupe__chevron {
+    transform: rotate(-90deg);
+  }
+  .groupe__bascule:hover .groupe__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .groupe .depli__corps {
+    /* Laisse passer l'ombre des tuiles, rognée sinon par le dépli. */
+    padding: 2px 6px 8px 2px;
+    margin: -2px -6px -8px -2px;
+  }
+  @media (max-width: 40rem) {
+    /* Fermés dès le premier rendu quand le script va les fermer : pas de
+       liste qui s'ouvre puis se referme sous les yeux. Sans JS, ouverts. */
+    :global(html.js) .groupe[data-depart] > .depli {
+      grid-template-rows: 0fr;
+    }
+    :global(html.js) .groupe[data-depart] > .depli > .depli__corps {
+      visibility: hidden;
+    }
+    .groupes {
+      gap: var(--e-2);
+    }
+    .groupe {
+      contain-intrinsic-size: auto 3rem;
+    }
+    .groupe__titre {
+      margin: 0;
+    }
+    .groupe .depli__corps > .grille-orgas {
+      padding-block: var(--e-3) var(--e-2);
+    }
+  }
+
+  /* ---------------- Métiers et parcours ---------------- */
+  .metiers-compte {
+    margin: 0 0 var(--e-6);
+  }
+  .familles-metiers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-8) var(--e-10);
+  }
+  @media (min-width: 60rem) {
+    .familles-metiers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .famille-metiers {
+    min-width: 0;
+  }
+  .famille-metiers__titre {
+    margin: 0 0 var(--e-2);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+  }
+  .famille-metiers__titre {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+  }
+  .famille-metiers__icone {
+    color: var(--lv-bleu);
+  }
+  .famille-metiers__phrase {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .famille-metiers {
+    scroll-margin-top: var(--e-20);
+  }
+  .famille-metiers__plus > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-left: var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    color: var(--primaire-texte);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .famille-metiers__plus > .famille-metiers__liste {
+    border-top: 1px solid var(--filet);
+  }
+
+  /* ---------------- Rubrique Carrière ---------------- */
+  .carriere-agir {
+    margin: 0 0 var(--e-12);
+  }
+  .carriere-agir__boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3);
+    margin-bottom: var(--e-3);
+  }
+  .carriere-suite {
+    margin: 0 0 var(--e-6);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+  }
+  .carriere-note {
+    margin: var(--e-10) 0 0;
+    max-width: 62ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  .carriere-note a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+  .famille-metiers__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .famille-metiers__liste > li + li {
+    border-top: 1px solid var(--filet);
+  }
+  .metier-ligne {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    min-height: 48px;
+    padding: var(--e-3) var(--e-2);
+    color: var(--texte);
+    text-decoration: none;
+    border-radius: var(--r-2);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .metier-ligne__texte {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .metier-ligne:hover {
+    background: color-mix(in srgb, var(--encre-1) 5%, transparent);
+  }
+  .metier-ligne:hover .metier-ligne__titre {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .metier-ligne:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  .metier-ligne__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    color: var(--primaire-texte);
+  }
+  .metier-ligne__mission {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .metier-ligne__evolution {
+    display: inline-block;
+    margin-left: var(--e-2);
+    padding: 0 var(--e-1);
+    border: 1px solid var(--encre-3);
+    border-radius: var(--r-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+    vertical-align: 0.1em;
+    white-space: nowrap;
+  }
+  .metiers-provenance {
+    margin: var(--e-10) 0 0;
+    padding-top: var(--e-3);
+    max-width: 72ch;
+    border-top: 1px solid var(--encre-4);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+  }
+  .metiers-provenance a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .metiers-provenance a:hover {
+    color: var(--primaire-texte);
+  }
+
+  .a-definir {
+    margin: 0;
+    padding: var(--e-6);
+    border: var(--trait) dashed var(--n-400);
+    border-radius: var(--r-brut);
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+    color: var(--texte-2);
+    background: var(--n-50);
+  }
+  .a-venir {
+    display: inline-flex;
+    margin: 0;
+    padding: 2px var(--e-2);
+    border: var(--trait) dashed var(--encre-3);
+    border-radius: var(--r-2);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+</style>

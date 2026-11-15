@@ -1,0 +1,111 @@
+# Proposition routine 2026-11-12, page officielle et cahier des charges lus le 2026-11-12.
+id: bpifrance-biocontrole-biostimulation
+nom: Biocontrôle et biostimulation
+nom_complet: Appel à projets France 2030 « Accélérer le déploiement du biocontrôle et de la biostimulation » (GDBBA)
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines:
+- agriculture
+- transition écologique
+- France 2030
+montant_min: null
+montant_max: 2000000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Consortium de partenaires privés et/ou publics, mené par une entreprise cheffe de file et comprenant au moins un
+  partenaire scientifique. Start-up, laboratoires et établissements d'enseignement agricole peuvent être partenaires.
+  Travaux réalisés en France.
+calendrier:
+  type: vagues
+  note: >-
+    Appel ouvert jusqu'au 9 septembre 2027 à 12 h, avec des relèves les 4 novembre 2026, 17 février 2027, 26 mai 2027 et
+    9 septembre 2027 (12 h, heure de Paris).
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-07-16'
+  precision: jour
+  libelle: Ouverture de l'appel à projets
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+- type: cloture
+  date: '2026-11-04'
+  precision: jour
+  libelle: Relève 1 (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+- type: cloture
+  date: '2027-02-17'
+  precision: jour
+  libelle: Relève 2 (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+- type: cloture
+  date: '2027-05-26'
+  precision: jour
+  libelle: Relève 3 (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+- type: cloture
+  date: '2027-09-09'
+  precision: jour
+  libelle: Dernière relève et fin de l'appel à projets (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: >-
+  https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+statut: actif
+sources:
+- url: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-accelerer-le-deploiement-du-biocontrole-et-de-la-biostimulation
+  document: null
+  titre: Appel à projets « Accélérer le déploiement du biocontrôle et de la biostimulation » — Bpifrance
+  consulte_le: '2026-11-12'
+- url: https://www.bpifrance.fr/download/media-file/2030440
+  document: null
+  titre: Cahier des charges — AAP GDBBA (France 2030)
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État — France 2030
+resume: Subvention jusqu'à 2 M€ pour déployer à grande échelle des solutions agricoles de biocontrôle ou de biostimulation.
+region: null
+depenses: []
+conditions:
+- Consortium mené par une entreprise cheffe de file, avec au moins un partenaire scientifique ; 3 à 6 partenaires à privilégier
+- 'Thématique 1 (création d''entités et d''activités aux modèles d''affaires nouveaux) : assiette d''au moins 1,2 M€, aide de 1 M€ au plus, 4 ans au plus'
+- 'Thématique 2 (démultiplication de méthodes existantes) : assiette d''au moins 1,5 M€, aide de 2 M€ au plus, 5 ans au plus'
+- Travaux réalisés en France et non engagés avant le dépôt
+- 'Organismes de recherche : subvention de 100 % des coûts marginaux ou 50 % des coûts complets'
+selection:
+  etapes:
+  - etape: preselection
+    libelle: Analyse de l'éligibilité et présélection par Bpifrance après chaque relève
+    delai: null
+  - etape: audition
+    libelle: Audition des porteurs présélectionnés par un jury (Bpifrance, experts externes, le cas échéant l'ABBA)
+    delai: null
+  - etape: comite
+    libelle: Décision d'entrée en instruction par le comité de pilotage interministériel, puis instruction approfondie
+    delai: null
+  audition: true
+  source: https://www.bpifrance.fr/download/media-file/2030440
+  consulte_le: '2026-11-12'

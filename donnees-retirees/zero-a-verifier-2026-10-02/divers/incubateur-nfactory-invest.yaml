@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-nfactory-invest"
+nom: "NFactory"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Rouen"
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Startup incubation/acceleration, Rouen"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/821911120"
+    titre: "Annuaire des Entreprises — NFACTORY INVEST (Rouen, active)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/824511133"
+    titre: "Annuaire des Entreprises — NFACTORY (SAS, Rouen, cessée)"
+    consulte_le: 2026-10-01
+  - url: "https://www.lejournaldesentreprises.com/normandie/article/nfactory-un-incubateur-regional-prive-rouen-65914"
+    titre: "Le Journal des Entreprises — NFactory, un incubateur régional privé à Rouen"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "a-verifier"
+tier: 3
+notes: "Vérifié le 2026-10-01 sans pouvoir ouvrir de site officiel : www.nfactory.fr (erreur de certificat, puis 403) et nfactory.io (connexion refusée) ne répondent pas ; ancien lien vidé. Au registre, la SAS NFACTORY est cessée, NFACTORY INVEST (société en nom collectif, place Saint-Marc, Rouen) reste active, sans qu'on sache laquelle porte l'incubateur. Activité actuelle non confirmée : statut laissé actif faute de preuve de fermeture, données à vérifier."

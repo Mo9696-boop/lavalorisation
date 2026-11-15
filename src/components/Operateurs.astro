@@ -1,0 +1,425 @@
+---
+/**
+ * Opérateurs et financeurs — /financement/operateurs.
+ *
+ * Qui décide et qui verse. La page se lit en trois figures :
+ *   - quatre chiffres sourcés, écrits comme la source les donne ;
+ *   - les familles de financeurs, chacune avec sa phrase de rôle ;
+ *   - dans chaque famille, un bouton par financeur : son logo, son nom, une
+ *     phrase avec un verbe (« Opère 2 dispositifs et en finance 3 ») et les noms
+ *     de deux d’entre eux (les cases ont été retirées le 2026-10-15).
+ *     Ce nombre est compté au build depuis
+ *     src/data/dispositifs (champs `operateur` et `financeurs`).
+ *
+ * Contenu : src/data/operateurs/page.yaml. Bpifrance a sa fiche
+ * (organisme-bpifrance) mais n'est pas dans les familles du fichier : elle
+ * ouvre la page, seule, parce qu'elle opère le plus de dispositifs.
+ *
+ * Le calcul (familles, comptes, financeurs sans fiche nommés par les
+ * dispositifs) est celui de lib/financement.ts, financeursRecenses : la porte
+ * de /financement affiche le même nombre. Un financeur sans dispositif
+ * recensé n'a pas de tuile : il est nommé sur une ligne, sous sa famille.
+ * Une famille sans aucune tuile n'est pas montrée (ni au sommaire).
+ */
+import { estLogoSombre, logoDe, monogrammeDe } from '../lib/organisations';
+import { financeursRecenses } from '../lib/financement';
+
+const recenses = await financeursRecenses();
+const contenu = recenses.contenu;
+const familles = recenses.familles.filter((f) => f.tuiles.length > 0).map((f) => ({
+  ...f,
+  tuiles: f.tuiles.map((t) => ({ ...t, logo: t.id ? logoDe(t.id) : null, mono: monogrammeDe(t.nom) })),
+}));
+const nbFinanceurs = recenses.nombre;
+const hote = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const pluriel = (n: number, un: string, des: string) => `${n} ${n > 1 ? des : un}`;
+/* « Opère 3 dispositifs », « Finance 1 dispositif », « Opère 3 dispositifs et en finance 1 ». */
+const role = (t: { opere: number; finance: number }) => {
+  if (t.opere > 0 && t.finance > 0) return `Opère ${pluriel(t.opere, 'dispositif', 'dispositifs')} et en finance ${t.finance}`;
+  return t.opere > 0 ? `Opère ${pluriel(t.opere, 'dispositif', 'dispositifs')}` : `Finance ${pluriel(t.finance, 'dispositif', 'dispositifs')}`;
+};
+/* Deux noms, puis « et N autres ». Séparés par « · » : certains noms
+   contiennent déjà des virgules. */
+const exemples = (t: { exemples: string[] }) => {
+  const deux = t.exemples.slice(0, 2).join(' · ');
+  const reste = t.exemples.length - 2;
+  return reste > 0 ? `${deux} · et ${pluriel(reste, 'autre', 'autres')}` : deux;
+};
+---
+
+<div class="operateurs">
+  <p class="operateurs__accroche">{contenu.accroche}</p>
+
+  {
+    contenu.chiffres_cles.length > 0 && (
+      <ul class="op-chiffres">
+        {contenu.chiffres_cles.map((k) => (
+          <li class="op-chiffre">
+            <p class="op-chiffre__valeur">{k.valeur}</p>
+            <p class="op-chiffre__libelle">{k.libelle}</p>
+            <p class="op-chiffre__source">
+              {k.annee && <span>{k.annee} · </span>}
+              <a href={k.source} rel="noopener">{hote(k.source)}</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <nav class="op-sommaire" aria-label="Familles de financeurs">
+    <ul>
+      {
+        familles.map((f, i) => (
+          <li>
+            <a href={`#famille-${i}`}>
+              {f.famille}
+              <span>{f.tuiles.length}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="op-sommaire__total">{pluriel(nbFinanceurs, 'financeur', 'financeurs')} avec au moins un dispositif recensé</p>
+  </nav>
+
+  <div class="op-familles">
+    {
+      familles.map((f, i) => (
+        <section class="op-famille" id={`famille-${i}`} aria-labelledby={`of-${i}`}>
+          <header class="op-famille__tete">
+            <h2 class="op-famille__nom" id={`of-${i}`}>{f.famille}</h2>
+            {f.role && <p class="op-famille__role">{f.role}</p>}
+          </header>
+          {f.tuiles.length > 0 && (
+            <ul class="op-grille">
+              {f.tuiles.map((t) => {
+                /* Sans fiche dans l'annuaire : la même tuile, sans lien. */
+                const El = t.id ? 'a' : 'div';
+                return (
+                  <li>
+                    <El
+                      class:list={['op-tuile', t.id ? 'presse' : 'op-tuile--sans-fiche']}
+                      href={t.id ? `/organisation/${t.id}` : undefined}
+                    >
+                      <span class:list={['op-tuile__plaque', t.logo && 'op-tuile__plaque--logo', estLogoSombre(t.logo) && 'plaque-sombre']}>
+                        {t.logo ? (
+                          <img src={t.logo} alt="" loading="lazy" decoding="async" />
+                        ) : (
+                          <span aria-hidden="true">{t.mono}</span>
+                        )}
+                      </span>
+                      <span class="op-tuile__texte">
+                        <span class="op-tuile__nom">{t.nom}</span>
+                        <span class="op-tuile__mesure">
+                          <span class="op-tuile__n">{role(t)}</span>
+                          {t.exemples.length > 0 && <span class="op-tuile__ex">{exemples(t)}</span>}
+                        </span>
+                      </span>
+                    </El>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {f.sansDispositif.length > 0 && (
+            <p class="op-famille__sans">
+              <span>Sans dispositif recensé :</span>{' '}
+              {f.sansDispositif.map((t, j) => (
+                <>
+                  {j > 0 && ', '}
+                  {t.id ? <a href={`/organisation/${t.id}`}>{t.nom}</a> : t.nom}
+                </>
+              ))}
+            </p>
+          )}
+        </section>
+      ))
+    }
+  </div>
+
+  <details class="op-sources">
+    <summary>Sources <span>{contenu.sources.length}</span></summary>
+    <ul>
+      {
+        contenu.sources.map((s) => (
+          <li>
+            {s.url ? <a href={s.url} rel="noopener">{s.titre}</a> : <span>{s.titre}</span>}
+            <span class="donnee">consulté le {s.consulte_le}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</div>
+
+<style>
+  .operateurs__accroche {
+    margin: 0 0 var(--e-8);
+    max-width: 52ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-interface);
+  }
+
+  .op-chiffres {
+    list-style: none;
+    margin: 0 0 var(--e-12);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--e-6) var(--e-8);
+  }
+  .op-chiffre {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    padding-top: var(--e-3);
+    border-top: 6px solid var(--encre-1);
+  }
+  .op-chiffre__valeur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .op-chiffre__libelle {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    line-height: var(--i-titre);
+    max-width: 26ch;
+  }
+  /* Téléphone : toute la largeur, pas de vide à droite (2026-10-15). */
+  @media (max-width: 40rem) {
+    .op-chiffre__libelle {
+      max-width: none;
+    }
+  }
+  .op-chiffre__source {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-3);
+  }
+  .op-chiffre__source a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  .op-sommaire {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    margin-bottom: var(--e-8);
+  }
+  .op-sommaire ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .op-sommaire a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 36px;
+    padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--r-2);
+    background: var(--surface);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .op-sommaire a:hover {
+    background: var(--surface-alt);
+  }
+  .op-sommaire a span,
+  .op-sommaire__total {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    color: var(--texte-2);
+  }
+  .op-sommaire__total {
+    margin: 0;
+  }
+
+  .op-familles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-12);
+  }
+  .op-famille {
+    scroll-margin-top: var(--e-20);
+  }
+  .op-famille__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-1) var(--e-5);
+    margin-bottom: var(--e-5);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .op-famille__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .op-famille__role {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    color: var(--texte-2);
+  }
+
+  .op-grille {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-5);
+  }
+  .op-grille > li {
+    min-width: 0;
+  }
+  .op-tuile {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-4);
+    height: 100%;
+    padding: var(--e-4);
+  }
+  .op-tuile__plaque {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--encre-4);
+    border-radius: var(--r-2);
+    background: var(--n-100);
+    overflow: hidden;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    color: var(--encre-2);
+  }
+  .op-tuile__plaque--logo {
+    background: #fff;
+  }
+  .op-tuile__plaque img {
+    max-width: 82%;
+    max-height: 82%;
+    object-fit: contain;
+  }
+  .op-tuile__texte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    min-width: 0;
+  }
+  .op-tuile__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    overflow-wrap: break-word;
+  }
+  .op-tuile:hover .op-tuile__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .op-tuile__mesure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .op-tuile__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+  }
+  .op-tuile__ex {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: 1.35;
+    color: var(--texte-2);
+  }
+  .op-tuile--sans-fiche {
+    border: 1px solid var(--n-300);
+    border-radius: var(--r-brut);
+    background: var(--n-50);
+  }
+  .op-famille__sans {
+    margin: var(--e-4) 0 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .op-famille__sans > span {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+  }
+  .op-famille__sans a {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+
+  .op-sources {
+    margin-top: var(--e-12);
+  }
+  .op-sources summary {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 48px;
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .op-sources summary span {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .op-sources ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--e-2) 0;
+  }
+  .op-sources li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-3);
+    padding: var(--e-2) 0;
+    border-bottom: 1px solid var(--filet);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+  }
+  .op-sources a {
+    color: var(--primaire-texte);
+    overflow-wrap: anywhere;
+  }
+  .op-sources .donnee {
+    font-size: var(--t-xs);
+    color: var(--texte-3);
+  }
+</style>

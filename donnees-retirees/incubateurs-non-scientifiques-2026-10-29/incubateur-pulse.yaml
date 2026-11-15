@@ -1,0 +1,71 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-pulse"
+nom: "PULSE"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "500176896"
+siret: "50017689600040"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "75"
+adresse: "102 T RUE AMELOT 75011 PARIS 11"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+  - "Montreuil"
+site_web: "https://www.pulse-group.org/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Association du Groupe SOS qui développe en France et à l'international sensibilisation, renforcement d'acteurs locaux, accompagnement et financement de porteurs de projets à impact."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.pulse-group.org/"
+    titre: "PULSE Group"
+    consulte_le: 2026-10-03
+  - url: "https://www.pulse-group.org/mentions-legales/"
+    titre: "Mentions légales PULSE"
+    consulte_le: 2026-09-29
+  - url: "https://www.groupe-sos.org/structure/groupe-sos-pulse/"
+    titre: "Pulse - Groupe SOS"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=groupe%20sos%20pulse&code_postal=75011"
+    titre: "Registre : GROUPE SOS PULSE"
+    consulte_le: 2026-09-29
+  - url: "https://www.pulse-group.org/actualites/pulse-montreuil-votre-espace-de-coworking-dedie-a-lentrepreneuriat-a-impact/"
+    titre: "PULSE — PULSE Montreuil, espace dédié à l'entrepreneuriat à impact"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/500176896"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — GROUPE SOS PULSE"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Mentions légales sans SIREN. Rattachement à GROUPE SOS PULSE (500176896, créée le 2006-11-14, conforme à « créée en 2006 ») : établissements enseigne PULSE au 15 rue de la Fontaine au Roi (adresse du site) et PULSE MONTREUIL. L'indice « ex-Paris Pionnières » concerne Willa, pas PULSE ; PULSE Montreuil est l'ex-« Le Comptoir » (source Groupe SOS, via recherche). Portée nationale et internationale ; siège registre 102 T rue Amelot 75011. PULSE Montreuil (104 avenue de la Résistance, 93100 Montreuil) est un établissement de la même personne morale (SIRET 500 176 896 00073) : l'ancienne fiche incubateur-pulse-montreuil est fusionnée ici le 2026-10-01. Libellé au registre : « GROUPE SOS PULSE »."
+note_publique: "Incubateur de GROUPE SOS PULSE, créé en 2006 ; PULSE Montreuil (ex-« Le Comptoir ») est un établissement de la même société."

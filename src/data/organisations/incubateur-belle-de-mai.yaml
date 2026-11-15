@@ -1,0 +1,63 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+# Le site officiel belledemai.org bloque les accès automatisés (vérification anti-robot) : son contenu n'a pas pu être relu directement.
+id: "incubateur-belle-de-mai"
+nom: "Incubateur Belle de Mai"
+nom_complet: "Incubateur Multimédia Belle de Mai (AGIM)"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "432774149"
+siret: "43277414900020"
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "13"
+adresse: "POLE MEDIAS - 37/ 41 RUE GUIBAL 13003 MARSEILLE"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Marseille"
+site_web: "https://www.belledemai.org/"
+page_utile: "https://innovation.ampmetropole.fr/structure-accompagnement/21/1-incubateur-belle-de-mai.htm"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne et finance la création de start-up du numérique, de la deeptech et des industries culturelles et créatives, en lien avec la recherche publique."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687"
+    titre: "MESR — Fiche pratique « Les incubateurs de la recherche publique »"
+    consulte_le: 2026-09-29
+  - url: "https://innovation.ampmetropole.fr/structure-accompagnement/21/1-incubateur-belle-de-mai.htm"
+    titre: "Métropole Aix-Marseille-Provence — Fiche Incubateur Belle de Mai"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/432774149"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — INCUBATEUR MULTIMEDIA BELLE DE MAI (AGIM)"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique cité par le ministère comme spécialisé dans le multimédia et le numérique. Son programme d'incubation s'appelle « Le 1024 » (annoncé comme « 1024 Deeptech ») ; la fiche incubateur-incubateur-belle-de-mai-1024-deeptech, qui décrivait ce programme, a été retirée le 2026-09-29 et redirige ici. Membres académiques actuels non relus (site bloqué). Date de création laissée vide : le registre porte le 2000-01-11 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur."
+note_publique: "Incubateur de la recherche publique spécialisé dans le multimédia et le numérique ; son programme d’incubation s’appelle « Le 1024 »."

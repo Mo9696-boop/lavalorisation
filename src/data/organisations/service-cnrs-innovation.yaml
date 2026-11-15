@@ -1,0 +1,86 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - date de creation 1992-08-31 et identite : registre des entreprises (API recherche-entreprises)
+#  - chiffre « effectif 95 » ecarte : sa source (offre France Travail) repond 404
+#  - chiffre « rang INPI » ecarte : un rang, pas une valeur
+id: service-cnrs-innovation
+nom: "CNRS Innovation"
+nom_complet: "CNRS INNOVATION (anciennement France Innovation Scientifique et Transfert – FIST SA)"
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "388461154"
+siret: "38846115400048"
+date_creation: "1992-08-31"
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: "Le Quintet, Bât. D, 79 avenue Édouard Vaillant, 92100 Boulogne-Billancourt"
+chef_de_file: null
+rattachement: "Centre national de la recherche scientifique (CNRS) — EPST"
+nature: "Filiale (société anonyme à conseil d'administration), détenue par le CNRS et Bpifrance"
+ville:
+  - "Boulogne-Billancourt"
+site_web: "https://www.cnrsinnovation.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Ensemble des domaines scientifiques du CNRS et des unités mixtes de recherche associées aux universités et écoles partenaires"
+mission: "Protège la propriété intellectuelle des inventions issues des laboratoires du CNRS et organise leur transfert vers l'industrie par la négociation de licences et l'accompagnement de la création de start-up."
+ecosysteme: "Coordonne son action avec la direction générale déléguée à l'innovation du CNRS, la direction des relations avec les entreprises, le réseau des services partenariat et valorisation (SPV) des délégations régionales, les services valorisation et innovation des instituts du CNRS, les SATT et les Instituts Carnot."
+voies_valorisation:
+  - "Brevets"
+  - "Licences d'exploitation"
+  - "Conseil en propriété intellectuelle"
+  - "Prématuration de projets"
+  - "Création de start-up (programme RISE)"
+  - "Valorisation de logiciels libres (programme Open)"
+stades:
+  - "detection-protection"
+  - "maturation"
+  - "creation-amorcage"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Chiffre d'affaires"
+    valeur: 14.6
+    annee: 2024
+    unite: "M€"
+    source: "https://www.pappers.fr/entreprise/388461154"
+direction: []
+sources:
+  - url: "https://www.curie.asso.fr/"
+    titre: "Réseau C.U.R.I.E. — organisation de la valorisation"
+    consulte_le: 2026-09-02
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Innovation and tech transfer »"
+    consulte_le: 2026-09-02
+  - url: "https://www.pappers.fr/entreprise/388461154"
+    titre: "Fiche entreprise CNRS Innovation (Pappers, données RCS/INSEE)"
+    consulte_le: 2026-09-24
+  - url: "https://www.cnrsinnovation.com/a-propos/"
+    titre: "CNRS Innovation, notre expertise"
+    consulte_le: 2026-09-24
+  - url: "https://cnrs.fr/sites/default/files/2025-01/Innovation%20au%20CNRS%20-%202025.pdf"
+    titre: "« L'innovation au CNRS » 2025"
+    consulte_le: 2026-09-24
+  - url: "https://education.gouv.fr/media/67575/download"
+    titre: "Rapport sur le transfert de technologie dans les organismes de recherche (annexe I)"
+    consulte_le: 2026-09-24
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Créée en 1992 sous le nom France Innovation Scientifique et Transfert (FIST SA), la filiale a ensuite pris le nom de CNRS Innovation ; la date de ce changement de nom n'est pas renseignée."
+note_publique: "Créée en 1992 sous le nom France Innovation Scientifique et Transfert (FIST SA), la filiale a ensuite pris le nom de CNRS Innovation."

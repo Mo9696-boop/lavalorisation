@@ -1,0 +1,45 @@
+# Lot 4 — page du stade incubation. Chaque chiffre et chaque point renvoie à une page officielle ouverte le 2026-10-05.
+accroche: "Transformer un résultat de recherche en projet d'entreprise : équipe, marché, plan d'affaires, premiers financements."
+# Plage TRL : lecture éditoriale de LaValorisation (ce que le stade est), pas une règle officielle.
+trl:
+  de: 5
+  a: 7
+  pourquoi: "Le projet d'entreprise se construit autour d'une technologie qui sort du laboratoire, jusqu'au premier prototype en conditions réelles."
+  lecture_editoriale: true
+sortie: "Un projet validé par un comité, prêt à être immatriculé."
+chiffres_cles:
+  - { valeur: 24, unite: "mois", libelle: "Durée moyenne d'accompagnement en incubateur public", source: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687", annee: null }
+  - { valeur: 3000, unite: "entreprises", libelle: "Entreprises créées via ces incubateurs, 2000-2017", source: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687", annee: 2017 }
+  - { valeur: 60000, unite: "€", libelle: "Plafond de la Bourse French Tech Lab", source: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-lab", annee: 2026 }
+  - { valeur: 90000, unite: "€", libelle: "Plafond de la Bourse French Tech Émergence", source: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence", annee: 2026 }
+  - { valeur: 600000, unite: "€", libelle: "Subvention maximale du concours i-Lab", source: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab", annee: 2026 }
+acteurs:
+  - { famille: "Incubateurs de la recherche publique", role: "Accompagnent et financent les prestations externes", exemples: [incubateur-emergys, incubateur-paris-biotech-sante, incubateur-bio-incubateur-eurasante] }
+  - { famille: "Bpifrance (pour l'État)", role: "Bourses French Tech et concours i-PhD, i-Lab", exemples: [organisme-bpifrance] }
+  - { famille: "Pépite", role: "Statut étudiant-entrepreneur et accompagnement des jeunes", exemples: [organisme-pepite-france] }
+  - { famille: "Réseaux de prêt d'honneur", role: "Prêts personnels à taux zéro pour les fondateurs", exemples: ["Initiative France", incubateur-reseau-entreprendre, "Créalia Occitanie"] }
+  - { famille: "Régions", role: "Bourses et subventions aux porteurs et jeunes start-up", exemples: ["Région Grand Est", "Région Île-de-France", "Région Nouvelle-Aquitaine"] }
+points_attention:
+  - { texte: "Bpifrance ne retient aucune dépense engagée avant le dépôt de la demande.", source: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence" }
+  - { texte: "Le concours i-PhD exige l'accompagnement par une SATT, un ONR ou un incubateur public.", source: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-phd" }
+  - { texte: "Concours annuels : i-Lab a clos sa 28e édition le 3 février 2026.", source: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab" }
+  - { texte: "Une aide régionale peut cesser : Grand Est a suspendu son volet 2 en mai 2026.", source: "https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/" }
+  - { texte: "Pass Start-Up : prévoir au moins six mois entre dépôt et paiement.", source: "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start" }
+suite: "L'immatriculation de la société ouvre les aides réservées aux jeunes entreprises : Bourse French Tech Émergence, i-Lab, prêts d'honneur, aides régionales."
+liens_utiles:
+  - { titre: "Les incubateurs de la recherche publique", url: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687" }
+  - { titre: "Statut National Étudiant-Entrepreneur", url: "https://www.enseignementsup-recherche.gouv.fr/fr/statut-national-etudiant-entrepreneur-46412" }
+  - { titre: "Bourse French Tech Lab", url: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-lab" }
+  - { titre: "Concours d'innovation : i-PhD", url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-phd" }
+  - { titre: "Concours d'innovation i-Lab", url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab" }
+  - { titre: "Les aides pour les porteurs de projet innovant", url: "https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs" }
+sources:
+  - { url: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687", titre: "Les incubateurs de la recherche publique — enseignementsup-recherche.gouv.fr", consulte_le: 2026-10-05 }
+  - { url: "https://www.enseignementsup-recherche.gouv.fr/fr/statut-national-etudiant-entrepreneur-46412", titre: "Statut National Étudiant-Entrepreneur — enseignementsup-recherche.gouv.fr", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-lab", titre: "Bourse French Tech Lab — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence", titre: "Bourse French Tech Émergence — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-phd", titre: "Concours d'innovation : i-PhD — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab", titre: "Concours d'innovation i-Lab — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/", titre: "Grand Est Start-Up — Région Grand Est", consulte_le: 2026-10-05 }
+  - { url: "https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/pass-start", titre: "Pass Start-Up — Région Nouvelle-Aquitaine", consulte_le: 2026-10-05 }
+  - { url: "https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs", titre: "Les aides pour les porteurs de projet innovant — Bpifrance Création", consulte_le: 2026-10-05 }

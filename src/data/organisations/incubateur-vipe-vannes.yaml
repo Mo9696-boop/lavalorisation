@@ -1,0 +1,55 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-vipe-vannes
+nom: VIPE Vannes
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: null
+date_creation: null
+siret: null
+remplace_par: null
+region: Bretagne
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Vannes"
+site_web: https://www.vipe.bzh/
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Technopole du Morbihan Est, qui accompagne start-up, PME et porteurs de projets innovants.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 6. French Tech / numérique / IA / digital
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.vipe.bzh/
+    titre: Site officiel — VIPE Vannes
+    consulte_le: "2026-10-03"
+  - url: https://www.vipe.bzh/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Mission reformulée d'après la présentation du site officiel. Le site a changé de domaine (vipe-vannes.com → vipe.bzh). Les mentions légales nomment « Vipe Vannes – Association de loi 1901 – 4 place Albert Einstein, PIBS, Vannes » sans numéro d'immatriculation : SIREN non renseigné. Fusion du 2026-09-28 : la fiche en double incubateur-vannes-vipe décrivait la même organisation ; ses domaines et sources ont été réunis ici et l'ancienne adresse redirige vers cette fiche."

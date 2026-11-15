@@ -1,0 +1,63 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-wacano"
+nom: "WACANO"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "321255010"
+siret: "32125501000068"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "14 RUE SOLEILLET 75020 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+  - "Cergy-Pontoise"
+  - "Villejuif"
+site_web: "https://wacano.co/"
+page_utile: "https://wacano.co/incubateur/wacano-paris-bureaux-pepiniere-incubateur/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Filiale de la CCI Paris Île-de-France qui propose aux start-up et entreprises bureaux, incubateurs, accompagnement et réseau de pairs en Île-de-France."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://wacano.co/"
+    titre: "Wacano | bureaux-accompagnement-réseau"
+    consulte_le: 2026-10-03
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=wacano"
+    titre: "Registre : WACANO"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/321255010"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — WACANO"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "URL corrigée : www.wacano.co ne répond pas, wacano.co fonctionne. SAS au RCS Paris B 321 255 010 (vu sur le site) = registre, 14 rue Soleillet 75020. Filiale propre (SIREN distinct), d'où legal renseigné ; CCI indiquée comme porteur. Sites : Paris Soleillet, La Turbine Cergy-Pontoise, Villejuif. Il existe aussi WACANO VILLEJUIF BIO PARK (900555632). Libellé au registre : « WACANO »."
+note_publique: "Filiale propre, portée par la CCI. Sites : Paris Soleillet, La Turbine Cergy-Pontoise et Villejuif."

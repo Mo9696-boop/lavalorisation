@@ -1,0 +1,45 @@
+# Cabinet repris de la cartographie transmise par le proprietaire du site
+# (voir `sources`). Le nom, le domaine, les activites et l adresse sont
+# recopies tels quels. Rien d autre n est renseigne : ville, effectif ou
+# direction ne figurent pas dans cette source, et ne seront pas devines.
+id: cabinet-conseil-whyn
+nom: "Whyn"
+nom_complet: null
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+ville: []
+site_web: "https://whyn.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Pharma"
+  - "biotech"
+  - "medtech"
+  - "chimie"
+stades: []
+domaines:
+  - "Stratégie industrielle / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 95"
+    consulte_le: 2026-09-14
+derniere_verification: null
+statut_donnees: a-verifier
+tier: 3
+notes: "Fiche etablie a partir de la seule cartographie transmise : nom, domaine, activites et site officiel. Les adresses n ont pas ete rouvertes une a une par le site."

@@ -1,0 +1,51 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, duree_mois).
+id: bpifrance-garantie-creation
+nom: Garantie Création
+nom_complet: Garantie Création Standard (Bpifrance)
+categorie: garantie
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Garantit les prêts bancaires qui financent la création d'une entreprise, y compris la R&D.
+region: null
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 180
+eligibilite: >-
+  PME de moins de 3 ans immatriculée en France ; Bpifrance garantit 60 % du prêt bancaire (garantie notifiée), sur 2 à 15
+  ans.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/garantie-creation-standard
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/garantie-creation-standard
+  document: null
+  titre: Garantie Création Standard — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+conditions:
+- PME au sens européen
+- Entreprise de moins de 3 ans
+- Immatriculée en France métropolitaine, dans les DROM, les COM ou en Nouvelle-Calédonie
+- Pas d'entreprise en difficulté

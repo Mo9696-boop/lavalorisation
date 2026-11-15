@@ -1,0 +1,142 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/juriste-contrat-pi).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "juriste-contrat-pi"
+metier: "Juriste contrat – PI"
+appellations:
+  - "Juriste valorisation"                      # source: [CURIE] p. 6
+  - "Juriste contrats de recherche"             # source: [CURIE] p. 6
+  - "Juriste innovation"                        # source: [CURIE] p. 6
+  - "Legal officer / IP legal counsel"          # source: [CURIE] p. 6
+  - "Juriste en valorisation de la recherche"   # source: [CURIE] p. 6
+  - "Juriste en transfert de technologie"       # source: [CURIE] p. 6
+  - "Juriste en partenariats académiques"       # source: [CURIE] p. 6
+  - "Juriste contrats"                          # source: https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/juriste.html
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Juriste (contrat - propriété intellectuelle)"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2F53"
+    intitule: "Chargé-e des affaires juridiques"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2F53"
+  - organisme: "France Travail – ROME 4.0"
+    code: "K1903"
+    intitule: "Juriste"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/K1903"
+  - organisme: "APEC"
+    code: null
+    intitule: "Juriste F/H"
+    url: "https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/juriste.html"
+  - organisme: "ONISEP"
+    code: null
+    intitule: "Juriste en propriété intellectuelle"
+    url: "https://www.onisep.fr/ressources/univers-metier/metiers/juriste-en-propriete-intellectuelle"
+missions:
+  - "Rédiger, négocier et suivre l’exécution des contrats de recherche, de collaboration, de transfert de technologie ou de prestations."  # source: [CURIE] p. 6
+  - "Accompagner la structuration contractuelle des projets (accords de confidentialité, licences, MTA)."                                 # source: [CURIE] p. 6
+  - "Apporter un soutien juridique aux personnels de recherche et aux directions de laboratoire (PI, responsabilité, litiges, divulgation)."  # source: [CURIE] p. 6
+  - "Accompagner juridiquement la protection des droits de PI, en lien avec les cabinets de conseil en PI."                              # source: [CURIE] p. 6
+  - "Assurer une veille juridique et contractuelle en matière de PI."                                                                    # source: [CURIE] p. 6
+  - "Assurer le volet juridique des dossiers de commission de déontologie et contribuer à la création de start-up."                      # source: [CURIE] p. 6
+competences:
+  - "Droit de la PI (brevets, marques, logiciels, droits d’auteur, dessins et modèles)."               # source: [CURIE] p. 6
+  - "Droit des contrats, droit de la recherche publique, droit européen de la recherche."             # source: [CURIE] p. 6
+  - "Capacité à rédiger des clauses complexes."                                                      # source: [CURIE] p. 6
+  - "Capacité à comprendre les concepts et enjeux scientifiques et industriels."                     # source: [CURIE] p. 6
+  - "Sens de la négociation et diplomatie."                                                          # source: [CURIE] p. 6
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaine juridique (droit public ou privé : droit des contrats, de la propriété industrielle) (emploi-type J2F53)."  # source: [REFERENS] J2F53
+  - source: "France Travail (ROME)"
+    niveau: "Licence en droit (bac+3), master en droit (bac+5) ou doctorat en droit ; spécialisations recommandées."                       # source: [ROME] K1903
+  - source: "Onisep"
+    niveau: "Bac+5 : master en droit de la propriété intellectuelle ou DJCE."                                                           # source: https://www.onisep.fr/ressources/univers-metier/metiers/juriste-en-propriete-intellectuelle
+formations_exemples:
+  - nom: "Master Innovation, droits et accords industriels (IDAI)"
+    etablissement: "Université de Montpellier – Centre du droit de l’entreprise"
+    niveau: "Master"
+    rncp: null
+    url: "https://cde-montpellier.com/formations-master-droit/master-innovation-droits-et-accords-industriels/"
+  - nom: "Master Droit de la propriété intellectuelle – parcours Propriété industrielle (M2, formation continue)"
+    etablissement: "Université de Strasbourg"
+    niveau: "Master"
+    rncp: "RNCP38193"   # source: https://www.francecompetences.fr/recherche/rncp/38193/ (fiche nationale active, Université de Strasbourg certificatrice)
+    url: "https://formations.unistra.fr/fr/formations/master-MAS/master-droit-de-la-propriete-intellectuelle-ME97/propriete-industrielle-m2-uniquement-formation-continue-PR597.html"
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche"   # source: [CURIE] p. 6 (« intérêts et politiques de l’établissement ») ; [REFERENS] J2F53
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2F53"
+    titre: "REFERENS III – J2F53 Chargé-e des affaires juridiques"
+    consulte_le: 2026-10-02
+  - url: "https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome"
+    titre: "ROME 4.0 v61 – fiche K1903 Juriste (export open data)"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/gestion-finance-et-administration/juriste.html"
+    titre: "APEC – Juriste F/H"
+    consulte_le: 2026-10-02
+  - url: "https://www.onisep.fr/ressources/univers-metier/metiers/juriste-en-propriete-intellectuelle"
+    titre: "ONISEP – Juriste en propriété intellectuelle"
+    consulte_le: 2026-10-02
+  - url: "https://cde-montpellier.com/formations-master-droit/master-innovation-droits-et-accords-industriels/"
+    titre: "Université de Montpellier, CDE – Master IDAI (calendrier 2026-2027)"
+    consulte_le: 2026-10-02
+  - url: "https://formations.unistra.fr/fr/formations/master-MAS/master-droit-de-la-propriete-intellectuelle-ME97/propriete-industrielle-m2-uniquement-formation-continue-PR597.html"
+    titre: "Université de Strasbourg – Master Droit de la PI, parcours Propriété industrielle (2026-2027)"
+    consulte_le: 2026-10-02
+  - url: "https://www.francecompetences.fr/recherche/rncp/38193/"
+    titre: "France compétences – RNCP38193 Master Droit de la propriété intellectuelle"
+    consulte_le: 2026-10-02
+notes: >-
+  Le référentiel C.U.R.I.E. intitule la fiche « Juriste (contrat - propriété
+  intellectuelle) ». REFERENS III n’a pas d’emploi-type « juriste PI » : le plus proche
+  est J2F53 (Chargé-e des affaires juridiques), dont le domaine cite le droit des contrats
+  et de la propriété industrielle ; J2B43 comprend aussi « Négocier et rédiger des
+  contrats relevant du partenariat et de la valorisation ». ROME K1903 et la fiche APEC
+  Juriste sont génériques (entreprise). Master IDAI : la mention nationale n’est pas
+  écrite sur la page, RNCP laissé à null. Le parcours « Droit de la recherche et
+  valorisation de l’innovation » (Université de Poitiers), très ciblé, n’est pas retenu :
+  aucune année universitaire visible sur sa page. Rémunération : l’APEC publie
+  « 80 % entre 31 k€ et 60 k€ (moyenne 43 k€) » pour la fiche Juriste, mais c’est la
+  rémunération proposée dans les offres d’emploi, pas une enquête, et pour des juristes
+  d’entreprise en général ; non retenu.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 6), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de sensibilisation à la valorisation"   # source: [CURIE] p. 6
+    metier: "sensibilisation-valorisation"
+  - libelle: "Juriste en cabinet de conseil / avocat en PI"   # source: [CURIE] p. 6
+    metier: null
+  - libelle: "Juriste PI en entreprise"   # source: [CURIE] p. 6
+    metier: null
+  - libelle: "Direction juridique"   # source: [CURIE] p. 6
+    metier: null
+  - libelle: "Responsable de PI et valorisation"   # source: [CURIE] p. 6
+    metier: null

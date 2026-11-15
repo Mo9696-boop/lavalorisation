@@ -1,0 +1,101 @@
+# Ressources — lot E du 2026-10-23.
+id: pappers
+titre: "Pappers"
+type: outil
+organisme: "Pappers"
+url: "https://www.pappers.fr/"
+langue: fr
+section: ressources
+resume: "Moteur de recherche privé qui rassemble gratuitement les données publiques des entreprises françaises (INSEE, INPI, BODACC) : statuts, comptes, marques, dirigeants, actionnaires. Sa recherche avancée sert à dresser des listes de sociétés par critères."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Start-up"
+  - "Chercheur"
+acces: freemium
+langues:
+  - fr
+question: "Quelles entreprises correspondent à mes critères, et que publient-elles ?"
+etapes:
+  - geste: taper
+    titre: Chercher la start-up Aledia
+    cible: Votre recherche
+    saisie: aledia
+    resultat: '« 6 résultats correspondent à votre requête » : deux SCI, filiales étrangères, Aledia.'
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir la fiche de la SAS
+    cible: Voir la fiche entreprise
+    saisie: null
+    resultat: Aledia, 537 455 982, Active ; créée le 18/10/2011 ; 200 à 249 salariés.
+    adresse: null
+  - geste: lire
+    titre: Lire les comptes publiés
+    cible: Finances de Aledia
+    saisie: null
+    resultat: '2024 : chiffre d’affaires 527K €, résultat net -85,1M €.'
+    adresse: null
+  - geste: lire
+    titre: Lire dirigeants et administrateurs
+    cible: Dirigeants et représentants de Aledia
+    saisie: null
+    resultat: Administrateurs, dont Bpifrance Investissement et Supernova Invest.
+    adresse: null
+cas_usage:
+  - "Lister des industriels cibles pour une licence"
+  - "Lire les comptes d’une start-up candidate"
+  - "Retrouver les bénéficiaires effectifs d’un partenaire"
+forces:
+  - "Recherche dans le texte des actes et des comptes"
+  - "Bases séparées : entreprises, dirigeants, bénéficiaires, documents, BODACC"
+  - "Export Excel des résultats et API documentée"
+limites:
+  - "Service privé : les documents officiels font foi"
+  - "API, surveillance et exports avancés payants"
+chiffres:
+  - valeur: 22000000
+    unite: null
+    libelle: "entreprises référencées"
+    source: "https://www.pappers.fr/fonctionnalites"
+    consulte_le: 2026-10-23
+  - valeur: 7000000
+    unite: null
+    libelle: "dirigeants listés"
+    source: "https://www.pappers.fr/fonctionnalites"
+    consulte_le: 2026-10-23
+  - valeur: 30000000
+    unite: null
+    libelle: "documents indexés"
+    source: "https://www.pappers.fr/fonctionnalites"
+    consulte_le: 2026-10-23
+liens:
+  - annuaire-entreprises
+  - data-inpi
+organisation: null
+logo: null
+sources:
+  - url: "https://www.pappers.fr/"
+    document: null
+    titre: "Pappers — accueil"
+    consulte_le: 2026-10-23
+  - url: "https://www.pappers.fr/fonctionnalites"
+    document: null
+    titre: "Pappers — fonctionnalités et offres"
+    consulte_le: 2026-10-23
+  - url: "https://www.pappers.fr/api"
+    document: null
+    titre: "Pappers — API (tarifs, crédits gratuits)"
+    consulte_le: 2026-10-23
+  - url: "https://www.pappers.fr/recherche?q=aledia"
+    document: null
+    titre: Pappers — résultats « aledia »
+    consulte_le: 2026-10-23
+  - url: "https://www.pappers.fr/entreprise/aledia-537455982"
+    document: null
+    titre: Pappers — fiche Aledia (537 455 982)
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

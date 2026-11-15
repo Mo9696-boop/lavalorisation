@@ -1,0 +1,83 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: anr-labcom
+nom: LabCom
+nom_complet: Laboratoires communs organismes de recherche publics – PME, ETI et start-up (LabCom)
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+domaines: []
+montant_min: 363000
+montant_max: 363000
+taux_financement: null
+duree_mois: 54
+eligibilite: >-
+  Partenariat bilatéral entre un laboratoire d'organisme de recherche public et une PME, ETI ou start-up, avec contrat de
+  laboratoire commun.
+calendrier:
+  type: vagues
+  note: >-
+    Deux sessions en 2026 (27 février et 22 septembre 2026), toutes deux closes ; les dossiers sont examinés dès leur réception.
+site_web: https://anr.fr
+page_officielle: >-
+  https://anr.fr/fr/detail/call/labcom-2026-laboratoires-communs-organismes-de-recherche-publics-pme-eti-et-start-up/
+statut: clos
+sources:
+- url: >-
+    https://anr.fr/fr/detail/call/labcom-2026-laboratoires-communs-organismes-de-recherche-publics-pme-eti-et-start-up/
+  document: null
+  titre: LabCom 2026 — ANR
+  consulte_le: '2026-11-12'
+- url: https://anr.fr/fr/lanr/instruments-de-financement/
+  document: null
+  titre: Instruments de financement — ANR
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+resume: Forfait de 363 000 € sur 54 mois pour créer un laboratoire commun public-PME, ETI ou start-up.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-23'
+  precision: jour
+  libelle: LabCom 2026, ouverture
+  source: >-
+    https://anr.fr/fr/detail/call/labcom-2026-laboratoires-communs-organismes-de-recherche-publics-pme-eti-et-start-up/
+- type: cloture
+  date: '2026-02-27'
+  precision: jour
+  libelle: LabCom 2026, levée vague 1 (17 h)
+  source: >-
+    https://anr.fr/fr/detail/call/labcom-2026-laboratoires-communs-organismes-de-recherche-publics-pme-eti-et-start-up/
+- type: cloture
+  date: '2026-09-22'
+  precision: jour
+  libelle: LabCom 2026, levée vague 2 (17 h)
+  source: >-
+    https://anr.fr/fr/detail/call/labcom-2026-laboratoires-communs-organismes-de-recherche-publics-pme-eti-et-start-up/
+conditions:
+- Partenariat entre un laboratoire public et une PME, une ETI ou une start-up
+- Contrat de laboratoire commun à signer
+- Stratégie pour faire durer la collaboration après l'aide ANR
+selection:
+  etapes:
+  - etape: comite
+    libelle: sélection s'appuyant sur un comité de pilotage
+    delai: null
+  - etape: contractualisation
+    libelle: validation par l'ANR du contrat de laboratoire commun
+    delai: null
+  audition: null
+  source: >-
+    https://anr.fr/fr/detail/call/labcom-2026-laboratoires-communs-organismes-de-recherche-publics-pme-eti-et-start-up/
+  consulte_le: '2026-10-22'

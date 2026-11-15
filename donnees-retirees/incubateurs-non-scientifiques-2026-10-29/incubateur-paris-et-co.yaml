@@ -1,0 +1,78 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-paris-et-co"
+nom: "Paris&Co"
+nom_complet: "Paris et Compagnie"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "408954360"
+siret: "40895436000041"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "48 RUE RENE CLAIR 75018 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.parisandco.com/"
+page_utile: "https://www.parisandco.com/entrepreneurs/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Expérimentation urbaine"
+  - "Innovation sociale"
+  - "Alimentation durable"
+  - "Futur des organisations"
+  - "Santé"
+  - "Sport"
+  - "Tourisme et culture"
+  - "Ville durable"
+mission: "Agence d'innovation territoriale de Paris et de la métropole qui accompagne start-up et organisations dans leurs projets de transition par l'innovation, via des programmes sectoriels et l'expérimentation urbaine."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.parisandco.com/"
+    titre: "Paris&Co"
+    consulte_le: 2026-10-03
+  - url: "https://www.parisandco.com/entrepreneurs/"
+    titre: "Paris&Co - Entrepreneurs"
+    consulte_le: 2026-09-29
+  - url: "https://www.parisandco.com/mentions-legales/"
+    titre: "Mentions légales Paris&Co"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=408954360"
+    titre: "Registre : PARIS ET COMPAGNIE"
+    consulte_le: 2026-09-29
+  - url: "https://www.parisandco.com/expertises/experimentation/"
+    titre: "Paris&Co — Expérimentation (Urban Lab)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/408954360"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — PARIS ET COMPAGNIE"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Association PARIS ET COMPAGNIE, SIRET 408 954 360 00041 (mentions légales) = registre, 48 rue René Clair 75018. Programmes : alimentation durable, futur des organisations, santé, sport, tourisme & culture, ville durable, plus expérimentation et innovation sociale. Paris&Co se présente comme « agence d'innovation territoriale » ; type laissé `incubateur-autre` parce que son activité principale décrite sur le site est l'incubation sectorielle. Le Paris&Co Urban Lab est son programme d'expérimentation urbaine (https://www.parisandco.com/expertises/experimentation/) : l'ancienne fiche incubateur-climate-house-paris-et-co-urban-lab, qui l'amalgamait avec la Climate House (lieu indépendant, sans lien visible avec Paris&Co), est fusionnée ici le 2026-10-01. Libellé au registre : « PARIS ET COMPAGNIE »."
+note_publique: "Se présente comme « agence d’innovation territoriale ». Programmes : alimentation durable, futur des organisations, santé, sport, tourisme & culture, ville durable ; le Paris&Co Urban Lab est son programme d’expérimentation urbaine."

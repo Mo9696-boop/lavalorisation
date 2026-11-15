@@ -1,0 +1,244 @@
+---
+/**
+ * /financement/comparer?ids=a,b,c — deux ou trois aides côte à côte (lot B,
+ * 2026-10-23). Les aides se choisissent dans « Trouver mon financement »
+ * (bouton « Comparer » sous chaque tuile) ; l'adresse garde le choix.
+ *
+ * Tout est rendu au build dans un index compact ; le script choisit les
+ * colonnes selon l'adresse. Seules les informations publiées sont écrites ;
+ * une case vide dit « Non publié par le financeur ».
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+import {
+  BENEFICIAIRES,
+  CATEGORIES,
+  DEPENSES,
+  ETAPES_SELECTION,
+  NIVEAUX,
+  fourchette,
+  nomLong,
+  tousLesDispositifs,
+  urlDispositif,
+} from '../../lib/financement';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+const duree = (m: number | null) =>
+  m ? (m % 12 === 0 && m >= 12 ? `${m / 12} an${m / 12 > 1 ? 's' : ''}` : `${m} mois`) : null;
+
+const fiches = (await tousLesDispositifs()).map((d) => ({
+  id: d.id,
+  nom: nomLong(d),
+  url: urlDispositif(d.id),
+  type: CATEGORIES[d.categorie].nom,
+  niveau: d.niveau === 'regional' && d.region ? d.region : NIVEAUX[d.niveau],
+  pour: d.beneficiaires.map((b) => BENEFICIAIRES[b].nom).join(', ') || null,
+  montant: fourchette(d.montant_min, d.montant_max) ?? null,
+  duree: duree(d.duree_mois),
+  /* Dates limites publiées au jour près ; le script garde la prochaine. */
+  clotures: d.echeances.filter((e) => e.type === 'cloture' && e.precision === 'jour').map((e) => e.date),
+  paie: d.depenses.map((x) => DEPENSES[x]),
+  conditions: d.conditions,
+  selection: d.selection
+    ? {
+        oral: d.selection.audition,
+        etapes: d.selection.etapes.map((e) => e.libelle ?? ETAPES_SELECTION[e.etape]),
+      }
+    : null,
+  operateur: d.operateur_nom ?? null,
+  officiel: d.page_officielle ?? null,
+}));
+---
+
+<SectionPage
+  titre="Comparer des aides"
+  description="Deux ou trois aides côte à côte : montant, durée, date limite, pour qui, ce qu’elles paient et comment se passe la sélection. Seules les informations publiées par le financeur sont écrites."
+  fil={[{ href: '/financement', label: menu.titre }, { href: '/financement/trouver', label: 'Trouver mon financement' }]}
+  vt="vt-comparer"
+  gabarit={false}
+>
+  <div class="comparer" data-comparer>
+    <p class="comparer__vide" data-vide hidden>
+      Pour comparer, cochez deux ou trois aides dans <a href="/financement/trouver">Trouver mon financement</a> : un bouton « Comparer » est sous chacune.
+    </p>
+    <div class="comparer__defile" data-tableau hidden>
+      <table class="comparer__table">
+        <thead><tr data-tete><th scope="col"><span class="sr-only">Information</span></th></tr></thead>
+        <tbody data-corps></tbody>
+      </table>
+    </div>
+  </div>
+  <script is:inline type="application/json" data-fiches set:html={JSON.stringify(fiches)} />
+</SectionPage>
+
+<script>
+  type Fiche = {
+    id: string; nom: string; url: string; type: string; niveau: string; pour: string | null; montant: string | null;
+    duree: string | null; clotures: string[]; paie: string[]; conditions: string[];
+    selection: { oral: boolean | null; etapes: string[] } | null; operateur: string | null; officiel: string | null;
+  };
+  const racine = document.querySelector<HTMLElement>('[data-comparer]');
+  if (racine) {
+    const fiches = JSON.parse(document.querySelector('[data-fiches]')?.textContent ?? '[]') as Fiche[];
+    const ids = (new URLSearchParams(location.search).get('ids') ?? '').split(',').filter(Boolean).slice(0, 3);
+    const choix = ids.map((i) => fiches.find((f) => f.id === i)).filter((f): f is Fiche => !!f);
+    const vide = racine.querySelector<HTMLElement>('[data-vide]')!;
+    const tableau = racine.querySelector<HTMLElement>('[data-tableau]')!;
+    if (choix.length < 2) vide.hidden = false;
+    else {
+      tableau.hidden = false;
+      const auj = new Date().toLocaleDateString('sv');
+      const dateFr = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const NON = 'Non publié par le financeur';
+      const texte = (t: string | null, vide = NON) => {
+        const s = document.createElement('span');
+        s.textContent = t ?? vide;
+        if (!t) s.className = 'comparer__non';
+        return s;
+      };
+      const liste = (l: string[]) => {
+        if (!l.length) return texte(null);
+        const ul = document.createElement('ul');
+        l.forEach((x) => {
+          const li = document.createElement('li');
+          li.textContent = x;
+          ul.append(li);
+        });
+        return ul;
+      };
+      const lignes: [string, (f: Fiche) => Node][] = [
+        ['Type', (f) => texte(`${f.type} · ${f.niveau}`)],
+        ['Montant', (f) => texte(f.montant)],
+        ['Durée', (f) => texte(f.duree)],
+        ['Prochaine date limite', (f) => {
+          const d = f.clotures.filter((x) => x >= auj).sort()[0];
+          return texte(d ? dateFr(d) : null, 'Non publiée par le financeur');
+        }],
+        ['Pour qui', (f) => texte(f.pour)],
+        ['Ce que l’aide paie', (f) => liste(f.paie)],
+        ['Conditions publiées', (f) => liste(f.conditions)],
+        ['Sélection', (f) => {
+          if (!f.selection) return texte(null);
+          const box = document.createElement('div');
+          if (f.selection.oral !== null) {
+            const p = document.createElement('p');
+            p.className = 'comparer__oral';
+            p.textContent = f.selection.oral ? 'Avec une audition orale' : 'Sur dossier seul';
+            box.append(p);
+          }
+          const ol = document.createElement('ol');
+          f.selection.etapes.forEach((x) => {
+            const li = document.createElement('li');
+            li.textContent = x;
+            ol.append(li);
+          });
+          box.append(ol);
+          return box;
+        }],
+        ['Géré par', (f) => texte(f.operateur)],
+      ];
+      const tete = racine.querySelector<HTMLElement>('[data-tete]')!;
+      choix.forEach((f) => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        const a = document.createElement('a');
+        a.href = f.url;
+        a.textContent = f.nom;
+        th.append(a);
+        if (f.officiel) {
+          const o = document.createElement('a');
+          o.href = f.officiel;
+          o.rel = 'noopener';
+          o.className = 'comparer__officiel';
+          o.textContent = 'Page officielle';
+          th.append(o);
+        }
+        tete.append(th);
+      });
+      const corps = racine.querySelector<HTMLElement>('[data-corps]')!;
+      lignes.forEach(([nom, f]) => {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = nom;
+        tr.append(th);
+        choix.forEach((x) => {
+          const td = document.createElement('td');
+          td.append(f(x));
+          tr.append(td);
+        });
+        corps.append(tr);
+      });
+    }
+  }
+</script>
+
+<style>
+  .comparer__vide {
+    font-family: var(--f-texte);
+    font-size: var(--t-md);
+  }
+  .comparer__vide[hidden],
+  .comparer__defile[hidden] {
+    display: none;
+  }
+  /* Sur téléphone, le tableau défile de côté, dans son cadre (jamais la page). */
+  .comparer__defile {
+    overflow-x: auto;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .comparer__table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .comparer__table :global(th),
+  .comparer__table :global(td) {
+    padding: var(--e-3) var(--e-4);
+    border-bottom: 1px solid var(--filet);
+    text-align: left;
+    vertical-align: top;
+  }
+  .comparer__table :global(thead th) {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    border-bottom: var(--trait) solid var(--encre);
+  }
+  .comparer__table :global(thead th a) {
+    display: block;
+  }
+  .comparer__table :global(.comparer__officiel) {
+    margin-top: var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+  }
+  .comparer__table :global(tbody th) {
+    width: 11rem;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .comparer__table :global(ul),
+  .comparer__table :global(ol) {
+    margin: 0;
+    padding-left: var(--e-4);
+  }
+  .comparer__table :global(.comparer__non) {
+    color: var(--texte-3);
+    font-style: italic;
+  }
+  .comparer__table :global(.comparer__oral) {
+    margin: 0 0 var(--e-1);
+    font-weight: 700;
+  }
+</style>

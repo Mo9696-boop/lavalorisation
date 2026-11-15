@@ -1,0 +1,60 @@
+# Programme interne de Station F — Founders Program.
+# Vérifié le 2026-09-29 : page officielle STATION F (ouverte), mentions légales de STATION F et registre.
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-station-f-founders-program"
+nom: "Station F – Founders Program"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "STATION F (SAS, SIREN 794493841), qui conduit le programme"
+rattachement: null
+nature: "Programme « in-house » de STATION F"
+ville:
+  - "Paris"
+site_web: "https://stationf.co/"
+page_utile: "https://stationf.co/programs/in-house"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "creation-amorcage"
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://stationf.co/programs/in-house"
+    titre: "STATION F — In-house Programs"
+    consulte_le: 2026-09-29
+  - url: "https://stationf.co/legal-information"
+    titre: "STATION F — Legal Information"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/794493841"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — STATION F"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Programme sans entité propre, conduit par STATION F (voir fiche incubateur-station-f). La page des programmes « in-house » présente le Founders Program comme le programme le plus sélectif du campus, pour des start-up tech en early stage, d’une durée de 3 à 18 mois (consulté le 2026-09-29) : `stades` en provient. Mission non reprise (page en anglais). Adresse du campus : 5 parvis Alan Turing, 75013 Paris (pied de page du site) ; non portée en `adresse`, réservée au siège."
+note_publique: "Programme de STATION F (qui a sa propre fiche), présenté comme le plus sélectif du campus : start-up tech en early stage, pour 3 à 18 mois."

@@ -1,0 +1,398 @@
+---
+/**
+ * Le gabarit des pages intérieures — utilisé par toutes les sections,
+ * catégories, grilles et pages éditoriales.
+ *
+ * Un seul en-tête pour toutes : fil d'Ariane, titre, soulignement, chapô. Une
+ * page de catégorie et une page de stade se ressemblaient jusqu'ici aussi peu
+ * que deux sites différents.
+ *
+ * Avec `gabarit` (par défaut), le corps suit les six blocs du gabarit :
+ *
+ * 01 Ce que c'est          ┐
+ * 02 Comment ça marche     │ prose MDX écrite par le propriétaire (slot).
+ * 03 À qui ça s'adresse    │ Si statut_contenu = a-rediger → état visible,
+ * 04 Ce qu'il faut savoir  ┘ jamais de prose de remplissage.
+ * 05 La liste              ← généré depuis YAML.
+ * 06 Pour aller plus loin  ← frontmatter liens_utiles.
+ *
+ * Sans gabarit (`gabarit={false}`), le slot est posé tel quel sous l'en-tête :
+ * ce sont les pages de boutons et les grilles de [...chemin].astro.
+ */
+import Base from './Base.astro';
+import ARediger from '../components/ARediger.astro';
+import BoutonNav from '../components/BoutonNav.astro';
+import Insecable from '../components/Insecable.astro';
+
+/** Un bouton vers une page voisine qui, elle, a du contenu. */
+export interface Porte {
+  href: string;
+  titre: string;
+  chapo: string;
+  compte: number | null;
+  types: string[];
+}
+
+interface Props {
+  titre: string;
+  description: string;
+  /** Les crans entre « Accueil » et la page courante. */
+  fil?: { href: string; label: string }[];
+  /**
+   * Couleur du soulignement du titre. Par défaut l'encre : seule une page de
+   * STADE prend une couleur du spectre (DESIGN.md, la couleur dit le stade).
+   */
+  teinte?: string | null;
+  /** Nom de transition du titre : vt-<slug>, le même que sur le bouton pressé. */
+  vt?: string | null;
+  gabarit?: boolean;
+  statutContenu?: 'a-rediger' | 'partiel' | 'redige';
+  liensUtiles?: { titre: string; url: string }[];
+  avecAnnuaire?: boolean;
+  /** Pages voisines déjà écrites, proposées sous une page encore à rédiger. */
+  portes?: Porte[];
+  /**
+   * Un petit mot posé devant le chapô (« En une phrase », page d'un métier).
+   * Absent partout ailleurs : l'en-tête des autres pages ne change pas.
+   */
+  etiquetteChapo?: string | null;
+  /** Langue du titre s’il n’est pas en français (ex. « en ») : posée en `lang`. */
+  langueTitre?: string | null;
+  /** false : la description reste dans les métadonnées, mais n’est pas affichée en chapô. */
+  chapoVisible?: boolean;
+}
+const {
+  titre,
+  description,
+  fil = [],
+  teinte = null,
+  vt = null,
+  gabarit = true,
+  statutContenu = 'redige',
+  liensUtiles = [],
+  avecAnnuaire = false,
+  portes = [],
+  etiquetteChapo = null,
+  langueTitre = null,
+  chapoVisible = true,
+} = Astro.props;
+
+/* Le plan de la page à venir, tiré des six blocs ci-dessus. Écrit = le bloc
+   existe réellement sur cette page ; aucun autre critère. */
+const BLOCS = [
+  { n: '01', titre: "Ce que c'est", ecrit: false },
+  { n: '02', titre: 'Comment ça marche', ecrit: false },
+  { n: '03', titre: "À qui ça s'adresse", ecrit: false },
+  { n: '04', titre: "Ce qu'il faut savoir", ecrit: false },
+  { n: '05', titre: 'La liste', ecrit: avecAnnuaire },
+  { n: '06', titre: 'Pour aller plus loin', ecrit: liensUtiles.length > 0 },
+];
+
+const Enveloppe = gabarit ? 'article' : 'div';
+---
+
+<Base titre={titre} description={description}>
+  {/* Toujours indexée par la recherche (étape 3) : les pages de menu et de
+      catégorie (gabarit={false}) y entrent aussi. */}
+  <Enveloppe data-pagefind-body>
+    <header class="tete bandeau" style={teinte ? `--souligne: ${teinte}` : undefined}>
+      <div class="enveloppe">
+        {/*
+          Toujours affiché, même sur une page de menu : « Accueil / Écosystème »
+          reste un repère utile même court. La page courante est le dernier cran
+          (masqué sur téléphone : le titre juste dessous le répète).
+        */}
+        <nav class="fil" aria-label="Fil d'Ariane" data-pagefind-ignore>
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            {fil.filter((f, i, t) => f.label !== (t[i + 1]?.label ?? titre)).map((f) => (
+              <li>
+                <a href={f.href}>{f.label}</a>
+              </li>
+            ))}
+            <li aria-current="page" lang={langueTitre ?? undefined}>{titre}</li>
+          </ol>
+        </nav>
+        <h1 class="tete__titre">
+          <span
+            class="tete__texte"
+            lang={langueTitre ?? undefined}
+            style={vt ? `view-transition-name: ${vt}` : undefined}
+            >{titre}</span
+          >
+          <span
+            class="tete__souligne"
+            aria-hidden="true"
+            style={vt ? `view-transition-name: ${vt}-trait` : undefined}
+          ></span>
+        </h1>
+        {etiquetteChapo && <p class="tete__etiquette">{etiquetteChapo}</p>}
+        {chapoVisible && <p class:list={['tete__chapo', { 'tete__chapo--etiquete': etiquetteChapo }]}><Insecable texte={description} /></p>}
+        <slot name="tete" />
+      </div>
+    </header>
+
+    {
+      gabarit ? (
+        <div class="enveloppe">
+          {/* Blocs 01–04 : prose éditoriale */}
+          <div class="prose corps">
+            {statutContenu === 'a-rediger' ? (
+              <ARediger quoi={`Explication « ${titre} »`} blocs={BLOCS} />
+            ) : (
+              <slot />
+            )}
+            {statutContenu === 'partiel' && <ARediger quoi="Suite de cette explication" />}
+          </div>
+
+          {/* Pages voisines déjà en ligne : une page vide renvoie ailleurs. */}
+          {portes.length > 0 && (
+            <section class="bloc bloc--portes" aria-labelledby="deja-en-ligne">
+              <h2 id="deja-en-ligne" class="titre-bloc">
+                Déjà en ligne, tout près
+              </h2>
+              <div class="portes">
+                {portes.map((p) => (
+                  <BoutonNav
+                    href={p.href}
+                    titre={p.titre}
+                    chapo={p.chapo}
+                    compte={p.compte}
+                    types={p.types}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Sommaire des sous-sections */}
+          <slot name="sous-sections" />
+
+          {/* Bloc 05 : la liste */}
+          {avecAnnuaire && (
+            <section class="bloc" aria-labelledby="la-liste">
+              <h2 id="la-liste" class="titre-bloc">
+                La liste
+              </h2>
+              <slot name="annuaire" />
+            </section>
+          )}
+
+          {/* Bloc 06 : pour aller plus loin */}
+          {liensUtiles.length > 0 && (
+            <section class="bloc" aria-labelledby="plus-loin">
+              <h2 id="plus-loin" class="titre-bloc">
+                Pour aller plus loin
+              </h2>
+              <ul class="liens">
+                {liensUtiles.map((l) => (
+                  <li>
+                    <a href={l.url} rel="noopener">
+                      {l.titre}
+                    </a>
+                    <span class="donnee">{new URL(l.url).host}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      ) : (
+        <div class="enveloppe corps corps--seul">
+          <slot />
+        </div>
+      )
+    }
+  </Enveloppe>
+</Base>
+
+<style>
+  /* ---------------- L'en-tête commun ---------------- */
+  .tete {
+    --souligne: var(--encre-2);
+    background: var(--n-50);
+    padding-block: var(--e-8);
+    border-top: none;
+  }
+  .tete__titre {
+    display: inline-block;
+    max-width: 100%;
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-titre);
+    /* Fluide : un long titre (« Incubateurs deeptech et écosystèmes
+       territoriaux ») tient en deux ou trois lignes sur téléphone, pas quatre. */
+    font-size: clamp(1.875rem, 8vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .tete__texte {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+  /* Le soulignement est un élément à part entière, et non une bordure : c'est
+     lui que la barre du bouton pressé vient rejoindre pendant la transition. */
+  .tete__souligne {
+    display: block;
+    height: 6px;
+    margin-top: var(--e-2);
+    background: var(--souligne);
+  }
+  .tete__chapo {
+    margin: var(--e-4) 0 0;
+    max-width: 62ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    line-height: var(--i-prose);
+    color: var(--texte-2);
+  }
+  .tete :global(.mini-echelle) {
+    margin-top: var(--e-6);
+  }
+  .tete__etiquette {
+    margin: var(--e-5) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--lv-bleu-texte, var(--primaire-texte));
+  }
+  .tete__chapo--etiquete {
+    margin-top: var(--e-1);
+    color: var(--texte);
+  }
+
+  /* Écran court (portable 1366 × 657 sous Windows) : le bandeau et le menu
+     prenaient près de la moitié du premier écran. */
+  @media (max-height: 760px) {
+    .tete {
+      padding-block: var(--e-5) var(--e-6);
+    }
+    .tete__titre {
+      margin-top: var(--e-2);
+      font-size: clamp(1.75rem, 6vw, 2.25rem);
+    }
+    .tete__chapo {
+      margin-top: var(--e-3);
+      font-size: var(--t-md);
+      line-height: var(--i-interface);
+    }
+    .tete :global(.mini-echelle) {
+      margin-top: var(--e-4);
+    }
+  }
+
+  /* ---------------- Le fil d'Ariane ---------------- */
+  .fil ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--e-2);
+    row-gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-2);
+  }
+  /* Le « / » appartient au cran qui le précède : aucune ligne ne commence
+     par une barre orpheline quand le fil passe à la ligne. */
+  /* inline-flex : l'espace de mise en page autour du lien disparaît, le
+     « / » reste collé au cran. */
+  .fil li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .fil li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--e-2);
+    color: var(--n-400);
+  }
+  .fil a {
+    color: var(--texte-2);
+    text-decoration: none;
+  }
+  .fil a:hover {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+  }
+  .fil [aria-current='page'] {
+    color: var(--texte);
+    font-weight: 600;
+  }
+  @media (pointer: coarse) {
+    .fil a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 40rem) {
+    .fil [aria-current='page'] {
+      display: none;
+    }
+  }
+
+  /* ---------------- Le corps ---------------- */
+  .corps {
+    padding-top: var(--e-10);
+  }
+  .corps--seul {
+    padding-block: var(--e-10) var(--e-16);
+  }
+  .bloc {
+    margin-top: var(--e-16);
+  }
+  .bloc--portes {
+    margin-top: var(--e-10);
+  }
+  .portes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e-5);
+    margin-top: var(--e-5);
+  }
+  @media (min-width: 60rem) {
+    .portes {
+      grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    }
+  }
+  .liens {
+    list-style: none;
+    margin: var(--e-4) 0 0;
+    padding: 0;
+  }
+  .liens li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-3);
+    padding: var(--e-3);
+    border-top: 1px solid var(--filet);
+    background: var(--surface);
+  }
+  .liens li:last-child {
+    border-bottom: 1px solid var(--filet);
+  }
+  .liens a {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+    color: var(--primaire-texte);
+    text-decoration: none;
+  }
+  .liens a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .liens .donnee {
+    color: var(--texte-3);
+  }
+</style>

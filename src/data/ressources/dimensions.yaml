@@ -1,0 +1,53 @@
+# Ressources — lot E du 2026-10-23.
+id: dimensions
+titre: "Dimensions (version gratuite)"
+type: outil
+organisme: "Digital Science"
+url: "https://www.dimensions.ai/products/free/"
+langue: en
+section: ressources
+resume: "Base de publications et de citations qui relie chaque article aux financements, essais cliniques, brevets citants et documents de politique publique. La version gratuite sert à un usage personnel et non commercial."
+stades:
+  - recherche
+  - detection-protection
+  - maturation
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: freemium
+langues:
+  - en
+question: "Quels financements, brevets et essais sont liés à ces publications ?"
+etapes: []
+sans_etapes: compte
+cas_usage:
+  - "Voir si des brevets citent une publication"
+  - "Repérer les financeurs d’un domaine"
+  - "Relier une publication aux essais cliniques"
+forces:
+  - "Publications reliées à financements, essais, brevets, politiques"
+  - "Jeux de données couverts en plus des publications"
+  - "Compte gratuit : export, favoris, lien ORCID"
+limites:
+  - "Gratuit seulement pour un usage personnel et non commercial"
+  - "Interface en anglais"
+chiffres:
+  - valeur: 29000000
+    unite: null
+    libelle: "jeux de données"
+    source: "https://www.dimensions.ai/products/free/"
+    consulte_le: 2026-10-23
+liens:
+  - google-patents
+  - clinicaltrials-gov
+  - cordis
+organisation: null
+logo: null
+sources:
+  - url: "https://www.dimensions.ai/products/free/"
+    document: null
+    titre: "Dimensions — page de la version gratuite"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

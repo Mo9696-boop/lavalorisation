@@ -1,0 +1,51 @@
+# Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, duree_mois, taux_financement).
+id: bpifrance-garantie-caution-bailleur-sui
+nom: Garantie caution bailleur start-up industrielles
+nom_complet: Garantie caution bailleur Startups Industrielles — SUI (Bpifrance)
+categorie: garantie
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Garantit jusqu'à 80 % des cautions de loyer bancaires d'une start-up industrielle qui loue une usine.
+region: null
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: 50000
+montant_max: 500000
+taux_financement: 80
+duree_mois: 48
+eligibilite: >-
+  Start-up industrielle (PME) ayant levé au moins 1 M€ et reçu une aide ou un accompagnement Bpifrance ; garantie de 12 à
+  48 mois.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/garantie-caution-bailleur-startups-industrielles-sui
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/garantie-caution-bailleur-startups-industrielles-sui
+  document: null
+  titre: Garantie caution bailleur Startups Industrielles (SUI) — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+conditions:
+- Au moins 1 M€ levé en fonds propres depuis la création
+- Au moins une aide, un accompagnement ou un investissement de Bpifrance depuis la création
+- PME au sens européen, à caractère industriel
+- Garantie délivrée via une banque partenaire

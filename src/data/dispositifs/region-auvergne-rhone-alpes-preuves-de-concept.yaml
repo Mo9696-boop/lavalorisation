@@ -1,0 +1,79 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: region-auvergne-rhone-alpes-preuves-de-concept
+nom: Partenariats d'innovation — preuves de concept
+nom_complet: Financer le développement de preuves de concept avec les Partenariats d'innovation Auvergne-Rhône-Alpes
+categorie: subvention
+niveau: regional
+operateur: financeur-region-auvergne-rhone-alpes
+financeurs:
+- financeur-region-auvergne-rhone-alpes
+stades:
+- maturation
+beneficiaires:
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 125000
+taux_financement: null
+duree_mois: 18
+eligibilite: >-
+  Auvergne-Rhône-Alpes : organisme de recherche associé à une entreprise régionale de moins de 500 salariés ; preuve de concept
+  TRL 2 à 5 ; 250 000 € en santé.
+calendrier:
+  type: date-limite
+  note: >-
+    Dépôt sur le Portail des aides de la Région ; la date limite de la session en cours figure sur la page officielle.
+echeances:
+- type: cloture
+  date: '2026-11-03'
+  precision: jour
+  libelle: Session en cours (12 h)
+  source: >-
+    https://www.auvergnerhonealpes.fr/aides/financer-le-developpement-de-preuves-de-concept-avec-les-partenariats-dinnovation-auvergne
+site_web: https://www.auvergnerhonealpes.fr
+page_officielle: >-
+  https://www.auvergnerhonealpes.fr/aides/financer-le-developpement-de-preuves-de-concept-avec-les-partenariats-dinnovation-auvergne
+statut: actif
+sources:
+- url: >-
+    https://www.auvergnerhonealpes.fr/aides/financer-le-developpement-de-preuves-de-concept-avec-les-partenariats-dinnovation-auvergne
+  document: null
+  titre: >-
+    Financer le développement de preuves de concept avec les Partenariats d'innovation Auvergne-Rhône-Alpes — Région Auvergne-Rhône-Alpes
+  consulte_le: '2026-10-28'
+derniere_verification: '2026-10-28'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Auvergne-Rhône-Alpes
+financeurs_noms:
+- Région Auvergne-Rhône-Alpes
+resume: Subvention à un laboratoire qui réalise une preuve de concept pour une entreprise régionale.
+region: Auvergne-Rhône-Alpes
+depenses:
+- equipement
+- prestations
+- fonctionnement
+conditions:
+- Laboratoire et entreprise situés en Auvergne-Rhône-Alpes
+- Entreprise partenaire de moins de 500 salariés
+- 'Livrable : une preuve de concept'
+- Seules les dépenses après réception de la demande sont éligibles
+- Jusqu'à 250 000 € sur 36 mois en cas de réglementation spécifique (santé par exemple)
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt du dossier de demande d'aide
+    delai: null
+  - etape: comite
+    libelle: Vote des élus régionaux en Commission permanente
+    delai: null
+  - etape: contractualisation
+    libelle: Acte attributif à renvoyer signé
+    delai: null
+  audition: null
+  source: >-
+    https://www.auvergnerhonealpes.fr/aides/financer-le-developpement-de-preuves-de-concept-avec-les-partenariats-dinnovation-auvergne
+  consulte_le: '2026-10-22'

@@ -1,0 +1,1227 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/pagefind/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Fichiers d'Astro : leur nom contient une empreinte du contenu, un changement
+# produit un nouveau nom. On peut donc les garder un an sans jamais revalider.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Polices : fichiers stables, renommés s'ils changent.
+[[headers]]
+  for = "/polices/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Médias (vidéo, images) : noms SANS empreinte. Un mois en cache, puis
+# revalidation ; pendant une semaine après expiration, l'ancienne copie est
+# servie le temps que la nouvelle arrive. Remplacer un média par un fichier
+# de même nom peut donc prendre jusqu'à un mois chez un visiteur déjà venu :
+# pour un changement urgent, changer le nom du fichier.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=604800"
+
+# L entree « Services » du menu (vide) est remplacee par CVLab (2026-10-10).
+[[redirects]]
+  from = "/services"
+  to = "/cvlab"
+  status = 301
+  force = true
+
+# Pages retirees ou cachees le 2026-10-13 (audit avant publication) : les
+# fichiers sont gardes dans donnees-retirees/pages-cachees-2026-10-13/.
+[[redirects]]
+  from = "/academie-industrie"
+  to = "/carriere"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/outils"
+  to = "/carriere"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/outils/*"
+  to = "/carriere"
+  status = 301
+  force = true
+
+# Tiers-lieux retires le 2026-10-13 (pas d offre d incubation, voir
+# donnees-retirees/tiers-lieux-2026-10-13/).
+[[redirects]]
+  from = "/organisation/incubateur-clu-ster-jura"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-coque"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-turbine"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-liberte-living-lab"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-lyon-urban-data"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-shadok"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+# D&T Consultants, absorbe par ABGI France (fiche gardee, statut fusionnee).
+[[redirects]]
+  from = "/organisation/cabinet-conseil-d-et-consultants"
+  to = "/organisation/cabinet-conseil-abgi"
+  status = 301
+  force = true
+
+# Page technique /style-guide retiree du site publie (2026-10-11) : le fichier
+# reste dans src/pages/_style-guide.astro (le prefixe _ l exclut du site).
+[[redirects]]
+  from = "/style-guide"
+  to = "/"
+  status = 301
+  force = true
+
+# Fiches fusionnees le 2026-09-28 : l ancienne adresse d une fiche en double
+# renvoie definitivement vers la fiche conservee (voir TODO-DONNEES-corrections-2026-09-28.md).
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-paca-est"
+  to = "/organisation/incubateur-paca-est"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-quimper-cornouaille-technopole"
+  to = "/organisation/incubateur-technopole-quimper-cornouaille"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-x-up-ecole-polytechnique"
+  to = "/organisation/incubateur-x-up"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pc-up-espci"
+  to = "/organisation/incubateur-pc-up"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pc-up-espci-paris"
+  to = "/organisation/incubateur-pc-up"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-vannes-vipe"
+  to = "/organisation/incubateur-vipe-vannes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incuballiance-paris-saclay"
+  to = "/organisation/incubateur-incuballiance"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pepite-paris-saclay"
+  to = "/organisation/pepite-peips"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pepite-lr-toulouse"
+  to = "/organisation/pepite-lr"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pepite-ozer-grenoble"
+  to = "/organisation/pepite-oz-er"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-ecossolies-nantes"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-agoranov-deeptech"
+  to = "/organisation/incubateur-agoranov"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-nubbo-deeptech"
+  to = "/organisation/incubateur-nubbo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-nubbo-aerospace-ecosystem"
+  to = "/organisation/incubateur-nubbo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-eurasante-deeptech"
+  to = "/organisation/incubateur-eurasante"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bordeaux-technowest"
+  to = "/organisation/incubateur-technowest"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bordeaux-technowest-health-ecosystem"
+  to = "/organisation/incubateur-technowest"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-technowest-industrial-ecological-transition"
+  to = "/organisation/incubateur-technowest"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-atlanpole-agri-food-ecosystem"
+  to = "/organisation/incubateur-atlanpole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-atlanpole-blue-green-ecosystems"
+  to = "/organisation/incubateur-atlanpole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bic-montpellier-greentech"
+  to = "/organisation/incubateur-bic-montpellier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-village-by-ca-network"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-systematic-paris-region-ecosystem"
+  to = "/organisation/technopole-systematic-paris-region"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-aerospace-valley-ecosystem"
+  to = "/organisation/pole-aerospace-valley"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-agri-sud-ouest-innovation-ecosystem"
+  to = "/organisation/pole-agri-sud-ouest-innovation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-atlanpole-biotherapies-ecosystem"
+  to = "/organisation/pole-atlanpole-biotherapies"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-capenergies-ecosystem"
+  to = "/organisation/pole-capenergies"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-cara-mobility-ecosystem"
+  to = "/organisation/pole-cara"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-digital-league-ecosystem"
+  to = "/organisation/technopole-digital-league"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-nantes-tech-atlanpole"
+  to = "/organisation/incubateur-atlanpole"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bioincubateur-ceei-biomedical"
+  to = "/organisation/incubateur-bic-montpellier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-food-inov-clermont-ecosystem"
+  to = "/organisation/incubateur-biopole-clermont-limagne"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/accelerateur-50-partners-sante"
+  to = "/organisation/incubateur-50-partners"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/accelerateur-matrice"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/accelerateur-station-f-health"
+  to = "/organisation/incubateur-station-f"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-village-by-ca-besancon"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bouygues-construction-innovation"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bouygues-telecom-initiatives"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-entrepreneur-first-paris"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-founders-future"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-the-family"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-airbus-bizlab-startup-ecosystem-france"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-edf-pulse-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-poste-start-inpost-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-french-tech-antilles-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-french-tech-guyane-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-french-tech-polynesie-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-french-tech-rennes-saint-malo-ecosystem-le-poool"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-french-tech-tremplin-incubation"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-grand-lyon-lyon-metropole-entrepreneurship-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-greentech-innovation-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-nokia-bell-labs-france-startup-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-paris-saclay-innovation-ecosystem"
+  to = "/organisation/satt-paris-saclay"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-schneider-electric-innovation-ecosystem"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-ensta-paris-incubateur"
+  to = "/organisation/incubateur-enstartups-ensta-bretagne"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-universite-incubateur-sorbonne-paris-cite"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-institut-de-la-vision-incubator"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-cetim-startup-industrial-ecosystem"
+  to = "/organisation/cti-cetim"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-i-phd-deeptech-ecosystem"
+  to = "/organisation/organisme-bpifrance"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pepite-france"
+  to = "/organisation/organisme-pepite-france"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-mines-paris-psl"
+  to = "/ecosysteme/incubateurs-deeptech/incubateurs-de-la-recherche-publique"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-psl-lab"
+  to = "/organisation/pepite-psl"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-paristech-entrepreneurs"
+  to = "/organisation/incubateur-telecom-paris-entrepreneurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-telecom-paris-imt-starter"
+  to = "/organisation/incubateur-imt-starter"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-institut-du-cerveau-incubation-ecosystem"
+  to = "/organisation/service-valorisation-institut-du-cerveau"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-belle-de-mai-1024-deeptech"
+  to = "/organisation/incubateur-belle-de-mai"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-eurecom-entrepreneurship"
+  to = "/organisation/incubateur-tech-forward"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-universite-lyon-1-pole-entrepreneuriat"
+  to = "/organisation/satt-pulsalys"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-team-mines-saint-etienne-gardanne"
+  to = "/organisation/incubateur-mines-saint-etienne-team"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-linksium-health"
+  to = "/organisation/satt-linksium"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pulsalys-life-sciences"
+  to = "/organisation/satt-pulsalys"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-premice"
+  to = "/organisation/incubateur-deca-bfc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-climate-house-paris-et-co-urban-lab"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-kedge-business-nursery-bordeaux"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-ruche-women-impact-programs"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-singa-france"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-alter-incub-grand-est"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-blanchemaille-by-euratechnologies"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-kedge-entrepreneurship-marseille"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-neoma-business-school-startup-lab-reims"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-sensecube"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-au-feminin"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pulse-montreuil"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-dauphine-psl-entrepreneurial-center"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-engie-new-ventures-ecosystem"
+  to = "/financement/operateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-ratp-capital-innovation-ecosystem"
+  to = "/financement/operateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-sncf-574-invest-innovation-ecosystem"
+  to = "/financement/operateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-grenoble-angels-giant-entrepreneurship-ecosystem"
+  to = "/financement/operateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-antler-france"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-semia"
+  to = "/organisation/incubateur-quest-for-change"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/critt-agroalimentaire"
+  to = "/ecosysteme/transfert-applique/critt-et-centres-techniques"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/critt-materiaux"
+  to = "/ecosysteme/transfert-applique/critt-et-centres-techniques"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-boost10x"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-diagora-incub"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-hemera"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-cavalerie-pole-capital"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-fabrique-rennes"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-nurserie-numerique"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-premieres-guadeloupe"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-nfactory-invest"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-scal-e-nov"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-skema-ventures"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/cabinet-conseil-whyn"
+  to = "/conseil/cabinets"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/cabinet-conseil-vaucher-tisseront"
+  to = "/conseil/cabinets"
+  status = 301
+  force = true
+
+# Doublon fusionné (audit financement 2026-10-08)
+[[redirects]]
+  from = "/financement/dispositif/region-provence-alpes-cote-d-azur-projets-innovation"
+  to = "/financement/dispositif/region-sud-france-2030-projets-innovation"
+  status = 301
+  force = true
+
+# Étape 2 — légèreté (2026-10-11) : plus de page intermédiaire à une seule
+# porte (/conseil montre directement les cabinets, /ecosysteme/organismes-
+# nationaux sa liste), « IHU et RHU » devient « IHU » (aucune fiche RHU), et
+# les technopoles et pôles passent sous « Transfert appliqué ».
+# Lot C (2026-10-23) : Conseil a deux catégories, la liste des cabinets
+# revient à /conseil/cabinets ; /conseil présente les deux portes.
+[[redirects]]
+  from = "/conseil/cabinets/tous-les-cabinets"
+  to = "/conseil/cabinets"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ecosysteme/organismes-nationaux/filiales-et-services-nationaux"
+  to = "/ecosysteme/organismes-nationaux"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ecosysteme/sante-et-biotechnologies/ihu-et-rhu"
+  to = "/ecosysteme/sante-et-biotechnologies/ihu"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ecosysteme/incubateurs-deeptech/technopoles-et-poles"
+  to = "/ecosysteme/transfert-applique/technopoles-et-poles"
+  status = 301
+  force = true
+
+# Accelerateurs de banques retires le 2026-10-29 (start-up tous secteurs, hors valorisation
+# de la recherche ; voir donnees-retirees/accelerateurs-banques-2026-10-29/).
+[[redirects]]
+  from = "/organisation/incubateur-b3-village-by-ca-vierzon"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bivwak-by-bnp-paribas"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-village-by-ca-champagne-bourgogne"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-village-by-ca-martinique"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-village-by-ca-paris"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-village-by-ca-reunion"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-le-village-by-ca"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-village-by-ca-atlantique"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-village-by-ca-chateauroux"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+# Accelerateurs sans lien avec les sciences retires le 2026-10-29 (voir
+# donnees-retirees/accelerateurs-non-scientifiques-2026-10-29/).
+[[redirects]]
+  from = "/organisation/accelerateur-h7"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/accelerateur-wilco"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-antropia-essec"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-orange-fab-france"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-station-f-founders-program"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-vinci-leonard"
+  to = "/ecosysteme/incubateurs-deeptech/accelerateurs"
+  status = 301
+  force = true
+
+# Incubateurs sans lien avec les sciences retires le 2026-10-29 (voir
+# donnees-retirees/incubateurs-non-scientifiques-2026-10-29/).
+[[redirects]]
+  from = "/organisation/incubateur-104factory"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-alter-incub-occitanie"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-alter-incub"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-atis"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-avise-reseau-national-des-incubateurs-ess"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bge"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-bsb-entrepreneurial-garden"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-carburateur"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-creatis"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-escp-business-school-incubator"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-euratechnologies"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-eurodev-center"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-grand-nancy-innovation"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-grenoble-ecole-management-incubator"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-hall-24"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-ilo21"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-inco"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-brest-business-school"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-essec-ventures"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-hec-paris"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-inside-em-normandie"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-incubateur-paris-dauphine-d-incubator"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-iot-valley"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-katapult"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-kedge-entrepreneurship"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-l-escalator"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-cantine-nantes"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-plaine-images"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-ruche-bordeaux"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-la-ruche"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-canaux"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-ecossolies"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-premieres-guyane"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-premieres-normandie"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-premieres-occitanie"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-les-premieres"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-live-for-good"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-lyon-startup-lyon-start-up"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-makesense"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-mame"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-matris-matrice"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-neoma-bs-incubateurs"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-nwx"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-paris-et-co"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pepiniere-27"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-pulse"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-ronalpia"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-schoolab"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-sciences-po-entrepreneurs"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-singa"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-sport-dans-la-ville-entrepreneurship"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-the-place-by-cci-18"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-the-place-by-cci-36"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-thi-pi"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-ticket-for-change"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-via-innova"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-wacano"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organisation/incubateur-willa"
+  to = "/ecosysteme/incubateurs-deeptech/autres-incubateurs"
+  status = 301
+  force = true

@@ -1,0 +1,127 @@
+---
+/**
+ * Le gabarit d'une section de la page d'accueil (06 Outils, 07 Ressources).
+ *
+ * Même en-tête que les autres sections numérotées de la page : le numéro sur
+ * sa propre ligne, puis le titre, puis le chapo. Le `<slot>` reste libre.
+ *
+ * `id` sert deux fois : ancre de défilement, et repère que la barre de
+ * navigation observe pour savoir quelle entrée du menu mettre en évidence
+ * (voir Entete.astro).
+ *
+ * Aucune apparition au défilement : le contenu est là d'emblée (DESIGN.md,
+ * « Mouvement » — rien n'attend).
+ */
+interface Props {
+  id: string;
+  titre: string;
+  chapo?: string | null;
+  /** Alterne le fond pour casser la répétition papier/papier/papier. */
+  fond?: 'papier' | 'surface' | 'encre';
+}
+const { id, titre, chapo = null, fond = 'papier' } = Astro.props;
+---
+
+<section
+  class="section-accueil"
+  id={id}
+  data-section-nav={id}
+  data-fond={fond}
+  aria-labelledby={`${id}-titre`}
+>
+  <div class="enveloppe">
+    <header class="section-accueil__tete">
+      <h2 id={`${id}-titre`} class="section-accueil__titre">
+        <span class="section-accueil__mot"
+          >{titre}<svg
+            class="section-accueil__trait"
+            viewBox="0 0 200 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              pathLength="1"
+              d="M3 8.2c26-3.6 52 2.4 78-1.2 24-3.3 48 3.1 71-0.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"></path>
+          </svg></span
+        >
+      </h2>
+      {chapo && <p class="section-accueil__chapo chapo-section">{chapo}</p>}
+    </header>
+
+    <div class="section-accueil__corps">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-accueil {
+    padding-block: var(--e-16);
+    border-top: var(--trait) solid var(--encre);
+    /* L'en-tête collant recouvrirait sinon le haut de la section visée. */
+  }
+  .section-accueil[data-fond='papier'] {
+    background: var(--n-50);
+  }
+  .section-accueil[data-fond='surface'] {
+    background: var(--n-0);
+  }
+  .section-accueil[data-fond='encre'] {
+    background: var(--encre);
+    color: var(--n-0);
+  }
+
+  .section-accueil__tete {
+    max-width: 60rem;
+  }
+  .section-accueil__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    /* Même taille que les titres des autres sections de l'accueil
+       (Financement, Carrière, Conseil, Ressources). */
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: var(--i-serre);
+    display: inline-block;
+  }
+  /* Le souligné dessiné, le même que les autres titres de l'accueil (bleu),
+     montré déjà tracé, hors du flux. */
+  .section-accueil__mot {
+    position: relative;
+    display: inline-block;
+  }
+  .section-accueil__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    color: var(--lv-bleu);
+  }
+
+  .section-accueil__corps {
+    margin-top: var(--e-10);
+  }
+
+  /*
+   * Fond encre : tout ce qui est posé dessus passe en clair. `:global()` pour
+   * les étiquettes, parce que celles du corps viennent du gabarit appelant
+   * (le slot) et ne portent pas le hash de portée de ce fichier.
+   */
+  [data-fond='encre'] .section-accueil__titre {
+    border-bottom-color: var(--n-0);
+  }
+  [data-fond='encre'] :global(.etiquette) {
+    background: transparent;
+    border-color: rgba(252, 249, 242, 0.5);
+    color: rgba(252, 249, 242, 0.92);
+  }
+</style>

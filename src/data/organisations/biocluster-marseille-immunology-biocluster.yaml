@@ -1,0 +1,71 @@
+# Biocluster France 2030 — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - montant 96 ou 97 M EUR : sources discordantes, montant retire des chiffres et signale en note
+#  - source dev.sattse.com retiree (serveur de developpement, page absente du site officiel) ; mention Inserm Transfert qui n'y figurait que la retiree
+#  - porteur : AMU ou Fondation A*Midex selon les sources, chef de file laisse vide
+id: biocluster-marseille-immunology-biocluster
+nom: "Marseille Immunology Biocluster"
+nom_complet: "Marseille Immunology Biocluster"
+sigle: "MIB"
+type: biocluster
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d’Azur"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Marseille"
+site_web: "https://mibiocluster.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Immunologie et immunothérapies (cancers, maladies infectieuses, maladies auto-immunes, maladies inflammatoires)"
+mission: "Accélérer le développement de candidats-médicaments en immunologie, notamment des anticorps, de la conception à la clinique, grâce à des plateformes partagées et des partenariats public-privé."
+ecosysteme: "Parties prenantes citées par l’ANR : Aix-Marseille Université, Inserm, CNRS, AP-HM, Institut Paoli-Calmettes, hôpital de Brest, SATT Sud-Est, Eurobiomed, sociétés de biotechnologie et CRO, deux sociétés pharmaceutiques mondiales et les collectivités locales."
+voies_valorisation:
+  - "Plateformes"
+  - "Partenariats industriels"
+  - "Création de start-up"
+stades: []
+domaines:
+  - "immunologie"
+effectif: null
+label: "Biocluster France 2030 — lauréat de l’AMI « Biocluster », annoncé le 16 mai 2023"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://anr.fr/fileadmin/documents/2023/DP-France-2030-innovation-sante-avril-2023.pdf"
+    titre: "Dossier de presse France 2030 « Innovation santé 2030 » (16 mai 2023), publié sur le site de l’ANR"
+    consulte_le: 2026-10-03
+  - url: "https://pharmacie.univ-amu.fr/fr/actualites/projet-marseille-immunology-biocluster-laureat-de-lappel-projet-bioclusters-france-2030"
+    titre: "Aix-Marseille Université, « Le projet Marseille Immunology Biocluster lauréat de l’appel à projet Bioclusters »"
+    consulte_le: 2026-10-03
+  - url: "https://www.cciamp.com/actualite/lancement-du-marseille-immunology-biocluster"
+    titre: "CCI Aix-Marseille-Provence, « Lancement du Marseille Immunology Biocluster »"
+    consulte_le: 2026-10-03
+  - url: "https://www.maregionsud.fr/actualites/detail/limmunologie-de-demain-prend-vie-avec-marseille-immunology-biocluster"
+    titre: "Région Sud, « L’immunologie de demain prend vie avec Marseille Immunology Biocluster »"
+    consulte_le: 2026-10-03
+  - url: "https://mibiocluster.com/"
+    titre: "Site du Marseille Immunology Biocluster"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Une association de préfiguration, « pré-MIB », a préparé la structure à partir de 2023 ; le déploiement du biocluster a été annoncé le 13 novembre 2024, après son conventionnement avec l’ANR (Région Sud, CCI Aix-Marseille-Provence)."
+note_publique: "Préparé dès 2023 par une association de préfiguration, « pré-MIB » ; le déploiement du biocluster a été annoncé le 13 novembre 2024, après son conventionnement avec l’ANR."

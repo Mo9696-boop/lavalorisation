@@ -1,0 +1,107 @@
+# Newsletter « La Valorisation » : un article par entrée, dans l’ordre des captures d’écran.
+# Pour rendre un article cliquable : remplacer « lien: null » par « lien: https://… ».
+# Tant que lien vaut null, la carte n’est pas un lien.
+id: la-valorisation
+nom: La Valorisation
+accroche: "Décrypte l’écosystème du transfert de technologie en France : SATT, PUI, brevets, financements, start-ups."
+ordre: 1
+articles:
+  - titre: Pourquoi cette newsletter ?
+    image: /newsletters/la-valorisation/01.webp
+    lien: "https://www.linkedin.com/pulse/pourquoi-cette-newsletter-mohamad-al-hajj-ph-d--1dztf/"
+  - titre: L’Expérience à 856 millions d’Euros
+    image: /newsletters/la-valorisation/02.webp
+    lien: "https://www.linkedin.com/pulse/lexp%C3%A9rience-%C3%A0-856-millions-deuros-mohamad-al-hajj-ph-d--6fgzf/"
+  - titre: Qui Appeler ? SATT ? PUI ? CNRS Innovation ? Inserm transfert ?
+    image: /newsletters/la-valorisation/03.webp
+    lien: "https://www.linkedin.com/pulse/qui-appeler-satt-pui-cnrs-innovation-inserm-transfert-al-hajj-ph-d--ivqzf/"
+  - titre: "Accélérer le passage du labo au marché : la mission des 29 PUI"
+    image: /newsletters/la-valorisation/04.webp
+    lien: "https://www.linkedin.com/pulse/acc%C3%A9l%C3%A9rer-le-passage-du-labo-au-march%C3%A9-la-mission-des-al-hajj-ph-d--c1dwf/"
+  - titre: Le même laboratoire, deux machines de valorisation
+    image: /newsletters/la-valorisation/05.webp
+    lien: "https://www.linkedin.com/pulse/le-m%C3%AAme-laboratoire-deux-machines-de-valorisation-al-hajj-ph-d--y6zbf/"
+  - titre: Qui contrôle la vallée de la mort ?
+    image: /newsletters/la-valorisation/06.webp
+    lien: "https://www.linkedin.com/pulse/qui-contr%C3%B4le-la-vall%C3%A9e-de-mort-mohamad-al-hajj-ph-d--l92gf/"
+  - titre: "Le premier document qui décide de tout : la déclaration d’Invention"
+    image: /newsletters/la-valorisation/07.webp
+    lien: "https://www.linkedin.com/pulse/le-premier-document-qui-d%C3%A9cide-de-tout-la-d%C3%A9claration-al-hajj-ph-d--xcbaf/"
+  - titre: J’ai eu l’idée dans ma tête, donc c’est à moi
+    image: /newsletters/la-valorisation/08.webp
+    lien: "https://www.linkedin.com/pulse/jai-eu-lid%C3%A9e-dans-ma-t%C3%AAte-donc-cest-%C3%A0-moi-mohamad-al-hajj-ph-d--sibkf/"
+  - titre: Le TRL expliqué à un enfant de 10 ans (et à votre patron)
+    image: /newsletters/la-valorisation/09.webp
+    lien: "https://www.linkedin.com/pulse/le-trl-expliqu%C3%A9-%C3%A0-un-enfant-de-10-ans-et-votre-patron-al-hajj-ph-d--9yxcf/"
+  - titre: « Je veux créer une startup » Les 7 premières actions, dans l’ordre
+    image: /newsletters/la-valorisation/10.webp
+    lien: "https://www.linkedin.com/pulse/je-veux-cr%C3%A9er-une-startup-les-7-premi%C3%A8res-actions-al-hajj-ph-d--gvmlf/"
+  - titre: Pourquoi si peu de chercheurs français franchissent le pas de créer une startup ?
+    image: /newsletters/la-valorisation/11.webp
+    lien: "https://www.linkedin.com/pulse/pourquoi-si-peu-de-chercheurs-fran%C3%A7ais-franchissent-al-hajj-ph-d--cgpdf/"
+  - titre: Le Guide du Financement Deeptech en France
+    image: /newsletters/la-valorisation/12.webp
+    lien: "https://www.linkedin.com/pulse/le-guide-du-financement-deeptech-en-france-mohamad-al-hajj-ph-d--8zdhf/"
+  - titre: « Je n’ai pas le profil pour créer une startup » - Les 5 fausses croyances du chercheur
+    image: /newsletters/la-valorisation/13.webp
+    lien: "https://www.linkedin.com/pulse/je-nai-pas-le-profil-pour-cr%C3%A9er-une-startup-les-5-al-hajj-ph-d--aow6c/"
+  - titre: "i-PhD 2026 : Ce que le jury regarde vraiment ?"
+    image: /newsletters/la-valorisation/14.webp
+    lien: "https://www.linkedin.com/pulse/i-phd-2026-ce-que-le-jury-regarde-vraiment-mohamad-al-hajj-ph-d--7u4rf/"
+  - titre: Le doctorat comme formation entrepreneuriale
+    image: /newsletters/la-valorisation/15.webp
+    lien: "https://www.linkedin.com/pulse/le-doctorat-comme-formation-entrepreneuriale-mohamad-al-hajj-ph-d--beonf/"
+  - titre: Edition TECH-365
+    image: /newsletters/la-valorisation/16.webp
+    lien: "https://www.linkedin.com/pulse/edition-tech-365-mohamad-al-hajj-ph-d--hd8zf/"
+  - titre: Ce que douze ans de PULSALYS révèlent sur Lyon, et sur tout le modèle SATT
+    image: /newsletters/la-valorisation/17.webp
+    lien: "https://www.linkedin.com/pulse/ce-que-douze-ans-de-pulsalys-r%C3%A9v%C3%A8lent-sur-lyon-et-le-al-hajj-ph-d--2hnrf/"
+  - titre: Une analyse économique du doctorat français
+    image: /newsletters/la-valorisation/18.webp
+    lien: "https://www.linkedin.com/pulse/une-analyse-%C3%A9conomique-du-doctorat-fran%C3%A7ais-mohamad-al-hajj-ph-d--uimwf/"
+  - titre: 35 ans, docteur, et toujours en CDD
+    image: /newsletters/la-valorisation/19.webp
+    lien: "https://www.linkedin.com/pulse/35-ans-docteur-et-toujours-en-cdd-mohamad-al-hajj-ph-d--aieof/"
+  - titre: Pensez à l’industrie pendant votre PhD et non après
+    image: /newsletters/la-valorisation/20.webp
+    lien: "https://www.linkedin.com/pulse/pensez-%C3%A0-lindustrie-pendant-votre-phd-et-non-apr%C3%A8s-al-hajj-ph-d--6aadc/"
+  - titre: Je suis motivé
+    image: /newsletters/la-valorisation/21.webp
+    lien: "https://www.linkedin.com/pulse/je-suis-motiv%C3%A9-mohamad-al-hajj-ph-d--1s5sf/"
+  - titre: Le networking est une compétence. Pas un privilège d’extravertis.
+    image: /newsletters/la-valorisation/22.webp
+    lien: "https://www.linkedin.com/pulse/le-networking-est-une-comp%C3%A9tence-pas-un-privil%C3%A8ge-al-hajj-ph-d--usvge/"
+  - titre: Pourquoi la France dépose des brevets mais ne crée pas assez d’entreprises
+    image: /newsletters/la-valorisation/23.webp
+    lien: "https://www.linkedin.com/pulse/pourquoi-la-france-d%C3%A9pose-des-brevets-mais-ne-cr%C3%A9e-al-hajj-ph-d--vxxde/"
+  - titre: Les 10 ressources gratuites que tout chercheur en valorisation devrait connaître
+    image: /newsletters/la-valorisation/24.webp
+    lien: "https://www.linkedin.com/pulse/les-10-ressources-gratuites-que-tout-chercheur-en-al-hajj-ph-d--zbhqe/"
+  - titre: Les SATT ont-elles vraiment tenu leur promesse ?
+    image: /newsletters/la-valorisation/25.webp
+    lien: "https://www.linkedin.com/pulse/les-satt-ont-elles-vraiment-tenu-leur-promesse-mohamad-al-hajj-ph-d--k4ire/"
+  - titre: Le PhD en France est‑il réellement valorisé dans le monde professionnel deeptech ?
+    image: /newsletters/la-valorisation/26.webp
+    lien: "https://www.linkedin.com/pulse/le-phd-en-france-est-il-r%C3%A9ellement-valoris%C3%A9-dans-al-hajj-ph-d--1hyae/"
+  - titre: Pourquoi les meilleures biotechs françaises se vendent trop tôt et ce qu’on peut y changer
+    image: /newsletters/la-valorisation/27.webp
+    lien: "https://www.linkedin.com/pulse/pourquoi-les-meilleures-biotechs-fran%C3%A7aises-se-trop-y-al-hajj-ph-d--uyoje/"
+  - titre: Je quitte la recherche
+    image: /newsletters/la-valorisation/28.webp
+    lien: "https://www.linkedin.com/pulse/je-quitte-la-recherche-mohamad-al-hajj-ph-d--yjo6e/"
+  - titre: Vous pouvez être un excellent chercheur et ne jamais obtenir de poste académique
+    image: /newsletters/la-valorisation/29.webp
+    lien: "https://www.linkedin.com/pulse/vous-pouvez-%C3%AAtre-un-excellent-chercheur-et-ne-jamais-al-hajj-ph-d--3phre/"
+  - titre: Une découverte scientifique n’est pas une innovation
+    image: /newsletters/la-valorisation/30.webp
+    lien: "https://www.linkedin.com/pulse/une-d%C3%A9couverte-scientifique-nest-pas-innovation-al-hajj-ph-d--o4ose/"
+  - titre: 21 627 candidatures pour 1 600 places
+    image: /newsletters/la-valorisation/31.webp
+    lien: "https://www.linkedin.com/pulse/21-627-candidatures-pour-1-600-places-mohamad-al-hajj-ph-d--pv7be/"
+  - titre: Un PhD n’a pas besoin d’une formation business. Vrai ou faux ?
+    image: /newsletters/la-valorisation/32.webp
+    lien: "https://www.linkedin.com/pulse/un-phd-na-pas-besoin-dune-formation-business-vrai-ou-al-hajj-ph-d--j3iie/"
+  - titre: Et si le meilleur usage d’un financement était parfois d’acheter du temps ?
+    image: /newsletters/la-valorisation/33.webp
+    lien: "https://www.linkedin.com/pulse/et-si-le-meilleur-usage-dun-financement-%C3%A9tait-parfois-al-hajj-ph-d--ekdle/"

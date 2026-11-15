@@ -1,0 +1,66 @@
+# Nom relevé d'abord dans un tableur transmis par le propriétaire du site ;
+# complété le 2026-09-24 d'après le document « Services de valorisation
+# intégrés en France », sources primaires ci-dessous.
+id: service-valorisation-institut-curie-valo
+nom: "Institut Curie (DVPI)"
+nom_complet: "Direction de la Valorisation et des Partenariats Industriels (DVPI)"
+sigle: null
+type: service-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+ville:
+  - "Paris"
+  - "Orsay"
+  - "Saint-Cloud"
+site_web: "https://curie.fr/le-transfert-de-technologies-linstitut-curie"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Centre de recherche et Ensemble hospitalier de l'Institut Curie (cancérologie)"
+rattachement: "Institut Curie"
+nature: "Direction interne de la valorisation, intégrée à la fondation"
+mission: "Détecte les inventions des chercheurs, médecins et soignants de l’Institut Curie en cancérologie, dépose les brevets, négocie licences et collaborations industrielles et aide à créer des start-up ; 22 professionnels."
+ecosysteme: "Institut Carnot Curie Cancer (depuis 2011) ; Comité Tech Transfer ; réseau interne d’Ambassadeurs Tech Transfer."
+voies_valorisation:
+  - "Détection des inventions"
+  - "Brevets"
+  - "Licences"
+  - "Collaborations avec l’industrie"
+  - "Création de start-up"
+stades: []
+domaines:
+  - "Cancérologie"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Effectif de la DVPI"
+    valeur: 22
+    annee: 2024
+    unite: "professionnels"
+    source: "https://curie.fr/actualite/linstitut-curie-de-la-decouverte-linvention-un-parcours-qui-accompagne-la-creativite-au"
+direction: []
+sources:
+  - url: "https://curie.fr/le-transfert-de-technologies-linstitut-curie"
+    titre: "Le transfert de technologies à l’Institut Curie"
+    consulte_le: 2026-10-03
+  - url: "https://curie.fr/lequipe-tech-transfer"
+    titre: "L’équipe du transfert de technologies — Institut Curie"
+    consulte_le: 2026-10-03
+  - url: "https://curie.fr/actualite/linstitut-curie-de-la-decouverte-linvention-un-parcours-qui-accompagne-la-creativite-au"
+    titre: "De la découverte à l’invention — Institut Curie, 5 novembre 2024"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "À l’Institut Curie, les activités de transfert de technologie sont conduites par la Direction de la valorisation et des partenariats industriels (DVPI)."
+note_publique: "À l’Institut Curie, le transfert de technologie est conduit par la Direction de la valorisation et des partenariats industriels (DVPI)."

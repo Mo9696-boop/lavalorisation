@@ -1,0 +1,67 @@
+# Pôle de compétitivité — annuaire DGE des pôles labellisés (phase V, 2023-2026).
+# Vérifié le 2026-09-29 : fiche DGE, site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+id: pole-pmt-microtechniques
+nom: PMT – Pôle des microtechniques
+nom_complet: Association Pôle des microtechniques
+sigle: PMT
+type: pole-competitivite
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "487980799"
+date_creation: "2005-12-14"
+siret: "48798079900018"
+remplace_par: null
+region: Bourgogne-Franche-Comté
+departement: "25"
+adresse: TEMIS INOVATION MAISON DES MICROTEC 18 RUE ALAIN SAVARY, 25000 BESANCON
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Besançon
+site_web: https://www.pmt-innovation.com/
+page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/pmt-pole-des-microtechniques
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - Bourgogne-Franche-Comté
+mission: Pôle de compétitivité des microtechniques, qui accompagne l'innovation et les transitions des industries de Bourgogne-Franche-Comté.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - Aéronautique
+  - Espace
+  - Défense
+  - Santé
+effectif: null
+label: Pôle de compétitivité labellisé par l'État et les Régions pour la phase V (2023-2026)
+label_valide_jusqu_a: "2026"
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/pmt-pole-des-microtechniques
+    titre: "DGE — Annuaire des pôles de compétitivité : fiche PMT - Pôle des microtechniques"
+    consulte_le: "2026-09-29"
+  - url: https://www.entreprises.gouv.fr/priorites-et-actions/autonomie-strategique/soutenir-linnovation-dans-les-secteurs-strategiques-de-5
+    titre: DGE — Présentation des pôles de compétitivité (52 pôles labellisés ; page mise à jour le 27 juillet 2026)
+    consulte_le: "2026-09-29"
+  - url: https://presse.economie.gouv.fr/715-bruno-le-maire-roland-lescure-et-carole-delga-annoncent-la-labellisation-de-55-poles-de-competitivite-pour-la-phase-v-2023-2026/
+    titre: Communiqué de presse n°715 du 27 mars 2023 — labellisation de 55 pôles de compétitivité pour la phase V (2023-2026)
+    consulte_le: "2026-09-29"
+  - url: https://www.pmt-innovation.com/
+    titre: Site officiel — PMT – Pôle des microtechniques
+    consulte_le: "2026-09-29"
+  - url: https://www.pmt-innovation.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/487980799
+    titre: Annuaire des Entreprises (INSEE/INPI) — ASSOCIATION POLE DES MICROTECHNIQUES, SIREN 487980799, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Régions d'intervention (périmètre) et domaines repris de la fiche DGE ; pôle présent dans l'annuaire DGE des 52 pôles labellisés. Fin de label : 2026, fin de la phase V. Mission reformulée d'après la présentation du site officiel et de la fiche DGE. Le lien donné par la DGE (polemicrotechniques.fr) présente un certificat expiré en https et redirige en http vers pmt-innovation.com, retenu comme site officiel."

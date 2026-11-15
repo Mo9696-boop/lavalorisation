@@ -1,0 +1,66 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: bpifrance-piiec-semiconducteurs-ast
+nom: PIIEC semi-conducteurs (AST)
+nom_complet: >-
+  Appel à projets « Projet important d'intérêt européen commun (PIIEC) sur les technologies avancées des semiconducteurs (AST)
+  »
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- recherche
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines:
+- semi-conducteurs
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Participants directs (entreprises, dépenses indicatives d'au moins 150 M€) ou partenaires associés de tout type (au moins
+  40 M€), sans aide publique préalable.
+calendrier:
+  type: date-limite
+  note: Appel ouvert du 15 juillet au 1er septembre 2026, désormais clos.
+site_web: https://www.bpifrance.fr
+page_officielle: >-
+  https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-projet-important-dinteret-europeen-commun-piiec-sur-les-technologies-avancees-des-semiconducteurs-ast
+statut: clos
+sources:
+- url: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-projet-important-dinteret-europeen-commun-piiec-sur-les-technologies-avancees-des-semiconducteurs-ast
+  titre: Appel à projets PIIEC sur les technologies avancées des semiconducteurs (AST) — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+resume: Sélectionne les projets français de R&D et de première industrialisation du PIIEC semi-conducteurs.
+region: null
+echeances:
+- type: ouverture
+  date: '2026-07-15'
+  precision: jour
+  libelle: Appel à projets PIIEC AST
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-projet-important-dinteret-europeen-commun-piiec-sur-les-technologies-avancees-des-semiconducteurs-ast
+- type: cloture
+  date: '2026-09-01'
+  precision: jour
+  libelle: Appel à projets PIIEC AST
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-projet-important-dinteret-europeen-commun-piiec-sur-les-technologies-avancees-des-semiconducteurs-ast
+conditions:
+- Projet sans aide publique préalable et pas encore démarré
+- À jour des obligations sociales et fiscales
+- 'Participant direct : une entreprise ; partenaire associé : toute entité'

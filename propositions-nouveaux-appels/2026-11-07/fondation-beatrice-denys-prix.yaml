@@ -1,0 +1,106 @@
+# Proposition routine 2026-11-07, page officielle lue le 2026-11-07.
+id: fondation-beatrice-denys-prix
+nom: Prix Fondation Béatrice Denys
+nom_complet: Appel à projets 2026-2027 de la Fondation Béatrice Denys (28e prix)
+categorie: subvention
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- maturation
+- creation-amorcage
+beneficiaires:
+- laboratoire
+- chercheur
+domaines:
+- santé
+montant_min: 80000
+montant_max: 100000
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Équipe de recherche académique constituée autour d'un ou deux chercheurs, dans un laboratoire public en France, avec un
+  projet de produit ou de service de santé visant la création d'une entreprise à brève échéance. Tous les domaines
+  thérapeutiques. L'aide est versée au laboratoire public.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel national. Édition 2026-2027 : lettres d'intention du 22 octobre au 22 novembre 2026, par courriel
+    uniquement ; dossier complet réservé aux projets présélectionnés.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-22'
+  precision: jour
+  libelle: Ouverture de l'appel à projets 2026-2027
+  source: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+- type: cloture
+  date: '2026-11-22'
+  precision: jour
+  libelle: Réception des lettres d'intention (par courriel)
+  source: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+- type: resultats
+  date: '2026-12-11'
+  precision: jour
+  libelle: Annonce des projets présélectionnés (au plus tard)
+  source: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+- type: cloture
+  date: '2027-02-07'
+  precision: jour
+  libelle: Dossiers complets, réservé aux projets présélectionnés (étape 2)
+  source: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+  etape2: true
+- type: resultats
+  date: '2027-05-01'
+  precision: mois
+  libelle: Jury final et annonce du projet lauréat (mai 2027)
+  source: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+taux_reussite: null
+delai_decision: null
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+statut: actif
+sources:
+- url: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+  document: null
+  titre: AAP Fondation Béatrice Denys 2026-2027 (28e prix), communiqué du 22 octobre 2026
+  consulte_le: '2026-11-07'
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes et appels en cours — Fondation pour la Recherche Médicale
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-07'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation Béatrice Denys (sous l'égide de la FRM)
+financeurs_noms:
+- Fondation Béatrice Denys
+- Turenne Capital
+resume: Subvention de 80 000 à 100 000 € à un laboratoire public dont le projet de santé peut devenir une entreprise.
+region: null
+depenses:
+- equipement
+- fonctionnement
+conditions:
+- Équipe constituée autour d'un ou deux chercheurs, dans un laboratoire public en France
+- Projet de produit (médicament, dispositif médical, diagnostic, e-santé) ou de service de santé
+- Objectif de créer une entreprise à brève échéance
+- Lettre d'intention de 5 pages au plus, en français, envoyée par courriel
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Lettre d'intention (5 pages au plus)
+    delai: jusqu'au 22 novembre 2026
+  - etape: preselection
+    libelle: Présélection fondée sur le potentiel de valorisation
+    delai: au plus tard le 11 décembre 2026
+  - etape: dossier
+    libelle: Dossier complet (environ 20 pages), pour les projets présélectionnés
+    delai: jusqu'au 7 février 2027
+  - etape: comite
+    libelle: Évaluation confidentielle par des experts bénévoles, puis jury final
+    delai: mai 2027
+  audition: null
+  source: https://www.frm.org/uploads/2027_Fondation_Beatrice_Denys_AAP_5a1eb923c3.pdf
+  consulte_le: '2026-11-07'

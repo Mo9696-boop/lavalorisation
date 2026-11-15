@@ -1,0 +1,80 @@
+# Ressources gratuites — lot du 2026-10-08, requête rejouée le 2026-10-09.
+id: aides-entreprises
+titre: "Aides-entreprises.fr"
+type: outil
+organisme: "CMA France"
+url: "https://aides-entreprises.fr/"
+langue: fr
+section: ressources
+resume: "Base publique des aides financières aux entreprises, nationales, régionales et locales, avec recherche par projet, territoire ou numéro SIRET. Pratique pour repérer les aides à l’innovation d’une jeune pousse."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: financement
+publics:
+  - "Start-up"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - fr
+question: "Quelles aides publiques pour financer mon projet d’entreprise ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir la recherche avancée"
+    cible: "Recherche avancée"
+    saisie: null
+    resultat: "Six entrées : Financeur, Nature d’aide, Profil d’activité, Projet, SIRET, Localisation."
+  - geste: cliquer
+    titre: "Chercher par projet"
+    cible: "Projet"
+    saisie: null
+    resultat: "Page « Recherche par projet » : création, export, innovation…"
+  - geste: cliquer
+    titre: "Déplier la rubrique innovation"
+    cible: "Innovation"
+    saisie: null
+    resultat: "Sous-rubriques : faisabilité, bourses et concours, protéger ses innovations…"
+  - geste: cliquer
+    titre: "Choisir le besoin, puis chercher"
+    cible: "Protéger ses innovations"
+    saisie: "Rechercher"
+    resultat: "La liste des aides correspondantes, dont le Pass PI."
+  - geste: alerter
+    titre: "Être prévenu des nouvelles aides"
+    cible: "Créer une alerte"
+    saisie: null
+    resultat: "Fenêtre « Sauvegarder votre filtre » : nom du filtre et e-mail."
+cas_usage:
+  - "Lister les aides à la propriété intellectuelle"
+  - "Comparer aides nationales et régionales d’un territoire"
+  - "Retrouver les aides d’une société par son SIRET"
+forces:
+  - "Accès gratuit, sans inscription pour chercher"
+  - "Aides de nombreux financeurs dans une seule base"
+  - "Alerte e-mail sans création de compte"
+limites:
+  - "Pensé pour les entreprises, pas pour les laboratoires"
+  - "Le règlement qui fait foi est celui du financeur"
+chiffres:
+  - valeur: 2445
+    unite: null
+    libelle: "aides publiques financières recensées"
+    source: "https://aides-entreprises.fr/"
+    consulte_le: 2026-10-09
+liens:
+  - reseau-satt
+  - bpifrance-creation
+  - portail-financement-ue
+organisation: null
+logo: null
+sources:
+  - url: "https://aides-entreprises.fr/"
+    document: null
+    titre: "Aides-entreprises.fr — accueil (compteur, recherche par SIRET)"
+    consulte_le: 2026-10-09
+  - url: "https://aides-entreprises.fr/recherche/?search=p,109,Prot%C3%A9ger%20ses%20innovations"
+    document: null
+    titre: "Aides-entreprises.fr — résultats « Protéger ses innovations »"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

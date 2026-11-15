@@ -1,0 +1,60 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-technopole-brest-iroise
+nom: Technopôle Brest-Iroise
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "379030695"
+date_creation: "1988-10-01"
+siret: "37903069500025"
+remplace_par: null
+region: Bretagne
+departement: "29"
+adresse: SITE DE LA POINTE DU DIABLE 525 AVENUE ALEXIS DE ROCHON, 29280 PLOUZANE
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Plouzané
+site_web: https://www.tech-brest-iroise.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/379030695
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 6. French Tech / numérique / IA / digital
+  - 7. Greentech / climat / énergie / transition
+  - 8. Industrie / hardware / robotique / mobilité
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.tech-brest-iroise.fr/
+    titre: Site officiel — Technopôle Brest-Iroise
+    consulte_le: "2026-10-03"
+  - url: https://www.tech-brest-iroise.fr/mentions-legales-5030-0-0-0.html
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/379030695
+    titre: Annuaire des Entreprises (INSEE/INPI) — TECHNOPOLE BREST IROISE, SIREN 379030695, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Nom précédent dans la fiche : « Technopole Brest-Iroise ». Mission non renseignée : aucune présentation suffisamment explicite relevée sur le site officiel lors de la vérification. SIREN retenu par le nom exact au registre (siège à Plouzané)."

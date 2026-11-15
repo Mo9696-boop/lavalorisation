@@ -1,0 +1,66 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: region-corse-allocations-doctorales
+nom: Allocations doctorales de recherche
+nom_complet: Dispositif territorial d'allocations doctorales de recherche 2024-2029
+categorie: bourse
+niveau: regional
+operateur: financeur-region-corse
+financeurs:
+- financeur-region-corse
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 150000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Doctorant en 1re année dans un établissement européen ; laboratoire sous tutelle d'une université, école ou organisme ;
+  trois allocations par an au plus.
+calendrier:
+  type: vagues
+  note: Appels à candidatures et dépôts possibles à tout moment, sur la période 2024-2029.
+site_web: https://www.isula.corsica
+page_officielle: https://isula.corsica/assemblea/docs/RapportCP/2024261CP.pdf
+statut: actif
+sources:
+- url: https://isula.corsica/assemblea/docs/RapportCP/2024261CP.pdf
+  document: null
+  titre: >-
+    Rapport n° 2024/261/CP — Dispositif territorial d'allocations doctorales de recherche 2024-2029 — Collectivité de Corse
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Collectivité de Corse
+financeurs_noms:
+- Collectivité de Corse
+resume: Jusqu'à 150 000 € par allocation doctorale de 36 mois sur des sujets d'intérêt territorial.
+region: Corse
+depenses:
+- salaire-doctorant
+- fonctionnement
+conditions:
+- Doctorant inscrit en 1re année dans un établissement européen
+- Laboratoire sous tutelle d'une université, d'une école ou d'un organisme de recherche
+- Projet associant le doctorant, le laboratoire et une structure d'accueil implantée en Corse
+- Subvention versée à l'université, l'école ou l'organisme de recherche
+- Trois allocations par an au plus
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dossier de demande d'allocation remis par l'étudiant
+    delai: null
+  - etape: comite
+    libelle: Avis du comité consultatif d'expertise
+    delai: null
+  - etape: resultats
+    libelle: Décision finale du Conseil exécutif de Corse
+    delai: null
+  audition: null
+  source: https://isula.corsica/assemblea/docs/RapportCP/2024261CP.pdf
+  consulte_le: '2026-10-22'

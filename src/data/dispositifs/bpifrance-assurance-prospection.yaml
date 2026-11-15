@@ -1,0 +1,53 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: bpifrance-assurance-prospection
+nom: Assurance Prospection
+nom_complet: Assurance Prospection
+categorie: avance-recuperable
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines:
+- export
+montant_min: null
+montant_max: null
+taux_financement: 65
+duree_mois: 108
+eligibilite: >-
+  Entreprises françaises (hors négoce) de moins de 500 M€ de CA, avec un bilan de 12 mois et des produits déjà commercialisés
+  ; couverture 50 % ou 65 %.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/assurance-prospection
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/assurance-prospection
+  titre: Assurance Prospection — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État
+resume: Avance une partie des dépenses de prospection export et couvre le risque d'échec commercial.
+region: null
+depenses:
+- mobilite
+- fonctionnement
+- prestations
+conditions:
+- Entreprise française, hors négoce international
+- Chiffre d'affaires inférieur à 500 M€
+- Au moins un bilan de 12 mois publié
+- Produits ou services déjà commercialisés
+- Prime unique de 3 % du budget garanti
+- Remboursement forfaitaire minimum de 30 % de l'avance

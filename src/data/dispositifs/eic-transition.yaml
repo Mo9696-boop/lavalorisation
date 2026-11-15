@@ -1,0 +1,70 @@
+# Fusion des lots lot-3, lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, prochain_appel, selection).
+id: eic-transition
+nom: EIC Transition
+nom_complet: EIC Transition
+categorie: subvention
+niveau: europeen
+operateur: financeur-eic
+financeurs: []
+stades:
+- maturation
+beneficiaires:
+- startup
+- pme
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: 2500000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Résultats d'un projet éligible (ERC PoC, EIC Pathfinder, actions RIA…) à TRL 3 achevé ou TRL 4 ; candidat seul ou consortium
+  de trois à cinq entités.
+calendrier:
+  type: date-limite
+  note: "La date limite de l'appel 2027 est le 14 septembre 2027 ; selon la page de l'EIC, l'appel ouvrira officiellement au printemps 2027."
+  prochain_appel: "printemps 2027"
+echeances:
+- type: cloture
+  date: '2027-09-14'
+  precision: jour
+  libelle: "Appel 2027 (17 h, heure de Bruxelles)"
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+site_web: https://eic.ec.europa.eu
+page_officielle: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+statut: clos
+sources:
+- url: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+  document: null
+  titre: EIC Transition — European Innovation Council
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de l'innovation (EIC) / EISMEA
+financeurs_noms:
+- Union européenne (Horizon Europe)
+resume: Jusqu'à 2,5 M€ pour valider et démontrer une technologie en environnement applicatif, vers TRL 5/6.
+region: null
+conditions:
+- Projet issu des résultats d'un projet éligible
+- Résultats à TRL 3 achevé ou TRL 4
+- Grandes entreprises non éligibles en candidat seul
+- Consortium de trois à cinq entités indépendantes
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Évaluation de la proposition par des experts de l'EIC
+    delai: null
+  - etape: audition
+    libelle: Entretien en ligne devant un jury EIC (6 membres au plus), environ 11 à 13 semaines après la date limite
+    delai: null
+  - etape: resultats
+    libelle: Résultat de l'entretien indicativement sous 4 semaines
+    delai: null
+  audition: true
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
+  consulte_le: '2026-10-22'

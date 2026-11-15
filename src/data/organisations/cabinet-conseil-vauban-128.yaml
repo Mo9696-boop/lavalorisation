@@ -1,0 +1,60 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-vauban-128
+nom: "Vauban 128"
+nom_complet: "Vauban 128"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "951252444"
+siret: "95125244400017"
+date_creation: "2023-03-21"
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "58 route de l'Empereur, 92500 Rueil-Malmaison"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Rueil-Malmaison"
+site_web: "https://www.vauban128.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/951252444"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Innovation ouverte"
+  - "Intelligence technologique"
+  - "Valorisation d’actifs"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / valorisation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 93"
+    consulte_le: 2026-09-14
+  - url: https://www.vauban128.fr/
+    titre: "Site officiel — Vauban 128"
+    consulte_le: 2026-10-03
+  - url: https://www.vauban128.fr/contact-vauban-128
+    titre: "Site officiel — Vauban 128, contact"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/951252444
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 951252444, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

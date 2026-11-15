@@ -1,0 +1,34 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-warman-obrien
+nom: "Warman O'Brien"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+  - numerique-donnees
+mission: "Cabinet de recrutement britannique créé en 2017, d'abord spécialisé en biométrie (biostatistiques, programmation statistique, gestion des données cliniques). Il recrute aussi en recherche clinique, affaires réglementaires, assurance qualité et science des données pour l'industrie pharmaceutique, les biotechs et les CRO."
+ville: []
+region: null
+site_web: "https://www.warmanobrien.com/"
+offres_url: "https://www.warmanobrien.com/job-search/?keyword=France"
+linkedin: null
+sources:
+  - url: "https://www.warmanobrien.com/"
+    titre: "Accueil Warman O'Brien"
+    consulte_le: 2026-10-18
+  - url: "https://www.warmanobrien.com/about-us/"
+    titre: "About us"
+    consulte_le: 2026-10-18
+  - url: "https://www.warmanobrien.com/job-search/?keyword=France"
+    titre: "Recherche d'offres, mot-clé France"
+    consulte_le: 2026-10-18
+  - url: "https://www.warmanobrien.com/contact-us/"
+    titre: "Contact"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Création en septembre 2017 à Twickenham et élargissement en 2020 à la recherche clinique, aux affaires réglementaires, à l'assurance qualité et à la data science : lus sur About us. Bureaux : Twickenham (Royaume-Uni) et Auckland (Nouvelle-Zélande) ; aucun en France. Recherche avec le mot-clé France le 2026-10-18 : 5 offres, dont une seule située en France (Senior Director Biometrics, télétravail France) ; les 4 autres sont en télétravail en Europe, France possible. Peu d'offres, donc. Le lien LinkedIn du site pointe vers un identifiant numérique (linkedin.com/company/25055593), non repris. Aucune mention des docteurs."

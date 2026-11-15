@@ -1,0 +1,62 @@
+# Réseau professionnel national (lot 1 animation), fiche créée le 2026-10-02.
+# Vérifié le 2026-10-02 : site officiel (accueil, « Qui sommes-nous », mentions légales) et registre (recherche-entreprises.api.gouv.fr).
+id: "organisme-afcrt"
+nom: "AFCRT"
+nom_complet: "Association française des centres de ressources technologiques"
+sigle: "AFCRT"
+type: "reseau-national"
+expertise: []
+secteur: []
+section: "valorisation"
+statut: "active"
+siren: "817701923"
+siret: "81770192300028"
+date_creation: "2002"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "Chez CRITT CATAR, ENSIACET, 4 allée Émile Monso, 31400 Toulouse"
+chef_de_file: null
+rattachement: null
+nature: "Association loi 1901 (page « Qui sommes-nous ») ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Toulouse"
+site_web: "https://www.afcrt.com/"
+page_utile: "https://www.afcrt.com/qui-sommes-nous/"
+email: null
+telephone: null
+linkedin: "https://www.linkedin.com/company/afcrt/"
+perimetre:
+  - "Membres : structures labellisées centres de ressources technologiques (CRT) et cellules de diffusion technologique (CDT) par le ministère de l'Enseignement supérieur et de la Recherche"
+  - "Public : entreprises, notamment PME, porteuses de projets innovants"
+mission: "Tête de réseau des structures labellisées CRT et CDT par le ministère de l'Enseignement supérieur et de la Recherche, qui font l'interface entre la recherche et le marché pour accompagner les entreprises dans leurs projets innovants."
+ecosysteme: "Les CRT proposent accompagnement sur mesure, transfert de technologie et collaborations de recherche ; les CDT, diagnostic technique, conseil et mise en relation des entreprises avec les centres de compétences. Le réseau déclare plus de 1 500 salariés, dont plus de 300 docteurs et 500 ingénieurs (chiffres non datés)."
+voies_valorisation:
+  - "Animation du réseau des CRT et CDT"
+  - "Annuaire des structures membres"
+  - "Charte de déontologie et de confidentialité des membres"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.afcrt.com/"
+    titre: "Site officiel — AFCRT"
+    consulte_le: "2026-10-02"
+  - url: "https://www.afcrt.com/qui-sommes-nous/"
+    titre: "AFCRT — Qui sommes-nous"
+    consulte_le: "2026-10-02"
+  - url: "https://www.afcrt.com/mentions-legales/"
+    titre: "AFCRT — Mentions légales"
+    consulte_le: "2026-10-02"
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/817701923"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: "2026-10-02"
+derniere_verification: 2026-10-02
+statut_donnees: "incomplet"
+tier: 1
+notes: "Tête de réseau des CRT et CDT (certains CRT ont une fiche de type critt). Rattachement au registre par la dénomination (« ASSOCIATION FRANCAISE DES CENTRES DE RESSOURCES TECHNOLOGIQUES QUALIFIES (AFCRT) ») et l'adresse, identique à celle des mentions légales (CATAR-CRITT Agroressources, ENSIACET, 4 allée Émile Monso, Toulouse ; code postal 31030 sur le site, 31400 au registre, retenu). Date de création : 2002 selon le site ; le registre date l'unité légale du 2016-01-01 (date d'inscription), non retenue. Logo non repris : la seule version trouvée sur le site est blanche. Département non renseigné."
+note_publique: "Tête de réseau des centres de ressources technologiques (CRT) et des CDT ; créée en 2002 selon son site."

@@ -1,0 +1,9 @@
+/organisation/incubateur-aerospace-valley-ecosystem /organisation/pole-aerospace-valley 301
+/organisation/incubateur-agri-sud-ouest-innovation-ecosystem /organisation/pole-agri-sud-ouest-innovation 301
+/organisation/incubateur-atlanpole-biotherapies-ecosystem /organisation/pole-atlanpole-biotherapies 301
+/organisation/incubateur-capenergies-ecosystem /organisation/pole-capenergies 301
+/organisation/incubateur-cara-mobility-ecosystem /organisation/pole-cara 301
+/organisation/incubateur-digital-league-ecosystem /organisation/technopole-digital-league 301
+/organisation/incubateur-nantes-tech-atlanpole /organisation/incubateur-atlanpole 301
+/organisation/incubateur-bioincubateur-ceei-biomedical /organisation/incubateur-bic-montpellier 301
+/organisation/incubateur-food-inov-clermont-ecosystem /organisation/incubateur-biopole-clermont-limagne 301

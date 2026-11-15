@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-sport-dans-la-ville-entrepreneurship"
+nom: "Sport dans la Ville — entrepreneuriat"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "421156803"
+siret: "42115680300031"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "69"
+adresse: "15 QUAI DE LA GARE D'EAU 69009 LYON"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville: []
+site_web: "https://sportdanslaville.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Jeunes : du sport à l’emploi"
+mission: "Association qui accompagne les jeunes des quartiers prioritaires du sport vers l'emploi, y compris par un programme de création d'entreprise."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "14. Publics spécifiques : femmes / étudiants / chercheurs / diversité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://sportdanslaville.com/"
+    titre: "Site officiel — Sport dans la Ville"
+    consulte_le: 2026-10-03
+  - url: "https://sportdanslaville.com/mentions-legales/"
+    titre: "Sport dans la Ville — Mentions légales (SIRET 421 156 803 00031)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/421156803"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ASS SPORT DANS LA VILLE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. SIRET donné par les mentions légales, conforme au registre (association, siège à Lyon). Programme d'entrepreneuriat d'une association d'insertion, pas une structure distincte. Région laissée « National ». Libellé au registre : « ASS SPORT DANS LA VILLE »."
+note_publique: "Programme d’entrepreneuriat d’une association d’insertion, pas une structure distincte."

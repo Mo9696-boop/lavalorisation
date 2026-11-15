@@ -1,0 +1,59 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-mines-saint-etienne-team"
+nom: "TEAM"
+nom_complet: "Incubateur TEAM de Mines Saint-Étienne"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: null
+chef_de_file: "Mines Saint-Étienne (Institut Mines-Télécom)"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Saint-Étienne"
+  - "Gardanne"
+  - "Lyon"
+site_web: "https://www.mines-stetienne.fr/"
+page_utile: "https://www.mines-stetienne.fr/innovation/incubation-technologique"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne des start-up technologiques en leur ouvrant les plateformes et l'expertise des centres de recherche de Mines Saint-Étienne."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+  - "8. Industrie / hardware / robotique / mobilité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.mines-stetienne.fr/innovation/incubation-technologique"
+    titre: "Mines Saint-Étienne — Incubation technologique"
+    consulte_le: 2026-09-29
+  - url: "https://innovation.ampmetropole.fr/structure-accompagnement/84/1-team-mines-saint-etienne.htm"
+    titre: "Métropole Aix-Marseille-Provence — Fiche TEAM Mines Saint-Étienne"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Un seul incubateur sur trois sites selon l'école : Saint-Étienne, Gardanne (campus Georges Charpak, Bouches-du-Rhône) et Lyon-Charbonnières. Le 2026-09-29, la fiche en double incubateur-team-mines-saint-etienne-gardanne (site de Gardanne) a été retirée et redirige ici. Pas de personnalité juridique propre."
+note_publique: "Un seul incubateur sur trois sites : Saint-Étienne, Gardanne (campus Georges Charpak) et Lyon-Charbonnières. Pas de personnalité juridique propre."

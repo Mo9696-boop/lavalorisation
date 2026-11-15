@@ -1,0 +1,43 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: region-reunion-aide-fonds-propres-jeunes-entreprises-innovantes
+nom: Aide aux fonds propres des jeunes entreprises innovantes
+nom_complet: Aide aux fonds propres des jeunes entreprises innovantes (Région Réunion)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-reunion
+financeurs:
+  - financeur-region-reunion
+stades:
+  - creation-amorcage
+beneficiaires:
+  - startup
+domaines: []
+montant_min: 30000
+montant_max: 30000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  TPE « jeune pousse » immatriculée à La Réunion depuis moins de 5 ans, preuve de concept démontrée, apport personnel
+  d'au moins 5 000 €.
+calendrier:
+  type: vagues
+  note: AMI 2026 à deux relèves (6 avril et 9 juillet 2026) ; les dossiers déposés après le 9 juillet sont irrecevables.
+site_web: https://www.regionreunion.com
+page_officielle: https://www.regionreunion.com/actualites/ami-innovation-2026/
+statut: clos
+sources:
+  - url: https://www.regionreunion.com/actualites/ami-innovation-2026/
+    titre: AMI Innovation 2026 — Région Réunion
+    consulte_le: '2026-11-12'
+  - url: https://www.regionreunion.com/IMG/pdf/cadre_d_intervention_-_aide_aux_fonds_propres-2-2.pdf
+    titre: Cadre d'intervention — Aide aux fonds propres des jeunes entreprises innovantes — Région Réunion
+    consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Réunion
+financeurs_noms:
+  - Région Réunion
+resume: Subvention forfaitaire de 30 000 € pour renforcer les fonds propres d'une jeune entreprise innovante.
+region: La Réunion

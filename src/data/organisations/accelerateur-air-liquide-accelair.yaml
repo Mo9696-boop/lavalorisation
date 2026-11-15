@@ -1,0 +1,50 @@
+# Accélérateur deeptech — Accelair, programme d'Air Liquide.
+# Vérifié le 2026-10-29 : page officielle du programme (airliquide.com/accelair), ouverte.
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "accelerateur-air-liquide-accelair"
+nom: "Accelair"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "78"
+adresse: "1, chemin de la Porte des Loges, 78350 Les Loges-en-Josas"
+chef_de_file: "Air Liquide"
+rattachement: null
+nature: "Programme d’accélération du groupe Air Liquide, sans personnalité juridique propre trouvée"
+ville:
+  - "Les Loges-en-Josas"
+site_web: "https://airliquide.com/accelair"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accélérateur deeptech d’Air Liquide, créé en 2019 : laboratoires individuels sur son Campus Innovation Paris et aide de ses experts, pour des start-up sorties d’incubation qui ont fait une première levée de fonds."
+ecosysteme: "Domaines visés : transition énergétique et environnementale, industrie 4.0, aéronautique, agroalimentaire, chimie verte et santé, en lien avec les activités du groupe. L’accompagnement couvre l’installation au laboratoire, l’aide technique et scientifique, l’industrialisation et la levée de fonds."
+voies_valorisation: []
+stades: []
+domaines:
+  - "deeptech (énergie, chimie verte, santé)"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://airliquide.com/accelair"
+    titre: "Air Liquide — Accelair (créé en 2019 ; start-up sorties d’incubation ; laboratoires du campus d’innovation ; 1, chemin de la Porte des Loges, 78350 Les Loges-en-Josas)"
+    consulte_le: 2026-10-29
+derniere_verification: 2026-10-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Ajouté le 2026-10-29 (recherche des accélérateurs scientifiques), avec l’accord du propriétaire malgré le rattachement à un grand groupe : l’offre repose sur des laboratoires et l’aide d’experts scientifiques. Programme sans entité propre : SIREN d’Air Liquide non porté. La page s’adresse aussi à des PME et ETI qui relancent leur R&D."
+note_publique: "Programme du groupe Air Liquide, sans entité propre, d’où l’absence de SIREN."

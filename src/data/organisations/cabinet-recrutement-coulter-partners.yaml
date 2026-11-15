@@ -1,0 +1,34 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-coulter-partners
+nom: "Coulter Partners"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet de chasse de têtes spécialisé dans les sciences de la vie, la santé et les technologies, avec un bureau à Paris. Il recrute des dirigeants pour la pharmacie, les biotechs, les medtechs, le diagnostic, la santé numérique et animale, et des instituts de recherche."
+ville:
+  - Paris
+region: null
+site_web: "https://www.coulterpartners.com/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/coulter-partners"
+sources:
+  - url: "https://www.coulterpartners.com/"
+    titre: "Accueil Coulter Partners"
+    consulte_le: 2026-10-18
+  - url: "https://www.coulterpartners.com/sectors/pharma-biotech"
+    titre: "Pharma / Biotech"
+    consulte_le: 2026-10-18
+  - url: "https://www.coulterpartners.com/contact"
+    titre: "Contact (bureaux)"
+    consulte_le: 2026-10-18
+  - url: "https://www.coulterpartners.com/your-career"
+    titre: "Your career (candidats)"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Titre du site : « executive search and leadership development specialists in the Life Sciences, Health and Technology sectors ». Page Pharma / Biotech : « from pharmaceutical and biotech companies to academic/research institutes ». Secteurs listés : Pharma/Biotech, Medtech/Diagnostics, Digital Health, Agtech & Food production, Industrial Biotech, Animal Health, Patients Services, Enabling Services, Investors. Bureau de Paris : 54 avenue Hoche, 75008. La page candidats propose seulement de déposer un CV (aucune liste d'offres), d'où offres_url null. Logo non repris : celui de l'en-tête n'existe qu'en blanc. Aucune mention des docteurs."

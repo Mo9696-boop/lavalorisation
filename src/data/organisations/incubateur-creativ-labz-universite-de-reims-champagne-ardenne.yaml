@@ -1,0 +1,57 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-creativ-labz-universite-de-reims-champagne-ardenne"
+nom: "Créativ'Labz"
+nom_complet: "Incubateur universitaire Créativ'Labz"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Grand Est"
+departement: null
+adresse: null
+chef_de_file: "Université de Reims Champagne-Ardenne (URCA)"
+rattachement: null
+nature: "Service interne d'une université"
+ville:
+  - "Reims"
+site_web: "https://www.univ-reims.fr/creativ-labz/"
+page_utile: "https://www.univ-reims.fr/creativ-labz/presentation-du-creativ-labz/qu-est-ce-que-l-incubateur-universitaire-creativ-labz,18256,31635.html"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Étudiants, jeunes diplômés et étudiants-chercheurs"
+mission: "Accompagne étudiants, jeunes diplômés et chercheurs de l'URCA dans le test et la création de leur projet d'activité."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "2. Incubateurs universitaires"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.univ-reims.fr/creativ-labz/"
+    titre: "URCA — Incubateur Créativ'Labz"
+    consulte_le: 2026-10-03
+  - url: "https://www.univ-reims.fr/creativ-labz/presentation-du-creativ-labz/qu-est-ce-que-l-incubateur-universitaire-creativ-labz,18256,31635.html"
+    titre: "URCA — Qu'est-ce que l'incubateur universitaire Créativ'Labz ?"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur universitaire créé en 2015, sur deux campus rémois (Croix-Rouge et Moulin de la Housse). Il accompagne étudiants, jeunes diplômés et chercheurs de l'URCA et accepte aussi des projets sans lien avec les laboratoires (culturels, artisanaux, sociaux) : rangé parmi les autres incubateurs, faute d'être dédié aux start-up issues de la recherche. Pas de personnalité juridique propre."
+note_publique: "Incubateur universitaire créé en 2015, sur deux campus rémois. Ouvert aussi aux projets sans lien avec les laboratoires (culturels, artisanaux, sociaux)."

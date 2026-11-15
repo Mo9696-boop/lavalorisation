@@ -1,0 +1,60 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-reseau-entreprendre"
+nom: "Réseau Entreprendre"
+nom_complet: null
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "419051156"
+siret: "41905115600042"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "59"
+adresse: "15 RUE DE L'ABBE STAHL 59700 MARCQ-EN-BARŒUL"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville: []
+site_web: "https://www.reseau-entreprendre.org/fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Réseau associatif qui accompagne et finance, sur leur territoire, des créateurs et repreneurs d'entreprise."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.reseau-entreprendre.org/fr/creation-entreprise/"
+    titre: "Site officiel — Réseau Entreprendre"
+    consulte_le: 2026-10-01
+  - url: "https://www.reseau-entreprendre.org/fr/mentions-legales/"
+    titre: "Réseau Entreprendre — Mentions légales (siège 15 rue de l'Abbé Stahl, 59700 Marcq-en-Barœul)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/419051156"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — RESEAU ENTREPRENDRE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Type changé de `incubateur-autre` en `financeur` le 2026-10-29 (retrait des incubateurs sans lien avec les sciences) : la fiche reste, car elle opère le dispositif reseau-entreprendre-pret-honneur ; identifiant conservé. Vérifié le 2026-10-01. Fédération nationale : siège des mentions légales identique au registre (association, active). Les associations locales (ex. Réseau Entreprendre Picardie, Poitou-Charentes) ont leurs propres SIREN. Réseau national : région laissée « National ». Libellé au registre : « RESEAU ENTREPRENDRE »."
+note_publique: "Fédération nationale ; les associations locales du réseau ont leurs propres SIREN."

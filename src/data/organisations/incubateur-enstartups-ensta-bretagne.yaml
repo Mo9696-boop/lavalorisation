@@ -1,0 +1,59 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-enstartups-ensta-bretagne"
+nom: "Enstartups"
+nom_complet: "Enstartups, l'incubateur de l'ENSTA"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Bretagne"
+departement: null
+adresse: null
+chef_de_file: "ENSTA (campus de Brest, anciennement ENSTA Bretagne)"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Brest"
+site_web: "https://www.ensta.fr/"
+page_utile: "https://www.ensta.fr/recherche-et-innovation/incubateurs/lincubateur-enstartups"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne, sur le campus de Brest de l'ENSTA, des projets de start-up technologiques, majoritairement liés au secteur maritime, portés par des étudiants, chercheurs, diplômés ou porteurs externes."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.ensta.fr/recherche-et-innovation/incubateurs/lincubateur-enstartups"
+    titre: "ENSTA — L'incubateur Enstartups"
+    consulte_le: 2026-09-29
+  - url: "https://www.ensta.fr/recherche-et-innovation/incubateurs/les-incubateurs-ip-paris"
+    titre: "ENSTA — Les incubateurs IP Paris"
+    consulte_le: 2026-09-29
+  - url: "https://www.ensta-bretagne.fr/en/enstartups-business-incubator"
+    titre: "ENSTA Bretagne — Enstartups business incubator (ancienne page)"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "L'ancien site www.ensta-bretagne.fr redirige vers www.ensta.fr : ENSTA Paris et ENSTA Bretagne forment désormais l'ENSTA (fusion annoncée au 1er janvier 2025, selon la recherche documentaire ; date non relue sur une source officielle). Accès aux moyens de prototypage et aux pôles de recherche en mécanique et STIC du campus. Pas de personnalité juridique propre. Le 2026-09-29, la fiche incubateur-ensta-paris-incubateur a été retirée : l'ENSTA ne présente pas d'incubateur propre à Palaiseau, elle oriente vers les incubateurs d'IP Paris (X-UP, Télécom Paris, IMT Starter, Enstartups, Ponts) ; son adresse redirige ici."
+note_publique: "Donne accès aux moyens de prototypage et aux pôles de recherche en mécanique et STIC du campus. Pas de personnalité juridique propre."

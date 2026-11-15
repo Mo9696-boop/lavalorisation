@@ -1,0 +1,77 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: region-pays-de-la-loire-theses-tandem
+nom: Thèses tandem
+nom_complet: Thèses tandem aux thèses Cifre
+categorie: subvention
+niveau: regional
+operateur: financeur-region-pays-de-la-loire
+financeurs:
+- financeur-region-pays-de-la-loire
+stades:
+- recherche
+beneficiaires:
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Établissements d'enseignement supérieur et de recherche, en binôme avec une thèse Cifre menée avec un organisme éligible.
+calendrier:
+  type: date-limite
+  note: >-
+    L'appel 2026 a été ouvert d'avril à mai 2026, au sein des allocations doctorales cofinancées ; suite non annoncée.
+delai_decision:
+  mois: 4
+  libelle: >-
+    Appel 2026 : clôture le 22 mai 2026, attribution décidée en commission permanente de septembre 2026, soit environ 4 mois.
+  source: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+  consulte_le: '2026-10-22'
+site_web: https://www.paysdelaloire.fr
+page_officielle: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+statut: clos
+sources:
+- url: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+  document: null
+  titre: Thèses tandem aux thèses Cifre — Région Pays de la Loire
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Pays de la Loire
+financeurs_noms:
+- Région Pays de la Loire
+resume: Cofinancement d'une thèse exploratoire couplée à une thèse Cifre de recherche appliquée.
+region: Pays de la Loire
+echeances:
+- type: ouverture
+  date: '2026-04-01'
+  precision: jour
+  libelle: Appel 2026
+  source: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+- type: cloture
+  date: '2026-05-22'
+  precision: jour
+  libelle: Appel 2026 (minuit)
+  source: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+- type: resultats
+  date: '2026-09-01'
+  precision: mois
+  libelle: Attribution en commission permanente
+  source: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+conditions:
+- Thèse couplée à une thèse Cifre avec un organisme éligible à la Cifre selon les règles de l'ANRT
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Instruction de la demande
+    delai: null
+  - etape: comite
+    libelle: Décision en commission permanente
+    delai: null
+  audition: null
+  source: https://www.paysdelaloire.fr/les-aides/theses-tandem-aux-theses-cifre
+  consulte_le: '2026-10-22'

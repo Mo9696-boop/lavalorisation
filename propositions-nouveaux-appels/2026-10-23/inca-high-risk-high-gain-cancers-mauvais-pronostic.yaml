@@ -1,0 +1,93 @@
+# Proposition nouvel appel (2026-10-23) : page officielle INCa et texte de l'appel (PDF) lus ce jour.
+id: inca-high-risk-high-gain-cancers-mauvais-pronostic
+nom: High Risk – High Gain cancers de mauvais pronostic
+nom_complet: Appel à projets « High Risk – High Gain » Cancers de mauvais pronostic — Étape 1 Amorçage (HRHG-CMP26)
+categorie: subvention
+niveau: national
+operateur: financeur-inca
+financeurs:
+- financeur-inca
+stades:
+- recherche
+beneficiaires:
+- chercheur
+- laboratoire
+domaines:
+- cancer
+montant_min: null
+montant_max: 250000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Coordonnateur titulaire ou contractuel, travaillant en France dans un organisme public de recherche ou un
+  établissement de santé ; une seule équipe ; 125 000 € au plus, plus 125 000 € pour le salaire d'un coordonnateur
+  contractuel.
+calendrier:
+  type: date-limite
+  note: >-
+    Édition 2026 : dépôt jusqu'au 15 décembre 2026 (16 h), comité de sélection en mars 2027, résultats en avril 2027.
+    Une étape 2 (consolidation, 4 ans, jusqu'à 750 000 €) sera réservée aux projets financés à l'étape 1.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-09'
+  precision: jour
+  libelle: Publication de l'appel
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+- type: cloture
+  date: '2026-12-15'
+  precision: jour
+  libelle: Dépôt des dossiers (16 h)
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+- type: resultats
+  date: '2027-04-01'
+  precision: mois
+  libelle: Publication des résultats
+  source: https://www.cancer.fr/content/download/145398/file/Appel%20%C3%A0%20projets.pdf?version=2
+depenses:
+- salaire-porteur
+- fonctionnement
+- equipement
+conditions:
+- Cancers ciblés à survie à 5 ans inférieure à 33 % (poumon, plèvre, foie, voies biliaires, pancréas, estomac, œsophage, système nerveux central, leucémies aiguës myéloïdes, primitif inconnu)
+- Projet porté par une seule équipe de recherche, sur 24 mois sans prolongation
+- Coordonnateur rattaché à un organisme public de recherche ou un établissement de santé, et travaillant en France
+- Jeunes chercheurs contractuels éligibles si leur organisme l'autorise
+- Coordonnateur engagé au moins 50 % de son temps sur le projet
+- Un seul projet par coordonnateur ; pas plus d'un projet INCa en cours de coordination
+- Dossier rédigé en anglais, résumé aussi en français
+- Aucun résultat préliminaire demandé ; autres dépenses de personnel non éligibles
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: recevabilité et éligibilité
+    delai: null
+  - etape: comite
+    libelle: évaluation par au moins deux rapporteurs puis discussion du comité d'évaluation scientifique international
+    delai: mars 2027
+  - etape: resultats
+    libelle: publication des résultats
+    delai: avril 2027
+  audition: null
+  source: https://www.cancer.fr/content/download/145398/file/Appel%20%C3%A0%20projets.pdf?version=2
+  consulte_le: '2026-10-23'
+site_web: https://www.cancer.fr
+page_officielle: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+statut: actif
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/hrhg-cmp26
+  document: null
+  titre: High Risk/High Gain Cancers de mauvais pronostic – Étape 1 Amorçage — Institut national du cancer
+  consulte_le: '2026-10-23'
+- url: https://www.cancer.fr/content/download/145398/file/Appel%20%C3%A0%20projets.pdf?version=2
+  document: null
+  titre: Texte de l'appel HRHG-CMP26 — Institut national du cancer
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Institut national du cancer
+financeurs_noms:
+- Institut national du cancer
+resume: Projets de recherche risqués et novateurs sur les cancers de mauvais pronostic, portés par une équipe sur 2 ans.
+region: null

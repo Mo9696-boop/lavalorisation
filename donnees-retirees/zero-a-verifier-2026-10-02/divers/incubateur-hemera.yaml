@@ -1,0 +1,59 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-hemera"
+nom: "Héméra"
+nom_complet: null
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Nouvelle-Aquitaine"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville:
+  - "Bordeaux"
+site_web: null
+page_utile: "https://www.hemera.camp/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Digital, entrepreneurship"
+  - "Startup incubation, Bordeaux"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.lejournaldesentreprises.com/article/bordeaux-laccelerateur-de-start-up-hemera-prend-laccent-quebecois-99140"
+    titre: "Le Journal des Entreprises — Bordeaux : l'accélérateur de start-up Héméra prend l'accent québécois"
+    consulte_le: 2026-10-01
+  - url: "https://investinbordeaux.fr/accelerateur-a-bordeaux-hemera-devoile-5-premieres-startups/"
+    titre: "Invest in Bordeaux — Accélérateur à Bordeaux : Héméra dévoile ses 5 premières start-up"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "a-verifier"
+tier: 3
+notes: "Vérifié le 2026-10-01. L'ancien lien hemera.fr menait au site d'une société sans rapport (analyseurs de gaz) : vidé. hemera.co est un domaine parqué. Aucun site officiel actif trouvé ; la presse décrit un accélérateur privé créé à Bordeaux en 2016. Une SAS HEMERA (SIREN 818141459, Bordeaux, créée en 2016) existe au registre mais le lien n'est pas établi. Activité actuelle non confirmée : statut laissé actif faute de preuve de fermeture ; type changé en `accelerateur` d'après la presse, à confirmer. Type changé de `incubateur-autre` en `accelerateur` le 2026-10-01 (présenté par la presse comme un accélérateur privé de start-up)."

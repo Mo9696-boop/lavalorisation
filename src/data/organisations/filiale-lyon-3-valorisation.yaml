@@ -1,0 +1,57 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-lyon-3-valorisation
+nom: "Lyon 3 Valorisation"
+nom_complet: "Lyon 3 Valorisation"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "442646998"
+siret: "44264699800025"
+date_creation: "2002-06-17"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "4 cours Albert Thomas, 69008 Lyon, France"
+chef_de_file: null
+rattachement: "Université Jean Moulin Lyon 3"
+nature: "SAS, filiale de valorisation"
+ville:
+  - "Lyon"
+site_web: null
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Valorisation économique des résultats de la recherche de l’Université Jean Moulin Lyon 3 : accompagnement de contrats de recherche à forte dimension applicative."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.univ-lyon3.fr/medias/fichier/pap-2020-vf_1582195640102-pdf?ID_FICHE=232168&INLINE=FALSE"
+    titre: "Projet annuel de performances 2020 — Université Jean Moulin Lyon 3 (conseil d’administration du 17/12/2019)"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/442646998"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LYON 3 VALORISATION"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Désignée « filiale de valorisation (L3V) » dans le projet annuel de performances 2020 de l’Université Jean Moulin Lyon 3."
+note_publique: "Désignée « filiale de valorisation (L3V) » par l’Université Jean Moulin Lyon 3."

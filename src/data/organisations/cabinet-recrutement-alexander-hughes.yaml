@@ -1,0 +1,32 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-alexander-hughes
+nom: "Alexander Hughes"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes de dirigeants, dont le siège est à Paris, avec un bureau à Lyon. Sa practice Sciences de la vie recrute pour la pharmacie, les biotechs, les medtechs, le diagnostic et la santé animale, notamment en R&D, affaires réglementaires et production."
+ville:
+  - Lyon
+  - Paris
+region: null
+site_web: "https://www.alexanderhughes.com/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/12023"
+sources:
+  - url: "https://www.alexanderhughes.com/industry/life-sciences/"
+    titre: "Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://www.alexanderhughes.com/office/paris/"
+    titre: "Bureau de Paris (siège)"
+    consulte_le: 2026-10-18
+  - url: "https://www.alexanderhughes.com/office/lyon/"
+    titre: "Bureau de Lyon"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Life Sciences lue : missions « in R&D, regulatory affairs, sales & marketing, production & logistics, business development » ; practice segmentée en Healthcare Services, Medical Equipment, Pharmaceuticals, Biotechnology, Cosmetology and Perfumes, Diagnostics, Veterinary Health, Medtech. Siège : 100 avenue de Suffren, 75015 Paris ; Lyon : place Bellecour, 1 rue du Colonel Chambonnet, 69002. Aucune page d'offres (seul un envoi de CV via « Join us »), d'où offres_url null. Aucune mention des docteurs."

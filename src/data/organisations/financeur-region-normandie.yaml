@@ -1,0 +1,61 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-normandie"
+nom: "Région Normandie"
+nom_complet: "Région Normandie"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200053403"
+siret: "20005340300057"
+date_creation: null
+remplace_par: null
+region: "Normandie"
+departement: null
+adresse: "Abbaye-aux-Dames, place Reine Mathilde, 14000 Caen"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Caen"
+site_web: "https://www.normandie.fr/"
+page_utile: "https://www.normandie.fr/impulsion-innovation"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Impulsion Innovation : avance remboursable, prêt à taux zéro ou subvention pour projets individuels d'innovation"
+  - "Entreprises ayant au moins un établissement en Normandie"
+mission: "La Région Normandie finance, par le dispositif Impulsion Innovation, les projets d'innovation portés par une entreprise régionale qui présentent un fort potentiel d'emplois ou d'impact sur la compétitivité d'une filière, afin notamment de développer la R&D privée sur le territoire."
+ecosysteme: "L'Agence de Développement pour la Normandie (AD Normandie) porte les soutiens financiers « Impulsions » mis en place par la Région."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.normandie.fr/"
+    titre: "Région Normandie — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.normandie.fr/mentions-legales"
+    titre: "Région Normandie — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.normandie.fr/impulsion-innovation"
+    titre: "Région Normandie — Impulsion Innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://adnormandie.fr/lagence-et-ses-missions/"
+    titre: "AD Normandie — L'agence et ses missions (soutiens financiers mis en place par la Région)"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200053403"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION NORMANDIE, SIREN 200053403, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN donné par les mentions légales du site (n° de SIREN 200053403) ; SIRET du siège et adresse repris du registre."

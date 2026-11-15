@@ -1,0 +1,116 @@
+# Métier de la valorisation : une fiche de la collection `metiers`
+# (schéma Zod dans src/content.config.ts, page /carriere/metiers/developpement-partenariats).
+# Issu de la recherche du 2026-10-02 (format B), découpée depuis l’ancien fichier
+# src/data/metiers-recherche-2026-10-02.yaml ; voir TODO-DONNEES-metiers-2026-10-02.md.
+# Règle zéro : chaque valeur porte sa source en commentaire ; une valeur sans source reste null.
+#
+# Sources communes, abrégées dans les commentaires :
+#   [CURIE]    Réseau C.U.R.I.E., « Référentiel des métiers de la valorisation de la
+#              recherche publique » (6 familles, 15 fiches), PDF :
+#              https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf
+#   [REFERENS] MESR, REFERENS III (filière ITRF), fiches emploi-type :
+#              https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=<CODE>
+#              contenu lu dans le jeu de données officiel :
+#              https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr_referentiel_metier_referens_3/exports/json
+#   [ROME]     France Travail, ROME 4.0 version 61 (publiée le 15/06/2026), fiches :
+#              https://candidat.francetravail.fr/metierscope/fiche-metier/<CODE>
+#              contenu lu dans l’export open data officiel (lien data.gouv.fr) :
+#              https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome
+#
+
+id: "developpement-partenariats"
+metier: "Chargé·e de développement des partenariats"
+appellations:
+  - "Business developer"                          # source: [CURIE] p. 18
+  - "Chargé·e d’affaires"                         # source: [CURIE] p. 18
+  - "Chargé·e de partenariat et d’innovation"     # source: [CURIE] p. 18
+  - "Chargé·e de valorisation partenariale"       # source: [CURIE] p. 18
+  - "Chargé·e des relations entreprises"          # source: [CURIE] p. 18
+  - "Ingénieur développement partenarial"         # source: [CURIE] p. 18
+  - "Responsable commercial"                      # source: [CURIE] p. 18
+fiches_officielles:
+  - organisme: "Réseau C.U.R.I.E."
+    code: null
+    intitule: "Chargé·e de développement des partenariats"
+    url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+  - organisme: "MESR – REFERENS III (BAP J)"
+    code: "J2B43"
+    intitule: "Chargé-e du partenariat et de la valorisation de la recherche"
+    url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+  - organisme: "France Travail – ROME 4.0"
+    code: "M1431"
+    intitule: "Chargé / Chargée de partenariat"
+    url: "https://candidat.francetravail.fr/metierscope/fiche-metier/M1431"
+  - organisme: "APEC"
+    code: null
+    intitule: "Business developer F/H"
+    url: "https://www.apec.fr/tous-nos-metiers/commercial-marketing/business-developer.html"
+missions:
+  - "Prospecter des entreprises partenaires et animer un portefeuille de prospects."                         # source: [CURIE] p. 18
+  - "Élaborer des propositions de collaboration et des argumentaires pour les laboratoires et l’établissement."  # source: [CURIE] p. 18
+  - "Contribuer aux négociations et à la structuration des accords avec les industriels."                    # source: [CURIE] p. 18
+  - "Promouvoir les innovations et les compétences des unités auprès des acteurs économiques (clusters, pôles, entreprises)."  # source: [CURIE] p. 18
+  - "Suivre les relations partenariales et mettre en place des actions de fidélisation."                     # source: [CURIE] p. 18
+  - "Suivre et analyser les résultats (contacts, prospects, contrats signés)."                                # source: [CURIE] p. 18
+competences:
+  - "Connaissance des dispositifs de collaboration public/privé."                          # source: [CURIE] p. 18
+  - "Maîtrise des techniques de prospection et de négociation."                            # source: [CURIE] p. 18
+  - "Bonne connaissance des marchés de l’innovation et de la R&D."                         # source: [CURIE] p. 18
+  - "Capacité à analyser des offres scientifiques et à construire une proposition de valeur."  # source: [CURIE] p. 18
+  - "Pratique professionnelle de l’anglais."                                               # source: [CURIE] p. 18
+formations_acces:
+  - source: "Fonction publique (REFERENS)"
+    niveau: "Licence ; domaines : scientifique, juridique, conduite de projet, management de l’innovation (emploi-type J2B43)."   # source: [REFERENS] J2B43
+  - source: "France Travail (ROME)"
+    niveau: "Bac+3 à bac+5 en gestion, communication ou relations publiques (fiche M1431)."   # source: [ROME] M1431
+formations_exemples:
+  - nom: "Master Innovation, entreprise et société – M2 Innovation et valorisation de la recherche (IVR)"
+    etablissement: "Université Paris-Saclay"
+    niveau: "Master"
+    rncp: "RNCP41077"   # source: https://www.francecompetences.fr/recherche/rncp/41077
+    url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+employeurs_types:
+  - "Établissement d’enseignement supérieur et de recherche (laboratoires, unités)"   # source: [CURIE] p. 18 ; [REFERENS] J2B43
+remuneration:
+  valeur: null
+  annee: null
+  population: null
+  source: null
+sources:
+  - url: "https://www.curie.asso.fr/sites/default/files/2025-10/Re%CC%81fe%CC%81rentiel%20me%CC%81tier%20Re%CC%81seau%20C.U.R.I.E..pdf"
+    titre: "Réseau C.U.R.I.E. – Référentiel des métiers de la valorisation de la recherche publique"
+    consulte_le: 2026-10-02
+  - url: "https://data.enseignementsup-recherche.gouv.fr/pages/fiche_emploi_type_referens_iii_itrf/?refine.referens_id=J2B43"
+    titre: "REFERENS III – J2B43"
+    consulte_le: 2026-10-02
+  - url: "https://www.data.gouv.fr/datasets/repertoire-operationnel-des-metiers-et-des-emplois-rome"
+    titre: "ROME 4.0 v61 – fiche M1431 (export open data)"
+    consulte_le: 2026-10-02
+  - url: "https://www.apec.fr/tous-nos-metiers/commercial-marketing/business-developer.html"
+    titre: "APEC – Business developer F/H"
+    consulte_le: 2026-10-02
+  - url: "https://www.universite-paris-saclay.fr/en/education/masters-degree/innovation-enterprise-and-society/m2-innovation-et-valorisation-de-la-recherche-ivr"
+    titre: "Université Paris-Saclay – M2 IVR (« Développer et entretenir des réseaux de partenariats »)"
+    consulte_le: 2026-10-02
+notes: >-
+  Intitulé exact présent seulement dans le référentiel C.U.R.I.E. ROME M1431 et APEC
+  Business developer sont des fiches génériques d’entreprise, citées parce que la fiche
+  C.U.R.I.E. donne « Business developer » comme autre appellation. La fiche C.U.R.I.E. vise
+  des partenaires « économiques, académiques ou institutionnels », plus large que la
+  phrase du site (« partenaires industriels ») sans la contredire. Rémunération : APEC
+  Business developer, « 80 % entre 31 k€ et 65 k€ (moyenne 45 k€) » proposés dans les
+  offres d’emploi ; pas une enquête et pas la recherche publique, non retenu.
+# Passerelles professionnelles : liste « Passerelles professionnelles » de la fiche
+# C.U.R.I.E. (p. 18), libellés recopiés tels quels. `metier` = la page du site
+# vers laquelle la passerelle renvoie, ou null quand le site n’a pas ce métier.
+passerelles:
+  - libelle: "Chargé·e de projets partenariaux industriels"   # source: [CURIE] p. 18
+    metier: "contrats-partenariaux-industriels"
+  - libelle: "Chargé·e de transfert technologique"   # source: [CURIE] p. 18
+    metier: "transfert-de-technologie"
+  - libelle: "Chargé·e d’accompagnement à l’entrepreneuriat"   # source: [CURIE] p. 18
+    metier: "accompagnement-entrepreneuriat"
+  - libelle: "Business development en industrie"   # source: [CURIE] p. 18
+    metier: null
+  - libelle: "Ingénieur·e valorisation"   # source: [CURIE] p. 18
+    metier: null

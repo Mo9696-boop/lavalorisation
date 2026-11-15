@@ -1,0 +1,58 @@
+# Lot C du 2026-10-23 — média des deeptech qui vend des cartographies, veilles et missions de scouting tournées vers la recherche publique.
+# Vérifié le 2026-10-23 : site officiel ouvert (offre Intelligence deeptech, mentions légales), registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-ie-poc-media
+nom: "POC Media"
+nom_complet: null
+sigle: null
+type: cabinet-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "883749152"
+siret: "88374915200012"
+date_creation: "2020-06-01"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE) ; SASU selon les mentions légales"
+ville:
+  - "Paris"
+site_web: "https://www.pocmedia.fr/"
+page_utile: "https://www.pocmedia.fr/intelligence-deeptech/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Cartographie deeptech (brevets, publications)"
+  - "Veille deeptech trimestrielle"
+  - "Scouting de chercheurs et start-up"
+mission: "Cartographie brevets et publications d'un secteur, suit les innovations issues de la recherche publique et identifie pour les entreprises les chercheurs et start-up deeptech utiles."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / veille"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pocmedia.fr/intelligence-deeptech/
+    titre: "Site officiel — POC Media, Intelligence deeptech (Mapping, Veille, Scouting)"
+    consulte_le: 2026-10-23
+  - url: https://www.pocmedia.fr/mentions-legales/
+    titre: "Mentions légales du site — POC Media"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/883749152
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Activité principale : média d'information sur les deeptech et le transfert de technologie (code APE 58.13Z, édition de journaux) ; la fiche retient l'offre « Intelligence deeptech » : Mapping (4 à 6 semaines), Veille trimestrielle, Scouting de 5 à 10 chercheurs ou start-up (8 à 12 semaines). Adresse contradictoire : les mentions légales (actualisées en août 2020) donnent le 4 rue Rouvet, 75019 Paris, le registre le 8 rue Rouvet, 75019 Paris ; champ laissé vide. SIREN 883749152 identique dans les deux sources."
+note_publique: "POC Media est d'abord un média spécialisé ; ses études de cartographie, de veille et de scouting sont une activité complémentaire."

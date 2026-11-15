@@ -1,0 +1,189 @@
+---
+/**
+ * /newsletters/<id> — tous les articles d’une newsletter, en images.
+ *
+ * Chaque carte : l’illustration entière (cadre 16/9, object-fit: contain sur
+ * le papier — rien n’est rogné), son numéro, son titre. La carte n’est un lien
+ * que si le propriétaire a donné l’adresse de l’article (`lien` dans le YAML) :
+ * sans lien, pas de survol ni de curseur, rien qui promette un clic.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { compteArticles, dimensions, toutesLesNewsletters, type Newsletter } from '../../lib/newsletters';
+
+export async function getStaticPaths() {
+  const newsletters = await toutesLesNewsletters();
+  return newsletters.map((n) => ({ params: { id: n.id }, props: { newsletter: n } }));
+}
+
+interface Props {
+  newsletter: Newsletter;
+}
+const { newsletter: n } = Astro.props;
+const description = n.accroche ?? compteArticles(n.articles.length);
+---
+
+<SectionPage
+  titre={n.nom}
+  description={description}
+  fil={[{ href: '/newsletters', label: 'Les newsletters' }]}
+  vt={`vt-nl-${n.id}`}
+  langueTitre={n.langue_nom === 'fr' ? null : n.langue_nom}
+  gabarit={false}
+>
+  <Fragment slot="tete">
+    <p class="nl-compte"><span class="etiquette etiquette--compte">{compteArticles(n.articles.length)}</span></p>
+  </Fragment>
+
+  <div class="enveloppe" data-pagefind-body>
+    <ol class="nl-articles">
+      {
+        n.articles.map((a, i) => {
+          const d = dimensions(a.image);
+          const numero = String(i + 1).padStart(2, '0');
+          const contenu = (
+            <>
+              <span class="nl-article__cadre">
+                <img
+                  src={a.image}
+                  alt={a.titre}
+                  lang={a.langue === 'fr' ? undefined : a.langue}
+                  width={d.largeur}
+                  height={d.hauteur}
+                  loading={i < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </span>
+              <span class="nl-article__texte">
+                <span class="nl-article__numero donnee" aria-hidden="true">{numero}</span>
+                <span class="nl-article__titre" lang={a.langue === 'fr' ? undefined : a.langue}>
+                  {a.titre}
+                </span>
+              </span>
+            </>
+          );
+          return (
+            <li class="nl-articles__item">
+              {a.lien ? (
+                <a class="nl-article nl-article--lien" href={a.lien} target="_blank" rel="noopener">
+                  {contenu}
+                  <span class="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+                </a>
+              ) : (
+                <div class="nl-article">{contenu}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <p class="nl-retour"><a href="/newsletters">← Les trois newsletters</a></p>
+  </div>
+</SectionPage>
+
+<style>
+  .nl-compte {
+    margin: var(--e-4) 0 0;
+  }
+
+  .nl-articles {
+    list-style: none;
+    margin: 0;
+    padding: var(--e-12) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-12) var(--e-8);
+  }
+  .nl-articles__item {
+    min-width: 0;
+  }
+
+  .nl-article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    height: 100%;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  /* Le cadre : même format pour toutes, l'illustration entière dedans. */
+  .nl-article__cadre {
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: var(--n-0);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    overflow: hidden;
+  }
+  .nl-article__cadre img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .nl-article__texte {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--e-3);
+    align-items: baseline;
+  }
+  .nl-article__numero {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-3);
+  }
+  .nl-article__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: var(--i-titre);
+    overflow-wrap: anywhere;
+    hyphens: manual;
+  }
+
+  /* Seulement quand le lien existe : l'ombre dure et la pression du site. */
+  .nl-article--lien .nl-article__cadre {
+    box-shadow: var(--dure-1);
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .nl-article--lien:hover .nl-article__cadre,
+  .nl-article--lien:focus-visible .nl-article__cadre {
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .nl-article--lien:hover .nl-article__titre {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .nl-article--lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+    border-radius: var(--r-brut);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nl-article--lien:hover .nl-article__cadre,
+    .nl-article--lien:focus-visible .nl-article__cadre {
+      transform: none;
+    }
+  }
+
+  .nl-retour {
+    margin: var(--e-16) 0 var(--e-20);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .nl-retour a {
+    color: var(--texte);
+  }
+
+  @media (max-width: 40rem) {
+    .nl-articles {
+      padding-top: var(--e-8);
+      gap: var(--e-10);
+    }
+  }
+</style>

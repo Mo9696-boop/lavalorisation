@@ -1,0 +1,62 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, duree_mois, selection).
+id: region-hauts-de-france-start-up
+nom: Start'Up
+nom_complet: Start'Up — aide à la création et reprise d'entreprises
+categorie: subvention
+niveau: regional
+operateur: financeur-region-hauts-de-france
+financeurs:
+- financeur-region-hauts-de-france
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: 15000
+montant_max: 200000
+taux_financement: 80
+duree_mois: 36
+eligibilite: >-
+  Création ou reprise en Hauts-de-France avec au moins 3 CDI ; 5 000 € par emploi créé ; dépôt avant la clôture du premier
+  exercice.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.hautsdefrance.fr
+page_officielle: https://guide-aides.hautsdefrance.fr/dispositif1000
+statut: actif
+sources:
+- url: https://guide-aides.hautsdefrance.fr/dispositif1000
+  document: null
+  titre: START'UP — Guide des aides — Région Hauts-de-France
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Hauts-de-France
+financeurs_noms:
+- Région Hauts-de-France
+resume: Subvention à l'investissement des start-up qui créent au moins trois emplois en Hauts-de-France.
+region: Hauts-de-France
+depenses:
+- investissement
+- frais-pi
+- prestations
+conditions:
+- Au moins 3 emplois en CDI créés après la demande, 40 au plus pris en compte
+- Dirigeant sans mandat de gestion dans une autre société commerciale
+- Dossier déposé avant la clôture du premier exercice fiscal
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dossier unique entreprise (DOSU)
+    delai: null
+  - etape: eligibilite
+    libelle: Analyse du projet par les services régionaux
+    delai: null
+  audition: null
+  source: https://guide-aides.hautsdefrance.fr/dispositif1000
+  consulte_le: '2026-10-22'

@@ -1,0 +1,44 @@
+accroche: "Des travaux scientifiques financés avant qu'un résultat valorisable soit identifié."
+# Plage TRL : lecture éditoriale de LaValorisation (ce que le stade est), pas une règle officielle.
+trl:
+  de: 1
+  a: 3
+  pourquoi: "On passe d'un principe observé à une preuve de concept en laboratoire."
+  lecture_editoriale: true
+sortie: "Une connaissance, une méthode ou un résultat nouveau, à évaluer avant toute divulgation."
+chiffres_cles:
+  - { valeur: 834000000, unite: "€", libelle: "AAPG 2025 : total des projets financés", source: "https://anr.fr/fr/actus/details/news/les-resultats-definitifs-de-lappel-a-projets-generique-aapg-2025/", annee: 2025 }
+  - { valeur: 1500000, unite: "€", libelle: "Plafond d'une ERC Starting Grant sur cinq ans", source: "https://erc.europa.eu/apply-grant/starting-grant", annee: 2026 }
+  - { valeur: 8.8, unite: "%", libelle: "Taux de succès ERC Starting Grants 2026", source: "https://erc.europa.eu/news-events/news/erc-2026-starting-grants-results", annee: 2026 }
+  - { valeur: 14000, unite: "€ / an", libelle: "Subvention Cifre versée à l'employeur", source: "https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844", annee: 2026 }
+  - { valeur: 3000000000, unite: "€", libelle: "Enveloppe cible de l'action PEPR", source: "https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/", annee: 2026 }
+acteurs:
+  - { famille: "Agence nationale", role: "Appels à projets ouverts à toutes les disciplines", exemples: [anr-aapg, anr-pepr] }
+  - { famille: "Union européenne", role: "Recherche exploratoire, mobilité et formation des chercheurs", exemples: [erc-starting-grant, erc-synergy-grant, commission-europeenne-msca] }
+  - { famille: "Thèses en partenariat", role: "Doctorant salarié d'une entreprise, encadré par un laboratoire", exemples: [anrt-cifre, anrt-cifre-defense] }
+  - { famille: "Régions", role: "Équipements, thèses et projets à retombées régionales", exemples: [region-ile-de-france-sesame, region-nouvelle-aquitaine-aap-recherche, region-bretagne-bienvenue-plus] }
+  - { famille: "Fiscalité", role: "Crédit d'impôt sur les dépenses de recherche des entreprises", exemples: [dgfip-credit-impot-recherche] }
+points_attention:
+  - { texte: "Le CIR se calcule après déduction des subventions publiques reçues pour les mêmes travaux.", source: "https://www.impots.gouv.fr/professionnel/questions/puis-je-pretendre-au-credit-impot-recherche" }
+  - { texte: "En Cifre, un contrat de collaboration fixe propriété intellectuelle et confidentialité sous six mois.", source: "https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844" }
+  - { texte: "L'AAPG se dépose en deux étapes pour la plupart des instruments, selon un calendrier strict.", source: "https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2026/" }
+  - { texte: "L'éligibilité ERC dépend du nombre d'années écoulées depuis la soutenance de thèse.", source: "https://erc.europa.eu/apply-grant/starting-grant" }
+suite: "Un résultat potentiellement protégeable, signalé à la structure de valorisation avant toute publication, ouvre la détection et la protection."
+liens_utiles:
+  - { titre: "Frise des appels à projets", url: "https://anr.fr/fr/frise-appels-a-projets/" }
+  - { titre: "Programmes et équipements prioritaires de recherche (PEPR)", url: "https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/" }
+  - { titre: "ERC Starting Grant", url: "https://erc.europa.eu/apply-grant/starting-grant" }
+  - { titre: "Marie Skłodowska-Curie Actions", url: "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/marie-sklodowska-curie-actions_en" }
+  - { titre: "Le dispositif Cifre", url: "https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844" }
+  - { titre: "Horizon Europe", url: "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en" }
+sources:
+  - { url: "https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/", titre: "Programmes et équipements prioritaires de recherche (PEPR) — ANR", consulte_le: 2026-10-05 }
+  - { url: "https://anr.fr/fr/frise-appels-a-projets/", titre: "Frise des appels à projets — ANR", consulte_le: 2026-10-05 }
+  - { url: "https://anr.fr/fr/detail/call/aapg-appel-a-projets-generique-2026/", titre: "AAPG - Appel à projets générique 2026 — ANR", consulte_le: 2026-10-05 }
+  - { url: "https://anr.fr/fr/actus/details/news/les-resultats-definitifs-de-lappel-a-projets-generique-aapg-2025/", titre: "Les résultats définitifs de l'Appel à projets générique (AAPG) 2025 — ANR", consulte_le: 2026-10-05 }
+  - { url: "https://erc.europa.eu/apply-grant/starting-grant", titre: "ERC Starting Grant — European Research Council", consulte_le: 2026-10-05 }
+  - { url: "https://erc.europa.eu/news-events/news/erc-2026-starting-grants-results", titre: "ERC 2026 Starting Grants results — European Research Council", consulte_le: 2026-10-05 }
+  - { url: "https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844", titre: "Le dispositif Cifre — ANRT", consulte_le: 2026-10-05 }
+  - { url: "https://www.impots.gouv.fr/professionnel/questions/puis-je-pretendre-au-credit-impot-recherche", titre: "Puis-je prétendre au crédit impôt recherche ? — impots.gouv.fr", consulte_le: 2026-10-05 }
+  - { url: "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en", titre: "Horizon Europe — Commission européenne", consulte_le: 2026-10-05 }
+  - { url: "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/marie-sklodowska-curie-actions_en", titre: "Marie Skłodowska-Curie Actions — Commission européenne", consulte_le: 2026-10-05 }

@@ -1,0 +1,58 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-michael-page
+nom: "Michael Page"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - ingenierie-industrie
+  - numerique-donnees
+  - sante-sciences-vie
+mission: "Cabinet de recrutement généraliste (groupe PageGroup). Son expertise Ingénierie & Industries recrute ingénieurs et techniciens jusqu'à la direction R&D, son expertise Technology recrute en IT, data et IA, et un secteur Healthcare & Life Sciences regroupe les offres santé."
+ville:
+  - Bordeaux
+  - Grenoble
+  - Lille
+  - Lyon
+  - Marseille
+  - Massy
+  - Nantes
+  - Neuilly-sur-Seine
+  - Nice
+  - Noisy-le-Grand
+  - Orléans
+  - Rennes
+  - Rouen
+  - Saint-Denis
+  - Strasbourg
+  - Toulouse
+  - Versailles
+region: null
+site_web: "https://www.michaelpage.fr/"
+offres_url: "https://www.michaelpage.fr/jobs/ing%C3%A9nierie-industries"
+linkedin: "https://www.linkedin.com/company/michael-page"
+sources:
+  - url: "https://www.michaelpage.fr/"
+    titre: "Accueil Michael Page France"
+    consulte_le: 2026-10-18
+  - url: "https://www.michaelpage.fr/recrutement/ingenierie-industries"
+    titre: "Recrutement Ingénierie & Industries"
+    consulte_le: 2026-10-18
+  - url: "https://www.michaelpage.fr/jobs/ing%C3%A9nierie-industries"
+    titre: "Offres Ingénierie & Industries"
+    consulte_le: 2026-10-18
+  - url: "https://www.michaelpage.fr/recrutement/technology"
+    titre: "Recrutement Technology"
+    consulte_le: 2026-10-18
+  - url: "https://www.michaelpage.fr/jobs/healthcare-life-sciences"
+    titre: "Offres Healthcare & Life Sciences"
+    consulte_le: 2026-10-18
+  - url: "https://www.michaelpage.fr/contactez-nous"
+    titre: "Contactez-nous (bureaux)"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Ingénierie & Industries : études, R&D (jusqu'à directeur R&D), production, méthodes, qualité/HSE ; CDI, CDD, intérim, management de transition. Offres de l'expertise (URL retenue) : 1 766 résultats le 2026-10-18. Offres IT : https://www.michaelpage.fr/jobs/technology. Offres santé : https://www.michaelpage.fr/jobs/healthcare-life-sciences (290 résultats, surtout soins et visite médicale ; pas de page d'expertise dédiée aux sciences de la vie). 17 villes lues sur la page Contact (Paris = bureau de Neuilly-sur-Seine). Siège et raison sociale non lus. Aucune mention des docteurs."

@@ -1,0 +1,59 @@
+# Institut de Recherche Technologique — liste FIT (8 IRT).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: irt-bioaster
+nom: "IRT Bioaster"
+nom_complet: "BIOASTER"
+sigle: null
+type: irt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "751183526"
+siret: "75118352600035"
+date_creation: "2012-02-15"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: "40 avenue Tony Garnier, 69007 Lyon"
+chef_de_file: null
+rattachement: null
+nature: "Fondation de coopération scientifique (mentions légales du site ; catégorie juridique 9300 au répertoire SIRENE)"
+ville:
+  - "Lyon"
+site_web: "https://www.bioaster.org/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/751183526"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines:
+  - "microbiologie"
+effectif: null
+label: "Institut de recherche technologique (IRT), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.bioaster.org/
+    titre: "Site officiel — IRT Bioaster"
+    consulte_le: 2026-09-28
+  - url: https://www.bioaster.org/legal-notice/
+    titre: "Mentions légales du site officiel"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/751183526
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). La source précédemment citée (fit-instituts.fr) a été remplacée par french-institutes-technology.fr. Appartenance à FIT : la page FIT (french-institutes-technology.fr/les-irt-ite/) et la page FIT du site de l’IRT Jules Verne (irt-jules-verne.fr/en/fit/) listent toutes deux 8 IRT, dont BIOASTER (2026-09-28)."

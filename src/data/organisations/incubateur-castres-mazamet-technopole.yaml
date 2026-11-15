@@ -1,0 +1,60 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-castres-mazamet-technopole
+nom: Castres-Mazamet Technopole
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "497868562"
+date_creation: "2006-07-20"
+siret: "49786856200016"
+remplace_par: null
+region: Occitanie
+departement: "81"
+adresse: ESPACE RESSOURCES LE CAUSSE ESPACE ENT, 81100 CASTRES
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Castres
+site_web: https://www.castres-mazamet-technopole.fr/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/497868562
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Technopole et CEEI qui accompagne la création et le développement de jeunes entreprises innovantes, avec une expertise en santé et e-santé, chimie et numérique.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.castres-mazamet-technopole.fr/
+    titre: Site officiel — Castres-Mazamet Technopole
+    consulte_le: "2026-10-03"
+  - url: https://www.castres-mazamet-technopole.fr/mentions-legales
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://www.retis-innovation.fr/castres-mazamet-technopole/
+    titre: Retis Innovation — fiche membre Castres-Mazamet Technopole
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/497868562
+    titre: Annuaire des Entreprises (INSEE/INPI) — CASTRES- MAZAMET TECHNOPOLE, SIREN 497868562, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Ancien site_web (castres-mazamet.fr) : site de la communauté d'agglomération, sans page technopole ; remplacé par le site propre de la technopole. Mentions légales : association, SIRET 497 868 562 00016."

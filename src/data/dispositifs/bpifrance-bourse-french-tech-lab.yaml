@@ -1,0 +1,45 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-bourse-french-tech-lab
+nom: Bourse French Tech Lab
+nom_complet: Bourse French Tech Lab
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- incubation
+beneficiaires:
+- laboratoire
+- etablissement
+domaines:
+- deeptech
+montant_min: 20000
+montant_max: 60000
+taux_financement: 100
+duree_mois: 12
+eligibilite: >-
+  Organisme de recherche (ORDC) membre d'un comité de valorisation d'un PUI ou d'un territoire sans PUI ; plafond 40 000 €
+  pour un chercheur seul.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-lab
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-lab
+  document: null
+  titre: Bourse French Tech Lab — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms: []
+resume: Finance la montée en compétences business de l'équipe fondatrice d'un projet issu de la recherche publique.
+region: null
+conditions:
+- Organisme de recherche membre d'un comité de valorisation d'un PUI, ou d'un territoire sans PUI
+- Au plus 40 000 € pour un chercheur seul

@@ -1,0 +1,48 @@
+# Fusion des lots lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: bpifrance-bourse-french-tech
+nom: Bourse French Tech
+nom_complet: Bourse French Tech
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires:
+- pme
+- startup
+domaines: []
+montant_min: null
+montant_max: 30000
+taux_financement: 70
+duree_mois: 24
+eligibilite: >-
+  PME au sens européen portant un projet d'innovation technologique à risque élevé, en phase de maturation ou de faisabilité.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/bourse-french-tech
+  document: null
+  titre: Bourse French Tech — Bpifrance
+  consulte_le: '2026-11-12'
+- url: >-
+    https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs
+  document: null
+  titre: Les aides pour les porteurs de projet innovant — Bpifrance Création
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms: []
+resume: Subvention aux jeunes entreprises innovantes pour leurs dépenses de R&D internes et externes.
+region: null
+conditions:
+- PME au sens européen
+- Aucune dépense engagée avant le dépôt de la demande

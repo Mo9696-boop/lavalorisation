@@ -1,0 +1,55 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, montant_max).
+id: bpifrance-fonds-spi
+nom: Fonds SPI
+nom_complet: Fonds Sociétés de Projets Industriels (SPI)
+categorie: equity
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- financeur-bei
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+- grande-entreprise
+domaines:
+- industrie
+montant_min: 10000000
+montant_max: 140000000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Sociétés de projet ou entreprises, de la start-up au grand groupe, industrialisant une technologie innovante ; investissement
+  minoritaire.
+calendrier:
+  type: continu
+  note: Fonds d'investissement sans appel à candidatures daté.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/nos-solutions/investissement/investissement-expertise/societes-de-projets-industriels
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/nos-solutions/investissement/investissement-expertise/societes-de-projets-industriels
+  titre: Sociétés de Projets Industriels — Bpifrance
+  consulte_le: '2026-11-12'
+- url: https://www.bpifrance.com/products/spi-fund/
+  titre: SPI fund — Bpifrance.com
+  consulte_le: '2026-10-08'
+- url: https://www.eib.org/fr/projects/all/20150435
+  titre: Fonds SPI - Sociétés de Projets Industriels — Banque européenne d'investissement
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Programme d'investissements d'avenir
+- Banque européenne d'investissement
+resume: Prend des participations minoritaires dans les projets d'industrialisation de technologies innovantes.
+region: null
+conditions:
+- Investissement minoritaire
+- Projet d'industrialisation d'une technologie innovante, tous secteurs

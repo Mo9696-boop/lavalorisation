@@ -1,0 +1,211 @@
+---
+/**
+ * Le bouton d'une organisation, dans la grille d'un annuaire.
+ *
+ * Un annuaire se CONSULTE : la tuile est donc une ligne dense — une petite
+ * plaque (logo ou initiales), le nom, la ville, l'état — et non une vignette.
+ * Seize fiches sur plus de cinq cents ont un logo : un mur de grandes plaques
+ * d'initiales identiques était plus joli qu'un tableau et bien moins lisible.
+ * Le nom porte toujours la reconnaissance.
+ *
+ * Sans logo, la plaque porte les initiales à l'encre, sur le papier : une
+ * branche n'est pas un stade, elle ne prend donc pas une couleur du spectre.
+ *
+ * Quand la fiche déclare ses stades, une bande de six carrés les montre (la
+ * légende est au-dessus de la grille). Aucune bande quand rien n'est déclaré :
+ * six carrés pâles laisseraient croire à une information.
+ */
+import type { Bouton } from '../lib/organisations';
+import { estLogoSombre } from '../lib/organisations';
+
+interface Props {
+  bouton: Bouton;
+  /** Numéros (1 à 6) des stades déclarés par la fiche. */
+  stades?: number[];
+  /**
+   * false : pas de plaque d'initiales quand la fiche n'a pas de logo. La
+   * liste le décide quand moins de la moitié de ses fiches ont un logo — un
+   * mur de monogrammes n'apprend rien (étape 2, 2026-10-11).
+   */
+  plaque?: boolean;
+  /** Une précision courte sous la ville (« Vise les docteurs »). */
+  mention?: string | null;
+}
+const { bouton, stades = [], plaque = true, mention = null } = Astro.props;
+const sansPlaque = !plaque && !bouton.logo;
+const SIX = [1, 2, 3, 4, 5, 6];
+---
+
+<a class:list={['presse tuile-orga', { 'tuile-orga--sans-plaque': sansPlaque }]} href={bouton.href}>
+  {!sansPlaque && (
+  <span class:list={['tuile-orga__plaque', bouton.logo && 'tuile-orga__plaque--logo', estLogoSombre(bouton.logo) && 'plaque-sombre']}>
+    {
+      bouton.logo ? (
+        /* Le logo décrit déjà l'organisation nommée juste à côté : le
+           répéter en alternative ferait double emploi au lecteur d'écran. */
+        <img src={bouton.logo} alt="" loading="lazy" decoding="async" />
+      ) : (
+        <span class="tuile-orga__monogramme" aria-hidden="true">
+          {bouton.monogramme}
+        </span>
+      )
+    }
+  </span>
+  )}
+
+  <span class="tuile-orga__texte">
+    <span class="tuile-orga__nom">{bouton.nom}</span>
+    {bouton.ville && <span class="tuile-orga__ville">{bouton.ville}</span>}
+    {mention && <span class="tuile-orga__mention">{mention}</span>}
+    {
+      (bouton.aVerifier || stades.length > 0) && (
+        <span class="tuile-orga__pied">
+          {stades.length > 0 && (
+            <span class="tuile-orga__stades">
+              <span class="sr-only">{`Stades déclarés : ${stades.join(', ')}.`}</span>
+              {SIX.map((n) =>
+                stades.includes(n) ? (
+                  <i class="est-declare" data-stade={n} style={`--c: var(--stade-${n})`} />
+                ) : (
+                  <i />
+                ),
+              )}
+            </span>
+          )}
+          {bouton.aVerifier && (
+            <span class="tuile-orga__etat" title="Fiche non confirmée sur la source primaire">
+              à vérifier
+            </span>
+          )}
+        </span>
+      )
+    }
+  </span>
+</a>
+
+<style>
+  .tuile-orga {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-5);
+    height: 100%;
+    padding: var(--e-5);
+  }
+  .tuile-orga--sans-plaque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* La plaque d'un logo est blanche : beaucoup de logos arrivent sur fond
+     blanc opaque, et les poser sur le papier dessinerait un rectangle clair. */
+  .tuile-orga__plaque {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--encre-4);
+    border-radius: var(--r-2);
+    background: var(--n-100);
+    overflow: hidden;
+  }
+  .tuile-orga__plaque--logo {
+    background: #fff;
+  }
+  .tuile-orga__plaque img {
+    max-width: 82%;
+    max-height: 82%;
+    object-fit: contain;
+  }
+  .tuile-orga__monogramme {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--encre-2);
+  }
+
+  .tuile-orga__texte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    min-width: 0;
+  }
+  .tuile-orga__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    overflow-wrap: anywhere;
+    /* Deux lignes au plus : au-delà, la ligne de la grille s'étirerait. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tuile-orga__ville {
+    font-family: var(--f-donnee);
+    font-size: var(--t-sm);
+    line-height: var(--i-dense);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  .tuile-orga__mention {
+    align-self: flex-start;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    line-height: 1.3;
+    padding: 1px 7px;
+    border: 1.5px solid var(--encre);
+    border-radius: 999px;
+    color: var(--primaire-texte);
+  }
+  .tuile-orga__pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-1) var(--e-3);
+    margin-top: var(--e-1);
+  }
+  .tuile-orga__stades {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .tuile-orga__stades i {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--encre-lavis);
+  }
+  .tuile-orga__stades i.est-declare {
+    background: var(--c);
+  }
+  .tuile-orga__etat {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--statut-a-verifier-texte);
+  }
+  /* Téléphone : plus compact, une tuile par ligne. */
+  @media (max-width: 40rem) {
+    .tuile-orga {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: var(--e-3);
+      padding: var(--e-4);
+    }
+    .tuile-orga--sans-plaque {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tuile-orga__plaque {
+      width: 3.5rem;
+    }
+    .tuile-orga__nom {
+      font-size: var(--t-base);
+    }
+    .tuile-orga__stades i {
+      width: 11px;
+      height: 11px;
+    }
+  }
+</style>

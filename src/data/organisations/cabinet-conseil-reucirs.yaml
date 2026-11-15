@@ -1,0 +1,61 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-reucirs
+nom: "Réucirs"
+nom_complet: "Reucirs"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "508956844"
+siret: "50895684400049"
+date_creation: "2008-11-03"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: "69"
+adresse: "27 rue Maurice Flandin, 69003 Lyon"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Lyon"
+site_web: "https://www.reucirs.fr/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/508956844"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "CIR, CII, CIC, JEI"
+  - "Conseil stratégique"
+  - "Expertise scientifique"
+  - "Propriété industrielle"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Financement de l’innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 83"
+    consulte_le: 2026-09-14
+  - url: https://www.reucirs.fr/
+    titre: "Site officiel — Réucirs"
+    consulte_le: 2026-10-03
+  - url: https://www.reucirs.fr/mentions-legales/
+    titre: "Site officiel — Réucirs, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/508956844
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 508956844, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

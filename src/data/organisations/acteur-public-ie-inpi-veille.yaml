@@ -1,0 +1,61 @@
+# Lot C du 2026-10-23 — prestations payantes de recherche et de veille brevets de l'INPI.
+# Vérifié le 2026-10-23 sur le site officiel (inpi.fr) et au registre (recherche-entreprises.api.gouv.fr).
+id: acteur-public-ie-inpi-veille
+nom: "INPI — recherches et veille brevets"
+nom_complet: "Institut national de la propriété industrielle — recherches personnalisées et veille sur les nouveautés technologiques"
+sigle: "INPI"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "180080012"
+siret: "18008001200248"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: "92"
+adresse: "15 RUE DES MINIMES 92400 COURBEVOIE"
+chef_de_file: null
+rattachement: null
+nature: "Établissement public (catégorie juridique 7382 au répertoire SIRENE)"
+ville:
+  - "Courbevoie"
+site_web: "https://www.inpi.fr/"
+page_utile: "https://www.inpi.fr/services-et-prestations-domaine/nouveaute-ou-surveillance-dun-procede-dune-technique"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "État de la technique (à partir de 770 €)"
+  - "Nouveauté d'une invention (à partir de 774 €)"
+  - "Veille sur les nouveautés technologiques (à partir de 1 076 €)"
+  - "Portefeuille et surveillance d'un concurrent"
+mission: "L'INPI cherche pour vous les brevets publiés dans un domaine ou proches d'une invention, dans 90 pays, et peut surveiller les nouveautés techniques ou un concurrent."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.inpi.fr/solutions/recherches-personnalisees
+    titre: "INPI — Recherches personnalisées (liste des prestations)"
+    consulte_le: 2026-10-23
+  - url: https://www.inpi.fr/services-et-prestations-domaine/nouveaute-ou-surveillance-dun-procede-dune-technique
+    titre: "INPI — Nouveauté ou surveillance d'un procédé, d'une technique"
+    consulte_le: 2026-10-23
+  - url: https://www.inpi.fr/veille-sur-les-nouveautes-technologiques
+    titre: "INPI — Veille sur les nouveautés technologiques"
+    consulte_le: 2026-10-23
+  - url: https://recherche-entreprises.api.gouv.fr/search?q=180080012
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — INST NAT DE LA PROPRIETE INDUSTRIELLE (INPI), SIREN 180080012, actif"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche distincte de financeur-inpi (l'institut) et de organisme-data-inpi (la base de données) : elle ne décrit que les prestations de recherche et de veille. Prix « à partir de » lus sur les pages des prestations ; les pages ne disent pas si la TVA est incluse. Les mots « antériorité » et « brevetabilité » n'apparaissent pas sur ces pages. L'INPI précise qu'il fait les recherches sans interpréter les résultats. Identité, SIRET et adresse du siège repris du registre."

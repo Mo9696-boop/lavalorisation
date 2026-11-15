@@ -1,0 +1,53 @@
+# Lot C du 2026-10-23 — dispositif de protection du potentiel scientifique et technique de la nation (PPST).
+# Vérifié le 2026-10-23 sur le site du ministère de l'Enseignement supérieur et de la Recherche et sur celui de la DRSD ; dispositif sans numéro SIREN.
+id: acteur-public-ie-ppst
+nom: "PPST"
+nom_complet: "Protection du potentiel scientifique et technique de la nation"
+sigle: "PPST"
+type: acteur-public-ie
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: "Secrétariat général de la défense et de la sécurité nationale (SGDSN)"
+rattachement: "Pilotage par le SGDSN ; chaque ministère concerné s'appuie sur son haut fonctionnaire de défense et de sécurité (HFDS)"
+nature: "Dispositif interministériel fondé sur l'article 413-7 du code pénal et le décret n° 2011-1425 du 2 novembre 2011 (page du ministère de l'Enseignement supérieur et de la Recherche)"
+ville: []
+site_web: "https://www.enseignementsup-recherche.gouv.fr/fr/protection-du-potentiel-scientifique-et-technique-et-intelligence-economique-ppst-46370"
+page_utile: "https://www.enseignementsup-recherche.gouv.fr/fr/protection-du-potentiel-scientifique-et-technique-et-intelligence-economique-ppst-46370"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Zones à régime restrictif (ZRR)"
+  - "Instruction des demandes d'accès aux ZRR"
+  - "Avis sur les coopérations scientifiques internationales"
+mission: "La PPST protège les savoirs et technologies sensibles des laboratoires publics et privés, surtout par des zones à accès contrôlé (ZRR) et des avis sur les coopérations internationales."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Intelligence économique / public"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.enseignementsup-recherche.gouv.fr/fr/protection-du-potentiel-scientifique-et-technique-et-intelligence-economique-ppst-46370
+    titre: "Ministère de l'Enseignement supérieur, de la Recherche et de l'Espace — Protection du potentiel scientifique et technique et intelligence économique (P.P.S.T.), publié le 22 juillet 2016"
+    consulte_le: 2026-10-23
+  - url: https://www.defense.gouv.fr/drsd/ressources-entreprises/protection-du-potentiel-scientifique-technique-ppst
+    titre: "DRSD — Protection du potentiel scientifique et technique (PPST)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Page du ministère lue avec le lecteur Chrome sans écran (WebFetch renvoyait 403). Elle est datée du 22 juillet 2016 mais toujours en ligne. Aucune page du site du SGDSN n'a pu être ouverte ; le pilotage par le SGDSN est repris de la page du ministère. Le dispositif rénové date de 2011 (décret du 2 novembre 2011, arrêté du 3 juillet 2012, circulaire du 7 novembre 2012). Aucun contact public commun : les demandes passent par le HFDS du ministère de tutelle ; l'adresse publiée par la DRSD est sur le réseau interne intradef et n'est pas reprise."

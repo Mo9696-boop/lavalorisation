@@ -1,0 +1,58 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-zaz-ventures
+nom: "Zaz Ventures"
+nom_complet: "Zaz Ventures AG"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "Société anonyme de droit suisse, IDE CHE-341.039.998, siège à Stans"
+ville: []
+site_web: "https://www.zazventures.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "EIC Accelerator, Transition, Pathfinder"
+  - "Horizon Europe"
+  - "Deeptech"
+  - "Santé et biotech"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / investissement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 97"
+    consulte_le: 2026-09-14
+  - url: https://www.zazventures.com/
+    titre: "Site officiel — Zaz Ventures"
+    consulte_le: 2026-10-03
+  - url: https://nw.chregister.ch/cr-portal/auszug/auszug.xhtml?uid=CHE-341.039.998
+    titre: "Registre du commerce du canton de Nidwald (Suisse), via Zefix — Zaz Ventures AG, CHE-341.039.998"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Société suisse, sans entité inscrite au registre français."
+note_publique: "Société suisse, sans entité inscrite au registre français."

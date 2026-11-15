@@ -1,0 +1,88 @@
+# Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: region-nouvelle-aquitaine-aap-recherche
+nom: AAP Recherche
+nom_complet: Appel à projet Recherche en Nouvelle-Aquitaine
+categorie: subvention
+niveau: regional
+operateur: financeur-region-nouvelle-aquitaine
+financeurs:
+- financeur-region-nouvelle-aquitaine
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Organismes publics de recherche et établissements d'enseignement supérieur de la région, équipes évaluées par le HCERES
+  ; projets bâtis autour de thèses.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel ; le dépôt de l'édition annoncée ouvre le 15 octobre 2026 sur « Mes démarches en Nouvelle-Aquitaine ».
+echeances:
+- type: ouverture
+  date: '2026-10-15'
+  precision: jour
+  libelle: Dépôt sur « Mes Démarches en Nouvelle-Aquitaine »
+  source: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+- type: cloture
+  date: '2026-12-17'
+  precision: jour
+  libelle: Fin de dépôt des dossiers (midi)
+  source: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+- type: resultats
+  date: '2027-05-24'
+  precision: jour
+  libelle: Décision en Commission permanente
+  source: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+delai_decision:
+  mois: 5
+  libelle: Clôture des dépôts le 17 décembre 2026, décision en Commission permanente le 24 mai 2027, soit environ 5 mois.
+  source: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+  consulte_le: '2026-10-08'
+site_web: https://les-aides.nouvelle-aquitaine.fr
+page_officielle: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+statut: actif
+sources:
+- url: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+  document: null
+  titre: Appel à projet Recherche en Nouvelle-Aquitaine — Le Guide des aides en Nouvelle-Aquitaine
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Nouvelle-Aquitaine
+financeurs_noms:
+- Région Nouvelle-Aquitaine
+resume: Équipements, allocations doctorales et fonctionnement de projets de recherche à retombées régionales.
+region: Nouvelle-Aquitaine
+depenses:
+- equipement
+- salaire-doctorant
+- fonctionnement
+conditions:
+- Organisme public de recherche ou établissement d'enseignement supérieur implanté en Nouvelle-Aquitaine
+- Équipes de recherche évaluées par le HCERES
+- Projet validé au préalable par les instances de l'établissement
+- Fonctionnement plafonné à 40 000 € par thèse
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt sur « Mes Démarches en Nouvelle-Aquitaine » par l'établissement chef de file
+    delai: null
+  - etape: comite
+    libelle: Évaluation scientifique (CCES) et au regard des priorités régionales
+    delai: null
+  - etape: resultats
+    libelle: Décision en Commission permanente
+    delai: null
+  audition: null
+  source: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/4829
+  consulte_le: '2026-10-22'

@@ -1,0 +1,63 @@
+# Filiale ou structure de valorisation d'etablissement. Donnees etablies a
+# partir du document « Filiales de valorisation d'etablissement en France —
+# La Valorisation, base 2026 ».
+#
+# Regle zero : rien n'est deduit. Revérifié le 2026-10-03 sur le registre
+# (SIREN, SIRET, siege, date) et le site officiel ; une valeur non prouvée reste null.
+id: filiale-protisvalor
+nom: "PROTISVALOR"
+nom_complet: "PROTISVALOR MEDITERRANEE"
+sigle: null
+type: filiale-valorisation
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "441801651"
+siret: "44180165100015"
+date_creation: "2004-10-01"
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: "13"
+adresse: "Jardin du Pharo, 58 boulevard Charles Livon, 13007 Marseille, France"
+chef_de_file: null
+rattachement: "Aix-Marseille Université"
+nature: "SAS, filiale de valorisation"
+ville:
+  - "Marseille"
+site_web: "https://www.protisvalor.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Faciliter les interactions entre les laboratoires d’Aix-Marseille Université et les partenaires du monde socio-économique, notamment par la gestion des contrats de recherche."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - detection-protection
+  - maturation
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.protisvalor.com/fr/home"
+    titre: "Site officiel — Protisvalor"
+    consulte_le: 2026-10-03
+  - url: "https://www.protisvalor.com/fr/legal"
+    titre: "Mentions légales — Protisvalor"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/441801651"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — PROTISVALOR MEDITERRANEE"
+    consulte_le: 2026-10-03
+  - url: "https://entreprises.univ-nantes.fr/medias/fichier/cp-renafi-2022_1656337446814-pdf"
+    titre: "Communiqué fondateur du réseau RENAFI, 21 avril 2022 (liste des quinze structures membres)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."
+note_publique: "Membre fondateur du réseau national des filiales de valorisation de la recherche (RENAFI), lancé le 21 avril 2022."

@@ -1,0 +1,93 @@
+---
+/**
+ * Le fil d'Ariane des pages de financement (page de stade, fiche de
+ * dispositif). Mêmes règles que celui de SectionPage.astro : « / » collé au
+ * cran qui le précède, page courante masquée sur téléphone.
+ *
+ * Pas de bouton « Retour » : revenir en arrière, c'est le bouton du
+ * navigateur (choix du propriétaire). Les crans qui mènent à la page d'où
+ * l'on vient y reviennent déjà à la même hauteur (src/scripts/fil-retour.ts).
+ */
+interface Props {
+  crans: { href: string; label: string }[];
+  courant: string;
+}
+const { crans, courant } = Astro.props;
+---
+
+<div class="fil-ariane">
+  <nav class="fil-ariane__nav" aria-label="Fil d'Ariane" data-pagefind-ignore>
+    <ol>
+      <li><a href="/">Accueil</a></li>
+      {
+        crans.map((c) => (
+          <li>
+            <a href={c.href}>{c.label}</a>
+          </li>
+        ))
+      }
+      <li aria-current="page">{courant}</li>
+    </ol>
+  </nav>
+</div>
+
+
+<style>
+  .fil-ariane {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-4);
+  }
+  .fil-ariane__nav {
+    min-width: 0;
+  }
+  .fil-ariane ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--e-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-2);
+  }
+  .fil-ariane li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .fil-ariane li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--e-2);
+    color: var(--n-400);
+  }
+  .fil-ariane ol a {
+    color: var(--texte-2);
+    text-decoration: none;
+  }
+  .fil-ariane ol a:hover {
+    color: var(--primaire-texte);
+    text-decoration: underline;
+  }
+  .fil-ariane [aria-current='page'] {
+    color: var(--texte);
+    font-weight: 600;
+  }
+  @media (pointer: coarse) {
+    .fil-ariane ol a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 40rem) {
+    .fil-ariane [aria-current='page'] {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-paris-biotech-sante"
+nom: "Paris Biotech Santé"
+nom_complet: "Association Incubateur Paris Biotech Santé"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "434969317"
+siret: "43496931700024"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "85 BOULEVARD SAINT-GERMAIN 75006 PARIS"
+chef_de_file: null
+rattachement: "Membres fondateurs : Université Paris Cité, ESSEC, CentraleSupélec et Inserm (site officiel)"
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://parisbiotechsante.org/"
+page_utile: "https://parisbiotechsante.org/mentions-legales/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Santé humaine"
+mission: "Accompagne la création et le développement d'entreprises innovantes en santé humaine, souvent issues de la recherche."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "5. Healthtech / biotech / medtech / sciences de la vie"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://parisbiotechsante.org/"
+    titre: "Site officiel — Paris Biotech Santé"
+    consulte_le: 2026-10-03
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://www.enseignementsup-recherche.gouv.fr/fr/les-incubateurs-de-la-recherche-publique-47687"
+    titre: "MESR — Fiche pratique « Les incubateurs de la recherche publique »"
+    consulte_le: 2026-09-29
+  - url: "https://parisbiotechsante.org/mentions-legales/"
+    titre: "Paris Biotech Santé — Mentions légales (SIRET 434 969 317 00024)"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/434969317"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — ASS INCUBATEUR PARIS BIOTECH"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de la recherche publique spécialisé en santé, cité comme tel par le ministère. Le siège au registre (85 bd Saint-Germain, Paris 6e) diffère de l'adresse de correspondance donnée par le site (Faculté de Santé, Université Paris Cité, 24 rue du Faubourg Saint-Jacques, Paris 14e). Date de création laissée vide : le registre porte le 2000-10-25 comme date de création de l'unité légale, ce qui n'est pas forcément la date de fondation de l'incubateur. Ne pas confondre avec l'association « PARIS BIOTECH 1ER JOUR » (SIREN 432373694)."
+note_publique: "Incubateur de la recherche publique spécialisé en santé. Adresse de correspondance : Faculté de Santé, Université Paris Cité, 24 rue du Faubourg Saint-Jacques, Paris 14e."

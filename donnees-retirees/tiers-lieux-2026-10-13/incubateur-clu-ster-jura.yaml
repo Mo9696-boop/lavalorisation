@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-clu-ster-jura"
+nom: "Clus'Ter Jura"
+nom_complet: null
+sigle: null
+type: "autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "821748845"
+siret: "82174884500012"
+date_creation: null
+remplace_par: null
+region: "Bourgogne-Franche-Comté"
+departement: "39"
+adresse: "55 RUE BASSE 39570 CONLIEGE"
+chef_de_file: null
+rattachement: null
+nature: "Société coopérative d'intérêt collectif (SA) (catégorie juridique 5560 au répertoire SIRENE)"
+ville:
+  - "Conliège"
+site_web: "https://www.cluster-jura.coop/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Pôle territorial de coopération économique du Pays lédonien, qui rassemble les acteurs jurassiens pour identifier et valoriser les ressources du territoire et développer des projets coopératifs."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.cluster-jura.coop/"
+    titre: "Site officiel — Clus'Ter Jura"
+    consulte_le: 2026-10-03
+  - url: "https://www.cluster-jura.coop/mentions-legales/"
+    titre: "Clus'Ter Jura — Mentions légales (SCIC SA, 55 rue Basse 39570 Conliège)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/821748845"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — CLUS'TER JURA"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01. Le SIRET affiché sur les mentions légales (799 142 856 00027) correspond au registre à une autre société (DM WEB) ; la SCIC CLUS'TER JURA (SIREN 821748845) a l'adresse donnée par le site, d'où ce rattachement. Le site présente un PTCE, pas un incubateur : il annonce Frui'T, incubateur d'innovation sociale et territoriale créé en 2025 avec Coopilote et France Active Franche-Comté (pas de fiche Frui'T à ce jour). Libellé au registre : « CLUS'TER JURA ». Type changé de `incubateur-autre` en `autre` le 2026-10-01 (pôle territorial de coopération économique ; l'incubation passe par Frui'T, incubateur créé en 2025 avec Coopilote et France Active Franche-Comté)."
+note_publique: "Pôle territorial de coopération économique (PTCE), pas un incubateur : l’incubation passe par Frui’T, créé en 2025 avec Coopilote et France Active Franche-Comté."

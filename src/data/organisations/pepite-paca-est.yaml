@@ -1,0 +1,48 @@
+# PEPITE — réseau national Pépite France. Revue le 2026-10-03 (consigne zéro « à vérifier », lot divers).
+id: pepite-paca-est
+nom: "Pépite Méditerranée"
+nom_complet: null
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "PACA"
+departement: null
+ville: []
+site_web: "https://pepite-mediterranee.pepitizy.fr/fr"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Étudiants, entrepreneuriat"
+stades: 
+  - incubation
+  - creation-amorcage
+domaines:
+  - "2. Incubateurs universitaires / entrepreneuriat académique"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France (liste des Pépite)"
+    consulte_le: 2026-10-03
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: https://pepite-mediterranee.pepitizy.fr/fr
+    titre: "Site officiel — Pépite Méditerranée"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 2
+notes: "Ancien nom : Pépite PACA Est ; l'adresse pepite-pacaest.pepitizy.fr redirige vers le site de Pépite Méditerranée (constaté le 2026-10-03). Coordonné par Université Côte d'Azur et l'Université de Toulon (site officiel)."
+note_publique: "Ancien nom : Pépite PACA Est. Coordonné par Université Côte d’Azur et l’Université de Toulon."

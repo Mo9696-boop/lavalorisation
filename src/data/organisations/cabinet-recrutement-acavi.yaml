@@ -1,0 +1,34 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-acavi
+nom: "ACAVI"
+nom_complet: "SARL ACAVI"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "sante-sciences-vie"
+  - "chimie-materiaux"
+  - "numerique-donnees"
+mission: "Cabinet de recrutement scientifique et technologique, actif depuis 2005. Il recrute par chasse de têtes pour des entreprises des sciences de la vie, de la chimie, des matériaux, de la photonique, de l'électronique et de l'IA."
+ville:
+  - "Lyon"
+  - "Paris"
+region: "Auvergne-Rhône-Alpes"
+site_web: "https://www.acavi.fr/"
+offres_url: "https://www.acavi.fr/offres-emploi/offres/"
+linkedin: "https://www.linkedin.com/company/acavi/"
+sources:
+  - url: "https://www.acavi.fr/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.acavi.fr/offres-emploi/offres/"
+    titre: "Offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.acavi.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: complet
+notes: "Bureaux lus sur l'accueil : 3 rue Stella 69002 Lyon (siège selon mentions légales) et 75 bd Haussmann 75008 Paris. Page offres : 52 postes en France (régions Rhône-Alpes, Île-de-France, PACA) le 2026-10-18. Docteurs non mentionnés."

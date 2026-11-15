@@ -1,0 +1,57 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-angers-technopole
+nom: Angers Technopole
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "383490273"
+date_creation: "1991-11-05"
+siret: "38349027300034"
+remplace_par: null
+region: Pays de la Loire
+departement: "49"
+adresse: IMMEUBLE METAMORPHOSE 11 AVENUE DE LA  CONSTITUTION, 49100 ANGERS
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Angers
+site_web: https://angerstechnopole.com/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/383490273
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Technopole du Maine-et-Loire, qui accompagne entreprises, porteurs de projets et laboratoires dans leurs projets d'innovation.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://angerstechnopole.com/
+    titre: Site officiel — Angers Technopole
+    consulte_le: "2026-10-03"
+  - url: https://angerstechnopole.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/383490273
+    titre: Annuaire des Entreprises (INSEE/INPI) — ANGERS TECHNOPOLE, SIREN 383490273, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. Les mentions légales donnent le SIRET 38349027300026 (ancien établissement) ; le siège actuel au registre est le SIRET 38349027300034.

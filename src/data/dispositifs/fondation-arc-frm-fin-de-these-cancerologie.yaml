@@ -1,0 +1,60 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance).
+id: fondation-arc-frm-fin-de-these-cancerologie
+nom: Fin de thèse en cancérologie (DOC4)
+nom_complet: Fin de thèse en cancérologie — Fondation ARC / FRM (DOC4)
+categorie: bourse
+niveau: national
+operateur: financeur-fondation-arc
+financeurs:
+- financeur-fondation-arc
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Doctorants en cancérologie, de la recherche fondamentale à la clinique ; dépôt sur le portail de la Fondation ARC.
+calendrier:
+  type: date-limite
+  note: Appel annuel conjoint ARC-FRM ; l'édition 2026 a clos le 27 janvier 2026.
+site_web: https://www.fondation-arc.org
+page_officielle: https://www.fondation-arc.org/appels-a-projets/fin-de-these-en-cancerologie-2026-fondation-arc-frm-doc4/
+statut: clos
+sources:
+- url: https://www.fondation-arc.org/appels-a-projets/fin-de-these-en-cancerologie-2026-fondation-arc-frm-doc4/
+  document: null
+  titre: Fin de thèse en cancérologie 2026 Fondation ARC-FRM (DOC4) — Fondation ARC
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation ARC pour la recherche sur le cancer
+financeurs_noms:
+- Fondation ARC pour la recherche sur le cancer
+- Fondation pour la Recherche Médicale
+resume: Finance une quatrième année de thèse en cancérologie, avec une bourse de mission.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-10'
+  precision: jour
+  libelle: Lancement de l'appel 2026
+  source: https://www.fondation-arc.org/appels-a-projets/fin-de-these-en-cancerologie-2026-fondation-arc-frm-doc4/
+- type: cloture
+  date: '2026-01-27'
+  precision: jour
+  libelle: Clôture (15 h)
+  source: https://www.fondation-arc.org/appels-a-projets/fin-de-these-en-cancerologie-2026-fondation-arc-frm-doc4/
+depenses:
+- salaire-doctorant
+- mobilite
+conditions:
+- Projet relevant de la cancérologie, de la recherche fondamentale à la clinique
+- Choix du portail ARC ou FRM définitif

@@ -1,0 +1,70 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: inca-phrc-k
+nom: PHRC-K
+nom_complet: Programme hospitalier de recherche clinique en cancérologie (PHRC-K)
+categorie: subvention
+niveau: national
+operateur: financeur-inca
+financeurs:
+- financeur-inca
+stades:
+- recherche
+beneficiaires:
+- etablissement
+domaines:
+- cancer
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Projets de recherche clinique en cancérologie ; thématiques prioritaires précisées dans l'appel.
+calendrier:
+  type: date-limite
+  note: 'Édition 2026-2027 : lettres d''intention jusqu''au 13 octobre 2026 (16 h), projets complets jusqu''au 9 mars 2027.'
+echeances:
+- type: cloture
+  date: '2026-10-13'
+  precision: jour
+  libelle: 'Lettres d''intention (16 h)'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+- type: resultats
+  date: '2027-01-01'
+  precision: mois
+  libelle: 'Résultats de la présélection'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+- type: cloture
+  date: '2027-03-09'
+  precision: jour
+  libelle: 'Projets complets (16 h)'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+- type: resultats
+  date: '2027-07-01'
+  precision: mois
+  libelle: 'Résultats'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+taux_reussite:
+  valeur: 21
+  perimetre: 'Ensemble des éditions 2011-2023 : 500 projets financés sur 2 393 lettres d''intention (taux de sélection publié par l''INCa : 20,9 %).'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/nos-actions-de-recherche/recherche-clinique/actions-de-soutien-a-la-recherche-clinique/le-phrc-k
+  consulte_le: '2026-10-08'
+delai_decision:
+  mois: 4
+  libelle: 'Édition 2026-2027 : clôture des projets complets le 9 mars 2027, résultats annoncés pour juillet 2027, soit environ 4 mois.'
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+  consulte_le: '2026-10-08'
+site_web: https://www.cancer.fr
+page_officielle: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+statut: actif
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/phrck2027
+  document: null
+  titre: Appel à projets PHRC-K 2026-2027 — Institut national du cancer
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Institut national du cancer
+financeurs_noms:
+- Institut national du cancer
+resume: Projets de recherche clinique en cancérologie, notamment désescalade thérapeutique et oncologie pédiatrique.
+region: null

@@ -1,0 +1,267 @@
+---
+/**
+ * « Le bon outil pour… » — le héros de /ressources.
+ *
+ * Chaque question est un lien vers SA page (/ressources/<famille>), qui y
+ * répond directement : la question en titre, l’outil par lequel commencer,
+ * la suite (QuestionRessources.astro). Pas de filtre sur place : cliquer une
+ * question, c’est obtenir la réponse, pas revoir la liste des questions.
+ *
+ * Une famille sans outil n’a pas de question ici : une question sans réponse
+ * derrière serait une promesse que les fiches ne tiennent pas.
+ *
+ * Dessous : tous les outils, une ligne chacun (avec une recherche quand le
+ * script tourne), puis la chaîne.
+ */
+import FilAriane from '../FilAriane.astro';
+import LigneRessource from './LigneRessource.astro';
+import ChaineRessources from './ChaineRessources.astro';
+import { famillesPeuplees, toutesLesRessources, urlFamille } from '../../lib/ressources';
+
+const tout = await toutesLesRessources();
+const peuplees = await famillesPeuplees();
+---
+
+<div class="choix" data-choix>
+  <section class="choix__heros" aria-labelledby="choix-titre">
+    <div class="enveloppe">
+      <FilAriane crans={[]} courant="Ressources" />
+      <h1 id="choix-titre" class="choix__titre">Le bon outil pour…</h1>
+
+      {
+        peuplees.length > 0 ? (
+          <nav class="choix__questions" aria-label="Choisir une question">
+            <ul>
+              {peuplees.map((f) => (
+                <li>
+                  <a class="choix__q" href={urlFamille(f.cle)}>
+                    <svg class="choix__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d={f.icone} />
+                    </svg>
+                    <span class="choix__question">{f.question}</span>
+                    <span class="choix__nb donnee">{f.ressources.length}<span class="sr-only"> outils</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : (
+          <p class="choix__vide">Les premières fiches arrivent.</p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    tout.length > 0 && (
+      <section class="choix__grille-section" aria-labelledby="choix-grille-titre">
+        <div class="enveloppe">
+          <div class="choix__barre">
+            <h2 id="choix-grille-titre" class="choix__h2">
+              Tous les outils <span class="choix__total donnee">{tout.length}</span>
+            </h2>
+            <div class="choix__outils" hidden data-outils>
+              <label class="sr-only" for="choix-recherche">
+                Chercher un outil
+              </label>
+              <input
+                id="choix-recherche"
+                class="saisie choix__saisie"
+                type="search"
+                placeholder="Chercher : brevet, essai, aide…"
+                autocomplete="off"
+                data-champ
+              />
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-etat />
+          <ul class="choix__grille" role="list">
+            {tout.map((r) => (
+              <li data-carte>
+                <LigneRessource r={r} />
+              </li>
+            ))}
+          </ul>
+          <p class="choix__aucun" hidden data-vide>
+            Aucun outil ne correspond. Essayez un autre mot.
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <ChaineRessources />
+</div>
+
+<script>
+  /* La recherche dans la grille : instantanée, la grille se resserre. */
+  for (const racine of document.querySelectorAll<HTMLElement>('[data-choix]')) {
+    const cartes = Array.from(racine.querySelectorAll<HTMLElement>('[data-carte]'));
+    const etat = racine.querySelector<HTMLElement>('[data-etat]');
+    const vide = racine.querySelector<HTMLElement>('[data-vide]');
+    const champ = racine.querySelector<HTMLInputElement>('[data-champ]');
+    const outils = racine.querySelector<HTMLElement>('[data-outils]');
+    if (!champ || !outils) continue;
+    outils.hidden = false;
+    const total = racine.querySelector<HTMLElement>('.choix__total');
+    const N = cartes.length;
+    const sansAccent = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase();
+    /* Trait d'union, apostrophe et espace se valent : « start-up » trouve
+       « startup », et l'inverse. On compare aussi les formes collées. */
+    const colle = (s: string) => s.replace(/[\s\-‐‑–’']+/g, '');
+    const textes = cartes.map((c) => {
+      const t = sansAccent(c.querySelector<HTMLElement>('[data-recherche]')?.dataset.recherche ?? '');
+      return { t, c: colle(t) };
+    });
+    champ.addEventListener('input', () => {
+      const mots = sansAccent(champ.value.trim()).split(/[\s\-‐‑–]+/).filter(Boolean);
+      const requeteColle = colle(sansAccent(champ.value.trim()));
+      let n = 0;
+      cartes.forEach((c, i) => {
+        const { t, c: tc } = textes[i]!;
+        const ok = mots.length === 0 || mots.every((m) => t.includes(m)) || tc.includes(requeteColle);
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      /* Le compteur du titre suit le filtre. */
+      if (total) total.textContent = n === N ? String(N) : `${n} sur ${N}`;
+      if (etat) etat.textContent = `${n} ${n > 1 ? 'outils' : 'outil'}`;
+      if (vide) vide.hidden = n > 0;
+    });
+  }
+</script>
+
+<style>
+  .choix__heros {
+    padding-block: var(--e-6) var(--e-12);
+  }
+  .choix__titre {
+    margin: var(--e-8) 0 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  /* Les questions : une liste aérée, pas une vitrine de boîtes. */
+  .choix__questions ul {
+    list-style: none;
+    margin: var(--e-8) 0 0;
+    padding: 0;
+    display: grid;
+    column-gap: var(--e-12);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  }
+  .choix__questions li {
+    border-top: var(--trait) solid var(--encre);
+  }
+  .choix__q {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--e-4);
+    padding-block: var(--e-5);
+    color: var(--texte);
+    text-decoration: none;
+    transition: color var(--d-court) var(--courbe);
+  }
+  .choix__q:hover,
+  .choix__q:focus-visible {
+    color: var(--ressources-texte);
+  }
+  .choix__q:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .choix__icone {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--ressources-texte);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .choix__question {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .choix__q:hover .choix__question,
+  .choix__q:focus-visible .choix__question {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .choix__nb {
+    color: var(--texte-2);
+  }
+  .choix__vide {
+    margin-top: var(--e-6);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+
+  /* ---------------- La grille ---------------- */
+  .choix__grille-section {
+    padding-block: var(--e-12);
+    border-top: var(--trait) solid var(--encre);
+  }
+  .choix__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--e-4);
+    margin-bottom: var(--e-6);
+  }
+  .choix__h2 {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-2xl);
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .choix__total {
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+    vertical-align: middle;
+  }
+  .choix__outils {
+    width: min(100%, 24rem);
+  }
+  .choix__outils[hidden] {
+    display: none;
+  }
+  .choix__saisie {
+    min-height: 44px;
+    border: var(--trait) solid var(--encre);
+  }
+  /* Une liste, pas une vitrine : une ligne par outil, un filet entre deux. */
+  .choix__grille {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--n-300);
+  }
+  .choix__grille > li {
+    border-top: 1px solid var(--n-300);
+  }
+  .choix__grille > li[hidden] {
+    display: none;
+  }
+  .choix__aucun {
+    font-family: var(--f-titre);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,68 @@
+# Fiche etablie a partir du document « Les 13 SATT francaises — donnees
+# verifiees pour La Valorisation », septembre 2026, recoupe avec le registre
+# public (SIRENE/RNE) et le site officiel de la SATT.
+#
+# Regle zero : aucune valeur n'est deduite. Revérifié le 2026-10-03 : registre
+# (departement du siege inclus), Réseau SATT et site officiel.
+id: satt-axlr
+nom: "AxLR"
+nom_complet: "AXLR, SATT OCCITANIE MEDITERRANEE"
+sigle: null
+type: satt
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "753642248"
+siret: "75364224800029"
+date_creation: "2012-08-27"
+remplace_par: null
+region: "Occitanie"
+departement: "34"
+adresse: "CSU Bâtiment 6, 950 rue Saint-Priest, 34090 Montpellier, France"
+ville:
+  - "Montpellier"
+site_web: "https://axlr.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/753642248"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Occitanie Est"
+mission: "Valoriser les résultats et expertises des laboratoires académiques d’Occitanie Est, financer et accompagner leur maturation et faciliter leur transfert vers les industriels, investisseurs ou entrepreneurs."
+ecosysteme: "Actionnaires indiqués par AxLR, notamment le CNRS, l’Université de Montpellier, l’Inserm, l’IRD, l’Université de Perpignan Via Domitia, l’Université Paul-Valéry Montpellier 3, l’Université de Nîmes, l’ENSCM, l’Institut Agro et Bpifrance ; partenaires, notamment les CHU de Montpellier et de Nîmes, INRAE et le Cirad."
+voies_valorisation:
+  - "Santé et biotechnologies"
+  - "Agronomie, écologie et environnement"
+  - "Mathématiques, informatique et physique des systèmes"
+  - "Chimie et matériaux"
+  - "Sciences humaines et sociales"
+# Les SATT couvrent la detection, la protection, la maturation et le transfert :
+# fonctions decrites par le Reseau SATT lui-meme.
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    titre: "Les SATT — Réseau SATT"
+    consulte_le: 2026-10-02
+  - url: "https://axlr.com/la-satt-axlr/"
+    titre: "La SATT AxLR"
+    consulte_le: 2026-10-02
+  - url: "https://axlr.com/la-satt-axlr/gouvernance/"
+    titre: "Gouvernance — AxLR (actionnaires et partenaires)"
+    consulte_le: 2026-10-02
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/753642248"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — AXLR, SATT OCCITANIE MEDITERRANEE"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: null

@@ -1,0 +1,62 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+# Fiche créée le 2026-09-29 : incubateur réel de l'Institut du Cerveau (remplace la pseudo-fiche incubateur-institut-du-cerveau-incubation-ecosystem).
+id: "incubateur-ipeps"
+nom: "iPEPS"
+nom_complet: "iPEPS – The Healthtech Hub"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Institut du Cerveau (Paris Brain Institute – ICM)"
+rattachement: null
+nature: "Service d'une fondation de recherche (le site le présente comme « a service provided by » l'Institut du Cerveau)"
+ville:
+  - "Paris"
+site_web: "https://ipeps.institutducerveau-icm.org/"
+page_utile: "https://institutducerveau.org/start-studio"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incube et accompagne des start-up medtech, biotech et e-santé consacrées aux maladies du cerveau, avec accès aux chercheurs, cliniciens et plateformes de l'Institut du Cerveau."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "incubation"
+domaines:
+  - "Neurosciences"
+  - "Santé"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://ipeps.institutducerveau-icm.org/"
+    titre: "Site iPEPS Incubator by ICM"
+    consulte_le: 2026-09-29
+  - url: "https://institutducerveau.org/start-studio"
+    titre: "Institut du Cerveau — Le start-up studio d'iPEPS"
+    consulte_le: 2026-09-29
+  - url: "https://institutducerveau.org/actualites/lipeps-lance-programme-healthtech-sur-campus-station-f"
+    titre: "Institut du Cerveau — L'iPEPS lance un programme healthtech sur le campus Station F (2017)"
+    consulte_le: 2026-09-29
+  - url: "https://parisbraininstitute.org/incubator-and-business-incubator-paris-salpetriere-ipeps"
+    titre: "Paris Brain Institute — « The startup studio and accelerator NeurAL (formerly iPEPS) » : programme d'accélération NeurAL"
+    consulte_le: 2026-10-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Créé en 2012 par l'Institut du Cerveau selon l'institut. Trois implantations, toutes à Paris 13e : hôpital de la Pitié-Salpêtrière (47 boulevard de l'Hôpital), Station F et un site MedTech (187 rue du Chevaleret). En 2024, iPEPS a ajouté un programme de start-up studio (page de l'institut). Pas de SIREN : le service n'a pas de personnalité juridique propre, et celui de la Fondation ICM n'est pas le sien."
+note_publique: "Créé en 2012 par l’Institut du Cerveau ; trois implantations à Paris 13e (Pitié-Salpêtrière, Station F, site MedTech) et, depuis 2024, un programme de start-up studio."

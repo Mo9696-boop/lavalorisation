@@ -1,0 +1,67 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-impulse"
+nom: "Impulse"
+nom_complet: "Incubateur Inter-Universitaire Impulse"
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Provence-Alpes-Côte d'Azur"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Membres fondateurs : Aix-Marseille Université, Avignon Université, CEA, CNRS, Inserm, École Centrale de Marseille, Arts et Métiers, IRD, Mines Saint-Étienne (site officiel)"
+nature: null
+ville:
+  - "Marseille"
+site_web: "https://incubateur-impulse.fr/"
+page_utile: "https://incubateur-impulse.fr/presentation-de-lincubateur/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+mission: "Accompagne la création de start-up innovantes issues de la recherche publique des établissements d'Aix-Marseille et d'Avignon."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "1. Incubateurs de la recherche publique / Allègre"
+  - "4. Deeptech / technologie de rupture"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/content_migration/document/LISTE_ET_COORDONNEES_INCUBATEURS_2017_870858.pdf"
+    titre: "MESR — Liste et coordonnées des incubateurs de la recherche publique (PDF, 2017)"
+    consulte_le: 2026-09-29
+  - url: "https://incubateur-impulse.fr/"
+    titre: "Site officiel — Incubateur Inter-Universitaire Impulse"
+    consulte_le: 2026-10-03
+  - url: "https://incubateur-impulse.fr/membres-fondateurs/"
+    titre: "Impulse — Membres fondateurs"
+    consulte_le: 2026-09-29
+  - url: "https://incubateur-impulse.fr/mentions-legales/"
+    titre: "Impulse — Mentions légales"
+    consulte_le: 2026-09-29
+  - url: "https://www.provence-corse.cnrs.fr/fr/cnrsinfo/lancement-du-pole-universitaire-dinnovation-provence"
+    titre: "CNRS Provence et Corse — Lancement du Pôle universitaire d’innovation Provence"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "À NE PAS CONFONDRE avec la fiche pui-impulse : celle-ci décrit IMPULSE, le pôle universitaire d'innovation (PUI) du site Lyon Saint-Étienne (Villeurbanne), consortium piloté opérationnellement par PULSALYS. La présente fiche est l'incubateur de la recherche publique de Marseille (liste MESR 2017), installé à la Maison du Développement Industriel, Technopôle de Château-Gombert, 38 rue Frédéric Joliot-Curie, 13013 Marseille (mentions légales) ; il est lui-même membre du PUI Provence, piloté par Aix-Marseille Université (CNRS). L'ancien domaine incubateur-impulse.com ne répond plus ; le site est désormais incubateur-impulse.fr. SIREN laissé vide : les mentions légales nomment l'éditeur « Incubateur Inter-Universitaire Impulse » sans numéro ; le registre compte à la même adresse l'association « INCUBATEUR UNIVERSIT. ACADEMIE AIX MARSE » (SIREN 435102884), mais aucune source ne relie explicitement les deux."
+note_publique: "Incubateur de la recherche publique de Marseille, membre du PUI Provence. À ne pas confondre avec IMPULSE, le pôle universitaire d’innovation de Lyon Saint-Étienne."

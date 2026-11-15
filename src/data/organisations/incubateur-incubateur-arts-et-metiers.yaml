@@ -1,0 +1,58 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+id: "incubateur-incubateur-arts-et-metiers"
+nom: "Incubateur Arts et Métiers"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Arts et Métiers (ENSAM)"
+rattachement: null
+nature: "Service interne d'une école d'ingénieurs publique"
+ville:
+  - "Paris"
+site_web: "https://artsetmetiers.fr/fr"
+page_utile: "https://artsetmetiers.fr/fr/lincubateur"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Deeptech"
+  - "Technologies pour l’industrie"
+mission: "Accompagne des start-up industrielles et deeptech en leur ouvrant les laboratoires de recherche et les ateliers de prototypage de l'école."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://artsetmetiers.fr/fr/lincubateur"
+    titre: "Arts et Métiers — L'incubateur"
+    consulte_le: 2026-09-29
+  - url: "https://artsetmetiers.fr/en/arts-et-metiers-incubator"
+    titre: "Arts et Métiers — Arts et Métiers incubator (EN)"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Situé sur le campus de Paris (151 boulevard de l'Hôpital, Paris 13e, selon la page officielle). L'ancien domaine www.ensam.eu redirige vers artsetmetiers.fr. Pas de personnalité juridique propre : pas de SIREN."
+note_publique: "Situé sur le campus de Paris, 151 boulevard de l’Hôpital (Paris 13e). Pas de personnalité juridique propre."

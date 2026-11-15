@@ -1,0 +1,73 @@
+# Ressources gratuites — lot du 2026-10-09.
+# La gratuité du Guichet innovation et orientation n’est pas écrite sur la page
+# consultée : la fiche ne l’affirme pas.
+id: ansm
+titre: "ANSM — démarches du chercheur"
+type: guide
+organisme: "Agence nationale de sécurité du médicament et des produits de santé (ANSM)"
+url: "https://ansm.sante.fr/vos-demarches/chercheur"
+langue: fr
+section: ressources
+resume: "L’espace « Chercheur » de l’ANSM réunit les démarches pour un essai clinique en France, par type de produit, et l’accès au Guichet innovation et orientation, qui accompagne les projets de produits de santé innovants."
+stades:
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: reglementation
+publics:
+  - "Chercheur"
+  - "Start-up"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - fr
+question: "Quelle autorisation pour tester mon produit de santé en France ?"
+etapes:
+  - geste: cliquer
+    titre: "Choisir son profil"
+    cible: "Chercheur"
+    saisie: null
+    resultat: "Rubriques : Essais cliniques, Déclarer, Demander une autorisation, Guichet Innovation…"
+  - geste: cliquer
+    titre: "Trouver la bonne démarche d’essai"
+    cible: "Essais cliniques"
+    saisie: null
+    resultat: "Une démarche par produit : médicaments, dispositifs médicaux, diagnostic in vitro…"
+  - geste: cliquer
+    titre: "Ouvrir le guichet innovation"
+    cible: "Guichet innovation et orientation (GIO)"
+    saisie: "Guichet Innovation"
+    resultat: "Accompagnement réglementaire, avis scientifiques, réunions de pré-soumission."
+  - geste: contacter
+    titre: "Préparer une demande"
+    cible: "Déposez une demande"
+    saisie: null
+    resultat: "Démarche en ligne : FranceConnect ou compte demarche.numerique.gouv.fr."
+cas_usage:
+  - "Qualifier réglementairement un dispositif médical"
+  - "Préparer une demande d’essai clinique"
+  - "Obtenir un avis scientifique avant une étape clé"
+forces:
+  - "Démarches classées par type de produit"
+  - "Guichet ouvert aux PME et aux centres académiques"
+  - "Demande en ligne via demarche.numerique.gouv.fr"
+limites:
+  - "Vocabulaire réglementaire dense"
+  - "Le guichet n’accepte pas les demandes de consultants"
+chiffres: []
+liens:
+  - ctis-essais-cliniques-ue
+  - clinicaltrials-gov
+  - legifrance
+organisation: null
+logo: ressource-ansm.png
+sources:
+  - url: "https://ansm.sante.fr/vos-demarches/chercheur"
+    document: null
+    titre: "ANSM — Vos démarches : Chercheur"
+    consulte_le: 2026-10-09
+  - url: "https://ansm.sante.fr/vos-demarches/chercheur/guichet-innovation-et-orientation-gio"
+    document: null
+    titre: "ANSM — Guichet innovation et orientation (GIO), mis à jour le 17/09/2026"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

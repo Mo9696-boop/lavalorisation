@@ -1,0 +1,83 @@
+---
+/**
+ * Un texte dont les noms d'organisations qui ont leur fiche sur le site
+ * deviennent des liens (« Le Réseau C.U.R.I.E., par exemple… » → sa fiche).
+ * Relecture du 2026-10-15 : un nom qui a sa page doit y mener.
+ *
+ * Nom EXACT (majuscules comprises), entre deux limites de mot, cinq lettres
+ * au moins ; le plus long d'abord ; seule la première mention de chaque
+ * organisation est liée ; jamais la page où l'on se trouve (`sauf`). Le reste
+ * du texte passe par Insecable (mots composés non coupés).
+ */
+import Insecable from './Insecable.astro';
+import { organisationsActives } from '../lib/organisations';
+
+interface Props {
+  texte: string;
+  /** id de l'organisation de la page courante : pas de lien vers soi. */
+  sauf?: string | null;
+}
+const { texte, sauf = null } = Astro.props;
+
+/*
+ * Prudence (relecture du 2026-10-15, chaque lien vérifié à la main) :
+ *  - un nom porté par deux fiches (« Institut du Cerveau », « Cetim ») n'est
+ *    pas lié : on ne saurait pas laquelle ;
+ *  - une fiche d'institut Carnot porte le nom de son établissement (« Inria »,
+ *    « AP-HP ») : liée seulement si le texte dit « Carnot » ;
+ *  - un service de valorisation au nom de son hôpital (« Hospices Civils de
+ *    Lyon ») n'est lié que si son nom dit innovation, valorisation ou transfert ;
+ *  - un nom pris dans une adresse (« rue Leonard de Vinci ») n'est pas lié.
+ */
+const parNom = new Map<string, Set<string>>();
+for (const o of await organisationsActives()) {
+  for (const n of new Set([o.data.nom, o.data.nom_complet])) {
+    if (!n || n.length < 5) continue;
+    if (o.data.id.startsWith('carnot-') && !/Carnot/.test(n)) continue;
+    if (o.data.id.startsWith('service-valorisation-') && !/innovation|valorisation|transfert/i.test(n)) continue;
+    if (!parNom.has(n)) parNom.set(n, new Set());
+    parNom.get(n)!.add(o.data.id);
+  }
+}
+const noms = [...parNom]
+  .filter(([, ids]) => ids.size === 1)
+  .map(([nom, ids]) => ({ nom, id: [...ids][0] }))
+  .filter((x) => x.id !== sauf)
+  .sort((a, b) => b.nom.length - a.nom.length);
+const RE_VOIE = /\b(rue|avenue|av\.|boulevard|bd|place|allée|chemin|quai|impasse|cours|route|parc)\s+(\S+\s+){0,2}$/i;
+
+type Morceau = { t: string; href?: string };
+let morceaux: Morceau[] = [{ t: texte }];
+const dejaLies = new Set<string>();
+const echapper = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+for (const { nom, id } of noms) {
+  if (dejaLies.has(id) || !texte.includes(nom)) continue;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${echapper(nom)}(?![\\p{L}\\p{N}])`, 'u');
+  const suite: Morceau[] = [];
+  let fait = false;
+  for (const m of morceaux) {
+    let r = !fait && !m.href ? re.exec(m.t) : null;
+    if (r && RE_VOIE.test(m.t.slice(Math.max(0, r.index - 40), r.index))) r = null;
+    /* Suivi d'un mot à majuscule : c'est un nom plus long (« ADEME
+       Investissement » n'est pas l'ADEME). */
+    if (r && /^\s+\p{Lu}\p{Ll}/u.test(m.t.slice(r.index + r[0].length))) r = null;
+    if (!r) {
+      suite.push(m);
+      continue;
+    }
+    fait = true;
+    suite.push({ t: m.t.slice(0, r.index) }, { t: r[0], href: `/organisation/${id}` }, { t: m.t.slice(r.index + r[0].length) });
+  }
+  if (fait) dejaLies.add(id);
+  morceaux = suite.filter((m) => m.t);
+}
+---
+
+{morceaux.map((m) => (m.href ? <a class="texte-lie" href={m.href}>{m.t}</a> : <Insecable texte={m.t} />))}
+
+<style>
+  .texte-lie {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+  }
+</style>

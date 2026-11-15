@@ -1,0 +1,76 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, selection).
+id: region-occitanie-preuve-de-concept
+nom: Preuve de concept
+nom_complet: Dispositif « Preuve de concept » (Région Occitanie)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-occitanie
+financeurs:
+- financeur-region-occitanie
+stades:
+- maturation
+beneficiaires:
+- etablissement
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: 100000
+taux_financement: 70
+duree_mois: 18
+eligibilite: >-
+  Région Occitanie : porteur dans une unité occitane, résultats à TRL ou SRL 4 minimum, protection ou accord de PI, projet
+  validé par le pôle universitaire d'innovation.
+calendrier:
+  type: continu
+  note: Dépôt possible à tout moment, au moins trois mois avant le démarrage du projet.
+site_web: https://www.laregion.fr
+page_officielle: https://www.laregion.fr/Dispositif-Preuve-de-concept
+statut: actif
+sources:
+- url: https://www.laregion.fr/Dispositif-Preuve-de-concept
+  document: null
+  titre: Dispositif « Preuve de concept » — Région Occitanie
+  consulte_le: '2026-11-12'
+- url: https://www.laregion.fr/IMG/pdf/e/a/9/notice_du_dispositif_-_preuve_de_concept.pdf
+  document: null
+  titre: Notice du dispositif « Preuve de concept » — Région Occitanie
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Région Occitanie
+financeurs_noms:
+- Région Occitanie
+- Union européenne (FEDER)
+resume: Subvention régionale pour mener une preuve de concept vers TRL 5 à 7.
+region: Occitanie
+depenses:
+- equipement
+- fonctionnement
+- prestations
+- mobilite
+conditions:
+- Porteur scientifique dans une unité de recherche située en Occitanie
+- Résultats existants de maturité 4 minimum (TRL ou SRL)
+- Projet validé par le Pôle universitaire d'innovation (ou un acteur du transfert comme une SATT)
+- Protection des résultats ou accord de PI formalisé
+- Dossier déposé au moins 3 mois avant le démarrage
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-dossier en ligne
+    delai: null
+  - etape: dossier
+    libelle: Dossier complet après une première instruction
+    delai: null
+  - etape: eligibilite
+    libelle: Instruction administrative, financière et technique par la Région
+    delai: null
+  - etape: resultats
+    libelle: Délibération du Conseil régional
+    delai: null
+  audition: null
+  source: https://www.laregion.fr/IMG/pdf/e/a/9/notice_du_dispositif_-_preuve_de_concept.pdf
+  consulte_le: '2026-10-22'

@@ -1,0 +1,249 @@
+---
+/**
+ * /financement/theses — tous les financements de thèse, par famille de
+ * financeur : État et agences, Régions, Fondations et associations, Europe,
+ * Entreprises (CIFRE).
+ *
+ * Sélection (lib/financement.ts, estUneThese) : les vrais financements de
+ * thèse — contrats doctoraux, allocations, CIFRE, bourses doctorales, fin de
+ * thèse, prix de thèse. Ni accompagnement (i-PhD, Inria Startup Studio), ni
+ * appel à projets générique qui accepte aussi des doctorants. La famille se
+ * déduit de l'opérateur (familleThese, alignée sur familleDe) : un rangement
+ * du site, pas une donnée.
+ *
+ * En tête, une pastille par famille (nom et nombre), qui mène à son groupe
+ * (les cases ont été retirées le 2026-10-15). Dans un groupe : ouverts d'abord, puis les dates
+ * à venir, puis les clos.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import TuileDispositif from '../../components/TuileDispositif.astro';
+import Icone from '../../components/Icone.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+import { FAMILLES_THESES, echelleDe, estUneThese, familleThese, nomDispositif, tousLesDispositifs } from '../../lib/financement';
+import { comparerEtats, etatDe } from '../../lib/echeances';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+const cat = menu.categories.find((c) => c.slug === 'theses')!;
+
+const auj = new Date();
+const theses = (await tousLesDispositifs()).filter(estUneThese);
+const echelle = echelleDe(theses);
+const familles = FAMILLES_THESES.map((f) => ({
+  ...f,
+  liste: theses
+    .filter((d) => familleThese(d) === f.cle)
+    .map((d) => ({ d, ...etatDe(d, auj) }))
+    .sort((a, b) => comparerEtats(a, b) || nomDispositif(a.d).localeCompare(nomDispositif(b.d), 'fr')),
+})).filter((f) => f.liste.length > 0);
+const ouverts = theses.filter((d) => etatDe(d, auj).etat === 'ouvert').length;
+---
+
+<SectionPage
+  titre={cat.titre}
+  description="Les financements qui paient une thèse : contrats doctoraux, allocations, CIFRE (thèse menée avec une entreprise), prix. Ils sont rangés par organisme qui paie."
+  fil={[{ href: '/financement', label: menu.titre }]}
+  vt="vt-theses"
+  gabarit={false}
+>
+  <div class="theses" data-pagefind-body>
+    <div class="theses__tete">
+      <p class="theses__compte">
+        <span class="theses__icone"><Icone nom="doctorant" taille={44} /></span>
+        <b>{theses.length}</b>
+        <span>
+          financements de thèse
+          <small data-ouverts>dont {ouverts} ouvert{ouverts > 1 ? 's' : ''} aujourd’hui</small>
+        </span>
+      </p>
+      <a class="presse theses__trouver" href="/financement/trouver?pour=doctorant">
+        <Icone nom="boussole" taille={24} />
+        <span>Filtrer par stade et région</span>
+      </a>
+    </div>
+
+    {
+      familles.length > 0 ? (
+        <>
+          <nav class="sommaire" aria-label="Par financeur">
+            <ul>
+              {familles.map((f) => (
+                <li>
+                  <a href={`#f-${f.cle}`}>
+                    {f.nom} <b>{f.liste.length}</b>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {familles.map((f) => (
+            <section class="famille" id={`f-${f.cle}`} aria-labelledby={`t-${f.cle}`}>
+              <h2 class="famille__titre" id={`t-${f.cle}`}>
+                {f.nom} <span class="famille__n">{f.liste.length}</span>
+              </h2>
+              <ul class="grille-dispo">
+                {f.liste.map((x) => (
+                  <li>
+                    <TuileDispositif d={x.d} echelle={echelle} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </>
+      ) : (
+        <p class="theses__vide">Aucun financement de thèse recensé pour l'instant.</p>
+      )
+    }
+  </div>
+</SectionPage>
+
+<script>
+  /* Le compte des ouverts, à la date du visiteur (la page a pu être
+     construite il y a des semaines). */
+  import { compterTuilesOuvertes, mettreAJourTuiles } from '../../scripts/tuiles-a-jour';
+  mettreAJourTuiles();
+  const el = document.querySelector<HTMLElement>('[data-ouverts]');
+  const n = compterTuilesOuvertes(document.querySelector('main') ?? document);
+  if (el) el.textContent = `dont ${n} ouvert${n > 1 ? 's' : ''} aujourd’hui`;
+</script>
+
+<style>
+  .theses__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-6);
+    margin-bottom: var(--e-8);
+  }
+  .theses__compte {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+    margin: 0;
+  }
+  .theses__icone {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background: var(--encre-1);
+    color: var(--encre-1-sur);
+  }
+  .theses__compte b {
+    font-family: var(--f-titre);
+    font-size: clamp(3.5rem, 9vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .theses__compte > span:last-child {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 11ch;
+  }
+  .theses__compte small {
+    display: block;
+    margin-top: var(--e-1);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    color: var(--texte-2);
+  }
+  .theses__trouver {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-3);
+    padding: var(--e-3) var(--e-5);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  @media (max-width: 30rem) {
+    .theses__icone {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+
+  /* En tête, les familles de financeurs : une pastille chacune, qui mène à
+     son groupe (remplace les cases, 2026-10-15). */
+  .sommaire {
+    margin: 0 0 var(--e-10);
+  }
+  .sommaire ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sommaire a {
+    display: inline-flex;
+    gap: var(--e-2);
+    min-height: 44px;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--filet);
+    border-radius: 999px;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .sommaire a:hover {
+    border-color: var(--encre);
+  }
+  .sommaire a:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .sommaire b {
+    color: var(--primaire-texte);
+    font-weight: 800;
+  }
+
+  .famille {
+    margin-top: var(--e-12);
+    scroll-margin-top: var(--e-20);
+  }
+  .famille__titre {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e-3);
+    margin: 0 0 var(--e-5);
+    padding-bottom: var(--e-2);
+    border-bottom: var(--trait) solid var(--encre);
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .famille__n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-base);
+    font-weight: 500;
+    color: var(--texte-2);
+  }
+  .grille-dispo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--e-5);
+  }
+  .grille-dispo > li {
+    min-width: 0;
+  }
+  .theses__vide {
+    font-family: var(--f-texte);
+    color: var(--texte-2);
+  }
+</style>

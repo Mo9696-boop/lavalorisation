@@ -1,0 +1,75 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, selection).
+id: frm-amorcage-jeunes-equipes
+nom: Amorçage de jeunes équipes FRM
+nom_complet: Amorçage de jeunes équipes FRM
+categorie: subvention
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- chercheur
+domaines:
+- santé
+montant_min: null
+montant_max: 450000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Jeunes chercheurs, français ou étrangers, rejoignant une structure de recherche en France pour y monter et diriger une équipe.
+calendrier:
+  type: vagues
+  note: Plusieurs sessions par an ; la session 3 de 2026 est ouverte jusqu'au 6 novembre 2026 (16 h).
+echeances:
+- type: cloture
+  date: '2026-11-06'
+  precision: jour
+  libelle: Session 3 de 2026 (16 h)
+  source: https://www.frm.org/fr/programmes
+- type: ouverture
+  date: '2026-09-10'
+  precision: jour
+  libelle: Session 3 de 2026 (16 h)
+  source: https://www.frm.org/fr/programmes
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: actif
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/Notice_AJE_2026_4ade03da34.pdf
+  document: null
+  titre: Notice Amorçage de jeunes équipes 2026 — FRM
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Aide de jeunes chercheurs à créer et diriger une nouvelle équipe de recherche en France.
+region: null
+depenses:
+- equipement
+- fonctionnement
+- mobilite
+conditions:
+- Jeune chercheur rejoignant une structure de recherche en France
+- Financement à démarrer dans les 4 mois après la sélection
+- Consentement du directeur du laboratoire d'accueil
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Demande en ligne sur le portail de la FRM
+    delai: null
+  - etape: comite
+    libelle: Évaluation par le comité de sélection
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/Notice_AJE_2026_4ade03da34.pdf
+  consulte_le: '2026-10-22'

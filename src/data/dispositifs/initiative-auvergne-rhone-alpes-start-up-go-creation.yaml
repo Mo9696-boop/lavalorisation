@@ -1,0 +1,41 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+id: initiative-auvergne-rhone-alpes-start-up-go-creation
+nom: Start-up & Go Création
+nom_complet: Start-up & Go — volet Création
+categorie: pret
+niveau: regional
+operateur: null
+financeurs:
+  - financeur-region-auvergne-rhone-alpes
+stades:
+  - creation-amorcage
+beneficiaires:
+  - startup
+domaines: []
+montant_min: null
+montant_max: 52000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Associés à temps plein d'une entreprise innovante de 0 à 2 ans en Auvergne-Rhône-Alpes, avec un prêt bancaire au moins
+  équivalent.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.initiative-auvergnerhonealpes.fr
+page_officielle: https://www.initiative-auvergnerhonealpes.fr/innovation-en-auvergne-rhone-alpes.html
+statut: actif
+sources:
+  - url: https://www.initiative-auvergnerhonealpes.fr/innovation-en-auvergne-rhone-alpes.html
+    document: null
+    titre: Innovation et start-up en Auvergne-Rhône-Alpes — Initiative Auvergne-Rhône-Alpes
+    consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Initiative Auvergne-Rhône-Alpes
+financeurs_noms:
+  - Région Auvergne-Rhône-Alpes
+resume: Prêt d'honneur innovation à taux zéro, en complément du prêt d'honneur Initiative local.
+region: Auvergne-Rhône-Alpes

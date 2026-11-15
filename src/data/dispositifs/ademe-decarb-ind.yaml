@@ -1,0 +1,54 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+id: ademe-decarb-ind
+nom: DECARB IND
+nom_complet: Appel à projets « Décarbonation de l'industrie » (DECARB IND)
+categorie: subvention
+niveau: national
+operateur: financeur-ademe
+financeurs: []
+stades:
+  - industrialisation
+beneficiaires:
+  - pme
+  - eti
+  - grande-entreprise
+domaines:
+  - décarbonation
+  - industrie
+montant_min: null
+montant_max: 30000000
+taux_financement: null
+duree_mois: null
+eligibilite: Sites industriels investissant au moins 3 M€ pour réduire leurs émissions d'au moins 1 000 tCO2 par an.
+calendrier:
+  type: date-limite
+  note: >-
+    La 2e relève de 2026 s'est close le 7 septembre 2026 ; l'ADEME annonce une 3e relève pour le 20 mai 2027.
+echeances:
+  - type: cloture
+    date: '2027-05-20'
+    precision: jour
+    libelle: "3e relève de DECARB IND 25 (date de dépôt annoncée)"
+    source: https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/decarbonation-de-lindustrie-decarb-ind-25-2-releve
+site_web: https://www.ademe.fr
+page_officielle: >-
+  https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/decarbonation-de-lindustrie-decarb-ind-25-2-releve
+statut: clos
+sources:
+  - url: https://presse.economie.gouv.fr/?p=178630
+    titre: >-
+      France 2030 : le Gouvernement relance deux dispositifs phares de décarbonation de l'industrie (communiqué du 4
+      juin 2026)
+    consulte_le: '2026-10-08'
+  - url: https://agirpourlatransition.ademe.fr/entreprises/aides-financieres/catalogue/aap/decarbonation-de-lindustrie-decarb-ind-25-2-releve
+    titre: Décarbonation de l'industrie – DECARB IND 25 – 2e relève — ADEME
+    consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ADEME
+financeurs_noms:
+  - État (France 2030)
+resume: Subvention jusqu'à 30 M€ pour les investissements de décarbonation des sites industriels.
+region: null

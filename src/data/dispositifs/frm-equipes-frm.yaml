@@ -1,0 +1,93 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, duree_mois, echeance, montant_max, montant_min, selection).
+id: frm-equipes-frm
+nom: Équipes FRM
+nom_complet: Label « Équipes FRM »
+categorie: subvention
+niveau: national
+operateur: financeur-frm
+financeurs:
+- financeur-frm
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+domaines:
+- santé
+montant_min: 200000
+montant_max: 450000
+taux_financement: null
+duree_mois: 36
+eligibilite: Équipes de recherche reconnues en biologie et santé, sur pré-demande puis dossier complet.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; les pré-demandes de l'édition 2027 ont clos le 11 juin 2026.
+echeances:
+- type: resultats
+  date: '2026-11-06'
+  precision: jour
+  libelle: Édition 2027, sélection des pré-demandes par le Conseil scientifique (5 et 6 novembre 2026)
+  source: https://www.frm.org/uploads/2027_Equipes_FRM_AO_AAP_V2_f371f2de07.pdf
+- type: resultats
+  date: '2027-03-01'
+  precision: mois
+  etape2: true
+  libelle: 'Étape 2 : sélection finale des demandes complètes, édition 2027'
+  source: https://www.frm.org/uploads/2027_Equipes_FRM_AO_AAP_V2_f371f2de07.pdf
+- type: ouverture
+  date: '2026-04-15'
+  precision: jour
+  libelle: Édition 2027, ouverture des pré-demandes (16 h)
+  source: https://www.frm.org/uploads/2027_Equipes_FRM_AO_AAP_V2_f371f2de07.pdf
+- type: cloture
+  date: '2026-06-11'
+  precision: jour
+  libelle: Édition 2027, clôture des pré-demandes (16 h)
+  source: https://www.frm.org/uploads/2027_Equipes_FRM_AO_AAP_V2_f371f2de07.pdf
+site_web: https://www.frm.org
+page_officielle: https://www.frm.org/fr/programmes
+statut: clos
+sources:
+- url: https://www.frm.org/fr/programmes
+  document: null
+  titre: Programmes de financement — FRM
+  consulte_le: '2026-11-12'
+- url: https://www.frm.org/uploads/2027_Equipes_FRM_AO_AAP_V2_f371f2de07.pdf
+  document: null
+  titre: Appel à projets Équipes FRM 2027 (version du 1er juin 2026) — FRM
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Fondation pour la Recherche Médicale
+financeurs_noms:
+- Fondation pour la Recherche Médicale
+resume: Label et financement d'équipes reconnues aux programmes innovants en biologie et santé.
+region: null
+depenses:
+- equipement
+- fonctionnement
+- mobilite
+conditions:
+- Équipe reconnue indépendante après évaluation du Hcéres
+- Au moins 2 équivalents temps plein dans l'équipe sur la durée du projet
+- Le demandeur dirige ou codirige l'équipe
+- Une seule demande par équipe
+- Financement qui démarre au plus tard le 1er janvier 2028
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: pré-demande
+    delai: null
+  - etape: preselection
+    libelle: sélection des pré-demandes par le Conseil scientifique (novembre 2026)
+    delai: null
+  - etape: dossier
+    libelle: demande complète évaluée par des experts étrangers
+    delai: null
+  - etape: comite
+    libelle: sélection finale par le Conseil scientifique (mars 2027)
+    delai: null
+  audition: null
+  source: https://www.frm.org/uploads/2027_Equipes_FRM_AO_AAP_V2_f371f2de07.pdf
+  consulte_le: '2026-10-22'

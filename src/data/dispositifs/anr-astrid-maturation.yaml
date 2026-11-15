@@ -1,0 +1,80 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: anr-astrid-maturation
+nom: ASTRID Maturation
+nom_complet: ASTRID Maturation — maturation et valorisation
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- maturation
+beneficiaires:
+- laboratoire
+- pme
+domaines:
+- défense
+montant_min: null
+montant_max: 800000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Au moins un partenaire industriel (dont une PME) et un organisme de recherche public ; suite d'un projet ASTRID, d'une thèse
+  ou d'une école DGA.
+calendrier:
+  type: vagues
+  note: 'Édition 2026, appelée ASMA 2026 : deux sessions (16 février et 25 mai 2026), closes.'
+site_web: https://anr.fr
+page_officielle: >-
+  https://anr.fr/en/call-for-proposals-details/call/the-2026-call-for-proposals-astrid-specific-support-for-defence-projects-and-innovation-maturati/
+statut: clos
+sources:
+- url: >-
+    https://anr.fr/en/call-for-proposals-details/call/the-2026-call-for-proposals-astrid-specific-support-for-defence-projects-and-innovation-maturati/
+  document: null
+  titre: The 2026 call for proposals ASTRID Maturation — ANR
+  consulte_le: '2026-11-12'
+- url: >-
+    https://anr.fr/fr/detail/call/asma-2026-accompagnement-specifique-des-travaux-de-recherches-et-dinnovation-defense-maturation/
+  document: null
+  titre: >-
+    ASMA 2026 — Accompagnement spécifique des travaux de recherches et d'innovation défense, maturation et valorisation —
+    ANR
+  consulte_le: '2026-10-22'
+- url: https://anr.fr/fr/lanr/instruments-de-financement/
+  document: null
+  titre: Instruments de financement — ANR
+  consulte_le: '2026-10-22'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+resume: Jusqu'à 800 000 € pour valoriser des travaux duaux déjà soutenus par le ministère des Armées.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-23'
+  precision: jour
+  libelle: ASMA 2026, ouverture
+  source: >-
+    https://anr.fr/fr/detail/call/asma-2026-accompagnement-specifique-des-travaux-de-recherches-et-dinnovation-defense-maturation/
+- type: cloture
+  date: '2026-02-16'
+  precision: jour
+  libelle: ASMA 2026, session 1 (15 h)
+  source: >-
+    https://anr.fr/fr/detail/call/asma-2026-accompagnement-specifique-des-travaux-de-recherches-et-dinnovation-defense-maturation/
+- type: cloture
+  date: '2026-05-25'
+  precision: jour
+  libelle: ASMA 2026, session 2 (15 h)
+  source: >-
+    https://anr.fr/fr/detail/call/asma-2026-accompagnement-specifique-des-travaux-de-recherches-et-dinnovation-defense-maturation/
+conditions:
+- Au moins une entreprise et un organisme de recherche public
+- >-
+  Projet déjà financé ou cofinancé par le ministère des Armées, terminé dans les trois ans avant l'ouverture de l'appel
+- Applications à la fois civiles et militaires

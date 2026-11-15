@@ -1,0 +1,57 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-auvergne-rhone-alpes"
+nom: "Région Auvergne-Rhône-Alpes"
+nom_complet: "Région Auvergne-Rhône-Alpes"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200053767"
+siret: "20005376700014"
+date_creation: null
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: "101 cours Charlemagne, 69002 Lyon"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Lyon"
+site_web: "https://www.auvergnerhonealpes.fr/"
+page_utile: "https://france2030.auvergnerhonealpes.fr/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "France 2030 en Auvergne-Rhône-Alpes : projets d'innovation, projets de filières, projets collaboratifs de R&D, ingénierie de formation"
+mission: "Avec l'État, la Région Auvergne-Rhône-Alpes déploie le volet régionalisé de France 2030 : aides à la conception d'innovations, soutien aux filières régionales et aux projets collaboratifs de recherche et développement associant entreprises et partenaires de recherche."
+ecosysteme: "L'État et la Région ont désigné Bpifrance comme opérateur des trois premiers axes de France 2030 régionalisé ; le quatrième est opéré par la Caisse des dépôts et consignations."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.auvergnerhonealpes.fr/"
+    titre: "Région Auvergne-Rhône-Alpes — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.auvergnerhonealpes.fr/contenus/mentions-legales"
+    titre: "Région Auvergne-Rhône-Alpes — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://france2030.auvergnerhonealpes.fr/"
+    titre: "France 2030 – Auvergne-Rhône-Alpes : présentation des dispositifs Innovation"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200053767"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION AUVERGNE-RHONE-ALPES, SIREN 200053767, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

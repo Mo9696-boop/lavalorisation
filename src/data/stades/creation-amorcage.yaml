@@ -1,0 +1,47 @@
+# Page du stade 5 — création, amorçage. Sources lues le 2026-10-05.
+accroche: "Les premières dépenses de la jeune entreprise : R&D, fonds propres, trésorerie avant et pendant la levée."
+# Plage TRL : lecture éditoriale de LaValorisation (ce que le stade est), pas une règle officielle.
+trl:
+  de: 6
+  a: 8
+  pourquoi: "La jeune entreprise finance le passage du démonstrateur au système complet et qualifié."
+  lecture_editoriale: true
+sortie: "Une entreprise créée, financée en fonds propres, prête à lever ou à industrialiser."
+chiffres_cles:
+  - { valeur: 90000, unite: "€", libelle: "Bourse French Tech Emergence, montant maximum", source: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence", annee: 2026 }
+  - { valeur: 600000, unite: "€", libelle: "Subvention maximale d'un lauréat i-Lab", source: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab", annee: 2026 }
+  - { valeur: 10000, unite: "€", libelle: "Prêt d'honneur Initiative moyen", source: "https://www.initiative-france.fr/nos-solutions/financement-le-pret-d-honneur.html", annee: 2026 }
+  - { valeur: 200000, unite: "€", libelle: "Levée minimale pour le prêt d'amorçage investissement", source: "https://www.bpifrance.fr/catalogue-offres/pret-amorcage-investissement-invest-eu-0", annee: 2026 }
+  - { valeur: 2500000, unite: "€", libelle: "Plafond de subvention EIC Accelerator (strictement inférieur)", source: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en", annee: 2026 }
+acteurs:
+  - { famille: "Banque publique", role: "Bourses, subventions, prêts d'amorçage, obligations convertibles", exemples: [organisme-bpifrance] }
+  - { famille: "État (France 2030)", role: "Concours d'innovation i-Lab et i-Nov", exemples: [bpifrance-i-lab, bpifrance-i-nov] }
+  - { famille: "Régions", role: "Bourses, prêts et avances pour les start-up locales", exemples: [region-grand-est-start-up-bourse, region-ile-de-france-innovup, region-reunion-pre-poc] }
+  - { famille: "Union européenne", role: "Subvention et fonds propres pour l'innovation de rupture", exemples: [eic-accelerator] }
+  - { famille: "Réseaux de prêts d'honneur", role: "Prêts personnels à taux zéro au créateur", exemples: [initiative-france-pret-honneur, incubateur-reseau-entreprendre] }
+  - { famille: "Administration fiscale", role: "Statut JEI, crédits d'impôt recherche et innovation", exemples: [dgfip-jei, dgfip-credit-impot-recherche, dge-credit-impot-innovation] }
+points_attention:
+  - { texte: "Une dépense engagée avant le dépôt de la demande n'est pas retenue.", source: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence" }
+  - { texte: "Les subventions publiques reçues sont déduites de l'assiette du crédit d'impôt recherche.", source: "https://entreprendre.service-public.gouv.fr/vosdroits/F23533" }
+  - { texte: "Le prêt d'amorçage suppose d'avoir déjà reçu une aide à l'innovation.", source: "https://www.bpifrance.fr/catalogue-offres/pret-amorcage-invest-eu" }
+  - { texte: "Les OC French Tech Seed exigent un label French Tech Seed ou un prix i-Lab.", source: "https://www.bpifrance.fr/catalogue-offres/oc-french-tech-seed" }
+  - { texte: "Une aide régionale peut être suspendue faute de budget : vérifier avant de déposer.", source: "https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/" }
+suite: "Une levée seed auprès d'investisseurs avisés ouvre le prêt d'amorçage investissement, les OC French Tech Seed puis l'EIC Accelerator."
+liens_utiles:
+  - { titre: "BOURSE FRENCH TECH EMERGENCE", url: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence" }
+  - { titre: "Concours d’innovation i-Lab", url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab" }
+  - { titre: "Jeune entreprise innovante (JEI)", url: "https://entreprendre.service-public.gouv.fr/vosdroits/F31188" }
+  - { titre: "EIC Accelerator", url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en" }
+  - { titre: "Prêt d'honneur", url: "https://bpifrance-creation.fr/encyclopedie/financements/financement-fonds-propres/pret-dhonneur" }
+sources:
+  - { url: "https://www.bpifrance.fr/catalogue-offres/bourse-french-tech-emergence", titre: "Bourse French Tech Emergence — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab", titre: "Concours d'innovation i-Lab — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/pret-amorcage-invest-eu", titre: "Prêt amorçage Invest EU — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/pret-amorcage-investissement-invest-eu-0", titre: "Prêt amorçage investissement Invest EU — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.bpifrance.fr/catalogue-offres/oc-french-tech-seed", titre: "OC French Tech Seed — Bpifrance", consulte_le: 2026-10-05 }
+  - { url: "https://www.initiative-france.fr/nos-solutions/financement-le-pret-d-honneur.html", titre: "Financement : le prêt d'honneur Initiative — Initiative France", consulte_le: 2026-10-05 }
+  - { url: "https://bpifrance-creation.fr/encyclopedie/financements/financement-fonds-propres/pret-dhonneur", titre: "Prêt d'honneur — Bpifrance Création", consulte_le: 2026-10-05 }
+  - { url: "https://entreprendre.service-public.gouv.fr/vosdroits/F23533", titre: "Crédit d'impôt recherche (CIR) — Entreprendre.service-public.gouv.fr", consulte_le: 2026-10-05 }
+  - { url: "https://entreprendre.service-public.gouv.fr/vosdroits/F31188", titre: "Jeune entreprise innovante (JEI) — Entreprendre.service-public.gouv.fr", consulte_le: 2026-10-05 }
+  - { url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en", titre: "EIC Accelerator — European Innovation Council", consulte_le: 2026-10-05 }
+  - { url: "https://www.grandest.fr/vos-aides-regionales/grand-est-start-up/", titre: "Grand Est Start-Up — Région Grand Est", consulte_le: 2026-10-05 }

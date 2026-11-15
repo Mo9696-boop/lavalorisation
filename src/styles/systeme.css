@@ -1,0 +1,850 @@
+/* ==================================================================
+   Système de design — LaValorisation.com
+   Voir DESIGN.md. Couleurs et polices sont générées par script :
+   `npm run couleurs` et `npm run polices`.
+   ================================================================== */
+
+@import './polices.css';
+@import './couleurs.css';
+@import './brut.css';
+
+:root {
+  /* --- Familles ------------------------------------------------- */
+  --f-titre: 'Archivo', 'Segoe UI', Arial, sans-serif;
+  --f-texte: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --f-donnee: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  /* --- Échelle typographique ------------------------------------ */
+  --t-2xs: 0.6875rem; /* 11 px — étiquettes mono */
+  --t-xs: 0.75rem; /*    12 px — données de tableau */
+  --t-sm: 0.85rem; /*    13,6 px — interface secondaire */
+  --t-base: 1rem; /*     16 px — interface */
+  --t-md: 1.0625rem; /*  17 px — PROSE, mesure de référence */
+  --t-lg: 1.25rem; /*    20 px */
+  --t-xl: 1.5rem; /*     24 px */
+  --t-2xl: 1.9375rem; /* 31 px */
+  --t-3xl: 2.75rem; /*   44 px */
+  --t-4xl: 3.875rem; /*  62 px */
+  /* Deux pas d'affichage, fluides mais JETONNÉS : les composants n'écrivent
+     jamais de clamp() eux-mêmes. Le titre du héros et le nom du site étaient
+     les deux seules tailles hors échelle du site — elles y rentrent ici. */
+  --t-5xl: clamp(3.25rem, 6.5vw, 5.25rem);
+  --t-6xl: clamp(2.75rem, 6vw, 5rem);
+
+  /* --- Interlignes ---------------------------------------------- */
+  --i-serre: 1.05; /* grands titres */
+  --i-titre: 1.2;
+  --i-dense: 1.35; /* tableaux, annuaire */
+  --i-interface: 1.45;
+  --i-prose: 1.65; /* lecture longue */
+
+  /* --- Espacement, base 4 px ------------------------------------ */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.25rem;
+  --e-6: 1.5rem;
+  --e-8: 2rem;
+  --e-10: 2.5rem;
+  --e-12: 3rem;
+  --e-16: 4rem;
+  --e-20: 5rem;
+
+  /* --- Rayons : francs, jamais des pilules ---------------------- */
+  --r-0: 0;
+  --r-1: 2px;
+  --r-2: 4px;
+
+  /* --- Mouvement : TROIS durées, un pas, un trajet, une courbe ---
+     Voir DESIGN.md, « Mouvement ». Aucune autre valeur n'est permise
+     dans les composants : pas de 0.3s, 0.35s, 420ms écrits à la main.
+       --d-court  survol, couleur, pression, et TOUT fondu en mouvement réduit
+       --d-long   repère, panneau, accordéon, tiroir, repli, mots du titre
+       --d-trace  trait de crayon (pathLength=1) et l'unique barre Écosystème
+       --d-pas    décalage d'un pas de cascade ; index --i, 6 pas au plus
+       --trajet   déplacement maximal d'un élément qui arrive ou glisse
+       --courbe   la seule courbe du site
+     Contrainte de fusion, à ne jamais oublier : aucun transform, filter,
+     z-index, container-type ni will-change sur un ANCÊTRE du dessin du héros
+     (.accueil__scene, .accueil__cadre, .accueil__illustration). Sinon le
+     dessin en mode multiply devient un rectangle blanc (index.astro). */
+  --d-court: 150ms;
+  --d-long: 250ms;
+  --d-trace: 600ms;
+  --d-pas: 40ms;
+  --cascade-max: 6;
+  /* Index d'un élément dans une cascade : `style="--i:N"` (sans unité).
+     Retard = calc(min(var(--i, 0), var(--cascade-max)) * var(--d-pas)).
+     Attention : `--pas` (sans d-) est encore l'index LOCAL de plusieurs
+     composants ; ce n'est pas un jeton global, ne pas le redéfinir ici. */
+  --trajet: 12px;
+  --courbe: cubic-bezier(0.2, 0.7, 0.3, 1);
+  /* DÉPRÉCIÉ — encore lu par des composants, en cours de migration.
+     --d-moyen → --d-long (ou --d-court pour une couleur/un survol).
+     --d-lent et --rebond : ne plus les employer. */
+  --d-moyen: 200ms;
+  --d-lent: 420ms; /* DÉPRÉCIÉ → --d-long */
+  --rebond: var(--courbe); /* DÉPRÉCIÉ : simple alias de --courbe, plus de rebond */
+
+  /* --- Encres : la couleur de ce qui N'EST PAS un stade -----------
+     Les six couleurs de stade sont RÉSERVÉES aux stades (pastille ou
+     barre, toujours avec le numéro ou le nom du stade). Familles, thèmes,
+     métiers, menus, soulignés de titre : ces encres, et le libellé fait la
+     différence. Contrastes calculés sur le papier (--fond) et le blanc :
+       --encre-1  n-900  texte n-0 17,6:1 · sur papier 15,9:1
+       --encre-2  n-700  texte n-0 9,0:1  · sur papier 8,1:1
+       --encre-3  n-500  texte n-0 4,6:1  · sur papier 4,1:1 (trait, barre)
+       --encre-4  n-300  texte n-900 9,9:1 · sur papier 1,6:1 : aplat
+                         UNIQUEMENT s'il est bordé ou libellé
+       --encre-lavis     fond de jauge, piste de barre */
+  --encre-1: var(--n-900);
+  --encre-1-sur: var(--n-0);
+  --encre-2: var(--n-700);
+  --encre-2-sur: var(--n-0);
+  --encre-3: var(--n-500);
+  --encre-3-sur: var(--n-0);
+  --encre-4: var(--n-300);
+  --encre-4-sur: var(--n-900);
+  --encre-lavis: var(--n-200);
+
+  /* --- Taille minimale d'un libellé cliquable ou d'un compteur ----
+     12 px (0,75 rem). --t-2xs (11 px) reste permis pour une mention
+     inerte (source, légende de figure), jamais pour une cible ou un
+     nombre qu'on doit lire. */
+  --t-min-cible: var(--t-xs);
+
+  /* --- Logotype -------------------------------------------------
+     La part neutre du logotype passe par un jeton : c'est ce qui lui
+     permet de rester lisible si un bandeau change de fond. */
+  --logo-neutre: var(--n-900);
+
+  /* --- La grille ------------------------------------------------
+     Douze colonnes, une gouttière, une largeur de contenu. C'est la seule
+     grille du site : l'audit en avait trouvé 21 différentes, chacune avec sa
+     propre largeur de colonne (18, 19, 20, 22 rem selon la section), donc
+     rien ne s'alignait avec rien. Ici tout partage les mêmes colonnes, et
+     l'alignement se sent même quand la grille est invisible. */
+  /* Le site occupe TOUTE la largeur de la fenêtre : plus de colonne centrée
+     plafonnée (76rem laissait des marges vides énormes sur grand écran).
+     Seule une marge latérale fluide reste : 16 px au téléphone, 48 px max. */
+  --contenu: none;
+  --marge-page: clamp(1rem, 3vw, 3rem);
+  --colonnes: 12;
+  --gouttiere: var(--e-6);
+  /* Largeur minimale d'une colonne de vignettes dans une grille auto-remplie.
+     Un seul jeton, pour que les blocs denses partagent la meme mesure au lieu
+     d'en improviser une chacun — c'etait le defaut releve a l'audit. */
+  --colonne-min: 18rem;
+
+  /* --- Mesures --------------------------------------------------- */
+  --mesure-prose: 66ch;
+
+  /* --- Rôles de surface -----------------------------------------
+     Le site n'a qu'UN thème : le papier beige. Pas de bascule
+     automatique sur le réglage du système, qui affichait un thème
+     sombre non demandé sur les machines configurées ainsi. */
+  --fond: var(--n-50);
+  --surface: var(--n-0);
+  --surface-alt: var(--n-100);
+  --texte: var(--n-900);
+  --texte-2: var(--n-600);
+  --texte-3: var(--n-500);
+}
+
+
+/* ================================================================== */
+/* Base                                                                */
+/* ================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Un élément masqué (attribut hidden) l'est toujours, même si son style lui
+   donne un display : sinon une date passée masquée par script restait
+   visible (constaté le 2026-10-15 sur l'étiquette de statut des fiches). */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--f-texte);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  /* Ancres internes (ex. le bouton « Découvrir » du héros) : un défilement
+     qui glisse plutôt qu'un saut sec. Neutralisé par la règle
+     `prefers-reduced-motion` plus bas (`scroll-behavior: auto`). */
+  scroll-behavior: smooth;
+  /* Une ancre atterrit SOUS l'en-tête collant : Entete.astro publie sa hauteur
+     visible dans `--entete-decalage` (0 quand la barre est rangée). */
+  scroll-padding-top: var(--entete-decalage, 0px);
+}
+
+body {
+  margin: 0;
+  font-size: var(--t-md);
+  line-height: var(--i-prose);
+  font-optical-sizing: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 2px;
+  border-radius: var(--r-1);
+}
+
+/**
+ * Cibles tactiles. Sur un appareil tactile, une zone cliquable doit faire au
+ * moins 44 px de haut : mesuré à 375 px, les liens de navigation tombaient à
+ * 21 px, les liens de pied à 15 px. On agrandit la ZONE sans toucher au corps
+ * du texte, donc la densité visuelle est préservée.
+ *
+ * Ciblé sur `pointer: coarse` : au clavier et à la souris, la précision est
+ * suffisante et l'espacement resterait inutilement lâche.
+ */
+@media (pointer: coarse) {
+  a,
+  button,
+  [role='tab'] {
+    min-height: 44px;
+  }
+  /* Les liens en ligne dans un paragraphe sont exclus : les agrandir
+     casserait l'interligne de la prose. */
+  .prose a {
+    min-height: 0;
+  }
+}
+
+/*
+ * Mouvement réduit : RÉDUIRE, pas supprimer.
+ *
+ * L'ancien interrupteur `*` ramenait les durées à 0,01 ms mais laissait les
+ * RETARDS en place : un élément attendait encore sa cascade, puis sautait.
+ * Ici on agit sur les jetons : aucun trajet, aucune cascade, aucun trait qui
+ * se dessine (il est déjà tracé), et tout changement d'état devient un fondu
+ * de --d-court. Un composant qui écrit ses transitions avec les jetons est
+ * donc correct sans rien ajouter.
+ *
+ * Deux filets restent globaux :
+ *   - aucun retard, nulle part : rien n'attend ;
+ *   - aucune animation @keyframes ne tourne (rien ne boucle). Un état qui doit
+ *     s'annoncer passe par une transition d'opacité, pas par une animation.
+ *
+ * Sans JavaScript et en mouvement réduit, la classe `mouvement` est absente de
+ * <html> : aucun état de départ masqué ne s'applique (voir Base.astro).
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-long: var(--d-court);
+    --d-moyen: var(--d-court);
+    --d-lent: var(--d-court);
+    --d-trace: 0ms;
+    --d-pas: 0ms;
+    --trajet: 0px;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ================================================================== */
+/* Primitive 1 — le trait de crayon : [data-trace]                     */
+/* ================================================================== */
+
+/*
+ * Le seul geste d'arrivée du site. Un trait SVG porte `data-trace` et
+ * `pathLength="1"` ; il se dessine UNE fois quand il entre dans l'écran.
+ *
+ *   <path d="…" pathLength="1" data-trace />
+ *   <path d="…" pathLength="1" data-trace style="--i:2" />   (retard : 2 × --d-pas)
+ *
+ * - L'observateur unique vit dans src/scripts/mouvement.ts (importé par
+ *   Base.astro) : il pose `est-trace` SUR LE TRAIT, jamais sur une section.
+ * - L'état masqué n'existe que sous `html.mouvement` : sans JS, en mouvement
+ *   réduit ou si l'observateur ne se déclenche jamais, le trait est affiché
+ *   déjà tracé. Au pire il manque un ornement, jamais du contenu.
+ * - `pathLength="1"` est OBLIGATOIRE (sinon le tiret mesure 1 px), et jamais
+ *   avec `vector-effect="non-scaling-stroke"`, qui coupe le trait en tirets.
+ * - Au plus UN trait qui se dessine par section (DESIGN.md, « Mouvement »).
+ */
+html.mouvement [data-trace] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--d-trace) var(--courbe);
+  transition-delay: calc(min(var(--i, 0), var(--cascade-max)) * var(--d-pas));
+}
+html.mouvement [data-trace]:not(.est-trace) {
+  stroke-dashoffset: 1;
+}
+
+/* ================================================================== */
+/* Surlignage croisé des stades                                        */
+/* ================================================================== */
+
+/*
+ * L'Échelle annonce le stade survolé ou choisi (évènement `lv:stade`) ;
+ * mouvement.ts le recopie dans `data-stade-actif` sur <html>. Seuls les
+ * éléments qui portent DÉJÀ `data-stade` réagissent, et seulement dans un
+ * conteneur marqué `data-stade-groupe` : les autres stades du groupe
+ * s'estompent, celui qui correspond reste plein. Opacité seule : aucun
+ * décalage. Instantané en mouvement réduit.
+ */
+[data-stade-groupe] > [data-stade] {
+  transition: opacity var(--d-court) var(--courbe);
+}
+html:not(.mouvement) [data-stade-groupe] > [data-stade] {
+  transition: none;
+}
+html[data-stade-actif] [data-stade-groupe] > [data-stade] {
+  opacity: 0.35;
+}
+html[data-stade-actif='1'] [data-stade-groupe] > [data-stade='1'],
+html[data-stade-actif='2'] [data-stade-groupe] > [data-stade='2'],
+html[data-stade-actif='3'] [data-stade-groupe] > [data-stade='3'],
+html[data-stade-actif='4'] [data-stade-groupe] > [data-stade='4'],
+html[data-stade-actif='5'] [data-stade-groupe] > [data-stade='5'],
+html[data-stade-actif='6'] [data-stade-groupe] > [data-stade='6'] {
+  opacity: 1;
+}
+
+/* ================================================================== */
+/* Primitive 2 — le dépli (accordéon)                                  */
+/* ================================================================== */
+
+/*
+ * `grid-template-rows: 0fr → 1fr` anime la hauteur sans jamais la mesurer.
+ * `visibility` retire vraiment le contenu replié du clavier et des lecteurs
+ * d'écran (ce que `overflow: hidden` seul ne fait pas) ; son retard à la
+ * fermeture laisse le repli finir avant l'escamotage.
+ *
+ *   <div class="famille" data-ouvert="false">
+ *     <button aria-expanded="false" aria-controls="v-1">Titre</button>
+ *     <div class="depli" id="v-1">
+ *       <div class="depli__corps"> … contenu … </div>
+ *     </div>
+ *   </div>
+ *
+ * Ouvert quand l'un de ces trois cas est vrai (au choix du composant) :
+ *   - `.depli[data-ouvert='true']`                (le volet lui-même)
+ *   - `[data-ouvert='true'] > .depli`              (son parent direct)
+ *   - `[aria-expanded='true'] + .depli`            (le bouton juste avant)
+ * Le script du composant ne fait que basculer l'attribut, et garde
+ * `aria-expanded` à jour sur le bouton.
+ */
+.depli {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--d-long) var(--courbe);
+}
+.depli__corps {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear var(--d-long);
+}
+:is(.depli[data-ouvert='true'], [data-ouvert='true'] > .depli, [aria-expanded='true'] + .depli) {
+  grid-template-rows: 1fr;
+}
+:is(.depli[data-ouvert='true'], [data-ouvert='true'] > .depli, [aria-expanded='true'] + .depli)
+  > .depli__corps {
+  visibility: visible;
+  transition: visibility 0s;
+}
+/* Mouvement réduit : la hauteur change d'un coup. */
+@media (prefers-reduced-motion: reduce) {
+  .depli,
+  .depli__corps {
+    transition: none;
+  }
+}
+
+/* ================================================================== */
+/* La grille                                                           */
+/* ================================================================== */
+
+/* Le conteneur : centre le contenu et tient les marges latérales. */
+.enveloppe {
+  max-width: var(--contenu);
+  margin-inline: auto;
+  padding-inline: var(--marge-page);
+}
+
+/* La grille de douze colonnes. Tout élément placé dedans s'aligne sur des
+   colonnes réelles — jamais sur une largeur qu'il aurait choisie seul. */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  gap: var(--gouttiere);
+}
+
+/* Portées disponibles. Ensemble FINI et documenté : c'est ce qui distingue
+   un système d'une suite de valeurs improvisées. */
+.g-1-12 { grid-column: 1 / -1; }
+.g-1-8  { grid-column: 1 / 9; }
+.g-1-7  { grid-column: 1 / 8; }
+.g-1-6  { grid-column: 1 / 7; }
+.g-1-5  { grid-column: 1 / 6; }
+.g-1-4  { grid-column: 1 / 5; }
+.g-1-3  { grid-column: 1 / 4; }
+.g-4-9  { grid-column: 4 / 10; }
+.g-5-8  { grid-column: 5 / 9; }
+.g-5-12 { grid-column: 5 / -1; }
+.g-6-12 { grid-column: 6 / -1; }
+.g-7-12 { grid-column: 7 / -1; }
+.g-8-12 { grid-column: 8 / -1; }
+.g-9-12 { grid-column: 9 / -1; }
+.g-4-7  { grid-column: 4 / 8; }
+
+/* Sous 60 rem, la grille se réduit à quatre colonnes et les portées larges
+   passent en pleine largeur : la discipline tient, la mise en page respire. */
+@media (max-width: 60rem) {
+  :root {
+    --colonnes: 4;
+  }
+  .grille {
+    gap: var(--e-5);
+  }
+  .g-1-8, .g-1-7, .g-1-6, .g-1-5, .g-4-9, .g-5-8, .g-5-12,
+  .g-6-12, .g-7-12, .g-8-12, .g-9-12, .g-4-7 {
+    grid-column: 1 / -1;
+  }
+  .g-1-4, .g-1-3 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ================================================================== */
+/* Rôles typographiques                                                */
+/* ================================================================== */
+
+.titre-page,
+.titre-section,
+.titre-bloc,
+.titre-accueil {
+  font-family: var(--f-titre);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+/*
+ * Le sous-titre d'une section de l'accueil : une seule forme pour toutes
+ * (étape 2, 2026-10-11). Encre, pas bleu : le bleu dit « cliquable ».
+ */
+.chapo-section {
+  margin: var(--e-6) 0 0;
+  max-width: 46ch;
+  font-family: var(--f-titre);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: var(--i-titre);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+  color: var(--texte);
+}
+[data-fond='encre'] .chapo-section {
+  color: rgba(252, 249, 242, 0.86);
+}
+.titre-accueil {
+  font-size: var(--t-5xl);
+  font-weight: 700;
+  line-height: var(--i-serre);
+  letter-spacing: -0.033em;
+}
+.titre-page {
+  font-size: var(--t-3xl);
+  font-weight: 700;
+  line-height: var(--i-serre);
+  letter-spacing: -0.028em;
+}
+.titre-section {
+  font-size: var(--t-2xl);
+  font-weight: 600;
+  line-height: var(--i-titre);
+}
+.titre-bloc {
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: var(--i-titre);
+  letter-spacing: -0.015em;
+}
+
+/* La donnée : identifiants, dates, montants, métadonnées. */
+.donnee {
+  font-family: var(--f-donnee);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+/*
+ * `.etiquette` était définie deux fois : ici en simple texte, et dans
+ * brut.css en pastille bordée (border + fond + padding). brut.css est importé
+ * plus haut dans ce même fichier, donc cette règle-ci — plus tardive dans la
+ * cascade, même spécificité — gagnait toujours : la pastille bordée conçue
+ * pour « à vérifier », les compteurs et les numéros de section ne s'affichait
+ * nulle part sur le site, silencieusement remplacée par un texte nu. Un seul
+ * système : voir brut.css.
+ */
+
+/**
+ * Acronymes. Aucune des trois familles ne fournit de vraies petites capitales
+ * en version libre ; c'est l'alternative documentée dans DESIGN.md. Le corps
+ * réduit et l'interlettrage évitent que SATT ou CIFRE ne « crient » au milieu
+ * d'un paragraphe.
+ */
+.sigle {
+  font-size: 0.92em;
+  letter-spacing: 0.04em;
+  font-weight: 560;
+  font-feature-settings: 'case' 1;
+}
+
+/* ================================================================== */
+/* Prose — on enseigne                                                 */
+/* ================================================================== */
+
+.prose {
+  font-family: var(--f-texte);
+  font-size: var(--t-md);
+  line-height: var(--i-prose);
+  max-width: var(--mesure-prose);
+}
+.prose > * + * {
+  margin-top: var(--e-4);
+}
+.prose h2 {
+  font-family: var(--f-titre);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: var(--i-titre);
+  letter-spacing: -0.015em;
+  margin-top: var(--e-10);
+  margin-bottom: var(--e-3);
+}
+.prose h3 {
+  font-family: var(--f-titre);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  margin-top: var(--e-6);
+  margin-bottom: var(--e-2);
+}
+.prose :where(a) {
+  color: var(--primaire-texte);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.prose :where(a):hover {
+  text-decoration-thickness: 2px;
+}
+.prose :where(ul, ol) {
+  padding-left: var(--e-5);
+}
+.prose :where(li) + :where(li) {
+  margin-top: var(--e-1);
+}
+
+/* ================================================================== */
+/* Densité — on liste                                                  */
+/* ================================================================== */
+
+.dense {
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+  line-height: var(--i-dense);
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+  line-height: var(--i-dense);
+}
+.tableau th {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--t-2xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--f-donnee);
+  color: var(--texte-2);
+  padding: var(--e-2) var(--e-3);
+  border-bottom: 1px solid var(--n-300);
+  white-space: nowrap;
+}
+.tableau td {
+  padding: var(--e-2) var(--e-3);
+  border-bottom: 1px solid var(--filet);
+  vertical-align: baseline;
+}
+.tableau tbody tr {
+  background: var(--surface);
+  transition: background-color var(--d-court) var(--courbe);
+}
+.tableau tbody tr:hover {
+  background: var(--surface-alt);
+}
+.tableau .num {
+  font-family: var(--f-donnee);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Sur mobile, le tableau devient une pile d'enregistrements étiquetés.
+   Pas de défilement horizontal : le brief l'exclut explicitement. */
+@media (max-width: 40rem) {
+  .tableau--repliable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tableau--repliable tr {
+    display: block;
+    border-bottom: 2px solid var(--n-300);
+    padding: var(--e-2) 0;
+  }
+  .tableau--repliable td {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--e-3);
+    border: 0;
+    padding: var(--e-1) var(--e-3);
+  }
+  .tableau--repliable td::before {
+    content: attr(data-libelle);
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .tableau--repliable .num {
+    text-align: left;
+  }
+}
+
+/* ================================================================== */
+/* Pastilles de stade                                                  */
+/* ================================================================== */
+
+/* La couleur ne porte jamais le sens seule : la pastille contient toujours
+   le libellé du stade. Le numéro donne un second repère, non chromatique. */
+.pastille-stade {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e-2);
+  padding: 0.15rem var(--e-2);
+  border-radius: var(--r-1);
+  font-family: var(--f-titre);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.pastille-stade .rang {
+  font-family: var(--f-donnee);
+  font-weight: 400;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================== */
+/* Statuts de donnée — la couleur ne signale que les exceptions        */
+/* ================================================================== */
+
+.statut {
+  display: inline-block;
+  padding: 0.15rem var(--e-2);
+  border-radius: var(--r-1);
+  font-family: var(--f-donnee);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.statut--verifie {
+  background: var(--n-900);
+  color: var(--n-0);
+}
+.statut--non-verifie {
+  color: var(--texte-3);
+  border: 1px dashed currentColor;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.statut--a-verifier {
+  color: var(--statut-a-verifier-texte);
+  border: 1px solid currentColor;
+}
+.statut--perime {
+  color: var(--statut-perime-texte);
+  border: 1px solid currentColor;
+}
+
+/*
+ * Plaque de logo foncée : la marque n'existe qu'en blanc (fichier
+ * `public/logos/<id>.sombre.*`, lib/organisations.ts, estLogoSombre). Elle
+ * l'emporte sur le fond blanc des plaques de chaque composant.
+ */
+.plaque-sombre {
+  background: var(--n-900) !important;
+  border-radius: var(--r-1);
+}
+
+/* ================================================================== */
+/* Contrôles                                                           */
+/* ================================================================== */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  padding: var(--e-2) var(--e-4);
+  border-radius: var(--r-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--d-court) var(--courbe),
+    border-color var(--d-court) var(--courbe),
+    color var(--d-court) var(--courbe);
+}
+.bouton--primaire {
+  background: var(--primaire);
+  color: #ffffff;
+}
+.bouton--primaire:hover {
+  background: color-mix(in oklab, var(--primaire) 85%, #000);
+}
+.bouton--secondaire {
+  background: var(--surface);
+  color: var(--texte);
+  border-color: var(--bordure-champ);
+}
+.bouton--secondaire:hover {
+  background: var(--surface-alt);
+}
+.bouton--discret {
+  background: transparent;
+  color: var(--primaire-texte);
+}
+.bouton--discret:hover {
+  background: var(--surface-alt);
+}
+
+/*
+ * Champ de saisie. Nom canonique : `.saisie`.
+ * L'ancien nom `.champ` ne vise plus que les vrais contrôles (input, select,
+ * textarea) : la fiche organisation emploie `.champ` pour ses lignes <dt>/<dd>
+ * et héritait jusqu'ici d'une bordure, d'un fond et d'une police de champ.
+ * Nouveau code : `.saisie`. `.champ` reste le temps que le guide de style migre.
+ */
+.saisie,
+:where(input, select, textarea).champ {
+  font-family: var(--f-titre);
+  font-size: var(--t-base);
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--bordure-champ);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--texte);
+  width: 100%;
+}
+.saisie::placeholder,
+:where(input, textarea).champ::placeholder {
+  color: var(--texte-3);
+}
+.saisie:focus-visible,
+:where(input, select, textarea).champ:focus-visible {
+  border-color: var(--primaire);
+  outline: 2px solid var(--primaire);
+  outline-offset: 1px;
+}
+
+.filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  padding: var(--e-1) var(--e-3);
+  border: 1px solid var(--bordure-champ);
+  border-radius: var(--r-2);
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  transition:
+    background-color var(--d-court) var(--courbe),
+    border-color var(--d-court) var(--courbe);
+}
+.filtre[aria-pressed='true'] {
+  background: var(--primaire);
+  border-color: var(--primaire);
+  color: #ffffff;
+}
+
+/* ================================================================== */
+/* Conteneurs                                                          */
+/* ================================================================== */
+
+/*
+ * Encart : un bloc blanc bordé. Nom canonique : `.encart`.
+ * L'ancien nom global `.fiche` enveloppait AUSSI toute la page organisation
+ * (organisation/[id].astro, `<div class="fiche">`), qui prenait une bordure et
+ * un rembourrage non voulus. `.fiche` ne vaut plus que pour un enfant direct
+ * d'une `.grille` (le guide de style) ; nouveau code : `.encart`.
+ */
+.encart,
+:where(.grille) > .fiche {
+  background: var(--surface);
+  border: 1px solid var(--filet);
+  border-radius: var(--r-2);
+  padding: var(--e-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==================================================================
+   Ancienne couche « vivante » — RETIRÉE
+   ------------------------------------------------------------------
+   Ombres floues, dégradés, bento, halo en boucle, révélation [data-monte],
+   boutons .btn, cartes .relief et tuiles .tuile : aucun n'était employé,
+   sauf .tuile, qui fuyait sur TuileOrga (ombre douce et soulèvement à la
+   place de la pression .presse). Décision du propriétaire : on retire.
+   Le relief du site, c'est l'ombre dure de brut.css ; le mouvement, ce sont
+   les jetons et les deux primitives plus haut.
+
+   Ses deux jetons de mouvement survivent, DÉPRÉCIÉS, dans le :root du haut
+   (--d-lent, --rebond) : ils doivent précéder la règle de mouvement réduit
+   pour que celle-ci puisse les surcharger.
+   ================================================================== */

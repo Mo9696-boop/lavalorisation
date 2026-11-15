@@ -1,0 +1,680 @@
+---
+import { estLogoSombre } from '../lib/organisations';
+/**
+ * Parcours types — quatre enchaînements de dispositifs posés sur les six
+ * stades (src/data/parcours, vérifiés par src/lib/parcours.ts).
+ *
+ * Une piste par parcours : les six colonnes des stades, de gauche à droite
+ * (de haut en bas au téléphone), un rail qui relie les étapes, et à chaque
+ * étape un bouton vers la fiche du dispositif — logo de l'opérateur (ou
+ * pictogramme de la catégorie), nom, montant LU DANS LA FICHE posé sur une
+ * barre à l'échelle commune 1 k€ – 100 M€. Une colonne vide reste visible :
+ * un parcours peut sauter un stade.
+ *
+ * Quatre onglets pour passer d'un parcours à l'autre. Sans script, les quatre
+ * pistes s'affichent l'une sous l'autre, chacune sous son titre.
+ *
+ * Mouvement : le rail se trace ([data-trace]) puis les étapes se posent, une
+ * fois, à l'entrée dans l'écran. Sous `html.mouvement` seulement : en
+ * mouvement réduit, la figure est d'emblée complète.
+ *
+ * En tête, un paragraphe dit simplement ce que montre la figure (demande du
+ * propriétaire, 2026-10-15 ; il remplace la mention « Exemple de parcours »).
+ *
+ * `compact` : pour l'accueil de /financement — sans la phrase « pourquoi »,
+ * avec un titre de section et un lien vers /financement/parcours.
+ */
+import Icone from './Icone.astro';
+import { PICTOGRAMMES, tousLesParcours } from '../lib/parcours';
+
+interface Props {
+  compact?: boolean;
+  /** Préfixe des id, si le composant apparaît deux fois sur une page. */
+  prefixe?: string;
+}
+const { compact = false, prefixe = 'pt' } = Astro.props;
+
+const liste = await tousLesParcours();
+const deux = (n: number) => String(n).padStart(2, '0');
+/* Le centre de la colonne k (1 à 6), en tenant compte des gouttières. */
+const centre = (k: number) => `calc((100% - 5 * var(--gout)) / 6 * ${k - 0.5} + ${k - 1} * var(--gout))`;
+---
+
+<section
+  class:list={['parcours-types', compact && 'parcours-types--compact']}
+  aria-labelledby={compact ? `${prefixe}-titre` : undefined}
+  aria-label={compact ? undefined : 'Parcours types'}
+  data-parcours-types
+>
+  {
+    compact && (
+      <div class="parcours-types__entete">
+        <h2 class="titre-bloc" id={`${prefixe}-titre`}>Parcours types</h2>
+        <a class="parcours-types__plus" href="/financement/parcours">
+          En détail
+          <Icone nom="fleche" taille={18} />
+        </a>
+      </div>
+    )
+  }
+
+  <p class="parcours-types__explication">
+    Un projet de recherche a besoin de plusieurs financements avant d’arriver sur le marché, un à chaque
+    étape. Voici quatre exemples, un par type de projet. À chaque stade, un financement qui existe, avec son
+    montant ; cliquez dessus pour ouvrir sa fiche. Ce sont des exemples : chaque projet suit son propre chemin.
+  </p>
+
+  <div class="parcours-types__onglets" role="tablist" aria-label="Choisir un parcours" hidden data-onglets>
+    {
+      liste.map((p, i) => (
+        <button
+          type="button"
+          class="parcours-types__onglet"
+          role="tab"
+          id={`${prefixe}-onglet-${p.id}`}
+          aria-controls={`${prefixe}-panneau-${p.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-onglet
+        >
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d={PICTOGRAMMES[p.pictogramme]} />
+          </svg>
+          <span class="parcours-types__onglet-nom">{p.titre}</span>
+          <span class="parcours-types__onglet-n">{p.etapes.length} étapes</span>
+        </button>
+      ))
+    }
+  </div>
+
+
+  {
+    liste.map((p, i) => (
+      <div
+        class="parcours-types__panneau"
+        id={`${prefixe}-panneau-${p.id}`}
+        role="tabpanel"
+        aria-labelledby={`${prefixe}-onglet-${p.id}`}
+        data-panneau
+        data-defaut={i === 0 ? '' : undefined}
+      >
+        <h3 class="parcours-types__titre-piste">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d={PICTOGRAMMES[p.pictogramme]} />
+          </svg>
+          {p.titre}
+        </h3>
+
+        <div
+          class="piste"
+          style={`--de: ${centre(p.premier)}; --a: ${centre(p.dernier)}`}
+        >
+          <svg class="piste__rail piste__rail--h" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 2H100" pathLength="1" data-trace data-rail />
+          </svg>
+          <svg class="piste__rail piste__rail--v" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M2 0V100" pathLength="1" data-trace data-rail />
+          </svg>
+
+          <ol class="piste__colonnes">
+            {p.colonnes.map((c) => (
+              <li
+                class:list={['colonne', c.etapes.length === 0 && 'colonne--vide']}
+                style={`--c: var(--stade-${c.n}); --c-texte: var(--stade-${c.n}-texte)`}
+              >
+                <p class="colonne__stade">
+                  <span class="colonne__num">{deux(c.n)}</span>
+                  <span class="colonne__nom">{c.nom}</span>
+                  {c.etapes.length === 0 && <span class="sr-only">(pas d'étape à ce stade dans cet exemple)</span>}
+                </p>
+                <span class="colonne__point" aria-hidden="true" />
+                {c.etapes.length > 0 && (
+                  <ol class="colonne__etapes">
+                    {c.etapes.map((e) => (
+                      <li class="etape" style={`--i: ${p.etapes.indexOf(e)}`}>
+                        <a class="presse noeud" href={e.href}>
+                          <span class="noeud__tete">
+                            <span class:list={['noeud__logo', estLogoSombre(e.logo) && 'plaque-sombre']}>
+                              {e.logo ? (
+                                <img src={e.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                              ) : (
+                                <Icone nom={e.icone} taille={22} />
+                              )}
+                            </span>
+                            <span class="noeud__op">{e.operateur ?? e.categorie}</span>
+                          </span>
+                          <span class="noeud__nom">{e.nom}</span>
+                          {e.montant && (
+                            <span class="noeud__montant">
+                              {e.barre && (
+                                <span class="noeud__piste" aria-hidden="true">
+                                  <span
+                                    class:list={[
+                                      'noeud__bande',
+                                      !e.barre.plein && 'noeud__bande--pale',
+                                    ]}
+                                    style={`left:${e.barre.de}%; width:${Math.max(e.barre.a - e.barre.de, 2)}%`}
+                                  />
+                                  {!e.barre.ouvert && <span class="noeud__repere" style={`left:${e.barre.a}%`} />}
+                                </span>
+                              )}
+                              <span class="noeud__valeur">{e.montant}</span>
+                            </span>
+                          )}
+                          {!compact && <span class="noeud__pourquoi">{e.pourquoi}</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    ))
+  }
+
+  <p class="parcours-types__legende">
+    Barres : montant publié par chaque fiche, échelle 1 k€ – 100 M€ · sans barre, la fiche ne publie pas de montant
+  </p>
+</section>
+
+<script>
+  import { mouvementPermis, quandVisible, retracer } from '../scripts/mouvement';
+
+  document.querySelectorAll<HTMLElement>('[data-parcours-types]').forEach((racine) => {
+    const onglets = [...racine.querySelectorAll<HTMLButtonElement>('[data-onglet]')];
+    const panneaux = [...racine.querySelectorAll<HTMLElement>('[data-panneau]')];
+    const barre = racine.querySelector<HTMLElement>('[data-onglets]');
+    if (!onglets.length || !barre) return;
+
+    /* Les étapes se posent une fois, quand leur piste entre dans l'écran.
+       `data-pret` n'est posé que par ce script : sans lui, rien n'est masqué. */
+    const jouer = (p: HTMLElement) => {
+      p.dataset.pret = '';
+      quandVisible(p, (el) => el.classList.add('est-joue'));
+    };
+
+    const choisir = (i: number, focus = false) => {
+      onglets.forEach((o, k) => {
+        const actif = k === i;
+        o.setAttribute('aria-selected', String(actif));
+        o.tabIndex = actif ? 0 : -1;
+        panneaux[k].hidden = !actif;
+      });
+      if (focus) onglets[i].focus();
+      const p = panneaux[i];
+      if (mouvementPermis() && p.classList.contains('est-joue')) {
+        /* Rejouer la pose : retour à l'état de départ, puis repose. */
+        p.classList.remove('est-joue');
+        void p.offsetWidth;
+        p.classList.add('est-joue');
+        p.querySelectorAll('[data-rail]').forEach((r) => retracer(r));
+      }
+    };
+
+    racine.classList.add('est-onglets');
+    barre.hidden = false;
+    panneaux.forEach(jouer);
+    choisir(0);
+
+    onglets.forEach((o, i) => {
+      o.addEventListener('click', () => choisir(i));
+      o.addEventListener('keydown', (e) => {
+        const n = onglets.length;
+        let j = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j < 0) return;
+        e.preventDefault();
+        choisir(j, true);
+      });
+    });
+  });
+</script>
+
+<style>
+  .parcours-types {
+    --gout: var(--e-3);
+    --tete-col: 3rem;
+    --point: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-5);
+    min-width: 0;
+  }
+
+  .parcours-types__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e-2) var(--e-4);
+  }
+  .parcours-types__plus {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--texte);
+  }
+
+  /* ---------------- Onglets ---------------- */
+  .parcours-types__onglets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+  .parcours-types__onglets[hidden] {
+    display: none;
+  }
+  .parcours-types__onglet {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0 var(--e-3);
+    min-height: 44px;
+    padding: var(--e-3) var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    background: var(--n-0);
+    color: var(--texte);
+    box-shadow: var(--dure-1);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe),
+      background-color var(--d-court) var(--courbe);
+  }
+  .parcours-types__onglet svg {
+    grid-row: 1 / 3;
+  }
+  .parcours-types__onglet:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--encre);
+  }
+  .parcours-types__onglet:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .parcours-types__onglet[aria-selected='true'] {
+    background: var(--encre);
+    color: var(--n-0);
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .parcours-types__onglet-nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+  .parcours-types__onglet-n {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .parcours-types__onglet,
+    .parcours-types__onglet:hover,
+    .parcours-types__onglet[aria-selected='true'] {
+      transform: none;
+    }
+  }
+
+  .parcours-types__explication {
+    margin: 0;
+    max-width: 62ch;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    line-height: var(--i-texte, 1.55);
+    color: var(--texte);
+  }
+
+  /* ---------------- Panneaux ---------------- */
+  .parcours-types__panneau + .parcours-types__panneau {
+    margin-top: var(--e-8);
+  }
+  .parcours-types.est-onglets .parcours-types__panneau + .parcours-types__panneau {
+    margin-top: 0;
+  }
+  .parcours-types__titre-piste {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-4);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  /* Avec les onglets, le titre est dit par l'onglet : on le garde pour les
+     lecteurs d'écran seulement. */
+  .parcours-types.est-onglets .parcours-types__titre-piste {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------------- La piste ---------------- */
+  .piste {
+    position: relative;
+  }
+  .piste__rail {
+    position: absolute;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .piste__rail path {
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 4;
+  }
+  .piste__rail--h {
+    top: calc(var(--tete-col) + var(--e-2) + var(--point) / 2 - 2px);
+    left: var(--de);
+    width: calc(var(--a) - var(--de));
+    height: 4px;
+  }
+  .piste__rail--v {
+    display: none;
+  }
+
+  .piste__colonnes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--gout);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .colonne {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    min-width: 0;
+  }
+  .colonne__stade {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: var(--tete-col);
+    margin: 0;
+    padding-top: var(--e-2);
+    border-top: 6px solid var(--c);
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1.15;
+    overflow: hidden;
+  }
+  .colonne__num {
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--c-texte);
+  }
+  .colonne__nom {
+    overflow-wrap: break-word;
+  }
+  .colonne__point {
+    position: relative;
+    display: block;
+    height: var(--point);
+  }
+  .colonne__point::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: -0.5625rem 0 0 -0.5625rem;
+    border: 3px solid var(--encre);
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .colonne--vide .colonne__point::before {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin: -0.3125rem 0 0 -0.3125rem;
+    border-width: 2px;
+    border-color: var(--encre-4);
+    background: var(--fond);
+  }
+  .colonne--vide .colonne__stade {
+    border-top-color: color-mix(in oklab, var(--c) 35%, var(--n-200));
+    color: var(--texte-3);
+  }
+
+  .colonne__etapes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .etape {
+    min-width: 0;
+  }
+
+  /* ---------------- Le nœud : un bouton vers la fiche ---------------- */
+  .noeud {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    height: 100%;
+    padding: var(--e-3);
+    border-top: 6px solid var(--c);
+  }
+  .noeud__tete {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-width: 0;
+  }
+  .noeud__logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 3px;
+    border: 1px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: #fff;
+    color: var(--n-900);
+  }
+  .noeud__logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .noeud__op {
+    min-width: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-2xs);
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--texte-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .noeud__nom {
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .noeud:hover .noeud__nom {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .noeud__montant {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .noeud__piste {
+    position: relative;
+    display: block;
+    height: 8px;
+    background: var(--encre-lavis);
+  }
+  .noeud__bande {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--encre-1);
+  }
+  /* « Jusqu'à » ou « dès » : une borne n'est pas publiée, la bande pâlit. */
+  .noeud__bande--pale {
+    background: var(--encre-3);
+  }
+  .noeud__repere {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--encre-1);
+  }
+  .noeud__valeur {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .noeud__pourquoi {
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: 1.35;
+    color: var(--texte-2);
+  }
+  /* Les parcours sont des exemples : aucun statut d'appel n'y figure
+     (il se lit sur la fiche, à jour). */
+
+  .parcours-types__legende {
+    margin: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-2);
+  }
+
+  /* Compact : cartes resserrées. */
+  .parcours-types--compact .noeud {
+    padding: var(--e-2) var(--e-3) var(--e-3);
+  }
+  .parcours-types--compact .noeud__nom {
+    font-size: var(--t-sm);
+  }
+
+  /* ---------------- Mouvement : les étapes se posent ----------------
+     Sous html.mouvement ET data-pret (posé par le script) : en mouvement
+     réduit ou sans script, tout est affiché d'emblée. */
+  :global(html.mouvement) .parcours-types__panneau[data-pret] .etape,
+  :global(html.mouvement) .parcours-types__panneau[data-pret] .colonne__point::before {
+    transition:
+      opacity 320ms var(--courbe),
+      transform 420ms var(--courbe);
+    transition-delay: calc(250ms + var(--i, 0) * 110ms);
+  }
+  :global(html.mouvement) .parcours-types__panneau[data-pret]:not(.est-joue) .etape {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  :global(html.mouvement) .parcours-types__panneau[data-pret]:not(.est-joue) .colonne:not(.colonne--vide) .colonne__point::before {
+    transform: scale(0);
+  }
+  :global(html.mouvement) .parcours-types__panneau[data-pret]:not(.est-joue) .etape,
+  :global(html.mouvement) .parcours-types__panneau[data-pret]:not(.est-joue) .colonne__point::before {
+    transition: none;
+  }
+
+  /* ---------------- Tablette : quatre onglets sur deux rangs ---------------- */
+  @media (max-width: 70rem) {
+    .parcours-types__onglets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------------- Téléphone : la piste se redresse ---------------- */
+  @media (max-width: 52rem) {
+    .parcours-types {
+      --rail-x: 0.875rem;
+    }
+    .piste__rail--h {
+      display: none;
+    }
+    .piste__rail--v {
+      display: block;
+      top: var(--e-3);
+      left: calc(var(--rail-x) - 2px);
+      width: 4px;
+      /* Hauteur explicite : un SVG garde son ratio et ignorerait top + bottom. */
+      height: calc(100% - var(--e-3) - var(--e-6));
+    }
+    .piste__colonnes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-5);
+    }
+    /* Un stade sans étape reste visible, sur une ligne pâle : le saut se voit. */
+    .colonne {
+      display: grid;
+      grid-template-columns: calc(var(--rail-x) * 2) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: var(--e-3);
+      row-gap: var(--e-2);
+    }
+    .colonne__point {
+      grid-column: 1;
+      grid-row: 1;
+      height: auto;
+    }
+    .colonne__stade {
+      grid-column: 2;
+      grid-row: 1;
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--e-2);
+      height: auto;
+      padding: 0;
+      border-top: 0;
+      font-size: var(--t-sm);
+    }
+    .colonne__etapes {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .parcours-types__onglet {
+      padding: var(--e-2) var(--e-3);
+    }
+    .parcours-types__onglet-nom {
+      font-size: var(--t-sm);
+    }
+  }
+</style>

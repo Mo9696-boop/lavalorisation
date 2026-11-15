@@ -1,0 +1,61 @@
+# Village by CA — B³ Le Village by CA Vierzon (site propre).
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-b3-village-by-ca-vierzon"
+nom: "B³ Le Village by CA Vierzon"
+nom_complet: "SCIC B3 Village by CA Vierzon"
+sigle: null
+type: "accelerateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "948238134"
+siret: "94823813400019"
+date_creation: null
+remplace_par: null
+region: "Centre-Val de Loire"
+departement: "18"
+adresse: "RUE DE LA SOCIETE FRANCAISE 18100 VIERZON"
+chef_de_file: null
+rattachement: "Réseau Le Village by CA (Crédit Agricole)"
+nature: "Société coopérative d’intérêt collectif (SCIC) par actions simplifiée selon ses mentions légales ; catégorie juridique 5710 au répertoire SIRENE"
+ville:
+  - "Vierzon"
+site_web: "https://b3villagebyca.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Village by CA de Vierzon, installé dans le Campus numérique de l’ancienne usine de la Société française : suit des start-up et propose aux entreprises locales des programmes de croissance commerciale."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "11. Incubateurs territoriaux / CEEI / technopoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://b3villagebyca.fr/"
+    titre: "Site officiel — B³ Le Village by CA Vierzon"
+    consulte_le: 2026-09-29
+  - url: "https://b3villagebyca.fr/mentions-legales/"
+    titre: "Mentions légales — B³ Le Village by CA Vierzon"
+    consulte_le: 2026-09-29
+  - url: "https://levillagebyca.com/le-reseau/"
+    titre: "Le réseau — Le Village by CA"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/948238134"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "SIREN repris des mentions légales (948 238 134 R.C.S. Bourges) et confirmé au registre avec le siège (2026-09-29). Site propre, lié depuis le site du réseau : fiche distincte maintenue. Ancien site_web (site national du réseau) remplacé par le site propre."

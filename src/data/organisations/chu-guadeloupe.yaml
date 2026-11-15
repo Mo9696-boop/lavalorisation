@@ -1,0 +1,58 @@
+# Fiche établie le 2026-09-28 à partir de la liste des 33 établissements du Réseau des CHU
+# (reseau-chu.org, qui redirige vers chu-media.info), du site officiel de
+# l'établissement et, pour le SIREN, du registre public (recherche-entreprises.api.gouv.fr).
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: chu-guadeloupe
+nom: "CHU Guadeloupe"
+nom_complet: "Centre Hospitalier Universitaire de la Guadeloupe"
+sigle: "CHU"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "269710414"
+siret: "26971041400013"
+date_creation: null
+remplace_par: null
+region: "Guadeloupe"
+departement: "971"
+adresse: "ROUTE DE CHAUVEL 97139 LES ABYMES"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville:
+  - "Les Abymes"
+site_web: "https://www.chu-guadeloupe.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.chu-media.info/33-chru/chu-pointe-a-pitre/"
+    titre: "CHU Guadeloupe — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-guadeloupe.fr/"
+    titre: "Site officiel — CHU Guadeloupe"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/269710414"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+  - url: "https://www.chu-guadeloupe.fr/portal/mentions-legales/mentions-legales-10-322.html"
+    titre: "Mentions légales — CHU de la Guadeloupe"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Site officiel non relié depuis la fiche du Réseau des CHU ; retenu d’après le titre de sa page d’accueil (« CHU de la Guadeloupe »). Aucune page recherche ou DRCI repérée depuis la page d’accueil. Siège au registre : Les Abymes. Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE LA GUADELOUPE »."

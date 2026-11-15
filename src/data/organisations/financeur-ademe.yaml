@@ -1,0 +1,65 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-ademe"
+nom: "ADEME"
+nom_complet: "Agence de l'environnement et de la maîtrise de l'énergie"
+sigle: "ADEME"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "385290309"
+siret: "38529030900454"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "20 avenue du Grésillé, 49000 Angers"
+chef_de_file: null
+rattachement: null
+nature: "Établissement public à caractère industriel et commercial (mentions légales du site) ; catégorie juridique 4110 au répertoire SIRENE"
+ville:
+  - "Angers"
+site_web: "https://www.ademe.fr/"
+page_utile: "https://www.ademe.fr/nos-missions/financement/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Transition écologique et énergétique"
+  - "Fonds Chaleur renouvelable, Fonds Économie circulaire, Fonds Air-mobilité"
+  - "Opérateur de France 2030 (appels à projets d'innovation et d'industrialisation)"
+  - "Appels à projets de recherche (APR) et soutien aux doctorants"
+mission: "Agence de la transition écologique, l'ADEME conseille, facilite et aide au financement de projets d'entreprises, de collectivités, d'associations et de doctorants. Elle soutient l'innovation et la recherche jusqu'à l'application et au partage des solutions."
+ecosysteme: "Opérateur de France 2030 avec l'ANR, Bpifrance et la Banque des Territoires, sous le pilotage du SGPI. ADEME Investissement, détenue à 100 % par l'État, intervient en fonds propres en s'appuyant sur l'expertise de l'ADEME."
+voies_valorisation:
+  - "Subventions et avances remboursables, de la R&D au démonstrateur industriel"
+  - "Appels à projets de recherche (APR)"
+stades:
+  - "recherche"
+  - "industrialisation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.ademe.fr/"
+    titre: "ADEME — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe.fr/mentions-legales/"
+    titre: "ADEME — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe.fr/nos-missions/financement/"
+    titre: "ADEME — Financer"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=385290309"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — AGENCE DE L ENVIRONNEMENT ET DE LA MAITRISE DE L ENERGIE (ADEME), SIREN 385290309, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN donné par les mentions légales du site (registre du commerce d'Angers n° 385 290 309) ; SIRET du siège et adresse repris du registre. Selon sa page Financer, l'ADEME opère 8,4 Md€ de France 2030 et finance, via ses fonds nationaux, les étapes allant de la recherche à l'industrialisation en passant par les démonstrateurs."
+note_publique: "Selon sa page Financer, l’ADEME opère 8,4 Md€ de France 2030 et finance, via ses fonds nationaux, les étapes de la recherche à l’industrialisation, démonstrateurs compris."

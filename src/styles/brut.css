@@ -1,0 +1,151 @@
+/* ==================================================================
+   Couche « brut » — la forme du site.
+   ==================================================================
+   Bordures franches, ombres sans flou, pression physique au survol.
+   La couleur reste celle du système : le spectre des stades porte du SENS
+   (position dans le parcours), il n'est donc jamais choisi pour décorer.
+
+   Ce que cette couche apporte à la mise en page : une frontière visible.
+   Chaque bloc est délimité au trait, donc on voit où une section s'arrête
+   sans avoir à le déduire d'un blanc ambigu.
+   ================================================================== */
+
+:root {
+  --trait: 2px;
+  --encre: var(--n-900);
+
+  /* Ombres dures : zéro flou, toujours. C'est la signature de la forme. */
+  --dure-1: 4px 4px 0 0 var(--encre);
+  --dure-2: 8px 8px 0 0 var(--encre);
+  --dure-0: 0 0 0 0 var(--encre);
+
+  --r-brut: 10px;
+
+  /*
+   * Le spectre des stades porte deja son jeton « -sur » (la couleur de texte
+   * lisible dessus), genere et verifie par scripts/couleurs.mjs. L'accent
+   * carriere n'en avait pas : le voici, pour que tout accent du site reponde a
+   * la meme question — que peut-on ecrire dessus.
+   * #85356e avec du blanc : 6,6:1, au-dela du seuil AA.
+   */
+  --carriere-sur: #ffffff;
+  /* #6d4204 (accent Ressources) avec du blanc : 8,6:1. */
+  --ressources-sur: #ffffff;
+  /* Grandes surfaces de la section Ressources : un sable clair, texte à
+     l'encre (choix du propriétaire : le bronze plein était trop sombre).
+     Le bronze plein reste pour les petits accents (pastilles, boutons). */
+  --ressources-doux: #efe1cb;
+}
+
+/* ---------------- Le bouton pressable ---------------------------- */
+
+.presse {
+  position: relative;
+  display: block;
+  background: var(--n-0);
+  border: var(--trait) solid var(--encre);
+  border-radius: var(--r-brut);
+  box-shadow: var(--dure-1);
+  text-decoration: none;
+  color: var(--texte);
+  transition:
+    transform var(--d-court) var(--courbe),
+    box-shadow var(--d-court) var(--courbe);
+}
+.presse:hover,
+.presse:focus-visible {
+  transform: translate(4px, 4px);
+  box-shadow: var(--dure-0);
+}
+.presse:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: 3px;
+}
+/* Les grands blocs portent l'ombre haute, et retombent sur la basse. */
+.presse--haut {
+  box-shadow: var(--dure-2);
+}
+.presse--haut:hover,
+.presse--haut:focus-visible {
+  box-shadow: var(--dure-1);
+}
+
+/*
+ * Mouvement réduit : l'ombre change encore — c'est elle qui dit « pressé » —
+ * mais le bloc ne se déplace plus.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .presse,
+  .presse:hover,
+  .presse:focus-visible {
+    transform: none;
+    transition: box-shadow var(--d-court) linear;
+  }
+}
+
+/* Cible tactile : 44 px minimum quand le doigt remplace la souris. */
+@media (pointer: coarse) {
+  .presse {
+    min-height: 44px;
+  }
+}
+
+/* ---------------- Cadres et bandeaux ----------------------------- */
+
+.cadre {
+  background: var(--n-0);
+  border: var(--trait) solid var(--encre);
+  border-radius: var(--r-brut);
+}
+.bandeau {
+  border-block: var(--trait) solid var(--encre);
+}
+.bandeau--encre {
+  background: var(--encre);
+  color: var(--n-0);
+}
+
+/* ---------------- Trame de fond ---------------------------------- */
+
+.trame {
+  background-image: radial-gradient(var(--n-400) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+/*
+ * Une fois le canvas installe, la trame CSS disparait : les deux superposees
+ * donneraient des points doubles legerement decales. La classe est posee par
+ * le script, donc si le canvas ne demarre pas, le fond d'origine reste.
+ */
+.trame--vive {
+  background-image: none;
+}
+
+/* ---------------- Étiquette de données --------------------------- */
+
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  font-family: var(--f-donnee);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px var(--e-2);
+  border: var(--trait) solid var(--encre);
+  border-radius: var(--r-2);
+  background: var(--n-0);
+  white-space: nowrap;
+}
+
+/*
+ * Taille minimale de 12 px (--t-min-cible) pour tout ce qu'on doit LIRE ou
+ * TOUCHER : compteur, puce cliquable, nombre. `.etiquette` sert aussi de
+ * surtitre de section (11 px, mention inerte) : sa taille de base ne change
+ * donc pas. Un compteur ou une puce ajoute `.etiquette--compte`.
+ *   <span class="etiquette etiquette--compte">13 structures</span>
+ */
+.etiquette--compte {
+  font-size: var(--t-min-cible);
+}

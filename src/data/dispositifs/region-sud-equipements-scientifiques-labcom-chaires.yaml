@@ -1,0 +1,69 @@
+# Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+id: region-sud-equipements-scientifiques-labcom-chaires
+nom: Équipements scientifiques LabCom et Chaires industrielles
+nom_complet: Financement des équipements scientifiques des organismes publics de recherche et d'enseignement supérieur
+categorie: subvention
+niveau: regional
+operateur: financeur-region-provence-alpes-cote-d-azur
+financeurs:
+- financeur-region-provence-alpes-cote-d-azur
+stades:
+- recherche
+beneficiaires:
+- etablissement
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: 200000
+taux_financement: 80
+duree_mois: null
+eligibilite: >-
+  Organisme public de recherche ou d'enseignement supérieur de la région, lauréat 2025 d'un appel ANR LabCom ou Chaires
+  industrielles avec une entreprise régionale.
+calendrier:
+  type: date-limite
+  note: >-
+    Prise de contact préalable avec le service Innovation Recherche et Enseignement supérieur de la Région ; dates de dépôt
+    calées sur les calendriers ANR LabCom et Chaires industrielles.
+echeances:
+- type: cloture
+  date: '2026-12-31'
+  precision: jour
+  libelle: Date limite de dépôt
+  source: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
+site_web: https://www.maregionsud.fr
+page_officielle: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
+statut: actif
+sources:
+- url: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
+  document: null
+  titre: Financement des équipements scientifiques des organismes publics de recherche et d'enseignement supérieur — Région Sud
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Provence-Alpes-Côte d'Azur
+financeurs_noms:
+- Région Provence-Alpes-Côte d'Azur
+resume: Équipement scientifique complémentaire, jusqu'à 200 000 €, pour les lauréats ANR LabCom ou Chaires industrielles.
+region: Provence-Alpes-Côte d'Azur
+depenses:
+- equipement
+conditions:
+- Lauréat 2025 d'un appel ANR LabCom ou Chaires industrielles
+- 'LabCom : partenariat avec une PME ou ETI implantée dans la région'
+- 'Chaire industrielle : partenariat avec au moins une entreprise implantée dans la région'
+- Équipement hors du périmètre du dossier ANR
+- Projet sans autre financement de la Région Sud
+- Équipement acquis dans les 24 mois suivant le démarrage scientifique
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt sur la plateforme indiquée par le service SIRES
+    delai: null
+  - etape: comite
+    libelle: Examen des dossiers (15 juillet et 15 décembre)
+    delai: null
+  audition: null
+  source: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
+  consulte_le: '2026-10-28'

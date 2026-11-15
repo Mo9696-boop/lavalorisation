@@ -1,0 +1,59 @@
+# Institut pour la Transition Énergétique — liste FIT (7 ITE).
+# Vérifié le 2026-09-28 : page FIT, site officiel (ouvert) et registre (recherche-entreprises.api.gouv.fr).
+id: ite-supergrid-institute
+nom: "SuperGrid Institute"
+nom_complet: "SuperGrid Institute"
+sigle: null
+type: ite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "799482153"
+siret: "79948215300035"
+date_creation: "2014-01-02"
+remplace_par: null
+region: "Auvergne-Rhône-Alpes"
+departement: null
+adresse: "23 rue de Cyprian, 69100 Villeurbanne"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (mentions légales du site ; catégorie juridique 5710)"
+ville:
+  - "Villeurbanne"
+site_web: "https://www.supergrid-institute.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/799482153"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - maturation
+  - industrialisation
+domaines: []
+effectif: null
+label: "Institut pour la transition énergétique (ITE, anciennement IEED), membre de l’association FIT"
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.french-institutes-technology.fr/les-irt-ite/
+    titre: "Les IRT et ITE — French Institutes of Technology (FIT)"
+    consulte_le: 2026-09-28
+  - url: https://www.supergrid-institute.com/
+    titre: "Site officiel — SuperGrid Institute"
+    consulte_le: 2026-09-28
+  - url: https://supergrid-institute.com/legal-notice/
+    titre: "Mentions légales du site officiel"
+    consulte_le: 2026-09-28
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/799482153
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 2
+notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). SIRET 799 482 153 00035 confirmé par les mentions légales."
+note_publique: "L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées)."

@@ -1,0 +1,51 @@
+# Fusion des lots lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: france-2030-maturation-prematuration
+nom: Maturation / Pré-maturation France 2030
+nom_complet: Appel à propositions « Maturation / Pré-maturation » de France 2030
+categorie: subvention
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- detection-protection
+- maturation
+beneficiaires:
+- etablissement
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Projets d'innovation des établissements d'enseignement supérieur et de recherche, dans le champ des stratégies nationales
+  d'accélération ; candidature auprès de sa structure de valorisation.
+calendrier:
+  type: null
+  note: Les projets sont sélectionnés par les comités de chaque consortium lauréat.
+site_web: null
+page_officielle: https://www.cnrsinnovation.com/aap-premat-mat/
+statut: actif
+sources:
+- url: https://www.cnrsinnovation.com/aap-premat-mat/
+  document: null
+  titre: Appel à projet premat-mat — CNRS Innovation
+  consulte_le: '2026-11-12'
+- url: https://www.pulsalys.fr/article/programme-maturationpre-maturation-france-2030
+  document: null
+  titre: Programme Maturation / Pré-maturation France 2030 — PULSALYS
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: 17 consortia lauréats (dont CNRS Innovation, PULSALYS, Inserm Transfert)
+financeurs_noms:
+- État (France 2030)
+resume: Enveloppe France 2030 de 275 M€ pour la pré-maturation et la maturation des résultats de recherche.
+region: null
+conditions:
+- Projet d'un établissement d'enseignement supérieur et de recherche
+- Projet dans le champ des stratégies nationales d'accélération de France 2030
+- 'Unité sous tutelle CNRS : candidature auprès de CNRS Innovation ; sinon auprès de sa structure de valorisation'

@@ -1,0 +1,70 @@
+# Fusion des lots lot-3, lot-4, lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance).
+id: bpifrance-i-lab
+nom: i-Lab
+nom_complet: Concours d'innovation i-Lab
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- incubation
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: 600000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Personne physique créant une entreprise de technologies innovantes en France, ou entreprise de moins de deux ans ; faisabilité
+  établie et preuve du concept attendues.
+calendrier:
+  type: vagues
+  note: Concours organisé par éditions ; les dépôts de la 28e édition ont clos le 3 février 2026.
+taux_reussite:
+  valeur: 12
+  perimetre: >-
+    28e édition (2026) : 69 lauréats parmi 569 candidatures, chiffres publiés par le ministère de l'Enseignement supérieur
+    et de la Recherche.
+  source: >-
+    https://www.enseignementsup-recherche.gouv.fr/fr/concours-d-innovation-2026-une-edition-marquante-pour-les-hauts-de-france-104314
+  consulte_le: '2026-10-22'
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+statut: clos
+sources:
+- url: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+  document: null
+  titre: Concours d'innovation i-Lab — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+resume: Subvention aux créateurs de start-up technologiques dont la preuve de concept est établie.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-11-25'
+  precision: jour
+  libelle: 28e édition
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+- type: cloture
+  date: '2026-02-03'
+  precision: jour
+  libelle: 28e édition (12 h, heure de Paris)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+depenses:
+- fonctionnement
+- equipement
+- frais-pi
+- prestations
+conditions:
+- Entreprise créée depuis moins de deux ans, ou projet de création d'entreprise en France
+- Faisabilité technique, économique et juridique établie
+- Preuve du concept établie

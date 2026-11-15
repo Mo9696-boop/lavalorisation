@@ -1,0 +1,59 @@
+# Fusion des lots lot-2, lot-3 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+id: region-pays-de-la-loire-acces-recherche
+nom: Accès Recherche
+nom_complet: Pays de la Loire Accès Recherche
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+- financeur-region-pays-de-la-loire
+stades:
+- detection-protection
+- maturation
+beneficiaires: []
+domaines: []
+montant_min: null
+montant_max: 50000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Entreprises des Pays de la Loire menant une étude de faisabilité avec un laboratoire, vérification de propriété intellectuelle
+  comprise.
+calendrier:
+  type: continu
+  note: Dossiers instruits toute l'année par Bpifrance et validés par la Région.
+site_web: https://www.paysdelaloire.fr
+page_officielle: https://www.paysdelaloire.fr/les-aides/pays-de-la-loire-acces-recherche
+statut: actif
+sources:
+- url: https://www.paysdelaloire.fr/les-aides/pays-de-la-loire-acces-recherche
+  document: null
+  titre: Pays de la Loire Accès Recherche — Région Pays de la Loire
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Région Pays de la Loire
+- Bpifrance
+resume: Finance une étude de faisabilité menée avec un laboratoire, dont la vérification de propriété intellectuelle.
+region: Pays de la Loire
+conditions:
+- Entreprise qui s'appuie sur les compétences d'un laboratoire de recherche
+- Étude de faisabilité pour développer, industrialiser ou commercialiser un produit, procédé ou service
+- Projets peu ou pas technologiques
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Prise de contact et instruction par Bpifrance toute l'année
+    delai: null
+  - etape: resultats
+    libelle: Validation par les services de la Région
+    delai: null
+  audition: null
+  source: https://www.paysdelaloire.fr/les-aides/pays-de-la-loire-acces-recherche
+  consulte_le: '2026-10-22'

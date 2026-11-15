@@ -1,0 +1,77 @@
+# Ressources — lot E du 2026-10-23.
+id: biorxiv
+titre: "bioRxiv"
+type: dataset
+organisme: "openRxiv"
+url: "https://www.biorxiv.org/"
+langue: en
+section: ressources
+resume: "Archive gratuite de prépublications en sciences de la vie, créée par Cold Spring Harbor Laboratory et gérée par openRxiv. Les textes sont filtrés mais pas évalués par les pairs ; un lien mène ensuite vers la version publiée."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Ce résultat en biologie a-t-il déjà été prépublié ?"
+etapes:
+  - geste: taper
+    titre: Taper les mots-clés du résultat
+    cible: Search for this keyword
+    saisie: leptospiral lipopolysaccharide p62 NRF2
+    resultat: 2 Results ; en tête, la prépublication de l’équipe de Catherine Werts.
+    adresse: null
+  - geste: cliquer
+    titre: Ouvrir la prépublication
+    cible: Leptospiral lipopolysaccharide dampens inflammation through upregulation of autophagy adaptor p62…
+    saisie: null
+    resultat: Bandeau « Now published in Microbes and Infection », DOI 10.1016/j.micinf.2023.105274.
+    adresse: null
+  - geste: cliquer
+    titre: Lire l’historique et les affiliations
+    cible: Info/History
+    saisie: null
+    resultat: Posted August 24, 2022 ; 3 versions ; Institut Pasteur, Université Paris Cité, CNRS.
+    adresse: null
+cas_usage:
+  - "Vérifier une divulgation avant un dépôt de brevet"
+  - "Suivre les résultats récents en sciences de la vie"
+  - "Retrouver la version publiée d’une prépublication"
+forces:
+  - "Dépôt et lecture gratuits"
+  - "Versions successives sous le même DOI"
+  - "Lien vers la version publiée en revue"
+limites:
+  - "Textes non évalués par les pairs"
+  - "Un texte déposé ne peut pas être retiré"
+  - "Interface en anglais"
+chiffres: []
+liens:
+  - hal
+  - google-patents
+  - clinicaltrials-gov
+organisation: null
+logo: null
+sources:
+  - url: "https://www.biorxiv.org/about-biorxiv"
+    document: null
+    titre: "bioRxiv — About bioRxiv"
+    consulte_le: 2026-10-23
+  - url: "https://www.biorxiv.org/search/leptospiral%20lipopolysaccharide%20p62%20NRF2%20numresults%3A10%20sort%3Arelevance-rank"
+    document: null
+    titre: bioRxiv — résultats « leptospiral lipopolysaccharide p62 NRF2 »
+    consulte_le: 2026-10-23
+  - url: "https://www.biorxiv.org/content/10.1101/2022.08.24.505079v1"
+    document: null
+    titre: bioRxiv — prépublication 10.1101/2022.08.24.505079
+    consulte_le: 2026-10-23
+  - url: "https://www.biorxiv.org/content/10.1101/2022.08.24.505079v1.article-info"
+    document: null
+    titre: bioRxiv — Info/History de la prépublication 10.1101/2022.08.24.505079
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

@@ -1,0 +1,59 @@
+# Cabinet de conseil — entrée de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab1, consigne « zéro à vérifier ») : site officiel, mentions légales, registre (recherche-entreprises.api.gouv.fr).
+id: cabinet-conseil-boston-consulting-group
+nom: "Boston Consulting Group"
+nom_complet: "THE BOSTON CONSULTING GROUP ET CIE"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "722055738"
+siret: "72205573800115"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "75 AVENUE DE LA GRANDE ARMEE 75016 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "SARL, société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.bcg.com/"
+page_utile: "https://www.bcg.com/offices/paris"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Pharma"
+  - "innovation"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Stratégie / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 26"
+    consulte_le: 2026-09-14
+  - url: https://www.bcg.com/
+    titre: "Site officiel — Boston Consulting Group"
+    consulte_le: 2026-10-03
+  - url: https://www.bcg.com/offices/paris
+    titre: "Site officiel — Boston Consulting Group, page consultée"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/722055738
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Identification au registre : adresse du bureau de Paris publiée par BCG (75 avenue de la Grande Armée) identique au siège de la société The Boston Consulting Group et Cie au registre. Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

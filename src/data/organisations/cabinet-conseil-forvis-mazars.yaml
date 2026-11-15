@@ -1,0 +1,61 @@
+# Lot C du 2026-10-23 — cabinet d’audit et de conseil avec une offre publiée en France pour les entreprises des sciences de la vie et de la pharmacie.
+# Sources : site officiel (page Life Sciences & Pharmacie, mentions légales) et registre (annuaire-entreprises.data.gouv.fr).
+id: cabinet-conseil-forvis-mazars
+nom: "Forvis Mazars"
+nom_complet: "Forvis Mazars SA"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "784824153"
+siret: "78482415300463"
+date_creation: "1984-07-12"
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "45 RUE KLEBER 92300 LEVALLOIS-PERRET"
+chef_de_file: null
+rattachement: "Forvis Mazars Group SC"
+nature: "SA, société anonyme à directoire (catégorie juridique 5699 au répertoire SIRENE)"
+ville:
+  - "Levallois-Perret"
+site_web: "https://www.forvismazars.com/fr/fr"
+page_utile: "https://www.forvismazars.com/fr/fr/secteurs/life-sciences/life-sciences-pharmacie"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Conformité réglementaire"
+  - "Audits de sites cliniques et fournisseurs"
+  - "Systèmes qualité"
+  - "Financement et subventions"
+mission: "Accompagne les entreprises des sciences de la vie et de la pharmacie sur la conformité réglementaire, la qualité, la croissance et les démarches de financement et de subventions."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.forvismazars.com/fr/fr/secteurs/life-sciences/life-sciences-pharmacie
+    titre: "Site officiel — Forvis Mazars, Life Sciences & Pharmacie"
+    consulte_le: 2026-10-23
+  - url: https://www.forvismazars.com/fr/fr/services/fiscalite-et-juridique/fiscalite/fiscalite-internationale/france-innovation-incentives-guidance
+    titre: "Site officiel — Forvis Mazars, guide des incitations fiscales à l’innovation en France (en anglais)"
+    consulte_le: 2026-10-23
+  - url: https://www.forvismazars.com/fr/fr/legals/mentions-legales
+    titre: "Mentions légales du site — Forvis Mazars en France"
+    consulte_le: 2026-10-23
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/784824153
+    titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23
+statut_donnees: incomplet
+tier: 3
+notes: "Domaine retenu d’après la page de l’offre : « Nos experts vous accompagnent pour assurer la conformité avec les réglementations en vigueur » (préparation aux inspections, audits de sites cliniques, systèmes qualité). La même page cite aussi la croissance externe et l’« Accompagnement dans les démarches de financement et de subventions ». Le site publie en outre un guide, en anglais, sur le crédit d’impôt recherche, le crédit d’impôt innovation et le régime JEI. Les mentions légales nomment « Forvis Mazars en France » sans numéro d’immatriculation ; l’entité retenue est FORVIS MAZARS SA au registre (recherche-entreprises.api.gouv.fr, 2026-10-23), d’où viennent SIREN, SIRET, siège, forme juridique et date de création. Le registre compte plusieurs autres sociétés nommées FORVIS MAZARS en région."

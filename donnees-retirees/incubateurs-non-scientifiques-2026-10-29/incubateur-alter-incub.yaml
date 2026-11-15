@@ -1,0 +1,57 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-alter-incub"
+nom: "Alter'Incub"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: "Unions régionales des Scop (URSCOP) Auvergne-Rhône-Alpes, Centre-Val de Loire, Occitanie Méditerranée et Occitanie Pyrénées"
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.alterincub.coop/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Réseau d'incubateurs dédiés aux projets d'innovation sociale et environnementale, porté par les Unions régionales des Scop."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.alterincub.coop/"
+    titre: "Site officiel — Alter'Incub (réseau national)"
+    consulte_le: 2026-10-03
+  - url: "https://www.alterincub.coop/mentions-legales"
+    titre: "Mentions légales — Alter'Incub (site édité par les URSCOP AURA, Centre-Val de Loire, Occitanie Méditerranée et Pyrénées)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Vérifié le 2026-10-01 (site ouvert dans un navigateur : protection anti-robots). Le réseau n'a pas de personnalité juridique propre : le site est édité par quatre Unions régionales des Scop (associations loi 1901), d'où un SIREN laissé vide. Le site liste quatre incubateurs : Auvergne-Rhône-Alpes, Centre-Val de Loire, Occitanie Méditerranée, Occitanie Pyrénées. L'ancienne fiche « Alter'Incub Grand Est », absente du site du réseau, est fusionnée ici le 2026-10-01."
+note_publique: "Réseau sans personnalité juridique propre, édité par quatre Unions régionales des Scop. Incubateurs : Auvergne-Rhône-Alpes, Centre-Val de Loire, Occitanie Méditerranée, Occitanie Pyrénées."

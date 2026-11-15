@@ -1,0 +1,96 @@
+# Proposition nouvel appel (2026-10-23) : page officielle INCa et texte de l'appel (PDF) lus ce jour.
+# Heure de clôture : la page indique 17 h, le texte de l'appel 16 h ; l'heure la plus tôt est retenue dans le libellé.
+id: inca-prevaddict-consortiums-prevention-addictions
+nom: PrevAddict
+nom_complet: Appel à candidatures 2026 « Consortiums de recherche prévention des cancers et conduites addictives » (PrevAddict26)
+categorie: subvention
+niveau: national
+operateur: financeur-inca
+financeurs:
+- financeur-inca
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+domaines:
+- cancer
+- prévention
+- addictions
+montant_min: null
+montant_max: 1000000
+taux_financement: null
+duree_mois: 48
+eligibilite: >-
+  Consortium d'au moins 3 équipes de recherche de disciplines différentes, avec au moins une structure de prévention
+  et une collaboration existante d'au moins 12 mois ; deux consortiums financés, 1 M€ chacun sur 48 mois.
+calendrier:
+  type: date-limite
+  note: >-
+    Dépôt du 20 octobre 2026 au 26 janvier 2027 (16 h selon le texte de l'appel, 17 h selon la page), auditions en
+    février 2027, résultats en mars 2027.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-20'
+  precision: jour
+  libelle: Ouverture des candidatures
+  source: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+- type: cloture
+  date: '2027-01-26'
+  precision: jour
+  libelle: Dépôt des dossiers (16 h)
+  source: https://www.cancer.fr/content/download/146089/file/INCa_AAC2026_PrevAddict_VF.pdf?version=2
+- type: resultats
+  date: '2027-03-01'
+  precision: mois
+  libelle: Publication des résultats
+  source: https://www.cancer.fr/content/download/146089/file/INCa_AAC2026_PrevAddict_VF.pdf?version=2
+depenses:
+- fonctionnement
+- equipement
+conditions:
+- Au moins 3 équipes de recherche, dans une approche pluridisciplinaire
+- Au moins une structure qui mène des actions de prévention (institut de promotion de la santé, association, collectivité, maison de santé, caisse primaire, etc.)
+- Collaboration préexistante d'au moins 12 mois à la date de clôture
+- Organisme bénéficiaire français de recherche, rattachement du coordonnateur
+- Au moins 70 % de la subvention pour structurer le consortium (coordination, outils communs, partage de données, jeunes chercheurs)
+- Équipement limité à 10 000 €, bureautique seulement
+- Dossier rédigé en anglais ; un coordonnateur dans une seule candidature
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: recevabilité et éligibilité
+    delai: null
+  - etape: dossier
+    libelle: évaluation des dossiers par le comité scientifique d'évaluation international
+    delai: null
+  - etape: audition
+    libelle: audition des coordonnateurs (en anglais), en présentiel à l'INCa
+    delai: février 2027
+  - etape: resultats
+    libelle: publication des résultats
+    delai: mars 2027
+  audition: true
+  source: https://www.cancer.fr/content/download/146089/file/INCa_AAC2026_PrevAddict_VF.pdf?version=2
+  consulte_le: '2026-10-23'
+site_web: https://www.cancer.fr
+page_officielle: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+statut: actif
+sources:
+- url: https://www.cancer.fr/professionnels-de-la-recherche/appels-a-projets-et-a-candidatures/nos-appels-a-projets/prevaddict26
+  document: null
+  titre: Appel à candidatures 2026 PrevAddict26 — Institut national du cancer
+  consulte_le: '2026-10-23'
+- url: https://www.cancer.fr/content/download/146089/file/INCa_AAC2026_PrevAddict_VF.pdf?version=2
+  document: null
+  titre: Texte de l'appel PrevAddict26 — Institut national du cancer
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Institut national du cancer
+financeurs_noms:
+- Institut national du cancer
+resume: Finance deux consortiums de recherche sur la prévention des cancers liés aux addictions, 1 M€ chacun sur 4 ans.
+region: null

@@ -1,0 +1,61 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: eureka-eurostars
+nom: Eurostars
+nom_complet: Eurostars (Eureka)
+categorie: subvention
+niveau: europeen
+operateur: null
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Consortium mené par une PME innovante, au moins deux pays Eurostars ; PME à 50 % du budget au moins ; projet de 36 mois
+  au plus.
+calendrier:
+  type: vagues
+  note: En général deux appels par an ; financement versé par l'organisme national de chaque pays.
+echeances:
+- type: ouverture
+  date: '2026-12-17'
+  precision: jour
+  libelle: Appel 12
+  source: >-
+    https://www.eurekanetwork.org/programmes-and-calls/eurostars/eurostars-call-12-for-projects-deadline-march-2027/
+- type: cloture
+  date: '2027-03-04'
+  precision: jour
+  libelle: Appel 12 (14 h, heure de Bruxelles)
+  source: >-
+    https://www.eurekanetwork.org/programmes-and-calls/eurostars/eurostars-call-12-for-projects-deadline-march-2027/
+site_web: https://www.eurekanetwork.org
+page_officielle: https://www.eurekanetwork.org/programmes/eurostars/
+statut: actif
+sources:
+- url: https://www.eurekanetwork.org/programmes/eurostars/
+  document: null
+  titre: Eurostars — Eureka Network
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Réseau Eureka
+financeurs_noms:
+- Organismes nationaux de financement
+- Union européenne (Horizon Europe)
+resume: Finance des projets internationaux de R&D menés par des PME innovantes.
+region: null
+conditions:
+- Consortium mené par une PME innovante d'un pays Eurostars
+- Au moins deux entités indépendantes de deux pays Eurostars
+- Budget des PME à 50 % au moins du coût total
+- Aucun participant ni pays au-delà de 70 % du budget
+- Applications civiles uniquement

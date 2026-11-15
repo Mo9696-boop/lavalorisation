@@ -1,0 +1,56 @@
+# Incubateur repris de la cartographie transmise par le proprietaire du site
+# (voir `sources`). Le nom, la zone, le positionnement et l adresse sont
+# recopies tels quels. La colonne « Verification » du document n est PAS
+# reprise : elle affirme un controle que ce site n a pas refait lui-meme.
+id: incubateur-incubateur-paris-dauphine-d-incubator
+nom: "Incubateur Paris Dauphine-PSL"
+nom_complet: null
+sigle: null
+type: incubateur-autre
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+chef_de_file: "Université Paris Dauphine-PSL (House of Entrepreneurship)"
+ville:
+  - "Paris"
+  - "Londres"
+site_web: "https://incubator.dauphine-psl.com/"
+page_utile: "https://dauphine.psl.eu/vie-de-campus/incubateur"
+mission: "Incubateur de l'Université Paris Dauphine-PSL qui accompagne les projets de start-up de ses étudiants et diplômés, à Paris et à Londres."
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Étudiants et alumni"
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://incubator.dauphine-psl.com/"
+    titre: "Site officiel — Incubateur Paris Dauphine-PSL"
+    consulte_le: 2026-10-03
+  - url: "https://dauphine.psl.eu/vie-de-campus/incubateur"
+    titre: "Université Paris Dauphine-PSL — L'incubateur"
+    consulte_le: 2026-09-29
+  - url: "https://dauphine.psl.eu/en/dauphine/house-of-entrepreneurship"
+    titre: "Université Paris Dauphine-PSL — House of Entrepreneurship"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 3
+notes: "Vérifié le 2026-09-29 (lot 4). Incubateur de l'université, rattaché à sa House of Entrepreneurship ; « D-Incubator » n'est qu'un ancien nom d'usage. Adresse : place du Maréchal-de-Lattre-de-Tassigny, 75016 Paris ; antenne à Londres. Programmes réservés aux étudiants et diplômés (SHAPE, CREATE, TALENTS, SHINE, ELEVATE). Service de l'université (établissement public, SIREN 197546922) : pas de SIREN propre, porteur indiqué. Type changé de `incubateur` en `incubateur-autre` le 2026-10-01 : adossé à un établissement public mais non dédié aux start-up issues de travaux de recherche (règle de la page « recherche publique »). L'ancienne fiche incubateur-dauphine-psl-entrepreneurial-center (« Entrepreneurial Center », nom absent des pages officielles, qui désigne la House of Entrepreneurship) est fusionnée ici le 2026-10-01."
+note_publique: "Incubateur de l’université, rattaché à sa House of Entrepreneurship, avec une antenne à Londres. Programmes réservés aux étudiants et diplômés ; « D-Incubator » est un ancien nom d’usage."

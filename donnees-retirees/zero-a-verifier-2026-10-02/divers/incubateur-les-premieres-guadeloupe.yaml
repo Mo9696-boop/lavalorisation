@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-les-premieres-guadeloupe"
+nom: "Les Premières de Guadeloupe"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "842245334"
+siret: "84224533400045"
+date_creation: null
+remplace_par: null
+region: "Guadeloupe"
+departement: "971"
+adresse: "POINT COMMERCIAL RIGAUD 25 RUE DU CIMETIERE 97111 MORNE-A-L'EAU"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée (catégorie juridique 9220 au répertoire SIRENE)"
+ville:
+  - "Morne-à-l'Eau"
+site_web: null
+page_utile: "https://www.guadeloupe.gouv.fr/Publications/Archives/Archives-2023/8-mars-Journee-internationale-des-droits-des-femmes/8-mars-2023-l-association-Les-Premieres-de-Guadeloupe"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Women, entrepreneurship"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "15. Outre-mer / DROM-COM"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.lespremieres.com/"
+    titre: "Site officiel — Fédération Les Premières"
+    consulte_le: 2026-09-28
+  - url: "https://www.guadeloupe.gouv.fr/Publications/Archives/Archives-2023/8-mars-Journee-internationale-des-droits-des-femmes/8-mars-2023-l-association-Les-Premieres-de-Guadeloupe"
+    titre: "Services de l'État en Guadeloupe — l'association Les Premières de Guadeloupe (8 mars 2023)"
+    consulte_le: 2026-10-01
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/842245334"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — LES PREMIERES DE GUADELOUPE"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-01
+statut_donnees: "a-verifier"
+tier: 3
+notes: "Vérifié le 2026-10-01. Association active au registre (SIREN 842245334, Morne-à-l'Eau), rattachée sur la concordance exacte du nom. Le site femme-entreprendre-guadeloupe.com ne répond plus (nom de domaine introuvable) et aucune page officielle propre n'a été trouvée : site_web vidé (l'ancien lien pointait vers la fédération). Activité actuelle non confirmée : statut laissé actif, données à vérifier. Libellé au registre : « LES PREMIERES DE GUADELOUPE »."

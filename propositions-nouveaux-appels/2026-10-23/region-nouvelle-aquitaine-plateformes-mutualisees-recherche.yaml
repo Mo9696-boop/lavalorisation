@@ -1,0 +1,82 @@
+# Proposition nouvel appel (2026-10-23) : page officielle Région Nouvelle-Aquitaine (fiche n° 4830) lue ce jour.
+id: region-nouvelle-aquitaine-plateformes-mutualisees-recherche
+nom: Plateformes mutualisées et ouvertes de recherche
+nom_complet: Accompagnement des Plateformes Mutualisées et Ouvertes de Recherche en Nouvelle-Aquitaine
+categorie: subvention
+niveau: regional
+operateur: financeur-region-nouvelle-aquitaine
+financeurs:
+- financeur-region-nouvelle-aquitaine
+stades:
+- recherche
+beneficiaires:
+- etablissement
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: 100
+duree_mois: null
+eligibilite: >-
+  Région Nouvelle-Aquitaine : organismes publics de recherche et établissements publics d'enseignement supérieur de la
+  région (hors écoles de commerce) ; équipements partagés ouverts aux acteurs socio-économiques ; jusqu'à 100 % de
+  l'assiette sous conditions.
+calendrier:
+  type: continu
+  note: >-
+    Dépôt possible à tout moment depuis le 16 octobre 2025 et jusqu'au 31 décembre 2027, après présentation du projet à
+    la direction régionale de la recherche.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2025-10-16'
+  precision: jour
+  libelle: Ouverture des dépôts
+  source: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/accompagnement-des-plateformes-mutualisees-et-ouvertes-de-recherche-en-nouvelle-aquitaine
+- type: cloture
+  date: '2027-12-31'
+  precision: jour
+  libelle: Fin des dépôts (23 h 59)
+  source: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/accompagnement-des-plateformes-mutualisees-et-ouvertes-de-recherche-en-nouvelle-aquitaine
+depenses:
+- equipement
+- salaire-postdoc
+- salaire-ingenieur
+- investissement
+conditions:
+- Établissement implanté en Nouvelle-Aquitaine
+- Projet présenté au conseil scientifique ou à la direction de l'établissement du coordinateur
+- Établissement chef de file en contact avec la Région avant le dépôt
+- Équipements accessibles aux acteurs socio-économiques, directement ou par des projets collaboratifs de recherche et d'innovation
+- Un seul recrutement par projet (post-doctorant ou ingénieur de recherche), 12 mois au plus
+- Aménagements financés seulement s'ils sont strictement nécessaires à l'installation des équipements
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: présentation du projet à la direction de la Recherche, de l'Enseignement supérieur et du Transfert de technologie
+    delai: null
+  - etape: dossier
+    libelle: dépôt sur la plateforme Mes Démarches en Nouvelle-Aquitaine
+    delai: null
+  - etape: comite
+    libelle: évaluation sur six critères (contexte scientifique, insertion dans l'écosystème, modèle économique, gouvernance, retombées, diffusion)
+    delai: null
+  audition: null
+  source: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/accompagnement-des-plateformes-mutualisees-et-ouvertes-de-recherche-en-nouvelle-aquitaine
+  consulte_le: '2026-10-23'
+site_web: https://les-aides.nouvelle-aquitaine.fr
+page_officielle: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/accompagnement-des-plateformes-mutualisees-et-ouvertes-de-recherche-en-nouvelle-aquitaine
+statut: actif
+sources:
+- url: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/accompagnement-des-plateformes-mutualisees-et-ouvertes-de-recherche-en-nouvelle-aquitaine
+  document: null
+  titre: Accompagnement des Plateformes Mutualisées et Ouvertes de Recherche en Nouvelle-Aquitaine — Guide des aides
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Nouvelle-Aquitaine
+financeurs_noms:
+- Région Nouvelle-Aquitaine
+resume: Équipements de recherche partagés et ouverts aux entreprises, dans les établissements publics de Nouvelle-Aquitaine.
+region: Nouvelle-Aquitaine

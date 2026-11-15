@@ -1,0 +1,69 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-caisse-des-depots"
+nom: "Caisse des Dépôts"
+nom_complet: "Caisse des dépôts et consignations"
+sigle: "CDC"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "180020026"
+siret: "18002002600019"
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: "56 rue de Lille, 75007 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Catégorie juridique 7490 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.caissedesdepots.fr/"
+page_utile: "https://www.banquedesterritoires.fr/notre-identite"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Groupe public, investisseur de long terme"
+  - "Banque des Territoires : conseil, prêts, investissements en fonds propres et quasi-fonds propres pour les acteurs territoriaux"
+  - "Opérateur de France 2030 (via la Banque des Territoires)"
+mission: "La Caisse des Dépôts et ses filiales forment un groupe public, investisseur de long terme au service de l'intérêt général et du développement économique du pays. Sa Banque des Territoires propose aux acteurs territoriaux des solutions de conseil et de financement en prêt et en investissement."
+ecosysteme: "La Banque des Territoires est l'un des quatre opérateurs de France 2030, avec l'ADEME, l'ANR et Bpifrance (ADEME, page Financer). En Auvergne-Rhône-Alpes, le quatrième axe de France 2030 régionalisé est opéré par la Caisse des dépôts (site France 2030 Auvergne-Rhône-Alpes)."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.caissedesdepots.fr/"
+    titre: "Caisse des Dépôts — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.caissedesdepots.fr/mentions-legales"
+    titre: "Caisse des Dépôts — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.banquedesterritoires.fr/"
+    titre: "Banque des Territoires — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.banquedesterritoires.fr/notre-identite"
+    titre: "Banque des Territoires — Qui sommes-nous ?"
+    consulte_le: "2026-10-05"
+  - url: "https://www.banquedesterritoires.fr/mentions-legales"
+    titre: "Banque des Territoires — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe.fr/nos-missions/financement/"
+    titre: "ADEME — Financer (opérateurs de France 2030)"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=180020026"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — CAISSE DES DEPOTS ET CONSIGNATIONS (CDC), SIREN 180020026, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "Créée en 2018, la Banque des Territoires est l'un des cinq métiers de la Caisse des Dépôts (banquedesterritoires.fr) : elle n'a pas de fiche distincte. Les mentions légales des deux sites indiquent une gestion par la Caisse des Dépôts, 56 rue de Lille à Paris ; SIREN et SIRET du siège repris du registre, dénomination et adresse identiques."
+note_publique: "La Banque des Territoires, créée en 2018, est l’un des cinq métiers de la Caisse des Dépôts : elle n’a pas de fiche distincte."

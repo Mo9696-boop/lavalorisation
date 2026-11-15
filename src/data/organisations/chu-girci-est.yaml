@@ -1,0 +1,73 @@
+# Fiche établie le 2026-09-28 à partir de la page du ministère de la Santé (DGOS)
+# qui liste les 7 GIRCI, et du site officiel du GIRCI Est (présentation,
+# fonctionnement, contact, mentions légales).
+#
+# Règle zéro : pas de SIREN — le GIRCI Est fonctionne au sein du GCS Groupement du
+# Grand Est (GCS GGEST), que le registre n'a pas permis d'identifier sous ce nom.
+id: chu-girci-est
+nom: "GIRCI Est"
+nom_complet: "Groupement Interrégional de Recherche Clinique et d'Innovation de l'Est"
+sigle: null
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: "2011"
+remplace_par: null
+region: null
+departement: null
+adresse: "CHU de Dijon, 14 rue Paul Gaffarel, BP 77908, 21079 Dijon Cedex"
+chef_de_file: "GCS Groupement du Grand Est (GCS GGEST)"
+ville:
+  - "Dijon"
+site_web: "https://girci-est.fr/"
+page_utile: "https://girci-est.fr/presentation/"
+email: "contact@girci-est.fr"
+telephone: "03 80 29 54 74"
+linkedin: null
+perimetre:
+  - "Interrégion Est"
+  # D'après la page Présentation (consultée le 2026-10-19), qui nomme les DRCI des
+  # CHU de Besançon et Dijon-Bourgogne (Bourgogne-Franche-Comté), de Nancy, Reims,
+  # Strasbourg et le CHR de Metz-Thionville (Grand Est).
+  - "Grand Est"
+  - "Bourgogne-Franche-Comté"
+mission: null
+ecosysteme: "Selon son site, le GIRCI Est réunit les DRCI des CHU de Besançon, Dijon-Bourgogne, Nancy, Reims et Strasbourg, le Centre Georges-François Leclerc (Dijon), le CHR de Metz-Thionville et l'Institut de Cancérologie de Lorraine (Nancy)."
+voies_valorisation: []
+# Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
+# recherche appliquée en santé.
+stades:
+  - recherche
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://sante.gouv.fr/systeme-de-sante/innovation-et-recherche/l-innovation-et-la-recherche-clinique/article/groupements-interregionaux-pour-la-recherche-clinique-et-l-innovation-girci"
+    titre: "Groupements interrégionaux pour la recherche clinique et l’innovation (GIRCI) — ministère de la Santé, DGOS (mise à jour 12.05.25)"
+    consulte_le: 2026-09-28
+  - url: "https://girci-est.fr/"
+    titre: "Site officiel — GIRCI Est"
+    consulte_le: 2026-09-28
+  - url: "https://girci-est.fr/presentation/"
+    titre: "Présentation — GIRCI Est"
+    consulte_le: 2026-09-28
+  - url: "https://girci-est.fr/presentation/"
+    titre: "Présentation — GIRCI Est (membres relus pour les régions)"
+    consulte_le: 2026-10-19
+  - url: "https://girci-est.fr/fonctionnementgirci/"
+    titre: "Fonctionnement — GIRCI Est"
+    consulte_le: 2026-09-28
+  - url: "https://girci-est.fr/mentions-legales/"
+    titre: "Mentions légales — GIRCI Est"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "Selon son site, la délégation interrégionale (DIRC Est) créée en 2005 a été intégrée en 2008 au GCS Groupement du Grand Est, puis est devenue le GIRCI Est en 2011 ; ses personnels sont mis à disposition de ce GCS. La DGOS indique l'adresse www.girci-est.fr, qui redirige vers girci-est.fr."
+note_publique: "Délégation interrégionale créée en 2005, intégrée en 2008 au GCS Groupement du Grand Est, devenue GIRCI Est en 2011 ; ses personnels sont mis à disposition de ce GCS."

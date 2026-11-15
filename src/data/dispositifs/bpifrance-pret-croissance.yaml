@@ -1,0 +1,49 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses).
+id: bpifrance-pret-croissance
+nom: Prêt Croissance
+nom_complet: Prêt Croissance
+categorie: pret
+niveau: national
+operateur: organisme-bpifrance
+financeurs:
+- organisme-bpifrance
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+domaines: []
+montant_min: 50000
+montant_max: 5000000
+taux_financement: null
+duree_mois: 120
+eligibilite: >-
+  PME et ETI engageant un programme de développement ; durée de 3 à 7 ans, jusqu'à 10 ans pour l'industrie et le BTP ; cofinancement
+  1 pour 1.
+calendrier:
+  type: continu
+  note: Offre permanente du catalogue Bpifrance, sans date limite affichée.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-croissance
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/catalogue-offres/pret-croissance
+  titre: Prêt Croissance — Bpifrance
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: complet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- Bpifrance
+resume: Prêt sans garantie finançant les investissements immatériels et la croissance des PME et ETI.
+region: null
+depenses:
+- investissement
+- fonctionnement
+conditions:
+- Cofinancement obligatoire, 1 euro pour 1 euro
+- Aucune garantie sur l'entreprise ni sur le dirigeant
+- Retenue de garantie de 5 % du prêt

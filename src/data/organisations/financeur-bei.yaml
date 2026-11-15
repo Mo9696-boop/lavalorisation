@@ -1,0 +1,63 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-bei"
+nom: "BEI"
+nom_complet: "Banque européenne d'investissement"
+sigle: "BEI"
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: null
+siret: null
+date_creation: "1958"
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: "Institution de financement de l'Union européenne"
+ville:
+  - "Luxembourg"
+site_web: "https://www.eib.org/fr/index"
+page_utile: "https://www.eib.org/fr/about/at-a-glance/index"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Prêts, garanties et financements intermédiés pour PME et ETI"
+  - "Innovation technologique, transition écologique, sécurité et défense, cohésion régionale"
+  - "Groupe BEI : BEI et Fonds européen d'investissement"
+mission: "La BEI est l'institution de financement de l'Union européenne ; elle mobilise des investissements publics et privés à l'appui des politiques et des priorités de l'UE, dont l'innovation technologique et la transition écologique."
+ecosysteme: "Avec le Fonds européen d'investissement (FEI), elle forme le Groupe BEI. Elle intervient dans l'instruction des investissements de l'EIC Fund (site de l'EIC)."
+voies_valorisation: []
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.eib.org/fr/index"
+    titre: "Banque européenne d'investissement — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.eib.org/fr/about/index"
+    titre: "BEI — À propos"
+    consulte_le: "2026-10-05"
+  - url: "https://www.eib.org/fr/about/at-a-glance/index"
+    titre: "BEI — En bref"
+    consulte_le: "2026-10-05"
+  - url: "https://www.eib.org/fr/terms-of-use.htm"
+    titre: "BEI — Conditions d'utilisation du site"
+    consulte_le: "2026-10-05"
+  - url: "https://eic.ec.europa.eu/eic-fund/about-eic-fund_en"
+    titre: "EIC — About the EIC Fund"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "Union européenne. Créée en 1958 à Bruxelles, la BEI a rejoint Luxembourg en 1968 (page « En bref » du site)."
+note_publique: "Créée en 1958 à Bruxelles, la BEI s’est installée à Luxembourg en 1968."

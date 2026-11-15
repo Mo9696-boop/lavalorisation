@@ -1,0 +1,47 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: aid-rapid
+nom: RAPID
+nom_complet: Régime d'appui à l'innovation duale (RAPID)
+categorie: subvention
+niveau: national
+operateur: financeur-aid
+financeurs:
+- financeur-aid
+stades:
+- maturation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines:
+- défense
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Entreprise de moins de 2 000 salariés, seule ou en consortium ; projet dual, recherche industrielle (TRL 3-5) ou développement
+  expérimental (TRL 6-7).
+calendrier:
+  type: continu
+  note: Appel à projets permanent ; dépôt via le guichet unique de l'AID.
+site_web: https://www.defense.gouv.fr/aid/
+page_officielle: https://www.defense.gouv.fr/aid/deposez-votre-projet/rapid-regime-dappui-linnovation-duale
+statut: actif
+sources:
+- url: https://www.defense.gouv.fr/aid/deposez-votre-projet/rapid-regime-dappui-linnovation-duale
+  document: null
+  titre: RAPID (Régime d'APpui à l'Innovation Duale) — Ministère des Armées
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence de l'innovation de défense
+financeurs_noms:
+- Agence de l'innovation de défense
+resume: Subventionne des projets d'innovation duale (TRL 3 à 7) d'entreprises de moins de 2 000 salariés.
+region: null
+conditions:
+- Entreprise de moins de 2 000 salariés, seule ou en consortium
+- Projet de TRL 3 à 7

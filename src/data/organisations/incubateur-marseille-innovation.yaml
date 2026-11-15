@@ -1,0 +1,59 @@
+# Technopole, CEEI ou cluster.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr) quand il existe.
+id: incubateur-marseille-innovation
+nom: Marseille Innovation
+nom_complet: null
+sigle: null
+type: technopole
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "411007651"
+date_creation: "1996-12-11"
+siret: "41100765100028"
+remplace_par: null
+region: Provence-Alpes-Côte d'Azur
+departement: "13"
+adresse: HOTEL TEC CHATEAU GOMBERT 45 RUE FREDERIC JOLIOT-CURIE, 13013 MARSEILLE
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Marseille
+site_web: https://www.marseille-innov.org/
+page_utile: https://annuaire-entreprises.data.gouv.fr/entreprise/411007651
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: Pépinière et accélérateur de start-up à Marseille (technopole de Château-Gombert).
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - 11. Incubateurs territoriaux / CEEI / technopoles
+  - 5. Healthtech / biotech / medtech / sciences de la vie
+  - 6. French Tech / numérique / IA / digital
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: cartographie_incubateurs_france_master_v2_2026.docx
+    titre: Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026
+    consulte_le: "2026-09-15"
+  - url: https://www.marseille-innov.org/
+    titre: Site officiel — Marseille Innovation
+    consulte_le: "2026-10-03"
+  - url: https://www.marseille-innov.org/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/411007651
+    titre: Annuaire des Entreprises (INSEE/INPI) — MARSEILLE INNOVATION, SIREN 411007651, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-10-03"
+statut_donnees: incomplet
+tier: 3
+notes: Vérifiée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Mission reformulée d'après la présentation du site officiel. La cartographie la qualifie de CEEI ; ce label n'a pas été relu sur le site.

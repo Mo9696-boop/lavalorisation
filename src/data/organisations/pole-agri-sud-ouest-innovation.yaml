@@ -1,0 +1,67 @@
+# Pôle de compétitivité — annuaire DGE des pôles labellisés (phase V, 2023-2026).
+# Vérifié le 2026-09-29 : fiche DGE, site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+id: pole-agri-sud-ouest-innovation
+nom: Agri Sud-Ouest Innovation
+nom_complet: null
+sigle: null
+type: pole-competitivite
+expertise: []
+secteur: []
+section: incubateurs
+statut: active
+siren: "499196087"
+date_creation: "2006-08-19"
+siret: "49919608700070"
+remplace_par: null
+region: Occitanie
+departement: "31"
+adresse: 8 CHEMIN DE LA CROUZETTE, 31320 AUZEVILLE-TOLOSANE
+chef_de_file: null
+rattachement: null
+nature: Association déclarée (catégorie juridique 9220 au répertoire SIRENE)
+ville:
+  - Auzeville-Tolosane
+site_web: https://agrisudouest.com/
+page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/agri-sud-ouest-innovation
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - Nouvelle-Aquitaine
+  - Occitanie
+mission: Pôle de compétitivité qui fédère des organismes privés et publics des filières agriculture, agroalimentaire et agro-ressources, principalement en Nouvelle-Aquitaine et en Occitanie.
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - Agriculture
+  - Agro-ressources
+  - Agroalimentaire
+effectif: null
+label: Pôle de compétitivité labellisé par l'État et les Régions pour la phase V (2023-2026)
+label_valide_jusqu_a: "2026"
+chiffres: []
+direction: []
+sources:
+  - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/agri-sud-ouest-innovation
+    titre: "DGE — Annuaire des pôles de compétitivité : fiche Agri Sud-Ouest Innovation"
+    consulte_le: "2026-09-29"
+  - url: https://www.entreprises.gouv.fr/priorites-et-actions/autonomie-strategique/soutenir-linnovation-dans-les-secteurs-strategiques-de-5
+    titre: DGE — Présentation des pôles de compétitivité (52 pôles labellisés ; page mise à jour le 27 juillet 2026)
+    consulte_le: "2026-09-29"
+  - url: https://presse.economie.gouv.fr/715-bruno-le-maire-roland-lescure-et-carole-delga-annoncent-la-labellisation-de-55-poles-de-competitivite-pour-la-phase-v-2023-2026/
+    titre: Communiqué de presse n°715 du 27 mars 2023 — labellisation de 55 pôles de compétitivité pour la phase V (2023-2026)
+    consulte_le: "2026-09-29"
+  - url: https://agrisudouest.com/
+    titre: Site officiel — Agri Sud-Ouest Innovation
+    consulte_le: "2026-09-29"
+  - url: https://agrisudouest.com/mentions-legales/
+    titre: Mentions légales du site officiel
+    consulte_le: "2026-09-29"
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/499196087
+    titre: Annuaire des Entreprises (INSEE/INPI) — AGRI SUD-OUEST INNOVATION, SIREN 499196087, actif
+    consulte_le: "2026-09-29"
+derniere_verification: "2026-09-29"
+statut_donnees: incomplet
+tier: 1
+notes: "Fiche créée le 2026-09-29. SIREN, SIRET du siège, adresse, ville, région et département repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-29), date de création comprise. Régions d'intervention (périmètre) et domaines repris de la fiche DGE ; pôle présent dans l'annuaire DGE des 52 pôles labellisés. Fin de label : 2026, fin de la phase V. Mission reformulée d'après la présentation du site officiel et de la fiche DGE. SIREN retrouvé dans le numéro de TVA intracommunautaire des mentions légales (FR35499196087, qui contient le SIREN 499196087). Remplace la pseudo-fiche incubateur-agri-sud-ouest-innovation-ecosystem."

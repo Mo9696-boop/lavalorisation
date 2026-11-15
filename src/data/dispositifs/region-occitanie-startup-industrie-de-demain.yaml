@@ -1,0 +1,52 @@
+# Fusion des lots lot-4 (financement, pages officielles lues le 2026-10-05).
+# Audit B (second passage indépendant) le 2026-10-08 : page officielle et sources relues ce jour.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: region-occitanie-startup-industrie-de-demain
+nom: Startup, industrie de demain
+nom_complet: Startup, industrie de demain
+categorie: subvention
+niveau: regional
+operateur: financeur-region-occitanie
+financeurs:
+- financeur-region-occitanie
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Entreprise de moins de 8 ans aidée ou incubée (incubateur, SATT), travaillant avec un laboratoire régional, dans une filière
+  de la SRI.
+calendrier:
+  type: null
+  note: null
+site_web: https://www.laregion.fr
+page_officielle: https://www.laregion.fr/Startup-industrie-de-demain
+statut: actif
+sources:
+- url: https://www.laregion.fr/Startup-industrie-de-demain
+  document: null
+  titre: Startup, industrie de demain — Région Occitanie
+  consulte_le: '2026-11-12'
+- url: >-
+    https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs
+  document: null
+  titre: Les aides pour les porteurs de projet innovant — Bpifrance Création
+  consulte_le: '2026-10-08'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Occitanie
+financeurs_noms:
+- Région Occitanie
+resume: Soutien régional au premier accès au marché des jeunes entreprises innovantes liées à la recherche.
+region: Occitanie
+conditions:
+- Entreprise de moins de 8 ans
+- Aidée publiquement pour l'innovation ou accompagnée par un incubateur ou une SATT
+- Travaille régulièrement avec un laboratoire de recherche régional
+- Projet apportant un vrai saut technologique pour l'entreprise

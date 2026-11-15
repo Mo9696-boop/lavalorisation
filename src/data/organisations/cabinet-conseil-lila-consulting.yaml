@@ -1,0 +1,60 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-lila-consulting
+nom: "LILA Consulting"
+nom_complet: "LILA Consulting"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "527470645"
+siret: "52747064500021"
+date_creation: "2010-09-22"
+remplace_par: null
+region: "Île-de-France"
+departement: "94"
+adresse: "5 rue de Conflans, 94220 Charenton-le-Pont"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Charenton-le-Pont"
+site_web: "https://www.lilacg.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/527470645"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Crédits d’impôts"
+  - "Subventions"
+  - "Statut JEI"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Innovation / financement"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 67"
+    consulte_le: 2026-09-14
+  - url: https://www.lilacg.com/
+    titre: "Site officiel — LILA Consulting"
+    consulte_le: 2026-10-03
+  - url: https://www.lilacg.com/mentions-legales
+    titre: "Site officiel — LILA Consulting, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/527470645
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 527470645, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

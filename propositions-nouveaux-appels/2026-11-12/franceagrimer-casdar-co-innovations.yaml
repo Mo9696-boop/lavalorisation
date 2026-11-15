@@ -1,0 +1,85 @@
+# Proposition routine 2026-11-12, page officielle lue le 2026-11-12.
+id: franceagrimer-casdar-co-innovations
+nom: CASDAR Co-Innovations
+nom_complet: CASDAR — Appel à projets Co-Innovations 2027 (FranceAgriMer)
+categorie: subvention
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- maturation
+beneficiaires:
+- laboratoire
+- etablissement
+- pme
+domaines:
+- agriculture
+- transition écologique
+montant_min: null
+montant_max: 500000
+taux_financement: null
+duree_mois: 42
+eligibilite: >-
+  Partenariat mené par un organisme chef de file : organisme de recherche ou d'enseignement supérieur, institut ou centre
+  technique, entreprise de services à l'agriculture, chambre d'agriculture, groupement professionnel ou établissement
+  d'enseignement agricole. Au moins un groupement d'agriculteurs formalisé doit être partenaire. Projets nationaux ou
+  interrégionaux ; les projets régionaux ou infrarégionaux sont exclus.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel annuel du CASDAR. Édition 2027 : dépôt en ligne sur la plateforme PAD Collecte du 21 septembre 2026 au
+    15 janvier 2027 à minuit (heure de Paris).
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-09-21'
+  precision: jour
+  libelle: Ouverture des dépôts
+  source: https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027
+- type: cloture
+  date: '2027-01-15'
+  precision: jour
+  libelle: Fin des dépôts (minuit, heure de Paris)
+  source: https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027
+taux_reussite: null
+delai_decision: null
+site_web: https://www.franceagrimer.fr
+page_officielle: https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027
+statut: actif
+sources:
+- url: https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027
+  document: null
+  titre: CASDAR - Appel à projets Co-Innovations 2027 — FranceAgriMer
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: FranceAgriMer
+financeurs_noms:
+- Ministère de l'Agriculture (CASDAR)
+resume: Jusqu'à 500 000 € pour un projet d'innovation agricole mené avec des agriculteurs, dont un organisme de recherche peut être chef de file.
+region: null
+depenses: []
+conditions:
+- Plusieurs partenaires, dont au moins un groupement d'agriculteurs formalisé (GIEE, groupes 30000, DEPHY, GDA, CETA, CIVAM ou ODG, par exemple)
+- Projet national ou interrégional, multi-filières de préférence
+- Contribution à au moins un des 9 objectifs du PNDAR 2022-2027
+- Durée de 12 à 42 mois, valorisation et diffusion comprises
+- Dépenses totales d'au moins 50 000 € ; aide de 500 000 € au plus par projet
+- Le chef de file et au moins un groupement d'agriculteurs demandent chacun au moins 5 000 €
+- Taux d'intervention jusqu'à 100 % des coûts éligibles par partenaire
+- Partenaires européens acceptés s'ils financent eux-mêmes leur participation
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Recevabilité
+    delai: null
+  - etape: comite
+    libelle: Expertise scientifique
+    delai: null
+  - etape: resultats
+    libelle: Sélection
+    delai: null
+  audition: null
+  source: https://www.franceagrimer.fr/aides/casdar-appel-projets-co-innovations-2027
+  consulte_le: '2026-11-12'

@@ -1,0 +1,136 @@
+{
+ "genere_le": "2026-10-05",
+ "note": "Provenance des logos des operateurs et financeurs (lot 7 financement) ajoutes le 05/10/2026 dans public/logos, chacun pris sur le site officiel de l'organisation et verifie a l'oeil (planche de controle).",
+ "logos": {
+  "financeur-ad-normandie": {
+   "source": "https://adnormandie.fr/wp-content/uploads/2026/05/Logo-ADNormandie-quadri-H@2x.png",
+   "fichier": "public/logos/financeur-ad-normandie.png",
+   "note": "version quadri horizontale de la page « Logo et charte graphique » du site ; le logo d'en-tete a une partie blanche illisible sur fond clair"
+  },
+  "financeur-anr": {
+   "source": "https://anr.fr/typo3conf/ext/anr_skin/Resources/Public/assets/img/anr-logo-2021-complet.png",
+   "fichier": "public/logos/financeur-anr.png",
+   "note": "en-tete (le bloc Republique francaise voisin n'est pas repris)"
+  },
+  "financeur-bei": {
+   "source": "https://tech.eib.org/_tools/front/css/framework/images/logos/fr-eib-logogroup.svg",
+   "fichier": "public/logos/financeur-bei.svg",
+   "note": "en-tete de eib.org (version francaise, mention Groupe)"
+  },
+  "financeur-caisse-des-depots": {
+   "source": "https://www.caissedesdepots.fr/sites/cdc.fr/files/accueil_CDC.png",
+   "fichier": "public/logos/financeur-caisse-des-depots.png",
+   "note": "en-tete, alt 'Groupe Caisse des Depots'"
+  },
+  "financeur-commission-europeenne": {
+   "source": "https://commission.europa.eu/themes/contrib/oe_theme/dist/ec/images/logo/positive/logo-ec--fr.svg",
+   "fichier": "public/logos/financeur-commission-europeenne.svg",
+   "note": "version positive francaise du logo d'en-tete (le site affiche la version negative)"
+  },
+  "financeur-eic": {
+   "source": "https://eic.ec.europa.eu/sites/default/files/site-logo-overrides/logo-eic.svg",
+   "fichier": "public/logos/financeur-eic.svg",
+   "note": "en-tete"
+  },
+  "financeur-erc": {
+   "source": "https://erc.europa.eu/themes/custom/erc_theme/ERC_logo.png",
+   "fichier": "public/logos/financeur-erc.png",
+   "note": "en-tete"
+  },
+  "financeur-region-auvergne-rhone-alpes": {
+   "source": "https://www.auvergnerhonealpes.fr/themes/custom/aura_region_theme/logo.svg",
+   "fichier": "public/logos/financeur-region-auvergne-rhone-alpes.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-bourgogne-franche-comte": {
+   "source": "https://www.bourgognefranchecomte.fr/themes/custom/bourg/logo.svg",
+   "fichier": "public/logos/financeur-region-bourgogne-franche-comte.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-centre-val-de-loire": {
+   "source": "https://www.centre-valdeloire.fr/sites/default/files/logo-rcvl-2025-392x30-header-site_0.png",
+   "fichier": "public/logos/financeur-region-centre-val-de-loire.png",
+   "note": "en-tete (version 2025)"
+  },
+  "financeur-region-corse": {
+   "source": "https://www.isula.corsica/var/style/logo.jpg?v=1511278410",
+   "fichier": "public/logos/financeur-region-corse.png",
+   "note": "image de partage du site (fichier PNG malgre l'extension .jpg) ; le logo du pied de page est blanc"
+  },
+  "financeur-region-grand-est": {
+   "source": "https://www.grandest.fr/wp-content/uploads/2024/04/sd-logo-2.png",
+   "fichier": "public/logos/financeur-region-grand-est.png",
+   "note": "en-tete"
+  },
+  "financeur-region-guadeloupe": {
+   "source": "https://www.regionguadeloupe.fr/",
+   "fichier": "public/logos/financeur-region-guadeloupe.svg",
+   "note": "SVG integre a la page d'accueil (bloc main-logo), extrait tel quel"
+  },
+  "financeur-region-guyane": {
+   "source": "https://www.ctguyane.fr/www/wp-content/uploads/2016/02/logo-ctg-label2.png",
+   "fichier": "public/logos/financeur-region-guyane.png",
+   "note": "en-tete, alt 'Collectivite Territoriale de Guyane'"
+  },
+  "financeur-region-hauts-de-france": {
+   "source": "https://www.hautsdefrance.fr/app/uploads/2016/09/logo-HDF-300x300.png",
+   "fichier": "public/logos/financeur-region-hauts-de-france.png",
+   "note": "icone declaree par le site ; l'en-tete affiche des variantes evenementielles (10 ans, rev3) non retenues"
+  },
+  "financeur-region-ile-de-france": {
+   "source": "https://www.iledefrance.fr/sites/default/files/logo/2026-05/logo-header-50.svg",
+   "fichier": "public/logos/financeur-region-ile-de-france.svg",
+   "note": "logo d'en-tete actuel, version « 50 ans » ; la version standard du site est blanche, illisible sur fond clair"
+  },
+  "financeur-region-martinique": {
+   "source": "https://www.collectivitedemartinique.mq/wp-content/uploads/2024/03/LogoCTM.png",
+   "fichier": "public/logos/financeur-region-martinique.png",
+   "note": "en-tete"
+  },
+  "financeur-region-mayotte": {
+   "source": "https://www.mayotte.fr/assets/themes/img/logo-dark.png",
+   "fichier": "public/logos/financeur-region-mayotte.png",
+   "note": "en-tete, alt 'Logo du Departement-Region de Mayotte'"
+  },
+  "financeur-region-nouvelle-aquitaine": {
+   "source": "https://www.nouvelle-aquitaine.fr/themes/dsnaq/logo.svg",
+   "fichier": "public/logos/financeur-region-nouvelle-aquitaine.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-pays-de-la-loire": {
+   "source": "https://www.paysdelaloire.fr/themes/custom/drup_theme/images/logo-2022.svg",
+   "fichier": "public/logos/financeur-region-pays-de-la-loire.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-provence-alpes-cote-d-azur": {
+   "source": "https://www.maregionsud.fr/typo3conf/ext/e_magineurs/region_sud/Resources/Public/Images/Logo.svg",
+   "fichier": "public/logos/financeur-region-provence-alpes-cote-d-azur.svg",
+   "note": "en-tete"
+  },
+  "financeur-region-reunion": {
+   "source": "https://regionreunion.com/IMG/images/logo-region-reunion-institutionnel-02.png",
+   "fichier": "public/logos/financeur-region-reunion.png",
+   "note": "en-tete (logo institutionnel)"
+  },
+  "investisseur-ademe-investissement": {
+   "source": "https://www.ademe-investissement.fr/",
+   "fichier": "public/logos/investisseur-ademe-investissement.svg",
+   "note": "SVG integre a l'en-tete de la page d'accueil, extrait tel quel (comprend le bloc Republique francaise, qui fait partie du logo)"
+  },
+  "investisseur-france-angels": {
+   "source": "https://www.franceangels.org/wp-content/uploads/2025/07/France-Angels-fonds-transparent.png",
+   "fichier": "public/logos/investisseur-france-angels.png",
+   "note": "en-tete, version fond transparent"
+  }
+ },
+ "non_recuperes": {
+  "financeur-ademe": "le site bloque les telechargements automatises (403) ; monogramme",
+  "financeur-region-normandie": "le site bloque les telechargements automatises (403) ; monogramme",
+  "financeur-region-occitanie": "logo integre a texte blanc, illisible sur fond clair ; monogramme",
+  "financeur-fei": "seule une version blanche est publiee sur eif.org ; monogramme",
+  "financeur-sgpi": "pas de logo propre sur sa page info.gouv.fr ; monogramme",
+  "financeur-aid": "la page defense.gouv.fr/aid affiche le logo du ministere, pas celui de l'agence ; monogramme",
+  "investisseur-eic-fund": "pas de logo propre distinct de celui de l'EIC ; monogramme"
+ },
+ "retires": []
+}

@@ -1,0 +1,58 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-inco"
+nom: "INCO"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.inco-group.co/fr"
+page_utile: "https://entrepreneurs.inco-group.co/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat à impact"
+mission: "Entreprise sociale internationale qui mène des programmes de formation, d'accompagnement d'entrepreneurs, d'incubation et d'investissement dans des start-up à impact."
+ecosysteme: "Programmes en cours présentés par le site : INCOPLEX IDF (Île-de-France) et Prevent2Care (France et pays nordiques)."
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "14. Publics spécifiques : femmes / étudiants / chercheurs / diversité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.inco-group.co/fr"
+    titre: "Site officiel — INCO"
+    consulte_le: 2026-10-02
+  - url: "https://entrepreneurs.inco-group.co/"
+    titre: "INCO Entrepreneurs — programmes"
+    consulte_le: 2026-10-02
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: null

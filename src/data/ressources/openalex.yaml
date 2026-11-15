@@ -1,0 +1,89 @@
+# Ressources — lot E du 2026-10-23.
+id: openalex
+titre: "OpenAlex"
+type: outil
+organisme: "OpenAlex (équipe à but non lucratif)"
+url: "https://openalex.org/"
+langue: en
+section: ressources
+resume: "Catalogue ouvert de la recherche mondiale : publications, auteurs, établissements, revues et thèmes, reliés entre eux. Utile pour cartographier qui publie sur un sujet et avec qui, par le site, l’API ou des téléchargements complets."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Quels établissements et auteurs publient sur ce sujet ?"
+etapes:
+  - geste: taper
+    titre: Taper le sujet
+    cible: null
+    saisie: perovskite solar cells
+    resultat: « about 126 700 works » ; en tête des institutions, Chinese Academy of Sciences.
+    adresse: null
+  - geste: filtrer
+    titre: Limiter aux établissements français
+    cible: institution country
+    saisie: France
+    resultat: « about 3 517 works » publiés avec au moins une institution française.
+    adresse: null
+  - geste: lire
+    titre: Lire les établissements qui publient
+    cible: Institution
+    saisie: null
+    resultat: CNRS 2 802, Institut de Chimie 1 499, Université Paris-Saclay 487.
+    adresse: null
+  - geste: cliquer
+    titre: Trier par citations
+    cible: Citation count
+    saisie: null
+    resultat: 'En tête : Tsai, Nie, Blancon 2016, 3 392 citations ; Jacky Even, 5e ligne, 1 291.'
+    adresse: null
+cas_usage:
+  - "Repérer les laboratoires actifs sur une technologie"
+  - "Mesurer la production d’un établissement"
+  - "Extraire des données pour une étude bibliométrique"
+forces:
+  - "Données libres de réutilisation (licence CC0)"
+  - "Site, API et téléchargements complets"
+limites:
+  - "Interface en anglais"
+chiffres:
+  - valeur: 500000000
+    unite: null
+    libelle: "travaux scientifiques, environ"
+    source: "https://openalex.org/"
+    consulte_le: 2026-10-23
+liens:
+  - scanr
+  - hal
+  - cordis
+organisation: null
+logo: null
+sources:
+  - url: "https://openalex.org/"
+    document: null
+    titre: "OpenAlex — accueil"
+    consulte_le: 2026-10-23
+  - url: "https://openalex.org/about"
+    document: null
+    titre: "OpenAlex — About"
+    consulte_le: 2026-10-23
+  - url: "https://openalex.org/works?search=perovskite+solar+cells"
+    document: null
+    titre: OpenAlex — résultats « perovskite solar cells »
+    consulte_le: 2026-10-23
+  - url: "https://openalex.org/works?filter=default.search:perovskite%20solar%20cells,authorships.institutions.country_code:fr"
+    document: null
+    titre: OpenAlex — résultats « perovskite solar cells », institution country France
+    consulte_le: 2026-10-23
+  - url: "https://openalex.org/works?filter=default.search:perovskite%20solar%20cells,authorships.institutions.country_code:fr&sort=cited_by_count:desc"
+    document: null
+    titre: OpenAlex — mêmes résultats triés par citations
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

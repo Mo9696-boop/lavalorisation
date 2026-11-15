@@ -1,0 +1,82 @@
+# Ressources gratuites — lot du 2026-10-09.
+id: portail-financement-ue
+titre: "EU Funding & Tenders Portal"
+type: outil
+organisme: "Commission européenne"
+url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home"
+langue: en
+section: ressources
+resume: "Le guichet unique des appels à propositions européens, dont Horizon Europe : on y cherche les appels par mot-clé, on lit les conditions, on cherche des partenaires et on dépose sa candidature."
+stades:
+  - recherche
+  - maturation
+  - creation-amorcage
+  - industrialisation
+famille: financement
+publics:
+  - "Chercheur"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: compte-gratuit
+langues:
+  - en
+  - multi
+question: "Quel appel européen pourrait financer mon projet ?"
+etapes:
+  - geste: cliquer
+    titre: "Ouvrir les appels"
+    cible: "Calls for proposals"
+    saisie: null
+    resultat: "La liste des appels, avec un panneau « Filters » à gauche."
+  - geste: filtrer
+    titre: "Ne garder que les appels ouverts"
+    cible: "Submission status"
+    saisie: "Décocher Forthcoming et Closed, garder Open for submission"
+    resultat: "Après « View results » : appels « Open For Submission », avec date limite."
+  - geste: cliquer
+    titre: "Ouvrir un sujet d’appel"
+    cible: "Demonstrating place-based experimentation and innovation spaces as enabling environments for scaling EU Missions"
+    saisie: null
+    resultat: "Onglets : General information, Topic description, Conditions and documents, Budget overview…"
+  - geste: cliquer
+    titre: "Chercher des partenaires"
+    cible: "Partner search"
+    saisie: null
+    resultat: "Organisations et personnes, filtrables par programme, sujet et pays."
+cas_usage:
+  - "Repérer un appel Horizon Europe sur sa thématique"
+  - "Trouver des partenaires pour un consortium"
+  - "Déposer et suivre une candidature européenne"
+forces:
+  - "Tous les appels de l’UE au même endroit"
+  - "Recherche de partenaires intégrée"
+  - "Consultation des appels sans compte"
+limites:
+  - "Interface et appels surtout en anglais"
+  - "Recommandations personnalisées réservées aux inscrits"
+  - "Vocabulaire des programmes difficile au début"
+chiffres: []
+liens:
+  - horizon-europe-pcn
+  - cordis
+  - euraxess
+organisation: financeur-commission-europeenne
+logo: ressource-portail-financement-ue.svg
+sources:
+  - url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home"
+    document: null
+    titre: "EU Funding & Tenders Portal — accueil"
+    consulte_le: 2026-10-09
+  - url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals?order=DESC&pageNumber=1&pageSize=50&sortBy=startDate&isExactMatch=true&status=31094502"
+    document: null
+    titre: "EU Funding & Tenders Portal — appels « Open for submission »"
+    consulte_le: 2026-10-09
+  - url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MISS-2026-07-CROSS-04"
+    document: null
+    titre: "EU Funding & Tenders Portal — sujet HORIZON-MISS-2026-07-CROSS-04"
+    consulte_le: 2026-10-09
+  - url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/partner-search"
+    document: null
+    titre: "EU Funding & Tenders Portal — Partner search"
+    consulte_le: 2026-10-09
+derniere_verification: 2026-10-09

@@ -1,0 +1,46 @@
+# Ressources — lot E du 2026-10-23.
+id: diane
+titre: "Diane"
+type: outil
+organisme: "Moody’s (ex-Bureau van Dijk)"
+url: "https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis/orbis-for-france.html"
+langue: en
+section: ressources
+resume: "Ancienne base Diane de Bureau van Dijk, devenue Orbis for France chez Moody’s : données financières sur les entreprises et établissements en France, recherche multicritère, comparaisons et cartes. Sert aux études de marché et à la prospection d’industriels."
+stades:
+  - maturation
+  - industrialisation
+famille: entreprises-marches
+publics:
+  - "Chargé de valorisation"
+  - "Chercheur"
+  - "Doctorant"
+acces: payant
+langues:
+  - en
+question: "Quelles entreprises françaises comparer ou démarcher dans ce secteur ?"
+etapes: []
+sans_etapes: compte
+cas_usage:
+  - "Dresser une liste d’industriels français à démarcher"
+  - "Comparer les performances d’entreprises d’un secteur"
+  - "Étudier le marché français d’une technologie"
+forces:
+  - "Recherche multicritère sur les entreprises en France"
+  - "Analyse financière et comparaison entre sociétés"
+  - "Graphiques et cartes de répartition des entreprises"
+limites:
+  - "Payant : l’accès passe souvent par la bibliothèque de votre établissement"
+  - "Page officielle en anglais ; nom Diane remplacé par Orbis for France"
+chiffres: []
+liens:
+  - annuaire-entreprises
+  - scanr
+organisation: null
+logo: null
+sources:
+  - url: "https://www.moodys.com/web/en/us/capabilities/company-reference-data/orbis/orbis-for-france.html"
+    document: null
+    titre: "Moody’s — Orbis for France (formerly DIANE and ASTREE)"
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

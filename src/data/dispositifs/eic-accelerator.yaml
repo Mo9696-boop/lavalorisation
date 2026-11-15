@@ -1,0 +1,86 @@
+# Fusion des lots lot-5, lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+id: eic-accelerator
+nom: EIC Accelerator
+nom_complet: EIC Accelerator (Conseil européen de l'innovation)
+categorie: subvention
+niveau: europeen
+operateur: financeur-eic
+financeurs: []
+stades:
+- creation-amorcage
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+domaines: []
+montant_min: null
+montant_max: 2500000
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Start-up ou PME unique (y compris spin-off) d'un État membre ou associé, ou personne voulant créer une PME ; activités TRL
+  6 à 8.
+calendrier:
+  type: vagues
+  note: >-
+    Propositions courtes déposables à tout moment ; propositions complètes regroupées à des dates de relève fixées chaque
+    année.
+echeances:
+- type: cloture
+  date: '2027-01-20'
+  precision: jour
+  libelle: "Programme 2027, date de relève des propositions complètes (17 h, Bruxelles)"
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+- type: cloture
+  date: '2027-03-17'
+  precision: jour
+  libelle: "Programme 2027, date de relève des propositions complètes (17 h, Bruxelles)"
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+- type: cloture
+  date: '2027-09-01'
+  precision: jour
+  libelle: "Programme 2027, date de relève des propositions complètes (17 h, Bruxelles)"
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+- type: cloture
+  date: '2027-11-04'
+  precision: jour
+  libelle: "Programme 2027, date de relève des propositions complètes (17 h, Bruxelles)"
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+site_web: https://eic.ec.europa.eu
+page_officielle: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+statut: actif
+sources:
+- url: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+  titre: EIC Accelerator — European Innovation Council
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Conseil européen de l'innovation (EIC)
+financeurs_noms:
+- Union européenne (Horizon Europe)
+resume: Subvention sous 2,5 M€ et investissement jusqu'à 10 M€ pour une innovation de rupture.
+region: null
+conditions:
+- Start-up ou PME unique, spin-off comprises
+- Une seule candidature à l'EIC Accelerator
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Proposition courte, évaluée par 4 experts de l'EIC
+    delai: null
+  - etape: dossier
+    libelle: Proposition complète après un GO
+    delai: null
+  - etape: audition
+    libelle: Entretien devant le jury de l'EIC
+    delai: null
+  - etape: contractualisation
+    libelle: Signature de la subvention, puis due diligence pour l'investissement (2 à 6 mois)
+    delai: null
+  audition: true
+  source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+  consulte_le: '2026-10-22'

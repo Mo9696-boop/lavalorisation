@@ -1,0 +1,51 @@
+# PEPITE — réseau national (33 pôles).
+id: pepite-reunion
+nom: "Pépite Réunion"
+nom_complet: null
+sigle: null
+type: pepite
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+date_creation: null
+remplace_par: null
+region: "La Réunion"
+departement: null
+ville:
+  - "Saint-Denis"
+site_web: "https://s2er.univ-reunion.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
+stades: 
+  - incubation
+  - creation-amorcage
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: https://www.pepite-france.fr/
+    titre: "Le réseau Pépite France"
+    consulte_le: 2026-10-03
+  - url: https://www.pepite-france.fr/trouver-mon-pepite-pepite-france/
+    titre: "Trouver mon Pépite — Pépite France"
+    consulte_le: 2026-10-03
+  - url: "https://s2er.univ-reunion.fr/"
+    titre: "Université de La Réunion, « S2ER - Pépite Réunion » (adresse : campus du Moufia, Saint-Denis)"
+    consulte_le: 2026-10-03
+  - url: "https://www.univ-reunion.fr/choisir-sa-formation/personnaliser-sa-formation/entrepreneuriat/"
+    titre: "Université de La Réunion, « Entrepreneuriat » (label PEPITE)"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 2
+notes: "Pépite Réunion est porté par l’Université de La Réunion, au sein de sa structure d’entrepreneuriat étudiant (S2ER)."
+note_publique: "Porté par l’Université de La Réunion, au sein de sa structure d’entrepreneuriat étudiant (S2ER)."

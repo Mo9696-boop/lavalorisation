@@ -1,0 +1,60 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-l-escalator"
+nom: "L'Escalator"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "879238053"
+siret: "87923805300018"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "92"
+adresse: "36-40 36 RUE RASPAIL 92300 LEVALLOIS-PERRET"
+chef_de_file: null
+rattachement: null
+nature: "SAS, société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Levallois-Perret"
+site_web: "https://lescalator.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur qui apporte soutien et réseau à des entrepreneurs du numérique ambitieux mais manquant de moyens et de contacts."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://lescalator.com/"
+    titre: "L'Escalator, l'incubateur pas comme les autres"
+    consulte_le: 2026-10-03
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=escalator%20levallois"
+    titre: "Registre : L'ESCALATOR"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/879238053"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — L'ESCALATOR"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Pas de mentions légales trouvées (/mentions-legales/ en 404). SIREN attaché car nom et adresse identiques au site (36-40 rue Raspail, 92300 Levallois-Perret). Ville : Levallois-Perret (Hauts-de-Seine), pas Paris. Libellé au registre : « L'ESCALATOR »."

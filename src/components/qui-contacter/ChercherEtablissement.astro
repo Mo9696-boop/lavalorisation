@@ -1,0 +1,36 @@
+---
+/**
+ * « Chercher le service de valorisation de mon établissement » : une
+ * recherche web ordinaire, dans un nouvel onglet.
+ *
+ * Rien ne passe par le site. Le formulaire va directement chez DuckDuckGo ;
+ * le champ du nom n'a pas d'attribut `name` : il n'est jamais envoyé tel quel,
+ * le script le recopie dans la requête au moment de l'envoi
+ * (service valorisation transfert de technologie "<établissement>"). Sans
+ * JavaScript, le champ est masqué et la recherche part sans nom.
+ */
+interface Props {
+  cle: string;
+  /** Parcours « collaborer » et « technologie » : le visiteur est une entreprise, l'établissement est celui du laboratoire visé. */
+  entreprise?: boolean;
+}
+const { cle, entreprise = false } = Astro.props;
+const REQUETE = 'service valorisation transfert de technologie';
+---
+
+<form class="qc-etab" action="https://duckduckgo.com/" method="get" target="_blank" data-etab>
+  <div class="qc-etab__ligne">
+    <div class="qc-etab__champ">
+      <label for={`etab-${cle}`}>
+        {entreprise ? 'Nom de l’établissement du laboratoire' : 'Nom de votre établissement'} <span>(facultatif, jamais enregistré)</span>
+      </label>
+      <input id={`etab-${cle}`} class="saisie" type="text" autocomplete="off" spellcheck="false" data-etab-nom />
+    </div>
+    <input type="hidden" name="q" value={REQUETE} data-etab-q data-base={REQUETE} />
+    <button type="submit" class="bouton bouton--secondaire qc-etab__bouton">
+      {entreprise ? 'Chercher le service de valorisation d’un établissement' : 'Chercher le service de valorisation de mon établissement'}
+      <span class="sr-only">(nouvel onglet)</span>
+    </button>
+  </div>
+  <p class="qc-etab__note">Recherche DuckDuckGo dans un nouvel onglet&nbsp;: des résultats extérieurs, que LaValorisation.com n’a pas vérifiés.</p>
+</form>

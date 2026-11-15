@@ -1,0 +1,73 @@
+# Institut hospitalo-universitaire (IHU) — famille A.
+# Donnees du document « Famille A — Bioclusters et IHU » (verification du 25 septembre 2026),
+# recoupees le 26 septembre 2026 sur les sources officielles (ANR, registre des entreprises, Hceres).
+#
+# Ecarts avec le document, et leur justification :
+#  - identite du projet, etablissement coordinateur, region, site et aide de l'Etat alignes sur la fiche projet de l'ANR (consultee le 2026-09-26) ; le document jugeait ces pages introuvables ou en donnait une version perimee
+#  - SIREN, SIRET, adresse et date de creation de la fondation lus dans le registre des entreprises (absents du document)
+id: service-valorisation-ihu-strasbourg
+nom: "IHU Strasbourg"
+nom_complet: "Institut Hospitalo-Universitaire de Strasbourg"
+sigle: null
+type: ihu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "538405952"
+siret: "53840595200010"
+date_creation: "2011-11"
+remplace_par: null
+region: "Grand Est"
+departement: "67"
+adresse: "1 place de l’Hôpital, 67000 Strasbourg"
+chef_de_file: null
+rattachement: null
+nature: "Fondation de coopération scientifique"
+ville:
+  - "Strasbourg"
+site_web: "https://www.ihu-strasbourg.eu/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Chirurgie mini-invasive guidée par l’image ; imagerie médicale ; robotique"
+mission: "Institut pluridisciplinaire dédié à la création et à la diffusion des thérapies innovantes guidées par l’image, autour de quatre missions : soin, recherche translationnelle, éducation et transfert de technologie."
+ecosysteme: "Partenaires du projet déclarés à l’ANR : Université de Strasbourg, CHU de Strasbourg, IRCAD, Association pour la recherche sur le cancer, Karl Storz France, Fédération du Crédit Mutuel, Inria."
+voies_valorisation:
+  - "Partenariats industriels"
+  - "Formation"
+  - "Transfert de technologie"
+  - "Accompagnement de start-up"
+stades: []
+domaines:
+  - "Chirurgie guidée par l’image"
+effectif: null
+label: "IHU — premier appel IHU (Investissements d’avenir), sélection 2011 ; projet « Institut de Chirurgie Mini-Invasive guidée par l’Image »"
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Aide de l’État accordée par l’ANR (Investissements d’avenir), montant cumulé, juin 2011 – décembre 2028"
+    valeur: 88110685
+    annee: 2026
+    unite: "€"
+    source: "https://anr.fr/ProjetIA-10-IAHU-0002"
+direction: []
+sources:
+  - url: "https://anr.fr/ProjetIA-10-IAHU-0002"
+    titre: "ANR, fiche du projet 10-IAHU-0002 (IHU de Strasbourg (ex MIX-Surg))"
+    consulte_le: 2026-10-03
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/538405952"
+    titre: "Annuaire des Entreprises (INSEE/INPI) — FONDATION DE COOPERATION SCIENTIFIQUE (IHU MIXSURG)"
+    consulte_le: 2026-10-03
+  - url: "https://www.ihu-strasbourg.eu/mentions-legales/"
+    titre: "IHU Strasbourg, mentions légales"
+    consulte_le: 2026-10-03
+  - url: "https://www.ihu-strasbourg.eu/"
+    titre: "Site de l’IHU Strasbourg"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "Anciennement « MIX-Surg » ; la fondation est inscrite au registre sous le nom « Fondation de coopération scientifique (IHU MIXSURG) »."
+note_publique: "Anciennement « MIX-Surg » ; la fondation est inscrite au registre sous le nom « Fondation de coopération scientifique (IHU MIXSURG) »."

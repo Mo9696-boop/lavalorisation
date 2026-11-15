@@ -1,0 +1,61 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-les-premieres"
+nom: "Les Premières"
+nom_complet: "Fédération Les Premières"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "National"
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: null
+nature: null
+ville: []
+site_web: "https://www.lespremieres.com/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Entrepreneures et équipes mixtes"
+  - "Entreprises innovantes et à impact"
+mission: "Fédération d'incubateurs régionaux, en France hexagonale et ultramarine, qui accompagnent les femmes et les équipes mixtes dans la création et le développement d'entreprises innovantes et à impact."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "10. ESS / innovation sociale / impact"
+  - "12. Incubateurs privés / réseaux entrepreneuriaux"
+  - "14. Publics spécifiques : femmes / étudiants / chercheurs / diversité"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.lespremieres.com/"
+    titre: "Site officiel — Fédération Les Premières"
+    consulte_le: 2026-10-03
+  - url: "https://www.lespremieres.com/le-reseau"
+    titre: "Les Premières — Le réseau (incubateurs régionaux, fondé en 2003 sous le nom Les Pionnières)"
+    consulte_le: 2026-10-01
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Fédération d'incubateurs régionaux, fondée en 2003 sous le nom Les Pionnières (page « Le réseau »). Le site ne donne ni numéro d'immatriculation ni adresse de siège : SIREN et siège non renseignés. Réseau national : région « National »."
+note_publique: "Fédération d’incubateurs régionaux, fondée en 2003 sous le nom Les Pionnières."

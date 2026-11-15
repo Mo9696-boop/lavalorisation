@@ -1,0 +1,83 @@
+# Page « Opérateurs et financeurs » — données du lot 7 (2026-10-05).
+# Les nombres sont comptés sur les fiches créées par ce lot (src/data/organisations/financeur-*.yaml
+# et investisseur-*.yaml, 31 fiches). Bpifrance (organisme-bpifrance) et le Réseau SATT
+# (organisme-reseau-satt) ont déjà leur fiche et ne sont pas comptés ici.
+accroche: "Qui décide et qui verse l'argent de la valorisation : État, Régions, Europe, fondations et investisseurs privés."
+familles:
+  - famille: "Opérateurs nationaux"
+    role: "Pilotent ou opèrent les crédits de l'État, dont France 2030"
+    nombre: 5
+    ids: [financeur-sgpi, financeur-anr, financeur-ademe, financeur-caisse-des-depots, financeur-aid]
+  # 2026-10-12 : les 9 financeurs autrefois « sans fiche » ont désormais leur fiche
+  # (TODO-DONNEES-fiches-financeurs-etat / -fondations-2026-10-12.md) : tous cliquables.
+  # Étape 1 — confiance (2026-10-10) : les financeurs et opérateurs que les fiches
+  # de dispositif nomment déjà. `noms` : sans fiche dans l'annuaire, écrits
+  # exactement comme les dispositifs les écrivent (operateur_nom) ; comptés sur
+  # ces dispositifs, jamais une fiche inventée.
+  - famille: "Agences et administrations"
+    role: "Agences thématiques de l'État, propriété industrielle et fiscalité de l'innovation"
+    nombre: 4
+    ids: [financeur-inca, financeur-inpi, financeur-anrs-mie, financeur-dgfip]
+    noms: []
+  - famille: "Opérateurs de la recherche publique"
+    role: "Opèrent des dispositifs pour la recherche publique : prématuration, conventions CIFRE"
+    nombre: 2
+    ids: [service-cnrs-innovation, organisme-anrt]
+  - famille: "Fondations et associations"
+    role: "Financent thèses, post-doctorats et projets de recherche, par appels annuels"
+    nombre: 10
+    ids: [financeur-frm, financeur-fondation-arc, financeur-afm-telethon, financeur-ligue-contre-le-cancer, financeur-fondation-vaincre-alzheimer, financeur-fondation-de-france, financeur-fondation-bettencourt-schueller, financeur-fondation-loreal, financeur-fondation-recherche-alzheimer, financeur-fondation-recherche-cerveau]
+    noms: []
+  - famille: "Régions et collectivités"
+    role: "Aides régionales à l'innovation, souvent avec l'État et Bpifrance"
+    nombre: 17
+    ids: [financeur-region-ile-de-france, financeur-region-auvergne-rhone-alpes, financeur-region-bourgogne-franche-comte, financeur-region-centre-val-de-loire, financeur-region-corse, financeur-region-grand-est, financeur-region-hauts-de-france, financeur-region-normandie, financeur-region-nouvelle-aquitaine, financeur-region-occitanie, financeur-region-pays-de-la-loire, financeur-region-provence-alpes-cote-d-azur, financeur-region-guadeloupe, financeur-region-martinique, financeur-region-guyane, financeur-region-reunion, financeur-region-mayotte, financeur-ad-normandie]
+  - famille: "Agences régionales"
+    role: "Guichets régionaux portant les aides financières des Régions"
+    nombre: 1
+    ids: []
+  - famille: "Union européenne"
+    role: "Horizon Europe, EIC, ERC et financements du Groupe BEI"
+    nombre: 5
+    ids: [financeur-commission-europeenne, financeur-eic, financeur-erc, financeur-bei, financeur-fei]
+  - famille: "Investisseurs"
+    role: "Fonds propres publics et réseaux de Business Angels"
+    nombre: 3
+    ids: [investisseur-ademe-investissement, investisseur-eic-fund, investisseur-france-angels]
+chiffres_cles:
+  - libelle: "France 2030, plan d'investissement piloté par le SGPI"
+    valeur: "54 Md€"
+    annee: 2021
+    precision: "Dotation totale du plan annoncé le 12 octobre 2021"
+    source: "https://www.info.gouv.fr/organisation/secretariat-general-pour-l-investissement-sgpi"
+  - libelle: "Budget d'intervention de l'ANR"
+    valeur: "1,2 Md€"
+    annee: 2025
+    precision: "Autorisations d'engagement attribuées aux bénéficiaires"
+    source: "https://anr.fr/fr/lanr/nous-connaitre/le-budget-de-lanr/"
+  - libelle: "Programme de travail du Conseil européen de l'innovation (EIC)"
+    valeur: "plus de 1,4 Md€"
+    annee: 2026
+    precision: "Opportunités de financement ouvertes par le programme de travail 2026"
+    source: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+  - libelle: "Capacité d'intervention d'Innov'up (Région Île-de-France et Bpifrance)"
+    valeur: "40 M€"
+    annee: 2026
+    precision: "Après le renforcement voté le 9 avril 2026"
+    source: "https://www.iledefrance.fr/presse/innovup-la-region-ile-de-france-securise-et-amplifie-son-soutien-linnovation-au-service-du-developpement-economique"
+sources:
+  - url: "https://www.info.gouv.fr/organisation/secretariat-general-pour-l-investissement-sgpi"
+    titre: "info.gouv.fr — Secrétariat général pour l'investissement (SGPI)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe.fr/nos-missions/financement/"
+    titre: "ADEME — Financer (France 2030 et ses quatre opérateurs)"
+    consulte_le: "2026-10-05"
+  - url: "https://anr.fr/fr/lanr/nous-connaitre/le-budget-de-lanr/"
+    titre: "ANR — Le budget de l'ANR"
+    consulte_le: "2026-10-05"
+  - url: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-2026-work-programme_en"
+    titre: "EIC — 2026 Work Programme"
+    consulte_le: "2026-10-05"
+  - url: "https://www.iledefrance.fr/presse/innovup-la-region-ile-de-france-securise-et-amplifie-son-soutien-linnovation-au-service-du-developpement-economique"
+    titre: "Région Île-de-France — Innov'up : la Région sécurise et amplifie son soutien à l'innovation"
+    consulte_le: "2026-10-05"

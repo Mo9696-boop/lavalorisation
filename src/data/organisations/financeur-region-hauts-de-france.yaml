@@ -1,0 +1,63 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "financeur-region-hauts-de-france"
+nom: "Région Hauts-de-France"
+nom_complet: "Région Hauts-de-France"
+sigle: null
+type: "financeur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "200053742"
+siret: "20005374200017"
+date_creation: null
+remplace_par: null
+region: "Hauts-de-France"
+departement: null
+adresse: "151 avenue du Président Hoover, 59800 Lille"
+chef_de_file: null
+rattachement: null
+nature: "Collectivité territoriale (région) ; catégorie juridique 7230 au répertoire SIRENE"
+ville:
+  - "Lille"
+site_web: "https://www.hautsdefrance.fr/"
+page_utile: "https://guide-aides.hautsdefrance.fr/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Actions d'initiative régionale pour la recherche, volet Start-AiRR"
+  - "Appel à projets Industrie du Futur (entreprises, centres techniques et laboratoires)"
+  - "Soutien aux Pépite (pôles étudiants pour l'innovation, le transfert et l'entrepreneuriat)"
+mission: "La Région Hauts-de-France accompagne, avec le volet Start-AiRR, des projets de recherche académique dont la preuve de concept reste à valider et dont les résultats pourraient être maturés en vue d'un transfert ; elle finance aussi des projets d'innovation associant entreprises, centres techniques et laboratoires."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "maturation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.hautsdefrance.fr/"
+    titre: "Région Hauts-de-France — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.hautsdefrance.fr/mentions-legales/"
+    titre: "Région Hauts-de-France — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://guide-aides.hautsdefrance.fr/"
+    titre: "Région Hauts-de-France — Guide des aides"
+    consulte_le: "2026-10-05"
+  - url: "https://entreprises.hautsdefrance.fr/"
+    titre: "Hauts-de-France Entreprises — portail régional pour les entreprises"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=200053742"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — REGION HAUTS-DE-FRANCE, SIREN 200053742, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel."

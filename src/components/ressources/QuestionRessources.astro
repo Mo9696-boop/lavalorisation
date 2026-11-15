@@ -1,0 +1,608 @@
+---
+/**
+ * La page d’une question : /ressources/<famille>.
+ *
+ * On y arrive en cliquant une question ; la page répond, sans redemander :
+ *  1. la question, en titre, sur le bronze de la section (le fond passe du
+ *     papier au bronze en 700 ms à l’arrivée — voir le script en ligne) ;
+ *  2. « Commencez par » : l’outil le plus utile, en grand, avec ses gestes
+ *     (ordre lu dans les fiches : lib/ressources.ts, outilsDeLaQuestion) ;
+ *  3. les autres outils de la question ;
+ *  4. « S’enchaîne avec » : où mènent ces outils, hors de la question ;
+ *  5. en pied, discrètement, les autres questions.
+ */
+import FilAriane from '../FilAriane.astro';
+import CarteRessource from './CarteRessource.astro';
+import {
+  GESTES,
+  famillesPeuplees,
+  fr,
+  hoteDe,
+  logoDe,
+  monogrammeRessource,
+  outilsDeLaQuestion,
+  urlFamille,
+  urlRessource,
+  type Famille,
+} from '../../lib/ressources';
+
+interface Props {
+  famille: Famille;
+}
+const { famille } = Astro.props;
+const { outils, suite, nRetenus, pourquoi } = await outilsDeLaQuestion(famille.cle);
+const [premier, ...apresPremier] = outils;
+/* Le tri (2026-10-28) : avec une sélection, deux outils « aussi » visibles,
+   les autres repliés ; sans sélection, tous visibles, comme avant. */
+const trie = nRetenus > 1;
+const autres = trie ? apresPremier.slice(0, nRetenus - 1) : apresPremier;
+const replies = trie ? apresPremier.slice(nRetenus - 1) : [];
+const autresQuestions = (await famillesPeuplees()).filter((f) => f.cle !== famille.cle);
+const logo = premier ? logoDe(premier) : null;
+---
+
+<div class="question" data-pagefind-body>
+  <div class="question__fil">
+    <div class="enveloppe">
+      <FilAriane crans={[{ href: '/ressources', label: 'Ressources' }]} courant={famille.titre} />
+    </div>
+  </div>
+
+  <header class="question__heros">
+    <div class="enveloppe">
+      <h1 class="question__titre">{famille.question}</h1>
+    </div>
+  </header>
+  {/*
+    Le fondu papier → bronze. En ligne, juste après le bandeau : il part avant
+    le premier affichage, donc jamais de bronze qui clignote avant le papier.
+    Couleur seule, aucun déplacement : joué aussi en mouvement réduit (règle
+    du propriétaire pour les petites figures). L’API Web Animations n’est pas
+    touchée par le filet global de systeme.css. Sans script : bronze d’emblée.
+  */}
+  <script is:inline>
+    (function () {
+      var h = document.currentScript && document.currentScript.previousElementSibling;
+      if (!h || typeof h.animate !== 'function') return;
+      var racine = getComputedStyle(document.documentElement);
+      var cs = getComputedStyle(h);
+      try {
+        h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-in-out', pseudoElement: '::before' });
+        h.animate(
+          [{ color: racine.getPropertyValue('--texte').trim() }, { color: cs.color }],
+          { duration: 700, easing: 'ease-in-out' },
+        );
+      } catch (e) {}
+    })();
+  </script>
+
+  <div class="enveloppe question__corps">
+    {
+      premier ? (
+        <section class="premier" aria-labelledby="premier-titre">
+          {trie && <p class="tri__methode">Trois outils choisis pour cette question. Les autres restent accessibles plus bas.</p>}
+          <p class="question__etiquette">Commencez par</p>
+          <div class="premier__carte">
+            <div class="premier__tete">
+              <span class="premier__logo" aria-hidden="true">
+                {logo ? <img src={logo} alt="" width="56" height="56" /> : <b>{monogrammeRessource(premier)}</b>}
+              </span>
+              <div>
+                <h2 id="premier-titre" class="premier__nom">
+                  <a href={urlRessource(premier.id)}>{premier.titre}</a>
+                </h2>
+                {premier.organisme && <p class="premier__orga">{premier.organisme}</p>}
+                {pourquoi.get(premier.id) && (
+                  <p class="tri__pourquoi"><b>Pourquoi celui-ci :</b> {pourquoi.get(premier.id)}</p>
+                )}
+              </div>
+            </div>
+            {/* Pas de seconde question ici : l'outil répond à celle du titre. */}
+            {premier.etapes.length > 0 && (
+              <ol class="premier__gestes">
+                {premier.etapes.map((e, i) => (
+                  <li>
+                    <span class="premier__n">{i + 1}</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                      <path d={GESTES[e.geste].icone} />
+                    </svg>
+                    <span>{e.titre}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <div class="premier__actions">
+              <a class="premier__voir" href={urlRessource(premier.id)}>
+                {premier.etapes.length > 0 ? 'Comment l’utiliser' : 'Voir la fiche'}
+              </a>
+              <a class="premier__ouvrir" href={premier.url} target="_blank" rel="noopener">
+                Ouvrir {hoteDe(premier.url)}
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                  <path d={GESTES.ouvrir.icone} />
+                </svg>
+                <span class="sr-only"> (nouvel onglet)</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <p class="question__vide"><a href="/ressources">Tous les outils, par question</a></p>
+      )
+    }
+
+    {
+      autres.length > 0 && (
+        <section class="question__bloc" aria-labelledby="aussi-titre">
+          <h2 id="aussi-titre" class="question__etiquette">
+            {trie ? 'Deux autres outils, si besoin' : 'Aussi'}
+          </h2>
+          <ul class="question__grille">
+            {autres.map((r) => (
+              <li class:list={[pourquoi.get(r.id) && 'tri__retenu']}>
+                <CarteRessource r={r} niveau="h3" />
+                {pourquoi.get(r.id) && (
+                  <p class="tri__pourquoi"><b>Pourquoi celui-ci :</b> {pourquoi.get(r.id)}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      replies.length > 0 && (
+        <details class="tri__plus">
+          <summary>Les {replies.length} autres outils pour cette question</summary>
+          <p class="tri__plus-note">Utiles pour des besoins plus précis, mais pas pour commencer.</p>
+          <ul class="question__grille">
+            {replies.map((r) => (
+              <li>
+                <CarteRessource r={r} niveau="h3" />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    {
+      suite.length > 0 && trie && (
+        <details class="tri__plus">
+          <summary>Pour la suite : {suite.length} outils d’autres questions</summary>
+          <ul class="question__grille question__grille--suite">
+            {suite.map((r) => (
+              <li>
+                <CarteRessource r={r} compacte niveau="h3" />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+    {
+      suite.length > 0 && !trie && (
+        <section class="question__bloc" aria-labelledby="suite-titre">
+          <h2 id="suite-titre" class="question__etiquette">
+            S’enchaîne avec
+          </h2>
+          <ul class="question__grille question__grille--suite">
+            {suite.map((r) => (
+              <li>
+                <CarteRessource r={r} compacte niveau="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      autresQuestions.length > 0 && (
+        <nav class="question__autres" aria-label="Autres questions">
+          <span class="question__autres-titre">Autres questions</span>
+          <ul>
+            {autresQuestions.map((f) => (
+              <li>
+                <a href={urlFamille(f.cle)}>{f.question}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  /* Le tri (2026-10-28) : la raison de chaque choix, et les outils repliés. */
+  .tri__methode {
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .tri__pourquoi {
+    margin: var(--e-2) 0 0;
+    padding: var(--e-2) var(--e-3);
+    border-left: 3px solid var(--primaire);
+    background: var(--n-0);
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: 1.45;
+    color: var(--texte);
+  }
+  .tri__pourquoi b {
+    font-family: var(--f-titre);
+    font-weight: 600;
+  }
+  .tri__retenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+  }
+  .tri__retenu > :first-child {
+    flex: 1;
+  }
+  .tri__plus {
+    margin-top: var(--e-8);
+    padding-top: var(--e-4);
+    border-top: var(--trait) solid var(--encre);
+  }
+  .tri__plus summary {
+    display: flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 600;
+  }
+  .tri__plus summary::-webkit-details-marker {
+    display: none;
+  }
+  .tri__plus summary::before {
+    content: '+';
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    border: 2px solid var(--encre);
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  .tri__plus[open] summary::before {
+    content: '−';
+  }
+  .tri__plus-note {
+    margin: var(--e-1) 0 var(--e-4);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .question__fil {
+    padding-block: var(--e-4);
+  }
+  .question__heros {
+    /* Pas de coupure nette : le papier se fond dans le bronze en haut, et le
+       bronze revient au papier en bas. Le dégradé est sur ::before pour que
+       le fondu d'arrivée (script ci-dessous) puisse le faire apparaître. */
+    position: relative;
+    isolation: isolate;
+    color: var(--texte);
+    /* La famille est déjà dans le fil d'Ariane : pas d'étiquette en plus, et
+       pas de grande bande vide sous le titre. */
+    padding-block: calc(var(--e-10) + 2rem) calc(var(--e-8) + 2rem);
+  }
+  .question__heros::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      var(--fond) 0,
+      var(--ressources-doux) 7rem,
+      var(--ressources-doux) calc(100% - 5rem),
+      var(--fond) 100%
+    );
+  }
+  /* La trame de points, comme sur la page d'un outil (classe .trame) :
+     au-dessus du sable, et fondue aux bords avec lui. */
+  .question__heros::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(var(--n-400) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7rem, #000 calc(100% - 5rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 7rem, #000 calc(100% - 5rem), transparent 100%);
+  }
+  .premier svg {
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .question__titre {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8vw, 7rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .question__corps {
+    padding-block: var(--e-12) var(--e-16);
+  }
+  .question__etiquette {
+    margin: 0 0 var(--e-4);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ressources-texte);
+  }
+
+  /* ---------------- Commencez par ---------------- */
+  .premier__carte {
+    display: grid;
+    gap: var(--e-5) var(--e-12);
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--e-6);
+    background: var(--n-0);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    box-shadow: var(--dure-2);
+  }
+  @media (min-width: 60rem) {
+    .premier__carte {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'tete gestes'
+        'question gestes'
+        'actions gestes';
+      align-items: start;
+      padding: var(--e-10);
+    }
+    .premier__tete {
+      grid-area: tete;
+    }
+    .premier__question {
+      grid-area: question;
+    }
+    .premier__gestes {
+      grid-area: gestes;
+    }
+    .premier__actions {
+      grid-area: actions;
+    }
+  }
+  .premier__tete {
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+  }
+  .premier__logo {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 84px;
+    height: 64px;
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    overflow: hidden;
+    background: #fff;
+  }
+  .premier__logo img {
+    width: 72px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .premier__logo b {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-lg);
+  }
+  .premier__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+  .premier__nom a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .premier__nom a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .premier__orga {
+    margin: var(--e-1) 0 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .premier__question {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-xl);
+    line-height: var(--i-titre);
+    color: var(--ressources-texte);
+  }
+  .premier__gestes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: g;
+  }
+  .premier__gestes li {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    padding-block: var(--e-3);
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-lg);
+    line-height: var(--i-titre);
+  }
+  .premier__gestes li + li {
+    border-top: 1px dashed var(--n-300);
+  }
+  .premier__gestes svg {
+    color: var(--ressources-texte);
+  }
+  .premier__n {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    font-weight: 800;
+    font-size: var(--t-base);
+  }
+  .premier__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3) var(--e-5);
+  }
+  .premier__voir {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 var(--e-6);
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    box-shadow: var(--dure-1);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-lg);
+    text-decoration: none;
+    transition:
+      transform var(--d-court) var(--courbe),
+      box-shadow var(--d-court) var(--courbe);
+  }
+  .premier__voir:hover,
+  .premier__voir:focus-visible {
+    transform: translate(4px, 4px);
+    box-shadow: var(--dure-0);
+  }
+  .premier__ouvrir {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-1);
+    min-height: 44px;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .premier__voir:focus-visible,
+  .premier__ouvrir:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+
+  /* ---------------- Aussi, la suite ---------------- */
+  .question__bloc {
+    margin-top: var(--e-16);
+  }
+  .question__grille {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--e-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    /* Rangées de même hauteur : les cartes (gabarit fixe) s'étirent. */
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+  .question__grille--suite {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .question__vide {
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+
+  /* ---------------- Autres questions : une ligne discrète ---------------- */
+  .question__autres {
+    margin-top: var(--e-16);
+    padding-top: var(--e-5);
+    border-top: 1px solid var(--filet);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--e-2) var(--e-5);
+  }
+  .question__autres-titre {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--texte-2);
+  }
+  .question__autres ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-5);
+  }
+  .question__autres a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--texte);
+    text-decoration: underline;
+    text-decoration-color: var(--n-300);
+    text-underline-offset: 4px;
+  }
+  .question__autres a:hover {
+    color: var(--ressources-texte);
+    text-decoration-color: currentColor;
+  }
+  @media (pointer: coarse) {
+    .question__autres a {
+      min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .premier__voir:hover,
+    .premier__voir:focus-visible {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,71 @@
+# Ressources — lot E du 2026-10-23.
+id: google-scholar
+titre: "Google Scholar"
+type: outil
+organisme: "Google"
+url: "https://scholar.google.com/"
+langue: en
+section: ressources
+resume: "Moteur de recherche de littérature scientifique toutes disciplines : articles, thèses, livres, résumés. Il montre qui cite un travail, mène au texte intégral via la bibliothèque ou le web, et permet un profil d’auteur public."
+stades:
+  - recherche
+  - detection-protection
+famille: publications-donnees
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+acces: libre
+langues:
+  - en
+question: "Qu’a-t-on déjà publié sur ce sujet, et qui le cite ?"
+etapes:
+  - geste: taper
+    titre: Taper sujet et laboratoire
+    cible: null
+    saisie: patient-derived organoids "Institut Curie"
+    resultat: Articles, thèses HAL et prépublications mêlés, avec liens [PDF] à droite.
+    adresse: null
+  - geste: filtrer
+    titre: Garder les publications récentes
+    cible: Depuis 2022
+    saisie: null
+    resultat: Environ 22 résultats, dont « Tumor-on-chip as a personalized platform… » (Cell Reports, 2026).
+    adresse: null
+  - geste: cliquer
+    titre: Voir qui cite l’article
+    cible: Cité 2 fois
+    saisie: null
+    resultat: 2 citants, dont « Personalized drug discovery from rare diseases to cancer » (npj Drug Discovery, 2026).
+    adresse: null
+cas_usage:
+  - "Faire un premier état de l’art"
+  - "Suivre qui cite les travaux d’une équipe"
+  - "Retrouver le texte intégral d’un article"
+forces:
+  - "Recherche simple, toutes disciplines, en un seul endroit"
+  - "Citations, travaux liés et profils d’auteurs"
+  - "Liens vers le texte intégral via la bibliothèque"
+limites:
+  - "Taille de l’index et formule de classement non publiées"
+chiffres: []
+liens:
+  - google-patents
+  - hal
+  - theses-fr
+organisation: null
+logo: null
+sources:
+  - url: "https://scholar.google.com/intl/en/scholar/about.html"
+    document: null
+    titre: "Google Scholar — About"
+    consulte_le: 2026-10-23
+  - url: "https://scholar.google.com/scholar?q=patient-derived+organoids+%22Institut+Curie%22&hl=fr&as_ylo=2022"
+    document: null
+    titre: Google Scholar — résultats « patient-derived organoids "Institut Curie" », depuis 2022
+    consulte_le: 2026-10-23
+  - url: "https://scholar.google.com/scholar?cites=3933731026673773159&as_sdt=2005&sciodt=0,5&hl=fr"
+    document: null
+    titre: Google Scholar — articles citant « Tumor-on-chip as a personalized platform for rapid drug testing in breast cancer »
+    consulte_le: 2026-10-23
+derniere_verification: 2026-10-23

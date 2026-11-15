@@ -1,0 +1,56 @@
+# Ajouté le 2026-10-22, avec RISE, PISE et OPEN : c'est le quatrième
+# programme du menu de CNRS Innovation. Page officielle lue ce jour.
+# Pas une aide : un appui au montage, payé sur le budget du projet européen.
+# Le calendrier 2026 n'est publié qu'en image (illisible) : non repris.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions).
+id: cnrs-europe
+nom: Programme Europe de CNRS Innovation
+nom_complet: Programme Europe — accompagnement des projets ERC Proof of Concept et EIC par CNRS Innovation
+categorie: accompagnement
+niveau: europeen
+operateur: service-cnrs-innovation
+financeurs: []
+stades:
+- recherche
+- maturation
+beneficiaires:
+- chercheur
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Projet porté par un personnel titulaire du CNRS dans une unité sous tutelle du CNRS ; le CNRS est seul mandataire de la
+  propriété intellectuelle et coordinateur du projet. Concerne ERC Proof of Concept, EIC Pathfinder (Open et Challenges),
+  EIC Transition et EIC Advanced Challenges. Une équipe d'experts aide à préparer l'impact et la stratégie d'exploitation
+  ; les actions de valorisation sont payées sur le budget du projet (en moyenne indicative 5 000 € pour un ERC PoC, 50 000
+  € pour l'EIC).
+calendrier:
+  type: null
+  note: >-
+    Prenez contact avec l'ingénieur projets européens de votre délégation régionale du CNRS pour vérifier l'éligibilité.
+  prochain_appel: null
+echeances: []
+site_web: https://www.cnrsinnovation.com
+page_officielle: https://www.cnrsinnovation.com/europe/
+statut: actif
+sources:
+- url: https://www.cnrsinnovation.com/europe/
+  document: null
+  titre: Europe — CNRS Innovation
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: CNRS Innovation
+financeurs_noms:
+- CNRS
+resume: L'appui de CNRS Innovation pour monter un projet ERC Proof of Concept ou EIC.
+region: null
+conditions:
+- Projet porté par un personnel statutaire du CNRS
+- Unité de recherche sous tutelle du CNRS
+- Le CNRS est mandataire unique de la propriété intellectuelle de l'unité
+- Le CNRS coordonne le projet européen
+- Actions de valorisation payées sur le budget du projet européen

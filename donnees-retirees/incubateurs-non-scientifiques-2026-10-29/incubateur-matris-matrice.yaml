@@ -1,0 +1,65 @@
+# Centre d’innovation — Matrice (Paris), incubateur Cube.
+# Vérifié le 2026-09-29 : site officiel (ouvert), mentions légales et registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : un champ non confirmé par une source primaire reste null.
+id: "incubateur-matris-matrice"
+nom: "Matrice"
+nom_complet: "MATRICE ASSOCIATION"
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: "822827515"
+siret: "82282751500054"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "14-16 RUE SOLEILLET 75020 PARIS"
+chef_de_file: null
+rattachement: null
+nature: "Association déclarée selon ses mentions légales ; catégorie juridique 9220 au répertoire SIRENE"
+ville:
+  - "Paris"
+site_web: "https://www.matrice.io/"
+page_utile: "https://www.matrice.io/realisations/cube-incubateur-de-matrice"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Association parisienne dont l’incubateur Cube suit des start-up à impact (justice sociale, numérique responsable, transition écologique) ; elle mène aussi des projets d’innovation sociale et technologique."
+ecosysteme: "Porte « Cube », présenté par le site comme « l’incubateur de Matrice », dédié aux start-up à impact."
+voies_valorisation: []
+stades: []
+domaines:
+  - "6. French Tech / numérique / IA / digital"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.matrice.io/"
+    titre: "Site officiel — Matrice"
+    consulte_le: 2026-09-29
+  - url: "https://www.matrice.io/mentions-legales"
+    titre: "Mentions légales — Matrice"
+    consulte_le: 2026-09-29
+  - url: "https://www.matrice.io/realisations/cube-incubateur-de-matrice"
+    titre: "Matrice Cube — Incubateur de startups à impact"
+    consulte_le: 2026-09-29
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/822827515"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-29
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Incubators »"
+    consulte_le: 2026-09-02
+derniere_verification: 2026-09-29
+statut_donnees: "incomplet"
+tier: 3
+notes: "Nom corrigé : « Matris » n’apparaît pas sur le site. SIREN repris des mentions légales (raison sociale MATRICE ASSOCIATION, SIRET 822 827 515 00039, 15 square Vergennes 75015 Paris) ; le registre donne pour siège actuel le SIRET 82282751500054 au 14-16 rue Soleillet, 75020 Paris, retenu ici (2026-09-29). Le site affiche aussi une adresse au 146 boulevard de Charonne, 75020 Paris. Type `incubateur-autre` maintenu : centre d’innovation sociale et technologique dont l’offre start-up est un incubateur (Cube), pas un accélérateur. Fusion du 2026-09-29 : la fiche accelerateur-matrice (tableur, « Innovation Studio », sans site) désignait la même structure ; sa source documentaire est conservée ; l’ancienne adresse redirige vers cette fiche."
+note_publique: "Centre d’innovation sociale et technologique, dont l’offre start-up est un incubateur (Cube). Le site affiche aussi une adresse au 146 boulevard de Charonne, Paris 20e."

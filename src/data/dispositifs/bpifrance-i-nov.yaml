@@ -1,0 +1,59 @@
+# Fusion des lots lot-5 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, duree_mois, echeance).
+id: bpifrance-i-nov
+nom: Concours i-Nov
+nom_complet: Concours d'innovation i-Nov (France 2030)
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- creation-amorcage
+beneficiaires:
+- startup
+- pme
+domaines:
+- numérique
+- santé
+- transports, mobilités, villes et bâtiments durables
+- énergies, ressources et milieux naturels
+montant_min: null
+montant_max: null
+taux_financement: 45
+duree_mois: 36
+eligibilite: >-
+  PME unique portant un projet de RDI de 1 à 5 M€ de dépenses, sur 12 à 36 mois, dans l'une des quatre thématiques.
+calendrier:
+  type: vagues
+  note: Concours par vagues ; la 14e vague, dernière publiée sur la page officielle, a fermé le 1er octobre 2024.
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-concours-dinnovation-i-nov
+statut: clos
+sources:
+- url: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-concours-dinnovation-i-nov
+  titre: 'Appel à projets : Concours d''innovation - i-Nov — Bpifrance'
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance et ADEME
+financeurs_noms:
+- État — France 2030
+resume: Aide mixte (60 % subvention, 40 % avance) pour un projet de RDI de 1 à 5 M€.
+region: null
+echeances:
+- type: ouverture
+  date: '2024-07-10'
+  precision: jour
+  libelle: 14e vague
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-concours-dinnovation-i-nov
+- type: cloture
+  date: '2024-10-01'
+  precision: jour
+  libelle: 14e vague (12 h, heure de Paris)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-concours-dinnovation-i-nov
+conditions:
+- Projet porté par une seule PME
+- Dépenses éligibles totales entre 1 M€ et 5 M€
+- Projet de 12 à 36 mois dans l'une des quatre thématiques

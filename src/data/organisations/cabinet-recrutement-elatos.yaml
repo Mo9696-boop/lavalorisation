@@ -1,0 +1,36 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18, lot A).
+id: cabinet-recrutement-elatos
+nom: "Elatos"
+nom_complet: "Euro Market Consult – Elatos"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - energie-environnement
+  - numerique-donnees
+mission: "Cabinet de recrutement de dirigeants et de cadres créé en 2002, spécialisé dans l'énergie (éolien, solaire, hydraulique, hydrogène, nucléaire), l'environnement et le numérique. Il recrute en France et à l'international, notamment des ingénieurs et des chefs de projet."
+ville:
+  - Lyon
+  - Paris
+region: null
+site_web: "https://www.elatos.fr/"
+offres_url: "https://www.elatos.fr/nos-offres/"
+linkedin: "https://www.linkedin.com/company/elatos/"
+sources:
+  - url: "https://www.elatos.fr/"
+    titre: "Accueil (secteurs, bureaux)"
+    consulte_le: 2026-10-18
+  - url: "https://www.elatos.fr/candidat/metiers/"
+    titre: "Métiers"
+    consulte_le: 2026-10-18
+  - url: "https://www.elatos.fr/nos-offres/"
+    titre: "Toutes les offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.elatos.fr/mentions-legales/"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Accueil : recrutement de dirigeants et cadres depuis 2002 dans l'énergie, l'environnement et le digital, en France et à l'international, par approche directe, bases de données et annonces. Bureaux lus en pied de page : Lyon (21 rue d'Algérie, 69001) et Paris (Tour de l'Horloge, 75012). Page d'offres le 2026-10-18 : postes en France, dont des postes d'ingénieur (hydroélectricité, solaire HTB, sécurité industrielle) et des postes commerciaux. Raison sociale et siège (8 quai Saint-Vincent, 69001 Lyon) lus dans les mentions légales. Le secteur digital est cité sur l'accueil, mais aucune offre numérique vue le 2026-10-18. Aucune mention des docteurs."

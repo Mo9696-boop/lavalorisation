@@ -1,0 +1,2358 @@
+---
+/**
+ * « Les bases » — le glossaire du transfert, en cartes à retourner.
+ *
+ * Les vingt premiers mots (en tête de chacune des quatre premières familles)
+ * ont leur définition REPRISE TELLE QUELLE du document de référence fourni
+ * (« Transfert de technologie & Deeptech — Connaissances fondamentales ») :
+ * aucune n'a été reformulée, résumée ni complétée de mémoire.
+ *
+ * Les mots ajoutés ensuite (enrichissement d'octobre 2026) sont rédigés pour
+ * le site, en phrases courtes, pour un lecteur qui ne connaît rien au sujet.
+ * Les notions juridiques ou officielles (CIR, JEI, BSPCE, CIFRE, PCT,
+ * mandataire unique, intéressement, dispositifs du Code de la recherche…)
+ * ont été vérifiées sur les sources officielles ; aucun seuil, taux, délai
+ * ou montant n'y figure, car ces chiffres changent avec les lois de finances
+ * et les décrets. Mieux vaut pas de chiffre qu'un chiffre périmé.
+ *
+ * Les mots et leurs familles vivent dans src/lib/bases.ts (`TERMES`,
+ * `THEMES`) : la grille, les onglets, les compteurs et le tirage au sort
+ * en sortent. Ajouter un mot ne demande aucune retouche du balisage, du
+ * style ou du script.
+ */
+import { TERMES, THEMES, type Figure, type Terme } from '../lib/bases';
+
+/* Nombre de fiches des six familles de l’Écosystème, calculé par la page
+   d’accueil : le relais « 423 structures pour agir » le reprend tel quel. */
+const { structures } = Astro.props as { structures?: number };
+
+/**
+ * Le repli, pour les notions sans destination sûre : une recherche web.
+ *
+ * C'est le seul lien du glossaire qui ne promet rien. Un article désigné
+ * affirme « la définition est là » ; une recherche dit seulement « voilà par
+ * où chercher », ce qui reste honnête même là où aucune page de référence
+ * n'existe.
+ *
+ * `encodeURIComponent` et pas une concaténation : les intitulés contiennent
+ * des espaces, des barres obliques, des parenthèses et des accents — collés
+ * tels quels dans une URL, ils la couperaient au premier caractère réservé.
+ */
+const rechercheWeb = (t: Terme) =>
+  `https://www.google.com/search?q=${encodeURIComponent(t.recherche ?? t.terme)}`;
+
+/*
+ * La géométrie des figures, calculée ici au build. Toutes partagent le même
+ * cadre de 220 × 56 : à la même largeur, elles ont la même taille de texte.
+ */
+const LARGEUR = 220;
+const HAUTEUR = 56;
+
+function echelle(f: Extract<Figure, { type: 'echelle' }>) {
+  const X0 = 14;
+  const X1 = 206;
+  const x = (n: number) => X0 + ((n - f.de) * (X1 - X0)) / (f.a - f.de);
+  const milieu = (f.de + f.a) / 2;
+  const crans = [];
+  for (let n = f.de; n <= f.a; n++) {
+    crans.push({
+      n,
+      x: x(n),
+      grand: n === f.de || n === f.a || n === milieu,
+      depart: f.saut?.depuis === n,
+      arrivee: f.saut?.vers.includes(n) ?? false,
+    });
+  }
+  const graduations = crans
+    .map((c) => (c.grand ? `M${c.x} 25V37` : `M${c.x} 26.5V35.5`))
+    .join('');
+  let saut = null;
+  if (f.saut) {
+    const x1 = x(f.saut.depuis);
+    const xs = f.saut.vers.map(x);
+    const x2 = xs.reduce((s, v) => s + v, 0) / xs.length;
+    const debut = Math.min(...xs) - 10;
+    saut = {
+      x1,
+      zone: { x: debut, largeur: Math.max(...xs) + 10 - debut },
+      /* Un arc au crayon du cran de départ à la plage d'arrivée, pointe
+         comprise dans le même tracé. */
+      arc: `M${x1} 23.5C${x1 + 10} 6.5 ${x2 - 19} 5.2 ${x2 - 2.8} 19.4L${x2 - 10.4} 17.8L${x2 - 2.8} 19.4L${x2 - 4.2} 11.9`,
+      etiquetteDepart: { x: x1 - 8, texte: `${f.prefixe} ${f.saut.depuis}` },
+      etiquetteArrivee: { x: x2 + 6, texte: `${f.prefixe} ${f.saut.vers.join('-')}` },
+    };
+  }
+  return { type: 'echelle' as const, crans, graduations, saut, f };
+}
+
+function criteres(f: Extract<Figure, { type: 'criteres' }>) {
+  const PAS = 16.5;
+  return {
+    type: 'criteres' as const,
+    hauteur: Math.max(HAUTEUR, Math.ceil(f.criteres.length * PAS + 6.5)),
+    lignes: f.criteres.map((texte, k) => ({
+      texte,
+      y: 15.4 + k * PAS,
+      coche: `M5 ${11.4 + k * PAS}L9 ${15.6 + k * PAS}L17.5 ${6.6 + k * PAS}`,
+    })),
+  };
+}
+
+type Dessin =
+  | ReturnType<typeof echelle>
+  | ReturnType<typeof criteres>
+  | Exclude<Figure, { type: 'echelle' | 'criteres' }>;
+
+/* La grille de la loupe : 7 colonnes × 3 rangées, sans le point que le
+   manche de la loupe recouvrirait. Le point trouvé est dessiné à part. */
+const GRAINS = [14, 28, 42]
+  .flatMap((y) => [12, 27, 42, 57, 72, 87, 102].map((x, c) => ({ x, y, c })))
+  .filter((g) => !(g.x === 87 && g.y === 28) && !(g.x === 102 && g.y === 42));
+
+/* Les points qui entrent dans l'entonnoir : 2 colonnes × 3 rangées. */
+const ENTRANTS = [16, 26, 36].flatMap((y, r) =>
+  [12, 22].map((x, c) => ({ x, y, dy: Math.round((26 - y) * 0.5), k: r * 2 + c })),
+);
+
+const dessiner = (f?: Figure): Dessin | null => {
+  if (!f) return null;
+  if (f.type === 'echelle') return echelle(f);
+  if (f.type === 'criteres') return criteres(f);
+  return f;
+};
+
+/*
+ * Les termes, regroupés par famille. Le gabarit ne filtre rien à l'affichage :
+ * chaque famille reçoit déjà les siens, et l'ordre du tableau THEMES fixe
+ * l'ordre des blocs.
+ */
+/* Cartes montrées d'emblée dans une famille ouverte : une rangée au grand
+   écran (la grille a trois colonnes). Le reste se déplie à la demande. */
+const PREMIERS = 3;
+
+const PAR_THEME = THEMES.map((t) => ({
+  ...t,
+  termes: TERMES.filter((x) => x.theme === t.cle).map((x) => ({
+    ...x,
+    dessin: dessiner(x.figure),
+  })),
+}));
+
+/*
+ * Compté, jamais recopié : le sous-titre suit la liste. Écrit en lettres
+ * parce que la phrase est de la prose — « Zéro jargon. 20 mots » se lirait
+ * comme une fiche technique. Au-delà de la table, on retombe sur les
+ * chiffres : une phrase un peu moins élégante vaut mieux qu'un nombre absent.
+ */
+const EN_LETTRES = [
+  'zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit',
+  'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize',
+  'dix-sept', 'dix-huit', 'dix-neuf', 'vingt', 'vingt et un', 'vingt-deux',
+  'vingt-trois', 'vingt-quatre', 'vingt-cinq',
+];
+/* Au-delà de vingt-cinq, les dizaines (jusqu'à 99, orthographe
+   traditionnelle : « soixante et onze », « quatre-vingts », « quatre-vingt-un »). */
+const DIZAINES = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante'];
+function lettres(n: number): string | undefined {
+  if (EN_LETTRES[n]) return EN_LETTRES[n];
+  if (n < 0 || n > 99 || !Number.isInteger(n)) return undefined;
+  const d = Math.floor(n / 10);
+  const u = n % 10;
+  if (d >= 7) {
+    const base = d === 7 ? 'soixante' : 'quatre-vingt';
+    const reste = n - (d === 7 ? 60 : 80);
+    if (reste === 0) return 'quatre-vingts';
+    if (reste === 1 && d === 7) return 'soixante et onze';
+    return `${base}-${EN_LETTRES[reste]}`;
+  }
+  if (u === 0) return DIZAINES[d];
+  if (u === 1) return `${DIZAINES[d]} et un`;
+  return `${DIZAINES[d]}-${EN_LETTRES[u]}`;
+}
+const enLettres = lettres(TERMES.length) ?? String(TERMES.length);
+const nombreTermes = enLettres.charAt(0).toUpperCase() + enLettres.slice(1);
+const nombreFamilles = lettres(THEMES.length) ?? String(THEMES.length);
+
+/* Chaque carte a une ancre stable, tirée de son intitulé (lib/ancre-mot.ts) :
+   /#mot-satt ouvre la famille du mot et le montre (outil « Qui contacter ? »,
+   2026-10-19). Deux intitulés qui donneraient la même ancre font échouer le build. */
+import { ancreMot } from '../lib/ancre-mot';
+{
+  const vues = new Set<string>();
+  for (const t of TERMES) {
+    const a = ancreMot(t.terme);
+    if (vues.has(a)) throw new Error(`Les bases : deux mots ont la même ancre (${a}).`);
+    vues.add(a);
+  }
+}
+---
+
+<section class="bases" id="les-bases" aria-labelledby="bases-titre">
+  <div class="enveloppe">
+    <div class="bases__tete">
+      <h2 id="bases-titre" class="bases__titre">
+        <span class="bases__mot"
+          >Les bases<!--
+            Souligné dessiné, montré DÉJÀ TRACÉ : le trait qui se dessine dans
+            cette section est celui des figures (une seule arrivée par
+            section). Le cadre 300 × 12 suit les proportions du mot (environ
+            25 pour 1) : l'épaisseur reste égale sur toute la longueur sans
+            `vector-effect`, qui coupait le trait en tirets.
+          -->
+          <svg
+            class="bases__trait"
+            viewBox="0 0 300 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M4.5 8.2c39-3.6 78 2.4 117-1.2 36-3.3 72 3.1 106.5-0.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+      </h2>
+    </div>
+
+    <p class="bases__accroche chapo-section">
+      Vous trouverez ici les principaux termes de l’écosystème de la valorisation, chacun avec sa
+      définition.
+    </p>
+
+    <div class="bases__barre">
+      <p class="bases__mode">{nombreTermes} termes, classés en {nombreFamilles} familles.</p>
+
+      <button type="button" class="bases__tirage bouton bouton--secondaire">
+        <svg
+          viewBox="0 0 24 24"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+        </svg>
+        Tirer une carte au hasard
+      </button>
+    </div>
+    <!-- Le terme tiré est annoncé : sans cela, un lecteur d'écran n'apprend
+         pas quelle carte le bouton vient de désigner. -->
+    <p class="sr-only" aria-live="polite" data-bases-annonce></p>
+
+    <!--
+      Des familles repliables plutôt qu'une grille de toutes les cartes (vingt
+      à l'origine, soixante-dix depuis l'enrichissement d'octobre 2026 : le
+      repli compte encore plus).
+
+      Mesuré avant d'y toucher : les vingt cartes d'un bloc faisaient 2050px
+      sur un écran de portable — et 6007px au téléphone, soit plus de sept
+      écrans de défilement pour une seule section. Un glossaire qu'on traverse
+      en sept écrans n'est plus consulté, il est sauté.
+
+      Repliées, les familles tiennent en une ligne chacune : on voit d'un coup ce
+      que la section contient, et on n'ouvre que ce qu'on est venu chercher.
+      La première est ouverte, pour que la section montre tout de suite de
+      quoi elle est faite. Le repli est le dépli partagé (systeme.css).
+    -->
+    <div class="bases__familles">
+      {
+        PAR_THEME.map((g, gi) => (
+          <div class="bases__famille" data-ouvert={gi === 0 ? 'true' : 'false'}>
+            <h3 class="bases__famille-tete">
+              <button
+                type="button"
+                class="bases__famille-bouton"
+                id={`bases-${g.cle}`}
+                aria-expanded={gi === 0 ? 'true' : 'false'}
+                aria-controls={`bases-volet-${g.cle}`}
+              >
+                <span class="bases__famille-barre" aria-hidden="true" />
+                <span class="bases__famille-nom">{g.label}</span>
+                <span class="bases__famille-compte">{g.termes.length} mots</span>
+                <svg
+                  class="bases__chevron"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+
+            <div
+              class="depli"
+              id={`bases-volet-${g.cle}`}
+              role="region"
+              aria-labelledby={`bases-${g.cle}`}
+            >
+              <div class="depli__corps">
+                {/*
+                  La famille ouverte ne montre d'abord qu'une rangée de cartes
+                  (PREMIERS) ; « Voir les N mots » déplie les autres en place,
+                  avec le même dépli que la famille. Sans JavaScript, tout est
+                  ouvert et le bouton disparaît.
+                */}
+                {[g.termes.slice(0, PREMIERS), g.termes.slice(PREMIERS)].map((lot, k) => {
+                  if (!lot.length) return null;
+                  const grille = (
+                <ul class={`bases__grille ${k === 0 ? 'bases__grille--tete' : 'bases__grille--suite'}`}>
+                  {lot.map((t, j) => {
+                    const i = k * PREMIERS + j;
+                    const id = `bases-c-${g.cle}-${i}`;
+                    const d = t.dessin;
+                    return (
+                      /*
+                       * Une carte, un terme : l'intitulé, la figure s'il y en a
+                       * une, la définition, la source en bas. Rien ne se
+                       * retourne ; la carte ouverte garde toujours son terme.
+                       *
+                       * Deux intitulés, un seul affiché : au grand écran un
+                       * simple titre (tout est lisible d'un coup) ; au
+                       * téléphone un bouton qui déplie la définition sous le
+                       * titre. `display: none` retire l'autre de l'arbre
+                       * d'accessibilité : jamais deux titres lus à la suite.
+                       */
+                      <li
+                        class="bases__case"
+                        id={ancreMot(t.terme)}
+                        data-ouvert="false"
+                        tabindex="-1"
+                      >
+                        <h4 class="bases__terme bases__terme--large">{t.terme}</h4>
+                        <h4 class="bases__terme bases__terme--etroit">
+                          <button
+                            type="button"
+                            class="bases__terme-bouton"
+                            aria-expanded="false"
+                            aria-controls={id}
+                          >
+                            <span>{t.terme}</span>
+                            <svg
+                              class="bases__chevron"
+                              viewBox="0 0 24 24"
+                              width="18"
+                              height="18"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.25"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="M6 9l6 6 6-6" />
+                            </svg>
+                          </button>
+                        </h4>
+
+                        <div class="depli bases__corps" id={id}>
+                          <div class="depli__corps bases__contenu">
+                            {/*
+                              * Les figures. Chaque élément qui bouge porte
+                              * `data-a` (le nom du mouvement, voir MOUVEMENTS
+                              * dans le script), et au besoin `data-t` (retard,
+                              * ms), `data-d` (durée, ms), `data-dx` / `data-dy`
+                              * (point de départ, en unités du dessin). Le
+                              * dessin tel qu'écrit ici est l'IMAGE FINALE :
+                              * sans script, la figure est complète.
+                              */}
+                            {d && (
+                              <div class="bases__figure">
+                                {d.type === 'echelle' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {d.saut && (
+                                      <rect
+                                        class="fig__zone"
+                                        x={d.saut.zone.x}
+                                        y="22"
+                                        width={d.saut.zone.largeur}
+                                        height="18"
+                                        rx="3"
+                                        data-a="apparait"
+                                        data-t="1250"
+                                      />
+                                    )}
+                                    <path
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-d="700"
+                                      d="M8 31.2C50 29.6 92 32.4 132 30.6S190 31.4 212 30.8L205.5 26.6L212 30.8L205.5 35"
+                                    />
+                                    <path class="fig__fin" d={d.graduations} data-a="apparait" data-t="200" />
+                                    {d.saut ? (
+                                      <>
+                                        <circle
+                                          class="fig__point"
+                                          cx={d.saut.x1}
+                                          cy="31"
+                                          r="3.2"
+                                          data-a="pousse"
+                                          data-t="350"
+                                        />
+                                        <path
+                                          class="fig__bleu"
+                                          pathLength="1"
+                                          data-a="trait"
+                                          data-t="700"
+                                          data-d="700"
+                                          d={d.saut.arc}
+                                        />
+                                        <text
+                                          x={d.saut.etiquetteDepart.x}
+                                          y="13"
+                                          text-anchor="end"
+                                          class="fig__fort"
+                                          data-a="apparait"
+                                          data-t="300"
+                                        >
+                                          {d.saut.etiquetteDepart.texte}
+                                        </text>
+                                        <text
+                                          x={d.saut.etiquetteArrivee.x}
+                                          y="13"
+                                          text-anchor="start"
+                                          class="fig__fort fig__bleu"
+                                          data-a="apparait"
+                                          data-t="1300"
+                                        >
+                                          {d.saut.etiquetteArrivee.texte}
+                                        </text>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <text
+                                          x="8"
+                                          y="13"
+                                          text-anchor="start"
+                                          class="fig__fort"
+                                          data-a="apparait"
+                                          data-t="200"
+                                        >
+                                          {`${d.f.prefixe} ${d.f.de}`}
+                                        </text>
+                                        <text
+                                          x="212"
+                                          y="13"
+                                          text-anchor="end"
+                                          class="fig__fort fig__bleu"
+                                          data-a="apparait"
+                                          data-t={String(300 + (d.f.a - d.f.de) * 130)}
+                                        >
+                                          {`${d.f.prefixe} ${d.f.a}`}
+                                        </text>
+                                      </>
+                                    )}
+                                    {d.crans.map((c, k) => (
+                                      <text
+                                        x={c.x}
+                                        y="51"
+                                        text-anchor="middle"
+                                        class:list={[
+                                          { fig__fort: c.depart || c.arrivee, fig__bleu: c.arrivee },
+                                        ]}
+                                        data-a={d.saut ? undefined : 'allume'}
+                                        data-t={d.saut ? undefined : String(300 + k * 130)}
+                                      >
+                                        {c.n}
+                                      </text>
+                                    ))}
+                                  </svg>
+                                )}
+
+                                {d.type === 'criteres' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${d.hauteur}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {d.lignes.map((l, k) => (
+                                      <>
+                                        <path
+                                          class="fig__bleu fig__coche"
+                                          pathLength="1"
+                                          data-a="trait"
+                                          data-d="420"
+                                          data-t={String(250 + k * 550)}
+                                          d={l.coche}
+                                        />
+                                        <text
+                                          x="27"
+                                          y={l.y}
+                                          text-anchor="start"
+                                          data-a="allume"
+                                          data-t={String(400 + k * 550)}
+                                        >
+                                          {l.texte}
+                                        </text>
+                                      </>
+                                    ))}
+                                  </svg>
+                                )}
+
+                                {d.type === 'opposition' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path
+                                      pathLength="1"
+                                      data-a="trait"
+                                      d="M10 19C30 17.6 58 17.8 76 18.6C81 19 82 22 82 28.4C82 35 80 38.6 75 39C56 40 30 40.2 11 39C6 38.6 4 35 4 29C4 22 6 19.2 10 19Z"
+                                    />
+                                    <path
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="450"
+                                      data-d="450"
+                                      d="M88 29.4C102 28.2 116 30.4 130 28.8L123.4 24.4L130 28.8L123.8 33.6"
+                                    />
+                                    <circle
+                                      class="fig__point-bleu fig__passage"
+                                      cx="116"
+                                      cy="29.3"
+                                      r="2.6"
+                                      data-a="passe"
+                                      data-dx="-20"
+                                      data-t="800"
+                                      data-d="1000"
+                                    />
+                                    <path
+                                      class="fig__bleu"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="1500"
+                                      d="M142 18.8C164 17.8 192 18 210 18.8C215 19.2 216 22 216 28.6C216 35 214.4 38.8 209 39.2C190 40.2 162 40 142 39.2C137.4 39 136 35.6 136 29C136 22.4 137.6 19 142 18.8Z"
+                                    />
+                                    <text x="43" y="32.4" text-anchor="middle">
+                                      {d.de}
+                                    </text>
+                                    <text
+                                      x="176"
+                                      y="32.4"
+                                      text-anchor="middle"
+                                      class="fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1800"
+                                    >
+                                      {d.vers}
+                                    </text>
+                                    <text
+                                      x="108.5"
+                                      y="20"
+                                      text-anchor="middle"
+                                      class="fig__fort"
+                                      data-a="apparait"
+                                      data-t="1000"
+                                    >
+                                      {d.par}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'ensembles' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path
+                                      class="fig__zone"
+                                      d="M108 12.8A20 20 0 0 1 108 43.2A20 20 0 0 1 108 12.8Z"
+                                      data-a="pousse"
+                                      data-t="1050"
+                                    />
+                                    <g data-a="glisse" data-dx="-14" data-t="250" data-d="900">
+                                      <path d="M115 28A20 20 0 1 1 75 28A20 20 0 1 1 115 28" />
+                                      <text x="68" y="31.6" text-anchor="end">
+                                        {d.a}
+                                      </text>
+                                    </g>
+                                    <g class="fig__bleu" data-a="glisse" data-dx="14" data-t="250" data-d="900">
+                                      <path d="M141 28A20 20 0 1 1 101 28A20 20 0 1 1 141 28" />
+                                      <text x="148" y="31.6" text-anchor="start" class="fig__bleu">
+                                        {d.b}
+                                      </text>
+                                    </g>
+                                  </svg>
+                                )}
+
+                                {d.type === 'part' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {d.cede ? (
+                                      <>
+                                        <path class="fig__plein" d="M30 28L47.32 18A20 20 0 1 1 30 8Z" />
+                                        <path
+                                          pathLength="1"
+                                          data-a="trait"
+                                          d="M30 28L47.32 18A20 20 0 1 1 30 8Z"
+                                        />
+                                        {/* La part, dessinée à sa place finale
+                                            (détachée) ; le mouvement part du
+                                            disque entier. */}
+                                        <g
+                                          class="fig__bleu"
+                                          data-a="glisse"
+                                          data-dx="-4.5"
+                                          data-dy="7.79"
+                                          data-t="700"
+                                          data-d="800"
+                                        >
+                                          <path
+                                            class="fig__zone"
+                                            d="M34.5 20.21L34.5 0.21A20 20 0 0 1 51.82 10.21Z"
+                                          />
+                                          <path d="M34.5 20.21L34.5 0.21A20 20 0 0 1 51.82 10.21Z" />
+                                        </g>
+                                        <text
+                                          x="64"
+                                          y="31.6"
+                                          text-anchor="start"
+                                          class="fig__fort fig__bleu"
+                                          data-a="apparait"
+                                          data-t="1300"
+                                        >
+                                          {d.legende}
+                                        </text>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <circle class="fig__plein" cx="30" cy="28" r="20" />
+                                        <path
+                                          pathLength="1"
+                                          data-a="trait"
+                                          d="M50 28A20 20 0 1 1 10 28A20 20 0 1 1 50 28"
+                                        />
+                                        {/* La pièce qui tombe dans le disque :
+                                            invisible au repos, le disque reste
+                                            entier. */}
+                                        <circle
+                                          class="fig__point-bleu fig__passage"
+                                          cx="30"
+                                          cy="22"
+                                          r="3.6"
+                                          data-a="passe"
+                                          data-dy="-20"
+                                          data-t="650"
+                                          data-d="900"
+                                        />
+                                        <text
+                                          x="62"
+                                          y="31.6"
+                                          text-anchor="start"
+                                          class="fig__fort"
+                                          data-a="apparait"
+                                          data-t="1400"
+                                        >
+                                          {d.legende}
+                                        </text>
+                                      </>
+                                    )}
+                                  </svg>
+                                )}
+
+                                {d.type === 'jauge' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path pathLength="1" data-a="trait" d="M10 44A24 24 0 0 1 58 44" />
+                                    <path
+                                      class="fig__fin"
+                                      d="M13.2 32L16.7 34M22 23.2L24 26.7M34 20V24"
+                                      data-a="apparait"
+                                      data-t="300"
+                                    />
+                                    <path
+                                      class="fig__bleu fig__epais"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="250"
+                                      data-d="500"
+                                      d="M46 23.2A24 24 0 0 1 58 44"
+                                    />
+                                    {/* L'aiguille tourne autour de son pivot
+                                        (34, 44), d'où l'origine en unités du
+                                        dessin. */}
+                                    <g
+                                      data-a="aiguille"
+                                      data-t="500"
+                                      data-d="1300"
+                                      style="transform-box: view-box; transform-origin: 34px 44px"
+                                    >
+                                      <path class="fig__epais" d="M34 44L49.6 33.1" />
+                                    </g>
+                                    <circle class="fig__point" cx="34" cy="44" r="2.8" />
+                                    <text x="72" y="22" text-anchor="start">
+                                      {d.haut}
+                                    </text>
+                                    <path
+                                      class="fig__bleu fig__coche"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="1650"
+                                      data-d="400"
+                                      d="M72 37.4L75.6 41.2L82.8 32.6"
+                                    />
+                                    <text
+                                      x="90"
+                                      y="41.5"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1750"
+                                    >
+                                      {d.valide}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'incubateur' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {/* La maison, porte ouverte dans le mur de
+                                        droite (entre y 29 et y 41). */}
+                                    <path
+                                      pathLength="1"
+                                      data-a="trait"
+                                      d="M6 21L30 5L54 21M10 18.5V48H50V41M50 29V18.5"
+                                    />
+                                    <circle
+                                      class="fig__point-bleu fig__passage"
+                                      cx="30"
+                                      cy="35"
+                                      r="3.6"
+                                      data-a="grandit-sort"
+                                      data-t="550"
+                                      data-d="1400"
+                                    />
+                                    <circle
+                                      class="fig__point-bleu"
+                                      cx="66"
+                                      cy="35"
+                                      r="3.6"
+                                      data-a="arrive"
+                                      data-dx="-16"
+                                      data-t="1500"
+                                      data-d="600"
+                                    />
+                                    <text x="64" y="14" text-anchor="start" data-a="apparait" data-t="300">
+                                      {d.lieu}
+                                    </text>
+                                    <text
+                                      x="76"
+                                      y="38.6"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1900"
+                                    >
+                                      {d.sortie}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'loupe' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {GRAINS.map((g) => (
+                                      <circle
+                                        class="fig__grain"
+                                        cx={g.x}
+                                        cy={g.y}
+                                        r="1.8"
+                                        data-a="apparait"
+                                        data-d="250"
+                                        data-t={String(g.c * 45)}
+                                      />
+                                    ))}
+                                    <circle
+                                      class="fig__point-bleu"
+                                      cx="87"
+                                      cy="28"
+                                      r="3"
+                                      data-a="pousse"
+                                      data-t="1450"
+                                    />
+                                    <g data-a="balaie" data-t="300" data-d="1200">
+                                      <path class="fig__bleu" d="M97 28A10 10 0 1 1 77 28A10 10 0 1 1 97 28" />
+                                      <path class="fig__epais" d="M94.2 35.2L101 42" />
+                                    </g>
+                                    <text x="126" y="20" text-anchor="start" data-a="apparait" data-t="200">
+                                      {d.lieu}
+                                    </text>
+                                    <text
+                                      x="126"
+                                      y="40"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1650"
+                                    >
+                                      {d.trouve}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'passage' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {[
+                                      [36, 10],
+                                      [68, 26],
+                                      [100, 10],
+                                    ].map(([x, y], k) => (
+                                      <g data-a="pousse" data-d="450" data-t={String(k * 150)}>
+                                        <path d={`M${x} ${y}h16v20h-16z`} />
+                                        <path class="fig__fin" d={`M${x + 4} ${y + 5}l8 10M${x + 12} ${y + 5}l-8 10`} />
+                                      </g>
+                                    ))}
+                                    <path
+                                      class="fig__bleu fig__epais"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="550"
+                                      data-d="1300"
+                                      d="M8 40C30 40 50 41 58 32C63 24 68 18 76 18C84 18 88 24 92 31C98 39 106 40 142 40L136 35.6L142 40L136 44.4"
+                                    />
+                                    <text x="124" y="22" text-anchor="start" data-a="apparait" data-t="350">
+                                      {d.obstacles}
+                                    </text>
+                                    <text
+                                      x="150"
+                                      y="43.6"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1750"
+                                    >
+                                      {d.sortie}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'cle' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <text x="8" y="29.5" text-anchor="start" class="fig__fort">
+                                      {d.de}
+                                    </text>
+                                    <path
+                                      class="fig__fin"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="100"
+                                      data-d="500"
+                                      d="M78 26H138"
+                                    />
+                                    <g class="fig__bleu" data-a="arrive" data-dx="-20" data-t="450" data-d="900">
+                                      <path d="M151 26A5 5 0 1 1 141 26A5 5 0 1 1 151 26" />
+                                      <path class="fig__epais" d="M151 26H170M164 26V31M169 26V30" />
+                                    </g>
+                                    <text
+                                      x="212"
+                                      y="29.5"
+                                      text-anchor="end"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1100"
+                                    >
+                                      {d.vers}
+                                    </text>
+                                    <path
+                                      class="fig__fin"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="1400"
+                                      data-d="700"
+                                      d="M176 46H92L97 42L92 46L97 50"
+                                    />
+                                    <text
+                                      x="86"
+                                      y="49.5"
+                                      text-anchor="end"
+                                      data-a="apparait"
+                                      data-t="1900"
+                                    >
+                                      {d.retour}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'secret' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path pathLength="1" data-a="trait" d="M8 4H34L42 12V52H8ZM34 4V12H42" />
+                                    <path
+                                      class="fig__fin"
+                                      d="M13 18H37M13 25H35M13 32H37M13 39H31M13 46H36"
+                                      data-a="apparait"
+                                      data-t="200"
+                                    />
+                                    {[26, 24, 26, 20, 25].map((l, k) => (
+                                      <rect
+                                        class="fig__masque"
+                                        x="12"
+                                        y={15.8 + k * 7}
+                                        width={l}
+                                        height="4.4"
+                                        rx="1"
+                                        data-a="masque"
+                                        data-d="320"
+                                        data-t={String(550 + k * 140)}
+                                      />
+                                    ))}
+                                    <path d="M56 30H76V46H56Z" />
+                                    <g data-a="glisse" data-dy="-6" data-t="1450" data-d="450">
+                                      <path d="M60 30V24A6 6 0 0 1 72 24V30" />
+                                    </g>
+                                    <circle
+                                      class="fig__point-bleu"
+                                      cx="66"
+                                      cy="37.5"
+                                      r="2.2"
+                                      data-a="pousse"
+                                      data-t="1850"
+                                    />
+                                    <text x="88" y="22" text-anchor="start" data-a="apparait" data-t="200">
+                                      {d.haut}
+                                    </text>
+                                    <text
+                                      x="88"
+                                      y="41"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1900"
+                                    >
+                                      {d.bas}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'strates' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path
+                                      class="fig__zone"
+                                      d="M8 42C30 40 52 44 74 42S110 40 124 42V52H8Z"
+                                      data-a="apparait"
+                                      data-t="1550"
+                                    />
+                                    {[12, 22, 32, 42].map((y, k) => (
+                                      <path
+                                        class={k < 3 ? 'fig__fin' : undefined}
+                                        pathLength="1"
+                                        data-a="trait"
+                                        data-d="500"
+                                        data-t={String(k * 130)}
+                                        d={`M8 ${y}C30 ${y - 2} 52 ${y + 2} 74 ${y}S110 ${y - 2} 124 ${y}`}
+                                      />
+                                    ))}
+                                    <path
+                                      class="fig__bleu fig__epais"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="650"
+                                      data-d="900"
+                                      d="M58 2C57 14 59 28 58 46L54 40.5L58 46L62 40.5"
+                                    />
+                                    <text x="134" y="15" text-anchor="start" data-a="apparait" data-t="150">
+                                      {d.haut}
+                                    </text>
+                                    <text
+                                      x="134"
+                                      y="50"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1600"
+                                    >
+                                      {d.fond}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'essaimage' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path class="fig__plein" d="M52 28A22 22 0 1 1 8 28A22 22 0 1 1 52 28" />
+                                    <path pathLength="1" data-a="trait" d="M52 28A22 22 0 1 1 8 28A22 22 0 1 1 52 28" />
+                                    <text x="30" y="31.6" text-anchor="middle">
+                                      {d.parent}
+                                    </text>
+                                    <g class="fig__bleu" data-a="glisse" data-dx="-20" data-t="650" data-d="1000">
+                                      <path class="fig__zone" d="M80 28A8 8 0 1 1 64 28A8 8 0 1 1 80 28" />
+                                      <path d="M80 28A8 8 0 1 1 64 28A8 8 0 1 1 80 28" />
+                                    </g>
+                                    <text
+                                      x="90"
+                                      y="31.6"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1400"
+                                    >
+                                      {d.enfant}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'emboitement' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path pathLength="1" data-a="trait" d="M62 14H100V22L92 28L100 34V42H62Z" />
+                                    <text x="56" y="31.6" text-anchor="end">
+                                      {d.a}
+                                    </text>
+                                    <g class="fig__bleu" data-a="arrive" data-dx="14" data-t="500" data-d="900">
+                                      <path
+                                        class="fig__zone"
+                                        d="M100 14H138V42H100V34L92 28L100 22Z"
+                                        data-a="apparait"
+                                        data-t="1400"
+                                      />
+                                      <path d="M100 14H138V42H100V34L92 28L100 22Z" />
+                                      <text x="144" y="31.6" text-anchor="start" class="fig__fort fig__bleu">
+                                        {d.b}
+                                      </text>
+                                    </g>
+                                  </svg>
+                                )}
+
+                                {d.type === 'echange' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <text x="80" y="31.6" text-anchor="end" class="fig__fort">
+                                      {d.de}
+                                    </text>
+                                    <g data-a="va-vient" data-dx="8" data-t="200" data-d="1400">
+                                      <path d="M94 7H116L123 14V47H94ZM116 7V14H123" />
+                                      <path class="fig__fin" d="M99 18H113M99 24H118M99 30H111" />
+                                    </g>
+                                    <path
+                                      class="fig__bleu"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="1650"
+                                      data-d="650"
+                                      d="M99 41C101 37 103 37 104 41S107 44 109 40S112 38 113 41S115 42 118 39"
+                                    />
+                                    <text x="137" y="31.6" text-anchor="start" class="fig__fort">
+                                      {d.vers}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'apport' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <text x="40" y="16" text-anchor="middle">
+                                      {d.source}
+                                    </text>
+                                    <circle class="fig__point" cx="46" cy="32" r="4.5" />
+                                    <path class="fig__guide" d="M54 32H78" />
+                                    {[300, 750, 1200].map((t) => (
+                                      <circle
+                                        class="fig__point-bleu fig__passage"
+                                        cx="74"
+                                        cy="32"
+                                        r="2.2"
+                                        data-a="passe"
+                                        data-dx="-18"
+                                        data-d="700"
+                                        data-t={String(t)}
+                                      />
+                                    ))}
+                                    <path class="fig__fin" d="M78 48H102" />
+                                    <g class="fig__bleu" data-a="palier" data-t="300" data-d="1700">
+                                      <path class="fig__zone" d="M84 48V20H96V48Z" />
+                                      <path d="M84 48V20H96V48" />
+                                    </g>
+                                    <text
+                                      x="108"
+                                      y="40"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1900"
+                                    >
+                                      {d.cible}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'entonnoir' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    {ENTRANTS.map((p) => (
+                                      <circle
+                                        class="fig__grain"
+                                        cx={p.x}
+                                        cy={p.y}
+                                        r="2.2"
+                                        data-a="entre"
+                                        data-dx="20"
+                                        data-dy={String(p.dy)}
+                                        data-d="1100"
+                                        data-t={String(p.k * 90)}
+                                      />
+                                    ))}
+                                    <path pathLength="1" data-a="trait" d="M34 10L68 24H82M34 42L68 32H82" />
+                                    <circle
+                                      class="fig__point-bleu"
+                                      cx="94"
+                                      cy="28"
+                                      r="3"
+                                      data-a="arrive"
+                                      data-dx="-12"
+                                      data-t="850"
+                                      data-d="600"
+                                    />
+                                    <path class="fig__fin" d="M110 46H162" />
+                                    <path d="M114 46V38H126V46" data-a="monte" data-d="450" data-t="1150" />
+                                    <path d="M130 46V31H142V46" data-a="monte" data-d="450" data-t="1350" />
+                                    <g class="fig__bleu" data-a="monte" data-d="450" data-t="1550">
+                                      <path class="fig__zone" d="M146 46V24H158V46Z" />
+                                      <path d="M146 46V24H158V46" />
+                                    </g>
+                                    <text x="8" y="53" text-anchor="start">
+                                      {d.entree}
+                                    </text>
+                                    <text
+                                      x="114"
+                                      y="16"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1900"
+                                    >
+                                      {d.sortie}
+                                    </text>
+                                  </svg>
+                                )}
+
+                                {d.type === 'graine' && (
+                                  <svg
+                                    class="bases__fig"
+                                    viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                  >
+                                    <path pathLength="1" data-a="trait" data-d="500" d="M8 40C22 39 38 41 52 40S66 39 70 40" />
+                                    <ellipse
+                                      class="fig__point"
+                                      cx="36"
+                                      cy="45"
+                                      rx="3.2"
+                                      ry="2.2"
+                                      data-a="arrive"
+                                      data-dy="-20"
+                                      data-t="300"
+                                      data-d="600"
+                                    />
+                                    <path
+                                      class="fig__bleu fig__epais"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="950"
+                                      data-d="500"
+                                      d="M36 41C35.5 34 37 28 36 20"
+                                    />
+                                    <path
+                                      class="fig__bleu"
+                                      pathLength="1"
+                                      data-a="trait"
+                                      data-t="1350"
+                                      data-d="600"
+                                      d="M36 28C31 27 27.5 24 27 19.5C31.5 20 35 23 36 28M36 24C40 22.5 43 19 43 15C39 15.5 36.5 19 36 24"
+                                    />
+                                    <text
+                                      x="76"
+                                      y="22"
+                                      text-anchor="start"
+                                      class="fig__fort fig__bleu"
+                                      data-a="apparait"
+                                      data-t="1700"
+                                    >
+                                      {d.haut}
+                                    </text>
+                                    <text x="76" y="44" text-anchor="start" data-a="apparait" data-t="1850">
+                                      {d.bas}
+                                    </text>
+                                  </svg>
+                                )}
+                              </div>
+                            )}
+
+                            <p class="bases__definition">{t.definition}</p>
+
+                            <a class="bases__lien" href={t.lien ?? rechercheWeb(t)} rel="noopener">
+                              {t.lien ? 'Wikipédia' : 'Rechercher'}
+                              <span aria-hidden="true"> ↗</span>
+                              {/* Le nom du terme, réservé aux lecteurs d'écran :
+                                  vingt liens « Wikipédia » à la suite ne se
+                                  distingueraient plus à l'oreille. */}
+                              <span class="sr-only"> — {t.terme}</span>
+                            </a>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                  );
+                  if (k === 0) return grille;
+                  return (
+                    <div class="bases__suite" data-ouvert="false">
+                      <div class="depli" id={`bases-suite-${g.cle}`}>
+                        <div class="depli__corps">{grille}</div>
+                      </div>
+                      <p class="bases__voir-ligne">
+                        <button
+                          type="button"
+                          class="bases__voir bouton bouton--secondaire"
+                          aria-expanded="false"
+                          aria-controls={`bases-suite-${g.cle}`}
+                          data-ferme={`Voir les ${g.termes.length} mots`}
+                          data-ouvert-texte="Replier"
+                        >
+                          <span class="bases__voir-texte">Voir les {g.termes.length} mots</span>
+                          <svg
+                            class="bases__chevron"
+                            viewBox="0 0 24 24"
+                            width="17"
+                            height="17"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.25"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M6 9l6 6 6-6" />
+                          </svg>
+                        </button>
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!--
+      Le relais : les mots d’un côté, les acteurs de l’autre, reliés par un
+      trait de crayon qui se dessine quand le bloc entre dans l’écran. Les deux
+      chiffres sont comptés (termes du glossaire, fiches de l’Écosystème). Le
+      second mène à la section suivante.
+    -->
+    <div class="bases__relais">
+      <p class="bases__relais-bloc">
+        <span class="bases__relais-n">{TERMES.length}</span>
+        <span class="bases__relais-l">termes pour comprendre.</span>
+      </p>
+      <svg
+        class="bases__relais-trait"
+        viewBox="0 0 240 40"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          pathLength="1"
+          data-trace
+          d="M4 24c34-9 70-13 108-11 38 2 76 7 118 3M216 8c6 4 11 6 16 8M218 28c5-5 9-8 14-12"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      <svg
+        class="bases__relais-trait bases__relais-trait--v"
+        viewBox="0 0 40 72"
+        width="40"
+        height="72"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          pathLength="1"
+          data-trace
+          d="M19 4c-3 16 3 30 1 46-.4 5-.8 10-1 16M9 55c4 4 7 7 10 11M30 54c-4 4-7 8-11 12"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      {
+        structures ? (
+          <a class="bases__relais-bloc bases__relais-bloc--lien" href="#ecosysteme">
+            <span class="bases__relais-n">{structures}</span>
+            <span class="bases__relais-l">structures pour agir.</span>
+          </a>
+        ) : null
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .bases {
+    position: relative;
+    padding-block: var(--e-16);
+    background: var(--fond);
+  }
+
+  /* ---------------- En-tête ---------------- */
+  .bases__tete {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--e-5);
+  }
+  .bases__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 6.5rem);
+    line-height: var(--i-serre);
+    letter-spacing: -0.03em;
+    color: var(--texte);
+  }
+  /* `position: relative` SANS `z-index` : de quoi ancrer le trait en absolu,
+     sans créer de contexte d'empilement (voir la note du héros). */
+  .bases__mot {
+    position: relative;
+    display: inline-block;
+  }
+  .bases__trait {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: -0.12em;
+    width: 100%;
+    height: 0.17em;
+    overflow: visible;
+    color: var(--lv-bleu);
+  }
+
+
+  /* ---------------- Compte et tirage ---------------- */
+  .bases__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-4);
+    margin-top: var(--e-8);
+  }
+  .bases__mode {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-base);
+    font-style: italic;
+    color: var(--texte-2);
+  }
+  /* Bouton secondaire du site (.bouton--secondaire) : la vie de la section
+     vient des cartes, pas de ce bouton. */
+  .bases__tirage {
+    min-height: 44px;
+  }
+  .bases__tirage:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+
+  /* ---------------- La suite d'une famille ---------------- */
+  /*
+   * Les cartes au-delà de la première rangée. Les deux grilles se suivent
+   * sans couture : la première perd son pied, la seconde reprend l'écart des
+   * rangées (`gap`) en tête. Le rembourrage reste DANS le volet (voir la
+   * grille plus bas), sinon le halo du tirage serait rogné.
+   */
+  .bases__grille.bases__grille--tete {
+    padding-bottom: 0;
+  }
+  .bases__grille.bases__grille--suite {
+    padding-top: var(--e-5);
+    padding-bottom: 0;
+  }
+  .bases__voir-ligne {
+    margin: 0;
+    padding: var(--e-5) var(--e-3) var(--e-8);
+  }
+  .bases__voir {
+    min-height: 44px;
+  }
+  .bases__voir:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 3px;
+  }
+  .bases__suite[data-ouvert='true'] .bases__voir .bases__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ---------------- Les familles repliables ---------------- */
+  .bases__familles {
+    margin-top: var(--e-8);
+    border-top: 1px solid var(--filet);
+  }
+  .bases__famille {
+    border-bottom: 1px solid var(--filet);
+  }
+  .bases__famille-tete {
+    margin: 0;
+    font: inherit;
+  }
+  .bases__famille-bouton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--e-5);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-5) var(--e-3) var(--e-5) var(--e-6);
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--texte);
+    font-family: var(--f-titre);
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .bases__famille-bouton:hover {
+    background: color-mix(in srgb, var(--encre) 5%, transparent);
+  }
+  .bases__famille-bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+  /* La barre de famille, à l'encre : elle s'épaissit au survol (`scaleX`),
+     une transformation, donc rien qui touche à la mise en page. */
+  .bases__famille-barre {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--encre-2);
+    transform-origin: left top;
+    pointer-events: none;
+    transition: transform var(--d-court) var(--courbe);
+  }
+  .bases__famille-bouton:hover .bases__famille-barre,
+  .bases__famille-bouton:focus-visible .bases__famille-barre {
+    transform: scaleX(3);
+  }
+  .bases__famille-nom {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(1.125rem, 2vw, 1.625rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--i-titre);
+  }
+  .bases__famille-compte {
+    flex-shrink: 0;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texte-2);
+  }
+  .bases__chevron {
+    flex-shrink: 0;
+    transition: transform var(--d-long) var(--courbe);
+  }
+  .bases__famille[data-ouvert='true'] > .bases__famille-tete .bases__chevron,
+  .bases__case[data-ouvert='true'] .bases__terme-bouton .bases__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ---------------- La grille de cartes ---------------- */
+  /*
+   * Le rembourrage est DANS le volet : `.depli__corps` rogne ce qui dépasse
+   * (c'est ce qui rend le repli possible), et une carte inclinée de 2° sort de
+   * sa case d'environ 6 px à chaque coin, plus son ombre et le halo du tirage.
+   * Posé en marge, tout cela était coupé net au bord de la grille.
+   */
+  .bases__grille {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-5);
+    margin: 0;
+    padding: var(--e-4) var(--e-3) var(--e-8);
+    list-style: none;
+  }
+
+  /* Une carte, un terme. Les cartes d'une rangée s'étirent à la même hauteur
+     (grille), et le lien se pose en bas de chacune. */
+  .bases__case {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1.5px solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--encre) 22%, transparent);
+  }
+  .bases__case:focus {
+    outline: none;
+  }
+  .bases__case:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+  }
+  /* La carte tirée au sort : un halo posé par-dessus, qui s'efface seul
+     (le script retire la classe au bout d'une seconde et demie). */
+  .bases__case::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 3px solid color-mix(in srgb, var(--lv-bleu) 55%, transparent);
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--d-long) var(--courbe);
+  }
+  .bases__case--tiree::after {
+    opacity: 1;
+  }
+
+  .bases__terme {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-base);
+    font-weight: 800;
+    line-height: var(--i-titre);
+    letter-spacing: -0.015em;
+    color: var(--texte);
+  }
+  .bases__terme--large {
+    padding: var(--e-5) var(--e-5) 0;
+  }
+  .bases__terme--etroit {
+    display: none;
+  }
+  .bases__terme-bouton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--e-3) var(--e-4);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .bases__terme-bouton:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+
+  /* Le corps de la carte : un dépli, qui ne se replie qu'au téléphone. */
+  .bases__corps {
+    flex: 1 1 auto;
+  }
+  .bases__contenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    padding: var(--e-3) var(--e-5) 0;
+  }
+  @media (min-width: 48.0625rem) {
+    /* Grand écran : tout est lisible d'un coup, le corps est toujours ouvert. */
+    .bases__case > .bases__corps {
+      grid-template-rows: 1fr;
+    }
+    .bases__case > .bases__corps > .bases__contenu {
+      overflow: visible;
+      visibility: visible;
+    }
+  }
+
+  /* ---------------- Les figures ---------------- */
+  .bases__figure {
+    color: var(--encre);
+  }
+  .bases__fig {
+    display: block;
+    width: 100%;
+    max-width: 16rem;
+    height: auto;
+    overflow: visible;
+  }
+  .bases__fig path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bases__fig .fig__fin {
+    stroke-width: 1.3;
+  }
+  .bases__fig .fig__coche {
+    stroke-width: 2;
+  }
+  .bases__fig .fig__bleu {
+    color: var(--lv-bleu);
+  }
+  .bases__fig text {
+    font-family: var(--f-donnee);
+    font-size: 10.5px;
+    fill: var(--texte-2);
+  }
+  .bases__fig text.fig__fort {
+    font-weight: 600;
+    fill: var(--texte);
+  }
+  .bases__fig text.fig__bleu {
+    fill: var(--lv-bleu);
+  }
+  .bases__fig .fig__zone {
+    fill: color-mix(in srgb, var(--lv-bleu) 16%, transparent);
+    stroke: none;
+  }
+  .bases__fig .fig__plein {
+    fill: color-mix(in srgb, var(--encre) 9%, transparent);
+    stroke: none;
+  }
+  .bases__fig .fig__point {
+    fill: var(--encre);
+  }
+  .bases__fig .fig__point-bleu {
+    fill: var(--lv-bleu);
+    stroke: none;
+  }
+  .bases__fig .fig__grain {
+    fill: var(--encre-3);
+  }
+  .bases__fig .fig__masque {
+    fill: var(--encre-2);
+  }
+  .bases__fig .fig__epais {
+    stroke-width: 2.2;
+  }
+  .bases__fig .fig__guide {
+    stroke: var(--encre-4);
+    stroke-width: 1.2;
+  }
+  /* Ce qui ne fait que passer (une pièce, un jeton) : invisible au repos,
+     l'image finale n'en a pas besoin. */
+  .bases__fig .fig__passage {
+    opacity: 0;
+  }
+  /*
+   * Le mouvement des figures (voir le script) : l'origine des
+   * transformations est la boîte du dessin lui-même. Une barre monte depuis
+   * sa base, un masque s'étend depuis la gauche.
+   */
+  .bases__fig [data-a] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .bases__fig [data-a='monte'],
+  .bases__fig [data-a='palier'] {
+    transform-origin: 50% 100%;
+  }
+  .bases__fig [data-a='masque'] {
+    transform-origin: 0 50%;
+  }
+
+  .bases__definition {
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte);
+  }
+
+  /* La source, épinglée en bas de la carte : d'une carte à l'autre, les liens
+     d'une rangée tombent à la même hauteur. */
+  .bases__lien {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--e-1);
+    min-height: 44px;
+    border-top: 1px solid var(--filet);
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primaire);
+    text-decoration: none;
+  }
+  .bases__lien:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bases__lien:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: -3px;
+  }
+
+  /* ---------------- Le relais ---------------- */
+  .bases__relais {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 20rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-6);
+    margin: var(--e-16) 0 0;
+  }
+  .bases__relais-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+    margin: 0;
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .bases__relais-bloc:first-child {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .bases__relais-n {
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bases__relais-l {
+    font-family: var(--f-texte);
+    font-size: var(--t-lg);
+    color: var(--texte-2);
+  }
+  .bases__relais-bloc--lien .bases__relais-n {
+    color: var(--lv-bleu);
+  }
+  .bases__relais-bloc--lien .bases__relais-l {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--d-long) var(--courbe);
+  }
+  .bases__relais-bloc--lien:hover .bases__relais-l,
+  .bases__relais-bloc--lien:focus-visible .bases__relais-l {
+    background-size: 100% 1px;
+    color: var(--texte);
+  }
+  .bases__relais-trait {
+    width: 100%;
+    height: 40px;
+    color: var(--lv-bleu);
+  }
+  .bases__relais-trait--v {
+    display: none;
+  }
+  /* Téléphone et tablette : empilé, le trait descend vers la suite. */
+  @media (max-width: 48rem) {
+    .bases__relais {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: var(--e-3);
+      margin-top: var(--e-12);
+      text-align: center;
+    }
+    .bases__relais-bloc,
+    .bases__relais-bloc:first-child {
+      align-items: center;
+      text-align: center;
+    }
+    .bases__relais-trait {
+      display: none;
+    }
+    .bases__relais-trait--v {
+      display: block;
+      width: 40px;
+      height: 72px;
+    }
+  }
+
+  /* ---------------- Tablette et téléphone ---------------- */
+  @media (max-width: 64rem) {
+    .bases__grille {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 48rem) {
+    .bases {
+      padding-block: var(--e-12);
+    }
+    /* Une accroche plus menue : même texte, moins de lignes, les cartes
+       arrivent plus tôt. */
+    .bases__barre {
+      margin-top: var(--e-5);
+    }
+    .bases__familles {
+      margin-top: var(--e-6);
+    }
+    .bases__grille {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e-2);
+      padding: var(--e-3) var(--e-2) var(--e-6);
+    }
+    .bases__grille.bases__grille--tete {
+      padding-bottom: 0;
+    }
+    .bases__grille.bases__grille--suite {
+      padding-top: var(--e-2);
+      padding-bottom: 0;
+    }
+    .bases__voir-ligne {
+      padding: var(--e-4) var(--e-2) var(--e-6);
+    }
+    /* Droites, et réduites à leur titre : un toucher déplie la définition
+       juste dessous, le terme reste au-dessus. */
+    .bases__case {
+      transform: none;
+      box-shadow: 2px 2px 0 0 color-mix(in srgb, var(--encre) 22%, transparent);
+    }
+    .bases__terme--large {
+      display: none;
+    }
+    .bases__terme--etroit {
+      display: block;
+    }
+    .bases__contenu {
+      padding: 0 var(--e-4);
+    }
+  }
+
+  /*
+   * Sans JavaScript, tout est ouvert : les familles et les cartes. Le repli
+   * est un confort, jamais une condition pour lire le glossaire. Le titre
+   * simple remplace alors le bouton, qui ne ferait rien.
+   */
+  :global(html:not(.js)) .bases .depli {
+    grid-template-rows: 1fr;
+  }
+  :global(html:not(.js)) .bases .depli__corps {
+    visibility: visible;
+  }
+  :global(html:not(.js)) .bases__terme--large {
+    display: block;
+  }
+  :global(html:not(.js)) .bases__terme--etroit {
+    display: none;
+  }
+  :global(html:not(.js)) .bases__voir-ligne {
+    display: none;
+  }
+  :global(html:not(.js)) .bases__grille--suite {
+    padding-bottom: var(--e-8);
+  }
+</style>
+
+<script>
+  import { mouvementPermis, quandVisible } from '../scripts/mouvement';
+
+  /*
+   * Le mouvement des figures.
+   *
+   * DÉCISION DU PROPRIÉTAIRE : ces petites animations jouent AUSSI quand le
+   * système demande de réduire les animations. Elles sont courtes (3 s au
+   * plus), finies (jamais en boucle), sans clignotement, et ne déplacent
+   * rien de plus de 20 unités dans leur cadre. C'est pourquoi elles passent
+   * par l'API Web Animations (`element.animate`) : le filet global de
+   * systeme.css, qui écrase les @keyframes CSS en mouvement réduit, ne les
+   * touche pas.
+   *
+   * Le dessin du balisage est l'IMAGE FINALE : chaque mouvement part d'un
+   * état de départ et revient au dessin tel qu'écrit. Sans script, la figure
+   * est donc complète. Seules les propriétés transform, opacity et
+   * stroke-dashoffset bougent.
+   *
+   * Le vocabulaire (attribut `data-a` d'un élément de figure) :
+   *   trait         le trait se dessine (le chemin porte pathLength="1")
+   *   apparait      fondu d'entrée
+   *   allume        passe de pâle à plein (les crans d'une échelle)
+   *   glisse        part de (dx, dy) et vient à sa place
+   *   arrive        glisse, en fondu
+   *   pousse        grandit depuis rien, léger rebond
+   *   monte         grandit depuis sa base
+   *   palier        monte en trois marches (les jetons qui arrivent)
+   *   masque        s'étend depuis la gauche
+   *   passe         traverse, visible un instant (élément `.fig__passage`)
+   *   entre         avance de (dx, dy) en s'effaçant, puis revient
+   *   va-vient      aller-retour de ± dx, puis retour au centre
+   *   balaie        balaie depuis la gauche et se pose
+   *   aiguille      tourne jusqu'à sa place, dépasse un peu, se pose
+   *   grandit-sort  grandit sur place, puis sort de dx = 20 en s'effaçant
+   * Réglages : data-t (retard, ms), data-d (durée, ms), data-dx / data-dy.
+   */
+  const COURBE = 'cubic-bezier(0.2, 0.7, 0.3, 1)';
+  type Images = Keyframe[];
+  const deplace = (x: number, y: number) => `translate(${x}px, ${y}px)`;
+  const MOUVEMENTS: Record<string, (dx: number, dy: number) => [Images, number]> = {
+    /* Le trou (1,05) est un peu plus long que le trait, et le départ un peu
+       au-delà (1,02) : sinon l'extrémité arrondie d'un tiret de longueur
+       nulle laisse un point au début du chemin avant qu'il ne se dessine. */
+    trait: () => [
+      [
+        { strokeDasharray: '1 1.05', strokeDashoffset: 1.02 },
+        { strokeDasharray: '1 1.05', strokeDashoffset: 0 },
+      ],
+      600,
+    ],
+    apparait: () => [[{ opacity: 0 }, { opacity: 1 }], 400],
+    allume: () => [[{ opacity: 0.2 }, { opacity: 1 }], 350],
+    glisse: (dx, dy) => [[{ transform: deplace(dx, dy) }, { transform: deplace(0, 0) }], 700],
+    arrive: (dx, dy) => [
+      [
+        { transform: deplace(dx, dy), opacity: 0 },
+        { opacity: 1, offset: 0.4 },
+        { transform: deplace(0, 0), opacity: 1 },
+      ],
+      700,
+    ],
+    pousse: () => [
+      [
+        { transform: 'scale(0)' },
+        { transform: 'scale(1.18)', offset: 0.7 },
+        { transform: 'scale(1)' },
+      ],
+      450,
+    ],
+    monte: () => [[{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 500],
+    palier: () => [
+      [
+        { transform: 'scaleY(0.3)' },
+        { transform: 'scaleY(0.3)', offset: 0.38 },
+        { transform: 'scaleY(0.55)', offset: 0.46 },
+        { transform: 'scaleY(0.55)', offset: 0.65 },
+        { transform: 'scaleY(0.8)', offset: 0.73 },
+        { transform: 'scaleY(0.8)', offset: 0.9 },
+        { transform: 'scaleY(1)' },
+      ],
+      1700,
+    ],
+    masque: () => [[{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 320],
+    passe: (dx, dy) => [
+      [
+        { transform: deplace(dx, dy), opacity: 0 },
+        { opacity: 1, offset: 0.2 },
+        { opacity: 1, offset: 0.75 },
+        { transform: deplace(0, 0), opacity: 0 },
+      ],
+      800,
+    ],
+    entre: (dx, dy) => [
+      [
+        { transform: deplace(0, 0), opacity: 1 },
+        { transform: deplace(dx, dy), opacity: 0, offset: 0.6 },
+        { transform: deplace(0, 0), opacity: 0, offset: 0.61 },
+        { transform: deplace(0, 0), opacity: 1 },
+      ],
+      1100,
+    ],
+    'va-vient': (dx) => [
+      [
+        { transform: deplace(0, 0) },
+        { transform: deplace(-dx, 0), offset: 0.25 },
+        { transform: deplace(dx, 0), offset: 0.7 },
+        { transform: deplace(0, 0) },
+      ],
+      1400,
+    ],
+    balaie: () => [
+      [
+        { transform: deplace(-20, 5) },
+        { transform: deplace(4, -2), offset: 0.7 },
+        { transform: deplace(0, 0) },
+      ],
+      1200,
+    ],
+    aiguille: () => [
+      [
+        { transform: 'rotate(-62deg)' },
+        { transform: 'rotate(8deg)', offset: 0.65 },
+        { transform: 'rotate(-3deg)', offset: 0.85 },
+        { transform: 'rotate(0deg)' },
+      ],
+      1300,
+    ],
+    'grandit-sort': () => [
+      [
+        { transform: 'translate(0px, 0px) scale(0.3)', opacity: 1 },
+        { transform: 'translate(0px, 0px) scale(1)', opacity: 1, offset: 0.45 },
+        { transform: 'translate(20px, 0px) scale(1)', opacity: 0 },
+      ],
+      1400,
+    ],
+  };
+
+  const enCours = new WeakMap<Element, Animation[]>();
+
+  /* (Re)crée toutes les animations d'une figure. `enAttente` : figées sur
+     leur état de départ, prêtes à partir. */
+  function lancer(fig: Element, enAttente = false) {
+    enCours.get(fig)?.forEach((a) => a.cancel());
+    const animations: Animation[] = [];
+    fig.querySelectorAll<SVGElement>('[data-a]').forEach((el) => {
+      const mouvement = MOUVEMENTS[el.dataset.a ?? ''];
+      if (!mouvement || typeof el.animate !== 'function') return;
+      const [images, duree] = mouvement(Number(el.dataset.dx ?? 0), Number(el.dataset.dy ?? 0));
+      const a = el.animate(images, {
+        duration: Number(el.dataset.d ?? duree),
+        delay: Number(el.dataset.t ?? 0),
+        easing: COURBE,
+        fill: 'backwards',
+      });
+      if (enAttente) a.pause();
+      animations.push(a);
+    });
+    enCours.set(fig, animations);
+  }
+
+  /* Joue une figure, sauf si elle est déjà en train de jouer : entrée dans
+     l'écran, ouverture et survol peuvent se suivre de près, la figure ne
+     repart pas à zéro sous les yeux. */
+  function jouer(fig: Element) {
+    if (enCours.get(fig)?.some((a) => a.playState === 'running')) return;
+    lancer(fig);
+  }
+
+  const section = document.querySelector<HTMLElement>('.bases');
+  if (section) {
+    /* Même seuil que la feuille de style : en dessous, les cartes se replient. */
+    const etroit = matchMedia('(max-width: 48rem)');
+    const cases = Array.from(section.querySelectorAll<HTMLElement>('.bases__case'));
+    const boutonsFamille = Array.from(
+      section.querySelectorAll<HTMLButtonElement>('.bases__famille-bouton'),
+    );
+    const tirage = section.querySelector<HTMLButtonElement>('.bases__tirage');
+    const annonce = section.querySelector<HTMLElement>('[data-bases-annonce]');
+
+    /*
+     * Chaque figure attend, figée sur son état de départ, et joue la
+     * première fois qu'elle entre dans l'écran. Une figure repliée (famille
+     * fermée, carte fermée au téléphone) n'entre pas dans l'écran : elle
+     * jouera à l'ouverture.
+     */
+    for (const fig of section.querySelectorAll('.bases__fig')) {
+      lancer(fig, true);
+      quandVisible(fig, jouer);
+    }
+
+    const figuresDe = (racine: Element) => racine.querySelectorAll('.bases__fig');
+    const aLEcran = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.bottom > 0 && r.top < innerHeight;
+    };
+
+    /* --- Une carte se déplie (téléphone) --------------------------------- */
+    function ouvrirCarte(carte: HTMLElement, ouvert: boolean) {
+      const etait = carte.dataset.ouvert === 'true';
+      carte.dataset.ouvert = String(ouvert);
+      carte.querySelector('.bases__terme-bouton')?.setAttribute('aria-expanded', String(ouvert));
+      if (ouvert && !etait && etroit.matches) figuresDe(carte).forEach((f) => jouer(f));
+    }
+
+    for (const carte of cases) {
+      carte.querySelector('.bases__terme-bouton')?.addEventListener('click', () => {
+        ouvrirCarte(carte, carte.dataset.ouvert !== 'true');
+      });
+      /* Au grand écran, survoler ou atteindre la carte au clavier rejoue sa
+         figure. Au téléphone, c'est l'ouverture qui la joue. */
+      const rejouer = () => {
+        if (!etroit.matches) figuresDe(carte).forEach(jouer);
+      };
+      carte.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') rejouer();
+      });
+      carte.addEventListener('focusin', rejouer);
+    }
+
+    /* --- La suite d'une famille (« Voir les N mots ») ------------------- */
+    function ouvrirSuite(suite: HTMLElement | null, ouvert: boolean) {
+      if (!suite) return;
+      const etait = suite.dataset.ouvert === 'true';
+      suite.dataset.ouvert = String(ouvert);
+      const bouton = suite.querySelector<HTMLButtonElement>('.bases__voir');
+      if (bouton) {
+        bouton.setAttribute('aria-expanded', String(ouvert));
+        const texte = bouton.querySelector('.bases__voir-texte');
+        if (texte) texte.textContent = (ouvert ? bouton.dataset.ouvertTexte : bouton.dataset.ferme) ?? '';
+      }
+      if (!ouvert && etait) {
+        for (const c of suite.querySelectorAll<HTMLElement>('.bases__case')) ouvrirCarte(c, false);
+      }
+      /* Comme pour une famille : les figures qui arrivent à l'écran jouent. */
+      if (ouvert && !etait && !etroit.matches) {
+        window.setTimeout(() => {
+          figuresDe(suite).forEach((f) => {
+            if (aLEcran(f)) jouer(f);
+          });
+        }, 260);
+      }
+    }
+    for (const suite of section.querySelectorAll<HTMLElement>('.bases__suite')) {
+      suite.querySelector('.bases__voir')?.addEventListener('click', () => {
+        const ouvrir = suite.dataset.ouvert !== 'true';
+        ouvrirSuite(suite, ouvrir);
+        /* Replier ramène le bouton là où il était : sans cela, la rangée
+           disparaît et le lecteur se retrouve plus bas, ailleurs. */
+        if (!ouvrir) {
+          const bouton = suite.querySelector<HTMLElement>('.bases__voir');
+          window.setTimeout(
+            () => bouton?.scrollIntoView({ block: 'nearest' }),
+            mouvementPermis() ? 260 : 0,
+          );
+        }
+      });
+    }
+
+    /* --- Les familles se replient ---------------------------------------- */
+    /*
+     * Une seule famille ouverte à la fois : c'est tout l'intérêt du repli —
+     * les quatre ouvertes en même temps redonneraient exactement le mur de
+     * vingt cartes qu'on vient d'écarter.
+     */
+    function ouvrirFamille(cible: HTMLElement | null, basculer = true) {
+      for (const bouton of boutonsFamille) {
+        const famille = bouton.closest<HTMLElement>('.bases__famille')!;
+        const etait = famille.dataset.ouvert === 'true';
+        /* Rouvrir celle déjà ouverte la referme — sinon un clic sur son
+           propre en-tête ne produirait rien. */
+        const ouvert = famille === cible ? (basculer ? !etait : true) : false;
+        famille.dataset.ouvert = String(ouvert);
+        bouton.setAttribute('aria-expanded', String(ouvert));
+
+        /* Une famille qu'on referme replie ses cartes : retrouver une
+           définition dépliée en la rouvrant plus tard serait déroutant. */
+        if (!ouvert && etait) {
+          for (const c of famille.querySelectorAll<HTMLElement>('.bases__case')) {
+            ouvrirCarte(c, false);
+          }
+          ouvrirSuite(famille.querySelector<HTMLElement>('.bases__suite'), false);
+        }
+        /* Au grand écran, la famille qui s'ouvre montre ses figures : celles
+           qui sont à l'écran une fois le volet ouvert jouent à ce moment-là
+           (les autres joueront en entrant dans l'écran). */
+        if (ouvert && !etait && !etroit.matches) {
+          window.setTimeout(() => {
+            figuresDe(famille).forEach((f) => {
+              if (aLEcran(f)) jouer(f);
+            });
+          }, 260);
+        }
+      }
+    }
+
+    boutonsFamille.forEach((bouton, i) => {
+      // Entrée et Espace sont natifs sur un `<button>` : rien à ajouter.
+      bouton.addEventListener('click', () => {
+        ouvrirFamille(bouton.closest<HTMLElement>('.bases__famille'));
+      });
+
+      bouton.addEventListener('keydown', (e) => {
+        const touches: Record<string, number> = {
+          ArrowDown: i + 1,
+          ArrowUp: i - 1,
+          Home: 0,
+          End: boutonsFamille.length - 1,
+        };
+        const cible = touches[e.key];
+        if (cible === undefined) return;
+        e.preventDefault();
+        boutonsFamille[(cible + boutonsFamille.length) % boutonsFamille.length].focus();
+      });
+    });
+
+    /* --- Tirer une carte au hasard -------------------------------------- */
+    /*
+     * Le tirage pioche parmi TOUTES les cartes, pas seulement celles de la
+     * famille ouverte : « au hasard » doit pouvoir tomber sur un mot qu'on
+     * n'avait pas pensé à aller chercher. La famille concernée s'ouvre donc
+     * d'elle-même. Jamais deux fois de suite la même carte : un tirage qui ne
+     * change rien à l'écran aurait l'air de ne pas avoir marché.
+     */
+    let derniere: HTMLElement | null = null;
+    let minuterieHalo = 0;
+    let attenteHalo: AbortController | null = null;
+
+    tirage?.addEventListener('click', () => {
+      const candidates = cases.length > 1 ? cases.filter((c) => c !== derniere) : cases;
+      if (!candidates.length) return;
+      const choisie = candidates[Math.floor(Math.random() * candidates.length)];
+      derniere = choisie;
+
+      const famille = choisie.closest<HTMLElement>('.bases__famille');
+      const suite = choisie.closest<HTMLElement>('.bases__suite');
+      const familleFermee =
+        famille?.dataset.ouvert !== 'true' || (!!suite && suite.dataset.ouvert !== 'true');
+      ouvrirFamille(famille, false);
+      /* La carte tirée peut être au-delà de la première rangée : on déplie. */
+      ouvrirSuite(suite, true);
+      if (etroit.matches) ouvrirCarte(choisie, true);
+
+      const terme = choisie.querySelector('.bases__terme--large')?.textContent?.trim() ?? '';
+      if (annonce) annonce.textContent = terme;
+
+      const doux = mouvementPermis();
+      /*
+       * Le défilement attend que le repli se soit ouvert : lancé tout de
+       * suite, il viserait la position que la carte occupait AVANT que la
+       * famille ne se déplie, et s'arrêterait à côté. La durée suit le jeton
+       * --d-long du dépli ; sans mouvement, le dépli est instantané.
+       */
+      const attente = doux && (familleFermee || etroit.matches) ? 260 : 0;
+      window.setTimeout(() => {
+        choisie.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'center' });
+
+        for (const c of cases) c.classList.remove('bases__case--tiree');
+        choisie.classList.add('bases__case--tiree');
+        /* Le halo désigne la carte, puis s'efface une seconde et demie APRÈS
+           l'arrivée : le compte part à la fin du défilement (`scrollend`),
+           avec un filet d'une seconde là où l'événement n'existe pas ou ne
+           vient jamais (carte déjà à l'écran). */
+        /* Un nouveau tirage annule l'attente du précédent. */
+        window.clearTimeout(minuterieHalo);
+        attenteHalo?.abort();
+        const attenteCourante = new AbortController();
+        attenteHalo = attenteCourante;
+        const eteindre = () => {
+          if (attenteCourante.signal.aborted) return;
+          attenteCourante.abort();
+          window.clearTimeout(minuterieHalo);
+          minuterieHalo = window.setTimeout(
+            () => choisie.classList.remove('bases__case--tiree'),
+            1500,
+          );
+        };
+        if (doux) {
+          window.addEventListener('scrollend', eteindre, { signal: attenteCourante.signal });
+          minuterieHalo = window.setTimeout(eteindre, 1000);
+        } else {
+          eteindre();
+        }
+
+        /* Le focus suit la carte : au téléphone sur son bouton (on peut la
+           refermer tout de suite), au grand écran sur la carte elle-même. */
+        const cibleFocus = etroit.matches
+          ? choisie.querySelector<HTMLElement>('.bases__terme-bouton')
+          : choisie;
+        cibleFocus?.focus({ preventScroll: true });
+      }, attente);
+    });
+
+    /* --- Arriver sur un mot : /#mot-satt -------------------------------- */
+    /*
+     * Un lien d'une autre page (« Qui contacter ? ») vise la carte d'un mot.
+     * Sa famille et sa suite s'ouvrent, la carte se déplie au téléphone, puis
+     * on la montre. Le même chemin que le tirage, sans le hasard ni le halo.
+     */
+    function montrerMot() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id.startsWith('mot-')) return;
+      const carte = document.getElementById(id);
+      if (!carte || !section?.contains(carte)) return;
+      ouvrirFamille(carte.closest<HTMLElement>('.bases__famille'), false);
+      ouvrirSuite(carte.closest<HTMLElement>('.bases__suite'), true);
+      if (etroit.matches) ouvrirCarte(carte, true);
+      window.setTimeout(
+        () => {
+          carte.scrollIntoView({ block: 'center' });
+          (etroit.matches ? carte.querySelector<HTMLElement>('.bases__terme-bouton') : carte)?.focus({ preventScroll: true });
+        },
+        mouvementPermis() ? 260 : 0,
+      );
+    }
+    montrerMot();
+    window.addEventListener('hashchange', montrerMot);
+  }
+</script>

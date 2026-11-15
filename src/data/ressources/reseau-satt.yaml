@@ -1,0 +1,108 @@
+# Ressources gratuites — lot du 2026-10-08, vérifié le 2026-10-09.
+# Tech-365.fr, cité par l’article du propriétaire, est une place de marché sur
+# abonnement destinée aux entreprises : laissé hors de la sélection gratuite.
+id: reseau-satt
+titre: "Réseau SATT"
+type: guide
+organisme: "Réseau SATT"
+url: "https://www.satt.fr/"
+langue: fr
+section: ressources
+resume: "Le site des 13 sociétés d’accélération du transfert de technologies. Le chercheur y trouve la SATT de son territoire, ses services (investir, protéger, transférer, entreprendre) et les programmes pour doctorants."
+stades:
+  - detection-protection
+  - maturation
+  - creation-amorcage
+famille: reseaux-communautes
+publics:
+  - "Chercheur"
+  - "Doctorant"
+  - "Chargé de valorisation"
+  - "Start-up"
+acces: libre
+langues:
+  - fr
+  - en
+question: "Quelle SATT peut financer la maturation de mon invention ?"
+# Parcours refait le 2026-10-10 sur satt.fr puis pulsalys.fr (lecture seule).
+# Le bouton « Accédez à la carte » de l’accueil n’a pas de lien (href vide) :
+# il n’est pas cité. Les logos de la page « Les SATT » n’ont pas de libellé
+# texte : l’étape 3 n’a donc pas de `cible`.
+etapes:
+  - geste: lire
+    titre: "Repérer la SATT de sa région"
+    cible: "Découvrez les SATT en régions"
+    saisie: null
+    resultat: "13 diapositives : un point sur la carte de France, le logo d’une SATT."
+  - geste: ouvrir
+    titre: "Ouvrir la page des 13 SATT"
+    cible: "Les SATT"
+    saisie: null
+    resultat: "« Les SATT, moteurs de l’innovation » : un logo par SATT, lié à son site."
+  - geste: cliquer
+    titre: "Cliquer le logo de sa SATT"
+    cible: null
+    saisie: null
+    resultat: "Le site de la SATT, ici « pulsalys.fr » pour Lyon et Saint-Étienne."
+  - geste: cliquer
+    titre: "Ouvrir son programme de maturation"
+    adresse: "pulsalys.fr"
+    cible: 'Programme "Maturation - Pré-maturation" France 2030'
+    saisie: null
+    resultat: "La page du programme : 17 consortia France 2030, dont 3 coordonnés par PULSALYS."
+  - geste: lire
+    titre: "Lire les stades financés"
+    adresse: "pulsalys.fr"
+    cible: 'PROGRAMME "MATURATION/PRÉ-MATURATION" FRANCE 2030'
+    saisie: null
+    resultat: "Stades financés : « prématuration (TRL 3) », « maturation (TRL 4 à 6) »."
+cas_usage:
+  - "Identifier la SATT de son établissement"
+  - "Trouver un appel à projets de maturation"
+  - "Repérer un programme pour doctorants entrepreneurs"
+forces:
+  - "Porte d’entrée unique vers les 13 SATT"
+  - "Bilan chiffré du réseau publié sur l’accueil"
+limites:
+  - "Les appels à projets se lisent sur le site de chaque SATT"
+  - "Ne couvre pas les autres structures de valorisation"
+chiffres:
+  - valeur: 4650
+    unite: null
+    libelle: "brevets prioritaires déposés par les SATT (au 1er janvier 2026)"
+    source: "https://www.satt.fr/"
+    consulte_le: 2026-10-09
+  - valeur: 2357
+    unite: null
+    libelle: "licences d’exploitation signées (au 1er janvier 2026)"
+    source: "https://www.satt.fr/"
+    consulte_le: 2026-10-09
+  - valeur: 987
+    unite: null
+    libelle: "start-up deeptech créées (au 1er janvier 2026)"
+    source: "https://www.satt.fr/"
+    consulte_le: 2026-10-09
+liens:
+  - reseau-curie
+  - google-patents
+  - aides-entreprises
+organisation: organisme-reseau-satt
+logo: ressource-reseau-satt.png
+sources:
+  - url: "https://www.satt.fr/"
+    document: null
+    titre: "Réseau SATT — accueil (chiffres au 1er janvier 2026)"
+    consulte_le: 2026-10-09
+  - url: "https://www.satt.fr/societe-acceleration-transfert-technologies/"
+    document: null
+    titre: "Réseau SATT — Les SATT (13 SATT, logos liés aux sites)"
+    consulte_le: 2026-10-10
+  - url: "https://www.satt.fr/chercheurs/"
+    document: null
+    titre: "Réseau SATT — Chercheurs (PULSALYS : Lyon & St Etienne)"
+    consulte_le: 2026-10-10
+  - url: "https://www.pulsalys.fr/article/programme-maturationpre-maturation-france-2030"
+    document: null
+    titre: "PULSALYS — Programme Maturation/Pré-maturation France 2030"
+    consulte_le: 2026-10-10
+derniere_verification: 2026-10-10

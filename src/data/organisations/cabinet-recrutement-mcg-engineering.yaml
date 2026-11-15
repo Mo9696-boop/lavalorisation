@@ -1,0 +1,38 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-mcg-engineering
+nom: "MCG Engineering"
+nom_complet: "MCG Engineering"
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: scientifique-rd
+cible_docteurs: null
+secteurs_recrutement:
+  - "ingenierie-industrie"
+  - "energie-environnement"
+  - "sante-sciences-vie"
+  - "numerique-donnees"
+mission: "Cabinet de chasse de têtes spécialisé dans le recrutement d'ingénieurs par approche directe. Il travaille pour des groupes industriels et des start-up, en bureaux d'études, procédés, télécoms et systèmes embarqués, dans l'énergie, l'aéronautique, la défense, la pharmacie ou les biotechnologies."
+ville:
+  - "Paris"
+  - "Lyon"
+  - "Marseille"
+  - "Sophia-Antipolis"
+  - "Toulouse"
+region: "Île-de-France"
+site_web: "https://www.mcg-engineering.com/"
+offres_url: "https://www.mcg-engineering.com/offres-emploi/"
+linkedin: "https://www.linkedin.com/company/mcg-engineering/"
+sources:
+  - url: "https://www.mcg-engineering.com/"
+    titre: "Accueil"
+    consulte_le: 2026-10-18
+  - url: "https://www.mcg-engineering.com/offres-emploi/"
+    titre: "Offres d'emploi"
+    consulte_le: 2026-10-18
+  - url: "https://www.mcg-engineering.com/mentions-legales.htm"
+    titre: "Mentions légales"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: complet
+notes: "Cinq bureaux en France lus sur l'accueil (Paris 10 rue du Colisée, Lyon, Marseille, Sophia-Antipolis, Toulouse). Mentions légales : MCG Engineering, 10 rue du Colisée 75008 Paris. Page offres : CDI en France, 37 pages, sans dates. Même groupe que MCG Life Sciences (MCG&BIRD) : deux fiches car deux sites et deux spécialités."

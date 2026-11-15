@@ -1,0 +1,44 @@
+---
+/**
+ * Un chiffre-clé — le registre « nombre » de la page d'accueil.
+ *
+ * Toujours un fait réel, calculé depuis les données au moment du build, jamais
+ * une estimation écrite à la main : le chiffre affiché aujourd'hui est celui
+ * qui grossira tout seul quand une fiche sera ajoutée, et ne pourra jamais
+ * mentir par oubli de mise à jour.
+ */
+interface Props {
+  valeur: number;
+  libelle: string;
+  accent?: string | null;
+}
+const { valeur, libelle, accent = null } = Astro.props;
+---
+
+<div class="nombre-cle" style={accent ? `--accent:${accent}` : undefined}>
+  <p class="nombre-cle__valeur donnee">{valeur.toLocaleString('fr-FR')}</p>
+  <p class="nombre-cle__libelle">{libelle}</p>
+</div>
+
+<style>
+  .nombre-cle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-1);
+  }
+  .nombre-cle__valeur {
+    font-size: var(--t-5xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent, var(--encre));
+  }
+  .nombre-cle__libelle {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+    color: var(--texte-2);
+    max-width: 22ch;
+  }
+</style>

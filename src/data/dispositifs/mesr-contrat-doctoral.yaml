@@ -1,0 +1,39 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: mesr-contrat-doctoral
+nom: Contrat doctoral
+nom_complet: Contrat doctoral (droit public et droit privé)
+categorie: bourse
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- doctorant
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: Doctorant inscrit en première année de thèse depuis moins de six mois, sans condition d'âge ; sélection locale
+  via les écoles doctorales.
+calendrier:
+  type: vagues
+  note: Candidatures examinées dans chaque établissement après diffusion par les écoles doctorales, au rythme de chacune.
+site_web: https://www.enseignementsup-recherche.gouv.fr
+page_officielle: https://www.enseignementsup-recherche.gouv.fr/fr/le-financement-doctoral-46472
+statut: actif
+sources:
+- url: https://www.enseignementsup-recherche.gouv.fr/fr/le-financement-doctoral-46472
+  document: null
+  titre: Le financement doctoral — enseignementsup-recherche.gouv.fr
+  consulte_le: '2026-10-23'
+derniere_verification: '2026-10-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Établissements d'enseignement supérieur et de recherche
+financeurs_noms:
+- Ministère de l'Enseignement supérieur, de la Recherche et de l'Espace
+- Établissements d'enseignement supérieur et de recherche
+resume: Contrat de trois ans pour préparer un doctorat, rémunéré au moins 2 300 € brut mensuels.
+region: null

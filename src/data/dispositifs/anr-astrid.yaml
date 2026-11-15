@@ -1,0 +1,59 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# Lot B (2026-10-22) : complétée depuis la page officielle (echeance).
+id: anr-astrid
+nom: ASTRID
+nom_complet: Accompagnement spécifique des travaux de recherches d'intérêt défense (ASTRID)
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+- financeur-aid
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- pme
+domaines:
+- défense
+montant_min: null
+montant_max: 400000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Projets de recherche duale ; conventions avec clauses de PI soumettant certaines cessions à l'accord préalable de la DGA.
+calendrier:
+  type: date-limite
+  note: Appel annuel ; l'édition 2026 a clos le 2 mars 2026.
+site_web: https://anr.fr
+page_officielle: >-
+  https://anr.fr/fr/detail/call/astrid-2026-accompagnement-specifique-des-travaux-de-recherches-dinteret-defense/
+statut: clos
+sources:
+- url: >-
+    https://anr.fr/fr/detail/call/astrid-2026-accompagnement-specifique-des-travaux-de-recherches-dinteret-defense/
+  document: null
+  titre: ASTRID 2026 — ANR
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- Agence de l'innovation de défense
+resume: Projets exploratoires à double finalité civile et militaire, jusqu'à 400 000 €, sur 18 à 36 mois.
+region: null
+echeances:
+- type: ouverture
+  date: '2025-12-16'
+  precision: jour
+  libelle: ASTRID 2026, ouverture
+  source: >-
+    https://anr.fr/fr/detail/call/astrid-2026-accompagnement-specifique-des-travaux-de-recherches-dinteret-defense/
+- type: cloture
+  date: '2026-03-02'
+  precision: jour
+  libelle: ASTRID 2026, limite de dépôt (15 h)
+  source: >-
+    https://anr.fr/fr/detail/call/astrid-2026-accompagnement-specifique-des-travaux-de-recherches-dinteret-defense/

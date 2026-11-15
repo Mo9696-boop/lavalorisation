@@ -1,0 +1,1099 @@
+---
+/**
+ * La démonstration : l’outil montré geste par geste.
+ *
+ * Ce n’est PAS une capture d’écran ni une copie de l’interface de l’outil :
+ * c’est une fenêtre de navigateur neutre, dessinée dans le style du site, où
+ * seuls les MOTS viennent de la fiche (le libellé exact du champ ou du bouton,
+ * `cible` ; le texte tapé, `saisie` ; ce que l’écran montre ensuite,
+ * `resultat`). Tout le reste est un gabarit gris — des barres, jamais de
+ * fausses données.
+ *
+ * Une image par étape, rendue au build. Chaque image montre l’état de la page
+ * À LA FIN de son geste, avec ce qui précède (le texte tapé reste dans le
+ * champ, un filtre choisi reste choisi) : passer d’une image à la suivante ne
+ * change que ce que le geste a changé.
+ *
+ * Deux lectures du même balisage :
+ *  - la PLANCHE (sans JavaScript, ou en mouvement réduit) : toutes les images
+ *    côte à côte, numérotées, chacune complète et légendée ;
+ *  - le LECTEUR (mouvement accepté) : une seule fenêtre ; un curseur tape la
+ *    saisie, presse la cible, le résultat apparaît, étape après étape, en
+ *    phase avec le rail numéroté (cliquable, clavier, glisser). Joué une fois,
+ *    avec Pause et Rejouer ; il s’arrête sur l’image finale.
+ * En mouvement réduit, « Voir l’animation » ouvre le lecteur à la demande.
+ * Le script : src/scripts/demo-outil.ts.
+ */
+import { GESTES, hoteDe, type Ressource } from '../../lib/ressources';
+
+interface Props {
+  r: Ressource;
+}
+const { r } = Astro.props;
+const etapes = r.etapes;
+const hote = hoteDe(r.url);
+
+type Etape = (typeof etapes)[number];
+const ACTIONS = new Set(['cliquer', 'exporter', 'alerter', 'contacter']);
+
+/* Ce qui est stable d’une image à l’autre : le champ, les filtres, les boutons. */
+const premierTaper = etapes.findIndex((e) => e.geste === 'taper');
+const filtres = etapes.map((e, i) => ({ e, i })).filter(({ e }) => e.geste === 'filtrer');
+const actions = etapes.map((e, i) => ({ e, i })).filter(({ e }) => ACTIONS.has(e.geste));
+const ouvrir = etapes.map((e, i) => ({ e, i })).filter(({ e }) => e.geste === 'ouvrir' && e.cible);
+
+const LECTURES = new Set(['lire', 'comparer']);
+/* Un clic ou une ouverture change de page : le panneau de lecture d’avant se ferme. */
+const NAVIGATIONS = new Set(['cliquer', 'ouvrir']);
+
+/*
+ * Les résultats n’apparaissent qu’une fois la recherche tapée (s’il y a une
+ * étape « taper ») ; sinon dès le premier geste qui n’est pas une ouverture.
+ */
+const iResultats = premierTaper >= 0 ? premierTaper : etapes.findIndex((e) => e.geste !== 'ouvrir');
+
+/** L’état de la page à la fin de l’étape k. */
+function etat(k: number) {
+  const faits = etapes.slice(0, k + 1);
+  const taper = [...faits].reverse().find((e) => e.geste === 'taper');
+  const champLabel = (taper ?? etapes[premierTaper])?.cible ?? 'Rechercher';
+  const nbFiltres = faits.filter((e) => e.geste === 'filtrer').length;
+  const resultats = iResultats >= 0 && k >= iResultats;
+  /* Le panneau de lecture : celui de la DERNIÈRE lecture, tant qu’aucun clic
+     n’a changé de page depuis (l’étape k lit son propre panneau). */
+  let iLire = -1;
+  for (let j = k; j >= 0; j--) {
+    if (LECTURES.has(etapes[j]!.geste)) {
+      iLire = j;
+      break;
+    }
+    if (NAVIGATIONS.has(etapes[j]!.geste)) break;
+  }
+  const lecture = iLire >= 0 ? etapes[iLire]! : null;
+  return {
+    champ: taper?.saisie ?? '',
+    champLabel,
+    lignes: Math.max(2, 4 - nbFiltres),
+    resultats,
+    resultatsNouveaux: resultats && iResultats === k,
+    lecture,
+    lectureNouvelle: iLire === k,
+    comparer: lecture?.geste === 'comparer',
+  };
+}
+
+/**
+ * La valeur clé du résultat, affichée DANS la fenêtre : les passages entre
+ * guillemets de `resultat` (« Expired - Fee Related »), sinon `resultat`
+ * entier. Rien d’inventé : ce sont les mots de la fiche.
+ */
+function valeurDe(e: Etape): string | null {
+  if (!e.resultat) return null;
+  const cites = [...e.resultat.matchAll(/«\s*([^»]+?)\s*»/g)].map((m) => m[1]!);
+  if (cites.length > 0) return cites.join(' · ');
+  return e.resultat.replace(/[.\s]+$/, '');
+}
+const legende = (e: Etape) => e.resultat ?? e.titre;
+const ID = `demo-${r.id}`;
+---
+
+{
+  etapes.length > 0 && (
+    <section class="demo demo--planche" id={ID} data-demo aria-labelledby={`${ID}-titre`}>
+      <div class="demo__tete">
+        <h2 id={`${ID}-titre`} class="demo__titre">
+          {`Comment l’utiliser, en ${etapes.length} ${etapes.length > 1 ? 'étapes' : 'étape'}`}
+        </h2>
+        <div class="demo__commandes" hidden data-commandes>
+          <button type="button" class="demo__bouton demo__bouton--fort" data-jouer>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path class="demo__ico-lecture" d="M7 4.5v15l12-7.5z" />
+              <path class="demo__ico-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            </svg>
+            <span data-jouer-libelle>Voir l’animation</span>
+          </button>
+          <button type="button" class="demo__bouton" data-rejouer>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4" />
+            </svg>
+            Rejouer
+          </button>
+          <button type="button" class="demo__bouton" aria-pressed="false" data-planche>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M3.5 4.5h7.5v6.5H3.5zM13 4.5h7.5v6.5H13zM3.5 13h7.5v6.5H3.5zM13 13h7.5v6.5H13z" />
+            </svg>
+            Toutes les étapes
+          </button>
+        </div>
+      </div>
+
+      {/* Le rail : 1 → N. Lecteur seulement ; la planche porte ses numéros. */}
+      <div class="demo__rail-cadre" data-rail>
+      <span class="demo__progression" aria-hidden="true" data-progression />
+      <ol class="demo__rail" aria-label="Étapes" style={`--n:${etapes.length}`}>
+        {etapes.map((e, i) => (
+          <li>
+            <button
+              type="button"
+              class="demo__pas"
+              data-pas={i}
+              aria-controls={`${ID}-cadres`}
+              aria-current={i === 0 ? 'step' : undefined}
+            >
+              <span class="demo__num">{i + 1}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d={GESTES[e.geste].icone} />
+              </svg>
+              <span class="demo__pas-titre">{e.titre}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      </div>
+
+      <div class="demo__scene" data-scene>
+        <ol class="demo__cadres" id={`${ID}-cadres`} data-cadres>
+          {etapes.map((e, k) => {
+            const s = etat(k);
+            const lu = s.lecture;
+            const valeur = valeurDe(e);
+            /* Où la valeur s’affiche : le panneau (lecture), sinon la première
+               ligne de résultats, sinon l’accueil de la page. */
+            const ici = LECTURES.has(e.geste) ? 'panneau' : s.resultats ? 'ligne' : 'accueil';
+            return (
+              <li class="demo__cadre" data-cadre={k} data-geste={e.geste}>
+                <figure class="demo__figure">
+                  <div class="fen" aria-hidden="true">
+                    <div class="fen__barre">
+                      <span class="fen__points">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span class="fen__onglet">{r.titre}</span>
+                    </div>
+                    <div
+                      class:list={['fen__adresse', { 'est-cible': e.geste === 'ouvrir' && !e.cible }]}
+                      data-cible={e.geste === 'ouvrir' && !e.cible ? '' : undefined}
+                    >
+                      <svg viewBox="0 0 24 24" width="12" height="12">
+                        <path d="M6.5 11V8a5.5 5.5 0 0 1 11 0v3M5 11h14v9.5H5z" />
+                      </svg>
+                      <span>{e.adresse ?? hote}</span>
+                    </div>
+
+                    <div class="fen__page">
+                      <div class="fen__app">
+                        <b class="fen__nom">{r.titre}</b>
+                        <span class="fen__nav">
+                          {ouvrir.map(({ e: o, i }) => (
+                            <span
+                              class:list={['fen__lien', { 'est-cible': i === k, 'est-fait': i < k }]}
+                              data-cible={i === k ? '' : undefined}
+                            >
+                              {o.cible}
+                            </span>
+                          ))}
+                          <i />
+                          <i />
+                        </span>
+                      </div>
+
+                      {premierTaper >= 0 && (
+                        <div class="fen__recherche">
+                          <span class="fen__label">{s.champLabel}</span>
+                          <span
+                            class:list={['fen__champ', { 'est-cible': e.geste === 'taper' }]}
+                            data-cible={e.geste === 'taper' ? '' : undefined}
+                          >
+                            <span class="fen__valeur" data-taper={e.geste === 'taper' ? s.champ : undefined}>
+                              {s.champ}
+                            </span>
+                            {e.geste === 'taper' && <span class="fen__caret" />}
+                            <svg class="fen__loupe" viewBox="0 0 24 24" width="16" height="16">
+                              <path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.5 15.5 21 21" />
+                            </svg>
+                          </span>
+                        </div>
+                      )}
+
+                      {(filtres.length > 0 || actions.length > 0) && (
+                        <div class="fen__outils">
+                          {filtres.map(({ e: f, i }) => (
+                            <span
+                              class:list={['fen__filtre', { 'est-cible': i === k, 'est-choisi': i <= k }]}
+                              data-cible={i === k ? '' : undefined}
+                            >
+                              <svg viewBox="0 0 24 24" width="12" height="12">
+                                <path d={GESTES.filtrer.icone} />
+                              </svg>
+                              <span class="fen__filtre-nom">{f.cible ?? 'Filtre'}</span>
+                              {i <= k && f.saisie && (
+                                <span class="fen__filtre-valeur" data-nouveau={i === k ? '' : undefined}>
+                                  {f.saisie}
+                                </span>
+                              )}
+                            </span>
+                          ))}
+                          {actions.map(({ e: a, i }) => (
+                            <span
+                              class:list={['fen__action', { 'est-cible': i === k, 'est-fait': i < k }]}
+                              data-cible={i === k ? '' : undefined}
+                            >
+                              <svg viewBox="0 0 24 24" width="13" height="13">
+                                <path d={GESTES[a.geste].icone} />
+                              </svg>
+                              <span>{a.cible ?? GESTES[a.geste].verbe}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div class:list={['fen__corps', { 'fen__corps--panneau': lu }]}>
+                        <div class="fen__resultats" data-nouveau={s.resultatsNouveaux ? '' : undefined}>
+                          {s.resultats ? (
+                            Array.from({ length: s.lignes }, (_, j) => (
+                              <span
+                                class:list={[
+                                  'fen__ligne',
+                                  { 'est-lue': lu && (j === 0 || (s.comparer && j === 1)) },
+                                ]}
+                              >
+                                <i class="fen__puce" />
+                                <span class="fen__barres">
+                                  {j === 0 && ici === 'ligne' && valeur ? (
+                                    <span class="fen__cle" data-valeur="" data-nouveau="">
+                                      {valeur}
+                                    </span>
+                                  ) : (
+                                    <i style={`--l:${[78, 64, 70, 58][j % 4]}%`} />
+                                  )}
+                                  <i style={`--l:${[52, 46, 60, 40][j % 4]}%`} />
+                                </span>
+                              </span>
+                            ))
+                          ) : (
+                            <span class="fen__accueil">
+                              {ici === 'accueil' && valeur ? (
+                                <span class="fen__cle fen__cle--accueil" data-valeur="" data-nouveau="">
+                                  {valeur}
+                                </span>
+                              ) : (
+                                <i />
+                              )}
+                              <i />
+                              <i />
+                            </span>
+                          )}
+                        </div>
+                        {lu && (
+                          <div class="fen__panneau" data-nouveau={s.lectureNouvelle ? '' : undefined}>
+                            <span
+                              class:list={['fen__panneau-titre', { 'est-cible': ici === 'panneau' && !valeur }]}
+                              data-cible={ici === 'panneau' && !valeur ? '' : undefined}
+                            >
+                              <svg viewBox="0 0 24 24" width="13" height="13">
+                                <path d={GESTES[lu.geste].icone} />
+                              </svg>
+                              {lu.cible ?? GESTES[lu.geste].verbe}
+                            </span>
+                            {ici === 'panneau' && valeur && (
+                              <span class="fen__cle fen__cle--panneau est-cible" data-cible="" data-valeur="">
+                                {valeur}
+                              </span>
+                            )}
+                            {ici !== 'panneau' && valeurDe(lu) && (
+                              <span class="fen__cle fen__cle--panneau">{valeurDe(lu)}</span>
+                            )}
+                            {s.comparer ? (
+                              <span class="fen__deux">
+                                <span class="fen__barres">
+                                  <i style="--l:90%" />
+                                  <i style="--l:70%" />
+                                  <i style="--l:80%" />
+                                </span>
+                                <span class="fen__barres">
+                                  <i style="--l:85%" />
+                                  <i style="--l:60%" />
+                                  <i style="--l:75%" />
+                                </span>
+                              </span>
+                            ) : (
+                              <span class="fen__barres">
+                                <i style="--l:92%" />
+                                <i style="--l:84%" />
+                                <i style="--l:88%" />
+                                <i style="--l:60%" />
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <p class="fen__bulle" data-nouveau="">
+                      <span class="fen__bulle-n">{k + 1}</span>
+                      {legende(e)}
+                    </p>
+                  </div>
+                  <figcaption class="demo__legende">
+                    <span class="demo__legende-n">{k + 1}</span>
+                    <span class="demo__legende-texte">
+                      <b>{e.titre}</b>
+                      {e.cible && e.geste !== 'taper' && (
+                        <span class="demo__mots">
+                          {GESTES[e.geste].verbe} « {e.cible} »
+                        </span>
+                      )}
+                      {e.saisie && (
+                        <span class="demo__mots">
+                          {e.geste === 'taper' && e.cible ? `${e.cible} : ` : ''}« {e.saisie} »
+                        </span>
+                      )}
+                      {e.resultat && <span class="demo__resultat">→ {e.resultat}</span>}
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            );
+          })}
+        </ol>
+        <svg class="demo__curseur" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" data-curseur>
+          <path d="M5 3.5 18.5 12l-6 1.4-3 6.1z" />
+        </svg>
+      </div>
+      <p class="sr-only" aria-live="polite" data-annonce />
+      <p class="demo__note donnee">
+        Schéma de principe, pas une copie d’écran : seuls les libellés viennent de {r.titre}.
+      </p>
+    </section>
+  )
+}
+
+<script>
+  import { initialiserDemos } from '../../scripts/demo-outil';
+  initialiserDemos();
+</script>
+
+<style>
+  .demo {
+    --fen-fond: var(--n-0);
+    --fen-gris: var(--n-200);
+    --fen-gris-2: var(--n-100);
+  }
+  .demo__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3) var(--e-4);
+  }
+  .demo__titre {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: var(--i-serre);
+  }
+  .demo__commandes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+  }
+  .demo__commandes[hidden] {
+    display: none;
+  }
+  .demo__bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    min-height: 44px;
+    padding: 0 var(--e-4);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--d-court) var(--courbe);
+  }
+  .demo__bouton:hover {
+    background: var(--n-50);
+  }
+  .demo__bouton:focus-visible,
+  .demo__pas:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .demo__bouton--fort {
+    background: var(--encre);
+    color: var(--n-0);
+  }
+  .demo__bouton--fort:hover {
+    background: var(--n-800);
+  }
+  .demo__bouton[aria-pressed='true'] {
+    background: var(--ressources);
+    border-color: var(--ressources);
+    color: var(--ressources-sur);
+  }
+  .demo__bouton svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .demo__bouton--fort svg path {
+    fill: currentColor;
+    stroke: none;
+  }
+  .demo__ico-pause {
+    display: none;
+  }
+  .demo.est-en-lecture .demo__ico-pause {
+    display: inline;
+  }
+  .demo.est-en-lecture .demo__ico-lecture {
+    display: none;
+  }
+
+  /* ---------------- Le rail ---------------- */
+  .demo__rail-cadre {
+    position: relative;
+    display: none;
+    margin-top: var(--e-6);
+    touch-action: pan-y;
+  }
+  .demo__rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--e-2);
+  }
+  .demo__progression {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: var(--ressources);
+    transform-origin: left;
+    transform: scaleX(var(--avance, 0));
+    border-radius: 2px;
+  }
+  .demo__pas {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-2);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--e-3) var(--e-2) var(--e-2);
+    border: 0;
+    border-top: 4px solid var(--n-200);
+    background: transparent;
+    color: var(--texte-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    line-height: var(--i-titre);
+    text-align: left;
+    cursor: pointer;
+  }
+  .demo__pas svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .demo__pas:hover {
+    color: var(--texte);
+  }
+  .demo__pas[aria-current='step'] {
+    color: var(--texte);
+  }
+  .demo__num {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: var(--trait) solid currentColor;
+    border-radius: 50%;
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    font-weight: 700;
+  }
+  .demo__pas[aria-current='step'] .demo__num,
+  .demo__pas.est-passe .demo__num {
+    background: var(--ressources);
+    border-color: var(--ressources);
+    color: var(--ressources-sur);
+  }
+  .demo__pas-titre {
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------------- La scène ---------------- */
+  .demo__scene {
+    position: relative;
+    margin-top: var(--e-4);
+  }
+  .demo__cadres {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .demo__figure {
+    margin: 0;
+  }
+
+  /* PLANCHE : toutes les images, numérotées. */
+  .demo--planche .demo__cadres {
+    display: grid;
+    gap: var(--e-6) var(--e-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    counter-reset: cadre;
+  }
+  .demo--planche .demo__curseur {
+    display: none;
+  }
+  .demo--planche .fen {
+    font-size: 0.82rem;
+  }
+
+  /* LECTEUR : une fenêtre, les images empilées dans la même case. */
+  .demo--lecteur .demo__rail-cadre {
+    display: block;
+  }
+  /* Une colonne qui ne dépasse jamais la largeur disponible : sans
+     minmax(0, 1fr), la fenêtre prenait la largeur de son plus long contenu
+     et élargissait la page sur téléphone. */
+  .demo--lecteur .demo__cadres {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo__cadre {
+    min-width: 0;
+  }
+  .demo--lecteur .demo__cadre {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .demo--lecteur .demo__cadre.est-actif {
+    visibility: visible;
+  }
+  .demo--lecteur .fen {
+    font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+  }
+  .demo--lecteur .demo__legende {
+    display: none;
+  }
+
+  /* ---------------- La fenêtre ---------------- */
+  .fen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--fen-fond);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-brut);
+    box-shadow: var(--dure-2);
+    overflow: hidden;
+    font-family: var(--f-titre);
+    line-height: var(--i-titre);
+  }
+  .fen svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .fen i {
+    display: block;
+  }
+  .fen__barre {
+    display: flex;
+    align-items: end;
+    gap: 0.75em;
+    padding: 0.5em 0.75em 0;
+    background: var(--n-100);
+    border-bottom: 1px solid var(--n-300);
+  }
+  .fen__points {
+    display: flex;
+    gap: 0.35em;
+    padding-bottom: 0.55em;
+  }
+  .fen__points i {
+    width: 0.7em;
+    height: 0.7em;
+    border: 1.5px solid var(--n-500);
+    border-radius: 50%;
+  }
+  .fen__onglet {
+    max-width: 60%;
+    padding: 0.4em 0.9em;
+    background: var(--fen-fond);
+    border: 1px solid var(--n-300);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    margin-bottom: -1px;
+    font-weight: 700;
+    font-size: 0.85em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fen__adresse {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0.5em 0.75em 0;
+    padding: 0.35em 0.75em;
+    border-radius: 999px;
+    background: var(--n-100);
+    font-family: var(--f-donnee);
+    font-size: 0.8em;
+    color: var(--texte-2);
+    min-width: 0;
+  }
+  .fen__adresse span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fen__page {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    padding: 0.9em 1em 4.2em;
+    min-height: 19em;
+  }
+  .fen__app {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding-bottom: 0.6em;
+    border-bottom: 1px solid var(--n-200);
+    min-width: 0;
+  }
+  .fen__nom {
+    font-weight: 800;
+    font-size: 1.05em;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fen__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .fen__nav i {
+    width: 2.6em;
+    height: 0.45em;
+    border-radius: 3px;
+    background: var(--fen-gris);
+  }
+  .fen__lien {
+    font-size: 0.82em;
+    font-weight: 700;
+    padding: 0.2em 0.5em;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--texte-2);
+  }
+  .fen__lien.est-fait {
+    color: var(--texte);
+    text-decoration: underline;
+  }
+  .fen__recherche {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+  .fen__label {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--texte-2);
+  }
+  .fen__champ {
+    display: flex;
+    align-items: center;
+    gap: 0.2em;
+    min-height: 2.4em;
+    padding: 0.35em 0.7em;
+    border: 1.5px solid var(--n-400);
+    border-radius: 6px;
+    background: var(--fen-fond);
+    font-family: var(--f-donnee);
+    font-size: 0.95em;
+  }
+  .fen__valeur {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fen__caret {
+    width: 2px;
+    height: 1.1em;
+    background: var(--encre);
+  }
+  .fen__loupe {
+    margin-left: auto;
+    color: var(--texte-2);
+  }
+  .fen__outils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em;
+  }
+  .fen__filtre,
+  .fen__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    max-width: 100%;
+    padding: 0.3em 0.65em;
+    border: 1.5px solid var(--n-400);
+    border-radius: 6px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--texte-2);
+    background: var(--fen-fond);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .fen__filtre > span,
+  .fen__action > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fen__filtre.est-choisi {
+    border-color: var(--encre);
+    color: var(--texte);
+  }
+  .fen__filtre-valeur {
+    padding: 0 0.4em;
+    border-radius: 3px;
+    background: var(--encre);
+    color: var(--n-0);
+    font-family: var(--f-donnee);
+    font-weight: 500;
+  }
+  .fen__action {
+    border-color: var(--encre);
+    color: var(--texte);
+  }
+  .fen__action.est-fait {
+    background: var(--n-100);
+  }
+  .fen__corps {
+    display: grid;
+    gap: 0.8em;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fen__corps--panneau {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .fen__resultats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+  }
+  .fen__ligne {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.5em 0.6em;
+    border: 1px solid var(--n-200);
+    border-radius: 6px;
+  }
+  .fen__ligne.est-lue {
+    border: 1.5px solid var(--ressources);
+    background: color-mix(in oklab, var(--ressources) 8%, var(--fen-fond));
+  }
+  .fen__puce {
+    width: 1.4em;
+    height: 1.4em;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: var(--fen-gris);
+  }
+  .fen__barres {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    flex: 1;
+    min-width: 0;
+  }
+  .fen__barres i {
+    width: var(--l, 70%);
+    height: 0.45em;
+    border-radius: 3px;
+    background: var(--fen-gris);
+  }
+  .fen__barres i:first-child {
+    background: var(--n-300);
+  }
+  .fen__accueil {
+    display: grid;
+    gap: 0.5em;
+    padding-top: 0.6em;
+  }
+  .fen__accueil i {
+    height: 3.2em;
+    border-radius: 6px;
+    background: var(--fen-gris-2);
+  }
+  .fen__panneau {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    padding: 0.7em;
+    border: 1.5px solid var(--encre);
+    border-radius: 6px;
+    background: var(--fen-fond);
+  }
+  .fen__panneau-titre {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.82em;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+  /* La valeur clé du résultat : les mots de la fiche, dans la fenêtre. */
+  .fen__cle {
+    /* Le cadre épouse le texte : le curseur pointe sur les mots. */
+    width: fit-content;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-family: var(--f-donnee);
+    font-size: 0.82em;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--texte);
+    overflow-wrap: anywhere;
+  }
+  /* Avec un fond (donc un rembourrage), pas de coupe : une ligne entamée
+     déborderait dans le rembourrage. Les valeurs font 14 mots au plus. */
+  .fen__cle--accueil,
+  .fen__cle--panneau {
+    display: block;
+  }
+  .fen__cle--accueil {
+    padding: 0.6em 0.7em;
+    border-radius: 6px;
+    background: var(--fen-gris-2);
+  }
+  .fen__cle--panneau {
+    padding: 0.35em 0.5em;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--ressources) 10%, var(--fen-fond));
+    font-size: 0.9em;
+    font-weight: 700;
+  }
+  .fen__deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em;
+  }
+  .fen__deux .fen__barres {
+    padding-left: 0.5em;
+    border-left: 2px solid var(--ressources);
+  }
+
+  /* La cible du geste : un cadre net, comme un doigt posé dessus. */
+  .fen .est-cible {
+    outline: 2.5px solid var(--ressources);
+    outline-offset: 2px;
+    color: var(--texte);
+  }
+
+  /* La bulle : ce que l'écran montre après le geste. */
+  .fen__bulle {
+    position: absolute;
+    left: 0.9em;
+    right: 0.9em;
+    bottom: 0.8em;
+    display: flex;
+    align-items: start;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0.55em 0.8em;
+    background: var(--encre);
+    color: var(--n-0);
+    border-radius: 8px;
+    font-family: var(--f-titre);
+    font-size: 0.9em;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .fen__bulle-n {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    font-family: var(--f-donnee);
+    font-size: 0.85em;
+  }
+
+  /* La légende de la planche. */
+  .demo__legende {
+    display: flex;
+    gap: var(--e-3);
+    margin-top: var(--e-4);
+  }
+  .demo__legende-n {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--ressources);
+    color: var(--ressources-sur);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    font-size: var(--t-lg);
+  }
+  .demo__legende-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    line-height: var(--i-titre);
+  }
+  .demo__legende-texte b {
+    font-size: var(--t-base);
+    font-weight: 800;
+  }
+  .demo__mots {
+    font-family: var(--f-donnee);
+    font-size: var(--t-min-cible);
+    color: var(--texte-2);
+    overflow-wrap: anywhere;
+  }
+  .demo__resultat {
+    font-weight: 600;
+    color: var(--ressources-texte);
+  }
+  .demo--planche .fen__bulle {
+    display: none;
+  }
+  .demo--planche .fen__page {
+    padding-bottom: 1em;
+    min-height: 0;
+  }
+
+  /* ---------------- Le curseur ---------------- */
+  .demo__curseur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    fill: var(--n-0);
+    stroke: var(--encre);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(var(--cx, 40px), var(--cy, 40px));
+    transition:
+      transform 700ms var(--courbe),
+      opacity var(--d-court) var(--courbe);
+    filter: drop-shadow(2px 2px 0 var(--encre));
+  }
+  .demo.est-curseur .demo__curseur {
+    opacity: 1;
+  }
+  .demo__curseur.est-presse {
+    scale: 0.85;
+  }
+
+  /* États de départ d'un geste, posés par le script le temps de l'animation. */
+  .demo .fen [data-nouveau].est-avant {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  .demo .fen [data-nouveau] {
+    transition:
+      opacity var(--d-long) var(--courbe),
+      translate var(--d-long) var(--courbe);
+  }
+  .demo .fen .est-cible.est-presse {
+    scale: 0.95;
+    outline-width: 4px;
+  }
+  .demo .fen .est-cible {
+    transition: scale var(--d-court) var(--courbe);
+  }
+  .demo .fen .est-cible.est-attente {
+    outline-color: transparent;
+  }
+  .demo.est-frappe .fen__caret {
+    animation: clignote 0.9s steps(1) infinite;
+  }
+  @keyframes clignote {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .demo__note {
+    margin: var(--e-6) 0 0;
+    color: var(--texte-2);
+  }
+
+  @media (max-width: 40rem) {
+    .demo__pas {
+      grid-template-columns: auto;
+      justify-items: center;
+      padding-inline: 0;
+    }
+    .demo__pas svg,
+    .demo__pas-titre {
+      display: none;
+    }
+    .demo__pas[aria-current='step'] .demo__pas-titre {
+      display: none;
+    }
+    .fen__corps--panneau {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .demo--lecteur .fen {
+      font-size: 0.8rem;
+    }
+    .demo--lecteur .fen__page {
+      min-height: 15em;
+    }
+  }
+</style>

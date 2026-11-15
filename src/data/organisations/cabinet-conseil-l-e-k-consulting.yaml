@@ -1,0 +1,64 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-l-e-k-consulting
+nom: "L.E.K. Consulting"
+nom_complet: "LEK Consulting"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "405369539"
+siret: "40536953900052"
+date_creation: "1996-05-06"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "2-4-6 rue Paul Cézanne, 75008 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Société à responsabilité limitée (catégorie juridique 5499 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://www.lek.com/"
+page_utile: "https://www.lek.com/industries/life-sciences-pharma"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Life sciences et pharma"
+  - "Biotech"
+  - "Prix et accès au marché pharmaceutique"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Stratégie / Life Sciences"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 61"
+    consulte_le: 2026-09-14
+  - url: https://www.lek.com/
+    titre: "Site officiel — L.E.K. Consulting"
+    consulte_le: 2026-10-03
+  - url: https://www.lek.com/global-offices
+    titre: "Site officiel — L.E.K. Consulting, bureaux"
+    consulte_le: 2026-10-03
+  - url: https://www.lek.com/industries/life-sciences-pharma
+    titre: "Site officiel — L.E.K. Consulting, Life Sciences & Pharma"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/405369539
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 405369539, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Groupe international. SIREN et date : ceux de la société française LEK CONSULTING, inscrite au registre au 2-4-6 rue Paul Cézanne, adresse du bureau de Paris sur le site."
+note_publique: "Groupe international ; SIREN et date de création sont ceux de sa société française, LEK Consulting, au bureau de Paris."

@@ -1,0 +1,34 @@
+# Cabinet de recrutement — rubrique Carrière (recherche du 2026-10-18).
+id: cabinet-recrutement-russell-reynolds
+nom: "Russell Reynolds Associates"
+nom_complet: null
+type: cabinet-recrutement
+section: academie-industrie
+statut: active
+famille_recrutement: departement-grand-cabinet
+cible_docteurs: null
+secteurs_recrutement:
+  - sante-sciences-vie
+mission: "Cabinet international de chasse de têtes et de conseil en direction, avec un bureau à Paris. Son pôle Santé couvre notamment l'industrie pharmaceutique et les biotechs : recrutement de dirigeants et d'administrateurs, évaluation et préparation des scientifiques appelés à diriger."
+ville:
+  - Paris
+region: null
+site_web: "https://www.russellreynolds.com/en/"
+offres_url: null
+linkedin: "https://www.linkedin.com/company/russell-reynolds-associates"
+sources:
+  - url: "https://www.russellreynolds.com/en/expertise/industries/healthcare"
+    titre: "Healthcare (pôle santé)"
+    consulte_le: 2026-10-18
+  - url: "https://www.russellreynolds.com/en/expertise/industries/healthcare/pharmaceuticals-and-biotechnology"
+    titre: "Pharmaceuticals and Biotechnology"
+    consulte_le: 2026-10-18
+  - url: "https://www.russellreynolds.com/en/locations/france/paris"
+    titre: "Bureau de Paris"
+    consulte_le: 2026-10-18
+  - url: "https://www.russellreynolds.com/en/about/careers/careers-with-our-clients"
+    titre: "Careers with our Clients"
+    consulte_le: 2026-10-18
+derniere_verification: 2026-10-18
+statut_donnees: incomplet
+notes: "Page Pharmaceuticals and Biotechnology lue : travail avec conseils d'administration, CEO et cadres de la pharma et des biotechs ; « prepare scientists and operators to lead at scale ». Autres sous-pages santé : Healthtech, Medical Technology, Pharmaceutical Services. Bureau de Paris : 20 rue de la Paix, 75002. La page Careers with our Clients renvoie à un portail candidat avec compte (engage.russellreynolds.com), sans liste d'offres publique, d'où offres_url null. Logo : l'emblème « R » de l'en-tête (fichier rra-logo.svg). Aucune mention des docteurs."

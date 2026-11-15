@@ -1,0 +1,66 @@
+# Structure relevée dans un tableur transmis par le propriétaire du site, puis
+# complétée le 2026-09-28 comme les fiches chu-*.yaml : fiche du Réseau des CHU,
+# site officiel, page de la direction de la recherche et registre public
+# (recherche-entreprises.api.gouv.fr). L'identifiant est gardé pour ne casser aucun lien.
+#
+# Règle zéro : date_creation reste null — la date portée au registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: service-valorisation-ap-hp-ddrci
+nom: "AP-HP (DRCI)"
+nom_complet: "Assistance publique - Hôpitaux de Paris"
+sigle: "AP-HP"
+type: chu
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: "267500452"
+siret: "26750045201928"
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "55 BOULEVARD DIDEROT 75012 PARIS"
+nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
+ville: ["Paris"]
+site_web: "https://www.aphp.fr/"
+page_utile: "https://recherche.aphp.fr/la-delegation-a-la-recherche-clinique-a-linnovation-de-lap-hp/"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: null
+ecosysteme: null
+voies_valorisation: []
+# Stade « recherche » : l'établissement présente sur son site une direction dédiée
+# à la recherche clinique et à l'innovation (voir page_utile).
+stades:
+  - recherche
+domaines:
+  - "Clinical Research/Innovation"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "French Life Science Innovation Ecosystem 2025.xlsx"
+    titre: "Feuille « Innovation and tech transfer »"
+    consulte_le: 2026-09-02
+  - url: "https://www.chu-media.info/33-chru/assistance-publique-hopitaux-de-paris/"
+    titre: "Assistance Publique • Hôpitaux de Paris — Réseau des CHU (CHU Média)"
+    consulte_le: 2026-09-28
+  - url: "https://www.aphp.fr/"
+    titre: "Site officiel — AP-HP Assistance publique - Hôpitaux de Paris (titre de la page d'accueil)"
+    consulte_le: 2026-09-28
+  - url: "https://recherche.aphp.fr/la-delegation-a-la-recherche-clinique-a-linnovation-de-lap-hp/"
+    titre: "La Direction de la Recherche Clinique et de l'Innovation — AP-HP"
+    consulte_le: 2026-09-28
+  - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/267500452"
+    titre: "Annuaire des Entreprises (INSEE/INPI)"
+    consulte_le: 2026-09-28
+derniere_verification: 2026-09-28
+statut_donnees: incomplet
+tier: 1
+notes: "La page officielle nomme la direction « Direction de la Recherche Clinique, de l’Innovation, des relations avec les universités et les organismes de recherche (DRCI) », chargée de piloter et de suivre les projets de recherche et d’innovation de l’AP-HP. La DRCI n’a pas de personnalité juridique propre : SIREN, SIRET et adresse sont ceux de l’AP-HP (libellé au registre : « ASSISTANCE PUBLIQUE HOPITAUX DE PARIS (AP-HP) »)."
+note_publique: "La DRCI pilote et suit les projets de recherche et d’innovation de l’AP-HP. Sans personnalité juridique propre : SIREN, SIRET et adresse sont ceux de l’AP-HP."

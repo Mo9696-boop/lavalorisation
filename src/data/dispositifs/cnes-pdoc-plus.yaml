@@ -1,0 +1,40 @@
+# Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+id: cnes-pdoc-plus
+nom: Doctorats et post-doctorats CNES (PDOC+)
+nom_complet: Programme PDOC+ du CNES
+categorie: bourse
+niveau: national
+operateur: onr-cnes
+financeurs:
+- onr-cnes
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- chercheur
+domaines:
+- spatial
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Candidatures liées aux offres publiées ; thèses obligatoirement cofinancées par un partenaire industriel ou institutionnel.
+calendrier:
+  type: vagues
+  note: Candidatures sur le site de recrutement du CNES au premier trimestre de chaque année.
+site_web: https://cnes.fr
+page_officielle: https://cnes.fr/theses-post-doctorats
+statut: actif
+sources:
+- url: https://cnes.fr/theses-post-doctorats
+  document: null
+  titre: Doctorats et post-doctorats — CNES
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: CNES
+financeurs_noms:
+- CNES
+resume: Environ 130 allocations doctorales et postdoctorales par an dans le domaine spatial.
+region: null

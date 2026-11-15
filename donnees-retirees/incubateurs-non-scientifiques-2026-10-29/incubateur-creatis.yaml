@@ -1,0 +1,65 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-creatis"
+nom: "Creatis"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Groupe SOS (Creatis se présente comme « une entreprise sociale du Groupe SOS »)"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+  - "Marseille"
+site_web: "https://www.residencecreatis.fr/"
+page_utile: "https://www.residencecreatis.fr/a-propos/"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Culture, médias et territoires en mutation"
+mission: "Accompagne depuis 2012 entrepreneur·e·s, collectifs et entreprises de la culture et des médias via des programmes, des résidences et un lieu de travail partagé."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.residencecreatis.fr/"
+    titre: "Site officiel — Creatis"
+    consulte_le: 2026-10-03
+  - url: "https://www.residencecreatis.fr/a-propos/"
+    titre: "Creatis - à propos"
+    consulte_le: 2026-09-29
+  - url: "https://www.residencecreatis.fr/mentions-legales/"
+    titre: "Mentions légales - Creatis"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=creatis&code_postal=75018"
+    titre: "Registre : recherche Creatis 75018"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Adresse : 10-12 rue Maurice Grimaud 75018 Paris ; activité à Paris et Marseille. Les mentions légales ne donnent aucun SIREN. Piste non certaine : SAS SCINTILLO (SIREN 522661289, siège 15 rue de la Fontaine au Roi) a un établissement « CREATIS BINET » au 12 rue Maurice Grimaud — non attaché faute de source officielle. Logo blanc (fond sombre)."

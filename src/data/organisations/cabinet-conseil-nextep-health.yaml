@@ -1,0 +1,62 @@
+# Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
+# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+id: cabinet-conseil-nextep-health
+nom: "Nextep Health"
+nom_complet: "Nextep"
+sigle: null
+type: cabinet-conseil
+expertise: []
+secteur: []
+section: innovation
+statut: active
+siren: "421468018"
+siret: "42146801800039"
+date_creation: "1999"
+remplace_par: null
+region: "Île-de-France"
+departement: "75"
+adresse: "18-20 place de la Madeleine, 75008 Paris"
+chef_de_file: null
+rattachement: null
+nature: "Société par actions simplifiée (catégorie juridique 5710 au répertoire SIRENE)"
+ville:
+  - "Paris"
+site_web: "https://nextep-health.com/"
+page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/421468018"
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Stratégie et transformation"
+  - "Accès au marché"
+  - "Affaires publiques"
+  - "Pharma, medtech, biotech, e-santé"
+mission: null
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "Conseil santé"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
+    titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 73"
+    consulte_le: 2026-09-14
+  - url: https://nextep-health.com/
+    titre: "Site officiel — Nextep Health"
+    consulte_le: 2026-10-03
+  - url: https://nextep-health.com/mentions-legales/
+    titre: "Site officiel — Nextep Health, mentions légales"
+    consulte_le: 2026-10-03
+  - url: https://annuaire-entreprises.data.gouv.fr/entreprise/421468018
+    titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 421468018, unité légale active"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: complet
+tier: 3
+notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Nextep Health est un nom commercial de la société Nextep au registre."
+note_publique: "Nextep Health est un nom commercial de la société Nextep."

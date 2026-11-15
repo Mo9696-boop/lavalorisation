@@ -1,0 +1,57 @@
+# Fiche vérifiée le 2026-09-29 (lot 3, incubateurs de la recherche publique) : site officiel,
+# sources institutionnelles et, pour une personne morale, registre (recherche-entreprises.api.gouv.fr).
+# Règle zéro : rien n'est déduit ; un champ sans source reste null.
+# Fiche créée le 2026-09-29 en remplacement de incubateur-telecom-paris-imt-starter (nom et rattachement erronés).
+id: "incubateur-imt-starter"
+nom: "IMT Starter"
+nom_complet: null
+sigle: null
+type: "incubateur"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "Télécom SudParis, Institut Mines-Télécom Business School et ENSIIE"
+rattachement: null
+nature: "Incubateur commun à trois écoles publiques"
+ville:
+  - "Évry-Courcouronnes"
+site_web: "https://www.imt-starter.fr/"
+page_utile: "https://www.imt-starter.fr/informations-legales"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Accompagne et finance le lancement de start-up du numérique issues ou proches de Télécom SudParis, d'IMT Business School et de l'ENSIIE."
+ecosysteme: null
+voies_valorisation: []
+stades:
+  - "incubation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.imt-starter.fr/"
+    titre: "Site officiel — IMT Starter"
+    consulte_le: 2026-09-29
+  - url: "https://www.imt-starter.fr/informations-legales"
+    titre: "IMT Starter — Informations légales"
+    consulte_le: 2026-09-29
+  - url: "https://www.ensta.fr/recherche-et-innovation/incubateurs/les-incubateurs-ip-paris"
+    titre: "ENSTA — Les incubateurs IP Paris"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 2
+notes: "Incubateur de Télécom SudParis, d'IMT Business School et de l'ENSIIE à Évry (9 rue Charles Fourier), actif depuis 1999 selon son site ; l'ENSTA le présente comme « IMT Starter (Telecom SudParis, Evry) ». Il n'a rien à voir avec Télécom Paris : l'ancienne fiche incubateur-telecom-paris-imt-starter portait ce rattachement par erreur et redirige ici. Les informations légales nomment l'éditeur « IMT Starter » sans numéro d'immatriculation, et aucune personne morale de ce nom n'apparaît au registre : SIREN non renseigné."
+note_publique: "Incubateur de Télécom SudParis, d’IMT Business School et de l’ENSIIE à Évry, actif depuis 1999 ; sans rapport avec Télécom Paris."

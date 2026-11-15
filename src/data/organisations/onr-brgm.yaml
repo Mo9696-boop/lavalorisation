@@ -1,0 +1,73 @@
+# Filiale ou service de transfert d'un organisme national de recherche.
+# Donnees du document « Filiales et services de transfert des organismes
+# nationaux de recherche en France » (verification du 24 septembre 2026),
+# recoupees sur le registre des entreprises et les sites officiels, puis
+# controlees par un audit independant le 25 septembre 2026.
+#
+# Ecarts avec le document, et leur justification :
+#  - site officiel : la page du document repond 404, remplacee par la page « Innovation et transfert »
+#  - intitule de l'axe du contrat d'objectifs : plus entre guillemets, n'etant pas litteral
+id: onr-brgm
+nom: "BRGM — Innovation et Transfert"
+nom_complet: null
+sigle: null
+type: onr
+expertise: []
+secteur: []
+section: valorisation
+statut: active
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: null
+departement: null
+adresse: null
+chef_de_file: null
+rattachement: "Bureau de recherches géologiques et minières (BRGM) — EPIC"
+nature: "Service interne (fonction de valorisation du BRGM, sans personnalité morale propre)"
+ville:
+  - "Orléans"
+site_web: "https://www.brgm.fr/fr/activites/innovation-transfert"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Sciences de la Terre et du sous-sol : géologie, ressources minérales et en eau, risques naturels, après-mine"
+mission: "Met en œuvre la politique de valorisation, d'innovation et de transfert du BRGM prévue par son contrat d'objectifs et de performance avec l'État, en appui aux politiques publiques et aux acteurs économiques."
+ecosysteme: "En 2020, 13 directions régionales et 5 délégations régionales en métropole, 5 directions régionales outre-mer et 4 unités territoriales pour l'après-mine (Hcéres) ; contrat d'objectifs et de performance 2018-2022 avec l'État, dont un axe porte sur la valorisation, l'innovation et le transfert."
+voies_valorisation:
+  - "Licences de brevets"
+  - "Création de start-up et de filiales"
+  - "Co-développement avec des partenaires industriels"
+  - "Valorisation de logiciels et de savoir-faire"
+stades: []
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres:
+  - indicateur: "Effectif du BRGM (ensemble de l'organisme)"
+    valeur: 1011
+    annee: 2020
+    unite: "salariés"
+    source: "https://hceres.fr/sites/default/files/media/downloads/deo_rapport_brgm.pdf"
+  - indicateur: "Budget annuel du BRGM (ensemble de l'organisme, environ)"
+    valeur: 132
+    annee: 2020
+    unite: "M€"
+    source: "https://hceres.fr/sites/default/files/media/downloads/deo_rapport_brgm.pdf"
+direction: []
+sources:
+  - url: "https://www.brgm.fr/fr/activites/innovation-transfert"
+    titre: "Innovation et transfert"
+    consulte_le: 2026-10-03
+  - url: "https://hceres.fr/sites/default/files/media/downloads/deo_rapport_brgm.pdf"
+    titre: "Hcéres, rapport d'évaluation du BRGM"
+    consulte_le: 2026-10-03
+derniere_verification: 2026-10-03
+statut_donnees: incomplet
+tier: 1
+notes: "« Innovation et transfert » est le titre de la page que le BRGM consacre à cette activité : au sein de sa direction du Développement, une équipe est dédiée à la détection des sujets d'innovation et à leur valorisation économique. Le siège du BRGM est à Orléans (Hcéres)."
+note_publique: "Au sein de la direction du Développement du BRGM, une équipe est dédiée à la détection des sujets d’innovation et à leur valorisation économique. Siège à Orléans."

@@ -1,0 +1,68 @@
+# Fiche reprise de la cartographie transmise par le propriétaire du site, puis
+# vérifiée en septembre-octobre 2026 (lot 4, autres incubateurs) : site officiel et, pour une
+# personne morale, registre public (recherche-entreprises.api.gouv.fr).
+# Règle zéro : date_creation reste null — la date du registre est une date
+# d'immatriculation administrative, pas une date de fondation.
+id: "incubateur-escp-business-school-incubator"
+nom: "Blue Factory (ESCP Business School)"
+nom_complet: null
+sigle: null
+type: "incubateur-autre"
+expertise: []
+secteur: []
+section: "incubateurs"
+statut: "active"
+siren: null
+siret: null
+date_creation: null
+remplace_par: null
+region: "Île-de-France"
+departement: null
+adresse: null
+chef_de_file: "ESCP Business School (Établissement d'enseignement supérieur consulaire ESCP Europe)"
+rattachement: null
+nature: null
+ville:
+  - "Paris"
+  - "Berlin"
+  - "Londres"
+  - "Madrid"
+  - "Turin"
+site_web: "https://www.blue-factory.eu/"
+page_utile: "https://escp.eu/news/rejoindre-la-blue-factory-lincubateur-de-escp"
+email: null
+telephone: null
+linkedin: null
+perimetre: []
+mission: "Incubateur d'ESCP Business School qui accompagne étudiants et alumni entrepreneurs, de l'idée à l'expansion internationale, via des programmes sur ses campus européens."
+ecosysteme: null
+voies_valorisation: []
+stades: []
+domaines:
+  - "3. Incubateurs de grandes écoles"
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - document: "cartographie_incubateurs_france_master_v2_2026.docx"
+    titre: "Master - cartographie des incubateurs en France, version 2 du 13 septembre 2026"
+    consulte_le: 2026-09-15
+  - url: "https://www.blue-factory.eu/"
+    titre: "Blue Factory ESCP"
+    consulte_le: 2026-10-03
+  - url: "https://escp.eu/news/escp-blue-factory-european-expansion"
+    titre: "ESCP Blue Factory expands across five European countries (résultat de recherche)"
+    consulte_le: 2026-09-29
+  - url: "https://escp.eu/legal-notice"
+    titre: "ESCP legal notice"
+    consulte_le: 2026-09-29
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=escp&code_postal=75011"
+    titre: "Registre : EESC ESCP Europe"
+    consulte_le: 2026-09-29
+derniere_verification: 2026-10-03
+statut_donnees: "incomplet"
+tier: 3
+notes: "Le nom générique « ESCP Business School – Incubator » correspond à la Blue Factory. Campus Paris : 81 av. de la République 75011. Programme de l'école : legal=null ; SIREN de l'EESC ESCP (824644587) donné comme porteur (siège registre 3 rue Armand Moisant 75015)."
+note_publique: "L’incubateur de l’ESCP correspond à la Blue Factory, campus de Paris (81 avenue de la République). Programme de l’école, sans SIREN propre."

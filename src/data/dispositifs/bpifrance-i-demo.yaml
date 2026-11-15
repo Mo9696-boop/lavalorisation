@@ -1,0 +1,96 @@
+# Fusion des lots lot-6 (financement, pages officielles lues le 2026-10-05).
+# Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance).
+id: bpifrance-i-demo
+nom: i-Démo
+nom_complet: i-Démo — soutien aux projets structurants de R&D&I (France 2030)
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- maturation
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  PME seule, ou consortium d'au plus six partenaires industriels et de recherche comptant au moins une PME ou ETI.
+calendrier:
+  type: vagues
+  note: >-
+    Appels génériques successifs à plusieurs relèves ; la dernière relève de l'appel générique n°5 était fixée au 9 septembre
+    2026.
+echeances:
+- type: ouverture
+  date: '2025-10-22'
+  precision: jour
+  libelle: Appel générique n°5, ouverture
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+- type: cloture
+  date: '2025-11-24'
+  precision: jour
+  libelle: Appel générique n°5, relève 1 (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+- type: cloture
+  date: '2026-02-24'
+  precision: jour
+  libelle: Appel générique n°5, relève 2 (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+- type: cloture
+  date: '2026-05-19'
+  precision: jour
+  libelle: Appel générique n°5, relève 3 (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+- type: cloture
+  date: '2026-09-09'
+  precision: jour
+  libelle: Appel générique n°5, dernière relève (12 h)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+- type: cloture
+  date: '2026-09-01'
+  precision: mois
+  libelle: Appel générique n°5, relève des projets co-financés par les partenariats européens (EURO HPC, CHIPS JU)
+  source: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+site_web: https://www.bpifrance.fr
+page_officielle: >-
+  https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/i-demo-soutien-aux-projets
+statut: clos
+sources:
+- url: >-
+    https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/i-demo-soutien-aux-projets
+  titre: i-Démo, soutien aux projets structurants de R&D&I — Direction générale des entreprises
+  consulte_le: '2026-11-12'
+- url: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg3-i-demo-soutien-aux-projets-structurants-de-rdi
+  titre: Appel à projets générique n°3 « i-Démo - soutien aux projets structurants de R&D&I » — Bpifrance
+  consulte_le: '2026-10-08'
+- url: >-
+    https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-generique-ndeg5-i-demo-soutien-aux-projets-structurants-de-rdi
+  titre: Appel à projets générique n°5 « i-Démo - soutien aux projets structurants de R&D&I » — Bpifrance
+  consulte_le: '2026-11-07'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+resume: Subventions et avances pour des démonstrateurs industriels ou préindustriels et des lignes pilotes.
+region: null
+conditions:
+- Dépenses totales de plus de 4 M€ pour un projet collaboratif, de plus de 2 M€ pour un projet seul
+- 'Projet seul : PME immatriculée en France'
+- 'Projet collaboratif : au moins une PME ou ETI, 6 partenaires au plus'

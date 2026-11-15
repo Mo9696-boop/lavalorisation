@@ -1,0 +1,60 @@
+# Opérateurs et financeurs de la valorisation (lot 7 financement), fiche créée le 2026-10-05.
+# Vérifié le 2026-10-05 : site officiel (accueil, pages de financement, mentions légales) et, pour une personne morale française, registre (recherche-entreprises.api.gouv.fr).
+id: "investisseur-ademe-investissement"
+nom: "ADEME Investissement"
+nom_complet: "ADEME Investissement SAS"
+sigle: null
+type: "investisseur"
+expertise: []
+secteur: []
+section: "financement"
+statut: "active"
+siren: "844684183"
+siret: "84468418300016"
+date_creation: "2018-12-17"
+remplace_par: null
+region: "National"
+departement: null
+adresse: "155 bis avenue Pierre Brossolette, 92120 Montrouge"
+chef_de_file: null
+rattachement: "Détenue à 100 % par l'État"
+nature: "Société par actions simplifiée au capital de 50 000 000 € (mentions légales du site) ; catégorie juridique 5710 au répertoire SIRENE"
+ville:
+  - "Montrouge"
+site_web: "https://www.ademe-investissement.fr/"
+page_utile: null
+email: null
+telephone: null
+linkedin: null
+perimetre:
+  - "Investissement en fonds propres dans des projets innovants d'infrastructure de la transition écologique"
+  - "Phases de « première commerciale » ou d'accélération du déploiement"
+  - "Co-investissement aux côtés d'acteurs privés"
+mission: "ADEME Investissement investit en fonds propres dans des projets innovants d'infrastructure de tous les secteurs de la transition écologique. Détenue à 100 % par l'État et dotée d'une enveloppe de 400 M€, elle cible les phases de première commerciale ou d'accélération du déploiement."
+ecosysteme: "Les transactions sont analysées avec les experts techniques et sectoriels de l'ADEME. Intégrée au plan France 2030 (ADEME, page Financer)."
+voies_valorisation: []
+stades:
+  - "industrialisation"
+domaines: []
+effectif: null
+label: null
+label_valide_jusqu_a: null
+chiffres: []
+direction: []
+sources:
+  - url: "https://www.ademe-investissement.fr/"
+    titre: "ADEME Investissement — Site officiel (accueil)"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe-investissement.fr/mentions-legales/"
+    titre: "ADEME Investissement — Mentions légales"
+    consulte_le: "2026-10-05"
+  - url: "https://www.ademe.fr/nos-missions/financement/"
+    titre: "ADEME — Financer (ADEME Investissement)"
+    consulte_le: "2026-10-05"
+  - url: "https://recherche-entreprises.api.gouv.fr/search?q=844684183"
+    titre: "Registre (recherche-entreprises.api.gouv.fr) — ADEME INVESTISSEMENT SAS, SIREN 844684183, actif"
+    consulte_le: "2026-10-05"
+derniere_verification: "2026-10-05"
+statut_donnees: "complet"
+tier: 1
+notes: "SIREN donné par les mentions légales du site (RCS Nanterre 844 684 183, siège 155 bis avenue Pierre Brossolette, Montrouge) ; SIRET du siège et date d'immatriculation repris du registre."
