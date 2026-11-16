@@ -32,13 +32,13 @@ sources:
 - url: https://www.bpifrance.fr/catalogue-offres/subvention-innovation
   document: null
   titre: Subvention innovation — Bpifrance
-  consulte_le: '2026-11-12'
+  consulte_le: '2026-11-16'
 - url: >-
     https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs
   document: null
   titre: Les aides pour les porteurs de projet innovant — Bpifrance Création
   consulte_le: '2026-10-08'
-derniere_verification: '2026-11-12'
+derniere_verification: '2026-11-16'
 statut_donnees: complet
 tier: 1
 operateur_nom: Bpifrance

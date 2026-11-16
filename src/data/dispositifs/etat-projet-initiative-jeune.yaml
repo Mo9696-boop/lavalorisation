@@ -28,12 +28,12 @@ sources:
   - url: https://travail-emploi.gouv.fr/le-projet-initiative-jeune-pij-creation-dentreprise
     document: null
     titre: Le projet initiative-jeune (PIJ) – création d'entreprise — Ministère du Travail
-    consulte_le: '2026-10-05'
+    consulte_le: '2026-11-16'
   - url: https://code.travail.gouv.fr/fiche-ministere-travail/projet-initiative-jeune-pij-creation-dentreprise
     document: null
     titre: Le projet initiative-jeune (PIJ) – création d'entreprise — Code du travail numérique
     consulte_le: '2026-10-08'
-derniere_verification: '2026-10-08'
+derniere_verification: '2026-11-16'
 statut_donnees: complet
 tier: 1
 operateur_nom: DREETS / DDETS

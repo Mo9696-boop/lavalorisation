@@ -23,18 +23,27 @@ duree_mois: 12
 eligibilite: >-
   Établissements ESR de la région ; docteur depuis moins de 3 ans formé en région ; projet TRL 2 ; salaire cofinancé.
 calendrier:
-  type: null
-  note: null
-echeances: []
+  type: date-limite
+  note: L'appel 2026 a fermé le 30 juin 2026 ; aucune édition suivante n'est annoncée sur la page de la Région.
+echeances:
+- type: cloture
+  date: '2026-06-30'
+  precision: jour
+  libelle: Appel 2026
+  source: https://www.maregionsud.fr/vos-aides/detail/appel-a-projets-pour-soutenir-les-jeunes-chercheurs-post-doctorants
 site_web: https://www.maregionsud.fr
-page_officielle: https://www.maregionsud.fr/vos-aides/detail/jeunes-docteurs-innovants
-statut: actif
+page_officielle: https://www.maregionsud.fr/vos-aides/detail/appel-a-projets-pour-soutenir-les-jeunes-chercheurs-post-doctorants
+statut: clos
 sources:
 - url: https://www.maregionsud.fr/vos-aides/detail/jeunes-docteurs-innovants
   document: null
   titre: Appel à projets pour soutenir les jeunes chercheurs post doctorants — Région Sud
   consulte_le: '2026-10-23'
-derniere_verification: '2026-10-23'
+- url: https://www.maregionsud.fr/vos-aides/detail/appel-a-projets-pour-soutenir-les-jeunes-chercheurs-post-doctorants
+  document: null
+  titre: Appel à projets pour soutenir les jeunes chercheurs post doctorants — Région Sud
+  consulte_le: '2026-11-16'
+derniere_verification: '2026-11-16'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Région Provence-Alpes-Côte d'Azur

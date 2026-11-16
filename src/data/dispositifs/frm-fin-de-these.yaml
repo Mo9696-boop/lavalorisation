@@ -37,12 +37,12 @@ sources:
 - url: https://www.frm.org/fr/programmes
   document: null
   titre: Programmes de financement — FRM
-  consulte_le: '2026-11-12'
+  consulte_le: '2026-11-16'
 - url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
   document: null
   titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
   consulte_le: '2026-10-22'
-derniere_verification: '2026-11-12'
+derniere_verification: '2026-11-16'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation pour la Recherche Médicale

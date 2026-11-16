@@ -21,19 +21,34 @@ duree_mois: null
 eligibilite: null
 calendrier:
   type: date-limite
-  note: Appel transnational conjoint 2027 du partenariat EP PerMed, pré-annoncé par l'ANR ; conditions d'éligibilité et composition des consortiums publiées à l'ouverture.
+  note: Appel transnational conjoint 2027 du partenariat EP PerMed, publié le 4 novembre 2026 ; dépôt en deux étapes (pré-propositions, puis propositions complètes pour les projets retenus).
   prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-11-01'
-  precision: mois
-  libelle: Appel 2027
-  source: https://anr.fr/fr/detail/call/pre-annonce-ep-permed-cgt4pm2027-therapie-cellulaire-et-genique-pour-la-medecine-personnalisee/
+  date: '2026-11-04'
+  precision: jour
+  libelle: Appel 2027, publication
+  source: https://www.eppermed.eu/jtc2027/
 - type: cloture
-  date: '2027-01-01'
+  date: '2027-01-20'
+  precision: jour
+  libelle: Pré-propositions (14 h, heure de Paris)
+  source: https://www.eppermed.eu/jtc2027/
+- type: resultats
+  date: '2027-04-01'
   precision: mois
-  libelle: Appel 2027
-  source: https://anr.fr/fr/detail/call/pre-annonce-ep-permed-cgt4pm2027-therapie-cellulaire-et-genique-pour-la-medecine-personnalisee/
+  libelle: Résultats des pré-propositions et invitation à l'étape 2
+  source: https://www.eppermed.eu/jtc2027/
+- type: cloture
+  date: '2027-05-25'
+  precision: jour
+  libelle: Étape 2, propositions complètes sur invitation (14 h, heure de Paris)
+  source: https://www.eppermed.eu/jtc2027/
+- type: resultats
+  date: '2027-10-01'
+  precision: mois
+  libelle: Décisions de financement attendues en octobre ou novembre 2027
+  source: https://www.eppermed.eu/jtc2027/
 taux_reussite: null
 delai_decision: null
 site_web: https://www.eppermed.eu/jtc2027/
@@ -43,8 +58,12 @@ sources:
 - url: https://anr.fr/fr/detail/call/pre-annonce-ep-permed-cgt4pm2027-therapie-cellulaire-et-genique-pour-la-medecine-personnalisee/
   document: null
   titre: Pré-annonce EP PerMed CGT4PM2027 — ANR
-  consulte_le: '2026-11-12'
-derniere_verification: '2026-11-12'
+  consulte_le: '2026-11-16'
+- url: https://www.eppermed.eu/jtc2027/
+  document: null
+  titre: JTC2027 — EP PerMed
+  consulte_le: '2026-11-16'
+derniere_verification: '2026-11-16'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

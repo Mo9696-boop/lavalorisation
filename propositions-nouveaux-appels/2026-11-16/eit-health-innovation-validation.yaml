@@ -1,0 +1,73 @@
+# Proposition routine 2026-11-16, page de l'appel lue le 2026-11-16 (le document d'appel, sur un espace de partage, n'a pas été ouvert).
+id: eit-health-innovation-validation
+nom: EIT Health — Innovation Validation
+nom_complet: EIT Health, Innovation Validation Call 2027
+categorie: subvention
+niveau: europeen
+operateur: null
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+- etablissement
+domaines:
+- santé
+- numérique
+montant_min: null
+montant_max: 850000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Consortium d'au moins deux organisations de pays différents, couvrant au moins deux côtés du triangle de la
+  connaissance (industrie, recherche, formation), mené par l'entreprise qui commercialise. Dispositifs médicaux
+  numériques ou à base d'IA (MDR/IVDR) au niveau de maturité IML 6, visant IML 7.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel 2027 ouvert du 14 octobre 2026 au 13 janvier 2027 ; dépôt sur la plateforme de candidature d'EIT Health, avec
+    un numéro PIC obtenu sur le portail Funding & Tenders de l'UE.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-14'
+  precision: jour
+  libelle: "Ouverture de l'appel"
+  source: https://eithealth.eu/opportunity/innovation-validation/
+- type: cloture
+  date: '2027-01-13'
+  precision: jour
+  libelle: "Clôture de l'appel"
+  source: https://eithealth.eu/opportunity/innovation-validation/
+taux_reussite: null
+delai_decision: null
+site_web: https://eithealth.eu
+page_officielle: https://eithealth.eu/opportunity/innovation-validation/
+statut: actif
+sources:
+- url: https://eithealth.eu/opportunity/innovation-validation/
+  document: null
+  titre: Innovation Validation — EIT Health
+  consulte_le: '2026-11-16'
+derniere_verification: '2026-11-16'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: EIT Health
+financeurs_noms:
+- Institut européen d'innovation et de technologie (EIT)
+resume: Jusqu'à 850 000 € pour la validation clinique et réglementaire d'un dispositif médical numérique ou à base d'IA.
+region: null
+depenses: []
+conditions:
+- Consortium d'au moins deux organisations de deux pays différents, couvrant au moins deux côtés du triangle de la connaissance
+- Projet mené par une entreprise qui commercialise la solution
+- Dispositif médical numérique ou à base d'IA (MDR/IVDR) au niveau IML 6, visant IML 7 en fin de projet
+- 'Financement EIT Health : 50 % au plus du budget total, 850 000 € au plus par projet'
+- "Micro ou petite entreprise qui commercialise : elle doit recevoir entre 400 000 et 500 000 € de l'aide"
+- Accord de contribution à la pérennité financière (Financial Sustainability Contribution Agreement) signé par l'entreprise qui commercialise
+- Potentiel d'impact sur 150 000 patients ou citoyens de l'UE, et au moins 10 000 € de revenus dans les trois ans après le financement
+selection: null
