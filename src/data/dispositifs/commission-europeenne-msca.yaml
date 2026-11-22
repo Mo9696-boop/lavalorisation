@@ -49,7 +49,7 @@ echeances:
     libelle: "Bourses postdoctorales (PF) 2027"
     source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MSCA-2027-PF-01-01
   - type: cloture
-    date: '2027-04-15'
+    date: '2027-04-13'
     precision: jour
     libelle: "Échanges de personnel (Staff Exchanges) 2027"
     source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MSCA-2027-SE-01-01
@@ -67,8 +67,8 @@ sources:
       https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/marie-sklodowska-curie-actions_en
     document: null
     titre: Marie Skłodowska-Curie Actions — Commission européenne
-    consulte_le: '2026-11-16'
-derniere_verification: '2026-11-16'
+    consulte_le: '2026-11-22'
+derniere_verification: '2026-11-22'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Commission européenne

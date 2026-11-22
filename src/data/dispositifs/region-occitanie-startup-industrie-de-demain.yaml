@@ -31,13 +31,13 @@ sources:
 - url: https://www.laregion.fr/Startup-industrie-de-demain
   document: null
   titre: Startup, industrie de demain — Région Occitanie
-  consulte_le: '2026-11-16'
+  consulte_le: '2026-11-22'
 - url: >-
     https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/synthese-aides-a-creation-profil/aides-porteurs
   document: null
   titre: Les aides pour les porteurs de projet innovant — Bpifrance Création
   consulte_le: '2026-10-08'
-derniere_verification: '2026-11-16'
+derniere_verification: '2026-11-22'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Région Occitanie

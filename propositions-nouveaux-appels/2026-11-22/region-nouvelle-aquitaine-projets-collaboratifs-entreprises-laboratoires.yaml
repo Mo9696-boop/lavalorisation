@@ -1,0 +1,86 @@
+# Proposition routine 2026-11-22, page officielle et version PDF de la fiche (n° 120) lues le 2026-11-22.
+# La page ne dit ni montant, ni plafond, ni taux. Elle porte l'étiquette « Dispositif de l'UE » sans nommer le fonds.
+id: region-nouvelle-aquitaine-projets-collaboratifs-entreprises-laboratoires
+nom: Projets collaboratifs entreprises – laboratoires (Nouvelle-Aquitaine)
+nom_complet: >-
+  Projets collaboratifs entre les entreprises du territoire et les centres de transfert de technologies et de
+  méthodologies et/ou laboratoires publics (Région Nouvelle-Aquitaine)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-nouvelle-aquitaine
+financeurs:
+- financeur-region-nouvelle-aquitaine
+stades:
+- recherche
+beneficiaires:
+- startup
+- pme
+- eti
+- grande-entreprise
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Entreprise de toute taille située en Nouvelle-Aquitaine, qui monte un projet de R&D collaboratif avec un laboratoire
+  public ou un centre de transfert de technologies et de méthodologies (le « centre de compétences » peut être situé dans
+  ou hors de la région). La subvention est demandée par l'entreprise, avant le début du projet.
+calendrier:
+  type: continu
+  note: >-
+    Aucune date de dépôt publiée. La demande se fait auprès du service de la Région avant le début du projet ; les dossiers
+    recevables sont instruits puis soumis au vote de la commission permanente, dont le calendrier est fixé chaque année.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://les-aides.nouvelle-aquitaine.fr
+page_officielle: >-
+  https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/projets-collaboratifs-entre-les-entreprises-du-territoire-et-les-centres-de-transfert-de
+statut: actif
+sources:
+- url: >-
+    https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/projets-collaboratifs-entre-les-entreprises-du-territoire-et-les-centres-de-transfert-de
+  document: null
+  titre: >-
+    Projets collaboratifs entre les entreprises du territoire et les centres de transfert de technologies et de
+    méthodologies et/ou laboratoires publics — Guide des aides en Nouvelle-Aquitaine
+  consulte_le: '2026-11-22'
+- url: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/120
+  document: null
+  titre: Version PDF de la fiche n° 120 — Guide des aides en Nouvelle-Aquitaine
+  consulte_le: '2026-11-22'
+derniere_verification: '2026-11-22'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Nouvelle-Aquitaine
+financeurs_noms:
+- Région Nouvelle-Aquitaine
+resume: Subvention régionale à l'entreprise qui mène un projet de R&D avec un laboratoire public ou centre de transfert.
+region: Nouvelle-Aquitaine
+depenses: []
+conditions:
+- Entreprise localisée en Nouvelle-Aquitaine
+- Projet de partenariat R&D avec un centre de compétences (laboratoire public ou centre de transfert), situé dans ou hors de la région
+- Niveau de fonds propres en adéquation avec l'aide demandée
+- Respect des éco-socio-conditionnalités de la Région
+- Pas de distribution de dividendes issus de la subvention
+- Accord de partenariat signé (confidentialité, répartition et protection des résultats, exploitation)
+- Demande déposée avant le début du projet
+- 'Assiette éligible : toutes les dépenses de l''entreprise liées au projet ; montant calculé après instruction selon le projet, l''entreprise et sa capacité financière'
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Demande auprès du service concerné (Direction de l'enseignement supérieur, de la recherche et du transfert de technologie), avant le début du projet
+    delai: null
+  - etape: eligibilite
+    libelle: Instruction des dossiers recevables
+    delai: null
+  - etape: comite
+    libelle: Vote des élus en commission permanente (calendrier fixé chaque année)
+    delai: null
+  audition: null
+  source: >-
+    https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/projets-collaboratifs-entre-les-entreprises-du-territoire-et-les-centres-de-transfert-de
+  consulte_le: '2026-11-22'

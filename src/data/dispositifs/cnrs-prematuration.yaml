@@ -23,8 +23,20 @@ eligibilite: Projets de recherche du CNRS, détectés puis sélectionnés par un
 calendrier:
   type: vagues
   note: >-
-    Trois appels par an. Calendrier 2026 : pour le 3e appel, dernières dates de dépôt du 29 mai au 8 juillet 2026 selon l'institut
-    ; comité de sélection du 16 au 20 novembre 2026.
+    Calendrier 2027 en deux vagues, avec une date limite de dépôt propre à chaque institut. Vague 1 : du 7 décembre 2026 au
+    4 janvier 2027, présélection les 15 et 16 février 2027, comité de sélection la semaine du 29 mars 2027. Vague 2 : du 25
+    février au 24 mars 2027, présélection les 10 et 11 mai 2027, comité de sélection la semaine du 21 juin 2027.
+echeances:
+- type: cloture
+  date: '2026-12-07'
+  precision: jour
+  libelle: "Prématuration 2027, vague 1 : première date limite selon l'institut (du 7 décembre 2026 au 4 janvier 2027)"
+  source: https://www.cnrsinnovation.com/wp-content/uploads/2026/11/Programme-premat-2027.png
+- type: cloture
+  date: '2027-02-25'
+  precision: jour
+  libelle: "Prématuration 2027, vague 2 : première date limite selon l'institut (du 25 février au 24 mars 2027)"
+  source: https://www.cnrsinnovation.com/wp-content/uploads/2026/11/Programme-premat-2027.png
 site_web: https://www.cnrsinnovation.com
 page_officielle: https://www.cnrsinnovation.com/prematuration-2/
 statut: actif
@@ -32,12 +44,16 @@ sources:
 - url: https://www.cnrsinnovation.com/prematuration-2/
   document: null
   titre: Prématuration — CNRS Innovation
-  consulte_le: '2026-11-16'
+  consulte_le: '2026-11-22'
 - url: https://www.cnrsinnovation.com/wp-content/uploads/2025/12/Calendrier_2026_Premat.png
   document: null
   titre: Calendrier Prématuration CNRS 2026 — CNRS Innovation
   consulte_le: '2026-11-02'
-derniere_verification: '2026-11-16'
+- url: https://www.cnrsinnovation.com/wp-content/uploads/2026/11/Programme-premat-2027.png
+  document: null
+  titre: Calendrier Prématuration CNRS 2027 — CNRS Innovation
+  consulte_le: '2026-11-22'
+derniere_verification: '2026-11-22'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: CNRS Innovation

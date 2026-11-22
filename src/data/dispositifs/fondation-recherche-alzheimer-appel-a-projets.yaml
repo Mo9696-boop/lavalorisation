@@ -29,9 +29,10 @@ calendrier:
   prochain_appel: avril 2027
 echeances:
 - type: cloture
-  date: '2026-11-30'
+  date: '2026-12-04'
   precision: jour
-  libelle: 'Appel 2027 : dossiers complets (candidats retenus à l''étape de la lettre d''intention)'
+  etape2: true
+  libelle: 'Appel 2027, étape 2 : dossiers complets (candidats retenus à l''étape de la lettre d''intention)'
   source: https://alzheimer-recherche.org/appel-a-projets/
 - type: resultats
   date: '2027-02-01'
@@ -54,7 +55,7 @@ echeances:
   libelle: 'Appel 2027 : lettres d''intention'
   source: https://alzheimer-recherche.org/appel-a-projets/
 - type: resultats
-  date: '2026-08-31'
+  date: '2026-09-15'
   precision: jour
   libelle: 'Appel 2027 : réponses aux lettres d''intention et demande de dossiers complets'
   source: https://alzheimer-recherche.org/appel-a-projets/
@@ -62,7 +63,7 @@ delai_decision:
   mois: 3
   libelle: >-
     Appel 2027 : réponses définitives annoncées pour février 2027, soit environ 3 mois après la clôture des dossiers complets
-    (30 novembre 2026).
+    (4 décembre 2026).
   source: https://alzheimer-recherche.org/appel-a-projets/
   consulte_le: '2026-10-08'
 site_web: https://alzheimer-recherche.org
@@ -72,8 +73,8 @@ sources:
 - url: https://alzheimer-recherche.org/appel-a-projets/
   document: null
   titre: Appel à projets — Fondation Recherche Alzheimer
-  consulte_le: '2026-11-16'
-derniere_verification: '2026-11-16'
+  consulte_le: '2026-11-22'
+derniere_verification: '2026-11-22'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation Recherche Alzheimer

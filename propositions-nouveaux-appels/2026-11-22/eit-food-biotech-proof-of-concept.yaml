@@ -1,0 +1,104 @@
+# Proposition routine 2026-11-22, page de l'appel (EIT Food), fiche de l'EIT et guide des candidats Route 1 (PDF daté du 30/10/2026) lus le 2026-11-22.
+# Fiche limitée à la Route 1 (TRL 4 à 6). Le guide de la Route 2 (TRL 7 à 9) n'a pas été lu.
+id: eit-food-biotech-proof-of-concept
+nom: EIT Food — Proof of Concept biotech (Route 1)
+nom_complet: >-
+  Biotech Alliance Proof of Concept & Technology Validation Call, Route 1 (EIT Food/ Proof of Concept & Technology
+  Validation/2026)
+categorie: subvention
+niveau: europeen
+operateur: null
+financeurs: []
+stades:
+- maturation
+- creation-amorcage
+beneficiaires:
+- startup
+domaines:
+- biotech
+- agroalimentaire
+montant_min: null
+montant_max: 60000
+taux_financement: null
+duree_mois: 12
+eligibilite: >-
+  Start-up biotech agroalimentaire seule candidate (petite ou micro-entreprise au sens de la recommandation européenne
+  2003/361), immatriculée depuis au moins 12 mois dans un État membre de l'UE ou un pays associé à Horizon Europe, avec
+  une technologie entre TRL 4 et TRL 6. Le dossier doit être soutenu par une entreprise partenaire membre de l'EU Agri-Food
+  Biotech Alliance (lettre d'intention), qui ne reçoit pas de financement.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel ouvert le 6 novembre 2026, clôture le 18 janvier 2027 à 12 h (CET). Évaluation fin janvier 2027, puis
+    contractualisation ; démarrage des projets au plus tard le 30 avril 2027, pour 12 mois au plus. Budget total de la
+    Route 1 : 180 000 €. Une Route 2 (démonstrateur, TRL 7 à 9) a la même date limite.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-11-06'
+  precision: jour
+  libelle: Ouverture de l'appel
+  source: https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call
+- type: cloture
+  date: '2027-01-18'
+  precision: jour
+  libelle: Date limite de dépôt (12 h, CET)
+  source: https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call
+taux_reussite: null
+delai_decision: null
+site_web: https://www.eitfood.eu
+page_officielle: https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call
+statut: actif
+sources:
+- url: https://www.eitfood.eu/open-calls/proof-of-concept-technology-validation-call
+  document: null
+  titre: Proof of Concept & Technology Validation Call — EIT Food
+  consulte_le: '2026-11-22'
+- url: https://www.eit.europa.eu/our-activities/opportunities/proof-concept-technology-validation-call
+  document: null
+  titre: Proof of Concept & Technology Validation Call — EIT (opportunités)
+  consulte_le: '2026-11-22'
+- url: https://assets.eitfood.eu/files/OPEN-CALLS/Route-1-Call-guidelines.pdf
+  document: null
+  titre: Biotech Alliance Proof of Concept & Technology Validation Call – Route 1 Guidelines (EIT Food, 30/10/2026)
+  consulte_le: '2026-11-22'
+derniere_verification: '2026-11-22'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: EIT Food (Institut européen d'innovation et de technologie)
+financeurs_noms:
+- Union européenne (EIT, Horizon Europe)
+resume: Forfait jusqu'à 60 000 € pour la preuve de concept d'une start-up biotech agroalimentaire, avec un industriel partenaire.
+region: null
+depenses:
+- salaire-porteur
+- prestations
+- mobilite
+- fonctionnement
+conditions:
+- Candidature d'une seule entité, petite ou micro-entreprise (moins de 50 salariés)
+- Entreprise immatriculée depuis au moins 12 mois dans l'UE ou un pays associé à Horizon Europe
+- Technologie entre TRL 4 et TRL 6 à la date limite
+- 'Domaines : fermentation (biomasse, précision, gaz), culture cellulaire, bioconversion enzymatique, agriculture moléculaire, biotech algale, IA et omiques'
+- 'Marchés visés : biosolutions agricoles, alimentation animale, ingrédients alimentaires'
+- Entreprise partenaire membre de l'EU Agri-Food Biotech Alliance, avec lettre d'intention signée ; chiffre d'affaires d'au moins 1 Md€ ou preuve d'une activité d'innovation ouverte
+- L'entreprise partenaire signe un accord avec EIT Food et verse une contribution couvrant 60 % du budget du projet
+- Numéro PIC sur le portail Funding & Tenders et dossier en anglais
+- Forfait versé à 50 % au départ, le solde à la remise du rapport final
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Contrôle d'admissibilité et d'éligibilité
+    delai: null
+  - etape: comite
+    libelle: Évaluation par 2 experts externes et 1 évaluateur interne (seuil de 3,5 sur 5)
+    delai: null
+  - etape: resultats
+    libelle: Communication des résultats, puis délai d'attente de 30 jours
+    delai: null
+  - etape: contractualisation
+    libelle: Validation de l'entité juridique et contrat, mars 2027 à titre indicatif
+    delai: null
+  audition: false
+  source: https://assets.eitfood.eu/files/OPEN-CALLS/Route-1-Call-guidelines.pdf
+  consulte_le: '2026-11-22'

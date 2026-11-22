@@ -28,26 +28,41 @@ calendrier:
   prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-11-01'
-  precision: mois
-  libelle: Troisième appel
-  source: https://anr.fr/fr/detail/call/pre-annonce-troisieme-appel-a-projets-du-partenariat-europeen-futurefoods/
+  date: '2026-11-19'
+  precision: jour
+  libelle: Troisième appel (FutureFoodS Appel 2026)
+  source: >-
+    https://anr.fr/fr/detail/call/futurefoods-appel-2026-rassembler-tous-les-acteurs-pour-des-systemes-alimentaires-durables-des-c/
 - type: cloture
-  date: '2027-06-01'
-  precision: mois
-  libelle: Troisième appel
-  source: https://anr.fr/fr/detail/call/pre-annonce-troisieme-appel-a-projets-du-partenariat-europeen-futurefoods/
+  date: '2027-01-13'
+  precision: jour
+  libelle: Étape 1, pré-propositions (13 h)
+  source: >-
+    https://anr.fr/fr/detail/call/futurefoods-appel-2026-rassembler-tous-les-acteurs-pour-des-systemes-alimentaires-durables-des-c/
+- type: cloture
+  date: '2027-06-30'
+  precision: jour
+  etape2: true
+  libelle: Étape 2, propositions détaillées (13 h)
+  source: >-
+    https://anr.fr/fr/detail/call/futurefoods-appel-2026-rassembler-tous-les-acteurs-pour-des-systemes-alimentaires-durables-des-c/
 taux_reussite: null
 delai_decision: null
 site_web: https://www.futurefoodspartnership.eu/
-page_officielle: https://anr.fr/fr/detail/call/pre-annonce-troisieme-appel-a-projets-du-partenariat-europeen-futurefoods/
+page_officielle: >-
+  https://anr.fr/fr/detail/call/futurefoods-appel-2026-rassembler-tous-les-acteurs-pour-des-systemes-alimentaires-durables-des-c/
 statut: actif
 sources:
+- url: >-
+    https://anr.fr/fr/detail/call/futurefoods-appel-2026-rassembler-tous-les-acteurs-pour-des-systemes-alimentaires-durables-des-c/
+  document: null
+  titre: "FutureFoodS Appel 2026 : systèmes alimentaires durables — ANR"
+  consulte_le: '2026-11-22'
 - url: https://anr.fr/fr/detail/call/pre-annonce-troisieme-appel-a-projets-du-partenariat-europeen-futurefoods/
   document: null
   titre: Pré-annonce du troisième appel FutureFoodS — ANR
   consulte_le: '2026-11-16'
-derniere_verification: '2026-11-16'
+derniere_verification: '2026-11-22'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

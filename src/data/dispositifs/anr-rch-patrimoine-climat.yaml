@@ -33,30 +33,42 @@ calendrier:
   prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-10-26'
+  date: '2026-11-19'
   precision: jour
-  libelle: Appel 2027 (date indicative)
+  libelle: RCH JTC 2027
   source: >-
-    https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+    https://anr.fr/fr/detail/call/rch-jtc-2027-fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analy/
 - type: cloture
   date: '2027-01-11'
   precision: jour
-  libelle: Étape 1 (pré-proposition, date indicative)
+  libelle: Étape 1, pré-propositions (14 h)
   source: >-
-    https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+    https://anr.fr/fr/detail/call/rch-jtc-2027-fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analy/
+- type: cloture
+  date: '2027-06-16'
+  precision: jour
+  etape2: true
+  libelle: Étape 2, propositions détaillées (14 h)
+  source: >-
+    https://anr.fr/fr/detail/call/rch-jtc-2027-fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analy/
 taux_reussite: null
 delai_decision: null
 site_web: https://www.heritageresearch-hub.eu/european-partnership-for-resilient-cultural-heritage/
 page_officielle: >-
-  https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
+  https://anr.fr/fr/detail/call/rch-jtc-2027-fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analy/
 statut: actif
 sources:
+- url: >-
+    https://anr.fr/fr/detail/call/rch-jtc-2027-fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analy/
+  document: null
+  titre: "RCH JTC 2027 : patrimoine culturel résilient face au climat — ANR"
+  consulte_le: '2026-11-22'
 - url: >-
     https://anr.fr/fr/detail/call/fondations-pour-un-patrimoine-culturel-resilient-face-au-climat-evaluation-et-analyse-de-limpact/
   document: null
   titre: Partenariat européen RCH, patrimoine culturel résilient face au climat — ANR
   consulte_le: '2026-11-16'
-derniere_verification: '2026-11-16'
+derniere_verification: '2026-11-22'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

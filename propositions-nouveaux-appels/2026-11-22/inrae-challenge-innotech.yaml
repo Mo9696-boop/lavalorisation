@@ -1,0 +1,91 @@
+# Proposition routine 2026-11-22, page officielle INRAE et page publique du challenge (plateforme Agorize, sans compte) lues le 2026-11-22.
+# Le règlement complet, lié depuis la page du challenge, n'a pas été lu.
+id: inrae-challenge-innotech
+nom: Challenge InnoTech
+nom_complet: Challenge InnoTech, accélérateur d'innovation (édition 2027)
+categorie: subvention
+niveau: national
+operateur: null
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- startup
+- pme
+domaines:
+- agritech
+- foodtech
+- biotech
+- greentech
+montant_min: 35000
+montant_max: 35000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Start-up, PME ou TPE (associations comprises) déjà immatriculée en France, outre-mer compris, qui veut lever un verrou
+  scientifique ou technologique avec une équipe de recherche. Projet en agritech, foodtech, biotech ou greentech (hors
+  santé), sur l'un des thèmes du challenge. Les lauréats reçoivent une dotation de 35 000 € pour lancer leur projet ; les
+  éditions passées la décrivent comme un moyen d'« initier une collaboration de recherche avec un labo INRAE ».
+calendrier:
+  type: date-limite
+  note: >-
+    Édition 2027 : appel ouvert le 20 octobre 2026, candidatures jusqu'au 14 décembre 2026 à 13 h. Pitch et sélection
+    des lauréats lors de l'Innotech Day, le 5 juillet 2027, chez Bpifrance à Paris.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-20'
+  precision: jour
+  libelle: Ouverture de l'appel à projets, édition 2027
+  source: https://www.inrae.fr/collaborer/partenariat-innovation/challenge-innotech
+- type: cloture
+  date: '2026-12-14'
+  precision: jour
+  libelle: Clôture des candidatures (13 h)
+  source: https://www.inrae.fr/collaborer/partenariat-innovation/challenge-innotech
+- type: resultats
+  date: '2027-07-05'
+  precision: jour
+  libelle: 'Innotech Day : pitch et sélection des lauréats, chez Bpifrance (Paris)'
+  source: https://www.inrae.fr/collaborer/partenariat-innovation/challenge-innotech
+taux_reussite: null
+delai_decision: null
+site_web: https://www.inrae.fr
+page_officielle: https://www.inrae.fr/collaborer/partenariat-innovation/challenge-innotech
+statut: actif
+sources:
+- url: https://www.inrae.fr/collaborer/partenariat-innovation/challenge-innotech
+  document: null
+  titre: Challenge InnoTech, accélérateur d'innovation — INRAE
+  consulte_le: '2026-11-22'
+- url: https://innoveravecinrae.agorize.com/fr/challenges/innotech-2027
+  document: null
+  titre: Challenge InnoTech 2027 — page de candidature (Innover avec INRAE)
+  consulte_le: '2026-11-22'
+derniere_verification: '2026-11-22'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: INRAE, AgroParisTech et Institut Agro Montpellier, avec le consortium AgriO
+financeurs_noms:
+- INRAE
+resume: 35 000 € pour qu'une start-up ou PME agri-agro lève un verrou scientifique avec une équipe de recherche.
+region: null
+depenses: []
+conditions:
+- Start-up, PME ou TPE (associations comprises), déjà immatriculée en France, outre-mer compris
+- Projet en agritech, foodtech, biotech ou greentech, hors santé
+- 'Projet sur au moins un thème : production agricole et agroéquipement, systèmes alimentaires et santé, production et transformation de la biomasse, production animale, ressources naturelles et biodiversité'
+- Équipe de 1 à 2 personnes
+- Deux candidatures au plus par entreprise
+- 'Aide Booster du ministère de l''Agriculture et de Bpifrance, de 35 000 à 60 000 €, pour les lauréats éligibles'
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Candidature en ligne sur la plateforme Innover avec INRAE (jusqu'au 14 décembre 2026, 13 h)
+    delai: null
+  - etape: audition
+    libelle: Innotech Day, pitch et sélection des lauréats (5 juillet 2027)
+    delai: null
+  audition: true
+  source: https://www.inrae.fr/collaborer/partenariat-innovation/challenge-innotech
+  consulte_le: '2026-11-22'
