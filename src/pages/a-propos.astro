@@ -2,7 +2,7 @@
 /**
  * /a-propos — qui fait LaValorisation.com.
  *
- * Texte du propriétaire (12 octobre 2026, deuxième version), repris mot pour mot : seules la
+ * Texte du propriétaire (22 novembre 2026, troisième version), repris mot pour mot : seules la
  * typographie (espaces avant ? : ;, apostrophes) et les liens internes sont
  * ajoutés. Une seule colonne de lecture, centrée dans la page (demande du
  * propriétaire). Sans photo.
@@ -16,88 +16,65 @@ const PORTFOLIO = 'https://mo-alhajj.live';
 
 <SectionPage
   titre="À propos"
-  description="Mohamad Al Hajj, docteur en oncologie, à l’origine de LaValorisation.com."
+  description="Un site indépendant sur la valorisation de la recherche et le transfert de technologie en France, créé par Mohamad Al Hajj, docteur en oncologie."
   gabarit={false}
   chapoVisible={false}
 >
   <div class="enveloppe" data-pagefind-body>
     <article class="apropos">
       <p>
-        Je m’appelle
+        <a href="/">LaValorisation.com</a> est un site indépendant consacré à la valorisation de la
+        recherche et au transfert de technologie en France. Il aide à mieux comprendre un écosystème
+        riche, mais parfois difficile à décrypter, en réunissant des informations sur ses acteurs,
+        ses métiers, ses financements et ses ressources.
+      </p>
+      <p>
+        Le site s’adresse aux chercheurs, doctorants, entrepreneurs et professionnels qui souhaitent
+        découvrir les possibilités offertes par la valorisation ou mieux s’orienter dans ce domaine.
+        Les contenus s’appuient sur des sources officielles et sont enrichis au fil des recherches.
+      </p>
+
+      <h2 class="titre-bloc">À l’origine du projet</h2>
+      <p>
+        Je suis
         <a class="apropos__portfolio" href={PORTFOLIO} target="_blank" rel="noopener"
           ><strong>Mohamad Al Hajj</strong>
           <span class="apropos__badge">portfolio <span aria-hidden="true">↗</span></span><span
             class="sr-only"> (nouvel onglet)</span
           ></a
-        >, et je suis à l’origine de ce site. Je suis
-        libanais, docteur en oncologie, et je suis arrivé en France en 2021 pour réaliser ma thèse
-        de doctorat.
+        >, docteur en oncologie et chercheur de formation. Arrivé en France en 2021 pour réaliser une
+        thèse de doctorat, je me suis progressivement intéressé à ce qui permet aux découvertes
+        scientifiques de trouver des applications concrètes&nbsp;: les acteurs qui les accompagnent,
+        les dispositifs qui les financent et les parcours qui les rendent possibles.
       </p>
       <p>
-        Après plusieurs années consacrées à la recherche scientifique, je me suis intéressé à ce qui
-        se passe au-delà du laboratoire&nbsp;: comment les découvertes sont-elles valorisées&nbsp;?
-        Qui accompagne les chercheurs&nbsp;? Comment un projet scientifique peut-il aboutir à une
-        application concrète&nbsp;?
+        LaValorisation.com est né de cette exploration et d’un constat&nbsp;: lorsqu’on vient du
+        monde académique, il n’est pas toujours simple de savoir où trouver les bonnes informations ni
+        de comprendre comment les différentes pièces de l’écosystème s’articulent. Le site vise à
+        rendre ces repères plus accessibles.
       </p>
-      <p>
-        En explorant ces questions, j’ai découvert l’écosystème français de la valorisation et du
-        transfert de technologie. J’ai aussi constaté qu’il n’était pas toujours facile de s’y
-        retrouver lorsqu’on vient du monde académique.
-      </p>
-      <p>
-        C’est ce qui m’a donné envie de créer <a href="/">LaValorisation.com</a>, un projet
-        personnel et indépendant qui rassemble des informations sur les acteurs de la valorisation,
-        les cabinets de conseil, les financements, les métiers et les ressources utiles pour mieux
-        comprendre cet écosystème. Les informations sont issues de sources officielles, et le site
-        continuera à s’enrichir et à être mis à jour au fil de mes recherches.
-      </p>
-      <p>Cette démarche se prolonge avec mes autres initiatives&nbsp;:</p>
+
+      <h2 class="titre-bloc">Des ressources complémentaires</h2>
+      <p>Cette démarche se prolonge à travers d’autres initiatives&nbsp;:</p>
       <ul class="apropos__projets">
         <li>
-          <a href="/cvlab"><strong>CVLab</strong></a>, consacré aux parcours professionnels des
-          doctorants, postdoctorants et chercheurs, à leurs compétences et aux possibilités au-delà
-          du monde académique.
+          <a href="/cvlab"><strong>CVLab</strong></a>, sur les parcours, les compétences et les
+          possibilités professionnelles des doctorants, postdoctorants et chercheurs.
         </li>
         <li>
-          <a href="/newsletters"><strong>Mes newsletters</strong></a>&nbsp;:
+          <a href="/newsletters"><strong>Les newsletters</strong></a> —
           <em>La Valorisation</em>, <em lang="en">Academia to Industry: How to Win</em> et
-          <em>La Valorisation&nbsp;: l’Atelier</em>, où je partage des ressources et des réflexions
+          <em>La Valorisation&nbsp;: l’Atelier</em> — qui partagent des ressources et des réflexions
           sur la valorisation et le transfert de technologie.
         </li>
       </ul>
-      <p>
-        Ces projets me permettent d’approfondir mes connaissances tout en partageant mes découvertes
-        avec celles et ceux qui s’intéressent à ces sujets.
-      </p>
 
-      <h2 class="titre-bloc">Ce que je recherche</h2>
+      <h2 class="titre-bloc">Contribuer au projet</h2>
       <p>
-        Je suis actuellement à la recherche d’une opportunité professionnelle dans la valorisation
-        de la recherche, le transfert de technologie ou l’innovation en santé et en sciences de la
-        vie.
-      </p>
-      <p>
-        Mon parcours scientifique et mes initiatives personnelles m’ont permis d’aborder cet
-        écosystème sous différents angles. Je souhaite maintenant rejoindre une équipe, apprendre
-        auprès de professionnels du secteur et contribuer à des projets concrets. Je suis ouvert aux
-        opportunités en CDD, CDI, stage ou sous une autre forme de collaboration adaptée à mon
-        profil.
-      </p>
-
-      <h2 class="titre-bloc">Faisons évoluer le site ensemble</h2>
-      <p>
-        LaValorisation.com est un projet en constante évolution. De nouvelles informations viendront
-        enrichir le site, et les contenus existants seront régulièrement actualisés.
-      </p>
-      <p>
-        Vos idées sont les bienvenues. Vous connaissez une structure qui manque au répertoire, une
-        ressource intéressante ou une façon d’améliorer le site&nbsp;? Vous travaillez dans la
-        recherche ou l’innovation et souhaitez échanger sur ces sujets&nbsp;? N’hésitez pas à me
-        contacter.
-      </p>
-      <p>
-        Je développe ce projet de manière indépendante, et les échanges avec d’autres personnes sont
-        aussi une façon de l’améliorer et de le faire grandir.
+        LaValorisation.com évolue avec son écosystème. Vous repérez une structure à ajouter, une
+        ressource à partager ou une information à actualiser&nbsp;? Vos suggestions sont les
+        bienvenues. Vous pouvez aussi me contacter pour échanger autour de la recherche, de
+        l’innovation et de la valorisation.
       </p>
 
       <div class="apropos__contact">
