@@ -35,12 +35,12 @@ sources:
 - url: https://www.ligue-cancer.net/espace-chercheur
   document: null
   titre: Espace chercheur — Ligue contre le cancer
-  consulte_le: '2026-11-22'
+  consulte_le: '2026-11-23'
 - url: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2025-12/allocation-4eme-annee-these_0.pdf
   document: null
   titre: Appel à projets 2026 — Allocations doctorales 4e année de thèse — Ligue contre le cancer
   consulte_le: '2026-10-08'
-derniere_verification: '2026-11-22'
+derniere_verification: '2026-11-23'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Ligue nationale contre le cancer

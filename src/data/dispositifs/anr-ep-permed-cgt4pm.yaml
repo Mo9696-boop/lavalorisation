@@ -58,12 +58,12 @@ sources:
 - url: https://anr.fr/fr/detail/call/pre-annonce-ep-permed-cgt4pm2027-therapie-cellulaire-et-genique-pour-la-medecine-personnalisee/
   document: null
   titre: Pré-annonce EP PerMed CGT4PM2027 — ANR
-  consulte_le: '2026-11-16'
+  consulte_le: '2026-11-23'
 - url: https://www.eppermed.eu/jtc2027/
   document: null
   titre: JTC2027 — EP PerMed
-  consulte_le: '2026-11-22'
-derniere_verification: '2026-11-22'
+  consulte_le: '2026-11-23'
+derniere_verification: '2026-11-23'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

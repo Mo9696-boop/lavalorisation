@@ -56,12 +56,12 @@ sources:
 - url: https://www.inserm.fr/nous-connaitre/programme-atip-avenir/
   document: null
   titre: Programme Atip-Avenir — Inserm
-  consulte_le: '2026-11-22'
+  consulte_le: '2026-11-23'
 - url: https://pro.inserm.fr/rubriques/appels-a-projets/programmes-de-linserm/atip-avenir/le-programme-atip-avenir
   document: null
   titre: Le programme Atip-Avenir — Inserm pro
   consulte_le: '2026-10-08'
-derniere_verification: '2026-11-22'
+derniere_verification: '2026-11-23'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Inserm et CNRS

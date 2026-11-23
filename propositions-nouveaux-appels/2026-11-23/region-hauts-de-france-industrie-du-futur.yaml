@@ -1,0 +1,104 @@
+# Proposition routine 2026-11-23, page officielle (Guide des aides de la Région) et règlement d'intervention 2026 (PDF lié depuis la page) lus le 2026-11-23.
+# La page dit « dépôt possible à partir du 1er juin 2026 » ; le règlement dit « projets déposés à compter du 01/01/2026 ». La date limite (31/12/2026) est la même sur les deux.
+# Les annexes financières et le pré-dossier n'ont pas été lus. Aucun plafond n'est donné pour la part des laboratoires.
+id: region-hauts-de-france-industrie-du-futur
+nom: Appel à projets Industrie du Futur
+nom_complet: Appel à projets collaboratifs d'innovation Industrie du Futur Hauts-de-France 2026
+categorie: subvention
+niveau: regional
+operateur: financeur-region-hauts-de-france
+financeurs:
+- financeur-region-hauts-de-france
+stades:
+- recherche
+- maturation
+beneficiaires:
+- laboratoire
+- etablissement
+- pme
+- eti
+- grande-entreprise
+domaines:
+- industrie
+- décarbonation
+montant_min: null
+montant_max: 300000
+taux_financement: 50
+duree_mois: null
+eligibilite: >-
+  Projet collaboratif d'innovation entre entreprises, centres techniques et laboratoires situés en Hauts-de-France, sur un
+  levier de l'industrie du futur (objets connectés, production avancée, organisation du travail, usines connectées,
+  nouveaux modèles économiques). Chef de file obligatoirement une entreprise ayant un établissement dans la région. Les
+  établissements d'enseignement supérieur et de recherche sont financés par le volet Recherche du Fonds régional pour
+  l'Industrie du futur, à 50 % au plus de leurs dépenses éligibles.
+calendrier:
+  type: date-limite
+  note: >-
+    Les dossiers sont instruits à mesure de leur dépôt, dans la limite des crédits du Fonds régional pour l'Industrie du
+    futur. La page indique un dépôt possible à partir du 1er juin 2026 ; le règlement prend en compte les projets déposés
+    à compter du 1er janvier 2026. Dossiers complets à déposer au plus tard le 31 décembre 2026.
+  prochain_appel: null
+echeances:
+- type: cloture
+  date: '2026-12-31'
+  precision: jour
+  libelle: Date limite de dépôt des dossiers complets
+  source: https://guide-aides.hautsdefrance.fr/dispositif918
+taux_reussite: null
+delai_decision: null
+site_web: https://www.hautsdefrance.fr
+page_officielle: https://guide-aides.hautsdefrance.fr/dispositif918
+statut: actif
+sources:
+- url: https://guide-aides.hautsdefrance.fr/dispositif918
+  document: null
+  titre: Appel à projets Industrie du Futur — Région Hauts-de-France
+  consulte_le: '2026-11-23'
+- url: https://guide-aides.hautsdefrance.fr/spip.php?page=fichier_dispositif&fichier_dispositif=3027
+  document: null
+  titre: Règlement d'intervention de l'appel à projets Industrie du Futur Hauts-de-France 2026 — Région Hauts-de-France
+  consulte_le: '2026-11-23'
+derniere_verification: '2026-11-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Hauts-de-France
+financeurs_noms:
+- Région Hauts-de-France
+- Union européenne (FEDER)
+resume: Subvention régionale pour un projet d'innovation industrielle mené par une entreprise avec un laboratoire.
+region: Hauts-de-France
+depenses:
+- salaire-postdoc
+- salaire-ingenieur
+- salaire-doctorant
+- fonctionnement
+- mobilite
+conditions:
+- Chef de file obligatoirement une entreprise ayant un établissement en Hauts-de-France
+- 'Collaboration effective : soit plusieurs entreprises dont au moins une PME, aucune ne supportant plus de 70 % des coûts ; soit une entreprise et un ou plusieurs établissements de recherche'
+- Les établissements de recherche partenaires supportent au moins 10 % des coûts admissibles et gardent le droit de publier leurs résultats
+- Projet inscrit dans au moins un levier de compétitivité du référentiel national Industrie du futur
+- Projet d'accord de collaboration (propriété et exploitation des résultats) demandé à l'instruction, accord signé exigé pour le versement
+- 'Entreprises et centres techniques : 50 % au plus pour une PME, 40 % au plus pour une autre entreprise ou un centre technique ; 200 000 € au plus par projet pour l''ensemble des entreprises, 300 000 € si un laboratoire académique est partenaire'
+- 'Laboratoires académiques : 50 % au plus des dépenses éligibles ; personnel recruté pour le projet, consommables, petits matériels et missions ; pas d''équipement ni de frais de gestion'
+- Le personnel permanent n'est pas financé, mais son temps peut être valorisé en contrepartie
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-dossier envoyé par l'entreprise chef de file à aapindustriedufutur@hautsdefrance.fr
+    delai: null
+  - etape: eligibilite
+    libelle: Première sélection par les services de la Région (éligibilité du bénéficiaire, du projet et des dépenses), avec dialogue possible avec le consortium
+    delai: null
+  - etape: dossier
+    libelle: Dossier complet pour les projets retenus à l'étape d'éligibilité
+    delai: null
+  - etape: comite
+    libelle: Instruction par les services de la Région, avec expertise extérieure possible
+    delai: null
+  - etape: resultats
+    libelle: Décision de la Région
+    delai: null
+  audition: null
+  source: https://guide-aides.hautsdefrance.fr/spip.php?page=fichier_dispositif&fichier_dispositif=3027
+  consulte_le: '2026-11-23'

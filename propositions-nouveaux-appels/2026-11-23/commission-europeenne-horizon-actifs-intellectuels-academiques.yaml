@@ -1,0 +1,89 @@
+# Proposition routine 2026-11-23, sujet HORIZON-CL4-2027-01-MAT-PROD-42 lu le 2026-11-23 dans les données publiques du portail Funding & Tenders
+# (fichier JSON du sujet, même contenu que la page du sujet, qui ne s'affiche qu'avec JavaScript).
+# Action de coordination et de soutien : elle finance un consortium qui teste des méthodes de valorisation, pas un projet de transfert précis.
+# Le sujet ne nomme pas les types de structures attendues dans le consortium ; ni durée ni taux de financement indiqués.
+id: commission-europeenne-horizon-actifs-intellectuels-academiques
+nom: Valoriser les actifs intellectuels académiques (Horizon Europe)
+nom_complet: 'Horizon Europe, cluster 4 : libérer le potentiel des actifs intellectuels académiques pour l''industrie, les PME et les start-up (HORIZON-CL4-2027-01-MAT-PROD-42)'
+categorie: subvention
+niveau: europeen
+operateur: financeur-commission-europeenne
+financeurs:
+- financeur-commission-europeenne
+stades:
+- detection-protection
+- maturation
+beneficiaires:
+- etablissement
+domaines:
+- numérique
+- industrie
+montant_min: 1000000
+montant_max: 1000000
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Action de coordination et de soutien. Le consortium conçoit et teste des pilotes pour valoriser les actifs
+  intellectuels des universités et organismes publics de recherche, dont les brevets dormants, au profit de
+  l'industrie, des PME et des start-up ou spin-off. Il fait participer étudiants et chercheurs (sciences humaines et
+  sociales comprises) par des hackathons, ateliers et « summer camps », avec des industriels intéressés, et teste de
+  nouveaux modèles de licence et l'usage de l'IA pour gérer et valoriser les résultats et la PI.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel ouvert le 13 octobre 2026, dépôt en une seule étape jusqu'au 2 février 2027. Budget de 2 millions d'euros
+    pour 2 projets.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-13'
+  precision: jour
+  libelle: Ouverture de l'appel HORIZON-CL4-2027-01
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-42
+- type: cloture
+  date: '2027-02-02'
+  precision: jour
+  libelle: Date limite de dépôt (une seule étape)
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-42
+taux_reussite: null
+delai_decision: null
+site_web: https://ec.europa.eu/info/funding-tenders/opportunities/portal
+page_officielle: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-42
+statut: actif
+sources:
+- url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-42
+  document: null
+  titre: Unlocking the potential of academic intellectual assets for industry, SMEs and startups (CSA) — Funding & Tenders
+  consulte_le: '2026-11-23'
+- url: https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/horizon-cl4-2027-01-mat-prod-42.json
+  document: null
+  titre: Données publiques du sujet HORIZON-CL4-2027-01-MAT-PROD-42 — Funding & Tenders
+  consulte_le: '2026-11-23'
+derniere_verification: '2026-11-23'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Commission européenne
+financeurs_noms:
+- Union européenne (Horizon Europe)
+resume: 1 M€ pour tester de nouvelles façons de valoriser les brevets et résultats dormants des laboratoires publics.
+region: null
+depenses: []
+conditions:
+- Action de coordination et de soutien (CSA), subvention sous forme de montant forfaitaire
+- 'Pilotes attendus : hackathons, ateliers et « summer camps » avec étudiants, chercheurs et industriels susceptibles d''adopter les résultats'
+- Modèles et outils pour faciliter l'accès des start-up et PME à la PI académique, dont des licences innovantes et les brevets inutilisés
+- Usage de l'IA pour gérer et valoriser les résultats de recherche et la PI
+- Mesures dédiées à l'équilibre femmes-hommes et à la diversité dans la valorisation
+- Synergies attendues avec les autres projets européens sur la gestion des actifs intellectuels, l'entrepreneuriat et l'IA pour la valorisation
+- Pendant 4 ans après la fin du projet, la Commission peut s'opposer à un transfert de propriété ou à une licence exclusive des résultats
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en une étape sur le portail Funding & Tenders
+    delai: null
+  - etape: comite
+    libelle: Évaluation selon les critères de l'annexe D du programme de travail
+    delai: null
+  audition: null
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-42
+  consulte_le: '2026-11-23'
