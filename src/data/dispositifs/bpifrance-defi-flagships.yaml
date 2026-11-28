@@ -1,0 +1,99 @@
+# Proposition routine 2026-11-12, page officielle et cahier des charges lus le 2026-11-12.
+id: bpifrance-defi-flagships
+nom: Défi Flagships
+nom_complet: >-
+  Appel à projets France 2030 « Défi Flagships : sous-systèmes innovants pour la robotique et les équipements
+  intelligents »
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- maturation
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines:
+- deeptech
+- industrie
+- France 2030
+montant_min: 50000
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Consortium porté par une entreprise immatriculée en France, réunissant au moins une grande entreprise ou ETI et un ou
+  plusieurs acteurs émergents sur des technologies avancées ; laboratoires de recherche publics ou privés et acteurs de
+  la valorisation (SATT, IRT, ITE) possibles. Sous-systèmes robotiques, machines intelligentes ou drones, TRL 4 ou plus
+  au départ.
+calendrier:
+  type: vagues
+  note: >-
+    Parcours en deux phases. Candidature en phase 1 sur la plateforme Picxel de Bpifrance, avec une relève intermédiaire
+    le 24 septembre 2026 et une dernière relève le 6 avril 2027 à 12 h (heure de Paris).
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-07-09'
+  precision: jour
+  libelle: Ouverture de l'appel à projets
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-defi-flagships
+- type: cloture
+  date: '2026-09-24'
+  precision: jour
+  libelle: Relève 1, phase 1 (12 h)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-defi-flagships
+- type: cloture
+  date: '2027-04-06'
+  precision: jour
+  libelle: Relève 2 et clôture, phase 1 (12 h)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-defi-flagships
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-defi-flagships
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-defi-flagships
+  document: null
+  titre: Appel à projets « Défi Flagships » — Bpifrance
+  consulte_le: '2026-11-12'
+- url: https://www.bpifrance.fr/download/media-file/1986866
+  document: null
+  titre: Cahier des charges — AAP Défi Flagships (France 2030)
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État — France 2030
+resume: Finance des consortiums entre grands industriels et jeunes pousses sur des sous-systèmes de robotique, machines intelligentes ou drones.
+region: null
+depenses: []
+conditions:
+- Consortium d'au moins une grande entreprise ou ETI et un ou plusieurs acteurs émergents ; 6 partenaires au plus recommandés
+- Chef de file immatriculé au RCS en France à la date de dépôt
+- TRL 4 ou plus au démarrage, supérieur à 7 au terme de la phase 2
+- 'Phase 1 : 6 mois, aide de 50 000 à 100 000 €'
+- 'Phase 2 : 24 à 30 mois, assiette de dépenses supérieure à 4 M€, sans plafond d''aide ; accès sur nouveau dépôt après avis favorable en phase 1'
+- Travaux réalisés dans l'Union européenne et non engagés avant le dépôt
+- 'Organismes de recherche : subvention de 100 % des coûts marginaux ou 50 % des coûts complets'
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Analyse de l'éligibilité par Bpifrance après chaque relève
+    delai: null
+  - etape: comite
+    libelle: Instruction, puis décision du comité interministériel compétent
+    delai: null
+  - etape: audition
+    libelle: Audition en fin de phase 1, condition d'accès à la phase 2 avec la validation des livrables
+    delai: null
+  audition: true
+  source: https://www.bpifrance.fr/download/media-file/1986866
+  consulte_le: '2026-11-12'

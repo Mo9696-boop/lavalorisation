@@ -1,0 +1,93 @@
+# Proposition routine 2026-11-12, page officielle et texte de l'appel lus le 2026-11-12.
+id: anr-labex-2030
+nom: LabEx 2030
+nom_complet: Appel à projets France 2030 « Laboratoires d'excellence — LabEx 2030 » (2026)
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs: []
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+domaines:
+- France 2030
+montant_min: 3000000
+montant_max: 10000000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Deux catégories évaluées séparément : LabEx de site, porté par un EPSCP non labellisé IdEx ou I-Site, seul ou en
+  consortium ; LabEx en réseau, porté par un organisme ou établissement de recherche non labellisé IdEx ou I-Site, à la
+  tête d'un réseau national de laboratoires sur une thématique prioritaire.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel 2026 : dépôt sur le site de l'ANR du 10 novembre 2026 au 2 février 2027 à 11 h (CET). Le site de dépôt et la
+    trame du document administratif et financier sont annoncés « à venir » sur la page de l'appel.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-11-10'
+  precision: jour
+  libelle: Ouverture de l'appel à projets (14 h)
+  source: >-
+    https://anr.fr/fr/france-2030/france2030/call/france-2030-laboratoires-dexcellence-labex-2030-appel-a-projets-2026/
+- type: cloture
+  date: '2027-02-02'
+  precision: jour
+  libelle: Dépôt des projets (11 h, CET)
+  source: >-
+    https://anr.fr/fr/france-2030/france2030/call/france-2030-laboratoires-dexcellence-labex-2030-appel-a-projets-2026/
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: >-
+  https://anr.fr/fr/france-2030/france2030/call/france-2030-laboratoires-dexcellence-labex-2030-appel-a-projets-2026/
+statut: actif
+sources:
+- url: >-
+    https://anr.fr/fr/france-2030/france2030/call/france-2030-laboratoires-dexcellence-labex-2030-appel-a-projets-2026/
+  document: null
+  titre: France 2030 - Laboratoires d'excellence « LabEx 2030 » - Appel à projets – 2026 — ANR
+  consulte_le: '2026-11-12'
+- url: https://anr.fr/fileadmin/aap/2026/france2030-aap-labex-2030-2026.pdf
+  document: null
+  titre: Texte de l'appel à projets LabEx 2030 (France 2030, ANR)
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence nationale de la recherche
+financeurs_noms:
+- État — France 2030
+resume: Subvention de 3 à 10 M€ sur cinq ans pour un laboratoire ou réseau de laboratoires d'excellence.
+region: null
+depenses: []
+conditions:
+- Établissement porteur non labellisé IdEx ou I-Site
+- 'LabEx de site : porté par un EPSCP, éventuellement avec d''autres partenaires'
+- 'LabEx en réseau : réseau de laboratoires structurant la recherche au niveau national sur une thématique prioritaire'
+- Aide de 3 à 10 M€ sur 5 ans, avec une évaluation intermédiaire ; au-delà de 5 M€, projet à justifier par des besoins ou équipements spécifiques
+- 'LabEx intégré à une EUR : 2 à 3 M€, sur 3 ans au plus'
+- Un seul projet par responsable de projet
+- Description attendue de la contribution du laboratoire à la formation et à la diffusion des résultats, avec des actions de transfert des connaissances
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Examen de l'éligibilité des projets par l'ANR et l'État
+    delai: null
+  - etape: comite
+    libelle: >-
+      Évaluation par un jury international, dont l'impact (diffusion des connaissances, valorisation des travaux) et
+      l'investissement dans la formation
+    delai: null
+  - etape: resultats
+    libelle: >-
+      Classement par catégorie, validation par le comité des écosystèmes de l'enseignement supérieur et de la recherche,
+      puis liste arrêtée par le Premier ministre
+    delai: null
+  audition: null
+  source: https://anr.fr/fileadmin/aap/2026/france2030-aap-labex-2030-2026.pdf
+  consulte_le: '2026-11-12'

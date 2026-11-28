@@ -1,0 +1,77 @@
+# Proposition routine 2026-11-16, page officielle et version PDF de la fiche lues le 2026-11-16.
+# La page ne dit ni montant, ni plafond, ni taux ; la forme de l'aide n'est pas nommée (« Montant » liste les dépenses éligibles).
+id: region-nouvelle-aquitaine-maturation-technologique
+nom: Soutien à la maturation technologique
+nom_complet: Soutien à la maturation technologique (Région Nouvelle-Aquitaine)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-nouvelle-aquitaine
+financeurs:
+- financeur-region-nouvelle-aquitaine
+stades:
+- maturation
+beneficiaires:
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Programmes de maturation portés par les structures de transfert et les offices de valorisation (OTT) : universités,
+  établissements d'enseignement supérieur et de recherche, entreprises et associations chargées de valoriser les
+  résultats de la recherche publique. Technologie issue d'un laboratoire de Nouvelle-Aquitaine, au stade POC (TRL 3),
+  avec un actif de PI et une cible de transfert identifiée sur le territoire.
+calendrier:
+  type: continu
+  note: >-
+    Dépôt possible à tout moment. Les dossiers sont instruits selon le calendrier des commissions permanentes de la
+    Région ; le dossier de soumission s'obtient auprès de la personne référente.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://les-aides.nouvelle-aquitaine.fr
+page_officielle: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/soutien-la-maturation-technologique
+statut: actif
+sources:
+- url: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/soutien-la-maturation-technologique
+  document: null
+  titre: Soutien à la maturation technologique — Guide des aides en Nouvelle-Aquitaine
+  consulte_le: '2026-11-16'
+- url: https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/29080
+  document: null
+  titre: Soutien à la maturation technologique — version PDF de la fiche (Région Nouvelle-Aquitaine)
+  consulte_le: '2026-11-16'
+derniere_verification: '2026-11-16'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Nouvelle-Aquitaine
+financeurs_noms:
+- Région Nouvelle-Aquitaine
+resume: Aide régionale aux offices de transfert pour mûrir une technologie protégée issue d'un laboratoire néo-aquitain.
+region: Nouvelle-Aquitaine
+depenses:
+- fonctionnement
+- prestations
+- equipement
+conditions:
+- Projet porté par une structure de transfert ou un office de valorisation (OTT)
+- Technologie issue d'un laboratoire néo-aquitain, ayant déjà atteint le stade POC (TRL 3)
+- Stratégie de transfert mise en œuvre par un office de transfert national ou situé en Nouvelle-Aquitaine
+- Cible de transfert identifiée, entreprise du territoire ou projet de start-up sur le territoire
+- Actif de PI déposé, décrit ou protégé
+- Transfert par cession ou concession de droits d'exploitation
+- Salaires des personnes dédiées à 100 % au programme ; les dépenses de fonctionnement internes de l'office ne sont pas éligibles
+- Amortissements d'équipements au prorata de leur usage, s'ils n'ont pas déjà été financés par une entité publique
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Prise de contact avec la personne référente, puis dépôt du dossier de soumission
+    delai: null
+  - etape: comite
+    libelle: Instruction selon le calendrier des commissions permanentes de la Région
+    delai: null
+  audition: null
+  source: https://les-aides.nouvelle-aquitaine.fr/economie-et-emploi/soutien-la-maturation-technologique
+  consulte_le: '2026-11-16'

@@ -1,0 +1,97 @@
+# Proposition routine 2026-11-12, page officielle et texte de l'appel lus le 2026-11-12.
+id: anr-france-vaccins-csiv
+nom: Chaires Séniors en Innovation Vaccinale (CSIV)
+nom_complet: Appel à candidatures France 2030 « France Vaccins » — Chaires Séniors en Innovation Vaccinale (CSIV) 2026
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs: []
+stades:
+- recherche
+- maturation
+beneficiaires:
+- chercheur
+- etablissement
+domaines:
+- santé
+- maladies infectieuses
+- France 2030
+montant_min: null
+montant_max: 3300000
+taux_financement: null
+duree_mois: 60
+eligibilite: >-
+  Chercheuse ou chercheur en vaccinologie déjà reconnu internationalement, en poste en France ou à l'étranger, avec au
+  moins une douzaine d'années de carrière devant soi en France. La chaire est gérée par un établissement français
+  d'enseignement supérieur et de recherche ou un établissement de santé, public ou privé sans but lucratif.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel unique 2026 du programme France Vaccins : dépôt du dossier complet sur le site de l'ANR du 10 novembre 2026
+    au 28 janvier 2027 à 11 h (heure de Paris). Trois à quatre chaires financées, budget total de 10 M€.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-11-10'
+  precision: jour
+  libelle: Ouverture de l'appel à candidatures (16 h)
+  source: >-
+    https://anr.fr/fr/france-2030/france2030/call/france-2030-appel-a-candidatures-france-vaccins-chaires-seniors-en-innovation-vaccinale-csi/
+- type: cloture
+  date: '2027-01-28'
+  precision: jour
+  libelle: Dépôt du dossier complet (11 h, heure de Paris)
+  source: >-
+    https://anr.fr/fr/france-2030/france2030/call/france-2030-appel-a-candidatures-france-vaccins-chaires-seniors-en-innovation-vaccinale-csi/
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: >-
+  https://anr.fr/fr/france-2030/france2030/call/france-2030-appel-a-candidatures-france-vaccins-chaires-seniors-en-innovation-vaccinale-csi/
+statut: actif
+sources:
+- url: >-
+    https://anr.fr/fr/france-2030/france2030/call/france-2030-appel-a-candidatures-france-vaccins-chaires-seniors-en-innovation-vaccinale-csi/
+  document: null
+  titre: France 2030 - Appel à candidatures « France Vaccins » - Chaires Séniors en Innovation Vaccinale (CSIV) — ANR
+  consulte_le: '2026-11-12'
+- url: https://anr.fr/fileadmin/aap/2026/france2030-aac-csiv-france-vaccins-2026.pdf
+  document: null
+  titre: Texte de l'appel à candidatures « France Vaccins » CSIV 2026 (France 2030, ANR)
+  consulte_le: '2026-11-12'
+derniere_verification: '2026-11-12'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Agence nationale de la recherche
+financeurs_noms:
+- État — France 2030
+resume: Chaire de cinq ans, jusqu'à 3,3 M€, pour un chercheur confirmé en vaccinologie qui monte une équipe en France.
+region: null
+depenses: []
+conditions:
+- Chercheuse ou chercheur reconnu internationalement en vaccinologie, en poste en France ou à l'étranger
+- Au moins une douzaine d'années avant la fin de carrière en France
+- Équipe entièrement dédiée au projet, à créer par le lauréat
+- Projet couvrant au moins trois des six directions de l'appel, dont les partenariats directs recherche-industrie et le recours aux dispositifs de valorisation (PUI, SATT)
+- Aide demandée de 3,3 M€ au plus, sur 5 ans au plus ; un seul dossier par porteur
+- Engagement à déposer dans les 3 ans une demande de financement européen ou international (ERC, IHI, CEPI ou fondations)
+- Entreprises et établissements étrangers possibles comme partenaires, sans financement
+selection:
+  etapes:
+  - etape: eligibilite
+    libelle: Vérification de la recevabilité des dossiers complets par l'ANR
+    delai: null
+  - etape: comite
+    libelle: >-
+      Évaluation par un comité d'évaluation scientifique indépendant (qualité du candidat, qualité du projet, impact et
+      retombées, dont la valorisation vers le monde socio-économique)
+    delai: null
+  - etape: audition
+    libelle: Audition possible de plusieurs candidats avant de retenir les 3 ou 4 meilleures propositions
+    delai: null
+  - etape: resultats
+    libelle: Décision du Premier ministre après avis du CEERI, du comité de pilotage ministériel Santé et du SGPI
+    delai: null
+  audition: null
+  source: https://anr.fr/fileadmin/aap/2026/france2030-aac-csiv-france-vaccins-2026.pdf
+  consulte_le: '2026-11-12'
