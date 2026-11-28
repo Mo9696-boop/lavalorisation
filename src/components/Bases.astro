@@ -1271,6 +1271,12 @@ import { ancreMot } from '../lib/ancre-mot';
                                   distingueraient plus à l'oreille. */}
                               <span class="sr-only"> — {t.terme}</span>
                             </a>
+                            {t.modele && (
+                              <a class="bases__lien bases__lien--modele" href={t.modele}>
+                                Le modèle officiel
+                                <span class="sr-only"> — {t.terme}</span>
+                              </a>
+                            )}
                           </div>
                         </div>
                       </li>
@@ -1772,6 +1778,10 @@ import { ancreMot } from '../lib/ancre-mot';
     text-transform: uppercase;
     color: var(--primaire);
     text-decoration: none;
+  }
+  /* Le second lien colle au premier : seul le premier pousse vers le bas. */
+  .bases__lien--modele {
+    margin-top: 0;
   }
   .bases__lien:hover {
     text-decoration: underline;

@@ -1,0 +1,150 @@
+---
+/**
+ * /ressources/contrats-types — les modèles de contrats publiés par le
+ * ministère, l'INPI et la Commission européenne (2026-11-28, demande du
+ * propriétaire). Le site renvoie au document officiel, il ne le recopie pas :
+ * le lecteur ouvre toujours la version en vigueur. Chaque document a été
+ * ouvert sur sa page officielle le 28 novembre 2026 (titre, date, format).
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { GROUPES, NB_CONTRATS } from '../../lib/contrats-types';
+
+const total = NB_CONTRATS;
+const hote = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+
+<SectionPage
+  titre="Contrats-types"
+  description={`${total} modèles et guides officiels pour contractualiser une recherche : collaboration avec une entreprise, confidentialité, licence, consortium.`}
+  fil={[{ href: '/ressources', label: 'Ressources' }]}
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="ct">
+      <p class="ct__intro">
+        {total} modèles et guides publiés par le ministère, l’INPI et la Commission européenne, rangés selon ce que
+        vous voulez faire. Chaque lien ouvre le document officiel, dans sa dernière version.
+      </p>
+      <p class="ct__rappel">
+        Un contrat se négocie et se signe par l’établissement : c’est le service de valorisation ou des partenariats
+        de votre université ou de votre organisme qui le prépare au nom du laboratoire. Partez de ces modèles pour en
+        parler avec lui.
+      </p>
+
+      <nav class="ct__sommaire" aria-label="Situations">
+        <ul>
+          {GROUPES.map((g) => (
+            <li><a href={`#${g.id}`}>{g.question}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      {
+        GROUPES.map((g) => (
+          <section class="ct__groupe" id={g.id} aria-labelledby={`t-${g.id}`}>
+            <h2 class="titre-bloc" id={`t-${g.id}`}>{g.question}</h2>
+            <p class="ct__groupe-intro">{g.intro}</p>
+            <ul class="ct__docs">
+              {g.docs.map((d) => (
+                <li class="ct__doc">
+                  <a class="ct__titre" href={d.fichier} target="_blank" rel="noopener">
+                    {d.titre}
+                    <span class="sr-only"> (nouvel onglet)</span>
+                  </a>
+                  <p class="ct__sert">{d.sert}</p>
+                  <p class="ct__meta donnee">
+                    {d.editeur} · {d.date} · {d.format} ·{' '}
+                    <a href={d.page} target="_blank" rel="noopener">
+                      page officielle ({hote(d.page)})<span class="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <p class="ct__verif donnee">Documents ouverts sur leur page officielle le 28 novembre 2026.</p>
+    </div>
+  </div>
+</SectionPage>
+
+<style>
+  .ct {
+    max-width: 72ch;
+    padding-block: var(--e-8) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .ct__intro {
+    margin: 0 0 var(--e-4);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .ct__rappel {
+    margin: 0 0 var(--e-6);
+    padding: var(--e-4) var(--e-5);
+    border-left: var(--trait) solid var(--encre);
+    background: var(--n-50);
+    line-height: var(--i-prose);
+  }
+  .ct__sommaire ul {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-4);
+    padding: 0;
+    list-style: none;
+  }
+  .ct__sommaire a {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .ct__groupe .titre-bloc {
+    margin: var(--e-12) 0 var(--e-2);
+  }
+  .ct__groupe-intro {
+    margin: 0 0 var(--e-4);
+    color: var(--texte-2);
+    line-height: var(--i-prose);
+  }
+  .ct__docs {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ct__doc {
+    padding: var(--e-4) var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .ct__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    text-underline-offset: 3px;
+  }
+  .ct__sert {
+    margin: var(--e-2) 0 0;
+    line-height: var(--i-interface);
+  }
+  .ct__meta {
+    margin: var(--e-2) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .ct__meta a {
+    color: var(--primaire-texte);
+  }
+  .ct__verif {
+    margin: var(--e-10) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

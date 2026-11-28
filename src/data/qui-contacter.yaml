@@ -544,6 +544,8 @@ situations:
         texte: "Plug in labs : un annuaire des compétences et des plateformes techniques des laboratoires, déployé dans certains territoires."
       - ressource: scanr
         texte: "scanR : les laboratoires qui publient sur votre sujet, et leurs établissements."
+      - page: /ressources/contrats-types
+        texte: "Les contrats-types officiels du ministère et de l'INPI : collaboration, confidentialité, licence, consortium."
     autres_pistes:
       - page: /financement/trouver
         texte: "Les aides qui peuvent payer une partie du projet : Trouver mon financement."

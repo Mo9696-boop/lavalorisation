@@ -543,6 +543,8 @@ export const ARCHITECTURE: Menu[] = [
       { slug: 'sante-clinique', titre: 'Santé et essais cliniques', chapo: 'Les registres des essais cliniques : ClinicalTrials.gov et CTIS (Union européenne).', accent: RES, sous: [], page: true },
       { slug: 'entreprises-marches', titre: 'Entreprises et marchés', chapo: 'Les entreprises déjà présentes sur un marché.', accent: RES, sous: [], page: true },
       { slug: 'reseaux-communautes', titre: 'Réseaux et communautés', chapo: 'Réseau SATT, France Biotech, Deeptech Tandem, Valodeck et EURAXESS.', accent: RES, sous: [], page: true },
+      /* Pas une famille d'outils : une page à part (src/pages/ressources/contrats-types.astro). */
+      { slug: 'contrats-types', titre: 'Contrats-types', chapo: 'Les modèles officiels pour collaborer avec une entreprise, protéger un échange, concéder une licence ou monter un consortium.', accent: RES, sous: [], lien: '/ressources/contrats-types' },
       { slug: 'formation', titre: 'Se former', chapo: 'Les cours gratuits de l’Académie de l’OMPI et les formations du Réseau C.U.R.I.E.', accent: RES, sous: [], page: true },
     ],
   },

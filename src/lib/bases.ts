@@ -49,6 +49,8 @@ export interface Terme {
    * contexte suffisent à remettre la recherche sur ses rails.
    */
   recherche?: string;
+  /** Page du site où trouver le modèle officiel de ce contrat (2026-11-28). */
+  modele?: string;
   /**
    * Petite figure au trait, avec son petit mouvement. Chaque terme en a une :
    * un dessin à l'encre, un seul accent bleu, et des étiquettes qui sont des
@@ -293,6 +295,7 @@ export const TERMES: Terme[] = [
   },
   {
     terme: "Licence d'Exploitation",
+    modele: '/ressources/contrats-types#licence',
     definition:
       "Contrat par lequel le propriétaire d'une technologie (ex. Université) autorise un tiers à l'exploiter en échange de redevances (royalties).",
     theme: 'pi',
@@ -301,6 +304,7 @@ export const TERMES: Terme[] = [
   },
   {
     terme: 'Accord de Confidentialité (NDA)',
+    modele: '/ressources/contrats-types#confidentialite',
     definition:
       'Contrat juridique préalable protégeant la confidentialité des informations et secrets technologiques partagés lors d’échanges partenariaux.',
     theme: 'pi',
@@ -309,6 +313,7 @@ export const TERMES: Terme[] = [
   },
   {
     terme: 'Copropriété Publique / Privée',
+    modele: '/ressources/contrats-types#collaboration',
     definition:
       "Régime juridique organisant la gestion et le partage des droits de propriété intellectuelle quand plusieurs entités ont contribué à l'invention.",
     theme: 'pi',
@@ -463,6 +468,7 @@ export const TERMES: Terme[] = [
   },
   {
     terme: 'Contrat de collaboration de recherche',
+    modele: '/ressources/contrats-types#collaboration',
     definition:
       "Projet mené ensemble par un laboratoire et une entreprise, chacun apportant ses moyens et ses compétences. Le contrat fixe à l'avance qui possède les résultats et qui peut les exploiter.",
     theme: 'modeles',
