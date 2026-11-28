@@ -544,6 +544,8 @@ situations:
         texte: "Plug in labs : un annuaire des compétences et des plateformes techniques des laboratoires, déployé dans certains territoires."
       - ressource: scanr
         texte: "scanR : les laboratoires qui publient sur votre sujet, et leurs établissements."
+      - page: /ressources/trouver-un-partenaire
+        texte: "Trouver un partenaire : les offres de partenariat d'Enterprise Europe Network, les instituts Carnot et les annuaires de laboratoires."
       - page: /ressources/contrats-types
         texte: "Les contrats-types officiels du ministère et de l'INPI : collaboration, confidentialité, licence, consortium."
     autres_pistes:
@@ -699,6 +701,8 @@ situations:
         champ: page_utile
         si: { quoi: partenaire }
         texte: "Le Réseau des Carnot, qui oriente les entreprises vers un institut."
+      - page: /ressources/trouver-un-partenaire
+        texte: "Trouver un partenaire : la base européenne des offres de technologie (Enterprise Europe Network), Tech-365 du Réseau SATT, et les listes du site."
     autres_pistes:
       - situation: collaborer
         texte: "Pour ensuite travailler avec l'équipe : le parcours « Je veux collaborer avec un laboratoire »."

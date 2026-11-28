@@ -62,6 +62,7 @@ import Icone from '../components/Icone.astro';
 import {
   CARRIERE,
   ENTREPRENEURIAT,
+  DOCTORANTS,
   PEPITE,
   METIERS,
   FAMILLES_EN_CLAIR,
@@ -734,6 +735,34 @@ const teinteGroupe =
                   legende="Le statut national d’étudiant-entrepreneur, de l’idée au projet."
                 />
               </CestQuoi>
+              {/* Les questions propres au doctorant (2026-11-28). */}
+              <section class="doctorants" id="doctorants" aria-labelledby="doctorants-titre">
+                <h2 class="carriere-suite" id="doctorants-titre">Vous êtes doctorant ou jeune docteur</h2>
+                <dl class="doctorants__qr">
+                  {DOCTORANTS.questions.map((q) => (
+                    <div class="doctorants__item">
+                      <dt>{q.question}</dt>
+                      <dd>
+                        {q.reponse}
+                        {q.lien && <>{' '}<a href={q.lien.href}>{q.lien.texte}</a>.</>}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <h3 class="doctorants__h3">Les programmes pour doctorants, sur ce site</h3>
+                <ul class="doctorants__aides">
+                  {DOCTORANTS.aides.map((a) => (
+                    <li><a href={a.href}>{a.nom}</a> : {a.detail}.</li>
+                  ))}
+                </ul>
+                <p class="doctorants__sources">
+                  Sources :{' '}
+                  {DOCTORANTS.sources.map((s, i) => (
+                    <>{i > 0 && ' · '}<a href={s.url} rel="noopener">{s.court ?? s.titre}</a></>
+                  ))}
+                  , consultées le 28 novembre 2026.
+                </p>
+              </section>
               <section class="carriere-agir" aria-labelledby="carriere-agir">
                 <h2 class="carriere-suite" id="carriere-agir">Passer à l’action</h2>
                 <div class="carriere-agir__boutons">
@@ -1379,6 +1408,52 @@ const teinteGroupe =
   }
 
   /* ---------------- Rubrique Carrière ---------------- */
+  /* Questions du doctorant : une question en gras, sa réponse dessous. */
+  .doctorants {
+    max-width: 72ch;
+    margin-top: var(--e-12);
+  }
+  .doctorants__qr {
+    display: grid;
+    gap: var(--e-4);
+    margin: var(--e-4) 0 0;
+  }
+  .doctorants__item {
+    padding-left: var(--e-4);
+    border-left: var(--trait) solid var(--encre);
+  }
+  .doctorants__item dt {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    line-height: var(--i-titre);
+  }
+  .doctorants__item dd {
+    margin: var(--e-1) 0 0;
+    font-family: var(--f-texte);
+    line-height: var(--i-prose);
+  }
+  .doctorants__h3 {
+    margin: var(--e-8) 0 var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+  }
+  .doctorants__aides {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding-left: var(--e-5);
+    font-family: var(--f-texte);
+    line-height: var(--i-interface);
+  }
+  .doctorants a {
+    color: var(--primaire-texte);
+  }
+  .doctorants__sources {
+    margin: var(--e-4) 0 var(--e-12);
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
   .carriere-agir {
     margin: 0 0 var(--e-12);
   }

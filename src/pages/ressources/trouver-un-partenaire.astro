@@ -1,0 +1,141 @@
+---
+/**
+ * /ressources/trouver-un-partenaire — où chercher une entreprise partenaire,
+ * une technologie à exploiter ou un laboratoire (2026-11-28). La page oriente
+ * vers les services officiels et vers les listes du site ; elle ne recopie
+ * aucune annonce. Données et sources : src/lib/partenaires.ts.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { BESOINS } from '../../lib/partenaires';
+
+const hote = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+
+<SectionPage
+  titre="Trouver un partenaire"
+  description="Où chercher une entreprise partenaire en Europe, une technologie de la recherche publique à exploiter, ou un laboratoire pour un projet de recherche."
+  fil={[{ href: '/ressources', label: 'Ressources' }]}
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="tp">
+      <p class="tp__intro">
+        Où chercher une entreprise partenaire, une technologie issue d’un laboratoire, ou une équipe de recherche
+        pour un projet. Pour chaque service : qui le tient, s’il est gratuit ou payant, et ce que vous y trouvez.
+      </p>
+
+      <nav class="tp__sommaire" aria-label="Besoins">
+        <ul>
+          {BESOINS.map((b) => (
+            <li><a href={`#${b.id}`}>{b.question}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      {
+        BESOINS.map((b) => (
+          <section class="tp__besoin" id={b.id} aria-labelledby={`t-${b.id}`}>
+            <h2 class="titre-bloc" id={`t-${b.id}`}>{b.question}</h2>
+            <ul class="tp__pistes">
+              {b.pistes.map((p) => (
+                <li class="tp__piste">
+                  {p.interne ? (
+                    <a class="tp__titre" href={p.href}>{p.titre}</a>
+                  ) : (
+                    <a class="tp__titre" href={p.href} target="_blank" rel="noopener">
+                      {p.titre}
+                      <span class="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  )}
+                  <p class="tp__ce">{p.ce}</p>
+                  <p class="tp__meta donnee">
+                    {[p.par, p.acces, p.interne ? null : hote(p.href)].filter(Boolean).join(' · ')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <p class="tp__suite">
+        Une fois le partenaire trouvé :{' '}
+        <a href="/ressources/contrats-types">les contrats-types officiels</a>, et{' '}
+        <a href="/qui-contacter?situation=collaborer">qui contacter pour monter la collaboration</a>.
+      </p>
+      <p class="tp__verif donnee">Pages officielles consultées le 28 novembre 2026.</p>
+    </div>
+  </div>
+</SectionPage>
+
+<style>
+  .tp {
+    max-width: 72ch;
+    padding-block: var(--e-8) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .tp__intro {
+    margin: 0 0 var(--e-6);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .tp__sommaire ul {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-4);
+    padding: 0;
+    list-style: none;
+  }
+  .tp__sommaire a {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .tp__besoin .titre-bloc {
+    margin: var(--e-12) 0 var(--e-4);
+  }
+  .tp__pistes {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tp__piste {
+    padding: var(--e-4) var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .tp__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    text-underline-offset: 3px;
+  }
+  .tp__ce {
+    margin: var(--e-2) 0 0;
+    line-height: var(--i-interface);
+  }
+  .tp__meta {
+    margin: var(--e-2) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .tp__suite {
+    margin: var(--e-12) 0 0;
+    padding-top: var(--e-6);
+    border-top: 1px solid var(--filet);
+  }
+  .tp__suite a {
+    color: var(--primaire-texte);
+  }
+  .tp__verif {
+    margin: var(--e-4) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

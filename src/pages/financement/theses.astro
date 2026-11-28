@@ -95,6 +95,10 @@ const ouverts = theses.filter((d) => etatDe(d, auj).etat === 'ouvert').length;
         <p class="theses__vide">Aucun financement de thèse recensé pour l'instant.</p>
       )
     }
+    <p class="theses__entreprendre">
+      Vous voulez créer une entreprise pendant ou après votre thèse ?
+      <a href="/carriere/entrepreneuriat-etudiant#doctorants">Le statut d’étudiant-entrepreneur et les programmes pour doctorants</a>.
+    </p>
   </div>
 </SectionPage>
 
@@ -109,6 +113,15 @@ const ouverts = theses.filter((d) => etatDe(d, auj).etat === 'ouvert').length;
 </script>
 
 <style>
+  .theses__entreprendre {
+    margin: var(--e-12) 0 0;
+    padding-top: var(--e-6);
+    border-top: 1px solid var(--filet);
+    font-family: var(--f-texte);
+  }
+  .theses__entreprendre a {
+    color: var(--primaire-texte);
+  }
   .theses__tete {
     display: flex;
     flex-wrap: wrap;

@@ -86,6 +86,70 @@ export const ENTREPRENEURIAT: Explication = {
   sources: [SNEE, PEPITE_STATUT, PEPITE_PHD],
 };
 
+/*
+ * « Vous êtes doctorant ou jeune docteur » (2026-11-28) : les questions d'un
+ * doctorant qui veut créer. Chaque réponse se lit sur la source citée,
+ * consultée le 2026-11-28 : la fiche Service-Public du statut (conditions,
+ * D2E, apports) et la page « Doctorants & jeunes chercheurs » de Pépite
+ * France (sa FAQ). Rien sur le droit du travail du contrat doctoral : aucune
+ * source officielle lue ne le traite, la réponse renvoie donc vers ceux qui
+ * en décident (école doctorale, employeur).
+ */
+const SERVICE_PUBLIC_SNEE: Source = {
+  titre: 'Service-Public — le statut national étudiant-entrepreneur (vérifié le 23 juin 2026)',
+  url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F32313',
+  court: 'service-public.gouv.fr, le statut',
+};
+
+export interface QuestionDoctorant {
+  question: string;
+  reponse: string;
+  /** Un lien du site qui prolonge la réponse. */
+  lien?: { href: string; texte: string };
+}
+
+export const DOCTORANTS: { questions: QuestionDoctorant[]; aides: { href: string; nom: string; detail: string }[]; sources: Source[] } = {
+  questions: [
+    {
+      question: 'Puis-je demander le statut pendant ma thèse, ou après ?',
+      reponse:
+        'Oui. Le statut est ouvert aux personnes inscrites dans une formation qui prépare un diplôme de l’enseignement supérieur, et aux jeunes diplômés, y compris les docteurs inscrits dans un programme post-doctoral. Après la soutenance, vous êtes considéré comme jeune diplômé : vous pouvez préparer le diplôme d’étudiant-entrepreneur (D2E), obligatoire si vous n’avez plus le statut d’étudiant. Il se prépare en un an.',
+    },
+    {
+      question: 'Mon projet doit-il venir de ma thèse ?',
+      reponse:
+        'Non. L’accompagnement du réseau Pépite ne dépend pas de la nature du projet : entreprise, start-up, association ou projet culturel.',
+    },
+    {
+      question: 'Mon projet repose sur un résultat de recherche à protéger. Puis-je en parler ?',
+      reponse:
+        'Oui. Le Pépite s’intéresse à la vision « marché » du projet, pas aux détails techniques, et peut vous mettre en relation avec des experts de la propriété intellectuelle. Avant toute publication ou présentation, parlez aussi au service de valorisation de votre établissement.',
+      lien: { href: '/qui-contacter?situation=invention', texte: 'Qui contacter pour un résultat de recherche' },
+    },
+    {
+      question: 'Une SATT m’accompagne déjà. Le Pépite sert-il encore ?',
+      reponse: 'Oui : les deux accompagnements sont complémentaires, et un co-accompagnement peut être mis en place.',
+    },
+    {
+      question: 'Qu’est-ce que le statut m’apporte concrètement ?',
+      reponse:
+        'Deux tuteurs, dont un entrepreneur ou un membre d’un réseau d’accompagnement ; un espace de travail partagé ; des aménagements d’emploi du temps. Selon les Pépite, les heures de formation à l’entrepreneuriat peuvent compter comme formations transversales du doctorat : demandez-le à votre Pépite ou à votre collège doctoral.',
+    },
+    {
+      question: 'Je suis salarié de ma thèse (contrat doctoral, CIFRE). Que vérifier ?',
+      reponse:
+        'Ce que votre contrat permet en matière de création d’entreprise se règle avec ceux qui l’ont signé : parlez-en à votre école doctorale et à votre employeur avant de créer.',
+    },
+  ],
+  aides: [
+    { href: '/financement/dispositif/bpifrance-i-phd', nom: 'Concours i-PhD', detail: 'Bpifrance, dès la 2e année de thèse ou jusqu’à cinq ans après, pour un projet de start-up deeptech' },
+    { href: '/financement/dispositif/cnrs-rise', nom: 'RISE', detail: 'CNRS Innovation, accompagnement à la création de start-up' },
+    { href: '/financement/dispositif/inria-startup-studio', nom: 'Inria Startup Studio', detail: 'Inria, un an pour construire une start-up' },
+    { href: '/financement/dispositif/inrae-start-and-grow', nom: 'START And GROw', detail: 'INRAE, pour les projets de start-up' },
+  ],
+  sources: [SERVICE_PUBLIC_SNEE, PEPITE_PHD],
+};
+
 /** /carriere/entrepreneuriat-etudiant/pepite */
 export const PEPITE: Explication = {
   phrases: [

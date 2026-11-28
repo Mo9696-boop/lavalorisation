@@ -4,7 +4,8 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const [url, attente = '8000', max = '6000'] = process.argv.slice(2);
+const [url, attente = '8000', max = '6000', mode = ''] = process.argv.slice(2);
+// mode « tout » : lit aussi le texte replié (accordéons), via textContent.
 const cdp = 9500 + Math.floor(Math.random() * 300);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'lvlire-'));
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${cdp}`, `--user-data-dir=${prof}`, '--window-size=1366,900', '--lang=fr-FR', 'about:blank'], { stdio: 'ignore' });
@@ -20,6 +21,6 @@ await send('Network.enable');
 await send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', acceptLanguage: 'fr-FR,fr;q=0.9,en;q=0.8' });
 await send('Page.navigate', { url });
 await sleep(Number(attente));
-const r = await send('Runtime.evaluate', { expression: `location.href + '\\n=====\\n' + document.body.innerText`, returnByValue: true });
+const r = await send('Runtime.evaluate', { expression: mode === 'tout' ? `location.href + '\\n=====\\n' + document.body.textContent.replace(/[ \\t]+/g, ' ').replace(/\\n\\s*\\n+/g, '\\n')` : `location.href + '\\n=====\\n' + document.body.innerText`, returnByValue: true });
 console.log((r.result?.result?.value ?? '').slice(0, Number(max)));
 ch.kill(); process.exit(0);
