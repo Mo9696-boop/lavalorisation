@@ -9,16 +9,19 @@
  *    support lues le 2026-10-31) : seul l'e-mail privacy@netlify.com figure ;
  *  - contact de l'éditeur : contact@lavalorisation.com (boîte en service,
  *    confirmé par le propriétaire le 2026-10-31) ;
- *  - le site ne pose aucun cookie, n'emploie aucun outil de mesure d'audience
- *    ni de stockage navigateur, et ses polices sont auto-hébergées (code du
- *    site : aucun localStorage, document.cookie, script tiers ni police
- *    distante). À REVOIR le jour où le formulaire Brevo est ajouté.
+ *  - le site ne pose aucun cookie ni stockage navigateur, et ses polices sont
+ *    auto-hébergées. À REVOIR le jour où le formulaire Brevo est ajouté.
+ *  - 2026-11-29 : mesure d'audience GoatCounter ajoutée (Base.astro). Faits
+ *    lus ce jour sur goatcounter.com/help/privacy et /help/gdpr : pas de
+ *    cookie ni de stockage navigateur, ni IP ni User-Agent complet conservés,
+ *    données agrégées, aucun partage avec des tiers, serveurs Hetzner en
+ *    Finlande et en Allemagne.
  */
 import SectionPage from '../layouts/SectionPage.astro';
 
 const LINKEDIN = 'https://www.linkedin.com/in/mohamad-alhajj/';
 const CONTACT = 'contact@lavalorisation.com';
-const MISE_A_JOUR = '31 octobre 2026';
+const MISE_A_JOUR = '29 novembre 2026';
 ---
 
 <SectionPage
@@ -104,8 +107,14 @@ const MISE_A_JOUR = '31 octobre 2026';
       <h2 id="l-donnees" class="titre-bloc">Données personnelles</h2>
       <ul>
         <li>Aucun compte, aucune inscription n’est demandé pour lire le site.</li>
-        <li>Le site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</li>
-        <li>Les polices et les images sont servies par le site lui-même&nbsp;: aucune requête n’est envoyée à un service tiers pendant la lecture.</li>
+        <li>Le site ne dépose aucun cookie et n’enregistre rien dans votre navigateur.</li>
+        <li>
+          La fréquentation est mesurée avec <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>,
+          sans cookie. GoatCounter ne conserve ni votre adresse IP ni d’identifiant&nbsp;: des totaux, par exemple les pages
+          vues, le pays, le navigateur ou le site d’où vous venez. Ses données sont hébergées en Finlande et en Allemagne et ne sont
+          partagées avec personne.
+        </li>
+        <li>Les polices et les images sont servies par le site lui-même.</li>
       </ul>
       <p>
         L’hébergeur peut conserver des données techniques de connexion (adresse IP, date, page

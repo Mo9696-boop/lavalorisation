@@ -64,6 +64,18 @@ const altOg = ogImageAlt ?? (accueil ? titre : `${titre} — LaValorisation.com`
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f3ede2" />
     <slot name="head" />
+    {/* Mesure d'audience GoatCounter (2026-11-29, compte du propriétaire) :
+        sans cookie ni adresse IP conservée. Chargée seulement sur le vrai
+        domaine, pour que les essais en local ne comptent pas. */}
+    <script is:inline>
+      if (/(^|\.)lavalorisation\.com$/.test(location.hostname)) {
+        var gc = document.createElement('script');
+        gc.async = true;
+        gc.src = 'https://gc.zgo.at/count.js';
+        gc.setAttribute('data-goatcounter', 'https://lavalorisation.goatcounter.com/count');
+        document.head.appendChild(gc);
+      }
+    </script>
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
