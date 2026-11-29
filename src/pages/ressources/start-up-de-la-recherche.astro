@@ -1,0 +1,339 @@
+---
+/**
+ * /ressources/start-up-de-la-recherche — l'annuaire des start-up liées à
+ * l'enseignement supérieur et à la recherche (2026-11-29, demande du
+ * propriétaire). Données : le jeu « fr-esr-startup-esr-france » du ministère,
+ * téléchargé avec l'accord du propriétaire et rangé par
+ * outils-routine/startups.mjs dans public/donnees/startups-esr.json. Rien n'y
+ * est ajouté : le jeu n'a pas de champ « domaine », d'où les quatre filtres
+ * (établissement, région, résultat transféré, état).
+ * La page lit le fichier à la construction (chiffres, listes des filtres) et
+ * le recharge dans le navigateur pour filtrer. Les textes sont posés avec
+ * textContent : aucune donnée n'est interprétée comme du HTML.
+ */
+import { readFileSync } from 'node:fs';
+import SectionPage from '../../layouts/SectionPage.astro';
+
+type Ligne = [string, string, number, string, string[], number[], number[], string, string, string];
+const D = JSON.parse(readFileSync('public/donnees/startups-esr.json', 'utf8')) as {
+  maj: string; total: number; sansNom: number; etabs: string[]; incubs: string[]; s: Ligne[];
+};
+const fr = (n: number) => n.toLocaleString('fr-FR');
+const actives = D.s.filter((x) => x[2] === 1).length;
+const fermees = D.s.filter((x) => x[2] === 2).length;
+const avecActif = D.s.filter((x) => x[4].length > 0).length;
+const sansEtab = D.s.filter((x) => x[5].length === 0).length;
+
+const compte = <T,>(cles: T[]) => cles.reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<T, number>());
+const parEtab = compte(D.s.flatMap((x) => x[5]));
+const etabs = D.etabs.map((nom, i) => ({ i, nom, n: parEtab.get(i) ?? 0 })).filter((e) => e.n > 0);
+const regions = [...compte(D.s.map((x) => x[9]).filter(Boolean))].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+const actifs = [...compte(D.s.flatMap((x) => x[4]))].sort((a, b) => b[1] - a[1]);
+const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<SectionPage
+  titre="Start-up de la recherche"
+  description="L'annuaire des start-up liées à un établissement d'enseignement supérieur ou de recherche, d'après la liste du ministère : par établissement, région, résultat transféré et état."
+  fil={[{ href: '/ressources', label: 'Ressources' }]}
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="su">
+      <p class="su__intro">
+        La liste du ministère de l’Enseignement supérieur, de la Recherche et de l’Espace : les start-up liées à une université, une
+        école ou un organisme de recherche. Cherchez celles de votre établissement, de votre région, ou celles nées d’un
+        brevet ou d’un logiciel, pour trouver un modèle ou un partenaire.
+      </p>
+
+      <ul class="su__chiffres" aria-label="La liste en chiffres">
+        <li><b>{fr(D.s.length)}</b> start-up</li>
+        <li><b>{fr(actives)}</b> en activité</li>
+        <li><b>{fr(fermees)}</b> fermées</li>
+        <li><b>{fr(avecActif)}</b> nées d’un résultat transféré</li>
+      </ul>
+
+      <form class="su__filtres" id="su-filtres" role="search" aria-label="Chercher une start-up">
+        <label class="su__champ su__champ--large">
+          <span>Nom ou commune</span>
+          <input type="search" name="q" autocomplete="off" />
+        </label>
+        <label class="su__champ su__champ--large">
+          <span>Établissement</span>
+          <select name="etab">
+            <option value="">Tous les établissements</option>
+            {etabs.map((e) => <option value={String(e.i)}>{e.nom} ({e.n})</option>)}
+          </select>
+        </label>
+        <label class="su__champ">
+          <span>Région</span>
+          <select name="region">
+            <option value="">Toutes les régions</option>
+            {regions.map(([r, n]) => <option value={r}>{r} ({n})</option>)}
+          </select>
+        </label>
+        <label class="su__champ">
+          <span>Résultat transféré</span>
+          <select name="actif">
+            <option value="">Indifférent</option>
+            <option value="*">Tous types ({avecActif})</option>
+            {actifs.map(([a, n]) => <option value={a}>{a} ({n})</option>)}
+          </select>
+        </label>
+        <label class="su__champ">
+          <span>État</span>
+          <select name="etat">
+            <option value="">Toutes</option>
+            <option value="1">En activité ({actives})</option>
+            <option value="2">Fermées ({fermees})</option>
+          </select>
+        </label>
+      </form>
+
+      <p class="su__nb" id="su-nb" aria-live="polite">{fr(D.s.length)} start-up</p>
+      <ul class="su__liste" id="su-liste"></ul>
+      <button class="presse su__plus" id="su-plus" type="button" hidden>Afficher 50 de plus</button>
+      <noscript><p>La recherche demande JavaScript. La liste complète est sur le site du ministère (lien ci-dessous).</p></noscript>
+
+      <section class="su__lire" aria-labelledby="su-lire">
+        <h2 class="titre-bloc" id="su-lire">Ce que contient la liste</h2>
+        <p>
+          Le ministère a d’abord recensé les <b>spin-off</b> : des sociétés créées à partir d’un brevet, d’un logiciel,
+          d’un savoir-faire ou d’un matériel biologique appartenant à un établissement, et transféré par contrat. Il a
+          ensuite ajouté les autres start-up liées à la recherche publique, par exemple celles créées par des docteurs
+          ou qui ont signé un contrat de collaboration avec un laboratoire. La liste indique un résultat transféré pour
+          {' '}{fr(avecActif)} d’entre elles.
+        </p>
+        <p>
+          Pour {fr(sansEtab)} start-up, la liste ne nomme pas d’établissement.{' '}
+          {D.sansNom > 0 && <>{D.sansNom} lignes sans nom d’entreprise ne sont pas affichées.</>}
+        </p>
+        <p class="su__source donnee">
+          Source : <a href="https://www.enseignementsup-recherche.gouv.fr/fr/le-mesre-publie-une-liste-des-pres-de-4-600-entreprises-innovantes-issues-de-l-esr-100807" target="_blank" rel="noopener">annonce du ministère, 20 janvier 2026</a>{' · '}
+          <a href="https://data.enseignementsup-recherche.gouv.fr/explore/assets/fr-esr-startup-esr-france/" target="_blank" rel="noopener">le jeu de données</a>, mis à jour le {date}, consulté le 29 novembre 2026.
+        </p>
+      </section>
+    </div>
+  </div>
+</SectionPage>
+
+<script>
+  type Ligne = [string, string, number, string, string[], number[], number[], string, string, string];
+  type Donnees = { etabs: string[]; incubs: string[]; s: Ligne[] };
+
+  const PAS = 50;
+  const form = document.getElementById('su-filtres') as HTMLFormElement | null;
+  const liste = document.getElementById('su-liste');
+  const nb = document.getElementById('su-nb');
+  const plus = document.getElementById('su-plus') as HTMLButtonElement | null;
+
+  const sansAccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const el = (tag: string, cls: string, texte?: string) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  };
+
+  async function demarrer() {
+    if (!form || !liste || !nb || !plus) return;
+    let D: Donnees;
+    try {
+      D = await (await fetch('/donnees/startups-esr.json')).json();
+    } catch {
+      nb.textContent = 'La liste n’a pas pu être chargée. Rechargez la page.';
+      return;
+    }
+    const cles = D.s.map((x) => sansAccent(`${x[0]} ${x[8]}`));
+    let resultats: number[] = [];
+    let montres = 0;
+
+    const carte = (x: Ligne) => {
+      const li = el('li', 'su__carte');
+      if (x[7]) {
+        const a = el('a', 'su__nom', x[0]) as HTMLAnchorElement;
+        a.href = x[7];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.append(el('span', 'sr-only', ' (site de l’entreprise, nouvel onglet)'));
+        li.append(a);
+      } else li.append(el('span', 'su__nom', x[0]));
+      const meta = [x[8], x[9], x[1] && `créée en ${x[1]}`, x[2] === 2 ? (x[3] ? `fermée en ${x[3]}` : 'fermée') : x[2] === 1 ? 'en activité' : '']
+        .filter(Boolean)
+        .join(' · ');
+      li.append(el('p', 'su__meta donnee', meta));
+      if (x[5].length) {
+        const noms = x[5].map((i) => D.etabs[i]);
+        const vus = noms.length > 3 ? noms.slice(0, 3) : noms;
+        const reste = noms.length - vus.length;
+        li.append(el('p', 'su__ligne', `Établissements : ${vus.join(', ')}${reste ? ` et ${reste} autre${reste > 1 ? 's' : ''}` : ''}`));
+      }
+      if (x[4].length) li.append(el('p', 'su__ligne', `Résultat transféré : ${x[4].join(', ')}`));
+      if (x[6].length) li.append(el('p', 'su__ligne', `Incubateur : ${x[6].map((i) => D.incubs[i]).join(', ')}`));
+      return li;
+    };
+
+    const afficher = () => {
+      const fin = Math.min(montres + PAS, resultats.length);
+      const frag = document.createDocumentFragment();
+      for (let k = montres; k < fin; k++) frag.append(carte(D.s[resultats[k]]));
+      liste.append(frag);
+      montres = fin;
+      plus.hidden = montres >= resultats.length;
+    };
+
+    const filtrer = () => {
+      const f = new FormData(form);
+      const q = sansAccent(String(f.get('q') ?? '').trim());
+      const etab = String(f.get('etab') ?? '');
+      const region = String(f.get('region') ?? '');
+      const actif = String(f.get('actif') ?? '');
+      const etat = String(f.get('etat') ?? '');
+      resultats = [];
+      D.s.forEach((x, i) => {
+        if (q && !cles[i].includes(q)) return;
+        if (etab && !x[5].includes(Number(etab))) return;
+        if (region && x[9] !== region) return;
+        if (actif === '*' && x[4].length === 0) return;
+        if (actif && actif !== '*' && !x[4].includes(actif)) return;
+        if (etat && x[2] !== Number(etat)) return;
+        resultats.push(i);
+      });
+      nb.textContent = `${resultats.length.toLocaleString('fr-FR')} start-up`;
+      liste.replaceChildren();
+      montres = 0;
+      afficher();
+    };
+
+    form.addEventListener('input', filtrer);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      filtrer();
+    });
+    plus.addEventListener('click', afficher);
+    filtrer();
+  }
+  demarrer();
+</script>
+
+<style>
+  .su {
+    max-width: 80ch;
+    padding-block: var(--e-8) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .su__intro {
+    max-width: 72ch;
+    margin: 0 0 var(--e-6);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .su__chiffres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2) var(--e-6);
+    margin: 0 0 var(--e-8);
+    padding: 0;
+    list-style: none;
+    font-family: var(--f-titre);
+  }
+  .su__chiffres b {
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .su__filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--e-4);
+    margin: 0 0 var(--e-6);
+    padding: var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .su__champ {
+    display: grid;
+    gap: var(--e-1);
+    min-width: 0;
+  }
+  .su__champ--large {
+    grid-column: 1 / -1;
+  }
+  .su__champ span {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-sm);
+  }
+  .su__champ input,
+  .su__champ select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-1, 4px);
+    background: var(--n-0);
+    color: var(--texte);
+    font: inherit;
+  }
+  .su__champ input:focus-visible,
+  .su__champ select:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 1px;
+  }
+  .su__nb {
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .su__liste {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .su__liste :global(.su__carte) {
+    padding: var(--e-3) var(--e-4);
+    border-bottom: 1px solid var(--filet);
+  }
+  .su__liste :global(.su__nom) {
+    font-family: var(--f-titre);
+    font-size: var(--t-md);
+    font-weight: 800;
+    color: var(--texte);
+    text-underline-offset: 3px;
+  }
+  .su__liste :global(.su__meta) {
+    margin: var(--e-1) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .su__liste :global(.su__ligne) {
+    margin: var(--e-1) 0 0;
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .su__plus {
+    margin-top: var(--e-5);
+    padding: var(--e-3) var(--e-5);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .su__lire {
+    max-width: 72ch;
+    margin-top: var(--e-12);
+    line-height: var(--i-prose);
+  }
+  .su__lire .titre-bloc {
+    margin: 0 0 var(--e-4);
+  }
+  .su__source {
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .su__source a {
+    color: inherit;
+  }
+</style>

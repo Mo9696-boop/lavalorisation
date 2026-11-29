@@ -553,6 +553,7 @@ export const ARCHITECTURE: Menu[] = [
       { slug: 'entreprises-marches', titre: 'Entreprises et marchés', chapo: 'Les entreprises déjà présentes sur un marché.', accent: RES, sous: [], page: true },
       { slug: 'reseaux-communautes', titre: 'Réseaux et communautés', chapo: 'Réseau SATT, France Biotech, Deeptech Tandem, Valodeck et EURAXESS.', accent: RES, sous: [], page: true },
       /* Pas des familles d'outils : des pages à part (src/pages/ressources/*.astro). */
+      { slug: 'start-up-de-la-recherche', titre: 'Start-up de la recherche', chapo: 'La liste du ministère, par établissement, région, résultat transféré et état.', accent: RES, sous: [], lien: '/ressources/start-up-de-la-recherche' },
       { slug: 'trouver-un-partenaire', titre: 'Trouver un partenaire', chapo: 'Une entreprise en Europe, une technologie issue d’un laboratoire, ou une équipe pour un projet de recherche.', accent: RES, sous: [], lien: '/ressources/trouver-un-partenaire' },
       { slug: 'contrats-types', titre: 'Contrats-types', chapo: 'Les modèles officiels pour collaborer avec une entreprise, protéger un échange, concéder une licence ou monter un consortium.', accent: RES, sous: [], lien: '/ressources/contrats-types' },
       { slug: 'formation', titre: 'Se former', chapo: 'Les cours gratuits de l’Académie de l’OMPI et les formations du Réseau C.U.R.I.E.', accent: RES, sous: [], page: true },

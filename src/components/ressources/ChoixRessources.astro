@@ -19,6 +19,9 @@ import ChaineRessources from './ChaineRessources.astro';
 import { famillesPeuplees, toutesLesRessources, urlFamille } from '../../lib/ressources';
 import { NB_CONTRATS } from '../../lib/contrats-types';
 import { NB_PISTES } from '../../lib/partenaires';
+import { readFileSync } from 'node:fs';
+/* Le nombre affiché vient du fichier de l'annuaire (outils-routine/startups.mjs). */
+const NB_STARTUPS = (JSON.parse(readFileSync('public/donnees/startups-esr.json', 'utf8')) as { s: unknown[] }).s.length;
 
 const tout = await toutesLesRessources();
 const peuplees = await famillesPeuplees();
@@ -61,6 +64,15 @@ const peuplees = await famillesPeuplees();
                   </svg>
                   <span class="choix__question">Où trouver un partenaire ou une technologie ?</span>
                   <span class="choix__nb donnee">{NB_PISTES}<span class="sr-only"> pistes</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="choix__q" href="/ressources/start-up-de-la-recherche">
+                  <svg class="choix__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 3c3 2 5 6 4 11h-8C7 9 9 5 12 3zM8 14l-3 3h4M16 14l3 3h-4M10 19h4M12 9.5v.01" />
+                  </svg>
+                  <span class="choix__question">Quelles start-up sont nées de la recherche ?</span>
+                  <span class="choix__nb donnee">{NB_STARTUPS.toLocaleString('fr-FR')}<span class="sr-only"> start-up</span></span>
                 </a>
               </li>
             </ul>
