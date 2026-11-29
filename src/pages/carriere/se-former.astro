@@ -1,0 +1,149 @@
+---
+/**
+ * /carriere/se-former — diplômes, formations courtes et certification RTTP
+ * pour travailler dans la valorisation (2026-11-29, demande du propriétaire).
+ * La suite des fiches métiers. Données et sources : src/lib/se-former.ts.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+import { VOIES } from '../../lib/se-former';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'carriere')!;
+const cat = menu.categories.find((c) => c.slug === 'se-former')!;
+const hote = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+
+<SectionPage
+  titre={cat.titre}
+  description="Les masters, les formations courtes et la certification internationale RTTP pour travailler dans la valorisation de la recherche."
+  fil={[{ href: '/carriere', label: menu.titre }]}
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="sf">
+      <p class="sf__intro">
+        Comment se former aux métiers de la valorisation : un master, une validation de son expérience, des
+        formations de quelques jours, ou la certification internationale du métier. Pour chaque formation : qui
+        l’organise, le format, et ce qu’on y apprend. Pour choisir d’abord un métier :{' '}
+        <a href="/carriere/metiers-et-parcours">les fiches métiers</a>.
+      </p>
+
+      <nav class="sf__sommaire" aria-label="Voies">
+        <ul>
+          {VOIES.map((v) => (
+            <li><a href={`#${v.id}`}>{v.titre}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      {
+        VOIES.map((v) => (
+          <section class="sf__voie" id={v.id} aria-labelledby={`t-${v.id}`}>
+            <h2 class="titre-bloc" id={`t-${v.id}`}>{v.titre}</h2>
+            <p class="sf__voie-intro">{v.intro}</p>
+            <ul class="sf__liste">
+              {v.formations.map((f) => (
+                <li class="sf__carte">
+                  {f.interne ? (
+                    <a class="sf__titre" href={f.href}>{f.titre}</a>
+                  ) : (
+                    <a class="sf__titre" href={f.href} target="_blank" rel="noopener">
+                      {f.titre}
+                      <span class="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  )}
+                  <p class="sf__par donnee">{f.interne ? f.par : `${f.par} · ${hote(f.href)}`}</p>
+                  <p class="sf__ce">{f.ce}</p>
+                  {f.faits.length > 0 && (
+                    <ul class="sf__faits">
+                      {f.faits.map((x) => <li>{x}</li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <p class="sf__verif donnee">Pages officielles consultées le 29 novembre 2026.</p>
+    </div>
+  </div>
+</SectionPage>
+
+<style>
+  .sf {
+    max-width: 72ch;
+    padding-block: var(--e-8) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .sf__intro {
+    margin: 0 0 var(--e-6);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .sf__intro a,
+  .sf__sommaire a {
+    color: var(--primaire-texte);
+  }
+  .sf__sommaire ul {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sf__sommaire a {
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .sf__voie .titre-bloc {
+    margin: var(--e-12) 0 var(--e-2);
+  }
+  .sf__voie-intro {
+    margin: 0 0 var(--e-4);
+    line-height: var(--i-prose);
+  }
+  .sf__liste {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sf__carte {
+    padding: var(--e-4) var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .sf__titre {
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: var(--i-titre);
+    color: var(--texte);
+    text-underline-offset: 3px;
+  }
+  .sf__par {
+    margin: var(--e-1) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .sf__ce {
+    margin: var(--e-2) 0 0;
+    line-height: var(--i-interface);
+  }
+  .sf__faits {
+    margin: var(--e-3) 0 0;
+    padding-left: 1.2em;
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .sf__verif {
+    margin: var(--e-12) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

@@ -458,6 +458,15 @@ export const ARCHITECTURE: Menu[] = [
         sous: [],
         metiers: true,
       },
+      /* Page à part : src/pages/carriere/se-former.astro. */
+      {
+        slug: 'se-former',
+        titre: 'Se former à la valorisation',
+        chapo: 'Masters, formations courtes et certification internationale RTTP.',
+        accent: CAR,
+        sous: [],
+        page: true,
+      },
       {
         slug: 'cabinets-de-recrutement',
         titre: 'Cabinets de recrutement',

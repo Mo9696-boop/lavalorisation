@@ -682,7 +682,8 @@ const teinteGroupe =
             {/* Écosystème : « N organisations » sur chacune des six familles,
                 plutôt qu'un libellé par famille, parfois très long (« réseaux
                 professionnels et portails et opérateurs nationaux »). */}
-            {categoriesAvecCompte.filter(({ c }) => !c.page).map(({ c, compte, types, vide }) => (
+            {/* Carrière : « Se former » a sa propre page, mais garde sa carte. */}
+            {categoriesAvecCompte.filter(({ c }) => !c.page || carriere).map(({ c, compte, types, vide }) => (
               <BoutonNav
                 href={`/${menu!.slug}/${c.slug}`}
                 titre={c.titre}
@@ -876,6 +877,9 @@ const teinteGroupe =
                 Familles et intitulés d'après le référentiel des métiers du{' '}
                 <a href="/organisation/organisme-reseau-curie">Réseau C.U.R.I.E.</a> ; chaque fiche
                 donne ses équivalences officielles (REFERENS III, ROME, APEC, ONISEP) et ses sources.
+              </p>
+              <p class="metiers-former">
+                Pour y entrer : <a href="/carriere/se-former">les masters, formations courtes et la certification RTTP</a>.
               </p>
             </>
           )}
@@ -1560,6 +1564,14 @@ const teinteGroupe =
   .metiers-provenance a {
     color: inherit;
     text-underline-offset: 3px;
+  }
+  .metiers-former {
+    margin: var(--e-4) 0 0;
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .metiers-former a {
+    color: var(--primaire-texte);
   }
   .metiers-provenance a:hover {
     color: var(--primaire-texte);
