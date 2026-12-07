@@ -1,0 +1,244 @@
+---
+/**
+ * Carte des start-up de la recherche (2026-12-07). Une bulle par commune,
+ * d'aire proportionnelle au nombre de start-up (rayon ∝ racine). Fond :
+ * régions et départements de métropole (Etalab, contours 2025 à 1 000 m),
+ * projetés par outils-routine/carte.mjs dans src/data/carte-startups.json.
+ *
+ * Interactions : infobulle sur chaque bulle et chaque région ; trois vues
+ * (toutes, en activité, nées d'un résultat transféré) qui redimensionnent les
+ * bulles ; un clic sur une bulle ouvre l'annuaire filtré sur la commune.
+ * Les 25 premières communes sont focalisables au clavier ; toutes sont dans
+ * le tableau « Voir les données ».
+ */
+import '../../styles/graphiques.css';
+import carte from '../../data/carte-startups.json';
+
+interface Props {
+  /** Totaux par région (toutes les start-up, avec ou sans commune). */
+  parRegion: Record<string, number>;
+}
+const { parRegion } = Astro.props;
+const fr = (n: number) => n.toLocaleString('fr-FR');
+const RMAX = 30;
+const kRayon = RMAX / Math.sqrt(carte.villes[0]?.n ?? 1);
+const rayon = (n: number) => (n > 0 ? Math.max(2.2, Math.sqrt(n) * kRayon) : 0);
+/* Les petites bulles par-dessus les grandes. */
+const villes = [...carte.villes].sort((a, b) => b.n - a.n);
+const focalisables = new Set(villes.slice(0, 25).map((v) => v.code));
+const placees = villes.reduce((s, v) => s + v.n, 0);
+const legendeTailles = [500, 100, 10];
+---
+
+<div class="carte" data-ib-zone data-carte>
+  <div class="carte__vues" role="group" aria-label="Quelles start-up afficher">
+    <button type="button" class="carte__vue" data-vue="n" aria-pressed="true">Toutes</button>
+    <button type="button" class="carte__vue" data-vue="actives" aria-pressed="false">En activité</button>
+    <button type="button" class="carte__vue" data-vue="spin" aria-pressed="false">Nées d’un résultat transféré</button>
+  </div>
+  <div class="carte__cadre">
+    <svg viewBox={`0 0 ${carte.largeur} ${carte.hauteur}`} class="carte__svg" role="img" aria-label={`Carte de France métropolitaine : ${fr(placees)} start-up placées dans ${fr(villes.length)} communes. Liste complète dans « Voir les données ».`}>
+      <g class="carte__regions">
+        {
+          carte.regions.map((r) => (
+            <path
+              d={r.d}
+              class="carte__region"
+              data-ib={JSON.stringify({ t: r.nom, l: [`${fr(parRegion[r.nom] ?? 0)} start-up dans la région`] })}
+            />
+          ))
+        }
+      </g>
+      <g class="carte__deps" aria-hidden="true">
+        {carte.departements.map((d) => <path d={d} />)}
+      </g>
+      <g class="carte__bulles">
+        {
+          villes.map((v) => {
+            const info = JSON.stringify({
+              t: v.nom,
+              l: [`${fr(v.n)} start-up`, `${fr(v.actives)} en activité`, `${fr(v.spin)} nées d’un résultat transféré`, 'Cliquer pour les voir'],
+            });
+            const href = `/ressources/start-up-de-la-recherche?q=${encodeURIComponent(v.nom)}`;
+            return (
+              <a
+                href={href}
+                data-ib={info}
+                tabindex={focalisables.has(v.code) ? undefined : '-1'}
+                aria-label={`${v.nom} : ${fr(v.n)} start-up`}
+              >
+                <circle
+                  class="carte__bulle g-anim"
+                  cx={v.x}
+                  cy={v.y}
+                  r={rayon(v.n).toFixed(1)}
+                  data-n={v.n}
+                  data-actives={v.actives}
+                  data-spin={v.spin}
+                />
+              </a>
+            );
+          })
+        }
+      </g>
+      <g class="carte__echelle" aria-hidden="true" transform={`translate(8 ${Math.round(carte.hauteur * 0.6)})`}>
+        {
+          legendeTailles.map((n, i) => {
+            const r = rayon(n);
+            return (
+              <g>
+                <circle cx="40" cy={110 - r} r={r} class="carte__bulle-legende" />
+                <line x1="40" x2="96" y1={110 - 2 * r} y2={110 - 2 * r} stroke="var(--g-axe)" stroke-width="1" />
+                <text x="102" y={110 - 2 * r + 5} class="carte__texte">{fr(n)}</text>
+              </g>
+            );
+          })
+        }
+        <text x="0" y="138" class="carte__texte">start-up par commune</text>
+      </g>
+    </svg>
+  </div>
+  <p class="carte__taille">La surface de chaque bulle est proportionnelle au nombre de start-up de la commune.</p>
+  <p class="carte__outremer">
+    Outre-mer :{' '}
+    {carte.outreMer.map((o, i) => <>{i > 0 && ' · '}{o.region}{' '}<b>{fr(o.n)}</b></>)}.
+    {carte.sansCode > 0 && <> {fr(carte.sansCode + carte.horsCarte)} start-up sans commune exploitable ne sont pas placées.</>}
+  </p>
+  <details class="graph__donnees">
+    <summary>Voir les données ({fr(villes.length)} communes)</summary>
+    <table>
+      <caption class="sr-only">Nombre de start-up de la recherche par commune</caption>
+      <thead><tr><th scope="col">Commune</th><th scope="col">Start-up</th><th scope="col">En activité</th><th scope="col">Nées d’un résultat transféré</th></tr></thead>
+      <tbody>
+        {villes.map((v) => <tr><td>{v.nom}</td><td>{fr(v.n)}</td><td>{fr(v.actives)}</td><td>{fr(v.spin)}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<script>
+  import '../../scripts/infobulle';
+
+  document.querySelectorAll<HTMLElement>('[data-carte]').forEach((carte) => {
+    const bulles = [...carte.querySelectorAll<SVGCircleElement>('.carte__bulle')];
+    const max = Math.max(...bulles.map((b) => Number(b.dataset.n)));
+    const k = 30 / Math.sqrt(max);
+    const boutons = carte.querySelectorAll<HTMLButtonElement>('[data-vue]');
+    boutons.forEach((bouton) =>
+      bouton.addEventListener('click', () => {
+        const vue = bouton.dataset.vue as 'n' | 'actives' | 'spin';
+        boutons.forEach((b) => b.setAttribute('aria-pressed', String(b === bouton)));
+        for (const b of bulles) {
+          const n = Number(b.dataset[vue]);
+          b.setAttribute('r', n > 0 ? Math.max(2.2, Math.sqrt(n) * k).toFixed(1) : '0');
+        }
+      }),
+    );
+  });
+</script>
+
+<style>
+  .carte__vues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-3);
+  }
+  .carte__vue {
+    min-height: 40px;
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid var(--n-300);
+    border-radius: 999px;
+    background: var(--n-0);
+    color: var(--texte);
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .carte__vue[aria-pressed='true'] {
+    border-color: var(--g-serie);
+    background: var(--g-serie);
+    color: #fff;
+  }
+  .carte__vue:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .carte__cadre {
+    max-width: 760px;
+  }
+  .carte__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .carte__region {
+    fill: var(--g-fond-carte);
+    stroke: var(--g-trait-carte);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .carte__region:hover,
+  .carte__region:global(.est-survole) {
+    fill: #e2d9c8;
+  }
+  .carte__deps path {
+    fill: none;
+    stroke: var(--g-trait-carte);
+    stroke-width: 0.8;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .carte__bulle {
+    fill: var(--g-serie);
+    fill-opacity: 0.55;
+    stroke: var(--g-trait-carte);
+    stroke-width: 1;
+    cursor: pointer;
+  }
+  .carte__bulles a:hover .carte__bulle,
+  .carte__bulles a:global(.est-survole) .carte__bulle,
+  .carte__bulles a:focus-visible .carte__bulle {
+    fill-opacity: 0.95;
+    stroke: var(--n-900);
+    stroke-width: 1.5;
+  }
+  .carte__bulles a:focus-visible {
+    outline: none;
+  }
+  .carte__bulle-legende {
+    fill: none;
+    stroke: var(--g-axe);
+    stroke-width: 1;
+  }
+  .carte__texte {
+    font-family: var(--f-donnee);
+    font-size: 15px;
+    fill: var(--texte-2);
+  }
+  .carte__taille {
+    display: none;
+    margin: var(--e-2) 0 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  @media (max-width: 40rem) {
+    .carte__echelle {
+      display: none;
+    }
+    .carte__taille {
+      display: block;
+    }
+  }
+  .carte__outremer {
+    margin: var(--e-3) 0 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+  }
+  .carte__outremer b {
+    color: var(--texte);
+  }
+</style>

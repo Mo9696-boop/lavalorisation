@@ -54,6 +54,8 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
         <li><b>{fr(avecActif)}</b> nées d’un résultat transféré</li>
       </ul>
 
+      <p class="su__carte-lien"><a href="/ressources/chiffres#t-carte">Voir la carte de France des start-up</a></p>
+
       <form class="su__filtres" id="su-filtres" role="search" aria-label="Chercher une start-up">
         <label class="su__champ su__champ--large">
           <span>Nom ou commune</span>
@@ -206,6 +208,14 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
       afficher();
     };
 
+    /* Arrivée depuis la carte (?q=Grenoble) ou un lien partagé : on préremplit. */
+    const params = new URLSearchParams(location.search);
+    for (const nom of ['q', 'etab', 'region', 'actif', 'etat']) {
+      const v = params.get(nom);
+      const champ = form.elements.namedItem(nom) as HTMLInputElement | HTMLSelectElement | null;
+      if (v && champ) champ.value = v;
+    }
+
     form.addEventListener('input', filtrer);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -242,6 +252,14 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
     font-size: var(--t-2xl);
     font-weight: 800;
     font-variant-numeric: tabular-nums;
+  }
+  .su__carte-lien {
+    margin: calc(-1 * var(--e-4)) 0 var(--e-6);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .su__carte-lien a {
+    color: var(--primaire-texte);
   }
   .su__filtres {
     display: grid;

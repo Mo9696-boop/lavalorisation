@@ -1,0 +1,493 @@
+---
+/**
+ * /ressources/prime-inventeur — simulateur de la rémunération d'un agent
+ * public inventeur (2026-12-07, demande du propriétaire).
+ *
+ * Règles lues sur Légifrance le 7 décembre 2026 (versions en vigueur) :
+ *  - Code de la propriété intellectuelle, art. R.611-14-1 (rédaction du
+ *    décret n° 2023-1321, en vigueur depuis le 1er janvier 2024) : prime
+ *    d'intéressement = 50 % de la base, dans la limite du traitement brut
+ *    annuel du 2e chevron du groupe hors échelle D, puis 25 % au-delà ;
+ *    base = revenus HT perçus dans l'année − frais directs (de l'année et des
+ *    années antérieures non encore déduits), × coefficient de l'agent ;
+ *    prime au brevet versée 20 % un an après le premier dépôt, le reste à la
+ *    signature d'une licence ou d'une cession ;
+ *  - arrêté du 26 septembre 2005 : prime au brevet fixée à 3 000 € ;
+ *  - décret n° 85-1148, art. 6 : HE D 2e chevron = 72 719,36 € par an ;
+ *  - Code de la recherche, art. R.532-1 (agents de l'État) et D.532-2 à
+ *    D.532-6 (logiciels, obtentions végétales : même calcul, sans prime au
+ *    brevet).
+ * Le texte se lit de deux façons pour le plafond ; le simulateur applique
+ * 50 % à la part de la base jusqu'au plafond, 25 % au-delà, et le dit.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import '../../styles/graphiques.css';
+
+const PLAFOND = 72719.36;
+const PRIME_BREVET = 3000;
+const euros = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const SOURCES = [
+  { t: 'Code de la propriété intellectuelle, art. R.611-11 à R.611-14-1', u: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069414/LEGISCTA000006191153/' },
+  { t: 'Arrêté du 26 septembre 2005 (prime au brevet : 3 000 €)', u: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000263495' },
+  { t: 'Décret n° 85-1148, art. 6 (traitement du groupe hors échelle D)', u: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000872483' },
+  { t: 'Code de la recherche, art. R.532-1 et D.532-2 à D.532-6', u: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006071190/LEGISCTA000048771998/' },
+  { t: 'Décret n° 2023-1321 (réforme en vigueur depuis le 1er janvier 2024)', u: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048709359' },
+];
+---
+
+<SectionPage
+  titre="Combien touche un chercheur inventeur ?"
+  description="Simulateur : la prime d'intéressement et la prime au brevet d'un agent public auteur d'une invention, d'après le Code de la propriété intellectuelle."
+  fil={[{ href: '/ressources', label: 'Ressources' }]}
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="pi">
+      <p class="pi__intro">
+        Un agent public de l’État ou de l’un de ses établissements (université, organisme de recherche) qui invente
+        dans le cadre de ses missions reçoit deux primes : une part des revenus que son établissement tire de
+        l’invention, chaque année, et une prime au brevet. Entrez les montants d’une année pour calculer la vôtre.
+      </p>
+
+      <div class="pi__outil">
+        <form class="pi__form" id="pi-form" aria-describedby="pi-aide">
+          <label class="pi__champ">
+            <span>Revenus perçus par l’établissement cette année, hors taxes</span>
+            <span class="pi__saisie"><input type="text" inputmode="decimal" name="revenus" value="100 000" autocomplete="off" /><b>€</b></span>
+            <small>Redevances de licence, prix de cession…</small>
+          </label>
+          <label class="pi__champ">
+            <span>Frais directs à déduire</span>
+            <span class="pi__saisie"><input type="text" inputmode="decimal" name="frais" value="10 000" autocomplete="off" /><b>€</b></span>
+            <small>Frais de brevet, par exemple, y compris ceux des années passées pas encore déduits.</small>
+          </label>
+          <label class="pi__champ">
+            <span>Votre part dans l’invention</span>
+            <span class="pi__saisie"><input type="text" inputmode="decimal" name="part" value="100" autocomplete="off" /><b>%</b></span>
+            <small>100 % si vous êtes seul inventeur. À plusieurs, chaque part est fixée avant le premier versement.</small>
+          </label>
+          <p class="pi__erreur" id="pi-erreur" role="alert" hidden></p>
+          <p class="pi__aide" id="pi-aide">Le calcul se fait à chaque frappe. Rien n’est envoyé : tout reste dans votre navigateur.</p>
+        </form>
+
+        <div class="pi__resultat" aria-live="polite">
+          <p class="pi__etiquette">Votre prime d’intéressement pour l’année</p>
+          <p class="pi__total" id="pi-total">—</p>
+          <p class="pi__charges">Montant « charges comprises » : la somme versée est plus faible.</p>
+
+          <div class="pi__decomp" data-ib-zone>
+            <div class="pi__barre" id="pi-barre" aria-hidden="true">
+              <span class="pi__seg pi__seg--50" id="pi-seg50" data-ib=""></span>
+              <span class="pi__seg pi__seg--25" id="pi-seg25" data-ib=""></span>
+            </div>
+            <dl class="pi__lignes">
+              <div><dt>Base de calcul</dt><dd id="pi-base">—</dd></div>
+              <div><dt><span class="graph__pastille" style="background:var(--g-serie)"></span>50 % de la base jusqu’à {euros(PLAFOND)}</dt><dd id="pi-p50">—</dd></div>
+              <div><dt><span class="graph__pastille" style="background:var(--g-serie-doux)"></span>25 % de la base au-delà</dt><dd id="pi-p25">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <section class="pi__bloc graph" aria-labelledby="t-courbe">
+        <h2 class="graph__titre" id="t-courbe">Comment la prime évolue avec les revenus</h2>
+        <p class="graph__sous">
+          La prime suit la base à 50 % jusqu’à {euros(PLAFOND)}, puis à 25 %. Le point bleu, c’est votre cas.
+        </p>
+        <div class="pi__courbe" data-ib-zone>
+          <svg viewBox="0 0 1000 320" id="pi-svg" role="img" aria-label="Courbe de la prime d’intéressement selon la base de calcul : pente de 50 % jusqu’au plafond, puis de 25 %."></svg>
+        </div>
+      </section>
+
+      <section class="pi__bloc" aria-labelledby="t-brevet">
+        <h2 class="graph__titre" id="t-brevet">La prime au brevet : {euros(PRIME_BREVET)}</h2>
+        <p class="graph__sous">Une somme fixe, multipliée par votre part dans l’invention, versée en deux fois.</p>
+        <ol class="pi__etapes">
+          <li>
+            <b id="pi-b1">{euros(PRIME_BREVET * 0.2)}</b>
+            <span>un an après le premier dépôt de la demande de brevet (20 %)</span>
+          </li>
+          <li>
+            <b id="pi-b2">{euros(PRIME_BREVET * 0.8)}</b>
+            <span>à la signature d’une licence d’exploitation ou d’une cession du brevet (le reste)</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pi__bloc" aria-labelledby="t-savoir">
+        <h2 class="graph__titre" id="t-savoir">Ce qu’il faut savoir</h2>
+        <ul class="pi__liste">
+          <li>La prime d’intéressement est versée chaque année, avec des avances possibles en cours d’année.</li>
+          <li>Elle continue après un départ ou la retraite, tant que l’invention rapporte.</li>
+          <li>Elle s’ajoute au salaire, sans autre plafond.</li>
+          <li>Logiciels et obtentions végétales : même calcul, sans prime au brevet.</li>
+          <li>Un contrat ou un règlement plus favorable de votre établissement l’emporte.</li>
+          <li>
+            Le texte peut se lire de deux façons pour le plafond. Ce simulateur applique 50 % à la part de la base
+            jusqu’à {euros(PLAFOND)} et 25 % au-delà. Votre service de valorisation confirme le calcul retenu.
+          </li>
+          <li>Le plafond suit la valeur du point d’indice de la fonction publique : il change si elle change.</li>
+        </ul>
+        <p class="pi__lien">
+          Pour la suite : <a href="/qui-contacter?situation=invention">qui contacter quand on a un résultat à protéger</a>.
+        </p>
+      </section>
+
+      <section class="pi__bloc" aria-labelledby="t-sources">
+        <h2 class="graph__titre" id="t-sources">Les textes</h2>
+        <ul class="pi__sources">
+          {SOURCES.map((s) => <li><a href={s.u} target="_blank" rel="noopener">{s.t}</a></li>)}
+        </ul>
+        <p class="pi__verif donnee">Textes en vigueur lus sur Légifrance le 7 décembre 2026. Information générale, pas un conseil juridique.</p>
+      </section>
+    </div>
+  </div>
+</SectionPage>
+
+<script define:vars={{ PLAFOND, PRIME_BREVET }}>
+  window.__PI = { PLAFOND, PRIME_BREVET };
+</script>
+
+<script>
+  import '../../scripts/infobulle';
+
+  const { PLAFOND, PRIME_BREVET } = (window as unknown as { __PI: { PLAFOND: number; PRIME_BREVET: number } }).__PI;
+  const euros = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const $ = (id: string) => document.getElementById(id)!;
+  const form = $('pi-form') as HTMLFormElement;
+  const erreur = $('pi-erreur');
+  const svg = $('pi-svg') as unknown as SVGSVGElement;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const nombre = (v: FormDataEntryValue | null) => {
+    const t = String(v ?? '').replace(/[\s  ]/g, '').replace(',', '.');
+    if (t === '') return 0;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
+  };
+  const prime = (base: number) => {
+    const p50 = 0.5 * Math.min(base, PLAFOND);
+    const p25 = 0.25 * Math.max(base - PLAFOND, 0);
+    return { p50, p25, total: p50 + p25 };
+  };
+  const el = (tag: string, attrs: Record<string, string | number>) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    return e;
+  };
+
+  function courbe(base: number) {
+    const W = 1000, H = 320, g = 90, b = 40, h0 = 16;
+    const xmax = Math.max(250000, Math.ceil((base * 1.25) / 50000) * 50000);
+    const ymax = prime(xmax).total * 1.08;
+    const X = (v: number) => g + (v / xmax) * (W - g - 16);
+    const Y = (v: number) => H - b - (v / ymax) * (H - b - h0);
+    svg.replaceChildren();
+    const pasX = xmax / 5;
+    for (let i = 0; i <= 5; i++) {
+      const v = i * pasX;
+      svg.append(el('line', { x1: X(v), x2: X(v), y1: h0, y2: H - b, stroke: i ? 'var(--g-grille)' : 'var(--g-axe)', 'stroke-width': 1 }));
+      const t = el('text', { x: X(v), y: H - 12, 'text-anchor': 'middle', class: 'pi__ax' });
+      t.textContent = `${Math.round(v / 1000)} k€`;
+      svg.append(t);
+    }
+    const pasY = Math.ceil(ymax / 4 / 10000) * 10000;
+    for (let v = 0; v <= ymax; v += pasY) {
+      svg.append(el('line', { x1: g, x2: W - 16, y1: Y(v), y2: Y(v), stroke: v ? 'var(--g-grille)' : 'var(--g-axe)', 'stroke-width': 1 }));
+      const t = el('text', { x: g - 10, y: Y(v) + 5, 'text-anchor': 'end', class: 'pi__ax' });
+      t.textContent = `${Math.round(v / 1000)} k€`;
+      svg.append(t);
+    }
+    /* Le plafond : un trait vertical discret et son nom. */
+    svg.append(el('line', { x1: X(PLAFOND), x2: X(PLAFOND), y1: h0, y2: H - b, stroke: 'var(--g-axe)', 'stroke-dasharray': '4 4', 'stroke-width': 1 }));
+    const tp = el('text', { x: X(PLAFOND) + 8, y: h0 + 14, class: 'pi__ax' });
+    tp.textContent = 'plafond : 50 % → 25 %';
+    svg.append(tp);
+    svg.append(el('path', { d: `M${X(0)} ${Y(0)}L${X(PLAFOND)} ${Y(prime(PLAFOND).total)}L${X(xmax)} ${Y(prime(xmax).total)}`, fill: 'none', stroke: 'var(--g-serie)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    const p = prime(base);
+    const point = el('circle', {
+      cx: X(base), cy: Y(p.total), r: 9, fill: 'var(--g-serie)', stroke: 'var(--n-0)', 'stroke-width': 3, tabindex: 0,
+      'data-ib': JSON.stringify({ t: 'Votre cas', l: [`Base : ${euros(base)}`, `Prime : ${euros(p.total)}`] }),
+      'aria-label': `Votre cas : base ${euros(base)}, prime ${euros(p.total)}`,
+    });
+    svg.append(point);
+  }
+
+  function calculer() {
+    const f = new FormData(form);
+    const revenus = nombre(f.get('revenus'));
+    const frais = nombre(f.get('frais'));
+    const part = nombre(f.get('part'));
+    if ([revenus, frais, part].some((n) => Number.isNaN(n) || n < 0) || part > 100) {
+      erreur.textContent = 'Entrez des montants positifs, et une part entre 0 et 100 %.';
+      erreur.hidden = false;
+      return;
+    }
+    erreur.hidden = true;
+    const base = Math.max(revenus - frais, 0) * (part / 100);
+    const p = prime(base);
+    $('pi-total').textContent = euros(p.total);
+    $('pi-base').textContent = euros(base);
+    $('pi-p50').textContent = euros(p.p50);
+    $('pi-p25').textContent = euros(p.p25);
+    const s50 = $('pi-seg50'), s25 = $('pi-seg25');
+    s50.style.flexGrow = String(p.p50 || 0);
+    s25.style.flexGrow = String(p.p25 || 0);
+    s25.style.display = p.p25 > 0 ? '' : 'none';
+    s50.style.display = p.p50 > 0 ? '' : 'none';
+    s50.dataset.ib = JSON.stringify({ t: 'Part à 50 %', l: [euros(p.p50), `sur ${euros(Math.min(base, PLAFOND))} de base`] });
+    s25.dataset.ib = JSON.stringify({ t: 'Part à 25 %', l: [euros(p.p25), `sur ${euros(Math.max(base - PLAFOND, 0))} de base`] });
+    $('pi-b1').textContent = euros(PRIME_BREVET * 0.2 * (part / 100));
+    $('pi-b2').textContent = euros(PRIME_BREVET * 0.8 * (part / 100));
+    courbe(base);
+  }
+
+  form.addEventListener('input', calculer);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    calculer();
+  });
+  calculer();
+</script>
+
+<style>
+  .pi {
+    max-width: 60rem;
+    padding-block: var(--e-8) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .pi__intro {
+    max-width: 66ch;
+    margin: 0 0 var(--e-8);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .pi__outil {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--e-6);
+    padding: var(--e-6);
+    border: var(--trait, 2px) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .pi__form {
+    min-width: 0;
+    display: grid;
+    gap: var(--e-5);
+    align-content: start;
+  }
+  .pi__champ {
+    display: grid;
+    gap: var(--e-1);
+  }
+  .pi__champ > span:first-child {
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-size: var(--t-sm);
+  }
+  .pi__champ small {
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+    line-height: 1.4;
+  }
+  .pi__saisie {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--bordure-champ);
+    border-radius: 6px;
+    background: #fff;
+  }
+  .pi__saisie:focus-within {
+    outline: 3px solid var(--primaire);
+    outline-offset: 1px;
+  }
+  .pi__saisie input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    border: 0;
+    background: transparent;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte);
+    outline: none;
+  }
+  .pi__saisie b {
+    padding: 0 0.8rem;
+    font-family: var(--f-titre);
+    color: var(--texte-2);
+  }
+  .pi__erreur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    color: var(--statut-perime-texte);
+  }
+  .pi__aide {
+    margin: 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .pi__resultat {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--e-2);
+    padding: var(--e-5);
+    border-radius: var(--r-2);
+    background: var(--n-100);
+  }
+  .pi__etiquette {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .pi__total {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.8rem, 7vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--g-serie);
+  }
+  .pi__charges {
+    margin: 0 0 var(--e-3);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+  .pi__barre {
+    display: flex;
+    gap: 2px;
+    height: 22px;
+    margin-bottom: var(--e-3);
+  }
+  .pi__seg {
+    display: block;
+    min-width: 3px;
+    flex-basis: 0;
+    pointer-events: auto;
+  }
+  .pi__barre {
+    pointer-events: auto;
+  }
+  .pi__seg--50 {
+    background: var(--g-serie);
+    border-radius: 4px 0 0 4px;
+  }
+  .pi__seg--25 {
+    background: var(--g-serie-doux);
+    border-radius: 0 4px 4px 0;
+  }
+  .pi__seg--50:last-child,
+  .pi__seg--50:only-child {
+    border-radius: 4px;
+  }
+  .pi__lignes {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+  }
+  .pi__lignes div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding-bottom: var(--e-2);
+    border-bottom: 1px solid var(--filet);
+    font-size: var(--t-sm);
+  }
+  .pi__lignes dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--f-titre);
+  }
+  .pi__lignes dd {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pi__bloc {
+    margin-top: var(--e-12);
+  }
+  @media (max-width: 40rem) {
+    .pi__outil {
+      padding: var(--e-4);
+    }
+    .pi__resultat {
+      padding: var(--e-4);
+    }
+  }
+  .pi__courbe svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .pi__courbe :global(.pi__ax) {
+    font-family: var(--f-donnee);
+    font-size: 15px;
+    fill: var(--texte-2);
+  }
+  @media (max-width: 40rem) {
+    .pi__courbe :global(.pi__ax) {
+      font-size: 36px;
+    }
+  }
+  .pi__etapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: etape;
+  }
+  .pi__etapes li {
+    display: grid;
+    gap: var(--e-1);
+    padding: var(--e-4) var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .pi__etapes b {
+    font-family: var(--f-titre);
+    font-size: var(--t-2xl);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--g-serie);
+  }
+  .pi__liste {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--e-2);
+    line-height: var(--i-prose);
+    max-width: 70ch;
+  }
+  .pi__lien a,
+  .pi__sources a {
+    color: var(--primaire-texte);
+  }
+  .pi__sources {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--e-1);
+  }
+  .pi__verif {
+    margin: var(--e-4) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

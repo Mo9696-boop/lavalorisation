@@ -1,0 +1,128 @@
+/* Graphiques du site (2026-12-07) : rôles de couleur, infobulle, marques.
+   Une série : le bleu d'interaction. L'emphase : bleu + gris neutre. Jamais
+   le rouge (réservé au logo). Les textes gardent les encres du texte. */
+:root {
+  --g-serie: #2256bb;
+  --g-serie-doux: #9db4e3;
+  --g-autre: #a69d8e;
+  --g-grille: #e4ddd0;
+  --g-axe: #a69d8e;
+  --g-fond-carte: #ece5d8;
+  --g-trait-carte: #fcf9f2;
+}
+
+[data-ib-zone] {
+  position: relative;
+}
+.ib {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  min-width: 9rem;
+  max-width: 17rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--n-800);
+  border-radius: 6px;
+  background: var(--n-900);
+  color: var(--n-0);
+  font-family: var(--f-titre);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.ib strong {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.ib span {
+  color: #e6dfd2;
+  font-variant-numeric: tabular-nums;
+}
+
+.graph {
+  margin: 0;
+}
+.graph__titre {
+  margin: 0 0 var(--e-1);
+  font-family: var(--f-titre);
+  font-size: var(--t-xl);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.graph__sous {
+  margin: 0 0 var(--e-4);
+  max-width: 62ch;
+  font-family: var(--f-texte);
+  color: var(--texte-2);
+  line-height: var(--i-interface);
+}
+.graph__legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-5);
+  margin: 0 0 var(--e-3);
+  padding: 0;
+  list-style: none;
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+  color: var(--texte-2);
+}
+.graph__legende li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.graph__pastille {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+.graph__source {
+  margin: var(--e-3) 0 0;
+  font-family: var(--f-donnee);
+  font-size: var(--t-xs);
+  color: var(--texte-2);
+  line-height: 1.5;
+}
+.graph__source a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.graph__donnees {
+  margin-top: var(--e-3);
+  font-family: var(--f-titre);
+  font-size: var(--t-sm);
+}
+.graph__donnees summary {
+  cursor: pointer;
+  color: var(--primaire-texte);
+  font-weight: 700;
+}
+.graph__donnees table {
+  width: 100%;
+  margin-top: var(--e-2);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.graph__donnees th,
+.graph__donnees td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--filet);
+  text-align: left;
+}
+.graph__donnees td:not(:first-child),
+.graph__donnees th:not(:first-child) {
+  text-align: right;
+}
+[data-ib]:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-anim {
+    transition: opacity 0.15s ease, r 0.35s ease, fill 0.15s ease;
+  }
+}

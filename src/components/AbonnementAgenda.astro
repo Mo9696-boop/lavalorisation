@@ -1,0 +1,127 @@
+---
+/**
+ * S'abonner au calendrier des appels depuis son agenda (2026-12-07).
+ * Le fichier : /calendrier-des-appels.ics (src/pages/calendrier-des-appels.ics.ts).
+ * Un abonnement, pas un import : l'agenda relit le fichier de lui-même, donc
+ * les dates ajoutées ou déplacées par la mise à jour du lundi y arrivent seules.
+ */
+const HTTPS = 'https://lavalorisation.com/calendrier-des-appels.ics';
+const WEBCAL = 'webcal://lavalorisation.com/calendrier-des-appels.ics';
+const NOM = 'Appels à projets — LaValorisation.com';
+const liens = [
+  { nom: 'Google Agenda', href: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(WEBCAL)}` },
+  { nom: 'Outlook.com', href: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(HTTPS)}&name=${encodeURIComponent(NOM)}` },
+  { nom: 'Outlook professionnel', href: `https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(HTTPS)}&name=${encodeURIComponent(NOM)}` },
+  { nom: 'Apple Calendrier', href: WEBCAL },
+];
+---
+
+<section class="abo" aria-labelledby="abo-titre">
+  <div class="abo__texte">
+    <h2 id="abo-titre" class="abo__titre">Toutes ces dates dans votre agenda</h2>
+    <p>
+      Abonnez votre agenda à ce calendrier : les dates limites, ouvertures et résultats s’y ajoutent, et celles
+      que le site ajoute ou corrige chaque semaine y arrivent seules.
+    </p>
+  </div>
+  <ul class="abo__liens">
+    {liens.map((l) => (
+      <li>
+        <a class="presse abo__bouton" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          {l.nom}
+          {l.href.startsWith('http') && <span class="sr-only"> (nouvel onglet)</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="abo__autre">
+    Autre agenda : ajoutez un calendrier « par adresse web » et collez{' '}
+    <code class="abo__url">{HTTPS}</code>
+    <button class="abo__copier" type="button" data-copier={HTTPS} hidden>Copier l’adresse</button>
+  </p>
+</section>
+
+<script>
+  /* Le bouton n'apparaît que si le navigateur sait copier. */
+  document.querySelectorAll<HTMLButtonElement>('[data-copier]').forEach((b) => {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copier ?? '');
+        b.textContent = 'Adresse copiée';
+      } catch {
+        b.textContent = 'Copie impossible : sélectionnez l’adresse';
+      }
+    });
+  });
+</script>
+
+<style>
+  .abo {
+    display: grid;
+    gap: var(--e-4);
+    margin: 0 0 var(--e-10);
+    padding: var(--e-6);
+    border: var(--trait, 2px) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    font-family: var(--f-texte);
+  }
+  .abo__titre {
+    margin: 0 0 var(--e-2);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .abo__texte p {
+    max-width: 62ch;
+    margin: 0;
+    line-height: var(--i-prose);
+  }
+  .abo__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .abo__bouton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--e-2) var(--e-4);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .abo__autre {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+    line-height: var(--i-interface);
+  }
+  .abo__url {
+    font-family: var(--f-donnee);
+    font-size: var(--t-xs);
+    overflow-wrap: anywhere;
+    color: var(--texte);
+  }
+  .abo__copier {
+    margin-left: var(--e-2);
+    padding: 0.2rem 0.6rem;
+    min-height: 32px;
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--r-1, 4px);
+    background: transparent;
+    color: var(--texte);
+    font: inherit;
+    font-size: var(--t-xs);
+    cursor: pointer;
+  }
+  .abo__copier:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+</style>

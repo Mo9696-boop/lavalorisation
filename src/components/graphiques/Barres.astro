@@ -1,0 +1,132 @@
+---
+/**
+ * Barres horizontales (2026-12-07). Une série, valeur écrite au bout de
+ * chaque barre (étiquette directe), infobulle au survol et au clavier.
+ * `accent` : la barre mise en avant (bleu), les autres en gris (emphase) ;
+ * sans aucun accent, toutes les barres sont bleues.
+ * Barres de 18 px, bout arrondi (4 px), départ carré sur l'axe.
+ */
+import '../../styles/graphiques.css';
+
+interface Ligne {
+  libelle: string;
+  valeur: number;
+  accent?: boolean;
+  /** Lignes de l'infobulle, en plus de la valeur. */
+  details?: string[];
+}
+interface Props {
+  lignes: Ligne[];
+  /** Nom de la mesure, pour l'infobulle et le tableau (« start-up »). */
+  unite: string;
+  /** Légende du tableau des données. */
+  legende: string;
+  /** Largeur de la colonne des libellés. */
+  colonne?: string;
+}
+const { lignes, unite, legende, colonne = '14rem' } = Astro.props;
+const max = Math.max(...lignes.map((l) => l.valeur));
+const emphase = lignes.some((l) => l.accent);
+const fr = (n: number) => n.toLocaleString('fr-FR');
+---
+
+<div class="barres" data-ib-zone style={`--col:${colonne}`}>
+  <ul class="barres__liste" role="list">
+    {
+      lignes.map((l) => (
+        <li
+          class="barres__ligne"
+          tabindex="0"
+          data-ib={JSON.stringify({ t: l.libelle, l: [`${fr(l.valeur)} ${unite}`, ...(l.details ?? [])] })}
+          aria-label={`${l.libelle} : ${fr(l.valeur)} ${unite}`}
+        >
+          <span class="barres__libelle">{l.libelle}</span>
+          <span class="barres__piste">
+            <span
+              class:list={['barres__barre', { 'barres__barre--gris': emphase && !l.accent }]}
+              style={`width:max(3px, calc((100% - 4.5rem) * ${(l.valeur / max).toFixed(4)}))`}
+            />
+            <span class="barres__valeur">{fr(l.valeur)}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <details class="graph__donnees">
+    <summary>Voir les données</summary>
+    <table>
+      <caption class="sr-only">{legende}</caption>
+      <thead><tr><th scope="col">{legende}</th><th scope="col">{unite}</th></tr></thead>
+      <tbody>
+        {lignes.map((l) => <tr><td>{l.libelle}</td><td>{fr(l.valeur)}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<script>
+  import '../../scripts/infobulle';
+</script>
+
+<style>
+  .barres__liste {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .barres__ligne {
+    display: grid;
+    grid-template-columns: minmax(0, var(--col)) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e-3);
+    padding: 3px 4px;
+    border-radius: 4px;
+    cursor: default;
+  }
+  .barres__ligne:hover,
+  .barres__ligne:global(.est-survole) {
+    background: var(--n-100);
+  }
+  .barres__libelle {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    line-height: 1.25;
+    text-align: right;
+    color: var(--texte);
+  }
+  .barres__piste {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .barres__barre {
+    display: block;
+    height: 18px;
+    border-radius: 0 4px 4px 0;
+    background: var(--g-serie);
+    flex: none;
+  }
+  .barres__barre--gris {
+    background: var(--g-autre);
+  }
+  .barres__valeur {
+    font-family: var(--f-titre);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte);
+    white-space: nowrap;
+  }
+  @media (max-width: 40rem) {
+    .barres__ligne {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .barres__libelle {
+      text-align: left;
+    }
+  }
+</style>

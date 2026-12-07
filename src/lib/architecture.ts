@@ -553,6 +553,8 @@ export const ARCHITECTURE: Menu[] = [
       { slug: 'entreprises-marches', titre: 'Entreprises et marchés', chapo: 'Les entreprises déjà présentes sur un marché.', accent: RES, sous: [], page: true },
       { slug: 'reseaux-communautes', titre: 'Réseaux et communautés', chapo: 'Réseau SATT, France Biotech, Deeptech Tandem, Valodeck et EURAXESS.', accent: RES, sous: [], page: true },
       /* Pas des familles d'outils : des pages à part (src/pages/ressources/*.astro). */
+      { slug: 'chiffres', titre: 'La valorisation en chiffres', chapo: 'Soutien public, brevets, licences, spin-off et la carte des start-up de la recherche, chaque chiffre avec sa source.', accent: RES, sous: [], lien: '/ressources/chiffres' },
+      { slug: 'prime-inventeur', titre: 'Combien touche l’inventeur ?', chapo: 'Simulateur de la prime d’intéressement et de la prime au brevet d’un agent public inventeur.', accent: RES, sous: [], lien: '/ressources/prime-inventeur' },
       { slug: 'start-up-de-la-recherche', titre: 'Start-up de la recherche', chapo: 'La liste du ministère, par établissement, région, résultat transféré et état.', accent: RES, sous: [], lien: '/ressources/start-up-de-la-recherche' },
       { slug: 'trouver-un-partenaire', titre: 'Trouver un partenaire', chapo: 'Une entreprise en Europe, une technologie issue d’un laboratoire, ou une équipe pour un projet de recherche.', accent: RES, sous: [], lien: '/ressources/trouver-un-partenaire' },
       { slug: 'contrats-types', titre: 'Contrats-types', chapo: 'Les modèles officiels pour collaborer avec une entreprise, protéger un échange, concéder une licence ou monter un consortium.', accent: RES, sous: [], lien: '/ressources/contrats-types' },

@@ -1,0 +1,300 @@
+---
+/**
+ * /ressources/chiffres — la valorisation de la recherche en chiffres
+ * (2026-12-07, demande du propriétaire : des graphiques interactifs, soignés).
+ *
+ * Deux sortes de données :
+ *  - des chiffres publiés (src/lib/chiffres.ts), chacun avec sa source et
+ *    sa date, cités tels quels ;
+ *  - des comptes faits sur la liste des start-up du ministère
+ *    (public/donnees/startups-esr.json, src/data/carte-startups.json) : on
+ *    compte, on n'estime rien, et la page dit ce que la liste ne couvre pas.
+ * Graphiques en SVG et HTML écrits ici (aucune bibliothèque, aucun script
+ * tiers) : infobulle au survol et au clavier, tableau des données sous chacun.
+ */
+import { readFileSync } from 'node:fs';
+import SectionPage from '../../layouts/SectionPage.astro';
+import Barres from '../../components/graphiques/Barres.astro';
+import Annees from '../../components/graphiques/Annees.astro';
+import CarteStartups from '../../components/graphiques/CarteStartups.astro';
+import { OEB_SPINOFFS, REPERES, SATT_BARRES, SOURCE_STARTUPS, SPINOFFS_EUROPE, UNE, type Source } from '../../lib/chiffres';
+import '../../styles/graphiques.css';
+
+type Ligne = [string, string, number, string, string[], number[], number[], string, string, string];
+const D = JSON.parse(readFileSync('public/donnees/startups-esr.json', 'utf8')) as { maj: string; s: Ligne[] };
+const fr = (n: number) => n.toLocaleString('fr-FR');
+const total = D.s.length;
+const avecActif = D.s.filter((x) => x[4].length > 0).length;
+const part = Math.round((avecActif / total) * 100);
+
+/* Créations par année : de 1998 (premières années pleines de la liste) à 2025. */
+const DEBUT = 1998;
+const FIN = 2025;
+const parAn = new Map<string, { bas: number; haut: number }>();
+let avant = 0;
+for (const x of D.s) {
+  const a = Number(x[1]);
+  if (!a) continue;
+  if (a < DEBUT) { avant++; continue; }
+  if (a > FIN) continue;
+  const v = parAn.get(x[1]) ?? { bas: 0, haut: 0 };
+  if (x[4].length) v.bas++;
+  else v.haut++;
+  parAn.set(x[1], v);
+}
+const annees = Array.from({ length: FIN - DEBUT + 1 }, (_, i) => String(DEBUT + i)).map((annee) => ({ annee, ...(parAn.get(annee) ?? { bas: 0, haut: 0 }) }));
+const pic = annees.reduce((m, a) => (a.bas + a.haut > m.bas + m.haut ? a : m));
+
+/* Par région. */
+const parRegion: Record<string, number> = {};
+for (const x of D.s) if (x[9]) parRegion[x[9]] = (parRegion[x[9]] ?? 0) + 1;
+const sansRegion = D.s.filter((x) => !x[9]).length;
+const regions = Object.entries(parRegion)
+  .sort((a, b) => b[1] - a[1])
+  .map(([libelle, valeur]) => ({ libelle, valeur, details: [`${Math.round((valeur / total) * 100)} % de la liste`] }));
+
+const maj = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<SectionPage
+  titre="La valorisation en chiffres"
+  description="Les chiffres de la valorisation de la recherche en France : soutien public, brevets, licences, spin-off, et la carte des 4 677 start-up issues de la recherche. Chaque chiffre avec sa source."
+  fil={[{ href: '/ressources', label: 'Ressources' }]}
+  gabarit={false}
+  chapoVisible={false}
+>
+  <div class="enveloppe" data-pagefind-body>
+    <div class="vc">
+      <p class="vc__intro">
+        Ce que coûte, produit et crée la valorisation de la recherche en France. Chaque chiffre renvoie à sa source
+        officielle, avec sa date. Les graphiques réagissent au survol et au clavier, et chacun a son tableau de données.
+      </p>
+
+      <section class="vc__bloc" aria-labelledby="t-une">
+        <h2 class="sr-only" id="t-une">À retenir</h2>
+        <ul class="vc__une">
+          {
+            UNE.map((c) => (
+              <li class="vc__tuile">
+                <p class="vc__valeur">
+                  {c.valeur}
+                  {c.unite && <span class="vc__unite">{c.unite}</span>}
+                </p>
+                <p class="vc__libelle">{c.libelle}</p>
+                {c.precision && <p class="vc__precision">{c.precision}</p>}
+                <p class="vc__src donnee">
+                  <a href={c.source.url} target="_blank" rel="noopener">{c.source.titre}</a>, {c.source.date}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="vc__bloc graph" aria-labelledby="t-carte">
+        <h2 class="graph__titre" id="t-carte">Où naissent les start-up de la recherche</h2>
+        <p class="graph__sous">
+          Les {fr(total)} start-up de la liste du ministère, commune par commune. Survolez une bulle pour le détail,
+          cliquez pour voir les entreprises dans l’annuaire.
+        </p>
+        <CarteStartups parRegion={parRegion} />
+        <p class="graph__source">
+          Données : <a href={SOURCE_STARTUPS.url} target="_blank" rel="noopener">liste du ministère</a>, mise à jour du {maj}.
+          Fond de carte : Etalab, contours administratifs 2025. Position : centre de la commune (geo.api.gouv.fr).
+        </p>
+      </section>
+
+      <section class="vc__bloc graph" aria-labelledby="t-annees">
+        <h2 class="graph__titre" id="t-annees">Les créations, année par année</h2>
+        <p class="graph__sous">
+          Année de création des start-up de la liste. {fr(avecActif)} d’entre elles ({part} %) sont nées d’un
+          résultat transféré par contrat (brevet, logiciel, savoir-faire) : ce sont les spin-off. Les autres sont liées
+          à la recherche autrement, par exemple créées par un docteur. Année la plus fournie : {pic.annee}, avec
+          {' '}{fr(pic.bas + pic.haut)} créations.
+        </p>
+        <Annees
+          donnees={annees}
+          nomBas="Nées d’un résultat transféré"
+          nomHaut="Autres liens avec la recherche"
+          legende="Start-up de la recherche créées chaque année, de 1998 à 2025"
+        />
+        <p class="graph__source">
+          La liste est en cours de complément : en 2026, le ministère a invité les établissements à y ajouter leurs
+          start-up. Les années récentes peuvent donc encore augmenter.
+          {avant > 0 && <> {fr(avant)} start-up créées avant {DEBUT} ne sont pas représentées.</>}{' '}
+          Source : <a href={SOURCE_STARTUPS.url} target="_blank" rel="noopener">{SOURCE_STARTUPS.titre}</a>.
+        </p>
+      </section>
+
+      <section class="vc__bloc graph" aria-labelledby="t-regions">
+        <h2 class="graph__titre" id="t-regions">Par région</h2>
+        <p class="graph__sous">Le nombre de start-up de la liste installées dans chaque région.</p>
+        <Barres lignes={regions} unite="start-up" legende="Région" colonne="13rem" />
+        <p class="graph__source">
+          {sansRegion > 0 && <>{fr(sansRegion)} start-up sans région indiquée. </>}
+          Source : <a href={SOURCE_STARTUPS.url} target="_blank" rel="noopener">{SOURCE_STARTUPS.titre}</a>.
+        </p>
+      </section>
+
+      <section class="vc__bloc graph" aria-labelledby="t-satt">
+        <h2 class="graph__titre" id="t-satt">Le Réseau SATT depuis 2012</h2>
+        <p class="graph__sous">
+          Ce qu’ont fait les 13 sociétés d’accélération du transfert de technologies, du repérage d’un résultat jusqu’à
+          la licence ou la start-up. Chaque ligne est un total, pas une étape d’un même parcours.
+        </p>
+        <Barres lignes={SATT_BARRES.lignes} unite="" legende="Résultat" colonne="17rem" />
+        <ul class="vc__notes">
+          {SATT_BARRES.notes.map((n) => <li>{n}</li>)}
+        </ul>
+        <p class="graph__source">
+          Source : <a href={SATT_BARRES.source.url} target="_blank" rel="noopener">{SATT_BARRES.source.titre}</a>, {SATT_BARRES.source.date}.
+        </p>
+      </section>
+
+      <section class="vc__bloc graph" aria-labelledby="t-europe">
+        <h2 class="graph__titre" id="t-europe">Spin-off qui déposent des brevets : la France au 2e rang européen</h2>
+        <p class="graph__sous">Les trois pays européens qui comptent le plus de spin-off académiques ayant déposé des brevets.</p>
+        <Barres lignes={SPINOFFS_EUROPE.pays.map((p) => ({ libelle: p.nom, valeur: p.valeur, accent: p.accent }))} unite="spin-off" legende="Pays" colonne="9rem" />
+        <p class="graph__source">
+          {SPINOFFS_EUROPE.avertissement} Source : <a href={OEB_SPINOFFS.url} target="_blank" rel="noopener">{OEB_SPINOFFS.titre}</a>, {OEB_SPINOFFS.date}.
+        </p>
+      </section>
+
+      <section class="vc__bloc" aria-labelledby="t-reperes">
+        <h2 class="graph__titre" id="t-reperes">D’autres repères</h2>
+        <ul class="vc__reperes">
+          {
+            REPERES.map((c) => (
+              <li class="vc__repere">
+                <p class="vc__valeur vc__valeur--moyen">{c.valeur}</p>
+                <p class="vc__libelle">{c.libelle}</p>
+                <p class="vc__src donnee">
+                  <a href={(c.source as Source).url} target="_blank" rel="noopener">{c.source.titre}</a>, {c.source.date}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <p class="vc__suite">
+        Pour aller plus loin : <a href="/ressources/start-up-de-la-recherche">l’annuaire des start-up</a>,{' '}
+        <a href="/financement/calendrier">le calendrier des appels</a> et{' '}
+        <a href="/ressources/prime-inventeur">ce que touche un chercheur inventeur</a>.
+      </p>
+      <p class="vc__verif donnee">Chiffres relevés sur leurs sources le 7 décembre 2026.</p>
+    </div>
+  </div>
+</SectionPage>
+
+<style>
+  .vc {
+    max-width: 62rem;
+    padding-block: var(--e-8) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .vc__intro {
+    max-width: 66ch;
+    margin: 0 0 var(--e-8);
+    font-size: var(--t-md);
+    line-height: var(--i-prose);
+  }
+  .vc__bloc {
+    margin-top: var(--e-16);
+    padding-top: var(--e-6);
+    border-top: var(--trait, 2px) solid var(--encre);
+  }
+  .vc__bloc:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .vc__une {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+    gap: var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vc__tuile,
+  .vc__repere {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    padding: var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .vc__valeur {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: clamp(2.6rem, 6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--g-serie);
+  }
+  .vc__valeur--moyen {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+    color: var(--texte);
+  }
+  .vc__unite {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: var(--t-md);
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--texte);
+  }
+  .vc__libelle {
+    margin: 0;
+    line-height: var(--i-interface);
+  }
+  .vc__precision {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+    line-height: var(--i-interface);
+  }
+  .vc__src {
+    margin: auto 0 0;
+    padding-top: var(--e-2);
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+    line-height: 1.45;
+  }
+  .vc__src a {
+    color: inherit;
+    text-underline-offset: 2px;
+  }
+  .vc__reperes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+    gap: var(--e-4);
+    margin: var(--e-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vc__notes {
+    margin: var(--e-3) 0 0;
+    padding-left: 1.2em;
+    font-size: var(--t-sm);
+    line-height: var(--i-interface);
+  }
+  .vc__suite {
+    margin: var(--e-16) 0 0;
+    padding-top: var(--e-6);
+    border-top: 1px solid var(--filet);
+  }
+  .vc__suite a {
+    color: var(--primaire-texte);
+  }
+  .vc__verif {
+    margin: var(--e-3) 0 0;
+    font-size: var(--t-xs);
+    color: var(--texte-2);
+  }
+</style>

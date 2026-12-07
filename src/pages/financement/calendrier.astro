@@ -7,6 +7,7 @@
  */
 import SectionPage from '../../layouts/SectionPage.astro';
 import Calendrier from '../../components/Calendrier.astro';
+import AbonnementAgenda from '../../components/AbonnementAgenda.astro';
 import { ARCHITECTURE } from '../../lib/architecture';
 
 const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
@@ -21,6 +22,7 @@ const cat = menu.categories.find((c) => c.slug === 'calendrier')!;
   gabarit={false}
 >
   <div data-pagefind-body>
+    <AbonnementAgenda />
     <Calendrier />
   </div>
 </SectionPage>

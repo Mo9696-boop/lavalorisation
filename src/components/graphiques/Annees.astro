@@ -1,0 +1,140 @@
+---
+/**
+ * Colonnes empilées par année (2026-12-07) : en bas la série mise en avant
+ * (bleu), au-dessus le reste (gris), séparés par un trait de fond de 2 px.
+ * Une zone de survol par année, sur toute la hauteur, focalisable.
+ * SVG en viewBox : il suit la largeur de la page. Texte en encre du texte.
+ */
+import '../../styles/graphiques.css';
+
+interface Annee {
+  annee: string;
+  bas: number;
+  haut: number;
+}
+interface Props {
+  donnees: Annee[];
+  nomBas: string;
+  nomHaut: string;
+  legende: string;
+}
+const { donnees, nomBas, nomHaut, legende } = Astro.props;
+const fr = (n: number) => n.toLocaleString('fr-FR');
+
+const W = 1000;
+const H = 360;
+const g = 66; // marge gauche (graduations, lisibles même sur téléphone)
+const b = 30; // marge basse (années)
+const h0 = 14; // marge haute
+const max = Math.max(...donnees.map((d) => d.bas + d.haut));
+const pas = max > 300 ? 100 : 50;
+const haut = Math.ceil(max / pas) * pas;
+const y = (v: number) => H - b - (v / haut) * (H - b - h0);
+const bande = (W - g - 8) / donnees.length;
+const larg = Math.min(24, bande * 0.68);
+const graduations = Array.from({ length: haut / pas + 1 }, (_, i) => i * pas);
+/* Une année sur cinq ; la dernière aussi, si elle ne touche pas la précédente. */
+const dernier = donnees.length - 1;
+const montrees = new Set(donnees.filter((_, i) => i % 5 === 0 || (i === dernier && dernier % 5 >= 3)).map((d) => d.annee));
+
+/* Colonne : bout arrondi (4 px) en haut du segment supérieur, base carrée. */
+function colonne(x: number, y1: number, y2: number, arrondi: boolean) {
+  const r = arrondi ? Math.min(4, (y2 - y1) / 2, larg / 2) : 0;
+  return `M${x} ${y2}V${y1 + r}${r ? `Q${x} ${y1} ${x + r} ${y1}` : ''}H${x + larg - r}${r ? `Q${x + larg} ${y1} ${x + larg} ${y1 + r}` : ''}V${y2}Z`;
+}
+---
+
+<div class="annees" data-ib-zone>
+  <ul class="graph__legende">
+    <li><span class="graph__pastille" style="background:var(--g-serie)"></span>{nomBas}</li>
+    <li><span class="graph__pastille" style="background:var(--g-autre)"></span>{nomHaut}</li>
+  </ul>
+  <svg viewBox={`0 0 ${W} ${H}`} class="annees__svg" role="img" aria-label={`${legende}. Détail dans « Voir les données ».`}>
+    {
+      graduations.map((v) => (
+        <g>
+          <line x1={g} x2={W} y1={y(v)} y2={y(v)} stroke={v === 0 ? 'var(--g-axe)' : 'var(--g-grille)'} stroke-width="1" />
+          <text x={g - 10} y={y(v) + 5} text-anchor="end" class="annees__grad">{fr(v)}</text>
+        </g>
+      ))
+    }
+    {
+      donnees.map((d, i) => {
+        const x = g + i * bande + (bande - larg) / 2;
+        const yb = y(d.bas);
+        const yt = y(d.bas + d.haut);
+        const total = d.bas + d.haut;
+        return (
+          <g
+            class="annees__col"
+            tabindex="0"
+            data-ib={JSON.stringify({
+              t: d.annee,
+              l: [`${fr(total)} start-up créées`, `${fr(d.bas)} ${nomBas.toLowerCase()}`, `${fr(d.haut)} ${nomHaut.toLowerCase()}`],
+            })}
+            aria-label={`${d.annee} : ${fr(total)} start-up, dont ${fr(d.bas)} ${nomBas.toLowerCase()}`}
+          >
+            <rect x={g + i * bande} y={h0} width={bande} height={H - b - h0} fill="transparent" />
+            {d.bas > 0 && <path d={colonne(x, yb, y(0), d.haut === 0)} fill="var(--g-serie)" />}
+            {d.haut > 0 && <path d={colonne(x, yt, yb - (d.bas > 0 ? 2 : 0), true)} fill="var(--g-autre)" />}
+            {montrees.has(d.annee) && (
+              <text x={x + larg / 2} y={H - 8} text-anchor="middle" class="annees__an">
+                {d.annee}
+              </text>
+            )}
+          </g>
+        );
+      })
+    }
+  </svg>
+  <details class="graph__donnees">
+    <summary>Voir les données</summary>
+    <table>
+      <caption class="sr-only">{legende}</caption>
+      <thead>
+        <tr><th scope="col">Année</th><th scope="col">{nomBas}</th><th scope="col">{nomHaut}</th><th scope="col">Total</th></tr>
+      </thead>
+      <tbody>
+        {donnees.map((d) => <tr><td>{d.annee}</td><td>{fr(d.bas)}</td><td>{fr(d.haut)}</td><td>{fr(d.bas + d.haut)}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<script>
+  import '../../scripts/infobulle';
+</script>
+
+<style>
+  .annees__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .annees__grad,
+  .annees__an {
+    font-family: var(--f-donnee);
+    font-size: 15px;
+    fill: var(--texte-2);
+  }
+  .annees__col {
+    outline: none;
+    cursor: default;
+  }
+  .annees__col:hover rect,
+  .annees__col:global(.est-survole) rect,
+  .annees__col:focus-visible rect {
+    fill: rgba(23, 19, 12, 0.06);
+  }
+  .annees__col:focus-visible rect {
+    stroke: var(--primaire);
+    stroke-width: 2;
+  }
+  @media (max-width: 40rem) {
+    .annees__grad,
+    .annees__an {
+      font-size: 34px;
+    }
+  }
+</style>
