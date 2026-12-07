@@ -42,12 +42,12 @@ sources:
 - url: https://www.frm.org/fr/programmes
   document: null
   titre: Programmes de financement — FRM
-  consulte_le: '2026-11-23'
+  consulte_le: '2026-12-07'
 - url: https://www.frm.org/uploads/2027_Sante_cerveau_Notice_5852b3b7fc.pdf
   document: null
   titre: Notice Santé du cerveau 2027 — FRM
   consulte_le: '2026-10-08'
-derniere_verification: '2026-11-23'
+derniere_verification: '2026-12-07'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation pour la Recherche Médicale

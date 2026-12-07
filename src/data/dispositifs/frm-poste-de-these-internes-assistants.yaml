@@ -37,7 +37,7 @@ sources:
 - url: https://www.frm.org/fr/programmes
   document: null
   titre: Programmes de financement — FRM
-  consulte_le: '2026-11-23'
+  consulte_le: '2026-12-07'
 - url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
   document: null
   titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
@@ -46,7 +46,7 @@ sources:
   document: null
   titre: Page officielle — Poste de thèse pour internes et assistants
   consulte_le: '2026-10-22'
-derniere_verification: '2026-11-23'
+derniere_verification: '2026-12-07'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation pour la Recherche Médicale

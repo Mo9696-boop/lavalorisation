@@ -1,0 +1,103 @@
+# Proposition routine 2026-12-07, sujet HORIZON-BRIDGING-2027-02-05 lu le 2026-12-07 dans les données publiques du portail Funding & Tenders
+# (fichier JSON du sujet, même contenu que la page du sujet, qui ne s'affiche qu'avec JavaScript).
+# Le sujet ne donne ni l'heure limite ni le taux de financement ; les annexes générales du programme de travail n'ont pas été lues.
+id: commission-europeenne-horizon-bridging-resultats-pilier-2
+nom: Faire avancer les résultats du pilier II vers le marché (Horizon Europe)
+nom_complet: 'Horizon Europe, actions « Bridging » : faire avancer des résultats prometteurs de la recherche collaborative du pilier II sur le chemin de l''innovation (HORIZON-BRIDGING-2027-02-05)'
+categorie: subvention
+niveau: europeen
+operateur: financeur-commission-europeenne
+financeurs:
+- financeur-commission-europeenne
+stades:
+- maturation
+- industrialisation
+beneficiaires:
+- laboratoire
+- etablissement
+- startup
+- pme
+- eti
+- grande-entreprise
+domaines: []
+montant_min: null
+montant_max: 2500000
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Consortium de 6 entités indépendantes au plus, qui détient les résultats d'un projet terminé et financé directement
+  par l'un des clusters 1 à 6 du pilier II d'Horizon Europe (action RIA, IA ou PCP à plusieurs bénéficiaires), ou qui
+  peut y accéder. Il n'est pas nécessaire d'avoir participé au projet d'origine. Les utilisateurs finaux font partie
+  des bénéficiaires. Le projet teste et valide ces résultats en conditions réelles pour les rapprocher de la
+  production, de la commercialisation et du déploiement.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel ouvert le 20 octobre 2026, dépôt en une seule étape jusqu'au 28 janvier 2027. Environ 13 projets financés,
+    pour un budget de 32,5 millions d'euros, sous forme de montant forfaitaire. Projets de 3 ans au plus.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-10-20'
+  precision: jour
+  libelle: Ouverture de l'appel HORIZON-BRIDGING-2027-02
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-02-05
+- type: cloture
+  date: '2027-01-28'
+  precision: jour
+  libelle: Date limite de dépôt (une seule étape)
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-02-05
+taux_reussite: null
+delai_decision:
+  mois: 4
+  libelle: Au plus, entre la date limite et l'information des candidats sur le résultat de l'évaluation
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/horizon-bridging-2027-02-05.json
+  consulte_le: '2026-12-07'
+site_web: https://ec.europa.eu/info/funding-tenders/opportunities/portal
+page_officielle: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-02-05
+statut: actif
+sources:
+- url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-BRIDGING-2027-02-05
+  document: null
+  titre: Advancing promising results from Pillar II collaborative research through the innovation journey (IA) — Funding & Tenders
+  consulte_le: '2026-12-07'
+- url: https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/horizon-bridging-2027-02-05.json
+  document: null
+  titre: Données publiques du sujet HORIZON-BRIDGING-2027-02-05 — Funding & Tenders
+  consulte_le: '2026-12-07'
+derniere_verification: '2026-12-07'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Commission européenne
+financeurs_noms:
+- Union européenne (Horizon Europe)
+resume: Jusqu'à 2,5 M€ pour tester en conditions réelles et mettre sur le marché un résultat de projet Horizon terminé.
+region: null
+depenses: []
+conditions:
+- Résultats issus d'un projet terminé avant la date limite, financé directement par les clusters 1 à 6 du pilier II d'Horizon Europe (RIA, IA ou PCP, plusieurs bénéficiaires)
+- Projets financés par des tiers ou par des partenariats cofinancés exclus
+- Le dossier désigne un projet d'origine principal et cite son numéro de convention et son acronyme
+- Preuve de la propriété des résultats, ou lettre d'engagement du propriétaire donnant accès aux actifs de connaissance, PI comprise
+- 6 entités indépendantes au plus ; les utilisateurs finaux sont bénéficiaires du consortium
+- 'Activités au-delà du laboratoire (TRL 6 au départ pour les résultats des clusters 3 à 6), sur au moins deux volets : validation et tests, commercialisation, passage à l''échelle, préparation des utilisateurs et du marché, déploiement et recherche d''investissements'
+- Plan d'affaires ou stratégie d'exploitation, avec indicateurs d'impact et première mise en œuvre dans l'Union européenne ou un pays associé
+- Entités contrôlées directement ou indirectement par la Chine ou par une entité établie en Chine exclues
+- Pendant 4 ans après la fin du projet, la Commission peut s'opposer à un transfert de propriété ou à une licence exclusive des résultats
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en une étape sur le portail Funding & Tenders
+    delai: null
+  - etape: comite
+    libelle: Évaluation (seuil de 4 sur 5 pour l'excellence, l'impact et la mise en œuvre, 12 au total)
+    delai: null
+  - etape: resultats
+    libelle: Information des candidats
+    delai: 4 mois au plus après la date limite
+  - etape: contractualisation
+    libelle: Signature de la convention de subvention
+    delai: 6 mois au plus après la date limite
+  audition: null
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/horizon-bridging-2027-02-05.json
+  consulte_le: '2026-12-07'

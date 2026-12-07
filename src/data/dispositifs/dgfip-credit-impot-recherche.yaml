@@ -33,7 +33,7 @@ sources:
   - url: https://www.impots.gouv.fr/professionnel/questions/puis-je-pretendre-au-credit-impot-recherche
     document: null
     titre: Puis-je prétendre au crédit impôt recherche ? — impots.gouv.fr
-    consulte_le: '2026-11-23'
+    consulte_le: '2026-12-07'
   - url: https://bofip.impots.gouv.fr/bofip/6483-PGP.html/identifiant%3DBOI-BIC-RICI-10-10-30-10-20250813
     document: null
     titre: BIC - Crédit d'impôt recherche - Taux applicables — BOFiP
@@ -41,7 +41,7 @@ sources:
   - url: https://entreprendre.service-public.gouv.fr/vosdroits/F23533
     titre: Crédit d'impôt recherche (CIR) — Entreprendre.service-public.gouv.fr
     consulte_le: '2026-10-08'
-derniere_verification: '2026-11-23'
+derniere_verification: '2026-12-07'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Direction générale des Finances publiques (DGFiP)
