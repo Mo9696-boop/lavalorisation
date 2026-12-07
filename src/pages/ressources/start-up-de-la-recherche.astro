@@ -93,6 +93,10 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
         </label>
       </form>
 
+      <p class="su__pastille" id="su-commune" hidden>
+        Commune : <b data-nom></b>
+        <button type="button">Retirer ce filtre</button>
+      </p>
       <p class="su__nb" id="su-nb" aria-live="polite">{fr(D.s.length)} start-up</p>
       <ul class="su__liste" id="su-liste"></ul>
       <button class="presse su__plus" id="su-plus" type="button" hidden>Afficher 50 de plus</button>
@@ -194,9 +198,11 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
       const etat = String(f.get('etat') ?? '');
       resultats = [];
       D.s.forEach((x, i) => {
+        if (commune && x[8] !== commune && !x[8].startsWith(`${commune} `)) return;
         if (q && !cles[i].includes(q)) return;
         if (etab && !x[5].includes(Number(etab))) return;
-        if (region && x[9] !== region) return;
+        /* Depuis la carte, une start-up sans région dans la liste compte pour sa commune. */
+        if (region && x[9] !== region && !(commune && !x[9])) return;
         if (actif === '*' && x[4].length === 0) return;
         if (actif && actif !== '*' && !x[4].includes(actif)) return;
         if (etat && x[2] !== Number(etat)) return;
@@ -208,8 +214,23 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
       afficher();
     };
 
-    /* Arrivée depuis la carte (?q=Grenoble) ou un lien partagé : on préremplit. */
+    /* Arrivée depuis la carte (?commune=Grenoble&region=…) ou un lien partagé : on préremplit.
+       « commune » est un filtre exact (Paris couvre « Paris 13e »), affiché en pastille retirable. */
     const params = new URLSearchParams(location.search);
+    let commune = params.get('commune') ?? '';
+    const pastille = document.getElementById('su-commune');
+    const montrerPastille = () => {
+      if (!pastille) return;
+      pastille.hidden = !commune;
+      const nom = pastille.querySelector('[data-nom]');
+      if (nom) nom.textContent = commune;
+    };
+    pastille?.querySelector('button')?.addEventListener('click', () => {
+      commune = '';
+      montrerPastille();
+      filtrer();
+    });
+    montrerPastille();
     for (const nom of ['q', 'etab', 'region', 'actif', 'etat']) {
       const v = params.get(nom);
       const champ = form.elements.namedItem(nom) as HTMLInputElement | HTMLSelectElement | null;
@@ -299,6 +320,32 @@ const date = new Date(D.maj).toLocaleDateString('fr-FR', { day: 'numeric', month
   .su__champ select:focus-visible {
     outline: 3px solid var(--primaire);
     outline-offset: 1px;
+  }
+  .su__pastille {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2);
+    margin: 0 0 var(--e-3);
+    font-family: var(--f-titre);
+  }
+  .su__pastille[hidden] {
+    display: none;
+  }
+  .su__pastille button {
+    min-height: 36px;
+    padding: 0.2rem 0.7rem;
+    border: 1.5px solid var(--bordure-champ);
+    border-radius: 999px;
+    background: var(--n-0);
+    color: var(--texte);
+    font: inherit;
+    font-size: var(--t-sm);
+    cursor: pointer;
+  }
+  .su__pastille button:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
   }
   .su__nb {
     margin: 0 0 var(--e-3);

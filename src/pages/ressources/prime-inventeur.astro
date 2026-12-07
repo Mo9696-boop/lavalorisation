@@ -45,7 +45,7 @@ const SOURCES = [
   <div class="enveloppe" data-pagefind-body>
     <div class="pi">
       <p class="pi__intro">
-        Un agent public de l’État ou de l’un de ses établissements (université, organisme de recherche) qui invente
+        Un agent public de l’État ou de l’un de ses établissements publics (une université, le CNRS, l’Inserm…) qui invente
         dans le cadre de ses missions reçoit deux primes : une part des revenus que son établissement tire de
         l’invention, chaque année, et une prime au brevet. Entrez les montants d’une année pour calculer la vôtre.
       </p>
@@ -119,15 +119,15 @@ const SOURCES = [
         <h2 class="graph__titre" id="t-savoir">Ce qu’il faut savoir</h2>
         <ul class="pi__liste">
           <li>La prime d’intéressement est versée chaque année, avec des avances possibles en cours d’année.</li>
-          <li>Elle continue après un départ ou la retraite, tant que l’invention rapporte.</li>
-          <li>Elle s’ajoute au salaire, sans autre plafond.</li>
+          <li>Elle continue après un départ ou la retraite, tant que l’invention est exploitée.</li>
+          <li>Elle s’ajoute au salaire, sans autre limite que ce calcul.</li>
           <li>Logiciels et obtentions végétales : même calcul, sans prime au brevet.</li>
           <li>Un contrat ou un règlement plus favorable de votre établissement l’emporte.</li>
           <li>
             Le texte peut se lire de deux façons pour le plafond. Ce simulateur applique 50 % à la part de la base
             jusqu’à {euros(PLAFOND)} et 25 % au-delà. Votre service de valorisation confirme le calcul retenu.
           </li>
-          <li>Le plafond suit la valeur du point d’indice de la fonction publique : il change si elle change.</li>
+          <li>Le seuil de {euros(PLAFOND)} est le traitement brut annuel du 2e chevron du groupe hors échelle D, en vigueur depuis le 1er janvier 2024 : il change si l’État revalorise les traitements.</li>
         </ul>
         <p class="pi__lien">
           Pour la suite : <a href="/qui-contacter?situation=invention">qui contacter quand on a un résultat à protéger</a>.

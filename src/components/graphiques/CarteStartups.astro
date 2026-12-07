@@ -59,7 +59,8 @@ const legendeTailles = [500, 100, 10];
               t: v.nom,
               l: [`${fr(v.n)} start-up`, `${fr(v.actives)} en activité`, `${fr(v.spin)} nées d’un résultat transféré`, 'Cliquer pour les voir'],
             });
-            const href = `/ressources/start-up-de-la-recherche?q=${encodeURIComponent(v.nom)}`;
+            /* Commune exacte + région : pas de confusion avec un nom d'entreprise ni une commune homonyme. */
+            const href = `/ressources/start-up-de-la-recherche?commune=${encodeURIComponent(v.nom)}&region=${encodeURIComponent(v.region)}`;
             return (
               <a
                 href={href}
