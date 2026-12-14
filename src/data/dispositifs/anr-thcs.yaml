@@ -28,28 +28,29 @@ eligibilite: >-
 calendrier:
   type: date-limite
   note: >-
-    Appel pré-annoncé par l'ANR, en deux étapes (pré-proposition puis proposition complète), sur les effectifs de la santé
+    Appel publié par l'ANR, en deux étapes (pré-proposition puis proposition complète), sur les effectifs de la santé
     et du soin.
   prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-11-16'
+  date: '2026-11-23'
   precision: jour
   libelle: Appel 2027
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+    https://anr.fr/fr/detail/call/thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et-du-soin-pour-d/
 - type: cloture
   date: '2027-01-21'
   precision: jour
-  libelle: Étape 1 (pré-proposition)
+  libelle: Étape 1 (pré-proposition, 14 h)
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+    https://anr.fr/fr/detail/call/thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et-du-soin-pour-d/
 - type: cloture
   date: '2027-06-24'
   precision: jour
-  libelle: 'Étape 2 : proposition complète (projets retenus)'
+  etape2: true
+  libelle: 'Étape 2 : proposition complète (projets retenus, 14 h)'
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+    https://anr.fr/fr/detail/call/thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et-du-soin-pour-d/
 - type: resultats
   date: '2027-11-01'
   precision: mois
@@ -60,7 +61,7 @@ taux_reussite: null
 delai_decision: null
 site_web: https://www.thcspartnership.eu
 page_officielle: >-
-  https://anr.fr/fr/detail/call/pre-annonce-thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et/
+  https://anr.fr/fr/detail/call/thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et-du-soin-pour-d/
 statut: actif
 sources:
 - url: >-
@@ -68,7 +69,12 @@ sources:
   document: null
   titre: Pré-annonce THCS, appel transnational conjoint 2027 — ANR
   consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+- url: >-
+    https://anr.fr/fr/detail/call/thcs-appel-transnational-conjoint-2027-transformer-les-professionnels-de-sante-et-du-soin-pour-d/
+  document: null
+  titre: THCS, appel transnational conjoint 2027 — ANR
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

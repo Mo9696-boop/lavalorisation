@@ -1,0 +1,103 @@
+# Proposition routine 2026-12-14, appel HORIZON-EIC-2023-TALENTS-01-01 lu le 2026-12-14 dans les données publiques du
+# portail Funding & Tenders (moteur de recherche du portail, même contenu que la page de l'appel, qui ne s'affiche
+# qu'avec JavaScript), puis page d'accueil et FAQ du site InnoNext lues le même jour.
+# Les modèles d'accords (Resources) n'ont pas été ouverts.
+id: eic-innonext-stages-innovation
+nom: InnoNext, stages d'innovation en start-up
+nom_complet: >-
+  InnoNext (Next Generation Innovation Talents) : soutien financier aux stages d'innovation de chercheurs ERC et EIC
+  Pathfinder dans des start-up et PME (HORIZON-EIC-2023-TALENTS-01-01)
+categorie: bourse
+niveau: europeen
+operateur: null
+financeurs:
+- financeur-eic
+stades:
+- recherche
+beneficiaires:
+- doctorant
+- postdoc
+- chercheur
+domaines: []
+montant_min: null
+montant_max: 15900
+taux_financement: null
+duree_mois: 3
+eligibilite: >-
+  Doctorant, postdoctorant ou chercheur qui travaille, ou a travaillé (alumni), dans un projet financé par l'ERC ou par
+  l'EIC Pathfinder, et qui est retenu par une start-up ou une PME d'accueil éligible pour un stage d'innovation sur un
+  défi précis. InnoNext rembourse le stage (ERC) ou verse une indemnité de mobilité (EIC Pathfinder), pendant 3 mois au
+  plus.
+calendrier:
+  type: continu
+  note: >-
+    Appel ouvert le 6 novembre 2026 sur le portail Funding & Tenders, jusqu'au 31 juillet 2027 (17 h). Candidature sur
+    la plateforme InnoNext : inscription, puis candidature aux offres de stage publiées par les entreprises. Le site
+    InnoNext indique que l'initiative active de nouveaux stages jusqu'en mai 2027 et que tous les stages doivent être
+    terminés fin juillet 2027.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-11-06'
+  precision: jour
+  libelle: Ouverture de l'appel InnoNext
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46110887
+- type: cloture
+  date: '2027-07-31'
+  precision: jour
+  libelle: Fin de l'appel (17 h)
+  source: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46110887
+taux_reussite: null
+delai_decision: null
+site_web: https://innonext-project.eu/en
+page_officielle: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46110887
+statut: actif
+sources:
+- url: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46110887
+  document: null
+  titre: Next Generation Innovation Talents (HORIZON-EIC-2023-TALENTS-01-01) — Funding & Tenders
+  consulte_le: '2026-12-14'
+- url: https://innonext-project.eu/en
+  document: null
+  titre: InnoNext, Matching people's potential
+  consulte_le: '2026-12-14'
+- url: https://innonext-project.eu/en/faq
+  document: null
+  titre: InnoNext FAQ
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Consortium InnoNext (financement en cascade du Conseil européen de l'innovation)
+financeurs_noms:
+- Union européenne (Horizon Europe, EIC)
+resume: Stage financé jusqu'à 3 mois en start-up pour un doctorant ou postdoc de projet ERC ou EIC Pathfinder.
+region: null
+depenses:
+- mobilite
+conditions:
+- Participation actuelle ou passée (alumni) à un projet financé par l'ERC ou l'EIC Pathfinder, déclarée sur l'honneur et vérifiée par le consortium InnoNext
+- 'ERC : remboursement de 4 300 € par mois pour un doctorant (12 900 € au plus) ou de 5 300 € par mois pour un postdoctorant (15 900 € au plus)'
+- 'EIC Pathfinder : indemnité de mobilité de 2 300 € par mois (6 900 € au plus), si le stage a lieu à au moins 150 km du lieu de travail habituel (ou du domicile pour les alumni)'
+- InnoNext ne finance que 3 mois, même si le stage dure plus longtemps
+- Le chercheur en poste informe son directeur de recherche, son coordinateur de projet ou son employeur et obtient son accord (déclaration sur l'honneur)
+- Le projet de financement du chercheur en poste doit couvrir toute la durée du stage
+- Entreprise d'accueil éligible (start-up ou PME soutenue par l'EIC, l'EIT ou les MSCA), qui choisit le candidat
+- Pas de double rémunération pour les mêmes activités au titre d'un autre financement européen
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Inscription sur la plateforme InnoNext, puis candidature aux offres de stage
+    delai: null
+  - etape: audition
+    libelle: Entretien avec l'entreprise d'accueil, qui choisit le candidat
+    delai: null
+  - etape: eligibilite
+    libelle: Vérification de l'éligibilité par le consortium InnoNext (déclaration sur l'honneur)
+    delai: null
+  - etape: contractualisation
+    libelle: Lettre d'engagement de l'entreprise et accord financier signé par le chercheur
+    delai: null
+  audition: true
+  source: https://innonext-project.eu/en/faq
+  consulte_le: '2026-12-14'

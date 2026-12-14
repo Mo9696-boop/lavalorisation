@@ -1,0 +1,92 @@
+# Proposition routine 2026-12-14, page officielle de la Région lue le 2026-12-14 (navigateur sans écran),
+# repérée par la fiche du portail appelsprojetsrecherche.fr (lue le même jour).
+# Le cahier des charges (fichier joint) n'a pas été ouvert. La page de la Région ne donne aucune date ; la date de
+# clôture du 1er juin 2028 vient du portail appelsprojetsrecherche.fr.
+id: region-auvergne-rhone-alpes-pactes-de-recherche
+nom: Pactes de recherche Auvergne-Rhône-Alpes
+nom_complet: 'Financer les laboratoires en commun avec des entreprises : Pactes de recherche Auvergne-Rhône-Alpes'
+categorie: subvention
+niveau: regional
+operateur: financeur-region-auvergne-rhone-alpes
+financeurs:
+- financeur-region-auvergne-rhone-alpes
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+- etablissement
+- startup
+- pme
+- eti
+- grande-entreprise
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Entreprise de moins de 5 000 salariés et organisme de recherche et de diffusion des connaissances (ORDC), situés en
+  Auvergne-Rhône-Alpes, déjà liés par un laboratoire commun lauréat de l'appel LabCom de l'ANR depuis 2017. L'aide
+  finance des travaux de recherche supplémentaires pour pérenniser cette collaboration.
+calendrier:
+  type: continu
+  note: >-
+    Dépôt en continu sur le Portail des aides de la Région, avant le début du projet. Les demandes recevables ou
+    sélectionnées sont proposées au vote des élus régionaux en Commission permanente. Le portail
+    appelsprojetsrecherche.fr affiche le dispositif ouvert depuis le 1er novembre 2023, avec une clôture au 1er juin 2028.
+  prochain_appel: null
+echeances: []
+taux_reussite: null
+delai_decision: null
+site_web: https://www.auvergnerhonealpes.fr
+page_officielle: https://www.auvergnerhonealpes.fr/aides/financer-les-laboratoires-en-commun-avec-des-entreprises-pactes-de-recherche-auvergne-rhone
+statut: actif
+sources:
+- url: https://www.auvergnerhonealpes.fr/aides/financer-les-laboratoires-en-commun-avec-des-entreprises-pactes-de-recherche-auvergne-rhone
+  document: null
+  titre: 'Financer les laboratoires en commun avec des entreprises : Pactes de recherche Auvergne-Rhône-Alpes — Région Auvergne-Rhône-Alpes'
+  consulte_le: '2026-12-14'
+- url: https://www.appelsprojetsrecherche.fr/appel/33-aura0001
+  document: null
+  titre: 'Financer les laboratoires en commun avec des entreprises : Pactes de recherche Auvergne-Rhône-Alpes — appelsprojetsrecherche.fr'
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Auvergne-Rhône-Alpes
+financeurs_noms:
+- Région Auvergne-Rhône-Alpes
+resume: Subvention régionale pour prolonger un laboratoire commun LabCom entre une entreprise et un laboratoire.
+region: Auvergne-Rhône-Alpes
+depenses:
+- salaire-ingenieur
+- equipement
+- prestations
+- fonctionnement
+conditions:
+- Entreprise de moins de 5 000 salariés et ORDC situés en Auvergne-Rhône-Alpes, avec des équipes localisées dans la région
+- Partenariat public-privé bilatéral de long terme déjà établi, lauréat de l'appel LabCom de l'ANR à partir de 2017
+- Moyens additionnels pour des activités de recherche supplémentaires, pas déjà financées par un autre soutien public
+- L'entreprise présente au moins un salarié consacrant 20 % de son temps au rôle de chef de projet du Pacte
+- Projet dans l'un des 13 secteurs clés ou l'une des 4 filières d'excellence de la Région
+- 'Entreprise : subvention plafonnée selon les taux du régime SA.58995 (section 5.2) ; ORDC : subvention à 100 % des dépenses éligibles retenues'
+- Assiette de dépenses plafonnée à 200 000 € par partenaire ; coûts indirects forfaitaires de 15 % des dépenses directes de personnel
+- Dossier complet obligatoire, avec le dossier de candidature LabCom déposé auprès de l'ANR et un accord (ou projet d'accord) de consortium
+- Seules les dépenses réalisées après la réception de la demande sont éligibles
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt du dossier complet sur le Portail des aides de la Région
+    delai: null
+  - etape: eligibilite
+    libelle: Instruction de la demande
+    delai: null
+  - etape: comite
+    libelle: Vote des élus régionaux en Commission permanente
+    delai: null
+  - etape: contractualisation
+    libelle: Acte attributif à renvoyer signé
+    delai: null
+  audition: null
+  source: https://www.auvergnerhonealpes.fr/aides/financer-les-laboratoires-en-commun-avec-des-entreprises-pactes-de-recherche-auvergne-rhone
+  consulte_le: '2026-12-14'

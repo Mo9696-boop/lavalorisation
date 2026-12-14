@@ -23,16 +23,17 @@ eligibilite: >-
   PME innovante de moins de 5 ans en amorçage, ayant récemment reçu une aide à l'innovation (régime RDI) ; 300 000 € avec
   garantie régionale.
 calendrier:
-  type: null
-  note: null
+  type: continu
+  note: La page de l'offre sur bpifrance.fr indique, au 14 décembre 2026, que l'offre n'est plus disponible.
+  prochain_appel: null
 site_web: https://www.bpifrance.fr
 page_officielle: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-invest-eu
-statut: actif
+statut: clos
 sources:
 - url: https://www.bpifrance.fr/catalogue-offres/pret-amorcage-invest-eu
   titre: Prêt amorçage Invest EU — Bpifrance
-  consulte_le: '2026-11-16'
-derniere_verification: '2026-11-16'
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: complet
 tier: 1
 operateur_nom: Bpifrance

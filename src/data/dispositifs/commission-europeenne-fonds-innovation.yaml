@@ -23,28 +23,66 @@ eligibilite: >-
   Porteurs de projets de démonstration de technologies bas-carbone et net zéro innovantes, sélectionnés par appels à propositions.
 calendrier:
   type: vagues
-  prochain_appel: décembre 2026
   note: >-
-    Appels annuels, ouverts en général en fin d'année ; aucun appel ouvert au 8 octobre 2026, cinq appels annoncés pour décembre
-    2026.
+    Appels 2026 ouverts depuis le 4 décembre 2026 : appel Net-Zero Technologies et appel Maritime (clôture prévue en avril 2027), appel PME (1re vague jusqu'au 23 mars 2027, 2e vague indicative avril-septembre 2027), enchères chaleur et hydrogène (clôture prévue en février 2027).
+  prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-12-01'
+  date: '2026-12-04'
+  precision: jour
+  libelle: 'Appels 2026 (IF26) : NZT, PME, Maritime, enchères chaleur et hydrogène'
+  source: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-nzt-call_en
+- type: cloture
+  date: '2027-02-01'
   precision: mois
-  libelle: >-
-    5 appels annoncés, dont l'appel Net-Zero Technologies, deux enchères et deux nouveaux appels (PME, secteur maritime)
-  source: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals_en
+  libelle: 'IF26 : enchères chaleur (Heat Auction) et hydrogène (Hydrogen Auction), clôture prévue'
+  source: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-heat-auction_en
+- type: cloture
+  date: '2027-03-23'
+  precision: jour
+  libelle: 'IF26 SME Call : 1re vague (date indicative)'
+  source: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en
+- type: cloture
+  date: '2027-04-01'
+  precision: mois
+  libelle: 'IF26 NZT Call et IF26 Maritime Call : clôture prévue'
+  source: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-nzt-call_en
+- type: cloture
+  date: '2027-09-01'
+  precision: mois
+  libelle: 'IF26 SME Call : 2e vague (indicative)'
+  source: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en
 site_web: https://climate.ec.europa.eu
 page_officielle: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund_en
-statut: clos
+statut: actif
 sources:
 - url: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund_en
   titre: Innovation Fund — Commission européenne, DG Action pour le climat
   consulte_le: '2026-11-23'
 - url: https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals_en
   titre: Innovation Fund — Calls for proposals — Commission européenne
-  consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+  consulte_le: '2026-12-14'
+- url: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-heat-auction_en
+  document: null
+  titre: IF26 Heat Auction — Commission européenne
+  consulte_le: '2026-12-14'
+- url: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-nzt-call_en
+  document: null
+  titre: IF26 Net-Zero Technologies Call — Commission européenne
+  consulte_le: '2026-12-14'
+- url: >-
+    https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-sme-call_en
+  document: null
+  titre: IF26 SME Call — Commission européenne
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Commission européenne (DG Clima)

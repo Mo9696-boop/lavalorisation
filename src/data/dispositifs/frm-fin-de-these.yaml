@@ -23,7 +23,7 @@ eligibilite: >-
   exclue.
 calendrier:
   type: date-limite
-  note: Appel annuel ; l'édition 2026 a clos le 21 janvier 2026.
+  note: Appel annuel ; l'édition 2027 est ouverte depuis le 10 décembre 2026 et clôt le 21 janvier 2027 à 16 h.
 delai_decision:
   mois: 3
   libelle: >-
@@ -32,17 +32,17 @@ delai_decision:
   consulte_le: '2026-10-22'
 site_web: https://www.frm.org
 page_officielle: https://www.frm.org/fr/programmes
-statut: clos
+statut: actif
 sources:
 - url: https://www.frm.org/fr/programmes
   document: null
   titre: Programmes de financement — FRM
-  consulte_le: '2026-12-07'
+  consulte_le: '2026-12-14'
 - url: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
   document: null
   titre: Programme généraliste 2026 — Aides individuelles 2026 — FRM
   consulte_le: '2026-10-22'
-derniere_verification: '2026-12-07'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation pour la Recherche Médicale
@@ -52,20 +52,15 @@ resume: Finance six ou douze mois de quatrième année de thèse en biologie-san
 region: null
 echeances:
 - type: ouverture
-  date: '2025-12-10'
+  date: '2026-12-10'
   precision: jour
-  libelle: Édition 2026, début de saisie (15 h)
-  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  libelle: Édition 2027, ouverture des demandes
+  source: https://www.frm.org/fr/programmes
 - type: cloture
-  date: '2026-01-21'
+  date: '2027-01-21'
   precision: jour
-  libelle: Édition 2026, date limite (16 h)
-  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
-- type: resultats
-  date: '2026-04-21'
-  precision: jour
-  libelle: Édition 2026, sélection par le Conseil scientifique (21 et 22 avril)
-  source: https://www.frm.org/uploads/Liste_AI_2026_VF_7da30a73ba.pdf
+  libelle: Édition 2027, clôture des demandes (16 h)
+  source: https://www.frm.org/fr/programmes
 depenses:
 - salaire-doctorant
 - mobilite

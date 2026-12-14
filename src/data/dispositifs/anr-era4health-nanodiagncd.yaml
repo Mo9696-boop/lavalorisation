@@ -28,7 +28,7 @@ eligibilite: >-
 calendrier:
   type: date-limite
   note: >-
-    Appel pré-annoncé par l'ANR, en deux étapes ; recherche translationnelle sur les outils de diagnostic et de théranostic,
+    Appel publié par l'ANR, en deux étapes ; recherche translationnelle sur les outils de diagnostic et de théranostic,
     hors découverte de biomarqueurs et maladies infectieuses.
   prochain_appel: null
 echeances:
@@ -48,7 +48,7 @@ taux_reussite: null
 delai_decision: null
 site_web: https://era4health.eu/
 page_officielle: >-
-  https://anr.fr/fr/detail/call/pre-annonce-era4health-2027-nanotechnologies-et-technologies-cles-generiques-pour-le-developpeme/
+  https://anr.fr/fr/detail/call/era4health-2027-nanodiagncd-nanotechnologies-et-technologies-cles-generiques-pour-le-developpement-doutils-de-diagnostic-visant-a-ameliorer-la-detection-et-la-prise-en-charge-clinique-des-maladies-non-transmissibles/
 statut: actif
 sources:
 - url: >-
@@ -56,7 +56,12 @@ sources:
   document: null
   titre: Pré-annonce ERA4Health 2027 NanoDiagNCD — ANR
   consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+- url: >-
+    https://anr.fr/fr/detail/call/era4health-2027-nanodiagncd-nanotechnologies-et-technologies-cles-generiques-pour-le-developpement-doutils-de-diagnostic-visant-a-ameliorer-la-detection-et-la-prise-en-charge-clinique-des-maladies-non-transmissibles/
+  document: null
+  titre: ERA4Health 2027 NanoDiagNCD — ANR
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

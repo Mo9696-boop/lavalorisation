@@ -24,13 +24,12 @@ eligibilite: >-
 calendrier:
   type: date-limite
   note: >-
-    Édition annuelle ; en 2026, les chèques IP Scan et marques-dessins sont épuisés, les chèques brevets et obtentions végétales
-    restent ouverts.
+    Édition annuelle ; le Fonds pour les PME 2026 (2 février - 4 décembre 2026) est clôturé. L'EUIPO indique préparer le Fonds pour les PME 2027, sans date publiée.
 echeances:
 - type: cloture
   date: '2026-12-04'
   precision: jour
-  libelle: Fin du Fonds pour les PME 2026 (chèques brevets et obtentions végétales encore ouverts)
+  libelle: Fin du Fonds pour les PME 2026
   source: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
 - type: ouverture
   date: '2026-02-02'
@@ -39,13 +38,13 @@ echeances:
   source: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
 site_web: https://www.euipo.europa.eu
 page_officielle: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
-statut: actif
+statut: clos
 sources:
 - url: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
   document: null
   titre: Fonds pour les PME 2026 — EUIPO
-  consulte_le: '2026-11-22'
-derniere_verification: '2026-11-22'
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: EUIPO

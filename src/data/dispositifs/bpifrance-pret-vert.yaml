@@ -32,8 +32,8 @@ statut: actif
 sources:
 - url: https://www.bpifrance.fr/catalogue-offres/pret-vert
   titre: Prêt Vert — Bpifrance
-  consulte_le: '2026-11-16'
-derniere_verification: '2026-11-16'
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: complet
 tier: 1
 operateur_nom: Bpifrance

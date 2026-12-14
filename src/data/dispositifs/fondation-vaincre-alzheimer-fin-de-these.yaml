@@ -22,7 +22,8 @@ eligibilite: >-
   Doctorant porteur de la demande, associé à un laboratoire expérimenté sur la maladie d'Alzheimer ; durée de 6 à 12 mois.
 calendrier:
   type: date-limite
-  note: Appel annuel ; pour 2026, lettres d'intention closes le 30 janvier 2026.
+  note: >-
+    Appel annuel ; pour 2027, lettres d'intention du 2 janvier au 2 février 2027 (13 h CET), sélection des lauréats de fin de thèse mi-mai 2027.
 delai_decision:
   mois: 3.5
   libelle: >-
@@ -37,12 +38,12 @@ sources:
 - url: https://www.vaincrealzheimer.org/appel-candidature/
   document: null
   titre: Appel à candidature projets de recherche — Fondation Vaincre Alzheimer
-  consulte_le: '2026-12-07'
+  consulte_le: '2026-12-14'
 - url: https://www.vaincrealzheimer.org/wp-content/uploads/2026/01/FVA-Funding-Guidelines-2026-VF.pdf
   document: null
   titre: FVA Funding Guidelines 2026 — Fondation Vaincre Alzheimer
   consulte_le: '2026-10-08'
-derniere_verification: '2026-12-07'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation Vaincre Alzheimer
@@ -52,19 +53,19 @@ resume: Jusqu'à 47 000 € pour le salaire d'une quatrième année de thèse su
 region: null
 echeances:
 - type: ouverture
-  date: '2026-01-02'
+  date: '2027-01-02'
   precision: jour
-  libelle: Appel 2026, ouverture
+  libelle: Appel 2027, ouverture
   source: https://www.vaincrealzheimer.org/appel-candidature/
 - type: cloture
-  date: '2026-01-30'
+  date: '2027-02-02'
   precision: jour
-  libelle: Appel 2026, lettres d'intention (13 h CET)
+  libelle: Appel 2027, lettres d'intention (13 h CET)
   source: https://www.vaincrealzheimer.org/appel-candidature/
 - type: resultats
-  date: '2026-05-01'
+  date: '2027-05-01'
   precision: mois
-  libelle: Sélection des lauréats de fin de thèse, mi-mai 2026
+  libelle: Sélection des lauréats de fin de thèse, mi-mai 2027
   source: https://www.vaincrealzheimer.org/appel-candidature/
 depenses:
 - salaire-doctorant

@@ -31,40 +31,39 @@ eligibilite: >-
 calendrier:
   type: date-limite
   note: >-
-    Appel transnational en deux étapes du partenariat européen AGROECOLOGY, pré-annoncé par l'ANR ; budget provisoire
-    d'environ 25 millions d'euros pour 19 pays et régions, démarrage des projets début 2028.
+    Appel transnational en deux étapes du partenariat européen AGROECOLOGY, ouvert le 11 décembre 2026 ; budget prévisionnel de 25 millions d'euros pour 19 pays et régions (liste provisoire). Pré-propositions jusqu'au 12 février 2027 (14 h), propositions détaillées jusqu'au 7 juillet 2027.
   prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-12-01'
-  precision: mois
-  libelle: AGROECOLOGY4 2027 (date provisoire)
+  date: '2026-12-11'
+  precision: jour
+  libelle: AGROECOLOGY4 2027 (12 h)
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+    https://anr.fr/fr/detail/call/agroecology4-2027-accelerer-les-transitions-agroecologiques-systemiques-pour-des-systemes-agricoles-et-alimentaires-resilients-et-competitifs/
 - type: cloture
-  date: '2027-02-01'
-  precision: mois
-  libelle: AGROECOLOGY4 2027, pré-propositions (date provisoire)
+  date: '2027-02-12'
+  precision: jour
+  libelle: AGROECOLOGY4 2027, pré-propositions (14 h)
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+    https://anr.fr/fr/detail/call/agroecology4-2027-accelerer-les-transitions-agroecologiques-systemiques-pour-des-systemes-agricoles-et-alimentaires-resilients-et-competitifs/
 - type: cloture
-  date: '2027-07-01'
-  precision: mois
+  date: '2027-07-07'
+  precision: jour
   etape2: true
-  libelle: AGROECOLOGY4 2027, étape 2 (propositions complètes, date provisoire)
+  libelle: AGROECOLOGY4 2027, étape 2 (propositions détaillées, 14 h)
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+    https://anr.fr/fr/detail/call/agroecology4-2027-accelerer-les-transitions-agroecologiques-systemiques-pour-des-systemes-agricoles-et-alimentaires-resilients-et-competitifs/
 - type: resultats
   date: '2027-10-01'
   precision: mois
-  libelle: AGROECOLOGY4 2027, sélection (date provisoire)
+  libelle: AGROECOLOGY4 2027, sélection (date provisoire de la pré-annonce)
   source: >-
     https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
 taux_reussite: null
 delai_decision: null
 site_web: https://www.agroecologypartnership.eu/en/
 page_officielle: >-
-  https://anr.fr/fr/detail/call/pre-annonce-agroecology4-2027-accelerer-les-transitions-des-systemes-agroecologiques-pour-des-sys/
+  https://anr.fr/fr/detail/call/agroecology4-2027-accelerer-les-transitions-agroecologiques-systemiques-pour-des-systemes-agricoles-et-alimentaires-resilients-et-competitifs/
 statut: actif
 sources:
 - url: >-
@@ -72,7 +71,12 @@ sources:
   document: null
   titre: Pré-annonce AGROECOLOGY4 2027 — ANR
   consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+- url: >-
+    https://anr.fr/fr/detail/call/agroecology4-2027-accelerer-les-transitions-agroecologiques-systemiques-pour-des-systemes-agricoles-et-alimentaires-resilients-et-competitifs/
+  document: null
+  titre: AGROECOLOGY4 2027 — ANR
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

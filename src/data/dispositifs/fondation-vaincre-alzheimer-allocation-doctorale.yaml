@@ -23,27 +23,34 @@ eligibilite: >-
   Demande portée par le directeur de thèse (CPJ, chercheur titulaire, enseignant-chercheur ou plus) ; versée à l'institution.
 calendrier:
   type: date-limite
-  note: Appel annuel ; pour 2026, lettres d'intention closes le 30 janvier et dossiers complets le 17 juin 2026.
+  note: >-
+    Appel annuel ; pour 2027, lettres d'intention du 2 janvier au 2 février 2027 (13 h), présélection début mai, dossiers complets des présélectionnés jusqu'au 21 juin 2027 (13 h), lauréats en décembre 2027.
 echeances:
-- type: resultats
-  date: '2026-12-01'
-  precision: mois
-  libelle: 'Édition 2026 : sélection des lauréats'
-  source: https://www.vaincrealzheimer.org/appel-candidature/
 - type: ouverture
-  date: '2026-01-02'
+  date: '2027-01-02'
   precision: jour
-  libelle: 'Édition 2026 : dépôt des lettres d''intention'
+  libelle: 'Édition 2027 : lettres d''intention'
   source: https://www.vaincrealzheimer.org/appel-candidature/
 - type: cloture
-  date: '2026-01-30'
+  date: '2027-02-02'
   precision: jour
-  libelle: 'Édition 2026 : lettres d''intention (13 h CET)'
+  libelle: 'Édition 2027 : lettres d''intention (13 h)'
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+- type: resultats
+  date: '2027-05-01'
+  precision: mois
+  libelle: 'Édition 2027 : présélection des lettres d''intention (début mai)'
   source: https://www.vaincrealzheimer.org/appel-candidature/
 - type: cloture
-  date: '2026-06-17'
+  date: '2027-06-21'
   precision: jour
-  libelle: 'Édition 2026 : candidatures complètes (13 h CET)'
+  etape2: true
+  libelle: 'Édition 2027 : candidatures complètes, étape 2 (13 h)'
+  source: https://www.vaincrealzheimer.org/appel-candidature/
+- type: resultats
+  date: '2027-12-01'
+  precision: mois
+  libelle: 'Édition 2027 : sélection des lauréats'
   source: https://www.vaincrealzheimer.org/appel-candidature/
 delai_decision:
   mois: 6
@@ -59,12 +66,12 @@ sources:
 - url: https://www.vaincrealzheimer.org/appel-candidature/
   document: null
   titre: Appel à candidature projets de recherche — Fondation Vaincre Alzheimer
-  consulte_le: '2026-12-07'
+  consulte_le: '2026-12-14'
 - url: https://www.vaincrealzheimer.org/wp-content/uploads/2026/01/FVA-Funding-Guidelines-2026-VF.pdf
   document: null
   titre: FVA Funding Guidelines 2026 — Fondation Vaincre Alzheimer
   consulte_le: '2026-10-08'
-derniere_verification: '2026-12-07'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation Vaincre Alzheimer

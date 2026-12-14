@@ -26,27 +26,34 @@ eligibilite: >-
 calendrier:
   type: date-limite
   note: >-
-    Appel transnational du partenariat européen ERDERA, pré-annoncé par l'ANR. Thèmes : histoire naturelle et registres de
+    Appel transnational du partenariat européen ERDERA, publié par l'ANR. Thèmes : histoire naturelle et registres de
     patients, biomarqueurs, modèles in silico, cellulaires et animaux, voies physiopathologiques.
   prochain_appel: null
 echeances:
 - type: ouverture
-  date: '2026-12-01'
-  precision: mois
+  date: '2026-12-03'
+  precision: jour
   libelle: ERDERA 2027
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-ide/
+    https://anr.fr/fr/detail/call/erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-identifiees/
 - type: cloture
-  date: '2027-06-01'
-  precision: mois
-  libelle: ERDERA 2027
+  date: '2027-02-01'
+  precision: jour
+  libelle: 'ERDERA 2027 : pré-propositions (14 h CET)'
   source: >-
-    https://anr.fr/fr/detail/call/pre-annonce-erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-ide/
+    https://anr.fr/fr/detail/call/erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-identifiees/
+- type: cloture
+  date: '2027-06-24'
+  precision: jour
+  etape2: true
+  libelle: 'ERDERA 2027 : propositions détaillées, étape 2 (14 h CEST)'
+  source: >-
+    https://anr.fr/fr/detail/call/erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-identifiees/
 taux_reussite: null
 delai_decision: null
 site_web: https://erdera.org/funding/
 page_officielle: >-
-  https://anr.fr/fr/detail/call/pre-annonce-erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-ide/
+  https://anr.fr/fr/detail/call/erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-identifiees/
 statut: actif
 sources:
 - url: >-
@@ -54,7 +61,12 @@ sources:
   document: null
   titre: Pré-annonce ERDERA 2027 — ANR
   consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+- url: >-
+    https://anr.fr/fr/detail/call/erdera-2027-catalyser-la-recherche-collaborative-pour-les-maladies-rares-recemment-identifiees/
+  document: null
+  titre: ERDERA 2027 — ANR
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

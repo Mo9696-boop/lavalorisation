@@ -1,0 +1,108 @@
+# Proposition routine 2026-12-14, page officielle de la Région lue le 2026-12-14 (navigateur sans écran),
+# repérée par la fiche du portail appelsprojetsrecherche.fr (lue le même jour).
+# Le règlement, la trame de pré-projet et le livret des aides (fichiers joints) n'ont pas été ouverts.
+# La page ne donne ni montant, ni taux, ni durée. Elle ne dit pas si les relèves visent le pré-projet ou le dossier complet.
+id: region-pays-de-la-loire-demonstrateur-recherche-academique
+nom: Démonstrateur de recherche académique
+nom_complet: Démonstrateur de recherche académique (Région Pays de la Loire)
+categorie: subvention
+niveau: regional
+operateur: financeur-region-pays-de-la-loire
+financeurs:
+- financeur-region-pays-de-la-loire
+stades:
+- maturation
+beneficiaires:
+- laboratoire
+- etablissement
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Établissement d'enseignement supérieur ou organisme de recherche implanté en Pays de la Loire, pour un équipement (ou
+  un ensemble d'équipements) qui démontre le potentiel d'industrialisation d'une technologie de rupture issue de la
+  recherche publique, dont le principe a déjà été validé par un prototype en laboratoire, dans un domaine économique
+  stratégique de la Région.
+calendrier:
+  type: vagues
+  note: >-
+    Appel ouvert en continu, avec deux relèves en 2027 : le 29 janvier (minuit), évaluation par l'ANR jusqu'en avril
+    et vote le 24 juin 2027 si l'avis est favorable ; le 15 juin (minuit), évaluation par l'ANR jusqu'en septembre et
+    vote le 19 novembre 2027. Un pré-projet simplifié est d'abord envoyé par courriel au service recherche de la Région.
+  prochain_appel: null
+echeances:
+- type: cloture
+  date: '2027-01-29'
+  precision: jour
+  libelle: 1re relève 2027 (minuit)
+  source: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+- type: resultats
+  date: '2027-06-24'
+  precision: jour
+  libelle: Vote de la Région pour la 1re relève, si l'avis est favorable
+  source: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+- type: cloture
+  date: '2027-06-15'
+  precision: jour
+  libelle: 2e relève 2027 (minuit)
+  source: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+- type: resultats
+  date: '2027-11-19'
+  precision: jour
+  libelle: Vote de la Région pour la 2e relève, si l'avis est favorable
+  source: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+taux_reussite: null
+delai_decision: null
+site_web: https://www.paysdelaloire.fr
+page_officielle: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+statut: actif
+sources:
+- url: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+  document: null
+  titre: Démonstrateur de recherche académique — Région Pays de la Loire
+  consulte_le: '2026-12-14'
+- url: https://www.appelsprojetsrecherche.fr/appel/17-349cb10c-03bd-11eb-a687-efe8768cd5fc
+  document: null
+  titre: Démonstrateur de recherche académique — appelsprojetsrecherche.fr
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Pays de la Loire
+financeurs_noms:
+- Région Pays de la Loire
+resume: Aide régionale à l'équipement qui démontre le potentiel d'industrialisation d'une technologie de rupture issue d'un laboratoire.
+region: Pays de la Loire
+depenses:
+- equipement
+conditions:
+- Acteur académique de la recherche implanté en Pays de la Loire (établissement d'enseignement supérieur ou organisme de recherche)
+- Technologie de rupture, ou agrégat de briques technologiques, donnant lieu à un démonstrateur en rupture avec les technologies existantes
+- Projet issu des travaux de la recherche publique
+- Principe scientifique déjà validé, au minimum, par un prototype en laboratoire
+- Potentiel de valorisation économique et impact attendu sur la compétitivité ou l'emploi, au plan national voire international
+- Équipements dans un domaine économique stratégique de la Région
+- Démonstrateur qui ne peut pas être financé par la création d'une start-up
+- Aide couvrant une partie des coûts de conception, développement, construction et utilisation de l'équipement, dans une stratégie de valorisation explicitée
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Pré-projet simplifié envoyé par courriel au service recherche de la Région
+    delai: null
+  - etape: preselection
+    libelle: Présentation du pré-projet devant un comité de pré-sélection
+    delai: null
+  - etape: dossier
+    libelle: Dossier complet sur le Portail des aides, en cas de pré-sélection
+    delai: null
+  - etape: comite
+    libelle: Expertise par des experts extérieurs (évaluation de l'ANR), avis consultatif motivé
+    delai: null
+  - etape: resultats
+    libelle: Décision de la Région (vote en session ou en commission)
+    delai: null
+  audition: true
+  source: https://www.paysdelaloire.fr/les-aides/demonstrateur-de-recherche-academique
+  consulte_le: '2026-12-14'

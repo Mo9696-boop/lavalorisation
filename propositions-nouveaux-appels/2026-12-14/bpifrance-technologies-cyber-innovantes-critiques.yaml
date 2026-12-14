@@ -1,0 +1,90 @@
+# Proposition routine 2026-12-14, page officielle lue le 2026-12-14 (navigateur sans écran).
+# Le cahier des charges et le dossier de candidature (fichiers joints) n'ont pas été ouverts : la page ne donne ni
+# plafond d'aide, ni taux, ni la liste des sous-thématiques.
+id: bpifrance-technologies-cyber-innovantes-critiques
+nom: Technologies cyber innovantes critiques
+nom_complet: Appel à projets France 2030 « Développement de technologies cyber innovantes critiques »
+categorie: subvention
+niveau: national
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- maturation
+- industrialisation
+beneficiaires:
+- startup
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines:
+- numérique
+- cybersécurité
+- France 2030
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 36
+eligibilite: >-
+  Projet de R&D fortement innovant en cybersécurité, réalisé en France, porté par une entreprise immatriculée au RCS
+  en France ou par un consortium avec une entreprise cheffe de file, qui peut associer des partenaires de recherche.
+  TRL 4 au moins au départ, TRL 7 au moins en fin de projet. Assiette de dépenses supérieure à 1 M€ (500 000 € pour un
+  projet individuel porté par une jeune pousse).
+calendrier:
+  type: vagues
+  note: >-
+    Appel ouvert du 7 décembre 2026 au 9 juin 2027. Une relève intermédiaire a lieu le 27 janvier 2027 à 12 h et la
+    clôture le 9 juin 2027 à 12 h (heure de Paris). Dépôt en ligne sur la plateforme Picxel de Bpifrance.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-12-07'
+  precision: jour
+  libelle: Ouverture de l'appel à projets
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques
+- type: cloture
+  date: '2027-01-27'
+  precision: jour
+  libelle: Relève intermédiaire (12 h)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques
+- type: cloture
+  date: '2027-06-09'
+  precision: jour
+  libelle: Date limite de dépôt (12 h)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques
+taux_reussite: null
+delai_decision: null
+site_web: https://www.bpifrance.fr
+page_officielle: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques
+statut: actif
+sources:
+- url: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques
+  document: null
+  titre: Appel à projets « Développement de technologies cyber innovantes critiques » — Bpifrance
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État — France 2030
+resume: Cofinance des projets de R&D en cybersécurité (développement sécurisé, cryptographie), du TRL 4 au TRL 7.
+region: null
+depenses: []
+conditions:
+- Porteur unique (entreprise de toute taille immatriculée au RCS en France à la date de dépôt) ou consortium avec une entreprise cheffe de file, pouvant impliquer des partenaires industriels, de recherche et des utilisateurs finaux
+- 'Deux thématiques : solutions innovantes pour le développement sécurisé (4 sous-thématiques) et développement de cryptographie (5 sous-thématiques)'
+- Travaux de R&D réalisés en France
+- TRL 4 au moins au départ, TRL 7 au moins en fin de projet
+- Assiette de dépenses totales supérieure à 1 M€, abaissée à 500 000 € pour un projet individuel porté par une jeune pousse (régime SA.111728)
+- Durée indicative de 12 à 36 mois
+- Aide en subventions et avances récupérables, selon le cahier des charges
+- Participation des TPE et PME encouragée
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt en ligne sur la plateforme Picxel de Bpifrance, à la relève intermédiaire ou à la clôture
+    delai: null
+  audition: null
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques
+  consulte_le: '2026-12-14'

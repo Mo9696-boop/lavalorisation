@@ -32,8 +32,8 @@ statut: actif
 sources:
 - url: https://www.iledefrance.fr/aides-et-appels-a-projets/pret-damorcage
   titre: Prêt d'amorçage — Région Île-de-France
-  consulte_le: '2026-12-07'
-derniere_verification: '2026-12-07'
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
 statut_donnees: complet
 tier: 1
 operateur_nom: Bpifrance

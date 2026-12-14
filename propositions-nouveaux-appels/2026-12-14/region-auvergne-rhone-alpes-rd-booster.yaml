@@ -1,0 +1,93 @@
+# Proposition routine 2026-12-14, page officielle de la Région lue le 2026-12-14 (navigateur sans écran).
+# Le règlement, le cahier des charges et le tableur de complétude (fichiers joints) n'ont pas été ouverts.
+# La page ne donne ni plafond en euros, ni taux pour les entreprises (renvoi au régime SA.111723, section 5.2).
+id: region-auvergne-rhone-alpes-rd-booster
+nom: R&D Booster Auvergne-Rhône-Alpes
+nom_complet: Financer mes projets collaboratifs de R&D avec R&D Booster Auvergne-Rhône-Alpes
+categorie: subvention
+niveau: regional
+operateur: financeur-region-auvergne-rhone-alpes
+financeurs:
+- financeur-region-auvergne-rhone-alpes
+stades:
+- maturation
+beneficiaires:
+- laboratoire
+- etablissement
+- startup
+- pme
+- eti
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: 24
+eligibilite: >-
+  Projet collaboratif de R&D entre au moins une entreprise régionale de moins de 500 salariés et un organisme de
+  recherche et de diffusion des connaissances (ORDC) mobilisant des équipes en Auvergne-Rhône-Alpes, pour développer
+  un démonstrateur ou un prototype très avancé. Quatre partenaires au plus, dont deux ORDC au plus. Budget total de
+  250 000 € à 1 000 000 €, sur 2 ans au plus, labellisé par un pôle de compétitivité régional.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel à projets : dépôt du dossier complet sur le portail des aides de la Région jusqu'au mardi 2 mars 2027 à
+    12 h. Les dossiers recevables ou sélectionnés sont proposés au vote des élus régionaux en Commission permanente.
+  prochain_appel: null
+echeances:
+- type: cloture
+  date: '2027-03-02'
+  precision: jour
+  libelle: Date limite de dépôt (12 h)
+  source: https://www.auvergnerhonealpes.fr/aides/financer-mes-projets-collaboratifs-de-rd-avec-rd-booster-auvergne-rhone-alpes
+taux_reussite: null
+delai_decision: null
+site_web: https://www.auvergnerhonealpes.fr
+page_officielle: https://www.auvergnerhonealpes.fr/aides/financer-mes-projets-collaboratifs-de-rd-avec-rd-booster-auvergne-rhone-alpes
+statut: actif
+sources:
+- url: https://www.auvergnerhonealpes.fr/aides/financer-mes-projets-collaboratifs-de-rd-avec-rd-booster-auvergne-rhone-alpes
+  document: null
+  titre: Financer mes projets collaboratifs de R&D avec R&D Booster Auvergne-Rhône-Alpes — Région Auvergne-Rhône-Alpes
+  consulte_le: '2026-12-14'
+derniere_verification: '2026-12-14'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Région Auvergne-Rhône-Alpes
+financeurs_noms:
+- Région Auvergne-Rhône-Alpes
+- Bpifrance (avances récupérables)
+resume: Aide régionale à un projet de R&D laboratoire-entreprise qui vise un démonstrateur ou un prototype avancé.
+region: Auvergne-Rhône-Alpes
+depenses:
+- salaire-ingenieur
+- equipement
+- prestations
+- fonctionnement
+conditions:
+- Entreprises situées en Auvergne-Rhône-Alpes, de 2 000 salariés au plus ; ORDC mobilisant des équipes de recherche dans la région
+- Au moins une entreprise de moins de 500 salariés et un ORDC régional ; quatre partenaires au plus, dont deux ORDC au plus
+- Budget total du projet de 250 000 € à 1 000 000 €, durée prévisionnelle de 2 ans au plus
+- Labellisation par un pôle de compétitivité d'Auvergne-Rhône-Alpes
+- Projet inscrit dans les 4 filières d'excellence ou les 13 secteurs clés régionaux, et contribuant aux enjeux de souveraineté, relocalisation, décarbonation et digitalisation
+- 'Entreprises : subvention et/ou avance récupérable (attribuée par Bpifrance), sur une assiette de dépenses éligibles d''au moins 200 000 €'
+- 'ORDC : subvention à 100 % des coûts marginaux éligibles, ou 50 % des coûts complets pour les EPIC, centres techniques industriels et ORDC de droit privé'
+- Aide demandée plafonnée à 25 % du coût total du projet (dépenses éligibles de tous les partenaires)
+- Dossier complet obligatoire (document technique, accord ou projet d'accord de consortium, courrier de labellisation, annexes financières) ; tout dossier incomplet est inéligible
+- Seules les dépenses réalisées après la réception de la demande sont éligibles
+selection:
+  etapes:
+  - etape: dossier
+    libelle: Dépôt du dossier complet sur le portail des aides de la Région
+    delai: null
+  - etape: eligibilite
+    libelle: Instruction de la demande
+    delai: null
+  - etape: comite
+    libelle: Vote des élus régionaux en Commission permanente
+    delai: null
+  - etape: contractualisation
+    libelle: Acte attributif à renvoyer signé
+    delai: null
+  audition: null
+  source: https://www.auvergnerhonealpes.fr/aides/financer-mes-projets-collaboratifs-de-rd-avec-rd-booster-auvergne-rhone-alpes
+  consulte_le: '2026-12-14'
