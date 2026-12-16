@@ -1,4 +1,6 @@
 # Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# 2026-12-16 : « postdoc » ajouté aux bénéficiaires (la fiche finance des post-doctorats, selon son nom ou son résumé),
+#   pour que le filtre « Post-doc » de Trouver mon financement la montre.
 id: anrs-mie-allocations-maladies-infectieuses-emergentes
 nom: Allocations de recherche — Maladies infectieuses émergentes
 nom_complet: Programme Start — Fellowships « Allocations de recherche — Maladies infectieuses émergentes »
@@ -12,6 +14,7 @@ stades:
 beneficiaires:
 - doctorant
 - chercheur
+- postdoc
 domaines:
 - maladies infectieuses
 montant_min: null

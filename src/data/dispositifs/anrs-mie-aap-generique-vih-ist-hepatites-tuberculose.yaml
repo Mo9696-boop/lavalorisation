@@ -1,4 +1,6 @@
 # Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# 2026-12-16 : « postdoc » ajouté aux bénéficiaires (la fiche finance des post-doctorats, selon son nom ou son résumé),
+#   pour que le filtre « Post-doc » de Trouver mon financement la montre.
 id: anrs-mie-aap-generique-vih-ist-hepatites-tuberculose
 nom: AAP générique VIH, IST, hépatites, tuberculose
 nom_complet: Appel à projets générique VIH/sida, IST, hépatites virales, tuberculose
@@ -13,6 +15,7 @@ beneficiaires:
 - laboratoire
 - doctorant
 - chercheur
+- postdoc
 domaines:
 - maladies infectieuses
 montant_min: null

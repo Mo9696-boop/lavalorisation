@@ -1,5 +1,7 @@
 # Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
 # Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+# 2026-12-16 : « postdoc » ajouté aux bénéficiaires (la fiche finance des post-doctorats, selon son nom ou son résumé),
+#   pour que le filtre « Post-doc » de Trouver mon financement la montre.
 id: fondation-arc-post-doctorants-en-france
 nom: Post-doctorants en France
 nom_complet: Appel à projets « Post-doctorants en France »
@@ -12,6 +14,7 @@ stades:
 - recherche
 beneficiaires:
 - chercheur
+- postdoc
 domaines:
 - cancer
 montant_min: null

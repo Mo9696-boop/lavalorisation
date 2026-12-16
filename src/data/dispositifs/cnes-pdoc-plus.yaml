@@ -1,4 +1,6 @@
 # Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
+# 2026-12-16 : « postdoc » ajouté aux bénéficiaires (la fiche finance des post-doctorats, selon son nom ou son résumé),
+#   pour que le filtre « Post-doc » de Trouver mon financement la montre.
 id: cnes-pdoc-plus
 nom: Doctorats et post-doctorats CNES (PDOC+)
 nom_complet: Programme PDOC+ du CNES
@@ -12,6 +14,7 @@ stades:
 beneficiaires:
 - doctorant
 - chercheur
+- postdoc
 domaines:
 - spatial
 montant_min: null

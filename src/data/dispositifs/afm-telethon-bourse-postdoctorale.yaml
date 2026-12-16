@@ -1,5 +1,7 @@
 # Ajout complements financement (theses, fondations), page officielle lue le 2026-10-08.
 # Lot B (2026-10-22) : complétée depuis la page officielle (conditions, depenses, echeance, prochain_appel).
+# 2026-12-16 : « postdoc » ajouté aux bénéficiaires (la fiche finance des post-doctorats, selon son nom ou son résumé),
+#   pour que le filtre « Post-doc » de Trouver mon financement la montre.
 id: afm-telethon-bourse-postdoctorale
 nom: Bourse post-doctorale AFM-Téléthon
 nom_complet: AFM-Téléthon post-doctoral fellowship
@@ -12,6 +14,7 @@ stades:
 - recherche
 beneficiaires:
 - chercheur
+- postdoc
 domaines:
 - maladies rares
 - maladies neuromusculaires

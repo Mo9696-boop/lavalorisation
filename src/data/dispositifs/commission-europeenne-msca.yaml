@@ -1,5 +1,7 @@
 # Fusion des lots lot-1 (financement, pages officielles lues le 2026-10-05).
 # Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
+# 2026-12-16 : « postdoc » ajouté aux bénéficiaires (la fiche finance des post-doctorats, selon son nom ou son résumé),
+#   pour que le filtre « Post-doc » de Trouver mon financement la montre.
 id: commission-europeenne-msca
 nom: MSCA
 nom_complet: Actions Marie Skłodowska-Curie
@@ -13,6 +15,7 @@ beneficiaires:
   - doctorant
   - chercheur
   - etablissement
+  - postdoc
 domaines: []
 montant_min: null
 montant_max: null
