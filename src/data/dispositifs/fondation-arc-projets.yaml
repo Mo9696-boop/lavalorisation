@@ -23,7 +23,8 @@ eligibilite: >-
   Tout laboratoire de recherche publique ; dépôt selon l'ancienneté du porteur après la thèse (PJA1, PJA2, PJA3).
 calendrier:
   type: date-limite
-  note: Appel annuel ; l'édition 2026 a clos le 9 septembre 2026, résultats annoncés mi-décembre 2026.
+  # 2026-12-15 : les résultats de l'édition 2026 sont en ligne (page des résultats, « Automne 2026 »).
+  note: Appel annuel ; l'édition 2026 a clos le 9 septembre 2026 et ses résultats sont publiés sur la page des résultats de la Fondation ARC.
 echeances:
 - type: resultats
   date: '2026-12-01'
@@ -41,14 +42,25 @@ delai_decision:
   source: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
   consulte_le: '2026-10-08'
 site_web: https://www.fondation-arc.org
-page_officielle: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
+# 2026-12-15 : l'ancienne page (projets-fondation-arc/) renvoie désormais vers l'édition 2023 ; la liste des appels
+# ne contient pas encore d'édition 2027. page_officielle pointe vers la liste des appels de la Fondation ARC.
+page_officielle: https://www.fondation-arc.org/appels-a-projets/
 statut: clos
 sources:
 - url: https://www.fondation-arc.org/appels-a-projets/projets-fondation-arc/
   document: null
   titre: Projets Fondation ARC 2026 — Fondation ARC
   consulte_le: '2026-11-22'
-derniere_verification: '2026-11-22'
+# 2026-12-15 : deux sources ajoutées, lues ce jour.
+- url: https://www.fondation-arc.org/appels-a-projets/
+  document: null
+  titre: Appels à projets — Fondation ARC
+  consulte_le: '2026-12-15'
+- url: https://www.fondation-arc.org/espace-chercheur/resultats-des-appels-a-projets/
+  document: null
+  titre: Résultats des appels à projets — Fondation ARC
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation ARC pour la recherche sur le cancer

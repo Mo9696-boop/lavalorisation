@@ -24,13 +24,14 @@ calendrier:
   type: date-limite
   note: >-
     Appel annuel ; pour 2027, lettres d'intention du 2 janvier au 2 février 2027 (13 h CET), sélection des lauréats de fin de thèse mi-mai 2027.
+# 2026-12-15 : délai et étapes de sélection passés à l'édition 2027 (page officielle relue ce jour).
 delai_decision:
   mois: 3.5
   libelle: >-
-    Édition 2026 : clôture des lettres d'intention le 30 janvier 2026, sélection des lauréats de fin de thèse à la mi-mai
-    2026, soit environ 3,5 mois.
+    Édition 2027 : clôture des lettres d'intention le 2 février 2027, sélection des lauréats de fin de thèse à la mi-mai
+    2027, soit environ 3,5 mois.
   source: https://www.vaincrealzheimer.org/appel-candidature/
-  consulte_le: '2026-10-22'
+  consulte_le: '2026-12-15'
 site_web: https://www.vaincrealzheimer.org
 page_officielle: https://www.vaincrealzheimer.org/appel-candidature/
 statut: clos
@@ -38,12 +39,12 @@ sources:
 - url: https://www.vaincrealzheimer.org/appel-candidature/
   document: null
   titre: Appel à candidature projets de recherche — Fondation Vaincre Alzheimer
-  consulte_le: '2026-12-14'
+  consulte_le: '2026-12-15'
 - url: https://www.vaincrealzheimer.org/wp-content/uploads/2026/01/FVA-Funding-Guidelines-2026-VF.pdf
   document: null
   titre: FVA Funding Guidelines 2026 — Fondation Vaincre Alzheimer
   consulte_le: '2026-10-08'
-derniere_verification: '2026-12-14'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation Vaincre Alzheimer
@@ -78,14 +79,14 @@ conditions:
 selection:
   etapes:
   - etape: pre-proposition
-    libelle: Lettre d'intention avant le 30 janvier 2026
+    libelle: Lettre d'intention avant le 2 février 2027 (13 h CET)
     delai: null
   - etape: preselection
-    libelle: Présélection des lettres d'intention début mai 2026
+    libelle: Présélection des lettres d'intention début mai 2027
     delai: null
   - etape: resultats
-    libelle: Sélection des lauréats de fin de thèse mi-mai 2026
+    libelle: Sélection des lauréats de fin de thèse mi-mai 2027
     delai: null
   audition: null
   source: https://www.vaincrealzheimer.org/appel-candidature/
-  consulte_le: '2026-10-22'
+  consulte_le: '2026-12-15'

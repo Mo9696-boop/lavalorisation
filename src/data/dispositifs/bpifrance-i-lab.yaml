@@ -23,7 +23,9 @@ eligibilite: >-
   établie et preuve du concept attendues.
 calendrier:
   type: vagues
-  note: Concours organisé par éditions ; les dépôts de la 28e édition ont clos le 3 février 2026.
+  note: >-
+    Concours organisé par éditions. 29e édition : dépôts du 26 novembre 2026 au 28 janvier 2027, 12 h (heure de Paris),
+    sur la plateforme Picxel de Bpifrance.
 taux_reussite:
   valeur: 12
   perimetre: >-
@@ -34,13 +36,16 @@ taux_reussite:
   consulte_le: '2026-10-22'
 site_web: https://www.bpifrance.fr
 page_officielle: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
-statut: clos
+# 2026-12-15 : la page Bpifrance écrit deux fois « 26 novembre 2026 au 28 janvier 2027 » (en-tête et
+# bloc Date), puis « jeudi 28 janvier 2026 à 12h » plus bas : faute de frappe, le 28/01/2027 est un
+# jeudi (le 28/01/2026 était un mercredi). Retenu : 28/01/2027, 12 h.
+statut: actif
 sources:
 - url: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
   document: null
   titre: Concours d'innovation i-Lab — Bpifrance
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Bpifrance
@@ -58,6 +63,16 @@ echeances:
   date: '2026-02-03'
   precision: jour
   libelle: 28e édition (12 h, heure de Paris)
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+- type: ouverture
+  date: '2026-11-26'
+  precision: jour
+  libelle: 29e édition
+  source: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
+- type: cloture
+  date: '2027-01-28'
+  precision: jour
+  libelle: 29e édition (12 h, heure de Paris)
   source: https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab
 depenses:
 - fonctionnement

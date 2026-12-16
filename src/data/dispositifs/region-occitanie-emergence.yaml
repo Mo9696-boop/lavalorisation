@@ -1,4 +1,6 @@
 # Fiche créée lors de la veille mensuelle du 2026-10-28 : page officielle lue ce jour.
+# 2026-12-15 : statut actif -> clos. La page ne montre que l'édition 2027, date limite le 13 novembre 2026 inclus,
+#   sans édition suivante. Note du calendrier complétée.
 id: region-occitanie-emergence
 nom: EMERGENCE
 nom_complet: Appel à projets « EMERGENCE » (Région Occitanie)
@@ -21,7 +23,9 @@ eligibilite: >-
   privés d'intérêt général évalués par le HCERES.
 calendrier:
   type: date-limite
-  note: Appel annuel de cofinancement de bourses de thèse ; dépôt sur la plateforme « Mes Aides en Ligne ».
+  note: >-
+    Appel annuel de cofinancement de bourses de thèse ; dépôt sur la plateforme « Mes Aides en Ligne ». L'édition 2027 a
+    fermé le 13 novembre 2026.
 echeances:
 - type: ouverture
   date: '2026-09-01'
@@ -35,13 +39,13 @@ echeances:
   source: https://www.laregion.fr/Appel-a-projets-EMERGENCE
 site_web: https://www.laregion.fr
 page_officielle: https://www.laregion.fr/Appel-a-projets-EMERGENCE
-statut: actif
+statut: clos
 sources:
 - url: https://www.laregion.fr/Appel-a-projets-EMERGENCE
   document: null
   titre: Appel à projets « EMERGENCE » — Édition 2027 — Région Occitanie
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Région Occitanie

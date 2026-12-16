@@ -52,13 +52,14 @@ echeances:
   precision: mois
   libelle: 'Édition 2027 : sélection des lauréats'
   source: https://www.vaincrealzheimer.org/appel-candidature/
+# 2026-12-15 : délai et étapes de sélection passés à l'édition 2027 (page officielle relue ce jour).
 delai_decision:
   mois: 6
   libelle: >-
-    Édition 2026 : sélection des lauréats annoncée pour décembre 2026, soit environ 6 mois après la clôture des candidatures
-    complètes (17 juin 2026).
+    Édition 2027 : sélection des lauréats annoncée pour décembre 2027, soit environ 6 mois après la clôture des candidatures
+    complètes (21 juin 2027).
   source: https://www.vaincrealzheimer.org/appel-candidature/
-  consulte_le: '2026-10-08'
+  consulte_le: '2026-12-15'
 site_web: https://www.vaincrealzheimer.org
 page_officielle: https://www.vaincrealzheimer.org/appel-candidature/
 statut: clos
@@ -66,12 +67,12 @@ sources:
 - url: https://www.vaincrealzheimer.org/appel-candidature/
   document: null
   titre: Appel à candidature projets de recherche — Fondation Vaincre Alzheimer
-  consulte_le: '2026-12-14'
+  consulte_le: '2026-12-15'
 - url: https://www.vaincrealzheimer.org/wp-content/uploads/2026/01/FVA-Funding-Guidelines-2026-VF.pdf
   document: null
   titre: FVA Funding Guidelines 2026 — Fondation Vaincre Alzheimer
   consulte_le: '2026-10-08'
-derniere_verification: '2026-12-14'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation Vaincre Alzheimer
@@ -93,14 +94,14 @@ selection:
     libelle: Lettre d'intention
     delai: null
   - etape: preselection
-    libelle: Présélection des lettres d'intention, début mai 2026
+    libelle: Présélection des lettres d'intention, début mai 2027
     delai: null
   - etape: dossier
     libelle: Candidature complète
     delai: null
   - etape: resultats
-    libelle: Sélection des lauréats, décembre 2026
+    libelle: Sélection des lauréats, décembre 2027
     delai: null
   audition: null
   source: https://www.vaincrealzheimer.org/appel-candidature/
-  consulte_le: '2026-10-22'
+  consulte_le: '2026-12-15'

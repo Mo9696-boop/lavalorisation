@@ -1,5 +1,7 @@
 # Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
 # Lot B (2026-10-22) : complétée depuis la page officielle (conditions, selection).
+# 2026-12-15 : statut actif -> clos. La page ne montre que les dates de l'appel 2026 (clôture le 2 novembre 2026), sans
+#   édition suivante ; le bandeau « Call open » est resté en place. Note du calendrier mise à jour.
 id: eit-health-tto-beyond-the-lab
 nom: EIT Health — appel aux bureaux de transfert (Beyond the Lab)
 nom_complet: >-
@@ -28,7 +30,7 @@ eligibilite: >-
   77 000 € en 2028.
 calendrier:
   type: date-limite
-  note: Appel ouvert du 2 septembre au 2 novembre 2026.
+  note: L'appel, ouvert le 2 septembre 2026, a fermé le 2 novembre 2026.
   prochain_appel: null
 echeances:
 - type: ouverture
@@ -50,13 +52,13 @@ taux_reussite: null
 delai_decision: null
 site_web: https://eithealth.eu
 page_officielle: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
-statut: actif
+statut: clos
 sources:
 - url: https://eithealth.eu/opportunity/tto-entrepreneurhsip/
   document: null
   titre: Technology Transfer Offices & Entrepreneurship Support Call — EIT Health
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 conditions:

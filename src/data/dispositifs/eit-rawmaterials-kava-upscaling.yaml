@@ -1,5 +1,7 @@
 # Ajout familles de financement (privé, garanties, Europe, ANR), page officielle lue le 2026-10-08.
 # Lot B (2026-10-22) : complétée depuis la page officielle (conditions, echeance, selection).
+# 2026-12-15 : statut actif -> clos. La page ne montre que l'appel 14 (dernière date de dépôt le 16 octobre 2026, 13 h CET)
+#   et n'annonce pas d'appel suivant. La note du calendrier le disait déjà.
 id: eit-rawmaterials-kava-upscaling
 nom: EIT RawMaterials — KAVA Upscaling
 nom_complet: EIT RawMaterials, KIC Added-Value Activity (KAVA) Call 14 — Upscaling
@@ -55,13 +57,13 @@ taux_reussite: null
 delai_decision: null
 site_web: https://eitrawmaterials.eu
 page_officielle: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
-statut: actif
+statut: clos
 sources:
 - url: https://www.eit.europa.eu/our-activities/opportunities/kic-added-value-activity-kava-call-14-upscaling
   document: null
   titre: KIC Added-Value Activity (KAVA) Call 14 – Upscaling — EIT
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 conditions:

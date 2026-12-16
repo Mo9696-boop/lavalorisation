@@ -43,8 +43,8 @@ sources:
 - url: https://www.euipo.europa.eu/fr/sme-corner/sme-fund/2026
   document: null
   titre: Fonds pour les PME 2026 — EUIPO
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: EUIPO
@@ -56,5 +56,6 @@ depenses:
 - frais-pi
 conditions:
 - PME de l'Union européenne
-- Chèques IP Scan et marques-dessins épuisés en 2026 ; chèques brevets et obtentions végétales encore ouverts
+# 2026-12-15 : condition périmée (« chèques brevets et obtentions végétales encore ouverts ») remplacée par ce que dit la page : Fonds 2026 clôturé, remboursement des chèques déjà obtenus avant leur expiration.
+- 'Fonds 2026 clôturé : une PME qui a déjà un chèque PI demande son remboursement avant l''expiration du chèque'
 - 'Indications géographiques : 50 % des frais, au plus 2 000 € par bénéficiaire'

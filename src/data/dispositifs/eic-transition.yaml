@@ -1,6 +1,9 @@
 # Fusion des lots lot-3, lot-4 (financement, pages officielles lues le 2026-10-05).
 # Audit A du 2026-10-08 : page officielle et sources relues, chaque champ revérifié.
 # Lot B (2026-10-22) : complétée depuis la page officielle (conditions, prochain_appel, selection).
+# 2026-12-15 : statut clos -> actif. La page annonce la date limite du 14 septembre 2027 (17 h, heure de Bruxelles) et
+#   le programme de travail EIC 2027 publié le 5 novembre 2026. Elle ne parle plus d'une ouverture au printemps 2027 :
+#   la note du calendrier reprend ce que dit la page ; prochain_appel laissé tel quel.
 id: eic-transition
 nom: EIC Transition
 nom_complet: EIC Transition
@@ -25,8 +28,9 @@ eligibilite: >-
   de trois à cinq entités.
 calendrier:
   type: date-limite
-  note: "La date limite de l'appel 2027 est le 14 septembre 2027 ; selon la page de l'EIC, l'appel ouvrira officiellement au printemps 2027."
-  prochain_appel: "printemps 2027"
+  note: "La date limite de l'appel 2027 est le 14 septembre 2027 (17 h, heure de Bruxelles) ; le programme de travail EIC 2027 est publié depuis le 5 novembre 2026."
+  # 2026-12-15 : était « printemps 2027 » ; la page ne l'annonce plus et l'appel 2027 a sa date limite (échéances).
+  prochain_appel: null
 echeances:
 - type: cloture
   date: '2027-09-14'
@@ -35,13 +39,13 @@ echeances:
   source: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
 site_web: https://eic.ec.europa.eu
 page_officielle: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
-statut: clos
+statut: actif
 sources:
 - url: https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en
   document: null
   titre: EIC Transition — European Innovation Council
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Conseil européen de l'innovation (EIC) / EISMEA

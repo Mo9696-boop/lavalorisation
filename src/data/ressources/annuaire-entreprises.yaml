@@ -67,8 +67,10 @@ sources:
     document: null
     titre: "L’Annuaire des Entreprises — fiche TREEFROG THERAPEUTICS"
     consulte_le: 2026-10-09
-  - url: "https://annuaire-entreprises.data.gouv.fr/a-propos"
+  # 2026-12-16 : /a-propos renvoie une erreur 404 ; la page « À propos » est désormais
+  # /a-propos/comment-ca-marche (« Il est opéré par une équipe de la Direction Interministérielle du Numérique »).
+  - url: "https://annuaire-entreprises.data.gouv.fr/a-propos/comment-ca-marche"
     document: null
     titre: "L’Annuaire des Entreprises — À propos (opéré par la DINUM)"
-    consulte_le: 2026-10-09
+    consulte_le: 2026-12-16
 derniere_verification: 2026-10-09

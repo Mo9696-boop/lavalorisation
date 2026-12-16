@@ -15,20 +15,22 @@ beneficiaires:
 - chercheur
 domaines:
 - cancer
-montant_min: null
-montant_max: null
+# 2026-12-15 : édition 2027 relue sur la page officielle : 200 000 à 600 000 € pour 4 ans (50 à 150 k€ par an), sélection en une étape.
+montant_min: 200000
+montant_max: 600000
 taux_financement: null
-duree_mois: 36
-eligibilite: Tout laboratoire de recherche publique ; sélection en deux étapes (dossier d'intention puis dossier complet).
+duree_mois: 48
+eligibilite: Tout laboratoire de recherche publique ; sélection en une seule étape (dossier complet déposé avant la clôture de l'appel).
 calendrier:
   type: date-limite
   note: >-
     Appel annuel ; l'édition 2027 se déroule en une seule étape : dossiers complets du 4 décembre 2026 au 10 février 2027 à 15 h, sélection finale début juillet 2027.
+# 2026-12-15 : délai passé à l'édition 2027 (avant : édition 2026, dossiers d'intention clos le 8 décembre 2025, sélection mi-mai 2026).
 delai_decision:
   mois: 5
-  libelle: 'Édition 2026 : dossiers d''intention clos le 8 décembre 2025, sélection finale mi-mai 2026.'
-  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
-  consulte_le: '2026-10-22'
+  libelle: 'Édition 2027 : dossiers complets clos le 10 février 2027, sélection finale début juillet 2027.'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2027-pga/
+  consulte_le: '2026-12-15'
 site_web: https://www.fondation-arc.org
 page_officielle: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2027-pga/
 statut: actif
@@ -44,14 +46,15 @@ sources:
 - url: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2027-pga/
   document: null
   titre: Programmes labellisés 2027 (PGA) — Fondation ARC
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-15'
+derniere_verification: '2026-12-15'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation ARC pour la recherche sur le cancer
 financeurs_noms:
 - Fondation ARC pour la recherche sur le cancer
-resume: De 50 000 à 150 000 € par an pendant 3 ans pour des programmes d'envergure en cancérologie.
+# 2026-12-15 : « pendant 3 ans » devient « pendant 4 ans » (édition 2027).
+resume: De 50 000 à 150 000 € par an pendant 4 ans pour des programmes d'envergure en cancérologie.
 region: null
 echeances:
 - type: ouverture
@@ -69,27 +72,25 @@ echeances:
   precision: mois
   libelle: 'Édition 2027 : sélection finale début juillet'
   source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2027-pga/
+# 2026-12-15 : édition 2027 : salaires de postdoctorants autorisés (frais de personnel) ; essais de phase III ou IV exclus.
 depenses:
 - fonctionnement
 - equipement
 - mobilite
+- salaire-postdoc
 conditions:
 - Laboratoire de recherche publique
 - 'Projets sur les signatures en immunothérapie : passer par l''appel SIGN''IT'
+- Hors essais cliniques de phase III ou IV
+# 2026-12-15 : sélection en une étape pour l'édition 2027 (avant : dossier d'intention, présélection, dossier complet, sélection finale).
 selection:
   etapes:
-  - etape: pre-proposition
-    libelle: Dossier d'intention
-    delai: null
-  - etape: preselection
-    libelle: Présélection sur dossier d'intention
-    delai: null
   - etape: dossier
-    libelle: Dossier complet (projets présélectionnés)
-    delai: null
+    libelle: Dossier complet sur appelsaprojets.fondation-arc.org
+    delai: avant le 10 février 2027 à 15 h
   - etape: resultats
     libelle: Sélection finale
-    delai: null
+    delai: début juillet 2027
   audition: null
-  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2026-pga/
-  consulte_le: '2026-10-22'
+  source: https://www.fondation-arc.org/appels-a-projets/page-internet-programmes-labellises-2027-pga/
+  consulte_le: '2026-12-15'
