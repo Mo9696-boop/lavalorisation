@@ -63,26 +63,45 @@ async function http(url) {
   }
 }
 
-/* Chrome sans écran, piloté par le protocole de débogage. */
+/* Chrome sans écran, piloté par le protocole de débogage. Cherché sous Windows
+   (poste du propriétaire) et sous Linux (routine en ligne) ; CHROME_PATH
+   l'emporte. Sans Chrome, seule la passe HTTP tourne et les cas douteux sont
+   notés « à ouvrir à la main ». */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const CANDIDATS = [
+  process.env.CHROME_PATH,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/snap/bin/chromium',
+].filter(Boolean);
+const CHROME = CANDIDATS.find((c) => fs.existsSync(c));
 const cdp = 9750 + Math.floor(Math.random() * 100);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'lvr-'));
-const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${cdp}`, `--user-data-dir=${prof}`, `--user-agent=${UA}`, 'about:blank'], { stdio: 'ignore' });
-let ws;
-for (let i = 0; i < 60; i++) {
-  try {
-    const p = await (await fetch(`http://127.0.0.1:${cdp}/json/new?about:blank`, { method: 'PUT' })).json();
-    ws = new WebSocket(p.webSocketDebuggerUrl);
-    break;
-  } catch {
-    await sleep(250);
+let ch = null;
+let ws = null;
+if (CHROME) {
+  const args = ['--headless=new', `--remote-debugging-port=${cdp}`, `--user-data-dir=${prof}`, `--user-agent=${UA}`, 'about:blank'];
+  if (process.platform === 'linux') args.unshift('--no-sandbox');
+  ch = spawn(CHROME, args, { stdio: 'ignore' });
+  for (let i = 0; i < 60; i++) {
+    try {
+      const p = await (await fetch(`http://127.0.0.1:${cdp}/json/new?about:blank`, { method: 'PUT' })).json();
+      ws = new WebSocket(p.webSocketDebuggerUrl);
+      break;
+    } catch {
+      await sleep(250);
+    }
   }
 }
-await new Promise((r) => ws.addEventListener('open', r));
+if (!ws) process.stderr.write('Pas de Chrome : passe HTTP seule.\n');
+else await new Promise((r) => ws.addEventListener('open', r));
 let id = 0;
 const pend = new Map();
 let derniereReponse = null;
-ws.addEventListener('message', (e) => {
+ws?.addEventListener('message', (e) => {
   const m = JSON.parse(e.data);
   if (m.method === 'Network.responseReceived' && m.params.type === 'Document') derniereReponse = m.params.response.status;
   if (pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); }
@@ -94,10 +113,13 @@ const send = (method, params = {}) =>
     new Promise((r) => setTimeout(() => r({ result: { errorText: 'délai dépassé (25 s)' } }), 25000)),
   ]);
 const ev = async (x) => (await send('Runtime.evaluate', { expression: x, returnByValue: true })).result?.result?.value;
-await send('Page.enable');
-await send('Network.enable');
+if (ws) {
+  await send('Page.enable');
+  await send('Network.enable');
+}
 
 async function chrome(url) {
+  if (!ws) return { erreur: null, sansChrome: true };
   derniereReponse = null;
   const nav = await send('Page.navigate', { url });
   if (nav.result?.errorText) return { erreur: nav.result.errorText };
@@ -115,7 +137,8 @@ for (const f of fiches) {
   let verdict = 'ok';
   if (douteux) {
     const bloque = /just a moment|captcha|access denied|attention required|forbidden|vérification|verify you are human/i.test(`${c?.titre} ${c?.texte}`);
-    if (c?.erreur) verdict = `ne s'ouvre pas (${c.erreur})`;
+    if (c?.sansChrome) verdict = h.statut === 404 || h.statut === 410 ? `ne s'ouvre pas (${h.statut})` : 'à ouvrir à la main (sans Chrome)';
+    else if (c?.erreur) verdict = `ne s'ouvre pas (${c.erreur})`;
     else if (c?.statut >= 400 && c.statut !== 403) verdict = `ne s'ouvre pas (${c.statut})`;
     else if (bloque) verdict = 'page anti-robot : à ouvrir à la main';
     else if ((c?.longueur ?? 0) < 200) verdict = 'page presque vide : à ouvrir à la main';
@@ -124,6 +147,6 @@ for (const f of fiches) {
   rapport.push({ ...f, http: h, chrome: c, verdict });
   process.stderr.write(`${verdict.padEnd(40)} ${f.id}\n`);
 }
-ch.kill();
+ch?.kill();
 console.log(JSON.stringify(rapport, null, 2));
 process.exit(0);
