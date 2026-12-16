@@ -125,7 +125,7 @@ const uid = resultats ? 'tp' : 'th';
                 <Icone nom={p.icone} taille={44} />
               </span>
               <span class="choix__nom">{p.nom}</span>
-              <span class="choix__n" data-n>{parProfil(p.cle)}</span>
+              <span class="choix__n" data-n data-un={String(parProfil(p.cle) <= 1)}>{parProfil(p.cle)}</span>
             </button>
           ))
         }
@@ -404,7 +404,11 @@ const uid = resultats ? 'tp' : 'th';
         avant[champ] = b.dataset.valeur!;
         const n = compter(avant);
         const span = b.querySelector<HTMLElement>('[data-n]');
-        if (span) span.textContent = String(n);
+        if (span) {
+          span.textContent = String(n);
+          /* 0 et 1 : « dispositif », au singulier (règle française). */
+          span.dataset.un = String(n <= 1);
+        }
         b.classList.toggle('est-vide', n === 0);
         b.setAttribute('aria-pressed', String(etat[champ] === b.dataset.valeur));
       }
@@ -1065,6 +1069,9 @@ const uid = resultats ? 'tp' : 'th';
   .choix__n::after {
     content: ' dispositifs';
     font-weight: 400;
+  }
+  .choix__n[data-un='true']::after {
+    content: ' dispositif';
   }
 
   /* Profils : le pictogramme en grand. */
