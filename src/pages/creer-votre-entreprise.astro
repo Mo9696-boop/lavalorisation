@@ -2,6 +2,8 @@
 /** /creer-votre-entreprise — l'entrée de l'atelier. */
 import SectionPage from '../layouts/SectionPage.astro';
 import { CLE_PROJET } from '../entreprise/stockage.ts';
+import { Dessin } from '../entreprise/dessins.tsx';
+import { VUES } from '../entreprise/reference.ts';
 
 const A = '/creer-votre-entreprise/atelier';
 const TEMPS = [
@@ -22,7 +24,7 @@ const ETAPES = [
 
 <SectionPage
   titre="Créer votre entreprise"
-  description="Du résultat de recherche à votre entreprise. Construisez votre projet, explorez vos scénarios et préparez votre dossier professionnel."
+  description="D’une idée, d’un besoin ou d’un résultat de recherche à votre entreprise. Construisez votre projet, explorez vos scénarios et préparez votre dossier professionnel."
   gabarit={false}
 >
   <div class="page">
@@ -36,6 +38,11 @@ const ETAPES = [
       <h2 id="t-depart">Commencez par donner un nom à votre projet</h2>
       <p>Une question à la fois. Il n’y a pas de compte à créer et vous pouvez vous arrêter quand vous voulez : votre projet vous attend ici.</p>
       <a class="bouton bouton--primaire" href={A}>Commencer mon projet</a>
+    </section>
+
+    <section aria-labelledby="t-ligne">
+      <h2 id="t-ligne">Huit étapes, de l’idée au dossier</h2>
+      <ol class="ligne">{VUES.map((v) => <li><Dessin e={v.cle} /><b>{v.nom}</b></li>)}</ol>
     </section>
 
     <section aria-labelledby="t-usage">
@@ -84,6 +91,10 @@ const ETAPES = [
   .prive p { margin: 0; max-width: var(--mesure-prose); }
   .prive p + p { margin-top: var(--e-2); color: var(--n-700); }
   .reprise p { margin: 0 0 var(--e-4); }
+  .ligne { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--e-5) var(--e-4); }
+  .ligne li { display: grid; gap: var(--e-2); align-content: start; font-family: var(--f-titre); }
+  .ligne :global(svg) { display: block; width: 5.5rem; height: auto; border-radius: var(--r-brut); }
+  @media (width >= 64rem) { .ligne { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
   .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--e-6); }
   .etapes li { counter-increment: etape; border-top: var(--trait) solid var(--encre); padding-top: var(--e-3); display: grid; align-content: start; gap: var(--e-1); }
   .etapes b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }

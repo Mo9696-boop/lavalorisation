@@ -15,6 +15,7 @@ import { suggestions } from './regles.ts';
 import { aVenir } from './planning.ts';
 import { Curseur, useAtelier } from './champs.tsx';
 import { Courbes, TEINTES, TIRETS } from './graphes.tsx';
+import { Dessin } from './dessins.tsx';
 import { retour } from './guide.tsx';
 import { dateCourte, euroCourt, pluriel } from './format.ts';
 
@@ -76,6 +77,7 @@ export function Accueil() {
   return (
     <div className="par">
       <section className="par-suite" aria-labelledby="par-suite">
+        <Dessin e={ici?.cle ?? 'dossier'} />
         <div>
           <p>{remplie ? `${remplie.nom} : étape remplie. ` : ''}{ici ? `${remplie ? 'Ensuite, étape' : 'Étape'} ${l.indexOf(ici) + 1} sur ${l.length}` : 'Tout votre parcours est rempli.'}</p>
           <h3 id="par-suite">{ici ? ici.nom : 'Relisez et présentez votre projet'}</h3>
@@ -92,6 +94,7 @@ export function Accueil() {
               <a href={`#guide/${e.cle}`} onClick={(x) => { x.preventDefault(); aller('guide', e.cle); }}>
                 <i className="par-point" aria-hidden="true">{e.finie ? <svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="3" /></svg> : k + 1}</i>
                 <span className="par-carte" style={{ viewTransitionName: `etape-${e.cle}` }}>
+                  <Dessin e={e.cle} plein={e.finie} />
                   <b>{e.nom}</b>
                   <Contenu e={e} r={r} />
                   {alerte && <em>{alerte.titre}</em>}

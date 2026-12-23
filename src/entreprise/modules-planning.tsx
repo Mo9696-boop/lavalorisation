@@ -100,7 +100,8 @@ function VueFrise({ l, plan, auj, ouvrir, changer }: PropsVue) {
   /* Au doigt, glisser fait défiler la frise : la tâche s'ouvre et se date dans sa fenêtre. */
   const bas = (e: PointerEvent, x: Prevue, etire: boolean) => { if (e.pointerType === 'touch' || e.button) return; e.stopPropagation(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); depart.current = { x: e.clientX, bouge: false }; setGeste({ id: x.tache.id, etire, j: 0 }); };
   const bouge = (e: PointerEvent) => { if (!depart.current || !geste) return; e.stopPropagation(); const d = e.clientX - depart.current.x; if (Math.abs(d) > 4) depart.current.bouge = true; if (depart.current.bouge) setGeste({ ...geste, j: Math.round(d / px) }); };
-  const haut = (e: PointerEvent, x: Prevue) => { if (!geste) return; e.stopPropagation(); poser(x, geste.etire, geste.j); setGeste(null); };
+  /* La date vient de l'endroit où l'on relâche, pas du dernier dessin : un geste rapide ne perd rien. */
+  const haut = (e: PointerEvent, x: Prevue) => { if (!geste || !depart.current) return; e.stopPropagation(); const d = e.clientX - depart.current.x; if (Math.abs(d) > 4) depart.current.bouge = true; if (depart.current.bouge) poser(x, geste.etire, Math.round(d / px)); setGeste(null); };
   const touche = (e: KeyboardEvent, x: Prevue) => {
     const s = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!s) return;
     e.preventDefault(); poser(x, e.shiftKey && x.tache.type === 'tache', s);

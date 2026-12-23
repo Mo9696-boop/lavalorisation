@@ -17,6 +17,7 @@ import { DOMAINES, MODELES_REVENU, QUESTIONS_PI_SIMPLES, type CleModule } from '
 import { REGIONS } from '../lib/trouver.ts';
 import { argentEnClair, etapeIci, etapes, poserDepense, poserSalaire, poserVente, reponseA, titreQuestion, type CleQuestion, type Etape } from './parcours.ts';
 import { Choix, Grille, Mois, Nombre, ON, Reponses, Texte, useAtelier, Zone } from './champs.tsx';
+import { Dessin, Picto } from './dessins.tsx';
 import { Courbes, TEINTES } from './graphes.tsx';
 import { A_RENSEIGNER, dateCourte, euros, moisLong, pluriel } from './format.ts';
 
@@ -29,14 +30,15 @@ const FACONS: [ModeleRevenu, string, string][] = [
 ];
 
 /** De grandes réponses à cliquer : un vrai groupe de boutons radio. */
-function Cartes({ legende, v, ch, options }: { legende: string; v: string; ch: (v: string) => void; options: [string, string, string?][] }) {
+function Cartes({ legende, v, ch, options, images = false }: { images?: boolean; legende: string; v: string; ch: (v: string) => void; options: [string, string, string?][] }) {
   return (
-    <fieldset className="gui-cartes">
+    <fieldset className={`gui-cartes${images ? ' gui-cartes--images' : ''}`}>
       <legend className="ate-cache">{legende}</legend>
       {options.map(([k, titre, texte]) => (
         <label key={k} className={v === k ? 'est-choisi' : ''}>
           <input type="radio" name="gui-cartes" checked={v === k} onChange={() => ch(k)} />
           <span><b>{titre}</b>{texte && <small>{texte}</small>}</span>
+          {images && <Picto n={k} />}
         </label>
       ))}
     </fieldset>
@@ -65,7 +67,7 @@ function Corps({ q }: { q: CleQuestion }) {
     case 'nom':
       return <Texte l="Nom du projet" v={p.nom} ch={(nom) => maj((d) => { d.nom = nom; })} max={120} />;
     case 'nature':
-      return <Cartes legende="D’où part votre projet" v={p.nature} ch={(v) => maj((d) => { d.nature = v as NatureProjet; })} options={NATURES_PROJET.map((n) => [n.cle, n.nom, n.dit])} />;
+      return <Cartes images legende="D’où part votre projet" v={p.nature} ch={(v) => maj((d) => { d.nature = v as NatureProjet; })} options={NATURES_PROJET.map((n) => [n.cle, n.nom, n.dit])} />;
     case 'resultat':
       return <Zone large lignes={4} l="Votre projet en quelques mots" v={p.resultat.description} ch={(v) => maj((d) => { d.resultat.description = v; })} ph={p.nature === 'recherche' ? 'Un capteur qui mesure la salinité d’un sol en continu.' : 'Une application qui prévient l’équipe technique dès qu’une panne est signalée.'} />;
     case 'stade':
@@ -140,7 +142,7 @@ function Corps({ q }: { q: CleQuestion }) {
       if (f.revenus.length > 1 || r?.modele === 'redevance' || r?.modele === 'hybride') return <DejaDetaille module="modele" bouton="Modifier les ventes">Vous avez déjà décrit {pluriel(f.revenus.length, 'source')} de revenus.</DejaDetaille>;
       return (
         <>
-          <Cartes legende="Votre façon de vendre" v={r?.modele ?? ''} options={FACONS} ch={(v) => maj((d) => poserVente(d, v as ModeleRevenu))} />
+          <Cartes images legende="Votre façon de vendre" v={r?.modele ?? ''} options={FACONS} ch={(v) => maj((d) => poserVente(d, v as ModeleRevenu))} />
           {r && <Mois l="Première vente prévue" v={r.debut} ch={(debut) => maj((d) => { d.finance.revenus[0].debut = debut; })} />}
         </>
       );
@@ -236,6 +238,7 @@ export function Guide({ suite }: { suite: string }) {
   return (
     <form className={`gui ate-centre${q ? '' : ' gui--resume'}`} ref={zone} style={{ viewTransitionName: 'etape-' + e.cle }} onSubmit={(x) => { x.preventDefault(); valider(); }}>
       <header>
+        <Dessin e={e.cle} />
         <p className="ate-sur">{q ? `${e.nom}${e.questions.length > 1 ? `, question ${i + 1} sur ${e.questions.length}` : ''}` : `Étape ${l.indexOf(e) + 1} sur ${l.length}`}</p>
         <h2 tabIndex={-1}>{q ? titreQuestion(q, p) : e.nom}</h2>
         {q && <p className="gui-aide">{q.aide}</p>}
