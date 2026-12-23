@@ -63,7 +63,7 @@ export function CorpsPlus({ q }: { q: ClePlus }): ReactNode {
     case 'prouve':
       return <Zone large lignes={3} l="Ce qui est déjà vérifié" v={p.resultat.demontre} ch={(demontre) => R({ demontre })} ph={hors ? 'Deux hôtels ont essayé la première version pendant un mois.' : 'La mesure a été comparée à une méthode de référence sur vingt échantillons.'} />;
     case 'incertain':
-      return <Zone large lignes={3} l="Ce qui reste à vérifier" v={p.resultat.incertitudes} ch={(incertitudes) => R({ incertitudes })} ph={hors ? 'Les équipes s’en serviront-elles tous les jours ?' : 'La mesure reste-t-elle fiable après six mois ?'} />;
+      return <Zone large lignes={3} l="Vos doutes aujourd’hui" v={p.resultat.incertitudes} ch={(incertitudes) => R({ incertitudes })} ph={hors ? 'Les équipes s’en serviront-elles tous les jours ?' : 'La mesure reste-t-elle fiable après six mois ?'} />;
     case 'entreprise':
       return <><Texte l="Nom de l’entreprise" v={p.nomEntreprise} ch={(v) => maj((d) => { d.nomEntreprise = v; })} aide="Laissez vide si vous n’en avez pas encore." max={120} />
         <Reponses l="Est-elle déjà créée ?" v={p.entrepriseCreee} ch={(v) => maj((d) => { d.entrepriseCreee = v; })} options={ON.slice(0, 2)} /></>;

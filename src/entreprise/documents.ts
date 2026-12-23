@@ -381,7 +381,7 @@ function dossier(c: Contexte): Section[] {
     `Repères sur les démarches et la méthode : ${SOURCES.servicePublic.editeur} (${SOURCES.servicePublic.url}) et ${SOURCES.tresorerie.editeur} (${SOURCES.tresorerie.url}), pages lues le ${dateCourte(LU_LE)}.`,
   ];
   return [
-    { id: 'resume', titre: 'Résumé', nature: 'declare', blocs: [...P('resume', resume(c)), ...P('valeur', proposition(p) ?? ''), { t: 'schema', id: 'chemin' }, ...(manques.length ? [manque(`Informations importantes non renseignées à ce jour : ${enumerer(manques.map(minuscule))}.`)] : [])] },
+    { id: 'resume', titre: 'Résumé', nature: 'declare', blocs: [...P('resume', resume(c)), ...P('valeur', proposition(p) ?? ''), { t: 'schema', id: 'chemin' }, ...(manques.length ? [manque(`Ce dossier ne traite pas encore ces sujets : ${enumerer(manques.map(minuscule))}.`)] : [])] },
     { id: 'science', titre: deRecherche(p) ? 'Le projet scientifique' : 'Le projet', nature: 'declare', blocs: [...P('origine', pres.origine(p)), ...(p.resultat.demontre ? [{ t: 'h', texte: 'Ce qui est démontré, selon le porteur' } as Bloc, ...P('demontre', phrase(p.resultat.demontre))] : [])] },
     { id: 'probleme', titre: 'Problème et solution', nature: 'declare', blocs: [...P('probleme', pres.probleme(p)), ...L(detailsProbleme(principal(p))), ...P('solution', pres.solution(p))] },
     { id: 'maturite', titre: 'Maturité du projet', nature: 'declare', blocs: p.resultat.stade || p.resultat.trl !== null || p.resultat.trlInconnu ? [...P('maturite', pres.maturite(p)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), { t: 'schema', id: 'maturite' }] : [manque('La maturité technologique n’est pas renseignée.')] },
