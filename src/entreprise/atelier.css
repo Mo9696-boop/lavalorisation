@@ -628,3 +628,22 @@
   .gui-bilan > div { grid-template-columns: minmax(0, 1fr) auto; }
   .gui-bilan dt { grid-column: 1 / -1; }
 }
+
+/* La boutique, ou le laboratoire, qui se colorie */
+.scene { margin: 0; width: 100%; max-width: 24rem; display: grid; gap: var(--e-2); }
+.scene svg { display: block; width: 100%; height: auto; background: #f4ede1; border-radius: 6px; }
+.scene figcaption { font-size: 0.9375rem; line-height: 1.35; color: var(--n-200); }
+.scene g { cursor: pointer; }
+.scene :is(path, rect, circle) { fill: #fbf6ea; stroke: #a69d8e; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.scene .est-ici :is(path, rect, circle) { stroke: var(--primaire); stroke-width: 3; }
+.scene .est-pleine :is(path, rect, circle) { fill: var(--f, #fffdf8); stroke: #17120c; stroke-width: 3; }
+.scene :is(path, g .l, g.est-pleine .l).l { fill: none; }
+.scene .sol { fill: none; stroke: #17120c; stroke-width: 3; }
+.scene text { font-family: var(--f-titre); font-weight: 700; text-anchor: middle; fill: #7a7061; }
+.scene .est-pleine text { fill: #fffdf8; }
+@container ate (width >= 46rem) { .scene { width: 20rem; flex: none; } }
+@media (hover: hover) { .scene g:hover :is(path, rect, circle) { stroke: var(--primaire); } }
+@media (prefers-reduced-motion: no-preference) {
+  .scene :is(path, rect, circle) { transition: stroke .2s; }
+  .scene .est-neuve { animation: par-couleur 1s ease-out both .25s; }
+}

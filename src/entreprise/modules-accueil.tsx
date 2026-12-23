@@ -16,6 +16,7 @@ import { aVenir } from './planning.ts';
 import { Curseur, useAtelier } from './champs.tsx';
 import { Courbes, TEINTES, TIRETS } from './graphes.tsx';
 import { Dessin } from './dessins.tsx';
+import { Scene } from './scene.tsx';
 import { retour } from './guide.tsx';
 import { dateCourte, euroCourt, pluriel } from './format.ts';
 
@@ -77,7 +78,7 @@ export function Accueil() {
   return (
     <div className="par">
       <section className="par-suite" aria-labelledby="par-suite">
-        <Dessin e={ici?.cle ?? 'dossier'} />
+        <Scene p={p} l={l} ici={ici?.cle} neuve={remplie?.cle} ouvrir={(cle) => aller('guide', cle)} />
         <div>
           <p>{remplie ? `${remplie.nom} : étape remplie. ` : ''}{ici ? `${remplie ? 'Ensuite, étape' : 'Étape'} ${l.indexOf(ici) + 1} sur ${l.length}` : 'Tout votre parcours est rempli.'}</p>
           <h3 id="par-suite">{ici ? ici.nom : 'Relisez et présentez votre projet'}</h3>
