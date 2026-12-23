@@ -1,0 +1,82 @@
+---
+/** /creer-votre-entreprise — l'entrée de l'atelier. */
+import SectionPage from '../layouts/SectionPage.astro';
+import { CLE_PROJET } from '../entreprise/stockage.ts';
+
+const A = '/creer-votre-entreprise/atelier';
+const DEPARTS = [
+  { depart: 'resultat', titre: 'Je pars d’un résultat de recherche', texte: 'Vous décrivez votre résultat, puis cherchez qui en a besoin.' },
+  { depart: 'idee', titre: 'J’ai déjà une idée de start-up', texte: 'Vous commencez par vos clients et votre proposition de valeur.' },
+  { depart: 'en-cours', titre: 'J’ai déjà un projet en cours', texte: 'Vous arrivez au tableau de bord et complétez ce que vous savez.' },
+];
+const ETAPES = [
+  { titre: 'Décrivez votre projet', texte: 'Le résultat scientifique, les clients, la concurrence, la propriété intellectuelle, l’équipe et le modèle économique.' },
+  { titre: 'Simulez vos chiffres', texte: 'La trésorerie mois par mois sur trois ans, des scénarios « Et si… ? » et les financements recensés sur ce site.' },
+  { titre: 'Planifiez les étapes', texte: 'Un calendrier où un retard décale la suite, et les démarches de création avec leur source officielle.' },
+  { titre: 'Téléchargez vos documents', texte: 'Une fiche, un dossier, une présentation et une feuille de route en PDF, rédigés avec vos réponses.' },
+];
+---
+
+<SectionPage
+  titre="Créer votre entreprise"
+  description="Du résultat de recherche à votre entreprise. Construisez votre projet, explorez vos scénarios et préparez votre dossier professionnel."
+  gabarit={false}
+>
+  <div class="page">
+    <section class="reprise" id="reprise" hidden aria-labelledby="t-reprise">
+      <h2 id="t-reprise">Votre projet est ici</h2>
+      <p><b id="reprise-nom"></b> est enregistré dans ce navigateur.</p>
+      <a class="bouton bouton--primaire" href={A}>Reprendre mon projet</a>
+    </section>
+
+    <section id="departs" aria-labelledby="t-depart">
+      <h2 id="t-depart">D’où partez-vous ?</h2>
+      <ul class="departs">
+        {DEPARTS.map((d) => (
+          <li><a class="presse" href={`${A}?depart=${d.depart}`}><b>{d.titre}</b><span>{d.texte}</span></a></li>
+        ))}
+      </ul>
+      <p class="note">Sans compte ni inscription. Votre projet reste dans votre navigateur, et vous pouvez l’exporter à tout moment.</p>
+    </section>
+
+    <section aria-labelledby="t-usage">
+      <h2 id="t-usage">Comment s’en servir</h2>
+      <ol class="etapes">{ETAPES.map((e) => <li><b>{e.titre}</b><span>{e.texte}</span></li>)}</ol>
+      <p class="note">Vous pouvez commencer par n’importe quelle étape et laisser des cases vides. Le tableau de bord vous propose quoi faire ensuite et explique pourquoi.</p>
+    </section>
+
+    <section aria-labelledby="t-limites">
+      <h2 id="t-limites">Ce que l’outil ne fait pas</h2>
+      <p class="limites">Il ne dit pas si votre projet réussira, si vous êtes éligible à une aide ou si vos droits sont protégés. Les prévisions dépendent des chiffres que vous saisissez. Pour les décisions juridiques et financières, parlez-en à votre établissement, à un expert-comptable ou à un avocat. <a class="lien" href="/qui-contacter">Trouver qui contacter</a></p>
+    </section>
+  </div>
+</SectionPage>
+
+{/* Un projet déjà commencé dans ce navigateur : on propose de le reprendre. */}
+<script is:inline define:vars={{ cle: CLE_PROJET }}>
+  try {
+    const p = JSON.parse(localStorage.getItem(cle) || 'null');
+    if (p) {
+      document.getElementById('reprise-nom').textContent = p.nom || 'Un projet sans nom';
+      document.getElementById('reprise').hidden = false;
+      document.getElementById('departs').hidden = true;
+    }
+  } catch { /* mémoire refusée ou illisible : la page reste telle quelle */ }
+</script>
+
+<style>
+  .page { display: grid; gap: var(--e-12); padding-block: var(--e-8) var(--e-16); }
+  h2 { font-family: var(--f-titre); font-size: var(--t-2xl); line-height: var(--i-titre); margin: 0 0 var(--e-4); }
+  .departs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--e-5); }
+  .departs a { height: 100%; padding: var(--e-5); display: grid; align-content: start; gap: var(--e-2); }
+  .departs b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }
+  .departs span { color: var(--n-700); }
+  .note { margin: var(--e-4) 0 0; color: var(--n-700); }
+  .reprise p { margin: 0 0 var(--e-4); }
+  .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--e-6); }
+  .etapes li { counter-increment: etape; border-top: var(--trait) solid var(--encre); padding-top: var(--e-3); display: grid; align-content: start; gap: var(--e-1); }
+  .etapes b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }
+  .etapes b::before { content: counter(etape) '. '; }
+  .lien { color: var(--primaire-texte); }
+  .limites { margin: 0; max-width: var(--mesure-prose); }
+</style>

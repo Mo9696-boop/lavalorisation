@@ -157,6 +157,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
   /* Mentions légales (src/pages/mentions-legales.astro). */
   ajouter('mentions-legales', { titre: 'Mentions légales', chapo: 'Un site indépendant. Chaque information a une source.' });
 
+  /* Créer votre entreprise (src/pages/creer-votre-entreprise.astro). */
+  ajouter('creer-votre-entreprise', { titre: 'Créer votre entreprise', chapo: 'Construisez votre projet, explorez vos scénarios et préparez votre dossier.' });
+  ajouter('creer-votre-entreprise/atelier', { titre: 'Créer votre entreprise', chapo: 'L’atelier : projet, simulations, feuille de route et documents.' });
+
   /* À propos (src/pages/a-propos.astro). */
   ajouter('a-propos', { titre: 'À propos', chapo: 'Mohamad Al Hajj, docteur en oncologie, à l’origine de LaValorisation.com.' });
 

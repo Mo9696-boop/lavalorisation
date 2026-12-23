@@ -89,6 +89,8 @@ export interface Menu {
   intro?: string;
   /** Page éditoriale MDX existante, quand ce menu n'a pas encore d'arbre. */
   lienDirect?: string;
+  /** Libellé de la barre du haut sur un écran moyen, quand le titre est long. */
+  titreCourt?: string;
 }
 
 /**
@@ -430,6 +432,7 @@ export const ARCHITECTURE: Menu[] = [
   {
     slug: 'carriere',
     titre: 'Carrière et orientation',
+    titreCourt: 'Carrière',
     chapo: 'Créer son entreprise pendant ses études, travailler dans la valorisation, ou trouver un poste dans l’industrie.',
     intro:
       'Pour les étudiants et les docteurs : comment créer son entreprise pendant ses études, quels métiers existent entre le laboratoire et l’entreprise, et quels cabinets recrutent des docteurs.',
@@ -626,6 +629,19 @@ export const ARCHITECTURE: Menu[] = [
     accent: S2,
     categories: [],
     lienDirect: '/qui-contacter',
+  },
+
+  /* ======================= CRÉER VOTRE ENTREPRISE ========================= */
+  /* L'atelier interactif (2026-12-23) : src/pages/creer-votre-entreprise.astro
+     et src/entreprise/. */
+  {
+    slug: 'creer-votre-entreprise',
+    titre: 'Créer votre entreprise',
+    titreCourt: 'Créer',
+    chapo: 'Construire son projet, simuler sa trésorerie et préparer son dossier, dans le navigateur.',
+    accent: S2,
+    categories: [],
+    lienDirect: '/creer-votre-entreprise',
   },
 ];
 

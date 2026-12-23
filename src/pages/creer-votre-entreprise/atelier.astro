@@ -1,0 +1,22 @@
+---
+/**
+ * /creer-votre-entreprise/atelier — l'outil lui-même (src/entreprise/Atelier.tsx).
+ * Rendu dans le navigateur seulement : le projet y vit, le serveur n'en sait rien.
+ */
+import Base from '../../layouts/Base.astro';
+import Atelier from '../../entreprise/Atelier.tsx';
+---
+
+<Base titre="Créer votre entreprise : l’atelier" description="Décrivez votre projet, simulez votre trésorerie, planifiez vos étapes et préparez votre dossier. Tout reste dans votre navigateur.">
+  <div class="enveloppe">
+    <h1 class="sr-only">Créer votre entreprise : l’atelier</h1>
+    <Atelier client:only="react">
+      <p slot="fallback" class="chargement">Ouverture de l’atelier…</p>
+    </Atelier>
+    <noscript><p class="chargement">L’atelier fait ses calculs dans votre navigateur : il a besoin de JavaScript. Le reste du site fonctionne sans.</p></noscript>
+  </div>
+</Base>
+
+<style>
+  .chargement { min-height: 60vh; padding-block: var(--e-10); font-size: var(--t-lg); }
+</style>

@@ -9,7 +9,8 @@
  *    support lues le 2026-10-31) : seul l'e-mail privacy@netlify.com figure ;
  *  - contact de l'éditeur : contact@lavalorisation.com (boîte en service,
  *    confirmé par le propriétaire le 2026-10-31) ;
- *  - le site ne pose aucun cookie ni stockage navigateur, et ses polices sont
+ *  - le site ne pose aucun cookie ; seul l’atelier /creer-votre-entreprise écrit
+ *    dans localStorage (src/entreprise/stockage.ts, 2026-12-23) ; les polices sont
  *    auto-hébergées. À REVOIR le jour où le formulaire Brevo est ajouté.
  *  - 2026-11-29 : mesure d'audience GoatCounter ajoutée (Base.astro). Faits
  *    lus ce jour sur goatcounter.com/help/privacy et /help/gdpr : pas de
@@ -107,7 +108,11 @@ const MISE_A_JOUR = '29 novembre 2026';
       <h2 id="l-donnees" class="titre-bloc">Données personnelles</h2>
       <ul>
         <li>Aucun compte, aucune inscription n’est demandé pour lire le site.</li>
-        <li>Le site ne dépose aucun cookie et n’enregistre rien dans votre navigateur.</li>
+        <li>
+          Le site ne dépose aucun cookie. Une seule partie enregistre quelque chose dans votre navigateur&nbsp;:
+          l’atelier <a href="/creer-votre-entreprise">Créer votre entreprise</a>, qui y garde le projet que vous saisissez.
+          Ces données ne nous sont pas envoyées. Vous pouvez les exporter ou les supprimer dans l’atelier.
+        </li>
         <li>
           La fréquentation est mesurée avec <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>,
           sans cookie. GoatCounter ne conserve ni votre adresse IP ni d’identifiant&nbsp;: des totaux, par exemple les pages

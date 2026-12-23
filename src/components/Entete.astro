@@ -172,10 +172,18 @@ const calesADroite = new Set(avecTiroir.slice(-3));
                       aria-haspopup="true"
                       aria-expanded="false"
                       aria-controls={`tiroir-${menu.slug}`}
+                      aria-label={menu.titreCourt ? menu.titre : undefined}
                       data-href={cible}
                       aria-current={actif(cible) ? 'true' : undefined}
                     >
-                      {menu.titre}
+                      {menu.titreCourt ? (
+                        <>
+                          <span class="menu__court menu__court--serre">{menu.titreCourt}</span>
+                          <span class="menu__long menu__long--serre">{menu.titre}</span>
+                        </>
+                      ) : (
+                        menu.titre
+                      )}
                       <svg
                         class="menu__chevron"
                         viewBox="0 0 24 24"
@@ -243,8 +251,16 @@ const calesADroite = new Set(avecTiroir.slice(-3));
                     class="menu__bouton menu__bouton--simple"
                     href={cible}
                     aria-current={actif(cible) ? 'page' : undefined}
+                    aria-label={menu.titreCourt ? menu.titre : undefined}
                   >
-                    {menu.titre}
+                    {menu.titreCourt ? (
+                      <>
+                        <span class="menu__court">{menu.titreCourt}</span>
+                        <span class="menu__long">{menu.titre}</span>
+                      </>
+                    ) : (
+                      menu.titre
+                    )}
                   </a>
                 )}
               </li>
@@ -1009,6 +1025,29 @@ const calesADroite = new Set(avecTiroir.slice(-3));
   @media (75rem < width <= 84rem) {
     .menu__bouton {
       font-size: 14px;
+    }
+  }
+
+  /* « Créer votre entreprise » (2026-12-23) : dixième entrée, en un mot tant
+     que la barre n'a pas la place du titre entier. */
+  .menu__court {
+    display: none;
+  }
+  @media (75rem < width < 120rem) {
+    .menu__court {
+      display: inline;
+    }
+    .menu__long {
+      display: none;
+    }
+  }
+  /* « Carrière et orientation » : raccourci seulement là où la barre déborderait. */
+  @media (88rem < width < 120rem) {
+    .menu__court--serre {
+      display: none;
+    }
+    .menu__long--serre {
+      display: inline;
     }
   }
 

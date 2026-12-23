@@ -221,6 +221,12 @@ const compteConseil = await compterParTypes(typesConseil);
             </a>
           </li>
           <li>
+            <a class="bouton bouton--secondaire" href="/creer-votre-entreprise">
+              <span class="accueil__profil-titre">Je veux créer mon entreprise</span>
+              <span class="accueil__profil-sous">Un atelier pour décrire le projet, simuler la trésorerie et sortir un dossier PDF</span>
+            </a>
+          </li>
+          <li>
             <a class="bouton bouton--secondaire" href="/financement/trouver">
               <span class="accueil__profil-titre">Je cherche un financement</span>
               <span class="accueil__profil-sous">Trois questions, puis les aides qui vous concernent et leurs dates limites</span>
@@ -1115,7 +1121,7 @@ const compteConseil = await compterParTypes(typesConseil);
       margin-top: var(--e-8);
     }
     .accueil__profils ul {
-      grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .accueil__profil--urgent {
       grid-column: auto;
