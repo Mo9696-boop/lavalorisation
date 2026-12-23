@@ -218,16 +218,17 @@ export const JALONS_PROPOSES: { titre: string; categorie: CategorieTache; preuve
 
 export type CleModule =
   | 'tableau' | 'science' | 'besoin' | 'marche' | 'clients' | 'pi' | 'voie' | 'equipe' | 'modele'
-  | 'finances' | 'etsi' | 'aides' | 'creation' | 'route' | 'visuel' | 'studio';
-export type Vue = 'projet' | 'simulations' | 'route' | 'studio';
+  | 'pistes' | 'finances' | 'etsi' | 'analyses' | 'aides' | 'bibliotheque' | 'creation' | 'route' | 'risques' | 'visuel' | 'studio';
+export type Vue = 'projet' | 'simulations' | 'route' | 'ressources' | 'studio';
 export const VUES: { cle: Vue; nom: string; modules: CleModule[] }[] = [
-  { cle: 'projet', nom: 'Mon projet', modules: ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele'] },
-  { cle: 'simulations', nom: 'Mes simulations', modules: ['finances', 'etsi', 'aides'] },
-  { cle: 'route', nom: 'Ma feuille de route', modules: ['route', 'creation'] },
+  { cle: 'projet', nom: 'Mon projet', modules: ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'pistes'] },
+  { cle: 'simulations', nom: 'Mes simulations', modules: ['finances', 'etsi', 'analyses'] },
+  { cle: 'route', nom: 'Ma feuille de route', modules: ['route', 'risques', 'creation'] },
+  { cle: 'ressources', nom: 'Aides et ressources', modules: ['aides', 'bibliotheque'] },
   { cle: 'studio', nom: 'Studio de présentation', modules: ['visuel', 'studio'] },
 ];
 export const MODULES: Record<CleModule, { nom: string; intro: string }> = {
-  tableau: { nom: 'Tableau de bord', intro: 'Où en est votre projet, et ce qu’il est utile de faire ensuite. Chaque carte ouvre les données correspondantes.' },
+  tableau: { nom: 'Tableau de bord', intro: 'Tout votre projet sur un écran : l’argent, l’équipe, les preuves, les risques et la suite. Chaque chiffre vient de vos réponses et ouvre l’écran où le modifier.' },
   science: { nom: 'Votre projet scientifique', intro: 'Décrivez votre résultat de recherche et sa maturité, avec des mots qu’un non-spécialiste comprend. N’écrivez aucun secret technique.' },
   besoin: { nom: 'Du laboratoire au besoin', intro: 'Dites qui rencontre le problème et ce que votre solution lui apporte. Vous pouvez décrire plusieurs groupes de clients et les comparer.' },
   marche: { nom: 'Marché et concurrence', intro: 'Notez les solutions qui existent déjà et estimez la taille de votre marché à partir du nombre de clients.' },
@@ -236,8 +237,12 @@ export const MODULES: Record<CleModule, { nom: string; intro: string }> = {
   voie: { nom: 'Voie de valorisation', intro: 'Comparez la start-up, la licence, le codéveloppement et la maturation. Vous pouvez changer d’avis à tout moment sans rien perdre.' },
   equipe: { nom: 'Équipe et capital', intro: 'Composez l’équipe, prévoyez les recrutements et simulez la répartition du capital. Les coûts alimentent la simulation financière.' },
   modele: { nom: 'Modèle économique', intro: 'Remplissez le canevas et décrivez vos sources de revenus. Les ventes prévues se calculent à partir de vos prix et de vos volumes.' },
+  pistes: { nom: 'Pistes et idées', intro: 'Cherchez de nouveaux usages, clients, partenaires et façons de vendre à partir de vos réponses. Gardez les idées qui vous parlent, notez-les, puis testez-les.' },
   finances: { nom: 'Simulateur financier', intro: 'Saisissez vos dépenses et vos ressources : la trésorerie se calcule mois par mois sur trois ans.' },
   etsi: { nom: 'Et si… ?', intro: 'Changez une hypothèse et voyez tout de suite ce qu’elle fait à votre trésorerie. Votre projet de référence ne bouge pas.' },
+  analyses: { nom: 'Analyses', intro: 'Voyez quelles hypothèses pèsent le plus, quelles décisions remontent votre trésorerie, et ce que donnent des centaines de scénarios à la fois.' },
+  risques: { nom: 'Risques', intro: 'Notez ce qui peut mal tourner, placez chaque risque sur la matrice et décidez d’une réponse avant qu’il n’arrive.' },
+  bibliotheque: { nom: 'Bibliothèque', intro: 'Les structures, outils, contrats-types, formations et start-up recensés par LaValorisation.com. Gardez ce qui vous sert ou ajoutez-le à votre feuille de route.' },
   aides: { nom: 'Financements', intro: 'Les financements recensés par LaValorisation.com, triés selon votre projet. Une aide proposée n’est pas une aide accordée.' },
   creation: { nom: 'Création et lancement', intro: 'Les démarches pour créer une société en France, avec leur source officielle. Ajoutez-les à votre feuille de route.' },
   route: { nom: 'Feuille de route', intro: 'Vos tâches et vos jalons dans le temps. Si une tâche prend du retard, celles qui en dépendent se décalent.' },
@@ -284,6 +289,13 @@ export const RESSOURCES: Partial<Record<CleModule, Ressource[]>> = {
     off('tresorerie', 'Apprendre à construire un plan de trésorerie.', 'En remplissant vos dépenses.'),
     off('businessPlan', 'Situer la trésorerie parmi les autres tableaux.', 'Avant un rendez-vous avec un financeur.'),
   ],
+  pistes: [
+    off('icorps', 'S’appuyer sur une méthode fondée sur les entretiens.', 'Avant de tester une idée.'),
+    site('Trouver un partenaire', '/ressources/trouver-un-partenaire', 'Savoir où chercher un industriel ou un laboratoire.', 'Quand une piste vise un autre secteur.'),
+  ],
+  analyses: [off('tresorerie', 'Voir comment anticiper un solde négatif.', 'Avant de choisir une décision.'), off('businessPlan', 'Situer ces analyses dans un dossier.', 'Avant un rendez-vous avec un financeur.')],
+  risques: [off('inpiLiberte', 'Comprendre le risque lié aux brevets des autres.', 'Avant la mise sur le marché.'), site('Qui contacter ?', '/qui-contacter', 'Trouver la structure qui peut vous aider.', 'Quand un risque dépasse l’équipe.')],
+  bibliotheque: [site('Qui contacter ?', '/qui-contacter', 'Trouver la structure à appeler selon votre situation.', 'Quand vous hésitez entre plusieurs structures.')],
   etsi: [off('tresorerie', 'Voir comment anticiper un solde négatif.', 'Quand un scénario passe sous zéro.')],
   aides: [
     site('Calendrier des appels', '/financement/calendrier', 'Ajouter les dates limites à votre agenda.', 'Quand vous avez choisi une aide.'),

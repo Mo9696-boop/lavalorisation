@@ -6,9 +6,18 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES, NIVEAUX, fourchette, montantIndicatif, nomLong, statuable, tousLesDispositifs, urlDispositif } from '../../lib/financement';
-import type { DonneesAtelier } from '../../entreprise/donnees.ts';
+import type { DonneesAtelier, GroupeActeur } from '../../entreprise/donnees.ts';
 
-const TYPES: Record<string, string> = { satt: 'SATT', pui: 'Pôle universitaire d’innovation', incubateur: 'Incubateur de la recherche publique', 'service-valorisation': 'Service de valorisation', technopole: 'Technopole' };
+const TYPES: Record<string, [string, GroupeActeur]> = {
+  satt: ['SATT', 'accompagnement'], pui: ['Pôle universitaire d’innovation', 'accompagnement'], incubateur: ['Incubateur de la recherche publique', 'accompagnement'], 'incubateur-autre': ['Incubateur', 'accompagnement'],
+  'service-valorisation': ['Service de valorisation', 'accompagnement'], 'filiale-valorisation': ['Filiale de valorisation', 'accompagnement'], technopole: ['Technopole', 'accompagnement'], pepite: ['Pépite', 'accompagnement'], accelerateur: ['Accélérateur', 'accompagnement'], 'agence-innovation': ['Agence d’innovation', 'accompagnement'],
+  'pole-competitivite': ['Pôle de compétitivité', 'industrie'], carnot: ['Institut Carnot', 'industrie'], irt: ['Institut de recherche technologique', 'industrie'], ite: ['Institut pour la transition énergétique', 'industrie'], critt: ['Centre technique', 'industrie'], biocluster: ['Biocluster', 'industrie'],
+  financeur: ['Financeur', 'argent'], investisseur: ['Investisseur', 'argent'], 'cabinet-conseil': ['Cabinet de conseil', 'conseil'], 'cabinet-ie': ['Cabinet d’intelligence économique', 'conseil'], 'cabinet-recrutement': ['Cabinet de recrutement', 'recrutement'],
+  chu: ['Centre hospitalier universitaire', 'sante'], ihu: ['Institut hospitalo-universitaire', 'sante'],
+};
+/** « 7. Greentech / climat » → « Greentech, climat » ; un domaine qui répète le type de structure est retiré. */
+const domaineClair = (d: string) => { const x = d.replace(/^\d+\.\s*/, '').replace(/\s+\/\s+/g, ', '); return /^incubateurs/i.test(x) ? null : x.charAt(0).toUpperCase() + x.slice(1); };
+const EXPERTISES: Record<string, string> = { strategie: 'Stratégie', 'financement-public': 'Financement public', pi: 'Propriété intellectuelle', reglementaire: 'Réglementation' };
 
 export const GET: APIRoute = async () => {
   const donnees: DonneesAtelier = {
@@ -21,7 +30,7 @@ export const GET: APIRoute = async () => {
       })),
     acteurs: (await getCollection('organisations'))
       .filter((o) => o.data.statut === 'active' && o.data.type in TYPES)
-      .map((o) => ({ id: o.data.id, nom: o.data.nom ?? o.data.nom_complet ?? o.data.id, type: TYPES[o.data.type], region: o.data.region ?? null, ville: [o.data.ville ?? []].flat().join(', '), page: `/organisation/${o.data.id}` }))
+      .map((o) => ({ id: o.data.id, nom: o.data.nom ?? o.data.nom_complet ?? o.data.id, type: TYPES[o.data.type][0], groupe: TYPES[o.data.type][1], domaines: (o.data.expertise.length ? o.data.expertise.map((x) => EXPERTISES[x]) : o.data.domaines.map(domaineClair).filter((x) => x !== null)).slice(0, 10), region: o.data.region ?? null, ville: [o.data.ville ?? []].flat().join(', '), page: `/organisation/${o.data.id}` }))
       .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
   };
   return new Response(JSON.stringify(donnees), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

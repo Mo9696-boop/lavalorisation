@@ -65,7 +65,19 @@ export function projetComplet(): Projet {
   Object.assign(f2, { nom: 'Fondateur B (fictif)', role: 'Direction générale', competences: 'Gestion, vente', statut: 'present', debut: 1, temps: 100, cout: 2400, part: 50 });
   Object.assign(ing, { nom: '', role: 'Ingénieur', competences: 'Développement logiciel', statut: 'prevu', debut: 4, temps: 100, cout: 4300, part: null, responsable: f1.id });
   p.equipe = [f1, f2, ing];
-  p.capital = { complet: true, valorisation: 1_000_000, investissement: 250_000 };
+  p.capital = { complet: true, valorisation: 1_000_000, investissement: 250_000, tours: [Object.assign(neuf.tour(), { nom: 'Deuxième tour', valorisation: 4_000_000, montant: 1_000_000, pool: 10 })] };
+  Object.assign(p.concurrents[0], { cx: 1, cy: 2 });
+  Object.assign(p.concurrents[1], { cx: 7, cy: 4 });
+  p.carte = { axeX: 'Prix', axeY: 'Suivi dans le temps', x: 5, y: 9 };
+  p.risques = [
+    Object.assign(neuf.risque(), { titre: 'La subvention arrive trop tard', domaine: 'financement', probabilite: 4, impact: 4, reponse: 'Demander un acompte au premier client', responsable: 'Fondateur B' }),
+    Object.assign(neuf.risque(), { titre: 'Photos inutilisables sous la pluie', domaine: 'technologie', probabilite: 3, impact: 3, reponse: 'Essai sur deux ponts en hiver', responsable: 'Fondatrice A' }),
+    Object.assign(neuf.risque(), { titre: 'Licence signée après la création', domaine: 'pi', probabilite: 2, impact: 4, statut: 'traite' }),
+  ];
+  p.idees = [
+    Object.assign(neuf.idee(), { titre: 'Suivre aussi les tunnels', famille: 'usage', pourquoi: 'Même problème, autres gestionnaires.', test: 'Appeler un exploitant de tunnels', attrait: 4, faisabilite: 4 }),
+    Object.assign(neuf.idee(), { titre: 'Vendre une première analyse à la main', famille: 'revenu', pourquoi: 'Un client paie avant le produit fini.', test: 'Écrire une offre d’une page', attrait: 3, faisabilite: 5, statut: 'en-test' }),
+  ];
 
   p.canevas = {
     partenaires: ['Laboratoire d’origine', 'Bureau d’inspection pilote'], activites: ['Développer le logiciel', 'Accompagner la mise en route'], ressources: ['Méthode de détection', 'Savoir-faire en analyse d’images'],

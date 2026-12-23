@@ -58,7 +58,12 @@ export interface Concurrent {
   adoption: string;
   source: string;
   consulte: string;
+  /** Place sur la carte de positionnement, de 0 à 10 sur chaque axe. */
+  cx: Nb;
+  cy: Nb;
 }
+/** La carte de positionnement : deux critères choisis par le porteur, et sa propre place. */
+export interface Carte { axeX: string; axeY: string; x: Nb; y: Nb }
 
 export interface Organisation {
   id: string;
@@ -147,6 +152,46 @@ export const BLOCS_CANEVAS = [
   'partenaires', 'activites', 'ressources', 'valeur', 'relations', 'canaux', 'segments', 'couts', 'revenus',
 ] as const;
 export type BlocCanevas = (typeof BLOCS_CANEVAS)[number];
+
+/** Un tour de financement au capital, après le premier. `pool` : part réservée aux futurs salariés, en %. */
+export interface Tour { id: string; nom: string; valorisation: Nb; montant: Nb; pool: Nb }
+
+/* ------------------------------------------------------------------ */
+/* Risques, idées                                                       */
+/* ------------------------------------------------------------------ */
+
+/** Probabilité et impact : de 1 (faible) à 5 (fort), estimés par le porteur. */
+export interface Risque {
+  id: string;
+  titre: string;
+  domaine: CategorieTache;
+  probabilite: number;
+  impact: number;
+  reponse: string;
+  responsable: string;
+  statut: 'ouvert' | 'traite';
+}
+
+export const FAMILLES_IDEE = ['usage', 'client', 'revenu', 'partenaire', 'financement', 'risque', 'autre'] as const;
+export type FamilleIdee = (typeof FAMILLES_IDEE)[number];
+export type StatutIdee = 'a-explorer' | 'en-test' | 'retenue' | 'ecartee';
+export interface Idee {
+  id: string;
+  titre: string;
+  famille: FamilleIdee;
+  pourquoi: string;
+  /** Le premier essai qui dirait si l'idée tient. */
+  test: string;
+  /** De 1 à 5, notés par le porteur ; null tant qu'il n'a pas noté. */
+  attrait: Nb;
+  faisabilite: Nb;
+  statut: StatutIdee;
+  origine: 'outil' | 'moi' | 'assistant';
+}
+
+/** Les plages d'incertitude des tirages : des hypothèses du porteur, pas des statistiques. */
+export interface Incertitude { ventes: number; prix: number; depenses: number; retard: number; retardFinancement: number; obtention: number }
+export const INCERTITUDE_DEPART: Incertitude = { ventes: 30, prix: 10, depenses: 15, retard: 6, retardFinancement: 6, obtention: 50 };
 
 /* ------------------------------------------------------------------ */
 /* Finances                                                             */
@@ -359,6 +404,7 @@ export interface Projet {
   segmentPrincipal: string;
   proposition: { segment: string; benefice: string; approche: string; preuve: string };
   concurrents: Concurrent[];
+  carte: Carte;
   organisations: Organisation[];
   marche: Marche;
   hypotheses: Hypothese[];
@@ -368,7 +414,10 @@ export interface Projet {
   voie: '' | Voie;
   notesVoies: Partial<Record<Voie, string>>;
   equipe: Membre[];
-  capital: { complet: boolean; valorisation: Nb; investissement: Nb };
+  capital: { complet: boolean; valorisation: Nb; investissement: Nb; tours: Tour[] };
+  risques: Risque[];
+  idees: Idee[];
+  incertitude: Incertitude;
   canevas: Record<BlocCanevas, string[]>;
   finance: Finance;
   scenarios: Scenario[];
@@ -448,6 +497,7 @@ export function projetVide(depart: Projet['depart'] = ''): Projet {
     segmentPrincipal: '',
     proposition: { segment: '', benefice: '', approche: '', preuve: '' },
     concurrents: [],
+    carte: { axeX: 'Prix', axeY: 'Performance', x: null, y: null },
     organisations: [],
     marche: { clientsTotal: null, clientsAccessibles: null, partVisee: null, revenuAnnuel: null, hypotheses: '', source: '', consulte: '' },
     hypotheses: [],
@@ -457,7 +507,10 @@ export function projetVide(depart: Projet['depart'] = ''): Projet {
     voie: '',
     notesVoies: {},
     equipe: [],
-    capital: { complet: false, valorisation: null, investissement: null },
+    capital: { complet: false, valorisation: null, investissement: null, tours: [] },
+    risques: [],
+    idees: [],
+    incertitude: { ...INCERTITUDE_DEPART },
     canevas: { partenaires: [], activites: [], ressources: [], valeur: [], relations: [], canaux: [], segments: [], couts: [], revenus: [] },
     finance: { debut: moisSuivant(), tresorerieInitiale: null, reserve: null, delaiFournisseurs: 0, depenses: [], revenus: [], financements: [] },
     scenarios: scenariosDepart(),
@@ -501,7 +554,7 @@ function caler<T>(modele: T, v: unknown): T {
 }
 
 const SEGMENT: Segment = { id: '', nom: '', utilisateur: '', acheteur: '', decideur: '', situation: '', besoin: '', solutionActuelle: '', limites: '', consequence: '', valeur: '', frequence: '', source: '', statut: 'hypothese', preuve: '' };
-const CONCURRENT: Concurrent = { id: '', nom: '', type: 'concurrent', prix: '', performance: '', forces: '', limites: '', adoption: '', source: '', consulte: '' };
+const CONCURRENT: Concurrent = { id: '', nom: '', type: 'concurrent', prix: '', performance: '', forces: '', limites: '', adoption: '', source: '', consulte: '', cx: null, cy: null };
 const ORGANISATION: Organisation = { id: '', nom: '', role: '', lien: '', note: '' };
 const HYPOTHESE: Hypothese = { id: '', enonce: '', segment: '', statut: 'a-tester' };
 const ENTRETIEN: Entretien = { id: '', organisation: '', fonction: '', segment: '', date: '', questions: '', observations: '', confirme: '', infirme: '', liens: [], suite: '' };
@@ -510,6 +563,9 @@ const DEPENSE: Depense = { id: '', libelle: '', categorie: 'autre', nature: 'rec
 const REVENU: Revenu = { id: '', libelle: '', modele: 'abonnement', debut: 12, prix: null, prixEntree: null, volume: null, evolution: 'unites', croissance: null, taux: null, coutUnitaire: null, delai: 1 };
 const FINANCEMENT: Financement = { id: '', libelle: '', type: 'subvention', montant: null, mois: 6, statut: 'envisage', dispositif: '' };
 const TACHE: Tache = { id: '', titre: '', description: '', categorie: 'autre', type: 'tache', debut: '', duree: 30, nature: 'estimation', dependances: [], responsable: '', cout: null, statut: 'a-faire', preuve: '', source: '' };
+const TOUR: Tour = { id: '', nom: '', valorisation: null, montant: null, pool: null };
+const RISQUE: Risque = { id: '', titre: '', domaine: 'autre', probabilite: 3, impact: 3, reponse: '', responsable: '', statut: 'ouvert' };
+const IDEE: Idee = { id: '', titre: '', famille: 'autre', pourquoi: '', test: '', attrait: null, faisabilite: null, statut: 'a-explorer', origine: 'moi' };
 const GARDEE: RessourceGardee = { id: '', titre: '', url: '', type: 'outil' };
 
 /** Les fiches neuves de chaque liste (l'interface part de là). */
@@ -524,6 +580,9 @@ export const neuf = {
   revenu: (): Revenu => ({ ...REVENU, id: nouvelId('r') }),
   financement: (): Financement => ({ ...FINANCEMENT, id: nouvelId('f') }),
   tache: (): Tache => ({ ...TACHE, dependances: [], id: nouvelId('t') }),
+  tour: (): Tour => ({ ...TOUR, id: nouvelId('to') }),
+  risque: (): Risque => ({ ...RISQUE, id: nouvelId('ri') }),
+  idee: (): Idee => ({ ...IDEE, id: nouvelId('i') }),
 };
 
 const ENUMS: Record<string, readonly string[]> = {
@@ -535,11 +594,14 @@ const ENUMS: Record<string, readonly string[]> = {
   typeFinancement: ['apport', 'subvention', 'pret', 'capital', 'autre'],
   modele: ['vente', 'abonnement', 'prestation', 'licence', 'redevance', 'usage', 'hybride'],
   categorieDepense: ['laboratoire', 'materiel', 'locaux', 'prestations', 'pi', 'marketing', 'commercial', 'autre'],
+  familleIdee: FAMILLES_IDEE,
+  statutIdee: ['a-explorer', 'en-test', 'retenue', 'ecartee'],
   categorieTache: ['technologie', 'marche', 'pi', 'equipe', 'financement', 'creation', 'commercial', 'autre'],
 };
 const parmi = <T extends string>(v: T, cle: string, defaut: T): T => (ENUMS[cle].includes(v) ? v : defaut);
 const borne = (n: number, a: number, b: number) => Math.min(b, Math.max(a, Math.round(n)));
 const mois = (n: number) => borne(n, 1, HORIZON);
+const note = (n: Nb, a: number, b: number): Nb => (n === null ? null : borne(n, a, b));
 
 function listeDe<T extends { id: string }>(modele: T, v: unknown, soin: (x: T) => T = (x) => x): T[] {
   if (!Array.isArray(v)) return [];
@@ -600,7 +662,13 @@ export function lireProjet(v: unknown, avecDocuments = true): Lecture {
   p.finance.delaiFournisseurs = borne(p.finance.delaiFournisseurs, 0, 12);
 
   p.segments = listeDe(SEGMENT, v.segments, (x) => ({ ...x, statut: parmi(x.statut, 'statutSegment', 'hypothese') }));
-  p.concurrents = listeDe(CONCURRENT, v.concurrents, (x) => ({ ...x, type: x.type === 'alternative' ? 'alternative' : 'concurrent' }));
+  p.concurrents = listeDe(CONCURRENT, v.concurrents, (x) => ({ ...x, type: x.type === 'alternative' ? 'alternative' : 'concurrent', cx: note(x.cx, 0, 10), cy: note(x.cy, 0, 10) }));
+  p.carte = { ...p.carte, axeX: p.carte.axeX.slice(0, 60) || 'Prix', axeY: p.carte.axeY.slice(0, 60) || 'Performance', x: note(p.carte.x, 0, 10), y: note(p.carte.y, 0, 10) };
+  p.capital.tours = listeDe(TOUR, estObjet(v.capital) ? v.capital.tours : [], (x) => ({ ...x, pool: note(x.pool, 0, 50) })).slice(0, 6);
+  p.risques = listeDe(RISQUE, v.risques, (x) => ({ ...x, domaine: parmi(x.domaine, 'categorieTache', 'autre'), probabilite: borne(x.probabilite, 1, 5), impact: borne(x.impact, 1, 5), statut: x.statut === 'traite' ? 'traite' : 'ouvert' }));
+  p.idees = listeDe(IDEE, v.idees, (x) => ({ ...x, famille: parmi(x.famille, 'familleIdee', 'autre'), statut: parmi(x.statut, 'statutIdee', 'a-explorer'), attrait: note(x.attrait, 1, 5), faisabilite: note(x.faisabilite, 1, 5), origine: x.origine === 'outil' || x.origine === 'assistant' ? x.origine : 'moi' }));
+  const inc = p.incertitude;
+  p.incertitude = { ventes: borne(inc.ventes, 0, 90), prix: borne(inc.prix, 0, 60), depenses: borne(inc.depenses, 0, 60), retard: borne(inc.retard, 0, 18), retardFinancement: borne(inc.retardFinancement, 0, 18), obtention: borne(inc.obtention, 0, 100) };
   p.organisations = listeDe(ORGANISATION, v.organisations, (x) => ({ ...x, lien: lienSur(x.lien) }));
   p.hypotheses = listeDe(HYPOTHESE, v.hypotheses, (x) => ({ ...x, statut: parmi(x.statut, 'statutHypothese', 'a-tester') }));
   p.entretiens = listeDe(ENTRETIEN, v.entretiens, (x) => ({
@@ -665,7 +733,7 @@ export function donneesSeules(p: Projet): Projet {
 
 /** Empreinte courte du contenu (FNV-1a) : dit si les données ont changé depuis un document. */
 export function empreinte(p: Projet): string {
-  const t = JSON.stringify({ ...donneesSeules(p), ressources: [], cree: '', id: '' });
+  const t = JSON.stringify({ ...donneesSeules(p), ressources: [], idees: [], incertitude: null, cree: '', id: '' });
   let h = 0x811c9dc5;
   for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0;
   return h.toString(36) + t.length.toString(36);

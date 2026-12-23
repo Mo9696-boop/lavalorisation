@@ -84,7 +84,9 @@ test('proposition de valeur : complète ou signalée', () => {
   assert.match(propositionACompleter(p), /\[bénéfice\]/);
 });
 
-test('présentation : dix à douze diapositives pour un projet complet (couverture comprise)', () => {
-  const n = sections('presentation', contexte(projetComplet(), docVide())).length + 1;
+test('présentation : dix à douze diapositives pour un projet complet (couverture comprise), plus deux annexes', () => {
+  const l = sections('presentation', contexte(projetComplet(), docVide()));
+  const n = l.filter((s) => !s.id.startsWith('annexe-')).length + 1;
+  assert.equal(l.length + 1 - n, 2);
   assert.ok(n >= 10 && n <= 12, String(n));
 });

@@ -7,7 +7,22 @@ export interface DispositifCourt {
   id: string; nom: string; resume: string; type: string; categorie: string; niveau: string; operateur: string; region: string | null;
   stades: string[]; beneficiaires: string[]; montant: string | null; max: number | null; page: string; officiel: string | null; relu: string | null; statuable: Statuable;
 }
-export interface ActeurCourt { id: string; nom: string; type: string; region: string | null; ville: string; page: string }
+/** Ce que la structure peut apporter ; sert à filtrer la bibliothèque et à proposer des partenaires. */
+export const GROUPES_ACTEURS = {
+  accompagnement: 'Accompagner le projet', industrie: 'Trouver des industriels', argent: 'Financer ou investir',
+  conseil: 'Conseiller', recrutement: 'Recruter', sante: 'Hôpitaux et recherche clinique',
+} as const;
+export type GroupeActeur = keyof typeof GROUPES_ACTEURS;
+export interface ActeurCourt { id: string; nom: string; type: string; groupe: GroupeActeur; domaines: string[]; region: string | null; ville: string; page: string }
+/** Chargée à part (bibliotheque.json), à l'ouverture de l'écran « Bibliothèque ». */
+export interface OutilCourt { id: string; nom: string; organisme: string; famille: string; question: string; resume: string; acces: string; url: string; page: string; etapes: number }
+export interface ContratCourt { titre: string; sert: string; editeur: string; date: string; format: string; url: string; groupe: string }
+export interface FormationCourte { titre: string; par: string; ce: string; url: string; voie: string }
+export interface MetierCourt { id: string; nom: string; mission: string; page: string }
+export interface Bibliotheque { outils: OutilCourt[]; contrats: ContratCourt[]; formations: FormationCourte[]; metiers: MetierCourt[] }
+/** public/donnees/startups-esr.json : [nom, année, état, …, protections, …, commune, région]. */
+export type LigneStartup = [string, string, number, string, string[], number[], number[], string, string, string];
+export interface FichierStartups { maj: string; total: number; etabs: string[]; incubs: string[]; s: LigneStartup[] }
 export interface DonneesAtelier { dispositifs: DispositifCourt[]; acteurs: ActeurCourt[] }
 
 /**

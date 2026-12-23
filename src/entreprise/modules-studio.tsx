@@ -9,6 +9,7 @@ import { GrapheFinancements, GrapheTresorerie } from './modules-simulation.tsx';
 import { useSimulation } from './modules-projet.tsx';
 import { enImage, policeIntegree, syntheseSvg } from './synthese.ts';
 import { estDiapo, imprimer, PagesDoc } from './pages.tsx';
+import { fabriquerPptx, lireDiapos } from './pptx.ts';
 import { nomFichier, telecharger } from './stockage.ts';
 import { dateCourte, dateLongue, pluriel } from './format.ts';
 
@@ -91,6 +92,16 @@ export function Studio() {
   const zone = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
   const noter = useCallback((x: number) => setN(x), []);
+  const [occupe, setOccupe] = useState(false);
+  const powerpoint = async () => {
+    if (!zone.current) return;
+    setOccupe(true);
+    try {
+      const titre = `${p.nom || 'Projet'} - ${FORMATS[format].nom}`;
+      telecharger(`${nomFichier(p.nom)}-presentation-v${inst!.numero}.pptx`, fabriquerPptx(await lireDiapos(zone.current), titre), 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+      dire('Fichier PowerPoint téléchargé.');
+    } catch { dire('Le fichier PowerPoint n’a pas pu être fabriqué. Téléchargez le PDF.'); } finally { setOccupe(false); }
+  };
   const [ref, L] = useLargeur();
   const zoom = Math.min(1, (L - 2) / (estDiapo(format) ? 1280 : 794));
   const toutes = c ? sections(format, c) : [];
@@ -117,9 +128,10 @@ export function Studio() {
             {perimes.length > 0 && <Avis ton="attention">{pluriel(perimes.length, 'texte réécrit ne correspond', 'textes réécrits ne correspondent')} plus aux données : {perimes.map((t) => t.s).join(', ')}. Relisez dans « Textes ».</Avis>}
             <div className="ate-boutons">
               <button type="button" className="ate-btn ate-btn--fort" disabled={!n || toutes.length === 0} onClick={() => zone.current && imprimer(zone.current, format, `${p.nom || 'Projet'} - ${FORMATS[format].nom} - v${inst.numero}`)}>Télécharger le PDF</button>
+              {estDiapo(format) && <button type="button" className="ate-btn" disabled={!n || occupe || toutes.length === 0} onClick={powerpoint}>{occupe ? 'Fabrication…' : 'Télécharger en PowerPoint'}</button>}
               {!change && <button type="button" className="ate-btn" onClick={() => { figer(); dire('Version précédente gardée, nouvelle version créée.'); }}>Créer une nouvelle version</button>}
             </div>
-            <p className="ate-note">Votre navigateur ouvre sa fenêtre d’impression : choisissez « Enregistrer au format PDF ». Le PDF contient les pages ci-dessous.</p>
+            <p className="ate-note">Votre navigateur ouvre sa fenêtre d’impression : choisissez « Enregistrer au format PDF ». Le PDF contient les pages ci-dessous.{estDiapo(format) && ' Dans PowerPoint, les textes et les tableaux se modifient ; les graphiques sont des images.'}</p>
           </Bloc>
           <div className="ate-reglages">
             <details className="ate-plus" open><summary>Titre et mentions</summary>

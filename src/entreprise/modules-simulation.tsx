@@ -14,7 +14,7 @@ import { nomFichier, telecharger } from './stockage.ts';
 import { dateCourte, euros, majuscule, moisCourt, moisLong, nombre, pluriel, pourcent } from './format.ts';
 
 const CONF = { nom: 'Financements confirmés seulement', couleur: TEINTES[0], tirets: '', epaisseur: 3 };
-const TOUS = { nom: 'Avec les financements demandés ou envisagés', couleur: TEINTES[1], tirets: TIRETS[1], epaisseur: 2.5 };
+const TOUS = { nom: 'Avec les financements demandés ou envisagés', couleur: TEINTES[3], tirets: TIRETS[1], epaisseur: 2.5 };
 
 /** La courbe principale, partagée avec les documents. */
 export function GrapheTresorerie({ sans, avec, largeur, hauteur }: { sans: Resultat; avec: Resultat; largeur?: number; hauteur?: number }) {
@@ -27,23 +27,23 @@ export function GrapheRevenus({ r, largeur }: { r: Resultat; largeur?: number })
   const T = trimestres(r);
   const s = (f: (m: Resultat['mois'][number]) => number) => T.map((l) => l.reduce((x, m) => x + f(m), 0));
   return <Colonnes titre="Ventes encaissées et dépenses" unite="en euros, par trimestre" largeur={largeur} noms={T.map((l) => moisCourt(l[0].date))}
-    series={[{ nom: 'Ventes encaissées', valeurs: s((m) => m.encaisse), couleur: TEINTES[0] }, { nom: 'Dépenses payées', valeurs: s((m) => m.decaissements), couleur: TEINTES[2] }]} />;
+    series={[{ nom: 'Ventes encaissées', valeurs: s((m) => m.encaisse), couleur: TEINTES[0] }, { nom: 'Dépenses payées', valeurs: s((m) => m.decaissements), couleur: TEINTES[1] }]} />;
 }
 export function GrapheCouts({ r, largeur }: { r: Resultat; largeur?: number }) {
-  return <Barres titre="Répartition des dépenses" unite="en euros, sur 36 mois" largeur={largeur} lignes={nomsCouts(r)} />;
+  return <Barres titre="Répartition des dépenses" unite="en euros, sur 36 mois" largeur={largeur} lignes={nomsCouts(r).map((x) => ({ ...x, couleur: x.nom === 'Équipe' ? TEINTES[2] : TEINTES[1] }))} />;
 }
 export function GrapheEquipe({ r, largeur }: { r: Resultat; largeur?: number }) {
   const T = trimestres(r);
-  return <Colonnes titre="Coût de l’équipe" unite="en euros, par trimestre" largeur={largeur} hauteur={200} noms={T.map((l) => moisCourt(l[0].date))} series={[{ nom: 'Équipe', valeurs: T.map((l) => l.reduce((s, m) => s + m.salaires, 0)), couleur: TEINTES[1] }]} />;
+  return <Colonnes titre="Coût de l’équipe" unite="en euros, par trimestre" largeur={largeur} hauteur={200} noms={T.map((l) => moisCourt(l[0].date))} series={[{ nom: 'Équipe', valeurs: T.map((l) => l.reduce((s, m) => s + m.salaires, 0)), couleur: TEINTES[2] }]} />;
 }
 export function GrapheFinancements({ p, r }: { p: Projet; r: Resultat }) {
   const s = (st: string) => p.finance.financements.filter((f) => f.statut === st).reduce((x, f) => x + (f.montant ?? 0), 0);
   const ventes = r.mois.reduce((x, m) => x + m.encaisse, 0);
   return <BarreEmpilee titre="Besoins et ressources" unite="en euros, sur 36 mois" lignes={[
-    { nom: 'Dépenses', parts: [{ nom: 'Dépenses payées', valeur: r.mois.reduce((x, m) => x + m.decaissements, 0), couleur: TEINTES[2] }] },
+    { nom: 'Dépenses', parts: [{ nom: 'Dépenses payées', valeur: r.mois.reduce((x, m) => x + m.decaissements, 0), couleur: TEINTES[1] }] },
     { nom: 'Ressources', parts: [
-      { nom: 'Trésorerie de départ', valeur: p.finance.tresorerieInitiale ?? 0, couleur: TEINTES[3] }, { nom: 'Ventes encaissées', valeur: ventes, couleur: '#7a97cf' },
-      { nom: 'Financements confirmés', valeur: s('confirme'), couleur: TEINTES[0] }, { nom: 'Financements non confirmés', valeur: s('demande') + s('envisage'), couleur: TEINTES[0], hachure: true },
+      { nom: 'Trésorerie de départ', valeur: p.finance.tresorerieInitiale ?? 0, couleur: TEINTES[4] }, { nom: 'Ventes encaissées', valeur: ventes, couleur: TEINTES[0] },
+      { nom: 'Financements confirmés', valeur: s('confirme'), couleur: TEINTES[3] }, { nom: 'Financements non confirmés', valeur: s('demande') + s('envisage'), couleur: TEINTES[3], hachure: true },
     ] },
   ]} />;
 }
@@ -146,7 +146,7 @@ export function Finances() {
 /* 10. Et si… ?                                                         */
 /* ================================================================== */
 
-const COULEURS_SC = [TEINTES[1], TEINTES[2], TEINTES[4], '#0b5a4a', '#7a5c00'];
+const COULEURS_SC = [TEINTES[1], TEINTES[2], TEINTES[3], TEINTES[4], '#17130c'];
 const dmois = (v: number) => (v === 0 ? 'Aucun changement' : `${pluriel(Math.abs(v), 'mois', 'mois')} plus ${v > 0 ? 'tard' : 'tôt'}`);
 const dpct = (v: number) => (v === 100 ? 'Comme la référence' : `${pourcent(v)} de la référence`);
 
@@ -270,7 +270,7 @@ export function Aides() {
       .filter((x) => (tous || x.retenu) && (!q || `${x.d.nom} ${x.d.resume} ${x.d.operateur}`.toLowerCase().includes(q)))
       .sort((a, b) => b.raisons.length - a.raisons.length || a.d.nom.localeCompare(b.d.nom, 'fr'));
   }, [donnees, p, cherche, tous]);
-  const acteurs = (donnees?.acteurs ?? []).filter((a) => p.region && a.region === p.region);
+  const acteurs = (donnees?.acteurs ?? []).filter((a) => a.groupe === 'accompagnement' && p.region && a.region === p.region);
   const nc = p.finance.financements.filter((f) => f.statut !== 'confirme');
   const manque = [!p.resultat.stade && 'votre stade', !p.region && 'votre région', !p.porteur && 'votre situation'].filter(Boolean).join(', ');
   if (erreurDonnees) return <Avis ton="attention">Les fiches de financement n’ont pas pu être chargées. Vérifiez votre connexion, puis rechargez la page. Votre projet est intact.</Avis>;
@@ -290,7 +290,7 @@ export function Aides() {
         {liste.length > n && <button type="button" className="ate-btn" onClick={() => setN(n + 12)}>En voir plus</button>}
       </Bloc>
       <Bloc titre={p.region ? `Qui peut vous aider en ${p.region}` : 'Qui peut vous aider dans votre région'}>
-        {!p.region ? <Vide vers={['science', 'Choisir ma région']}>Choisissez votre région dans la fiche scientifique.</Vide> : !acteurs.length ? <Vide>Aucune structure recensée dans cette région.</Vide> : (
+        {!p.region ? <Vide vers={['science', 'Choisir ma région']}>Indiquez votre région dans la fiche scientifique.</Vide> : !acteurs.length ? <Vide>Aucune structure recensée dans cette région.</Vide> : (
           <ul className="ate-acteurs">{acteurs.map((a) => <li key={a.id}><Lien url={a.page}>{a.nom}</Lien><span>{a.type}{a.ville ? `, ${a.ville}` : ''}</span><button type="button" className="ate-lien" onClick={() => garder({ titre: a.nom, url: a.page, type: 'acteur' })}>Garder</button></li>)}</ul>
         )}
       </Bloc>

@@ -5,10 +5,12 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Format } from './modele.ts';
-import { FORMATS, NATURES, sectionsChoisies, texteDe, type Bloc, type Contexte, type Section } from './documents.ts';
+import { FORMATS, NATURES, sectionsChoisies, sensibilite, texteDe, type Bloc, type Contexte, type Section } from './documents.ts';
 import { morceaux, paginer, type Mesure } from './pagination.ts';
 import { Canevas, Chemin, Gantt, Maturite, Organigramme, Trl } from './schemas.tsx';
 import { GrapheCouts, GrapheEquipe, GrapheFinancements, GrapheRevenus, GrapheTresorerie } from './modules-simulation.tsx';
+import { CarteConcurrents, Cascade, Frise, MatriceRisques, Tornade } from './graphes-pilotage.tsx';
+import { etapesCascade } from './analyse.ts';
 import { dateLongue, typo } from './format.ts';
 
 export const estDiapo = (f: Format) => f === 'presentation';
@@ -34,6 +36,16 @@ function rendre(b: Bloc, c: Contexte, diapo: boolean): ReactNode {
     case 'note': return <p className="doc-note">{typo(b.texte)}</p>;
     case 'chiffres': return <ul className="doc-chiffres">{b.items.map((i) => <li key={i.l}><b>{i.v}</b><span>{i.l}</span></li>)}</ul>;
     case 'gantt': return <Gantt p={p} plan={plan} largeur={l} lignes={[b.de, b.a]} />;
+    case 'visuel': {
+      const duo = diapo && !!b.items?.length;
+      const w = duo ? 620 : l;
+      const g = b.id === 'positionnement' ? <CarteConcurrents p={p} largeur={w} hauteur={diapo ? 262 : 300} />
+        : b.id === 'matrice' ? <div className="doc-matrice"><MatriceRisques risques={p.risques} largeur={diapo ? 560 : 400} /></div>
+        : b.id === 'cascade' ? <Cascade etapes={etapesCascade(sans)} largeur={w} hauteur={diapo ? 240 : 240} />
+        : b.id === 'frise' ? <Frise p={p} plan={plan} largeur={w} />
+        : <Tornade titre="Trésorerie la plus basse" unite="en euros, quand une hypothèse change" {...(({ base, barreaux }) => ({ base, barreaux: barreaux.slice(0, 6) }))(sensibilite(c))} largeur={w} />;
+      return duo ? <div className="doc-duo"><div>{g}</div><ul>{b.items!.map((x) => <li key={x}>{typo(x)}</li>)}</ul></div> : g;
+    }
     case 'schema': return b.id === 'chemin' ? <Chemin p={p} /> : b.id === 'maturite' ? <Maturite p={p} /> : b.id === 'trl' ? <Trl p={p} /> : b.id === 'organigramme' ? <Organigramme p={p} /> : <Canevas p={p} />;
     case 'graph': return b.id === 'tresorerie' ? <GrapheTresorerie sans={sans} avec={avec} largeur={l} hauteur={diapo ? 335 : 250} />
       : b.id === 'revenus-depenses' ? <GrapheRevenus r={sans} largeur={l} /> : b.id === 'couts' ? <GrapheCouts r={sans} largeur={l} /> : b.id === 'equipe' ? <GrapheEquipe r={sans} largeur={l} /> : <GrapheFinancements p={p} r={sans} />;

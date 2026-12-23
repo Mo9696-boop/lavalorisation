@@ -11,9 +11,12 @@ const DEPARTS = [
 ];
 const ETAPES = [
   { titre: 'Décrivez votre projet', texte: 'Le résultat scientifique, les clients, la concurrence, la propriété intellectuelle, l’équipe et le modèle économique.' },
-  { titre: 'Simulez vos chiffres', texte: 'La trésorerie mois par mois sur trois ans, des scénarios « Et si… ? » et les financements recensés sur ce site.' },
+  { titre: 'Suivez votre tableau de bord', texte: 'La trésorerie, les dépenses, les risques, le calendrier et la suite à donner, en graphiques sur un seul écran.' },
+  { titre: 'Testez vos chiffres', texte: 'Trois ans de trésorerie, cinq cents simulations à la fois, et les décisions qui la remontent le plus.' },
+  { titre: 'Cherchez de nouvelles idées', texte: 'Des usages, des clients et des partenaires proposés à partir de vos réponses, avec un premier essai pour chacun.' },
+  { titre: 'Trouvez des aides et des contacts', texte: 'Les financements, les structures, les guides et les formations du site, triés pour votre projet.' },
   { titre: 'Planifiez les étapes', texte: 'Un calendrier où un retard décale la suite, et les démarches de création avec leur source officielle.' },
-  { titre: 'Téléchargez vos documents', texte: 'Une fiche, un dossier, une présentation et une feuille de route en PDF, rédigés avec vos réponses.' },
+  { titre: 'Téléchargez vos documents', texte: 'Une fiche, un dossier, une présentation et une feuille de route en PDF, rédigés avec vos réponses. La présentation existe aussi en PowerPoint.' },
 ];
 ---
 
@@ -73,7 +76,7 @@ const ETAPES = [
   .departs span { color: var(--n-700); }
   .note { margin: var(--e-4) 0 0; color: var(--n-700); }
   .reprise p { margin: 0 0 var(--e-4); }
-  .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--e-6); }
+  .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--e-6); }
   .etapes li { counter-increment: etape; border-top: var(--trait) solid var(--encre); padding-top: var(--e-3); display: grid; align-content: start; gap: var(--e-1); }
   .etapes b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }
   .etapes b::before { content: counter(etape) '. '; }

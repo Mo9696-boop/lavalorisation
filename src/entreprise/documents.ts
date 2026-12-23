@@ -3,7 +3,7 @@
  *
  * Règles :
  *  - une phrase n'existe que si sa donnée existe : jamais de trou comblé ;
- *  - une intention reste une intention (« est envisagé », « est prévu ») ;
+ *  - une intention reste une intention (« est envisagé », « est prévu ») ;
  *  - chaque section dit ce qu'elle contient : déclaré, hypothèse, prévision ;
  *  - un paragraphe a une clé : le porteur peut le réécrire, et l'outil sait
  *    dire que les données ont changé depuis (`texteDe`).
@@ -14,6 +14,7 @@ import { appliquer, entreeDe, simuler, tailleMarche, diluer, verifierCapital, ty
 import { planifier, versIso, type Plan } from './calendrier.ts';
 import { CATEGORIES_DEPENSE, CATEGORIES_TACHE, LU_LE, MODELES_REVENU, SOURCES, STADES_PROJET, STATUTS_FINANCEMENT, STATUTS_HYPOTHESE, STATUTS_MEMBRE, STATUTS_SEGMENT, STATUTS_TACHE, TRL, TYPES_FINANCEMENT, VOIES } from './reference.ts';
 import { dateDuMois } from './finance.ts';
+import { tornade } from './analyse.ts';
 import { dateCourte, dateLongue, euros, majuscule, moisLong, nombre, pluriel, pourcent } from './format.ts';
 
 export type Nature = 'declare' | 'documente' | 'hypothese' | 'prevision';
@@ -33,6 +34,8 @@ export type Bloc =
   | { t: 'graph'; id: 'tresorerie' | 'revenus-depenses' | 'couts' | 'equipe' | 'financements' }
   | { t: 'schema'; id: 'chemin' | 'maturite' | 'trl' | 'organigramme' | 'canevas' }
   | { t: 'gantt'; de: number; a: number }
+  /** Un graphique de pilotage, seul ou avec une liste à sa droite. */
+  | { t: 'visuel'; id: 'positionnement' | 'matrice' | 'cascade' | 'tornade' | 'frise'; items?: string[] }
   | { t: 'manque'; texte: string }
   | { t: 'note'; texte: string };
 export interface Section { id: string; titre: string; nature?: Nature; blocs: Bloc[] }
@@ -40,7 +43,7 @@ export interface Section { id: string; titre: string; nature?: Nature; blocs: Bl
 export const FORMATS: Record<Format, { nom: string; dit: string; titre: string; sousTitre: string }> = {
   fiche: { nom: 'Fiche projet', dit: 'Une à deux pages, pour un premier échange.', titre: 'Fiche projet', sousTitre: 'Présentation d’un projet issu de la recherche' },
   dossier: { nom: 'Dossier complet', dit: 'Plusieurs pages : couverture, sommaire, finances, risques, sources.', titre: 'Dossier de création d’entreprise', sousTitre: 'Du résultat de recherche à l’entreprise' },
-  presentation: { nom: 'Présentation', dit: 'Jusqu’à 12 diapositives, pour l’oral.', titre: 'Présentation du projet', sousTitre: 'Du résultat de recherche à l’entreprise' },
+  presentation: { nom: 'Présentation', dit: 'Jusqu’à 12 diapositives pour l’oral, et deux annexes. PDF ou PowerPoint.', titre: 'Présentation du projet', sousTitre: 'Du résultat de recherche à l’entreprise' },
   feuille: { nom: 'Feuille de route', dit: 'Actions, délais, jalons, calendrier.', titre: 'Feuille de route', sousTitre: 'Actions, délais et jalons du projet' },
 };
 
@@ -57,7 +60,7 @@ export function phrase(t: string): string {
   return majuscule(s) + (/[.!?…]$/.test(s) ? '' : '.');
 }
 const sansPoint = (t: string) => net(t).replace(/[.;,]+$/, '');
-/** Première lettre en minuscule, sauf sigle ou nom propre probable (« TRL », « ADN »). */
+/** Première lettre en minuscule, sauf sigle ou nom propre probable (« TRL », « ADN »). */
 const minuscule = (t: string) => (/^[A-ZÀ-Ý][a-zà-ÿ’' ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
 const joindre = (...p: (string | false | null | undefined)[]) => p.filter(Boolean).join(' ');
 export function enumerer(l: string[]): string {
@@ -117,9 +120,9 @@ export function auMois(debut: string, m: number) { return moisLong(dateDuMois(de
 
 const pres = {
   origine: (p: Projet) => joindre(
-    p.nom && `${p.nom} est un projet${p.domaine ? ` du domaine « ${p.domaine} »` : ''}${p.region ? `, situé en région ${p.region}` : ''}.`,
+    p.nom && `${p.nom} est un projet${p.domaine ? ` du domaine « ${p.domaine} »` : ''}${p.region ? `, situé en région ${p.region}` : ''}.`,
     p.etablissement && `Il s’appuie sur des travaux menés dans l’établissement ou le laboratoire suivant : ${sansPoint(p.etablissement)}.`,
-    p.resultat.type && p.resultat.description ? `Le résultat scientifique est de type « ${p.resultat.type.toLowerCase()} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
+    p.resultat.type && p.resultat.description ? `Le résultat scientifique est de type « ${p.resultat.type.toLowerCase()} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
   ),
   probleme: (p: Projet) => phrase(p.resultat.probleme),
   solution: (p: Projet) => phrase(p.resultat.solution),
@@ -128,7 +131,7 @@ const pres = {
     const st = STADES_PROJET.find((s) => s.cle === r.stade);
     const oui = { oui: 'existe', 'en-cours': 'est en cours', non: 'n’existe pas à ce jour' } as const;
     return joindre(
-      st && `Le porteur situe le projet au stade « ${st.nom} ».`,
+      st && `Le porteur situe le projet au stade « ${st.nom} ».`,
       r.trl !== null && `Il estime sa maturité technologique au niveau TRL ${r.trl} sur 9 (${TRL[r.trl - 1].titre.toLowerCase()}).`,
       r.trl === null && r.trlInconnu && 'Le niveau TRL n’est pas connu du porteur.',
       r.preuveConcept && `La preuve de concept ${oui[r.preuveConcept]}.`,
@@ -206,7 +209,7 @@ export function paragrapheFinances(c: Contexte): string {
   const nc = p.finance.financements.some((f) => f.statut !== 'confirme' && f.montant);
   const d = (r: Resultat) => (r.rupture === null ? 'la trésorerie reste positive sur les 36 mois simulés' : `la trésorerie passe sous zéro en ${auMois(p.finance.debut, r.rupture)}, avec un point bas de ${euros(r.minimum)} en ${auMois(p.finance.debut, r.moisMinimum)}`);
   return joindre(
-    `La simulation porte sur 36 mois à partir de ${moisLong(p.finance.debut)}, selon le « ${c.nomScenario} ».`,
+    `La simulation porte sur 36 mois à partir de ${moisLong(p.finance.debut)}, selon le « ${c.nomScenario} ».`,
     an.some((a) => a.facture > 0) && `Le chiffre d’affaires prévu est de ${euros(an[0].facture)} la première année, ${euros(an[1].facture)} la deuxième et ${euros(an[2].facture)} la troisième.`,
     `Avec les seuls financements confirmés, ${d(sans)}.`,
     nc && `En ajoutant les financements demandés ou envisagés, qui ne sont pas acquis, ${d(avec)}.`,
@@ -238,6 +241,12 @@ export function prochainesTaches(c: Contexte, n = 6) {
   return c.plan.prevues.filter((x) => x.tache.statut !== 'fait').sort((a, b) => a.debut - b.debut).slice(0, n);
 }
 export const prochainJalon = (plan: Plan) => plan.prevues.filter((x) => x.tache.type === 'jalon' && x.tache.statut !== 'fait').sort((a, b) => a.debut - b.debut)[0] ?? null;
+
+/** Le registre tenu par le porteur, du plus au moins élevé. */
+const registre = (p: Projet) => p.risques.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => r.titre).sort((a, b) => b.r.probabilite * b.r.impact - a.r.probabilite * a.r.impact);
+const place = (p: Projet) => p.carte.x !== null && p.carte.y !== null && p.concurrents.some((x) => x.cx !== null && x.cy !== null);
+/** Les hypothèses qui déplacent le plus le point bas de la trésorerie. */
+export const sensibilite = (c: Contexte) => tornade(appliquer(entreeDe(c.p), c.scenario?.leviers ?? LEVIERS_NEUTRES), 'confirmes', 'minimum');
 
 /** Les risques : tirés des données (rupture, hypothèses, droits, dépendances), jamais génériques. */
 export function risques(c: Contexte): string[][] {
@@ -343,6 +352,8 @@ function dossier(c: Contexte): Section[] {
   const nc = p.finance.financements.some((f) => f.statut !== 'confirme');
   const voie = VOIES.find((x) => x.cle === p.voie);
   const r = risques(c);
+  const reg = registre(p);
+  const sens = financier ? sensibilite(c).barreaux.slice(0, 6) : [];
   const manques: string[] = [
     !p.resultat.probleme && 'Problème visé', !seg && 'Segments de clients', !p.entretiens.length && 'Entretiens clients', p.pi.titulaire !== 'oui' && 'Titulaire des droits', !p.equipe.length && 'Équipe',
     p.finance.tresorerieInitiale === null && 'Trésorerie initiale', !p.finance.revenus.length && 'Sources de revenus', !p.taches.length && 'Feuille de route', !p.concurrents.length && 'Solutions existantes',
@@ -350,7 +361,7 @@ function dossier(c: Contexte): Section[] {
   const srcUtiles = [
     ...p.concurrents.filter((x) => x.source).map((x) => `${x.nom || 'Solution'} : ${x.source}${x.consulte ? `, consulté le ${dateCourte(x.consulte)}` : ''}.`),
     ...(p.marche.source ? [`Taille du marché : ${p.marche.source}${p.marche.consulte ? `, consulté le ${dateCourte(p.marche.consulte)}` : ''}.`] : []),
-    ...p.segments.filter((x) => x.source).map((x) => `Segment « ${x.nom} » : ${x.source}.`),
+    ...p.segments.filter((x) => x.source).map((x) => `Segment « ${x.nom} » : ${x.source}.`),
     ...p.ressources.map((x) => `${x.titre}${/^https/.test(x.url) ? ` : ${x.url}` : ` : https://lavalorisation.com${x.url}`}`),
     `Repères sur les démarches et la méthode : ${SOURCES.servicePublic.editeur} (${SOURCES.servicePublic.url}) et ${SOURCES.tresorerie.editeur} (${SOURCES.tresorerie.url}), pages lues le ${dateCourte(LU_LE)}.`,
   ];
@@ -361,6 +372,7 @@ function dossier(c: Contexte): Section[] {
     { id: 'maturite', titre: 'Maturité du projet', nature: 'declare', blocs: p.resultat.stade || p.resultat.trl !== null || p.resultat.trlInconnu ? [...P('maturite', pres.maturite(p)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), { t: 'schema', id: 'maturite' }] : [manque('La maturité technologique n’est pas renseignée.')] },
     { id: 'marche', titre: 'Marché et solutions existantes', nature: 'hypothese', blocs: [
       ...P('marche', pres.marche(p)), ...P('marche-hyp', p.marche.hypotheses ? `Hypothèses de calcul : ${minuscule(phrase(p.marche.hypotheses))}` : ''),
+      ...(place(p) ? [{ t: 'visuel', id: 'positionnement' } as Bloc] : []),
       ...(p.concurrents.length ? [{ t: 'h', texte: 'Solutions déjà utilisées' } as Bloc, { t: 'table', colonnes: ['Solution', 'Prix', 'Forces', 'Limites'], largeurs: [24, 16, 30, 30], lignes: p.concurrents.map((x) => [x.nom, x.prix, x.forces, x.limites].map((v) => v || 'À renseigner')) } as Bloc] : []),
     ] },
     { id: 'segments', titre: 'Segments de clients', nature: 'hypothese', blocs: seg ? [{ t: 'table', colonnes: ['Segment', 'Besoin', 'Solution actuelle', 'État'], largeurs: [24, 30, 24, 22], lignes: p.segments.map((s) => [s.nom, s.besoin, s.solutionActuelle, STATUTS_SEGMENT[s.statut]].map((v) => v || 'À renseigner')) }] : [] },
@@ -377,16 +389,20 @@ function dossier(c: Contexte): Section[] {
       ...(c.cfg.montrerCapital && cap.etat !== 'vide' ? [{ t: 'h', texte: 'Répartition du capital envisagée' } as Bloc, { t: 'table', chiffres: true, colonnes: ['Personne', 'Part', ...(dil ? ['Après l’entrée d’un investisseur'] : [])], lignes: [...p.equipe.filter((m) => m.part !== null).map((m) => [m.nom || m.role, pourcent(m.part!, 2), ...(dil ? [pourcent(dil.parts.find((x) => x.id === m.id)!.apres, 2)] : [])]), ...(dil ? [['Investisseur (simulation)', pourcent(0), pourcent(dil.partInvestisseur, 2)]] : [])] } as Bloc, { t: 'note', texte: cap.message } as Bloc] : []),
     ] : [] },
     { id: 'finances', titre: 'Prévisions financières', nature: 'prevision', blocs: financier ? [
-      ...P('finances', paragrapheFinances(c)), ...graph(c, 'tresorerie', true), tableAnnees(sans), ...graph(c, 'revenus-depenses', true), ...graph(c, 'couts', sans.annees.some((a) => a.couts > 0)), ...graph(c, 'equipe', sans.totalEquipe > 0),
+      ...P('finances', paragrapheFinances(c)), ...graph(c, 'tresorerie', true), tableAnnees(sans), { t: 'visuel', id: 'cascade' }, ...graph(c, 'revenus-depenses', true), ...graph(c, 'couts', sans.annees.some((a) => a.couts > 0)), ...graph(c, 'equipe', sans.totalEquipe > 0),
       { t: 'h', texte: 'Trésorerie par trimestre, financements confirmés seulement' }, tableTrimestres(sans), { t: 'note', texte: LIMITES_MODELE }, ...(sans.manquants.length ? [manque(`Données absentes de la simulation. ${sans.manquants.join(' ')}`)] : []),
     ] : [manque('Aucune donnée financière n’est renseignée.')] },
+    { id: 'sensibilite', titre: 'Hypothèses les plus sensibles', nature: 'prevision', blocs: sens.length ? [...P('sensibilite', `Chaque hypothèse varie seule, de 20 % ou de trois mois. Celle qui déplace le plus le point bas de la trésorerie est la suivante : ${minuscule(sens[0].nom)}. L’écart atteint ${euros(Math.abs(sens[0].haut - sens[0].bas))}.`), { t: 'visuel', id: 'tornade' }] : [] },
     { id: 'besoin', titre: 'Besoin de financement', nature: 'prevision', blocs: [
       ...P('besoin', paragrapheBesoin(c)), ...(financier ? graph(c, 'financements', p.finance.financements.length > 0) : []),
       ...(p.finance.financements.length ? [{ t: 'table', colonnes: ['Financement', 'Nature', 'Montant', 'Date supposée', 'Statut'], largeurs: [32, 20, 16, 18, 14], lignes: p.finance.financements.map((f) => [f.libelle || 'Sans nom', TYPES_FINANCEMENT[f.type], euros(f.montant), majuscule(auMois(p.finance.debut, f.mois)), STATUTS_FINANCEMENT[f.statut]]) } as Bloc] : []),
       ...(nc ? [{ t: 'note', texte: `Un financement demandé ou envisagé n’est pas acquis. Avec tous les financements, la trésorerie de fin de période serait de ${euros(avec.mois[35].tresorerie)} ; avec les seuls confirmés, de ${euros(sans.mois[35].tresorerie)}.` } as Bloc] : []),
     ] },
     { id: 'calendrier', titre: 'Calendrier', nature: 'prevision', blocs: p.taches.length ? [...gantts(p.taches.length), { t: 'table', colonnes: ['Action', 'Début', 'Fin', 'Responsable', 'Statut'], largeurs: [42, 14, 14, 17, 13], lignes: lignesTaches(c) }, { t: 'note', texte: 'Losange : jalon. Les durées sont des estimations du porteur.' }] : [] },
-    { id: 'risques', titre: 'Risques et réponses', blocs: r.length ? [{ t: 'table', colonnes: ['Sujet', 'Risque', 'Réponse proposée'], largeurs: [20, 44, 36], lignes: r }] : [] },
+    { id: 'risques', titre: 'Risques et réponses', blocs: r.length || reg.length ? [
+      ...(reg.length ? [{ t: 'visuel', id: 'matrice' } as Bloc, { t: 'table', colonnes: ['N°', 'Risque', 'Réponse', 'Suivi par'], largeurs: [8, 38, 36, 18], lignes: reg.map(({ r: x, n }) => [String(n), x.titre, x.statut === 'traite' ? joindre('Traité.', phrase(x.reponse)) : phrase(x.reponse) || 'À décider', x.responsable || 'À décider']) } as Bloc] : []),
+      ...(r.length && reg.length ? [{ t: 'h', texte: 'Autres points repérés dans les données' } as Bloc] : []),
+      ...(r.length ? [{ t: 'table', colonnes: ['Sujet', 'Risque', 'Réponse proposée'], largeurs: [20, 44, 36], lignes: r } as Bloc] : [])] : [] },
     { id: 'actions', titre: 'Prochaines actions', blocs: L(prochainesTaches(c).map((x) => `${x.tache.titre || 'Sans titre'}, à partir du ${dateLongue(versIso(x.debut))}${x.tache.responsable ? ` (${x.tache.responsable})` : ''}.`)) },
     { id: 'sources', titre: 'Sources et hypothèses', blocs: [...L(srcUtiles), { t: 'note', texte: `Scénario utilisé : ${c.nomScenario}. ${c.scenario ? `Changements par rapport à la référence : ${enumerer(changements(c.scenario.leviers, p)) || 'aucun'}.` : 'Il reprend les données saisies, sans modification.'}` }] },
   ];
@@ -398,18 +414,25 @@ function presentation(c: Contexte): Section[] {
   const t = tailleMarche(p);
   const jalons = c.plan.prevues.filter((x) => x.tache.type === 'jalon').sort((a, b) => a.debut - b.debut);
   const financier = sans.mois.some((m) => m.encaissements || m.decaissements);
+  const aides = p.finance.financements.slice(0, 3).map((f) => `${f.libelle || 'Financement'} : ${euros(f.montant)}, ${STATUTS_FINANCEMENT[f.statut].toLowerCase()}.`);
+  const aVenir = jalons.filter((x) => x.tache.statut !== 'fait').slice(0, 7);
+  const reg = registre(p);
+  const solutions = p.concurrents.slice(0, 3).filter((x) => x.nom).map((x) => `${x.nom}${x.limites ? ` : ${minuscule(phrase(x.limites))}` : ''}`);
+  const sens = financier ? sensibilite(c).barreaux.slice(0, 6) : [];
   return [
     { id: 'probleme', titre: 'Le problème', blocs: [...P('probleme', pres.probleme(p)), ...L([!!s?.solutionActuelle && `Aujourd’hui : ${minuscule(phrase(s.solutionActuelle))}`, !!s?.limites && `Limites : ${minuscule(phrase(s.limites))}`, !!s?.consequence && `Conséquence : ${minuscule(phrase(s.consequence))}`])] },
-    { id: 'solution', titre: 'La solution', blocs: [...P('solution', pres.solution(p)), ...P('valeur', proposition(p) ?? '')] },
+    { id: 'solution', titre: 'La solution', blocs: [...P('solution', pres.solution(p)), ...P('valeur', proposition(p) ?? ''), ...(p.resultat.solution && s?.nom ? [{ t: 'schema', id: 'chemin' } as Bloc] : [])] },
     { id: 'origine', titre: 'L’origine scientifique', nature: 'declare', blocs: [...P('origine', phrase(p.resultat.description)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), ...P('demontre', p.resultat.demontre ? `Démontré, selon le porteur : ${minuscule(phrase(p.resultat.demontre))}` : '')] },
-    { id: 'marche', titre: 'Le marché', nature: 'hypothese', blocs: t.accessible !== null ? [{ t: 'chiffres', items: [...(t.total !== null ? [{ v: euros(t.total), l: 'marché total estimé, par an' }] : []), { v: euros(t.accessible), l: 'marché accessible estimé' }, ...(t.vise !== null ? [{ v: euros(t.vise), l: `visé (${pourcent(p.marche.partVisee!, 1)} des clients)` }] : [])] }, ...P('marche', 'Estimation du porteur : nombre de clients × revenu annuel par client.'), ...L(p.concurrents.slice(0, 3).map((x) => !!x.nom && `${x.nom}${x.limites ? ` : ${minuscule(phrase(x.limites))}` : ''}`))] : [] },
+    { id: 'marche', titre: 'Le marché', nature: 'hypothese', blocs: t.accessible !== null ? [{ t: 'chiffres', items: [...(t.total !== null ? [{ v: euros(t.total), l: 'marché total estimé, par an' }] : []), { v: euros(t.accessible), l: 'marché accessible estimé' }, ...(t.vise !== null ? [{ v: euros(t.vise), l: `visé (${pourcent(p.marche.partVisee!, 1)} des clients)` }] : [])] }, ...(place(p) ? [{ t: 'visuel', id: 'positionnement', items: [...solutions, 'Marché : estimation du porteur, nombre de clients × revenu annuel par client.'] } as Bloc] : [...P('marche', 'Estimation du porteur : nombre de clients × revenu annuel par client.'), ...L(solutions)])] : [] },
     { id: 'validation', titre: 'Ce que dit le terrain', nature: 'documente', blocs: p.entretiens.length ? [{ t: 'chiffres', items: [{ v: String(p.entretiens.length), l: p.entretiens.length > 1 ? 'entretiens menés' : 'entretien mené' }, ...([['soutenue', 'soutenue'], ['contredite', 'contredite']] as const).map(([st, mot]) => { const n = p.hypotheses.filter((h) => h.statut === st).length; return { v: String(n), l: n > 1 ? `hypothèses ${mot}s` : `hypothèse ${mot}` }; })] }, ...L(p.hypotheses.slice(0, 4).map((h) => !!h.enonce && `${phrase(h.enonce)} ${STATUTS_HYPOTHESE[h.statut]}.`))] : [] },
-    { id: 'modele', titre: 'Le modèle économique', nature: 'hypothese', blocs: p.finance.revenus.length ? [...P('modele', pres.modele(p)), ...L([p.canevas.canaux.length > 0 && `Canaux : ${enumerer(p.canevas.canaux.map(minuscule))}.`, p.canevas.relations.length > 0 && `Relation client : ${enumerer(p.canevas.relations.map(minuscule))}.`])] : [] },
-    { id: 'commercial', titre: 'La stratégie commerciale', nature: 'hypothese', blocs: L([!!s?.nom && `Premier segment : ${minuscule(phrase(s.nom))}`, !!s?.acheteur && `Acheteur : ${minuscule(phrase(s.acheteur))}`, !!s?.frequence && `Fréquence du problème : ${minuscule(phrase(s.frequence))}`, ...p.finance.revenus.slice(0, 2).map((r) => `Première facture prévue en ${auMois(p.finance.debut, r.debut)} : ${minuscule(sansPoint(r.libelle || 'revenu'))}.`), ...c.plan.prevues.filter((x) => x.tache.categorie === 'commercial' && x.tache.type === 'tache').slice(0, 2).map((x) => `${phrase(x.tache.titre)} À partir du ${dateLongue(versIso(x.debut))}.`)]) },
+    { id: 'modele', titre: 'Le modèle économique', nature: 'hypothese', blocs: p.finance.revenus.length ? [...P('modele', pres.modele(p)), ...(sans.annees.some((a) => a.encaisse > 0) ? [{ t: 'graph', id: 'revenus-depenses' } as Bloc] : [])] : [] },
+    { id: 'commercial', titre: 'La stratégie commerciale', nature: 'hypothese', blocs: L([!!s?.nom && `Premier segment : ${minuscule(phrase(s.nom))}`, !!s?.acheteur && `Acheteur : ${minuscule(phrase(s.acheteur))}`, !!s?.frequence && `Fréquence du problème : ${minuscule(phrase(s.frequence))}`, p.canevas.canaux.length > 0 && `Canaux : ${enumerer(p.canevas.canaux.map(minuscule))}.`, ...p.finance.revenus.slice(0, 2).map((r) => `Première facture prévue en ${auMois(p.finance.debut, r.debut)} : ${minuscule(sansPoint(r.libelle || 'revenu'))}.`), ...c.plan.prevues.filter((x) => x.tache.categorie === 'commercial' && x.tache.type === 'tache').slice(0, 2).map((x) => `${phrase(x.tache.titre)} À partir du ${dateLongue(versIso(x.debut))}.`)]) },
     { id: 'equipe', titre: 'L’équipe', blocs: p.equipe.length ? [{ t: 'schema', id: 'organigramme' }, ...P('equipe', pres.equipe(p))] : [] },
     { id: 'finances', titre: 'Les prévisions', nature: 'prevision', blocs: financier ? [...graph(c, 'tresorerie', true), { t: 'note', texte: `${c.nomScenario}. Hors TVA, impôts et amortissements.` }] : [] },
-    { id: 'besoin', titre: 'Le besoin de financement', nature: 'prevision', blocs: [...(sans.besoin > 0 || p.montantRecherche ? [{ t: 'chiffres', items: [...(sans.besoin > 0 ? [{ v: euros(sans.besoin), l: 'besoin calculé sur 36 mois' }] : []), ...(p.montantRecherche ? [{ v: euros(p.montantRecherche), l: 'recherchés' }] : [])] } as Bloc] : []), ...L(p.finance.financements.slice(0, 5).map((f) => `${f.libelle || 'Financement'} : ${euros(f.montant)}, ${STATUTS_FINANCEMENT[f.statut].toLowerCase()}.`))] },
-    { id: 'jalons', titre: 'Les jalons à venir', nature: 'prevision', blocs: jalons.length ? [{ t: 'table', colonnes: ['Jalon', 'Date visée', 'Preuve attendue'], largeurs: [46, 22, 32], lignes: jalons.filter((x) => x.tache.statut !== 'fait').slice(0, 7).map((x) => [x.tache.titre, dateLongue(versIso(x.debut)), x.tache.preuve]) }] : [] },
+    { id: 'besoin', titre: 'Le besoin de financement', nature: 'prevision', blocs: [...(sans.besoin > 0 || p.montantRecherche ? [{ t: 'chiffres', items: [...(sans.besoin > 0 ? [{ v: euros(sans.besoin), l: 'besoin calculé sur 36 mois' }] : []), ...(p.montantRecherche ? [{ v: euros(p.montantRecherche), l: 'recherchés' }] : [])] } as Bloc] : []), ...(financier ? [{ t: 'visuel', id: 'cascade', items: aides } as Bloc] : L(aides))] },
+    { id: 'jalons', titre: 'Les jalons à venir', nature: 'prevision', blocs: aVenir.length ? [...(aVenir.length <= 3 ? [{ t: 'visuel', id: 'frise' } as Bloc] : []), { t: 'table', colonnes: ['Jalon', 'Date visée', 'Preuve attendue'], largeurs: [46, 22, 32], lignes: aVenir.map((x) => [x.tache.titre, dateLongue(versIso(x.debut)), x.tache.preuve]) }] : [] },
+    { id: 'annexe-risques', titre: 'Annexe : les risques suivis', nature: 'declare', blocs: reg.length ? [{ t: 'visuel', id: 'matrice', items: reg.slice(0, 5).map(({ r, n }) => `${n}. ${phrase(r.titre)}${r.reponse ? ` Réponse : ${minuscule(phrase(r.reponse))}` : ''}`) }] : [] },
+    { id: 'annexe-sensibilite', titre: 'Annexe : les hypothèses les plus sensibles', nature: 'prevision', blocs: sens.length ? [{ t: 'visuel', id: 'tornade' }, { t: 'note', texte: 'Chaque hypothèse varie seule, de 20 % ou de trois mois. Mesure : trésorerie la plus basse sur 36 mois, financements confirmés seulement.' }] : [] },
   ];
 }
 
@@ -424,7 +447,7 @@ function feuille(c: Contexte): Section[] {
     { id: 'objectifs', titre: 'Objectifs', blocs: [...P('objectifs', joindre(`Cette feuille de route compte ${pluriel(n - jalons.length, 'action')} et ${pluriel(jalons.length, 'jalon')}, du ${dateLongue(versIso(plan.debut))} au ${dateLongue(versIso(plan.fin))}.`, `${pluriel(p.taches.filter((t) => t.statut === 'fait').length, 'élément est terminé', 'éléments sont terminés')} à ce jour.`)), ...L(jalons.filter((x) => x.tache.statut !== 'fait').slice(0, 5).map((x) => `${x.tache.titre || 'Jalon'} : ${dateLongue(versIso(x.debut))}.`))] },
     { id: 'gantt', titre: 'Calendrier', nature: 'prevision', blocs: [...gantts(n), { t: 'note', texte: 'Losange : jalon (plein quand il est atteint). Trait pointillé vertical : aujourd’hui. Les durées sont des estimations modifiables, sauf mention contraire.' }] },
     { id: 'actions', titre: 'Actions', blocs: parCat.flatMap((k) => [{ t: 'h', texte: CATEGORIES_TACHE[k] } as Bloc, { t: 'table', colonnes: ['Action', 'Début', 'Fin', 'Responsable', 'Statut'], largeurs: [42, 14, 14, 17, 13], lignes: lignesTaches(c, plan.prevues.filter((x) => x.tache.categorie === k && x.tache.type === 'tache')) } as Bloc]) },
-    { id: 'dependances', titre: 'Dépendances', blocs: L(plan.prevues.filter((x) => x.tache.dependances.length).map((x) => `« ${x.tache.titre} » attend : ${enumerer(x.tache.dependances.map((d) => plan.parId.get(d)?.tache.titre ?? '').filter(Boolean))}.`)) },
+    { id: 'dependances', titre: 'Dépendances', blocs: L(plan.prevues.filter((x) => x.tache.dependances.length).map((x) => `« ${x.tache.titre} » attend : ${enumerer(x.tache.dependances.map((d) => plan.parId.get(d)?.tache.titre ?? '').filter(Boolean))}.`)) },
     { id: 'jalons', titre: 'Jalons', blocs: jalons.length ? [{ t: 'table', colonnes: ['Jalon', 'Date', 'Preuve attendue', 'Statut'], largeurs: [40, 18, 28, 14], lignes: jalons.map((x) => [x.tache.titre, dateCourte(versIso(x.debut)), x.tache.preuve, STATUTS_TACHE[x.tache.statut]]) }] : [] },
     { id: 'couts', titre: 'Coûts des actions', nature: 'prevision', blocs: couts.length ? [{ t: 'table', chiffres: true, colonnes: ['Action', 'Coût estimé'], largeurs: [72, 28], lignes: [...couts.map((x) => [x.tache.titre, euros(x.tache.cout)]), ['Total', euros(couts.reduce((s, x) => s + (x.tache.cout ?? 0), 0))]] }] : [] },
     { id: 'ressources', titre: 'Ressources utiles', blocs: L(p.ressources.map((r) => `${r.titre} : ${r.url.startsWith('/') ? `https://lavalorisation.com${r.url}` : r.url}`)) },

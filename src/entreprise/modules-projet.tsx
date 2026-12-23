@@ -1,18 +1,18 @@
 /** Vue « Mon projet » : tableau de bord et les huit modules de description. */
 import { useMemo, useState } from 'react';
 import { BLOCS_CANEVAS, lienSur, neuf, type Projet, type Voie } from './modele.ts';
-import { avancement, planifier, versIso } from './calendrier.ts';
 import { diluer, entreeDe, simuler, tailleMarche, ventes, verifierCapital, dateDuMois } from './finance.ts';
-import { prochainJalon, propositionACompleter } from './documents.ts';
+import { propositionACompleter } from './documents.ts';
 import { alertesPI, besoinsEquipe, suggestions, type Suggestion } from './regles.ts';
 import { BLOCS, DOMAINES, MODELES_REVENU, NOTIONS_PI, PORTEURS, QUESTIONS_PI, ROLES, STADES_PROJET, STATUTS_HYPOTHESE, STATUTS_MEMBRE, STATUTS_SEGMENT, TRL, TYPES_RESULTAT, VOIES, SOURCES, type CleModule } from './reference.ts';
 import { REGIONS } from '../lib/trouver.ts';
 import { Avis, Bloc, Case, Choix, Fiches, Grille, Lien, Mois, Nombre, ON, Reponses, Texte, Vide, Zone, titreOu, useAtelier } from './champs.tsx';
-import { Canevas, Chemin, ComparaisonSegments, Organigramme, Trl } from './schemas.tsx';
+import { CarteConcurrents } from './graphes-pilotage.tsx';
+import { Canevas, ComparaisonSegments, Organigramme, Trl } from './schemas.tsx';
 import { A_RENSEIGNER, dateCourte, dateLongue, euros, moisLong, nombre, pluriel, pourcent } from './format.ts';
 
 /* ================================================================== */
-/* Tableau de bord                                                      */
+/* Ce que partagent les écrans                                          */
 /* ================================================================== */
 
 export function useSimulation(p: Projet) {
@@ -23,11 +23,13 @@ export function ajouterTache(d: Projet, t: Suggestion['tache']) {
   d.taches.push({ ...neuf.tache(), titre: t.titre, description: t.description, categorie: t.categorie, duree: t.duree, debut: new Date().toISOString().slice(0, 10) });
 }
 
-function Actions() {
+/** Les actions que proposent les règles, trois à la fois. */
+export function Actions() {
   const { p, maj, aller, dire } = useAtelier();
   const liste = useMemo(() => suggestions(p), [p]);
   const [tout, setTout] = useState(false);
   const [modif, setModif] = useState<{ id: string; titre: string } | null>(null);
+  const ignorees = p.suggestionsIgnorees.filter((x) => !x.startsWith('piste:'));
   const vues = tout ? liste : liste.slice(0, 3);
   const planifiee = (s: Suggestion) => p.taches.some((t) => t.titre === s.tache.titre && t.statut !== 'fait');
   if (!liste.length) return <Vide>Rien à signaler pour l’instant. Continuez votre feuille de route.</Vide>;
@@ -63,50 +65,8 @@ function Actions() {
       </ol>
       <div className="ate-boutons">
         {liste.length > 3 && <button type="button" className="ate-lien" onClick={() => setTout(!tout)}>{tout ? 'Montrer les trois premières' : `Voir les ${liste.length} actions`}</button>}
-        {p.suggestionsIgnorees.length > 0 && <button type="button" className="ate-lien" onClick={() => maj((d) => { d.suggestionsIgnorees = []; })}>Revoir les actions ignorées ({p.suggestionsIgnorees.length})</button>}
+        {ignorees.length > 0 && <button type="button" className="ate-lien" onClick={() => maj((d) => { d.suggestionsIgnorees = d.suggestionsIgnorees.filter((x) => x.startsWith('piste:')); })}>Revoir les actions ignorées ({ignorees.length})</button>}
       </div>
-    </>
-  );
-}
-
-export function Tableau() {
-  const { p, aller } = useAtelier();
-  const { sans } = useSimulation(p);
-  const plan = useMemo(() => planifier(p.taches, p.finance.debut), [p]);
-  const jalon = prochainJalon(plan);
-  const av = avancement(p.taches);
-  const pilote = plan.prevues.find((x) => /pilote/i.test(x.tache.titre) && x.tache.statut !== 'fait' && x.tache.type === 'jalon') ?? plan.prevues.find((x) => /pilote/i.test(x.tache.titre) && x.tache.statut !== 'fait');
-  const soutenues = p.hypotheses.filter((h) => h.statut === 'soutenue').length;
-  const chiffre = p.finance.tresorerieInitiale !== null || sans.mois.some((m) => m.decaissements || m.encaissements);
-  const cartes: { nom: string; v: string; dit: string; module: CleModule }[] = [
-    { nom: 'Stade', v: STADES_PROJET.find((s) => s.cle === p.resultat.stade)?.nom ?? '', dit: 'Vous le choisissez dans la fiche scientifique.', module: 'science' },
-    { nom: 'Domaine et région', v: [p.domaine, p.region].filter(Boolean).join(' · '), dit: 'Ils servent à trier les financements et les structures.', module: 'science' },
-    { nom: 'Maturité technologique', v: p.resultat.trl !== null ? `TRL ${p.resultat.trl} sur 9` : p.resultat.trlInconnu ? 'TRL inconnu' : '', dit: 'Le niveau que vous déclarez. Il ne dit rien du marché.', module: 'science' },
-    { nom: 'Preuves commerciales', v: p.entretiens.length || p.hypotheses.length ? `${pluriel(p.entretiens.length, 'entretien')}, ${pluriel(soutenues, 'hypothèse soutenue', 'hypothèses soutenues')}` : '', dit: 'Le compte de vos entretiens et de vos hypothèses. Il ne valide pas un marché.', module: 'clients' },
-    { nom: 'Équipe', v: p.equipe.length ? pluriel(p.equipe.filter((m) => m.statut === 'present').length, 'personne') : '', dit: `Les personnes « dans l’équipe »${p.equipe.some((m) => m.statut === 'prevu') ? `, plus ${pluriel(p.equipe.filter((m) => m.statut === 'prevu').length, 'recrutement prévu', 'recrutements prévus')}` : ''}.`, module: 'equipe' },
-    { nom: 'Premier pilote', v: pilote ? dateLongue(versIso(pilote.tache.type === 'jalon' ? pilote.debut : pilote.fin)) : '', dit: 'La première tâche ou le premier jalon qui contient « pilote ».', module: 'route' },
-    { nom: 'Besoin de financement', v: chiffre ? euros(sans.besoin) : p.montantRecherche !== null ? euros(p.montantRecherche) : '', dit: chiffre ? 'Point le plus bas de la trésorerie, financements confirmés seulement, plus votre réserve.' : 'Le montant que vous dites rechercher.', module: 'finances' },
-    { nom: 'Trésorerie', v: chiffre ? (sans.rupture === null ? 'Positive sur 36 mois' : `Négative en ${moisLong(dateDuMois(p.finance.debut, sans.rupture))}`) : '', dit: 'Calculée avec les seuls financements confirmés.', module: 'finances' },
-    { nom: 'Prochain jalon', v: jalon ? `${jalon.tache.titre || 'Sans titre'}, ${dateCourte(versIso(jalon.debut))}` : '', dit: 'Le premier jalon non atteint de la feuille de route.', module: 'route' },
-  ];
-  return (
-    <>
-      <Bloc titre="Du laboratoire à l’entreprise"><Chemin p={p} aller={aller} /></Bloc>
-      <Bloc titre="Prochaines actions" intro="Des règles simples lisent vos données et proposent la suite. Vous décidez."><Actions /></Bloc>
-      <Bloc titre="Où en est le projet">
-        <ul className="ate-cartes">
-          {cartes.map((c) => (
-            <li key={c.nom}><button type="button" onClick={() => aller(c.module)}>
-              <span>{c.nom}</span><b className={c.v ? '' : 'sc-vide'}>{c.v || A_RENSEIGNER}</b><small>{c.dit}</small>
-            </button></li>
-          ))}
-          <li><button type="button" onClick={() => aller('route')}>
-            <span>Tâches terminées</span><b className={av.total ? '' : 'sc-vide'}>{av.total ? `${av.faites} sur ${av.total}` : A_RENSEIGNER}</b>
-            {av.pct !== null && <i className="ate-jauge"><i style={{ width: `${av.pct}%` }} /></i>}
-            <small>Tâches marquées « Fait », divisées par toutes les tâches. Ce n’est pas une chance de réussite.</small>
-          </button></li>
-        </ul>
-      </Bloc>
     </>
   );
 }
@@ -245,6 +205,7 @@ export function Marche() {
               <Texte l="Forces" v={c.forces} ch={(forces) => U({ forces })} /><Texte l="Limites" v={c.limites} ch={(limites) => U({ limites })} />
               <Texte l="Conditions d’adoption" v={c.adoption} ch={(adoption) => U({ adoption })} /><Texte l="Source" v={c.source} ch={(source) => U({ source })} />
               <Texte type="date" l="Source consultée le" v={c.consulte} ch={(consulte) => U({ consulte })} />
+              <Nombre l={`Sur la carte : ${p.carte.axeX.toLowerCase()}, de 0 à 10`} max={10} v={c.cx} ch={(cx) => U({ cx })} /><Nombre l={`Sur la carte : ${p.carte.axeY.toLowerCase()}, de 0 à 10`} max={10} v={c.cy} ch={(cy) => U({ cy })} />
             </Grille>
           )} />
       </Bloc>
@@ -258,6 +219,14 @@ export function Marche() {
           </table></div>
         </Bloc>
       )}
+      <Bloc titre="La carte de positionnement" intro="Nommez les deux critères qui comptent le plus pour vos clients, puis placez chaque solution de 0 à 10. L’espace libre montre où vous êtes différent.">
+        <Grille>
+          <Texte l="Critère horizontal" v={p.carte.axeX} ch={(axeX) => maj((d) => { d.carte.axeX = axeX; })} max={40} /><Texte l="Critère vertical" v={p.carte.axeY} ch={(axeY) => maj((d) => { d.carte.axeY = axeY; })} max={40} />
+          <Nombre l={`Votre projet : ${p.carte.axeX.toLowerCase()}, de 0 à 10`} max={10} v={p.carte.x} ch={(x) => maj((d) => { d.carte.x = x; })} /><Nombre l={`Votre projet : ${p.carte.axeY.toLowerCase()}, de 0 à 10`} max={10} v={p.carte.y} ch={(y) => maj((d) => { d.carte.y = y; })} />
+        </Grille>
+        {p.carte.x !== null || p.concurrents.some((c) => c.cx !== null) ? <CarteConcurrents p={p} /> : <Vide>Placez votre projet et une solution existante : la carte se dessine ici.</Vide>}
+        <p className="ate-note">Ces notes sont les vôtres. Appuyez-les sur vos entretiens et sur les sources notées plus haut.</p>
+      </Bloc>
       <Bloc titre="La taille du marché" intro="On part du bas : combien de clients, et combien chacun paierait par an. C’est votre estimation, pas une statistique officielle.">
         <Grille>
           <Nombre l="Clients qui ont ce problème" v={p.marche.clientsTotal} ch={(clientsTotal) => M({ clientsTotal })} />
@@ -436,7 +405,7 @@ export function Equipe() {
         <ul className="ate-roles">{besoins.map((b) => <li key={b.role} className={b.couverte ? 'est-couvert' : ''}><b>{b.role}</b><span>{b.couverte ? 'Couvert' : 'Personne pour l’instant'}</span><small>{b.pourquoi}</small></li>)}</ul>
       </Bloc>
       <Bloc titre="Répartition du capital" intro="Une hypothèse de travail. Faites relire tout accord entre associés par un avocat.">
-        <Case l="La répartition est complète (elle doit faire 100 %)" v={p.capital.complet} ch={(v) => maj((d) => { d.capital.complet = v; })} />
+        <Case l="La répartition est complète (elle doit faire 100 %)" v={p.capital.complet} ch={(v) => maj((d) => { d.capital.complet = v; })} />
         <Avis ton={cap.etat === 'depasse' || cap.etat === 'incomplet' ? 'attention' : 'info'}>{cap.message}</Avis>
         <Grille>
           <Nombre l="Valeur de l’entreprise avant l’investissement" unite="€" v={p.capital.valorisation} ch={(v) => maj((d) => { d.capital.valorisation = v; })} aide="Elle se négocie. Mettez un chiffre d’essai." />

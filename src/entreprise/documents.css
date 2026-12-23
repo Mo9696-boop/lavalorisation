@@ -84,6 +84,29 @@
 .sc-gantt-nom { font: 400 13px var(--f-titre); fill: var(--n-900); }
 .sc-gantt-nom.est-jalon { font-weight: 700; }
 
+/* --- Pilotage : partagé avec les documents --- */
+.gr-txt--fort { font-weight: 600; fill: #17130c; }
+.pil-num { font: 700 11px var(--f-titre); }
+.pil-chaleur { border-collapse: separate; border-spacing: 2px; font: 400 13.5px/1.3 var(--f-titre); min-width: 32rem; }
+.pil-chaleur th { font-weight: 600; padding: 6px 10px; text-align: center; }
+.pil-chaleur thead th:first-child { text-align: left; }
+.pil-chaleur small { font-weight: 400; color: var(--texte-2); white-space: nowrap; }
+.pil-chaleur td { text-align: center; padding: 14px 8px; border-radius: 4px; white-space: nowrap; }
+.pil-chaleur .est-ref { outline: 2.5px solid var(--encre); outline-offset: -1px; font-weight: 700; }
+.pil-capital { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font: 400 14px/1.4 var(--f-titre); }
+.pil-capital div { display: flex; gap: 2px; height: 30px; margin-block: 4px; }
+.pil-capital span { display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 13px; min-width: 2px; }
+.pil-capital span:last-child { border-radius: 0 4px 4px 0; }
+.pil-capital small { color: var(--texte-2); font-size: 13px; }
+
+.doc-duo { display: grid; grid-template-columns: 620px 1fr; gap: 36px; align-items: center; }
+.doc-duo > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.doc-duo > ul > li { border-top: 1px solid var(--n-300); padding-top: 12px; line-height: 1.4; }
+.doc-matrice { display: flex; justify-content: center; }
+.doc-matrice .pil-matrice { width: auto; max-width: none; }
+.doc-matrice svg { height: 330px; }
+.doc-duo .doc-matrice svg { height: 420px; }
+
 /* --- Pages --- */
 .doc-mesure { position: absolute; left: -99999px; top: 0; width: 656px; visibility: hidden; pointer-events: none; }
 .doc-mesure.doc-page--diapo { width: 1136px; height: auto; padding: 0; }
@@ -159,10 +182,13 @@
 .doc-diapo-titre span { font-size: 15px; }
 .doc-page--diapo .doc-corps { font-size: 31px; line-height: 1.38; }
 .doc-page--diapo .doc-u { padding-bottom: 22px; }
+.doc-page--diapo .doc-duo > ul { font-size: 23px; }
+.doc-page--diapo .doc-corps .sc-chemin li > * { font-size: 15px; padding: 11px; }
+.doc-page--diapo .doc-corps .sc-chemin b { font-size: 17.5px; }
 .doc-page--diapo .doc-puce { padding: 0 0 18px 38px; }
 .doc-page--diapo .doc-puce::before { width: 13px; height: 13px; }
 .doc-page--diapo .doc-corps table { font-size: 24px; }
-.doc-page--diapo .doc-corps :is(th, td) { padding-block: 13px; }
+.doc-page--diapo .doc-corps :is(th, td) { padding-block: 9px; }
 .doc-page--diapo .doc-chiffres b { font-size: 50px; white-space: nowrap; }
 .doc-page--diapo .doc-chiffres span { font-size: 22px; line-height: 1.3; display: block; }
 .doc-page--diapo .doc-chiffres { margin-bottom: 22px; }

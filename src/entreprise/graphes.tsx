@@ -2,24 +2,28 @@
  * Graphiques de l'outil : SVG écrits ici, sans bibliothèque. Ils servent à
  * l'écran (largeur mesurée, infobulle) et dans les documents (largeur fixe,
  * donc nets à l'impression). Chaque valeur vient de finance.ts.
- * Couleurs : bleu d'interaction, prune, brun, encre. Jamais le rouge (logo)
- * ni les six couleurs de stade ; tirets en plus de la couleur.
+ * Couleurs, vérifiées pour les daltoniens : bleu (argent reçu, trésorerie),
+ * orange (argent dépensé), prune (équipe), vert (avec les financements non
+ * confirmés), gris. Jamais le rouge (logo) ; tirets en plus de la couleur.
  */
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useId, useState, type ReactNode } from 'react';
 import { euroCourt, euros, graduations, moisCourt, moisLong, pourcent } from './format.ts';
 
-export const TEINTES = ['#2256bb', '#85356e', '#a35200', '#17130c', '#5f6673'];
+export const TEINTES = ['#2256bb', '#c26a12', '#85356e', '#0f8a72', '#5f6673'];
 export const TIRETS = ['', '7 4', '2 4', '10 3 2 3', '4 2'];
 const AXE = '#a69d8e';
-const GRILLE = '#e4ddd0';
+export const GRILLE = '#e4ddd0';
 
 /** Référence par fonction : la mesure suit l'élément, même s'il apparaît plus tard. */
 export function useLargeur(fixe?: number): [(e: HTMLDivElement | null) => void, number] {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const [l, setL] = useState(fixe ?? 640);
-  useEffect(() => {
+  /* Mesuré avant l'affichage : le graphique n'apparaît jamais à une largeur qui n'est pas la sienne. */
+  useLayoutEffect(() => {
     if (fixe || !el) return;
-    const o = new ResizeObserver(([e]) => setL(Math.max(260, Math.round(e.contentRect.width))));
+    const poser = (w: number) => setL(Math.max(240, Math.round(w)));
+    poser(el.clientWidth);
+    const o = new ResizeObserver(([e]) => poser(e.contentRect.width));
     o.observe(el);
     return () => o.disconnect();
   }, [fixe, el]);
@@ -214,13 +218,13 @@ export function BarreEmpilee({ titre, unite, lignes }: { titre: string; unite: s
           <div key={l.nom}>
             <p><b>{l.nom}</b> {euros(totaux[k])}</p>
             <svg viewBox="0 0 1000 34" preserveAspectRatio="none" role="img" aria-label={`${l.nom} : ${l.parts.map((p) => `${p.nom} ${euros(p.valeur)}`).join(', ')}`}>
-              <defs><pattern id={`h${id}${k}`} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fcf9f2" /><rect width="6" height="12" fill={TEINTES[0]} /></pattern></defs>
+              <defs><pattern id={`h${id}${k}`} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fcf9f2" /><rect width="6" height="12" fill={l.parts.find((p) => p.hachure)?.couleur ?? TEINTES[0]} /></pattern></defs>
               {l.parts.map((p, j) => {
                 const x = (l.parts.slice(0, j).reduce((s, q) => s + q.valeur, 0) / max) * 1000;
-                return p.valeur > 0 && <rect key={p.nom} x={x} width={Math.max(2, (p.valeur / max) * 1000 - 2)} height="34" fill={p.hachure ? `url(#h${id}${k})` : p.couleur} stroke={p.hachure ? TEINTES[0] : 'none'} vectorEffect="non-scaling-stroke" />;
+                return p.valeur > 0 && <rect key={p.nom} x={x} width={Math.max(2, (p.valeur / max) * 1000 - 2)} height="34" fill={p.hachure ? `url(#h${id}${k})` : p.couleur} stroke={p.hachure ? p.couleur : 'none'} vectorEffect="non-scaling-stroke" />;
               })}
             </svg>
-            <ul>{l.parts.filter((p) => p.valeur > 0).map((p) => <li key={p.nom}><i style={p.hachure ? { background: `repeating-linear-gradient(45deg, ${TEINTES[0]} 0 3px, #fcf9f2 3px 6px)`, outline: `1px solid ${TEINTES[0]}` } : { background: p.couleur }} />{p.nom} : {euros(p.valeur)}</li>)}</ul>
+            <ul>{l.parts.filter((p) => p.valeur > 0).map((p) => <li key={p.nom}><i style={p.hachure ? { background: `repeating-linear-gradient(45deg, ${p.couleur} 0 3px, #fcf9f2 3px 6px)`, outline: `1px solid ${p.couleur}` } : { background: p.couleur }} />{p.nom} : {euros(p.valeur)}</li>)}</ul>
           </div>
         ))}
       </div>

@@ -26,8 +26,8 @@ export const moisCourt = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateS
 export const pluriel = (n: number, un: string, plusieurs = `${un}s`) => `${nombre(n)}\u00a0${Math.abs(n) < 2 ? un : plusieurs}`;
 export const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Espaces insécables du français : pas de « : » ni de guillemet seul en bout de ligne. */
-export const typo = (t: string) => t.replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+/** Espaces insécables du français : pas de « : » ni de guillemet seul en bout de ligne. */
+export const typo = (t: string) => t.replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 
 /** Un pas d'axe rond (1, 2, 2,5 ou 5 × 10ⁿ) et les graduations qui couvrent [min, max]. */
 export function graduations(min: number, max: number, n = 5): number[] {

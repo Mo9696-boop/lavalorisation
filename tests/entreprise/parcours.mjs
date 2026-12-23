@@ -1,6 +1,6 @@
 // Parcours complets de l'atelier dans un vrai Chrome.
 //   node tests/entreprise/parcours.mjs [dist | http://localhost:3700] [groupe]
-// Groupes indépendants (à lancer en parallèle) : saisie, finances, route, studio, donnees, acces.
+// Groupes indépendants (à lancer en parallèle) : saisie, finances, pilotage, route, studio, donnees, acces.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { lancer } from './navigateur.mjs';
@@ -11,7 +11,8 @@ const CHOIX = process.argv[3];
 const URL_A = '/creer-votre-entreprise/atelier';
 const N = await lancer(SITE);
 let rates = 0;
-const CAS = { saisie: [], finances: [], route: [], studio: [], donnees: [], acces: [] };
+const MODULES = ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'pistes', 'finances', 'etsi', 'analyses', 'route', 'risques', 'creation', 'aides', 'bibliotheque', 'visuel', 'studio'];
+const CAS = { saisie: [], finances: [], pilotage: [], route: [], studio: [], donnees: [], acces: [] };
 const cas = (g, nom, f) => CAS[g].push([nom, f]);
 const texte = (p, s) => p.ev(`document.querySelector(${JSON.stringify(s)})?.innerText.replace(/[\\u00a0\\u202f]/g,' ') ?? ''`);
 const stocke = (p, cle = 'lv-entreprise') => p.ev(`JSON.parse(localStorage.getItem(${JSON.stringify(cle)}))`);
@@ -23,7 +24,7 @@ const complet = async (p) => { await vider(p); await p.ev(`localStorage.setItem(
 /* ---------- Saisie ---------- */
 cas('saisie', 'projet vide : aucun écran ne casse, « À renseigner » partout', async (p) => {
   await vider(p); await ouvrir(p);
-  for (const m of ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'finances', 'etsi', 'aides', 'route', 'creation', 'visuel', 'studio']) {
+  for (const m of MODULES) {
     await p.module(m);
     const t = await texte(p, '.ate-centre');
     assert.doesNotMatch(t, /undefined|NaN|\bnull\b|\[object|Infinity/, m);
@@ -104,6 +105,85 @@ cas('finances', 'aides : tri annoncé, ajout « non confirmé », pas de changem
   await p.module('finances'); assert.equal(await texte(p, '.ate-verdict-titre'), avant);
 });
 
+/* ---------- Pilotage ---------- */
+cas('pilotage', 'départ express : huit réponses donnent un tableau de bord et de vraies données', async (p) => {
+  await vider(p); await ouvrir(p); await p.module('tableau');
+  await p.remplir('Nom du projet', 'Projet Express'); await p.remplir('Argent disponible', '60 000');
+  await p.remplir('Salaires par mois', '5 000'); await p.remplir('Autres dépenses', '1 000');
+  await p.remplir('Abonnement mensuel', '300'); await p.remplir('Clients actifs', '2'); await p.remplir('De plus chaque mois', '1');
+  await p.clic('Construire mon tableau de bord'); await enregistre(p);
+  const d = await stocke(p);
+  assert.equal(d.finance.tresorerieInitiale, 60000); assert.equal(d.equipe[0].cout, 5000); assert.equal(d.finance.depenses[0].montant, 1000);
+  assert.match(await texte(p, '.pil-hero'), /Votre argent suffit/);
+  assert.equal(await p.ev(`document.querySelectorAll('.pil-tuile').length`), 5);
+});
+cas('pilotage', 'tableau de bord : même date que le simulateur, filtres actifs, chaque chiffre ouvre son écran', async (p) => {
+  await complet(p); await p.module('tableau');
+  const hero = await texte(p, '.pil-hero');
+  const mois = hero.match(/sous zéro en ([^.]+)\./)[1];
+  assert.ok(await p.ev(`document.querySelectorAll('.pil svg').length`) >= 10);
+  await p.clic('Tous les financements', '.pil-filtres');
+  assert.notEqual(await texte(p, '.pil-hero'), hero);
+  await p.module('finances'); assert.ok((await texte(p, '.ate-verdict')).includes(mois), mois);
+  await p.module('tableau'); await p.clic('Coût de l’équipe', '.pil-tuiles');
+  assert.match(await texte(p, '.ate-tete h2'), /Équipe/);
+});
+cas('pilotage', 'analyses : une décision cochée devient un scénario', async (p) => {
+  await p.module('analyses');
+  await p.jusqua(`document.querySelectorAll('.pil-deux svg').length>=2`, 'simulations');
+  const n = (await stocke(p)).scenarios.length;
+  await p.ev(`document.querySelector('.pil-decisions input').click()`); await p.attendre(150);
+  assert.match(await texte(p, '.pil-bilan'), /point le plus bas de/);
+  await p.clic('En faire un scénario'); await enregistre(p);
+  assert.equal((await stocke(p)).scenarios.length, n + 1);
+  await p.module('analyses');
+  const avant = await p.ev(`document.querySelector('.ate-centre .pil-gros').innerText`);
+  await p.remplir('Financements non confirmés obtenus', 100); await p.remplir('Ventes', 0); await p.attendre(900);
+  assert.notEqual(await p.ev(`document.querySelector('.ate-centre .pil-gros').innerText`), avant);
+});
+cas('pilotage', 'pistes : garder, planifier, ignorer, croiser', async (p) => {
+  await p.module('pistes');
+  await p.jusqua(`document.querySelector('.pil-piste')`, 'pistes');
+  const d0 = await stocke(p); const titre = await p.ev(`document.querySelector('.pil-piste h4').textContent`);
+  await p.clic('Planifier l’essai', '.pil-piste:first-child'); await p.clic('Croiser', '.ate-centre');
+  await p.ev(`document.querySelector('.pil-piste .ate-boutons button').click()`); await enregistre(p);
+  const d1 = await stocke(p);
+  assert.equal(d1.idees.length, d0.idees.length + 1); assert.equal(d1.taches.length, d0.taches.length + 1);
+  assert.equal(d1.idees.at(-1).titre, titre);
+  const compte = () => p.ev(`Number(document.querySelector('.ate-centre .ate-onglets button').textContent.match(/[0-9]+/)[0])`); const n = await compte();
+  await p.ev(`[...document.querySelector('.pil-pistes-grille').querySelectorAll('button')].find(b=>b.textContent==='Ignorer').click()`); await p.attendre(150);
+  assert.equal(await compte(), n - 1);
+  await p.clic('Revoir les pistes ignorées'); assert.equal(await compte(), n);
+});
+cas('pilotage', 'assistant IA : la demande n’envoie rien, la réponse collée devient des idées', async (p) => {
+  const avant = p.requetes.length; const n = (await stocke(p)).idees.length;
+  assert.doesNotMatch(await p.ev(`document.getElementById('ia-demande').value`), /undefined|null|Projet d’exemple/);
+  await p.remplir('La réponse de l’assistant', 'IDÉE | Surveiller des barrages | Même béton | Appeler un exploitant\nIDÉE | Former des inspecteurs | Besoin de méthode | Proposer un atelier');
+  await p.clic('Ajouter à mes idées'); await enregistre(p);
+  assert.equal((await stocke(p)).idees.length, n + 2);
+  assert.equal(p.requetes.length, avant);
+});
+cas('pilotage', 'risques : ceux repérés s’ajoutent et se placent sur la matrice', async (p) => {
+  await p.module('risques');
+  const n = (await stocke(p)).risques.length;
+  await p.clic('Ajouter', '.pil-reperes'); await enregistre(p);
+  assert.equal((await stocke(p)).risques.length, n + 1);
+  assert.equal(await p.ev(`document.querySelectorAll('.ate-centre .pil-risques li').length`), n + 1);
+});
+cas('pilotage', 'bibliothèque : six rayons remplis, recherche et ajout', async (p) => {
+  await p.module('bibliotheque');
+  for (const r of ['Structures', 'Outils', 'Contrats-types', 'Formations', 'Métiers', 'Start-up']) {
+    await p.clic(r, '.ate-centre .ate-onglets');
+    await p.jusqua(`document.querySelectorAll('.pil-item').length>3`, r);
+    assert.doesNotMatch(await texte(p, '.ate-centre'), /undefined|NaN|\bnull\b/, r);
+  }
+  await p.clic('Structures', '.ate-centre .ate-onglets'); await p.remplir('Région', ''); await p.remplir('Chercher', 'satt'); await p.attendre(200);
+  assert.ok(await p.ev(`document.querySelectorAll('.pil-item').length`) > 3);
+  const n = (await stocke(p)).ressources.length;
+  await p.ev(`[...document.querySelectorAll('.pil-item button')].find(b=>b.textContent==='Garder').click()`); await enregistre(p);
+  assert.equal((await stocke(p)).ressources.length, n + 1);
+});
+
 /* ---------- Feuille de route ---------- */
 cas('route', 'un retard décale ce qui suit ; une boucle est refusée', async (p) => {
   await complet(p); await p.module('route');
@@ -145,7 +225,7 @@ for (const [i, nom, fmt] of [[0, 'fiche', [595, 842]], [1, 'dossier', [595, 842]
     const dep = await p.ev(`[...document.querySelectorAll('[data-pages]>.doc-page:not(.doc-page--couv)')].filter(s=>s.querySelector('.doc-corps').getBoundingClientRect().bottom>s.querySelector('.doc-pied').getBoundingClientRect().top||[...s.querySelectorAll('.doc-corps *')].some(e=>e.getBoundingClientRect().right>s.getBoundingClientRect().right-10)).length`);
     assert.equal(dep, 0, 'contenu qui dépasse');
     if (i === 0) assert.ok(n <= 2, 'une fiche tient en deux pages');
-    if (i === 2) assert.ok(n >= 10 && n <= 12, `10 à 12 diapositives, pas ${n}`);
+    if (i === 2) assert.ok(n >= 12 && n <= 14, `12 diapositives et 2 annexes, pas ${n}`);
     await p.clic('Télécharger le PDF');
     /* PDF_DIR=dossier : garde les PDF pour les relire. */
     const b = (await p.pdf(process.env.PDF_DIR && `${process.env.PDF_DIR}/${['fiche', 'dossier', 'presentation', 'feuille'][i]}.pdf`)).toString('latin1');
@@ -155,6 +235,17 @@ for (const [i, nom, fmt] of [[0, 'fiche', [595, 842]], [1, 'dossier', [595, 842]
     assert.ok(Math.abs(m[1] - fmt[0]) < 2 && Math.abs(m[2] - fmt[1]) < 2, `format ${m[0]}`);
     assert.equal(await p.ev(`!!document.getElementById('impression')`), false);
   });
+cas('studio', 'PowerPoint : une diapositive par page, textes modifiables', async (p) => {
+  await p.ev(`document.querySelectorAll('.ate-formats button')[2].click()`); await p.jusqua(`document.querySelector('.doc-page--diapo')`, 'diapositives');
+  await p.ev(`window.__p=null;window.__u=window.__u??URL.createObjectURL;URL.createObjectURL=(b)=>{if(/presentation/.test(b.type))window.__p=b;return window.__u.call(URL,b)};HTMLAnchorElement.prototype.click=function(){};1`);
+  await p.clic('Télécharger en PowerPoint'); await p.jusqua('window.__p', 'fichier PowerPoint', 20000);
+  const b = Buffer.from(await p.ev(`(async()=>{const a=new Uint8Array(await window.__p.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)})()`), 'base64');
+  if (process.env.PDF_DIR) fs.writeFileSync(`${process.env.PDF_DIR}/presentation.pptx`, b);
+  const n = await p.ev(`document.querySelectorAll('[data-pages]>.doc-page').length`);
+  assert.equal(new Set(b.toString('latin1').match(/ppt\/slides\/slide\d+\.xml/g)).size, n);
+  assert.match(b.toString('utf8'), /Un logiciel qui compare les photos/);
+  assert.equal(await p.ev(`document.querySelectorAll('.doc-page.doc-page--diapo').length`), n, 'copie de travail retirée');
+});
 cas('studio', 'texte réécrit gardé, signalé quand les données changent, version précédente gardée', async (p) => {
   await p.ev(`document.querySelectorAll('.ate-formats button')[0].click()`); await p.attendre(300);
   await p.ev(`(()=>{const e=document.querySelector('.ate-texte textarea');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Mon texte à moi.');e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
@@ -239,7 +330,7 @@ cas('donnees', 'message de contact : seulement ce qui est coché', async (p) => 
 /* ---------- Accès ---------- */
 cas('acces', 'chaque champ a une étiquette, chaque bouton un nom', async (p) => {
   await complet(p);
-  for (const m of ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'finances', 'etsi', 'aides', 'route', 'creation', 'visuel', 'studio']) {
+  for (const m of MODULES) {
     await p.module(m);
     await p.ev(`document.querySelectorAll('.ate-fiche-tete[aria-expanded=false]').forEach((b,i)=>i<2&&b.click())`); await p.attendre(80);
     const nus = await p.ev(`[...document.querySelectorAll('.ate input,.ate select,.ate textarea,.ate button')].filter(e=>e.tagName==='BUTTON'?!(e.textContent.trim()||e.getAttribute('aria-label')):!(e.labels?.length||e.getAttribute('aria-label'))).map(e=>e.outerHTML.slice(0,120))`);
@@ -262,7 +353,7 @@ cas('acces', 'retour arrière du navigateur entre deux étapes', async (p) => {
 for (const l of [320, 375, 768, 1024, 1210, 1366])
   cas('acces', `largeur ${l} px : rien ne déborde, le menu tient`, async (p) => {
     await p.taille(l, 800, l < 700); await p.attendre(150);
-    for (const m of ['tableau', 'finances', 'etsi', 'route', 'studio']) { await p.module(m); assert.ok(await p.ev('document.documentElement.scrollWidth-innerWidth') <= 0, `${m} déborde`); }
+    for (const m of MODULES) { await p.module(m); const large = await p.ev('Math.max(innerWidth,document.documentElement.scrollWidth)'); assert.ok(large <= l, `${m} : ${large} px de large au lieu de ${l}`); }
     assert.ok(await p.ev(`(()=>{const r=document.querySelector('.entete__recherche')?.getBoundingClientRect();return !r||!r.width||r.right<=innerWidth+1})()`), 'la loupe sort de l’écran');
   });
 

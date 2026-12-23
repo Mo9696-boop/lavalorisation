@@ -12,15 +12,20 @@ import { charger, CLE_ILLISIBLE, CLE_PROJET, effacer, enregistrer, nomFichier, t
 import type { DonneesAtelier } from './donnees.ts';
 import { messageContact, type ChoixContact } from './contact.ts';
 import { Contexte, Case, Lien, useAtelier, type Atelier as TAtelier } from './champs.tsx';
-import { Besoin, Clients, Equipe, Marche, Modele, Pi, Science, Tableau, Voies } from './modules-projet.tsx';
+import { Besoin, Clients, Equipe, Marche, Modele, Pi, Science, Voies } from './modules-projet.tsx';
+import { Tableau } from './modules-tableau.tsx';
+import { Analyses, Risques } from './modules-analyses.tsx';
+import { Bibliotheque, Pistes } from './modules-pistes.tsx';
 import { Aides, EtSi, Finances } from './modules-simulation.tsx';
 import { Creation, Route } from './modules-route.tsx';
 import { Studio, Visuel } from './modules-studio.tsx';
 
 const ECRANS: Record<CleModule, () => ReactNode> = {
-  tableau: Tableau, science: Science, besoin: Besoin, marche: Marche, clients: Clients, pi: Pi, voie: Voies, equipe: Equipe, modele: Modele,
-  finances: Finances, etsi: EtSi, aides: Aides, route: Route, creation: Creation, visuel: Visuel, studio: Studio,
+  tableau: Tableau, science: Science, besoin: Besoin, marche: Marche, clients: Clients, pi: Pi, voie: Voies, equipe: Equipe, modele: Modele, pistes: Pistes,
+  finances: Finances, etsi: EtSi, analyses: Analyses, aides: Aides, bibliotheque: Bibliotheque, route: Route, risques: Risques, creation: Creation, visuel: Visuel, studio: Studio,
 };
+/** Ces écrans prennent toute la largeur : les ressources passent en dessous. */
+const LARGES = new Set<CleModule>(['tableau', 'analyses', 'pistes', 'bibliotheque', 'risques']);
 const moduleDuHash = (): CleModule | null => { const h = location.hash.slice(1); return h in ECRANS ? (h as CleModule) : null; };
 
 /** Lu une seule fois, à l'ouverture : la case du navigateur et l'adresse. */
@@ -61,7 +66,7 @@ function Contact({ p }: { p: Projet }) {
   const modifie = texte !== genere;
   return (
     <>
-      <p>Choisissez ce que vous acceptez de dire. Le message n’est envoyé à personne : vous le copiez, puis vous l’envoyez vous-même.</p>
+      <p>Cochez ce que vous acceptez de dire. Le message n’est envoyé à personne : vous le copiez, puis vous l’envoyez vous-même.</p>
       <div className="ate-deps">{(Object.keys(NOMS) as (keyof ChoixContact)[]).map((k) => <Case key={k} l={NOMS[k]} v={ch[k]} ch={(v) => { const n = { ...ch, [k]: v }; setCh(n); const g = messageContact(p, n); if (!modifie) { setTexte(g); } setGenere(g); }} />)}</div>
       {modifie && <p className="ate-note">Vous avez modifié le message : vos choix ne le changent plus. <button type="button" className="ate-lien" onClick={() => setTexte(genere)}>Reprendre le message proposé</button></p>}
       <div className="ch ch--large"><label htmlFor="msg-contact">Votre message</label><textarea id="msg-contact" rows={14} value={texte} onChange={(e) => setTexte(e.target.value)} /></div>
@@ -170,7 +175,7 @@ export default function Atelier() {
         {erreur && <div className="ate-avis ate-avis--attention" role="alert">{erreur} <button type="button" className="ate-btn" onClick={exporter}>Exporter mon projet</button></div>}
         {autre && <div className="ate-avis ate-avis--attention" role="alert">Ce projet a été modifié dans un autre onglet. <button type="button" className="ate-btn" onClick={() => { const c = charger(); if (c.etat === 'ok') { sale.current = false; setP(c.projet); } setAutre(false); }}>Charger cette version</button> <button type="button" className="ate-lien" onClick={() => setAutre(false)}>Garder celle-ci</button></div>}
         {avis && <div className="ate-avis ate-avis--info" role="status">{avis} <button type="button" className="ate-lien" onClick={() => setAvis('')}>Fermer</button></div>}
-        <div className="ate-corps">
+        <div className={`ate-corps${LARGES.has(module) ? ' ate-corps--large' : ''}`}>
           <nav className="ate-nav" aria-label="Étapes de l’atelier">
             <div className="ate-nav-vues">{VUES.map((v) => <button key={v.cle} type="button" aria-current={v === vue ? 'true' : undefined} onClick={() => aller(v.modules[0])}>{v.nom}</button>)}</div>
             <label className="ate-nav-choix"><span className="ate-cache">Étape</span><select value={module} onChange={(e) => aller(e.target.value as CleModule)}>{vue.modules.map((m) => <option key={m} value={m}>{MODULES[m].nom}</option>)}</select></label>

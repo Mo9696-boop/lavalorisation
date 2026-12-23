@@ -23,7 +23,7 @@
 .ate-nav-groupe a { display: block; padding: 0.375rem var(--e-3); color: var(--texte); text-decoration: none; border-radius: var(--r-2); font-size: 0.9375rem; font-weight: 500; }
 .ate-nav-groupe a:hover { background: var(--n-100); }
 .ate-nav-groupe a[aria-current] { background: var(--encre); color: var(--n-0); }
-.ate-centre { min-width: 0; display: grid; gap: var(--e-6); }
+.ate-centre { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
 .ate-tete h2 { font-size: var(--t-2xl); scroll-margin-top: calc(var(--entete-decalage, 0px) + var(--e-4)); }
 .ate-tete h2:focus { outline: none; }
 .ate-tete p { margin-top: var(--e-2); max-width: 62ch; font-family: var(--f-texte); font-size: var(--t-md); color: var(--n-700); }
@@ -49,7 +49,7 @@
 }
 
 /* Blocs */
-.ate-bloc { display: grid; gap: var(--e-4); padding-top: var(--e-5); border-top: var(--ate-trait); min-width: 0; }
+.ate-bloc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); padding-top: var(--e-5); border-top: var(--ate-trait); min-width: 0; }
 .ate-bloc > header { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); align-items: center; justify-content: space-between; }
 .ate-bloc h3 { font-size: var(--t-lg); }
 .ate-intro { max-width: 66ch; font-family: var(--f-texte); font-size: var(--t-md); color: var(--n-700); }
@@ -237,7 +237,7 @@
 .ate-ordre button { width: 38px; height: 38px; font-size: 1.125rem; border: 1px solid var(--n-400); border-radius: 6px; background: var(--n-0); color: var(--texte); cursor: pointer; }
 .ate-texte { display: grid; gap: var(--e-1); }
 .ate-apercu { background: var(--n-200); border-radius: var(--r-brut); min-width: 0; overflow: hidden; }
-.ate-visuel { display: grid; gap: var(--e-5); min-width: 0; }
+.ate-visuel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-5); min-width: 0; }
 .ate-synthese-svg svg { width: 100%; height: auto; display: block; border: var(--trait) solid var(--encre); border-radius: var(--r-brut); }
 
 /* Fenêtres, message bref */
@@ -255,3 +255,120 @@
 .ate-toast { position: fixed; left: 50%; bottom: var(--e-5); transform: translateX(-50%); z-index: 60; display: flex; gap: var(--e-4); align-items: center; max-width: calc(100vw - 2rem); background: var(--encre); color: var(--n-0); border-radius: 8px; padding: var(--e-3) var(--e-4); }
 .ate-toast button { font: 700 var(--t-base) / 1 var(--f-titre); color: var(--n-0); background: none; border: 0; text-decoration: underline; cursor: pointer; min-height: 32px; }
 @media (pointer: coarse) { .ate-btn, .ate-onglets button, .ch--rep div label, .ate-ordre button { min-height: 44px; } .ate-ordre button { width: 44px; } .ch-case { padding-block: .625rem; } }
+
+/* ================================================================== */
+/* Pilotage : tableau de bord, analyses, risques, pistes, bibliothèque  */
+/* ================================================================== */
+.ate-corps--large { grid-template-columns: 13.5rem minmax(0, 1fr); }
+@media (width >= 84rem) {
+  .ate-corps--large .ate-ressources { grid-column: 2; grid-row: auto; border-top: var(--trait) solid var(--encre); padding-top: var(--e-4); position: static; max-height: none; }
+  .ate-corps--large .ate-ressources ul { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+}
+@media (width < 60rem) { .ate-corps--large { grid-template-columns: minmax(0, 1fr); } }
+.ate-nav-vues button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.pil { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--e-4); align-items: stretch; }
+.pil > * { grid-column: 1 / -1; min-width: 0; }
+@container ate (width >= 46rem) {
+  .pil > .pil-4 { grid-column: span 4; } .pil > .pil-5 { grid-column: span 5; } .pil > .pil-6 { grid-column: span 6; }
+  .pil > .pil-7 { grid-column: span 7; } .pil > .pil-8 { grid-column: span 8; }
+}
+.pil-pan { background: var(--n-0); border: 1px solid var(--n-300); border-radius: var(--r-brut); padding: var(--e-4) var(--e-5) var(--e-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); align-content: start; }
+.pil-pan > header { display: flex; gap: var(--e-3); justify-content: space-between; align-items: baseline; }
+.pil-pan h3 { font-size: 1.125rem; }
+.pil-pan > header .ate-lien { padding-block: 0; white-space: nowrap; }
+.pil .gr figcaption strong { font-size: 0.9375rem; }
+
+.ate .pil-identite { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); border: 1px solid var(--n-300); border-radius: var(--r-brut); overflow: hidden; background: var(--n-0); }
+.ate .pil-identite li:last-child { grid-column: auto; }
+.pil-identite button { border: 0; box-shadow: 0 0 0 .5px var(--n-300); padding: var(--e-3) var(--e-4); }
+.pil-identite button:hover { background: var(--n-100); }
+.pil-identite b { font-size: 0.9375rem; }
+.pil-filtres { display: flex; flex-wrap: wrap; gap: var(--e-3) var(--e-5); align-items: end; }
+.pil-filtres .ch { width: min(100%, 17rem); }
+.pil-filtres > .ate-btn { margin-left: auto; }
+
+.pil-hero { background: var(--encre); border-color: var(--encre); color: var(--n-0); align-content: center; gap: var(--e-3); padding-block: var(--e-6); }
+.pil-hero p { font-size: 0.9375rem; line-height: 1.45; color: var(--n-200); }
+.pil-heros { font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.pil-hero .ate-btn { margin-top: var(--e-2); }
+
+.pil-tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: var(--e-3); }
+.pil-tuile > * { width: 100%; height: 100%; display: grid; align-content: start; gap: 6px; text-align: left; background: var(--n-0); border: 1px solid var(--n-300); border-radius: var(--r-brut); padding: var(--e-4); font: 400 var(--t-sm) / 1.4 var(--f-titre); color: var(--texte); }
+.pil-tuile button { cursor: pointer; }
+.pil-tuile button:hover { border-color: var(--encre); }
+.pil-nom { color: var(--n-700); }
+.pil-tuile b { font-size: var(--t-xl); line-height: 1.15; letter-spacing: -0.01em; }
+.pil-tuile svg { width: 100%; margin-block: 2px; }
+.pil-tuile small { font-size: var(--t-sm); color: var(--texte-2); }
+
+.pil-profil { display: grid; gap: var(--e-5); align-items: center; }
+@container ate (width >= 46rem) { .pil-profil { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.pil-radar { width: 100%; max-width: 24rem; justify-self: center; overflow: visible; }
+.pil-dims { display: grid; }
+.pil-dims button { width: 100%; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 4rem; gap: var(--e-3); align-items: center; background: none; border: 0; border-bottom: 1px solid var(--n-200); padding: 7px 0; font: 400 0.9375rem / 1.3 var(--f-titre); color: var(--texte); text-align: left; cursor: pointer; }
+.pil-dims button:hover span { text-decoration: underline; }
+.pil-dims i { display: block; height: 8px; background: var(--n-200); border-radius: 0 4px 4px 0; }
+.pil-dims i i { background: var(--primaire); }
+.pil-dims b { font-weight: 600; font-size: var(--t-sm); text-align: right; }
+.pil-sous { margin-top: var(--e-4); font-weight: 700; font-size: 0.9375rem; }
+.pil-liens { display: grid; margin-bottom: var(--e-3); }
+.pil-creux { display: grid; gap: var(--e-3); justify-items: start; align-content: center; min-height: 8rem; font-family: var(--f-texte); color: var(--n-700); }
+.pil-gros { font-size: 0.9375rem; }
+.pil-gros b { font-size: var(--t-xl); margin-right: 4px; }
+.pil-lignes { display: grid; }
+.pil-lignes li { display: grid; gap: 1px; padding-block: var(--e-2); border-top: 1px solid var(--n-200); font-size: 0.9375rem; }
+.pil-lignes a { font-weight: 600; }
+.pil-lignes span { font-size: var(--t-sm); color: var(--texte-2); }
+.pil-pistes { display: grid; }
+.pil-pistes li { display: grid; gap: 2px; padding-block: var(--e-3); border-top: 1px solid var(--n-200); }
+.pil-pistes span { font-size: var(--t-sm); color: var(--texte-2); }
+.pil-pistes button { background: none; border: 0; padding: 0; text-align: left; font: 600 0.9375rem / 1.4 var(--f-titre); color: var(--texte); cursor: pointer; }
+.pil-pistes button:hover { text-decoration: underline; }
+.pil-matrice { width: 100%; max-width: 27rem; }
+.pil-num { font: 700 11px var(--f-titre); }
+.pil-risques { display: grid; }
+.pil-risques li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: var(--e-2); padding-block: var(--e-2); border-top: 1px solid var(--n-200); font-size: 0.9375rem; line-height: 1.4; }
+.pil-risques li > b { width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--encre); color: var(--n-0); font-size: 11px; }
+.pil-risques small { display: block; color: var(--texte-2); font-size: var(--t-sm); }
+.pil-risques .est-traite > b { background: var(--n-0); color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--encre); }
+.pil-matrice-zone { display: grid; gap: var(--e-6); }
+@container ate (width >= 46rem) { .pil-matrice-zone { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; } }
+.pil-matrice-zone .pil-risques { margin-block: var(--e-4); }
+.pil-reperes { display: grid; }
+.pil-reperes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-4); align-items: center; padding-block: var(--e-3); border-top: 1px solid var(--n-300); }
+.pil-reperes b, .pil-reperes span { display: block; }
+.pil-reperes p { font-family: var(--f-texte); color: var(--n-700); }
+
+.pil-decisions { display: grid; }
+.pil-decisions li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 5.5rem; gap: var(--e-4); align-items: center; padding: var(--e-3); border-bottom: 1px solid var(--n-300); }
+.pil-decisions .est-prise { background: var(--n-0); }
+.pil-decisions small, .pil-lues small { display: block; font: 400 0.9375rem / 1.4 var(--f-texte); color: var(--n-700); }
+.pil-decisions i { display: block; height: 16px; }
+.pil-decisions i i { height: 100%; background: var(--primaire); border-radius: 0 4px 4px 0; }
+.pil-gain { text-align: right; }
+@container ate (width < 40rem) { .pil-decisions li { grid-template-columns: minmax(0, 1fr) auto; } .pil-decisions li > i { grid-column: 1 / -1; grid-row: 2; height: 10px; } }
+.pil-bilan { display: grid; gap: var(--e-3); justify-items: start; background: var(--n-0); border: var(--trait) solid var(--encre); border-radius: var(--r-brut); padding: var(--e-4) var(--e-5); }
+.pil-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: var(--e-8); }
+.pil-deux > * { min-width: 0; }
+.pil-petit { display: block; font-weight: 400; color: var(--texte-2); }
+
+.pil-pistes-grille, .pil-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--e-4); align-items: stretch; }
+.pil-piste, .pil-item { display: flex; flex-direction: column; gap: var(--e-2); background: var(--n-0); border: 1px solid var(--n-300); border-radius: var(--r-brut); padding: var(--e-5); min-width: 0; overflow-wrap: anywhere; }
+.pil-piste h4 { font-size: 1.125rem; }
+.pil-piste > p, .pil-item > p:not([class]) { font-family: var(--f-texte); line-height: 1.5; }
+.pil-essai b { display: block; font-family: var(--f-titre); font-size: var(--t-sm); }
+.pil-qui b { font-size: var(--t-sm); }
+.pil-qui li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--e-3); padding-block: var(--e-1); font-size: 0.9375rem; }
+.pil-qui span { grid-column: 1; font-size: var(--t-sm); color: var(--texte-2); }
+.pil-qui button { grid-column: 2; grid-row: 1; }
+.pil-piste > .ate-boutons, .pil-item > .ate-boutons { margin-top: auto; padding-top: var(--e-2); }
+.pil-item h4 { font-size: 1.0625rem; }
+.pil-item p { font-size: 0.9375rem; }
+.pil-etapes { counter-reset: e; display: grid; gap: var(--e-6); }
+.pil-etapes > li { counter-increment: e; display: grid; gap: var(--e-3); padding-left: 3rem; position: relative; justify-items: stretch; }
+.pil-etapes > li > b { font-size: 1.0625rem; padding-top: 3px; }
+.pil-etapes > li::before { content: counter(e); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border: var(--trait) solid var(--encre); border-radius: 50%; font-weight: 700; }
+@media (width < 40rem) { .pil-etapes > li { padding-left: 0; } .pil-etapes > li > b { padding-left: 2.75rem; min-height: 2rem; } .pil-pan { padding-inline: var(--e-4); } .pil-filtres > .ate-btn { margin-left: 0; } .pil-reperes li { grid-template-columns: 1fr; } .pil-reperes .ate-btn { justify-self: start; } }
+.pil-lues { display: grid; }
+.pil-lues li { border-bottom: 1px solid var(--n-300); }
