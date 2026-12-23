@@ -26,6 +26,12 @@ const ETAPES = [
   gabarit={false}
 >
   <div class="page">
+    <section class="prive" aria-labelledby="t-prive">
+      <h2 id="t-prive">Votre projet reste privé</h2>
+      <p><b>LaValorisation.com ne reçoit rien de ce que vous écrivez.</b> Il n’y a ni compte, ni base de données. Votre projet est gardé dans votre navigateur, sur votre appareil, et vous pouvez l’effacer à tout moment.</p>
+      <p>Sur un ordinateur partagé, exportez votre projet puis supprimez-le avant de partir. Et si votre invention n’est pas encore protégée, décrivez-la sans ses détails techniques : l’outil n’en a pas besoin.</p>
+    </section>
+
     <section class="reprise" id="reprise" hidden aria-labelledby="t-reprise">
       <h2 id="t-reprise">Votre projet est ici</h2>
       <p><b id="reprise-nom"></b> est enregistré dans ce navigateur.</p>
@@ -39,7 +45,6 @@ const ETAPES = [
           <li><a class="presse" href={`${A}?depart=${d.depart}`}><b>{d.titre}</b><span>{d.texte}</span></a></li>
         ))}
       </ul>
-      <p class="note">Sans compte ni inscription. Votre projet reste dans votre navigateur, et vous pouvez l’exporter à tout moment.</p>
     </section>
 
     <section aria-labelledby="t-usage">
@@ -74,6 +79,10 @@ const ETAPES = [
   .departs a { height: 100%; padding: var(--e-5); display: grid; align-content: start; gap: var(--e-2); }
   .departs b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }
   .departs span { color: var(--n-700); }
+  .prive { border: var(--trait) solid var(--encre); border-radius: var(--r-brut); background: var(--n-0); padding: var(--e-5) var(--e-6); }
+  .prive h2 { font-size: var(--t-xl); margin-bottom: var(--e-2); }
+  .prive p { margin: 0; max-width: var(--mesure-prose); }
+  .prive p + p { margin-top: var(--e-2); color: var(--n-700); }
   .note { margin: var(--e-4) 0 0; color: var(--n-700); }
   .reprise p { margin: 0 0 var(--e-4); }
   .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--e-6); }

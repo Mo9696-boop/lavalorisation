@@ -61,7 +61,7 @@ function Demarrage() {
   return (
     <section className="pil-pan pil-12 pil-depart">
       <header><h3>Votre tableau de bord en deux minutes</h3></header>
-      <p className="ate-intro">Répondez à ce que vous savez, même à peu près. Les graphiques se dessinent aussitôt, et vous préciserez chaque chiffre plus tard.</p>
+      <p className="ate-intro">Répondez à ce que vous savez, même à peu près. Les graphiques se dessinent aussitôt, et vous préciserez chaque chiffre plus tard. Vos réponses restent sur votre appareil : nous ne les recevons pas.</p>
       <Grille>
         <Texte l="Nom du projet" v={x.nom} ch={(nom) => S({ nom })} max={120} />
         <Choix l="Domaine" v={x.domaine} ch={(domaine) => S({ domaine })} options={DOMAINES} vide="Choisir" />

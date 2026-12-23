@@ -169,7 +169,7 @@ export default function Atelier() {
     <Contexte.Provider value={atelier}>
       <div className="ate">
         <div className="ate-barre">
-          <p className="ate-projet"><b>{p.nom || 'Projet sans nom'}</b><span role="status">{erreur ? 'Non enregistré' : etat === 'attente' ? 'Enregistrement…' : etat === 'ok' ? 'Enregistré dans ce navigateur' : 'Dans ce navigateur seulement'}</span></p>
+          <p className="ate-projet"><b>{p.nom || 'Projet sans nom'}</b><span role="status">{erreur ? 'Non enregistré' : etat === 'attente' ? 'Enregistrement…' : etat === 'ok' ? 'Enregistré sur votre appareil. Nous ne recevons rien.' : 'Privé : gardé sur votre appareil. Nous ne recevons rien.'}</span></p>
           <div className="ate-boutons"><button type="button" className="ate-btn" onClick={() => setFenetre('fichier')}>Mon fichier</button><button type="button" className="ate-btn" onClick={() => setFenetre('donnees')}>Où vont mes données ?</button></div>
         </div>
         {erreur && <div className="ate-avis ate-avis--attention" role="alert">{erreur} <button type="button" className="ate-btn" onClick={exporter}>Exporter mon projet</button></div>}
