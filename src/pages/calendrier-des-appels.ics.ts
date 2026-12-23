@@ -5,7 +5,7 @@
  *
  * Mêmes données que /financement/calendrier : le champ `echeances` des fiches,
  * dates écrites sur la page officielle. Le fichier est reconstruit à chaque
- * publication (la routine du lundi comprise) : l'agenda abonné le relit seul.
+ * publication (la routine du jeudi comprise) : l'agenda abonné le relit seul.
  *
  * - Une date « au jour » : un événement d'une journée.
  * - Une date « au mois » : un événement d'une journée, le 1er du mois, dont le

@@ -8,7 +8,7 @@
  *    et article du 10 avril 2026 sur les conditions du RTTP.
  * Non cités : le tarif du M2 KTT (seulement dans une brochure non ouverte) et
  * le site d'ATTP (attp.info renvoie aujourd'hui vers un autre site).
- * Les dates de session vieillissent : la routine du lundi les relit.
+ * Les dates de session vieillissent  : la routine hebdomadaire ne les relit PAS (elle ne touche que les financements).
  */
 
 export interface Formation {

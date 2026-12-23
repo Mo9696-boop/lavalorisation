@@ -38,7 +38,7 @@ date it was checked.
 - **Built with Claude Code**: the author is a PhD in oncology, not a software
   engineer. The site, its data collection and verification, the charts and the
   tooling were built with [Claude Code](https://claude.com/claude-code).
-- **Weekly update routine**: every Monday, a scheduled Claude agent re-reads the
+- **Weekly update routine**: every Thursday, a scheduled Claude agent re-reads the
   official pages of the funding calls, updates deadlines, runs the checks
   (`outils-routine/`) and publishes. Its instructions are in
   `ROUTINE-EN-LIGNE.md`.
