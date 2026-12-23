@@ -79,14 +79,14 @@ export const VOIES: Voie[] = [
       {
         titre: 'MOOC « Innover avec la recherche publique »',
         par: 'Réseau C.U.R.I.E.',
-        faits: ['Gratuit et certifiant', 'Prochaine session : du 30 novembre au 20 décembre 2026'],
+        faits: ['Gratuit et certifiant', 'Dernière session : du 30 novembre au 20 décembre 2026'],
         ce: 'Six séquences : innover, valoriser, protéger, collaborer, transférer, créer une entreprise. Pour chercheurs, doctorants et personnels d’appui à la recherche.',
         href: 'https://www.curie.asso.fr/recherche/sensibilisation-aux-chercheurs/mooc-innover-avec-la-recherche-publique',
       },
       {
         titre: 'Knowledge Transfer Fundamentals',
         par: 'ASTP',
-        faits: ['Trois jours','En ligne du 2 au 4 décembre 2026 : 845 € pour les membres, 1 095 € sinon', 'Donne 17 points de formation continue pour le RTTP'],
+        faits: ['Trois jours','Prochaine session : du 7 au 9 avril 2027, en Sardaigne (Italie) ; 1 290 € pour les membres, 1 940 € sinon', 'Donne 17 points de formation continue pour le RTTP'],
         ce: 'Évaluer une invention, breveter, concéder une licence, négocier, créer et financer une spin-off.',
         href: 'https://astp4kt.eu/events/courses/knowledge-transfer-fundamentals',
       },
@@ -109,7 +109,7 @@ export const VOIES: Voie[] = [
       {
         titre: 'Les conditions pour devenir RTTP',
         par: 'ASTP, article du 10 avril 2026',
-        faits: ['Au moins trois ans d’expérience dans le transfert', '60 points de formation continue, obtenus dans des formations reconnues par ATTP', 'Candidatures par vagues : la dernière annoncée fermait le 5 mai 2026'],
+        faits: ['Au moins trois ans d’expérience dans le transfert', '60 points de formation continue, obtenus dans des formations reconnues par ATTP', 'Candidatures par vagues ; l’une d’elles fermait le 5 mai 2026'],
         ce: 'Le dossier décrit l’expérience, les compétences et les résultats obtenus : licences, partenariats, créations de spin-off. Un statut « Candidate RTTP » existe aussi.',
         href: 'https://astp4kt.eu/news/rttp-apply-by-5-may-2026-for-global-professional-recognition',
       },
