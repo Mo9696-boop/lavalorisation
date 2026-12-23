@@ -10,7 +10,7 @@ import { avancement, planifier, versIso, versJour } from './calendrier.ts';
 import { aDesChiffres } from './analyse.ts';
 import { aidesPour } from './donnees.ts';
 import { phraseStade } from './nature.ts';
-import { argentEnClair, etapes, reponseA, type CleEtape, type Etape } from './parcours.ts';
+import { argentEnClair, etapes, reponseA, richesse, type CleEtape, type Etape } from './parcours.ts';
 import { suggestions } from './regles.ts';
 import { aVenir } from './planning.ts';
 import { Curseur, useAtelier } from './champs.tsx';
@@ -65,7 +65,8 @@ export function Accueil() {
   const bouge = JSON.stringify(essai) !== JSON.stringify(NEUTRE);
   const r = useMemo(() => (bouge ? simuler(appliquer(entreeDe(p), { ...LEVIERS_NEUTRES, ...essai }), 'confirmes') : base), [p, essai, bouge, base]);
   const a = argentEnClair(p, r);
-  const finies = l.filter((e) => e.finie).length;
+  const finies = l.filter((e) => e.finie).length; const t = richesse(p);
+  const aEnrichir = l.find((e) => e.finie && e.plusFaits < e.plus.length);
   /* L'étape qu'on vient de remplir : dite dans le bandeau, animée sur la ligne. */
   const [neuve] = useState(retour.cle);
   useEffect(() => { retour.cle = ''; }, []);
@@ -83,6 +84,8 @@ export function Accueil() {
           <p>{remplie ? `${remplie.nom} : étape remplie. ` : ''}{ici ? `${remplie ? 'Ensuite, étape' : 'Étape'} ${l.indexOf(ici) + 1} sur ${l.length}` : 'Tout votre parcours est rempli.'}</p>
           <h3 id="par-suite">{ici ? ici.nom : 'Relisez et présentez votre projet'}</h3>
           <p>{ici ? ici.sert : 'Vos réponses sont prêtes à servir dans vos documents.'}</p>
+          <p className="par-riche"><i className="ate-jauge" aria-hidden="true"><i style={{ width: `${(t.faits / t.total) * 100}%` }} /></i>{pluriel(t.faits, 'réponse', 'réponses')} sur {t.total} dans vos documents</p>
+          {!ici && aEnrichir && <button type="button" className="ate-lien" onClick={() => aller('guide', `${aEnrichir.cle}/${aEnrichir.questions.length + 1 + aEnrichir.plus.findIndex((q) => !q.repondu(p))}`)}>Ajouter des détails</button>}
         </div>
         <button type="button" className="ate-btn ate-btn--fort" onClick={() => (ici ? aller('guide', ici.cle) : aller('studio'))}>{ici ? (ici.faites ? 'Continuer cette étape' : 'Commencer cette étape') : 'Ouvrir mes documents'}</button>
       </section>
@@ -99,7 +102,7 @@ export function Accueil() {
                   <b>{e.nom}</b>
                   <Contenu e={e} r={r} />
                   {alerte && <em>{alerte.titre}</em>}
-                  {e.finie ? <span className="ate-cache">Étape remplie</span> : <small>{e === ici ? 'Vous êtes ici' : e.faites ? `${e.faites} sur ${e.questions.length}` : e.acreer ? 'À créer' : pluriel(e.questions.length, 'question')}</small>}
+                  {e.finie ? <><span className="ate-cache">Étape remplie</span>{e.plusFaits < e.plus.length && <small>{pluriel(e.plus.length - e.plusFaits, 'détail à ajouter', 'détails à ajouter')}</small>}</> : <small>{e === ici ? 'Vous êtes ici' : e.faites ? `${e.faites} sur ${e.questions.length}` : e.acreer ? 'À créer' : pluriel(e.questions.length, 'question')}</small>}
                 </span>
               </a>
             </li>

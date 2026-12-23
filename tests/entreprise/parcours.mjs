@@ -26,7 +26,8 @@ const complet = async (p) => { await vider(p); await p.ev(`localStorage.setItem(
 
 /* ---------- Départ ---------- */
 const etape = async (p, cle) => { await p.ev(`document.querySelector('.par-ligne a[href="#guide/${cle}"], .lig a[href="#guide/${cle}"]').click()`); await p.jusqua(`document.querySelector('.gui') && location.hash.startsWith('#guide/${cle}')`, 'étape ' + cle); await p.attendre(150); };
-const surLaLigne = (p) => p.jusqua(`document.querySelector('.par-ligne')`, 'la ligne');
+/* L'étape remplie enchaîne sur les questions facultatives : on peut toujours en sortir. */
+const surLaLigne = async (p) => { if (await p.ev(`!!document.querySelector('.gui')`)) await p.clic('Revenir au parcours', '.gui-suite'); await p.jusqua(`document.querySelector('.par-ligne')`, 'la ligne'); };
 const carteDe = (p, cle) => texte(p, `.par-ligne a[href="#guide/${cle}"]`);
 cas('depart', 'projet neuf : la première question est le nom, seule à l’écran, même si l’adresse vise un autre écran', async (p) => {
   await vider(p); await ouvrir(p); assert.match(await question(p), /Comment s’appelle votre projet/);
@@ -68,6 +69,21 @@ cas('depart', 'étape déjà remplie : résumé, modifier une réponse, étape s
   await etape(p, 'idee'); assert.match(await texte(p, '.gui-bilan'), /Un capteur souple/); await p.ev(`document.querySelectorAll('.gui-bilan button')[2].click()`); await p.attendre(250);
   await p.remplir('Votre projet en quelques mots', 'Un capteur rigide.'); await suite(p, 'Valider'); assert.match(await texte(p, '.gui-bilan'), /Un capteur rigide/);
   await p.clic('Étape suivante', '.gui-suite'); await p.attendre(200); assert.match(await question(p), /Les clients/); await p.clic('Revenir au parcours', '.gui-suite'); await surLaLigne(p); assert.match(await carteDe(p, 'idee'), /rigide/);
+});
+cas('depart', 'aller plus loin : les questions s’enchaînent, se cliquent, se passent, et arrivent dans le dossier', async (p) => {
+  const puce = async (t) => { await p.clic(t, '.puces'); await p.attendre(100); };
+  await etape(p, 'clients'); assert.match(await texte(p, '.gui-reste'), /Quand ce problème arrive-t-il/); await p.clic('Quand ce problème', '.gui-reste'); await p.attendre(200);
+  assert.match(await texte(p, '.gui .ate-sur'), /pour enrichir vos documents : 1 sur 8/); await puce('Tous les jours'); await suite(p);
+  assert.match(await question(p), /ce qui ne va pas/); assert.match(await texte(p, '.puces legend'), /mètre ruban/); await puce('Trop lent'); await puce('Source d’erreurs'); await p.remplir('Autre réponse', 'Pas de suivi'); await suite(p);
+  assert.match(await question(p), /si rien ne change/); await suite(p, 'Passer'); await p.remplir('Notre solution permet', 'de mesurer en une minute'); await p.remplir('grâce à', 'un capteur souple'); assert.match(await texte(p, '.gui-aussitot'), /Pour les centres de rééducation, notre solution permet de mesurer en une minute/); await suite(p);
+  assert.match(await question(p), /qui paie/); await surLaLigne(p);
+  await enregistre(p); const d = await stocke(p); assert.deepEqual([d.segments[0].frequence, d.segments[0].limites, d.segments[0].solutionActuelle, d.concurrents[0].limites], ['Tous les jours', 'Trop lent, source d’erreurs, pas de suivi', 'Un mètre ruban', 'Trop lent, source d’erreurs, pas de suivi']);
+  assert.match(await carteDe(p, 'clients'), /5 détails à ajouter/); await etape(p, 'dossier'); assert.match(await texte(p, '.riche'), /Les clients[\s\S]*6 sur 11/);
+});
+cas('depart', 'chaque question facultative s’ouvre, sur un projet vide comme sur un projet complet', async (p) => {
+  const tout = async (nom) => { for (const [k, n] of [['idee', 9], ['clients', 11], ['protection', 5], ['ventes', 6], ['argent', 6], ['aides', 3], ['planning', 3]]) for (let i = 1; i <= n; i++) { await p.ev(`location.hash='guide/${k}/${i}'`); await p.attendre(90); const t = await texte(p, '.gui'); assert.ok(t.length > 60, `${nom} ${k}/${i}`); assert.doesNotMatch(t, /undefined|NaN|\bnull\b|\[object/, `${nom} ${k}/${i}`); assert.ok(await p.ev(`document.documentElement.scrollWidth<=innerWidth`), `${nom} ${k}/${i} déborde`); } };
+  await complet(p); const avant = await stocke(p); await tout('complet'); const apres = await stocke(p); assert.deepEqual({ ...apres, maj: '' }, { ...avant, maj: '' }, 'ouvrir ne change rien');
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'Vide'); await suite(p); await surLaLigne(p); await tout('vide');
 });
 cas('depart', 'projet détaillé : ouvrir chaque question ne l’écrase pas', async (p) => {
   await complet(p); const avant = JSON.stringify((await stocke(p)).finance);

@@ -73,9 +73,12 @@ export function enumerer(l: string[]): string {
 }
 const de = (t: string) => (/^[aeiouyhàâäéèêëîïôöùûü]/i.test(t) ? `d’${t}` : `de ${t}`);
 
+const principal = (p: Projet) => p.segments.find((x) => x.id === p.segmentPrincipal) ?? p.segments[0];
+/** À défaut d'un texte écrit exprès, le nom du premier groupe de clients. */
+const pourQui = (p: Projet) => p.proposition.segment || minuscule(principal(p)?.nom ?? '');
 /** Proposition de valeur : null tant qu'il manque un des trois éléments essentiels. */
 export function proposition(p: Projet): string | null {
-  const { segment, benefice, approche, preuve } = p.proposition;
+  const { benefice, approche, preuve } = p.proposition; const segment = pourQui(p);
   if (!segment || !benefice || !approche) return null;
   const b = sansPoint(benefice);
   return `Pour ${sansPoint(segment)}, notre solution permet ${/^(de|d’|d')/i.test(b) ? b : de(minuscule(b))}, grâce à ${sansPoint(minuscule(approche))}${preuve ? `, avec comme preuve actuelle ${sansPoint(minuscule(preuve))}` : ''}.`;
@@ -83,7 +86,7 @@ export function proposition(p: Projet): string | null {
 /** La même, avec des crochets là où il manque un élément (atelier seulement, jamais dans un document). */
 export function propositionACompleter(p: Projet): string {
   const v = (x: string, n: string) => sansPoint(x) || `[${n}]`;
-  const { segment, benefice, approche, preuve } = p.proposition;
+  const { benefice, approche, preuve } = p.proposition; const segment = pourQui(p);
   return proposition(p) && preuve ? proposition(p)! : `Pour ${v(segment, 'segment')}, notre solution permet ${v(benefice, 'bénéfice')}, grâce à ${v(approche, 'approche')}, avec comme preuve actuelle ${v(preuve, 'preuve disponible')}.`;
 }
 
@@ -126,6 +129,7 @@ const pres = {
   origine: (p: Projet) => joindre(
     p.nom && `${p.nom} est un projet${p.domaine ? ` du domaine « ${p.domaine} »` : ''}${p.region ? `, situé en région ${p.region}` : ''}.`,
     p.etablissement && `Il s’appuie sur des travaux menés dans l’établissement ou le laboratoire suivant : ${sansPoint(p.etablissement)}.`,
+    p.entrepriseCreee === 'oui' ? `L’entreprise${p.nomEntreprise ? ` ${sansPoint(p.nomEntreprise)}` : ''} est déjà créée.` : p.nomEntreprise && `L’entreprise envisagée s’appelle ${sansPoint(p.nomEntreprise)}.`,
     p.resultat.type && p.resultat.description ? `${deRecherche(p) ? 'Le résultat scientifique' : 'Le projet'} est de type « ${p.resultat.type.toLowerCase()} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
   ),
   probleme: (p: Projet) => phrase(p.resultat.probleme),
@@ -327,6 +331,13 @@ export function sectionsChoisies(format: Format, c: Contexte): Section[] {
 }
 const graph = (c: Contexte, id: Extract<Bloc, { t: 'graph' }>['id'], utile: boolean): Bloc[] => (utile && c.cfg.graphiques.includes(id) ? [{ t: 'graph', id }] : []);
 
+/** Quand, combien de fois, et avec quel effet : ce que le porteur sait du problème. */
+const detailsProbleme = (s?: Projet['segments'][number]) => (s ? [
+  !!s.frequence && `Fréquence : ${minuscule(phrase(s.frequence))}`, !!s.situation && `Situation : ${minuscule(phrase(s.situation))}`,
+  !!s.limites && `Limites de la solution actuelle : ${minuscule(phrase(s.limites))}`, !!s.consequence && `Conséquence : ${minuscule(phrase(s.consequence))}`,
+] : []);
+const quiAchete = (s?: Projet['segments'][number]) => (s ? joindre(s.utilisateur && `Utilisateur : ${minuscule(phrase(s.utilisateur))}`, s.acheteur && `Acheteur : ${minuscule(phrase(s.acheteur))}`, s.decideur && `Décideur : ${minuscule(phrase(s.decideur))}`) : '');
+
 function fiche(c: Contexte): Section[] {
   const { p } = c;
   const s = p.segments.find((x) => x.id === p.segmentPrincipal) ?? p.segments[0];
@@ -372,20 +383,20 @@ function dossier(c: Contexte): Section[] {
   return [
     { id: 'resume', titre: 'Résumé', nature: 'declare', blocs: [...P('resume', resume(c)), ...P('valeur', proposition(p) ?? ''), { t: 'schema', id: 'chemin' }, ...(manques.length ? [manque(`Informations importantes non renseignées à ce jour : ${enumerer(manques.map(minuscule))}.`)] : [])] },
     { id: 'science', titre: deRecherche(p) ? 'Le projet scientifique' : 'Le projet', nature: 'declare', blocs: [...P('origine', pres.origine(p)), ...(p.resultat.demontre ? [{ t: 'h', texte: 'Ce qui est démontré, selon le porteur' } as Bloc, ...P('demontre', phrase(p.resultat.demontre))] : [])] },
-    { id: 'probleme', titre: 'Problème et solution', nature: 'declare', blocs: [...P('probleme', pres.probleme(p)), ...P('solution', pres.solution(p))] },
+    { id: 'probleme', titre: 'Problème et solution', nature: 'declare', blocs: [...P('probleme', pres.probleme(p)), ...L(detailsProbleme(principal(p))), ...P('solution', pres.solution(p))] },
     { id: 'maturite', titre: 'Maturité du projet', nature: 'declare', blocs: p.resultat.stade || p.resultat.trl !== null || p.resultat.trlInconnu ? [...P('maturite', pres.maturite(p)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), { t: 'schema', id: 'maturite' }] : [manque('La maturité technologique n’est pas renseignée.')] },
     { id: 'marche', titre: 'Marché et solutions existantes', nature: 'hypothese', blocs: [
       ...P('marche', pres.marche(p)), ...P('marche-hyp', p.marche.hypotheses ? `Hypothèses de calcul : ${minuscule(phrase(p.marche.hypotheses))}` : ''),
       ...(place(p) ? [{ t: 'visuel', id: 'positionnement' } as Bloc] : []),
       ...(p.concurrents.length ? [{ t: 'h', texte: 'Solutions déjà utilisées' } as Bloc, { t: 'table', colonnes: ['Solution', 'Prix', 'Forces', 'Limites'], largeurs: [24, 16, 30, 30], lignes: p.concurrents.map((x) => [x.nom, x.prix, x.forces, x.limites].map((v) => v || 'À renseigner')) } as Bloc] : []),
     ] },
-    { id: 'segments', titre: 'Segments de clients', nature: 'hypothese', blocs: seg ? [{ t: 'table', colonnes: ['Segment', 'Besoin', 'Solution actuelle', 'État'], largeurs: [24, 30, 24, 22], lignes: p.segments.map((s) => [s.nom, s.besoin, s.solutionActuelle, STATUTS_SEGMENT[s.statut]].map((v) => v || 'À renseigner')) }] : [] },
+    { id: 'segments', titre: 'Segments de clients', nature: 'hypothese', blocs: seg ? [{ t: 'table', colonnes: ['Segment', 'Besoin', 'Solution actuelle', 'État'], largeurs: [24, 30, 24, 22], lignes: p.segments.map((s) => [s.nom, s.besoin || (s === principal(p) ? p.resultat.probleme : ''), s.solutionActuelle, STATUTS_SEGMENT[s.statut]].map((v) => v || 'À renseigner')) }, ...P('achat', quiAchete(principal(p)))] : [] },
     { id: 'validation', titre: 'Validation auprès des clients', nature: 'documente', blocs: [
       ...P('validation', pres.validation(p)),
       ...(p.hypotheses.length ? [{ t: 'table', colonnes: ['Hypothèse', 'État', 'Observations liées'], largeurs: [54, 24, 22], lignes: p.hypotheses.map((h) => [h.enonce || 'Sans énoncé', STATUTS_HYPOTHESE[h.statut], String(p.entretiens.filter((e) => e.liens.some((l) => l.hypothese === h.id)).length)]) } as Bloc] : []),
       ...L(p.entretiens.slice(-5).map((e) => !!e.observations && `${e.fonction || 'Interlocuteur'}${e.organisation ? `, ${e.organisation}` : ''} : ${phrase(e.observations)}`)),
     ] },
-    { id: 'modele', titre: 'Modèle économique', nature: 'hypothese', blocs: p.finance.revenus.length || Object.values(p.canevas).some((x) => x.length) ? [...P('modele', pres.modele(p)), { t: 'schema', id: 'canevas' }] : [] },
+    { id: 'modele', titre: 'Modèle économique', nature: 'hypothese', blocs: p.finance.revenus.length || Object.values(p.canevas).some((x) => x.length) ? [...P('modele', pres.modele(p)), ...P('canaux', p.canevas.canaux.some((x) => x.trim()) ? `Moyens prévus pour trouver les premiers clients : ${enumerer(p.canevas.canaux.map(minuscule))}.` : ''), { t: 'schema', id: 'canevas' }] : [] },
     { id: 'pi', titre: 'Propriété intellectuelle', nature: 'declare', blocs: [...P('pi', pres.pi(p)), ...(pres.pi(p) ? [{ t: 'note', texte: 'Ces éléments sont déclarés par le porteur et ne constituent pas un avis juridique.' } as Bloc] : []), ...(voie ? P('voie', joindre(`Voie de valorisation envisagée : ${minuscule(voie.nom)}. ${voie.resume}`, p.notesVoies[voie.cle] && phrase(p.notesVoies[voie.cle]!))) : [])] },
     { id: 'equipe', titre: 'Équipe', nature: 'declare', blocs: p.equipe.length ? [
       ...P('equipe', pres.equipe(p)), { t: 'schema', id: 'organigramme' },

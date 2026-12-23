@@ -4,9 +4,9 @@
  * remplie s'ouvre sur son résumé. Chaque réponse s'écrit dans le vrai projet. La
  * place est dans l'adresse (#guide/clients/2) : le « retour » du navigateur marche.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { neuf, type ModeleRevenu, type NatureProjet, type Projet } from './modele.ts';
-import { dateDuMois, entreeDe, simuler, ventes } from './finance.ts';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ModeleRevenu, type NatureProjet, type Projet } from './modele.ts';
+import { dateDuMois, ventes } from './finance.ts';
 import { aidesPour, structuresPour } from './donnees.ts';
 import { introModule, NATURES_PROJET, nomModule, stadesPour } from './nature.ts';
 import { planifier, versIso } from './calendrier.ts';
@@ -15,10 +15,11 @@ import { planDepart } from './plans.ts';
 import { suggestions } from './regles.ts';
 import { DOMAINES, MODELES_REVENU, QUESTIONS_PI_SIMPLES, type CleModule } from './reference.ts';
 import { REGIONS } from '../lib/trouver.ts';
-import { argentEnClair, etapeIci, etapes, poserDepense, poserSalaire, poserVente, reponseA, titreQuestion, type CleQuestion, type Etape } from './parcours.ts';
+import { assurerSegment, etapeIci, etapes, poserActuel, poserDepense, poserSalaire, poserVente, reponseA, titreQuestion, type ClePlus, type CleQuestion, type Etape } from './parcours.ts';
 import { Choix, Grille, Mois, Nombre, ON, Reponses, Texte, useAtelier, Zone } from './champs.tsx';
-import { Dessin, Picto } from './dessins.tsx';
-import { Courbes, TEINTES } from './graphes.tsx';
+import { Dessin } from './dessins.tsx';
+import { Aussitot, Cartes, DejaDetaille, Resultat } from './guide-outils.tsx';
+import { CorpsPlus, Richesse } from './details.tsx';
 import { A_RENSEIGNER, dateCourte, euros, moisLong, pluriel } from './format.ts';
 
 const FACONS: [ModeleRevenu, string, string][] = [
@@ -28,36 +29,6 @@ const FACONS: [ModeleRevenu, string, string][] = [
   ['licence', 'Une licence', 'Une entreprise paie pour utiliser votre technologie.'],
   ['usage', 'À l’utilisation', 'Le client paie chaque fois qu’il s’en sert.'],
 ];
-
-/** De grandes réponses à cliquer : un vrai groupe de boutons radio. */
-function Cartes({ legende, v, ch, options, images = false }: { images?: boolean; legende: string; v: string; ch: (v: string) => void; options: [string, string, string?][] }) {
-  return (
-    <fieldset className={`gui-cartes${images ? ' gui-cartes--images' : ''}`}>
-      <legend className="ate-cache">{legende}</legend>
-      {options.map(([k, titre, texte]) => (
-        <label key={k} className={v === k ? 'est-choisi' : ''}>
-          <input type="radio" name="gui-cartes" checked={v === k} onChange={() => ch(k)} />
-          <span><b>{titre}</b>{texte && <small>{texte}</small>}</span>
-          {images && <Picto n={k} />}
-        </label>
-      ))}
-    </fieldset>
-  );
-}
-/** Ce que la réponse donne, dit aussitôt. */
-const Aussitot = ({ children, ton = '' }: { children: ReactNode; ton?: '' | 'attention' }) => <div className={`gui-aussitot${ton ? ` gui-aussitot--${ton}` : ''}`} role="status">{children}</div>;
-/** Le porteur a déjà détaillé ce point ailleurs : on ne l'écrase pas avec une réponse rapide. */
-function DejaDetaille({ children, module, bouton }: { children: ReactNode; module: CleModule; bouton: string }) {
-  const { aller } = useAtelier();
-  return <div className="gui-aussitot"><p>{children}</p><button type="button" className="ate-lien" onClick={() => aller(module)}>{bouton}</button></div>;
-}
-
-function Resultat({ courbe = false }: { courbe?: boolean }) {
-  const { p } = useAtelier();
-  const r = useMemo(() => simuler(entreeDe(p), 'confirmes'), [p]);
-  const a = argentEnClair(p, r);
-  return <Aussitot><p>{a.avant} <b>{a.gros}</b>. {a.apres}</p>{courbe && <Courbes titre="Votre argent, mois par mois" hauteur={190} dates={r.mois.map((m) => m.date)} series={[{ nom: 'Trésorerie', valeurs: r.mois.map((m) => m.tresorerie), couleur: TEINTES[0], tirets: '', epaisseur: 3 }]} />}</Aussitot>;
-}
 
 function Corps({ q }: { q: CleQuestion }) {
   const { p, maj, donnees, aller, retirer } = useAtelier();
@@ -95,15 +66,12 @@ function Corps({ q }: { q: CleQuestion }) {
         </>
       );
     case 'client':
-      return <Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => {
-        const s = d.segments.find((x) => x.id === d.segmentPrincipal) ?? d.segments[0];
-        if (s) s.nom = nom; else { const n = { ...neuf.segment(), nom }; d.segments.push(n); d.segmentPrincipal = n.id; }
-      })} />;
+      return <Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => { assurerSegment(d).nom = nom; })} />;
     case 'probleme':
       return <Zone large lignes={4} l="Le problème de vos clients" v={p.resultat.probleme} ch={(v) => maj((d) => { d.resultat.probleme = v; })} ph="Ils perdent une journée à rassembler leurs mesures avant chaque audit." />;
     case 'actuel':
       if (p.concurrents.length > 1) return <DejaDetaille module="marche" bouton="Modifier la liste">Vous avez déjà noté {pluriel(p.concurrents.length, 'solution')}.</DejaDetaille>;
-      return <Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => { if (d.concurrents[0]) d.concurrents[0].nom = nom; else d.concurrents.push({ ...neuf.concurrent(), type: 'alternative', nom }); })} />;
+      return <Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => poserActuel(d, nom))} />;
     case 'propriete':
       return <>{QUESTIONS_PI_SIMPLES.slice(0, 2).map((x) => <Reponses key={x.cle} l={x.q} aide={x.aide} v={p.pi[x.cle] as Projet['pi']['origine']} ch={(v) => maj((d) => { (d.pi as unknown as Record<string, string>)[x.cle] = v; })} options={ON} />)}</>;
     case 'planning': {
@@ -118,9 +86,10 @@ function Corps({ q }: { q: CleQuestion }) {
       );
     }
     case 'document':
-      return (
+      return (<>
         <ul className="acc-cadres">{([['studio', 'Un document à envoyer', 'Une fiche d’une page, un dossier ou une présentation. En PDF ou en PowerPoint.'], ['visuel', 'Un schéma', 'Votre projet en une image, à montrer ou à glisser dans un message.']] as [CleModule, string, string][]).map(([m, n, t]) => <li key={m}><button type="button" onClick={() => aller(m)}><b>{n}</b><span>{t}</span></button></li>)}</ul>
-      );
+        <Richesse />
+      </>);
     case 'caisse':
       return <Nombre l="Argent disponible aujourd’hui" unite="€" min={-1e9} v={f.tresorerieInitiale} ch={(v) => maj((d) => { d.finance.tresorerieInitiale = v; })} />;
     case 'depenses': {
@@ -164,18 +133,21 @@ function Corps({ q }: { q: CleQuestion }) {
         </>
       );
     }
+    default: return <CorpsPlus q={q as ClePlus} />;
   }
 }
 
 /** L'étape dont on revient : sa carte s'anime sur la ligne. */
 export const retour: { cle: string } = { cle: '' };
 
+/** Toutes les questions d'une étape, l'essentiel d'abord : leur rang est dans l'adresse. */
+const toutes = (e: Etape) => [...e.questions, ...e.plus];
 /** « clients/2 » : la deuxième question de l'étape. Sans numéro : la première sans réponse, ou le résumé. */
 function ou(p: Projet, suite: string) {
   const [cle, n] = suite.split('/'); const l = etapes(p);
   const e = l.find((x) => x.cle === cle) ?? etapeIci(p) ?? l[0];
   const k = Number(n) - 1; const manque = e.questions.findIndex((q) => !q.repondu(p));
-  return { cle: e.cle, i: Number.isInteger(k) && e.questions[k] ? k : manque };
+  return { cle: e.cle, i: Number.isInteger(k) && toutes(e)[k] ? k : manque };
 }
 
 /** Ce que l'étape donne, une fois remplie. */
@@ -190,7 +162,7 @@ function Fruit({ e }: { e: Etape }) {
   if (e.cle === 'planning') return <>
     <ul className="pil-lignes gui-fruit">{aVenir(plan, 5).map((x) => <li key={x.tache.id}><b>{x.tache.titre || 'Sans titre'}</b><span>{dateCourte(versIso(x.debut))} au {dateCourte(versIso(x.fin))}</span></li>)}</ul>
     <button type="button" className="ate-btn" onClick={() => aller('route')}>Ouvrir mon planning</button></>;
-  if (e.cle === 'dossier') return <button type="button" className="ate-btn" onClick={() => aller('studio')}>Ouvrir mes documents</button>;
+  if (e.cle === 'dossier') return <><button type="button" className="ate-btn" onClick={() => aller('studio')}>Ouvrir mes documents</button><Richesse /></>;
   return null;
 }
 
@@ -198,10 +170,12 @@ function Fruit({ e }: { e: Etape }) {
 function Resume({ e }: { e: Etape }) {
   const { p, aller } = useAtelier();
   const conseils = useMemo(() => suggestions(p).filter((s) => e.modules.includes(s.module)).slice(0, 2), [p, e.modules]);
+  const l = toutes(e); const reste = l.map((q, k) => ({ q, k })).filter(({ q, k }) => k >= e.questions.length && !q.repondu(p));
   return (
     <>
-      <dl className="gui-bilan">{e.questions.map((q, k) => { const v = reponseA(q.cle, p); return (
+      <dl className="gui-bilan">{l.map((q, k) => { const v = reponseA(q.cle, p); return (k < e.questions.length || q.repondu(p)) && (
         <div key={q.cle}><dt>{titreQuestion(q, p)}</dt><dd className={v ? '' : 'sc-vide'}>{v || A_RENSEIGNER}</dd><dd><button type="button" className="ate-lien" aria-label={`Modifier : ${titreQuestion(q, p)}`} onClick={() => (q.cle === 'planning' ? aller('route') : q.cle === 'document' ? aller('studio') : aller('guide', `${e.cle}/${k + 1}`))}>Modifier</button></dd></div>); })}</dl>
+      {reste.length > 0 && <section className="gui-plus"><h3>Pour enrichir vos documents</h3><ul className="gui-reste">{reste.map(({ q, k }) => <li key={q.cle}><button type="button" onClick={() => aller('guide', `${e.cle}/${k + 1}`)}>{titreQuestion(q, p)}</button></li>)}</ul></section>}
       <Fruit e={e} />
       {conseils.length > 0 && <section className="gui-plus"><h3>À faire dans cette étape</h3><ul className="pil-lignes">{conseils.map((s) => <li key={s.id}><b>{s.titre}</b><span>{s.pourquoi}</span><button type="button" className="ate-lien" onClick={() => aller(s.module)}>Le faire</button></li>)}</ul></section>}
       <section className="gui-plus"><h3>Pour détailler</h3><ul className="acc-cadres">{e.modules.map((m) => <li key={m}><button type="button" onClick={() => aller(m)}><b>{nomModule(m, p)}</b><span>{introModule(m, p)}</span></button></li>)}</ul></section>
@@ -214,8 +188,10 @@ export function Guide({ suite }: { suite: string }) {
   /* L'écran est remonté à chaque question : la place est fixée à l'arrivée, pas pendant qu'on écrit. */
   const [{ cle, i }] = useState(() => ou(p, suite));
   const l = etapes(p); const e = l.find((x) => x.cle === cle)!;
-  const [avant] = useState({ finie: e.finie, seul: !p.nom.trim() });
-  const q = i < 0 ? null : e.questions[Math.min(i, e.questions.length - 1)];
+  const l1 = toutes(e); const q = i < 0 ? null : l1[Math.min(i, l1.length - 1)];
+  const plus = i >= e.questions.length;
+  /* `modif` : on corrige une réponse déjà donnée, on revient donc au résumé de l'étape. */
+  const [avant] = useState({ finie: e.finie, modif: !!q && (plus ? q.repondu(p) : e.finie), seul: !p.nom.trim() });
   const apres = l[l.indexOf(e) + 1];
   const zone = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -226,28 +202,30 @@ export function Guide({ suite }: { suite: string }) {
     const haut = zone.current?.getBoundingClientRect().top ?? 0;
     if (haut < 60 || haut > innerHeight / 2) zone.current?.closest('.ate')?.scrollIntoView({ block: 'start' });
   }, []);
-  const ligne = () => { if (e.finie && !avant.finie) { retour.cle = e.cle; dire(`Étape remplie : ${e.nom.toLowerCase()}.`); } aller('accueil'); };
   const valider = () => {
     if (!q) return apres ? aller('guide', apres.cle) : aller('accueil');
-    if (avant.finie) return aller('guide', e.cle);
+    if (avant.modif) return aller('guide', e.cle);
     if (q.cle === 'nom' && avant.seul) return aller('accueil');
-    const n = e.questions.findIndex((x, k) => k > i && !x.repondu(p));
-    if (n < 0) ligne(); else aller('guide', `${e.cle}/${n + 1}`);
+    if (e.finie && !avant.finie) { retour.cle = e.cle; dire(`Étape remplie : ${e.nom.toLowerCase()}.`); }
+    /* L'essentiel d'abord ; quand il est dit, les questions facultatives s'enchaînent. */
+    const n = l1.findIndex((x, k) => k > i && !x.repondu(p) && (k < e.questions.length || e.finie));
+    if (n < 0) aller('accueil'); else aller('guide', `${e.cle}/${n + 1}`);
   };
   const repondu = !!q?.repondu(p);
   return (
     <form className={`gui ate-centre${q ? '' : ' gui--resume'}`} ref={zone} style={{ viewTransitionName: 'etape-' + e.cle }} onSubmit={(x) => { x.preventDefault(); valider(); }}>
       <header>
         <Dessin e={e.cle} />
-        <p className="ate-sur">{q ? `${e.nom}${e.questions.length > 1 ? `, question ${i + 1} sur ${e.questions.length}` : ''}` : `Étape ${l.indexOf(e) + 1} sur ${l.length}`}</p>
+        <p className="ate-sur">{q && plus ? `${e.nom}, pour enrichir vos documents : ${i - e.questions.length + 1} sur ${e.plus.length}` : q ? `${e.nom}${e.questions.length > 1 ? `, question ${i + 1} sur ${e.questions.length}` : ''}` : `Étape ${l.indexOf(e) + 1} sur ${l.length}`}</p>
         <h2 tabIndex={-1}>{q ? titreQuestion(q, p) : e.nom}</h2>
         {q && <p className="gui-aide">{q.aide}</p>}
+        {plus && <i className="ate-jauge" aria-hidden="true"><i style={{ width: `${((i - e.questions.length + 1) / e.plus.length) * 100}%` }} /></i>}
       </header>
       <div className="gui-corps">{q ? <Corps q={q.cle} /> : <Resume e={e} />}</div>
       <div className="gui-suite">
-        {q && i > 0 && !avant.finie && <button type="button" className="ate-btn" onClick={() => aller('guide', `${e.cle}/${i}`)}>Retour</button>}
-        {!q && <button type="button" className="ate-btn ate-btn--fort" onClick={ligne}>Revenir au parcours</button>}
-        {(q || apres) && <button type="submit" className={`ate-btn${q && repondu ? ' ate-btn--fort' : ''}`}>{!q ? `Étape suivante : ${apres.nom.toLowerCase()}` : avant.finie ? 'Valider' : repondu ? 'Continuer' : 'Passer'}</button>}
+        {q && i > 0 && !avant.modif && !plus && <button type="button" className="ate-btn" onClick={() => aller('guide', `${e.cle}/${i}`)}>Retour</button>}
+        {(!q || plus) && <button type="button" className={`ate-btn${q ? '' : ' ate-btn--fort'}`} onClick={() => aller('accueil')}>Revenir au parcours</button>}
+        {(q || apres) && <button type="submit" className={`ate-btn${q && repondu ? ' ate-btn--fort' : ''}`}>{!q ? `Étape suivante : ${apres.nom.toLowerCase()}` : avant.modif ? 'Valider' : repondu ? 'Continuer' : 'Passer'}</button>}
       </div>
       {avant.seul && <p className="ate-note">Ce que vous écrivez reste sur votre appareil. Nous ne recevons rien.</p>}
     </form>

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { projetVide, neuf } from '../../src/entreprise/modele.ts';
 import { entreeDe, simuler } from '../../src/entreprise/finance.ts';
-import { argentEnClair, estVierge, etapeIci, etapes, QUESTIONS, questionsPour, reponseA } from '../../src/entreprise/parcours.ts';
+import { argentEnClair, estVierge, etapeIci, etapes, PLUS, plusPour, poserActuel, poserLimites, dePuces, enPuces, QUESTIONS, questionsPour, reponseA, richesse } from '../../src/entreprise/parcours.ts';
+import { contexte, sections } from '../../src/entreprise/documents.ts';
 import { projetComplet } from './projet-complet.ts';
 
 test('huit étapes ; les questions sur les droits suivent l’origine du projet', () => {
@@ -17,7 +18,7 @@ test('huit étapes ; les questions sur les droits suivent l’origine du projet'
 test('projet vide : vierge, rien de rempli, on est à la première étape', () => {
   const p = projetVide('');
   assert.ok(estVierge(p)); assert.ok(etapes(p).every((e) => e.faites === 0 && !e.finie)); assert.equal(etapeIci(p)?.cle, 'idee');
-  assert.ok(QUESTIONS.every((q) => reponseA(q.cle, p) === ''));
+  assert.ok([...QUESTIONS, ...PLUS].every((q) => reponseA(q.cle, p) === '' && !q.repondu(p))); assert.equal(richesse(p).faits, 0);
 });
 test('le prix n’est demandé que si une vente est prévue', () => {
   const p = projetVide('');
@@ -33,7 +34,7 @@ test('« vous êtes ici » avance quand une étape est remplie, dans n’importe
 });
 test('projet complet : chaque étape remplie a une réponse à montrer', () => {
   const p = projetComplet(); const r = simuler(entreeDe(p), 'confirmes');
-  for (const e of etapes(p)) for (const q of e.questions) if (q.repondu(p)) { const v = reponseA(q.cle, p); assert.ok(v, q.cle); assert.doesNotMatch(v, /undefined|null|NaN/); }
+  for (const e of etapes(p)) for (const q of [...e.questions, ...e.plus]) if (q.repondu(p)) { const v = reponseA(q.cle, p); assert.ok(v, q.cle); assert.doesNotMatch(v, /undefined|null|NaN/); }
   assert.match(argentEnClair(p, r).apres, /67.500.€/);
 });
 test('pas assez d’argent pour le premier mois : dit en clair', () => {
@@ -41,6 +42,27 @@ test('pas assez d’argent pour le premier mois : dit en clair', () => {
   const a = argentEnClair(p, simuler(entreeDe(p), 'confirmes'));
   assert.equal(`${a.avant} ${a.gros}`, 'Vous n’avez pas encore de quoi payer vos dépenses du premier mois');
   assert.match(a.apres, /108.000.€/);
+});
+
+/* ---------- Les questions facultatives ---------- */
+test('questions facultatives : elles n’empêchent jamais une étape d’être remplie', () => {
+  const p = projetVide(''); Object.assign(p, { nom: 'P', nature: 'logiciel' }); p.resultat.description = 'Une application'; p.resultat.stade = 'maturation';
+  const e = etapes(p)[0]; assert.ok(e.finie); assert.equal(e.plusFaits, 0); assert.ok(e.plus.length >= 4);
+  const cles = plusPour(p).map((q) => q.cle); assert.ok(!cles.includes('voie') && !cles.includes('situation') && cles.includes('nouveaute'), 'rien sur les laboratoires pour un logiciel');
+  p.nature = 'recherche'; assert.ok(plusPour(p).some((q) => q.cle === 'voie'));
+  assert.equal(new Set([...QUESTIONS, ...PLUS].map((q) => q.cle)).size, QUESTIONS.length + PLUS.length);
+});
+test('ce qu’ils utilisent aujourd’hui va aussi dans la fiche du groupe, sans écraser un texte plus précis', () => {
+  const p = projetVide(''); p.segments.push({ ...neuf.segment(), nom: 'Hôtels' }); poserActuel(p, 'Un cahier'); poserActuel(p, 'Un cahier papier'); assert.equal(p.segments[0].solutionActuelle, 'Un cahier papier');
+  p.segments[0].solutionActuelle = 'Un cahier à la réception, relu le soir'; poserActuel(p, 'Un tableur'); assert.equal(p.segments[0].solutionActuelle, 'Un cahier à la réception, relu le soir');
+  assert.equal(dePuces(['Trop lent', 'Trop cher', 'TVA mal suivie']), 'Trop lent, trop cher, TVA mal suivie'); assert.deepEqual(enPuces('Trop lent, trop cher, perd 2,5 heures'), ['Trop lent', 'Trop cher', 'Perd 2,5 heures']);
+});
+test('les réponses facultatives arrivent dans le dossier', () => {
+  const p = projetVide(''); Object.assign(p, { nom: 'Vigie', nature: 'logiciel', nomEntreprise: 'Vigie SAS' }); p.resultat.probleme = 'Les pannes se perdent.';
+  const s = { ...neuf.segment(), nom: 'Les hôtels de 50 chambres', frequence: 'Tous les jours', consequence: 'Du temps perdu', acheteur: 'La direction' }; p.segments.push(s); poserActuel(p, 'Un cahier'); poserLimites(p, 'Trop lent');
+  p.proposition.benefice = 'de suivre chaque panne'; p.proposition.approche = 'une application partagée'; p.canevas.canaux = ['Mon réseau', 'Un site internet']; p.risques.push({ ...neuf.risque(), titre: 'Un retard technique', reponse: 'Réduire la première version' });
+  const t = JSON.stringify(sections('dossier', contexte(p, p.documents.dossier)));
+  for (const x of ['Vigie SAS', 'tous les jours', 'du temps perdu', 'Acheteur : la direction', 'Un cahier', 'Trop lent', 'Pour les hôtels de 50 chambres, notre solution permet de suivre chaque panne', 'mon réseau et un site internet', 'Un retard technique', 'Réduire la première version']) assert.ok(t.includes(x), x);
 });
 
 /* ---------- L'argent : la phrase suit les chiffres saisis ---------- */
