@@ -15,7 +15,7 @@ import { reperesSimulation } from './schemas.tsx';
 import { Frise as FriseProjet } from './graphes-pilotage.tsx';
 import { useLargeur } from './graphes.tsx';
 import { nomFichier, telecharger } from './stockage.ts';
-import { dateCourte, majuscule, moisCourt, moisLong, pluriel, typo } from './format.ts';
+import { dateCourte, majuscule, moisCourt, moisLong, pluriel, typo, jourMois } from './format.ts';
 
 const NATURES = { estimation: 'Votre estimation', officiel: 'Délai officiel', cible: 'Date visée' };
 const nomDe = (t: Tache) => t.titre || 'Sans titre';
@@ -113,7 +113,8 @@ function VueFrise({ l, plan, auj, ouvrir, changer }: PropsVue) {
         <ul className="gr-legende pla-legende">{COLONNES.map((s) => <li key={s}><i className={`pla-puce est-${s}`} />{STATUTS_TACHE[s]}</li>)}</ul></div>
       <div ref={ref}><div className="pla-frise" ref={boite} tabIndex={0} role="region" aria-label="Frise des tâches">
         <div style={{ width: nom + largeur, position: 'relative' }}>
-          <div className="pla-mois" style={{ marginLeft: nom, width: largeur }} aria-hidden="true">{mois.map((m, i) => i % saute === 0 && <span key={m} style={{ left: X(m) }}>{moisCourt(versIso(m))}</span>)}</div>
+          <div className="pla-mois" style={{ marginLeft: nom, width: largeur }} aria-hidden="true">{mois.map((m, i) => i % saute === 0 && <span key={m} style={{ left: X(m) }}>{moisCourt(versIso(m))}</span>)}
+            <b className="pla-auj" style={{ left: Math.min(Math.max(88, X(auj)), Math.max(88, largeur - 88)) }}>Aujourd’hui, {jourMois(versIso(auj))}</b></div>
           <svg className="pla-fond" style={{ left: nom }} width={largeur} height={tri.length * H} aria-hidden="true">
             {lundis.map((j) => <line key={`s${j}`} x1={X(j)} x2={X(j)} y1={0} y2={tri.length * H} stroke="#efe9dc" />)}
             {mois.map((m) => <line key={m} x1={X(m)} x2={X(m)} y1={0} y2={tri.length * H} stroke="#d6cdbb" />)}
@@ -122,7 +123,7 @@ function VueFrise({ l, plan, auj, ouvrir, changer }: PropsVue) {
               const x1 = X(am.fin + 1); const x2 = X(x.debut); const mx = Math.max(x1 + 4, Math.min(x2 - 4, x1 + 8));
               return <path key={d + x.tache.id} d={`M${x1} ${k * H + H / 2}H${mx}V${i * H + H / 2}H${Math.max(x2, mx)}`} fill="none" stroke="#8a8172" strokeWidth="1.2" />;
             }))}
-            <line x1={X(auj)} x2={X(auj)} y1={0} y2={tri.length * H} stroke="#17130c" strokeWidth="2" strokeDasharray="4 3" />
+            <line x1={X(auj)} x2={X(auj)} y1={0} y2={tri.length * H} stroke="#1a7a3c" strokeWidth="2.5" />
           </svg>
           <ol>{tri.map((x) => {
             const t = x.tache; const g = geste?.id === t.id ? geste : null; const jalon = t.type === 'jalon';
@@ -142,7 +143,7 @@ function VueFrise({ l, plan, auj, ouvrir, changer }: PropsVue) {
           })}</ol>
         </div>
       </div></div>
-      <p className="ate-note">Le trait en pointillés marque aujourd’hui. Glissez une barre pour changer sa date, son bord droit pour changer sa durée. Cliquez pour l’ouvrir. Une tâche en retard décale celles qui l’attendent.</p>
+      <p className="ate-note">Le trait vert marque aujourd’hui. Glissez une barre pour changer sa date, son bord droit pour changer sa durée. Cliquez pour l’ouvrir. Une tâche en retard décale celles qui l’attendent.</p>
     </>
   );
 }

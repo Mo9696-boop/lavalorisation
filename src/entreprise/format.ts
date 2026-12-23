@@ -21,6 +21,7 @@ const dUtc = (iso: string) => new Date(`${iso.length === 7 ? `${iso}-01` : iso.s
 const valide = (iso: string) => /^\d{4}-\d{2}(-\d{2})?/.test(iso);
 export const dateLongue = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^1 /, '1er ') : '');
 export const dateCourte = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }) : '');
+export const jourMois = (iso: string) => dateLongue(iso).replace(/ \d{4}$/, '');
 export const moisLong = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
 export const moisCourt = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateString('fr-FR', { month: 'short', year: '2-digit', timeZone: 'UTC' }) : '');
 export const pluriel = (n: number, un: string, plusieurs = `${un}s`) => `${nombre(n)}\u00a0${Math.abs(n) < 2 ? un : plusieurs}`;
