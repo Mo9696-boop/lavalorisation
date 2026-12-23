@@ -164,7 +164,7 @@ export function ComparaisonSegments({ p }: { p: Projet }) {
   ];
   return (
     <div className="ate-defile"><table className="ate-table">
-      <thead><tr><th scope="col">Critère</th>{p.segments.map((s) => <th key={s.id} scope="col">{s.nom || 'Segment sans nom'}{s.id === p.segmentPrincipal && ' (principal)'}</th>)}</tr></thead>
+      <thead><tr><th scope="col">Critère</th>{p.segments.map((s) => <th key={s.id} scope="col">{s.nom || 'Groupe sans nom'}{s.id === p.segmentPrincipal && ' (principal)'}</th>)}</tr></thead>
       <tbody>{L.map(([n, f]) => <tr key={n}><th scope="row">{n}</th>{p.segments.map((s) => <td key={s.id} className={f(s) ? '' : 'sc-vide'}>{f(s) || A_RENSEIGNER}</td>)}</tr>)}</tbody>
     </table></div>
   );

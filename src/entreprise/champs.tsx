@@ -14,7 +14,8 @@ export interface Atelier {
   /** Même chose pour une suppression : propose « Annuler » pendant quelques secondes. */
   retirer: (quoi: string, f: (d: Projet) => void) => void;
   dire: (message: string) => void;
-  aller: (m: CleModule) => void;
+  /** `suite` : une place dans l'écran, par exemple le numéro d'une question. */
+  aller: (m: CleModule, suite?: string) => void;
   donnees: DonneesAtelier | null;
   erreurDonnees: boolean;
   garder: (r: Omit<RessourceGardee, 'id'>) => void;
@@ -130,7 +131,14 @@ export function Curseur({ l, v, ch, min, max, pas = 1, dit }: { l: string; v: nu
 
 /* ------------------------------------------------------------------ */
 
-export function Bloc({ titre, intro, children, id, action }: { titre?: string; intro?: ReactNode; children: ReactNode; id?: string; action?: ReactNode }) {
+/** `repli` : bloc fermé au départ, avec la phrase qui dit à quoi il sert. */
+export function Bloc({ titre, intro, children, id, action, repli }: { titre?: string; intro?: ReactNode; children: ReactNode; id?: string; action?: ReactNode; repli?: string }) {
+  if (repli) return (
+    <details className="ate-bloc ate-repli" id={id}>
+      <summary><h3>{titre}</h3><span>{repli}</span></summary>
+      <div>{action}{intro && <p className="ate-intro">{intro}</p>}{children}</div>
+    </details>
+  );
   return (
     <section className="ate-bloc" id={id}>
       {titre && <header><h3>{titre}</h3>{action}</header>}
@@ -140,6 +148,8 @@ export function Bloc({ titre, intro, children, id, action }: { titre?: string; i
   );
 }
 export const Grille = ({ children }: { children: ReactNode }) => <div className="ate-grille">{children}</div>;
+/** Les champs dont on peut se passer pour commencer. */
+export const Plus = ({ children, titre = 'Préciser (facultatif)' }: { children: ReactNode; titre?: string }) => <details className="ate-plus"><summary>{titre}</summary><div>{children}</div></details>;
 export const Avis = ({ ton = 'info', children }: { ton?: 'info' | 'attention'; children: ReactNode }) => <div className={`ate-avis ate-avis--${ton}`}>{children}</div>;
 /** Un écran sans données : ce qui manque, et le bouton pour aller le remplir. */
 export function Vide({ children, vers }: { children: ReactNode; vers?: [CleModule, string] }) {
@@ -189,3 +199,14 @@ export function Lien({ url, children }: { url: string; children: ReactNode }) {
   return <a href={url} target="_blank" rel="noopener">{children}<span className="ate-cache"> (nouvel onglet)</span></a>;
 }
 export const titreOu = (t: string, repli: string) => majuscule(t.trim()) || repli;
+
+/** Une fenêtre par-dessus la page : Échap ou un clic dehors la ferme. */
+export function Fenetre({ titre, fermer, children }: { titre: string; fermer: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { ref.current?.showModal(); }, []);
+  return (
+    <dialog ref={ref} className="ate-fenetre" aria-label={titre} onClose={fermer} onClick={(e) => e.target === ref.current && ref.current?.close()}>
+      <div><header><h2>{titre}</h2><button type="button" className="ate-btn" onClick={() => ref.current?.close()}>Fermer</button></header>{children}</div>
+    </dialog>
+  );
+}

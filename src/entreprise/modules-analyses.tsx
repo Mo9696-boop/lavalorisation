@@ -1,4 +1,5 @@
 /** Écrans « Analyses » (sensibilité, tirages, décisions, capital) et « Risques ». */
+import { Profil } from './profil.tsx';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { docVide, INCERTITUDE_DEPART, neuf, nouvelId, type CategorieTache, type Risque } from './modele.ts';
 import { appliquer, simuler, verifierCapital, type Inclure } from './finance.ts';
@@ -118,6 +119,7 @@ export function Analyses() {
           </>
         )}
       </Bloc>
+      <Bloc titre="Ce qui est déjà renseigné" repli="Un graphique par sujet : projet, clients, argent, équipe…"><Profil /></Bloc>
     </>
   );
 }
@@ -165,7 +167,7 @@ export function Risques() {
               </div>
               <Zone l="Votre réponse" lignes={2} v={r.reponse} ch={(reponse) => U({ reponse })} aide="Ce que vous faites pour l’éviter, ou pour en limiter l’effet." />
               <Grille><Choix l="Sujet" v={r.domaine} ch={(domaine) => U({ domaine })} options={CATEGORIES_TACHE} /><Texte l="Qui le suit" v={r.responsable} ch={(responsable) => U({ responsable })} /><Choix l="État" v={r.statut} ch={(statut) => U({ statut })} options={{ ouvert: 'Ouvert', traite: 'Traité' }} /></Grille>
-              {r.reponse && <button type="button" className="ate-btn" onClick={() => { maj((d) => ajouterTache(d, { titre: r.reponse.slice(0, 120), description: `Réponse au risque : ${r.titre}`, categorie: r.domaine, duree: 14 })); dire('Réponse ajoutée à la feuille de route.'); }}>Ajouter la réponse à ma feuille de route</button>}
+              {r.reponse && <button type="button" className="ate-btn" onClick={() => { maj((d) => ajouterTache(d, { titre: r.reponse.slice(0, 120), description: `Réponse au risque : ${r.titre}`, categorie: r.domaine, duree: 14 })); dire('Réponse ajoutée au planning.'); }}>Ajouter la réponse à mon planning</button>}
             </>
           )} />
       </Bloc>

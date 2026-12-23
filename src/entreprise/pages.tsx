@@ -5,7 +5,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Format } from './modele.ts';
-import { FORMATS, NATURES, sectionsChoisies, sensibilite, texteDe, type Bloc, type Contexte, type Section } from './documents.ts';
+import { FORMATS, sousTitreDe, NATURES, sectionsChoisies, sensibilite, texteDe, type Bloc, type Contexte, type Section } from './documents.ts';
 import { morceaux, paginer, type Mesure } from './pagination.ts';
 import { Canevas, Chemin, Gantt, Maturite, Organigramme, Trl } from './schemas.tsx';
 import { GrapheCouts, GrapheEquipe, GrapheFinancements, GrapheRevenus, GrapheTresorerie } from './modules-simulation.tsx';
@@ -125,7 +125,7 @@ export function PagesDoc({ format, c, edition, dire }: { format: Format; c: Cont
   }, [u, liste, polices, diapo]);
 
   const titre = cfg.titre || p.nom || 'Projet sans nom';
-  const sousTitre = cfg.sousTitre || FORMATS[format].sousTitre;
+  const sousTitre = cfg.sousTitre || sousTitreDe(format, p);
   const couverture = diapo || format === 'dossier';
   const sommaire = format === 'dossier';
   const avant = (couverture ? 1 : 0) + (sommaire ? 1 : 0);

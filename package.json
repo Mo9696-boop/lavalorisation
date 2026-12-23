@@ -8,7 +8,7 @@
     "build": "astro build && pagefind --site dist && node scripts/netlify-fichiers.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "tests": "node --test tests/entreprise/analyse.test.ts tests/entreprise/calculs.test.ts tests/entreprise/documents.test.ts tests/entreprise/pagination.test.ts tests/entreprise/pptx.test.ts",
+    "tests": "node --test tests/entreprise/analyse.test.ts tests/entreprise/calculs.test.ts tests/entreprise/documents.test.ts tests/entreprise/guidage.test.ts tests/entreprise/logique.test.ts tests/entreprise/pagination.test.ts tests/entreprise/pptx.test.ts",
     "check-liens": "node scripts/check-liens.mjs",
     "verifier-sirene": "node scripts/verifier-sirene.mjs",
     "check-labels": "node scripts/check-labels.mjs",

@@ -1,7 +1,7 @@
 /** Vue « Studio de présentation » : schémas du projet, documents, versions. */
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { docVide, donneesSeules, empreinte, nouvelId, type DocConfig, type Format, type Projet } from './modele.ts';
-import { contexte, FORMATS, sections, sectionsChoisies, texteDe } from './documents.ts';
+import { contexte, FORMATS, sousTitreDe, sections, sectionsChoisies, texteDe } from './documents.ts';
 import { Avis, Bloc, Case, Choix, Texte, Vide, useAtelier } from './champs.tsx';
 import { Canevas, Chemin, Gantt, Maturite, Organigramme, Trl } from './schemas.tsx';
 import { useLargeur } from './graphes.tsx';
@@ -17,7 +17,7 @@ import { dateCourte, dateLongue, pluriel } from './format.ts';
 /* Visualiser mon projet                                                */
 /* ================================================================== */
 
-const VUES = { chemin: 'Du labo au marché', maturite: 'Maturité', equipe: 'Équipe', modele: 'Modèle économique', finances: 'Finances', calendrier: 'Calendrier', synthese: 'Synthèse' };
+const VUES = { chemin: 'De l’idée au marché', maturite: 'Maturité', equipe: 'Équipe', modele: 'Modèle économique', finances: 'Finances', calendrier: 'Calendrier', synthese: 'Synthèse' };
 export function Visuel() {
   const { p, aller, dire } = useAtelier();
   const [vue, setVue] = useState<keyof typeof VUES>('chemin');
@@ -136,7 +136,7 @@ export function Studio() {
           <div className="ate-reglages">
             <details className="ate-plus" open><summary>Titre et mentions</summary>
               <Texte l="Titre" v={cfg.titre} ch={(v) => C((x) => { x.titre = v; })} ph={p.nom || 'Nom du projet'} max={90} />
-              <Texte l="Sous-titre" v={cfg.sousTitre} ch={(v) => C((x) => { x.sousTitre = v; })} ph={FORMATS[format].sousTitre} max={140} />
+              <Texte l="Sous-titre" v={cfg.sousTitre} ch={(v) => C((x) => { x.sousTitre = v; })} ph={sousTitreDe(format, p)} max={140} />
               <Texte l="Mention de confidentialité" v={cfg.confidentialite} ch={(v) => C((x) => { x.confidentialite = v; })} options={['Confidentiel', 'Diffusion restreinte', 'Document de travail']} max={80} aide="La mention informe le lecteur. Elle ne remplace pas un accord de confidentialité." />
               <Choix l="Scénario financier" v={cfg.scenario} ch={(v) => C((x) => { x.scenario = v; })} options={{ reference: 'Scénario de référence', ...Object.fromEntries(inst.donnees.scenarios.map((s) => [s.id, s.nom])) }} />
               <div className="ch"><label htmlFor="logo-projet">Logo du projet</label><input id="logo-projet" type="file" accept="image/png,image/jpeg,image/webp" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { const u = await reduireLogo(f); maj((d) => { d.logo = u; }); } catch { dire('Cette image est illisible. Essayez un PNG ou un JPEG.'); } }} />

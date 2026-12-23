@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { projetVide, neuf } from '../../src/entreprise/modele.ts';
+import { entreeDe, simuler } from '../../src/entreprise/finance.ts';
+import { argentEnClair, estVierge, etapeIci, etapes, QUESTIONS, questionsPour, reponseA } from '../../src/entreprise/parcours.ts';
+import { projetComplet } from './projet-complet.ts';
+
+test('huit étapes ; les questions sur les droits suivent l’origine du projet', () => {
+  assert.deepEqual(QUESTIONS.slice(0, 2).map((q) => q.cle), ['nom', 'nature']);
+  for (const nature of ['recherche', 'logiciel', 'idee', 'besoin'] as const) {
+    const p = projetVide(''); p.nature = nature; const l = etapes(p);
+    assert.deepEqual(l.map((e) => e.cle), ['idee', 'clients', 'protection', 'ventes', 'argent', 'aides', 'planning', 'dossier']);
+    assert.ok(l.every((e) => e.questions.length >= 1 && e.questions.length <= 4 && e.modules.length > 0));
+    assert.deepEqual(l[2].questions.map((q) => q.cle), [nature === 'recherche' ? 'droits' : 'propriete']);
+  }
+});
+test('projet vide : vierge, rien de rempli, on est à la première étape', () => {
+  const p = projetVide('');
+  assert.ok(estVierge(p)); assert.ok(etapes(p).every((e) => e.faites === 0 && !e.finie)); assert.equal(etapeIci(p)?.cle, 'idee');
+  assert.ok(QUESTIONS.every((q) => reponseA(q.cle, p) === ''));
+});
+test('le prix n’est demandé que si une vente est prévue', () => {
+  const p = projetVide('');
+  assert.ok(!questionsPour(p).some((q) => q.cle === 'prix'));
+  p.finance.revenus.push(neuf.revenu());
+  assert.ok(questionsPour(p).some((q) => q.cle === 'prix'));
+});
+test('« vous êtes ici » avance quand une étape est remplie, dans n’importe quel ordre', () => {
+  const p = projetVide(''); p.finance.tresorerieInitiale = 0; p.finance.depenses.push({ ...neuf.depense(), montant: 700 });
+  assert.ok(etapes(p).find((e) => e.cle === 'argent')!.finie); assert.equal(etapeIci(p)?.cle, 'idee');
+  Object.assign(p, { nom: 'P', nature: 'logiciel' }); p.resultat.description = 'Une application'; p.resultat.stade = 'maturation';
+  assert.equal(etapeIci(p)?.cle, 'clients'); assert.match(reponseA('depenses', p), /700.€ par mois/);
+});
+test('projet complet : chaque étape remplie a une réponse à montrer', () => {
+  const p = projetComplet(); const r = simuler(entreeDe(p), 'confirmes');
+  for (const e of etapes(p)) for (const q of e.questions) if (q.repondu(p)) { const v = reponseA(q.cle, p); assert.ok(v, q.cle); assert.doesNotMatch(v, /undefined|null|NaN/); }
+  assert.match(argentEnClair(p, r).apres, /67.500.€/);
+});
+test('pas assez d’argent pour le premier mois : dit en clair', () => {
+  const p = projetVide(''); p.finance.tresorerieInitiale = 0; p.equipe.push({ ...neuf.membre(), statut: 'present', cout: 3000 });
+  const a = argentEnClair(p, simuler(entreeDe(p), 'confirmes'));
+  assert.equal(`${a.avant} ${a.gros}`, 'Vous n’avez pas encore de quoi payer vos dépenses du premier mois');
+  assert.match(a.apres, /108.000.€/);
+});
+
+/* ---------- L'argent : la phrase suit les chiffres saisis ---------- */
+const comptes = (caisse: number, depense: number, vente?: { prix: number; volume: number; debut: number; croissance?: number }) => {
+  const p = projetVide(''); p.finance.tresorerieInitiale = caisse; p.finance.depenses.push({ ...neuf.depense(), montant: depense });
+  if (vente) p.finance.revenus.push({ ...neuf.revenu(), modele: 'vente', evolution: 'unites', croissance: 0, delai: 0, ...vente });
+  const a = argentEnClair(p, simuler(entreeDe(p), 'confirmes'));
+  return { ...a, tout: `${a.avant} ${a.gros}. ${a.apres}`.replace(/[\u00a0\u202f]/g, ' ') };
+};
+test('gagner plus que dépenser : on dit le surplus, jamais un manque', () => {
+  const a = comptes(0, 700, { prix: 250, volume: 20, debut: 1 });
+  assert.equal(a.ton, 'bien'); assert.match(a.tout, /vous gagnez 154 800 € de plus que vos dépenses/); assert.match(a.tout, /dès le premier mois/); assert.doesNotMatch(a.tout, /manque/);
+});
+test('ventes plus tard : le manque s’arrête quand les ventes couvrent les dépenses', () => {
+  const a = comptes(0, 700, { prix: 250, volume: 20, debut: 9 });
+  assert.equal(a.ton, 'attention'); assert.match(a.tout, /Vos ventes couvrent vos dépenses à partir de/); assert.match(a.tout, /il vous manque 5 600 €/); assert.match(a.tout, /Au bout de trois ans, il vous reste/);
+});
+test('sans vente : ce qui manque, ou ce qui reste', () => {
+  assert.match(comptes(1000, 700).tout, /Aucune vente n’est comptée/);
+  assert.match(comptes(100000, 700).tout, /suffit pour les trois ans simulés.*il vous reste 74 800 €/i);
+});

@@ -8,6 +8,7 @@
  *  - un paragraphe a une clé : le porteur peut le réécrire, et l'outil sait
  *    dire que les données ont changé depuis (`texteDe`).
  */
+import { deRecherche, phraseStade } from './nature.ts';
 import type { DocConfig, Format, Leviers, Projet, Scenario } from './modele.ts';
 import { LEVIERS_NEUTRES } from './modele.ts';
 import { appliquer, entreeDe, simuler, tailleMarche, diluer, verifierCapital, type Resultat } from './finance.ts';
@@ -46,6 +47,9 @@ export const FORMATS: Record<Format, { nom: string; dit: string; titre: string; 
   presentation: { nom: 'Présentation', dit: 'Jusqu’à 12 diapositives pour l’oral, et deux annexes. PDF ou PowerPoint.', titre: 'Présentation du projet', sousTitre: 'Du résultat de recherche à l’entreprise' },
   feuille: { nom: 'Feuille de route', dit: 'Actions, délais, jalons, calendrier.', titre: 'Feuille de route', sousTitre: 'Actions, délais et jalons du projet' },
 };
+
+/** Le sous-titre proposé : on n'annonce pas une recherche qui n'existe pas. */
+export const sousTitreDe = (f: Format, p: Projet) => (deRecherche(p) || f === 'feuille' ? FORMATS[f].sousTitre : f === 'fiche' ? 'Présentation du projet' : 'De l’idée à l’entreprise');
 
 /* ------------------------------------------------------------------ */
 /* Petits outils de langue                                              */
@@ -122,7 +126,7 @@ const pres = {
   origine: (p: Projet) => joindre(
     p.nom && `${p.nom} est un projet${p.domaine ? ` du domaine « ${p.domaine} »` : ''}${p.region ? `, situé en région ${p.region}` : ''}.`,
     p.etablissement && `Il s’appuie sur des travaux menés dans l’établissement ou le laboratoire suivant : ${sansPoint(p.etablissement)}.`,
-    p.resultat.type && p.resultat.description ? `Le résultat scientifique est de type « ${p.resultat.type.toLowerCase()} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
+    p.resultat.type && p.resultat.description ? `${deRecherche(p) ? 'Le résultat scientifique' : 'Le projet'} est de type « ${p.resultat.type.toLowerCase()} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
   ),
   probleme: (p: Projet) => phrase(p.resultat.probleme),
   solution: (p: Projet) => phrase(p.resultat.solution),
@@ -131,7 +135,7 @@ const pres = {
     const st = STADES_PROJET.find((s) => s.cle === r.stade);
     const oui = { oui: 'existe', 'en-cours': 'est en cours', non: 'n’existe pas à ce jour' } as const;
     return joindre(
-      st && `Le porteur situe le projet au stade « ${st.nom} ».`,
+      st && (deRecherche(p) ? `Le porteur situe le projet au stade « ${st.nom} ».` : `Où en est le projet, selon le porteur : « ${phraseStade(p)} ».`),
       r.trl !== null && `Il estime sa maturité technologique au niveau TRL ${r.trl} sur 9 (${TRL[r.trl - 1].titre.toLowerCase()}).`,
       r.trl === null && r.trlInconnu && 'Le niveau TRL n’est pas connu du porteur.',
       r.preuveConcept && `La preuve de concept ${oui[r.preuveConcept]}.`,
@@ -333,7 +337,7 @@ function fiche(c: Contexte): Section[] {
       { v: p.resultat.trl !== null ? `TRL ${p.resultat.trl}` : 'À renseigner', l: 'maturité déclarée' }, { v: String(p.entretiens.length), l: p.entretiens.length > 1 ? 'entretiens clients' : 'entretien client' },
       { v: String(p.equipe.filter((m) => m.statut === 'present').length), l: 'dans l’équipe' }, { v: c.sans.besoin > 0 ? euros(c.sans.besoin) : p.montantRecherche ? euros(p.montantRecherche) : 'À renseigner', l: c.sans.besoin > 0 ? 'besoin calculé' : 'montant recherché' },
     ] }] },
-    { id: 'origine', titre: 'Origine scientifique', blocs: P('origine', pres.origine(p)) },
+    { id: 'origine', titre: deRecherche(p) ? 'Origine scientifique' : 'Le projet en bref', blocs: P('origine', pres.origine(p)) },
     { id: 'probleme', titre: 'Problème', blocs: p.resultat.probleme ? P('probleme', pres.probleme(p)) : [manque('Le problème visé n’est pas décrit.')] },
     { id: 'solution', titre: 'Solution', blocs: P('solution', pres.solution(p)) },
     { id: 'clients', titre: 'Clients envisagés', nature: 'hypothese', blocs: s ? P('clients', joindre(phrase(s.nom), s.besoin && `Leur besoin : ${minuscule(phrase(s.besoin))}`, s.solutionActuelle && `Aujourd’hui : ${minuscule(phrase(s.solutionActuelle))}`, `État : ${STATUTS_SEGMENT[s.statut].toLowerCase()}.`)) : [manque('Aucun groupe de clients n’est décrit.')] },
@@ -367,7 +371,7 @@ function dossier(c: Contexte): Section[] {
   ];
   return [
     { id: 'resume', titre: 'Résumé', nature: 'declare', blocs: [...P('resume', resume(c)), ...P('valeur', proposition(p) ?? ''), { t: 'schema', id: 'chemin' }, ...(manques.length ? [manque(`Informations importantes non renseignées à ce jour : ${enumerer(manques.map(minuscule))}.`)] : [])] },
-    { id: 'science', titre: 'Le projet scientifique', nature: 'declare', blocs: [...P('origine', pres.origine(p)), ...(p.resultat.demontre ? [{ t: 'h', texte: 'Ce qui est démontré, selon le porteur' } as Bloc, ...P('demontre', phrase(p.resultat.demontre))] : [])] },
+    { id: 'science', titre: deRecherche(p) ? 'Le projet scientifique' : 'Le projet', nature: 'declare', blocs: [...P('origine', pres.origine(p)), ...(p.resultat.demontre ? [{ t: 'h', texte: 'Ce qui est démontré, selon le porteur' } as Bloc, ...P('demontre', phrase(p.resultat.demontre))] : [])] },
     { id: 'probleme', titre: 'Problème et solution', nature: 'declare', blocs: [...P('probleme', pres.probleme(p)), ...P('solution', pres.solution(p))] },
     { id: 'maturite', titre: 'Maturité du projet', nature: 'declare', blocs: p.resultat.stade || p.resultat.trl !== null || p.resultat.trlInconnu ? [...P('maturite', pres.maturite(p)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), { t: 'schema', id: 'maturite' }] : [manque('La maturité technologique n’est pas renseignée.')] },
     { id: 'marche', titre: 'Marché et solutions existantes', nature: 'hypothese', blocs: [
@@ -422,7 +426,7 @@ function presentation(c: Contexte): Section[] {
   return [
     { id: 'probleme', titre: 'Le problème', blocs: [...P('probleme', pres.probleme(p)), ...L([!!s?.solutionActuelle && `Aujourd’hui : ${minuscule(phrase(s.solutionActuelle))}`, !!s?.limites && `Limites : ${minuscule(phrase(s.limites))}`, !!s?.consequence && `Conséquence : ${minuscule(phrase(s.consequence))}`])] },
     { id: 'solution', titre: 'La solution', blocs: [...P('solution', pres.solution(p)), ...P('valeur', proposition(p) ?? ''), ...(p.resultat.solution && s?.nom ? [{ t: 'schema', id: 'chemin' } as Bloc] : [])] },
-    { id: 'origine', titre: 'L’origine scientifique', nature: 'declare', blocs: [...P('origine', phrase(p.resultat.description)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), ...P('demontre', p.resultat.demontre ? `Démontré, selon le porteur : ${minuscule(phrase(p.resultat.demontre))}` : '')] },
+    { id: 'origine', titre: deRecherche(p) ? 'L’origine scientifique' : 'Le projet', nature: 'declare', blocs: [...P('origine', phrase(p.resultat.description)), ...(p.resultat.trl !== null ? [{ t: 'schema', id: 'trl' } as Bloc] : []), ...P('demontre', p.resultat.demontre ? `Démontré, selon le porteur : ${minuscule(phrase(p.resultat.demontre))}` : '')] },
     { id: 'marche', titre: 'Le marché', nature: 'hypothese', blocs: t.accessible !== null ? [{ t: 'chiffres', items: [...(t.total !== null ? [{ v: euros(t.total), l: 'marché total estimé, par an' }] : []), { v: euros(t.accessible), l: 'marché accessible estimé' }, ...(t.vise !== null ? [{ v: euros(t.vise), l: `visé (${pourcent(p.marche.partVisee!, 1)} des clients)` }] : [])] }, ...(place(p) ? [{ t: 'visuel', id: 'positionnement', items: [...solutions, 'Marché : estimation du porteur, nombre de clients × revenu annuel par client.'] } as Bloc] : [...P('marche', 'Estimation du porteur : nombre de clients × revenu annuel par client.'), ...L(solutions)])] : [] },
     { id: 'validation', titre: 'Ce que dit le terrain', nature: 'documente', blocs: p.entretiens.length ? [{ t: 'chiffres', items: [{ v: String(p.entretiens.length), l: p.entretiens.length > 1 ? 'entretiens menés' : 'entretien mené' }, ...([['soutenue', 'soutenue'], ['contredite', 'contredite']] as const).map(([st, mot]) => { const n = p.hypotheses.filter((h) => h.statut === st).length; return { v: String(n), l: n > 1 ? `hypothèses ${mot}s` : `hypothèse ${mot}` }; })] }, ...L(p.hypotheses.slice(0, 4).map((h) => !!h.enonce && `${phrase(h.enonce)} ${STATUTS_HYPOTHESE[h.statut]}.`))] : [] },
     { id: 'modele', titre: 'Le modèle économique', nature: 'hypothese', blocs: p.finance.revenus.length ? [...P('modele', pres.modele(p)), ...(sans.annees.some((a) => a.encaisse > 0) ? [{ t: 'graph', id: 'revenus-depenses' } as Bloc] : [])] : [] },

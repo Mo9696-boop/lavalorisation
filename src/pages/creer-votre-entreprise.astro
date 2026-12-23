@@ -4,14 +4,14 @@ import SectionPage from '../layouts/SectionPage.astro';
 import { CLE_PROJET } from '../entreprise/stockage.ts';
 
 const A = '/creer-votre-entreprise/atelier';
-const DEPARTS = [
-  { depart: 'resultat', titre: 'Je pars d’un résultat de recherche', texte: 'Vous décrivez votre résultat, puis cherchez qui en a besoin.' },
-  { depart: 'idee', titre: 'J’ai déjà une idée de start-up', texte: 'Vous commencez par vos clients et votre proposition de valeur.' },
-  { depart: 'en-cours', titre: 'J’ai déjà un projet en cours', texte: 'Vous arrivez au tableau de bord et complétez ce que vous savez.' },
+const TEMPS = [
+  { titre: 'Voyez tout le parcours', texte: 'Donnez un nom à votre projet : ses huit étapes apparaissent sur une ligne, de l’idée au dossier.' },
+  { titre: 'Entrez dans une étape', texte: 'Répondez à une à quatre questions courtes. Vous pouvez passer celles que vous ne savez pas, et prendre les étapes dans l’ordre que vous voulez.' },
+  { titre: 'Revenez à la vue d’ensemble', texte: 'La ligne montre ce que vous avez rempli : vos clients, vos ventes, votre argent, vos aides et vos dates. Bougez les curseurs pour tester vos chiffres.' },
 ];
 const ETAPES = [
-  { titre: 'Décrivez votre projet', texte: 'Le résultat scientifique, les clients, la concurrence, la propriété intellectuelle, l’équipe et le modèle économique.' },
-  { titre: 'Suivez votre tableau de bord', texte: 'La trésorerie, les dépenses, les risques, le calendrier et la suite à donner, en graphiques sur un seul écran.' },
+  { titre: 'Décrivez votre projet', texte: 'L’idée ou le résultat de recherche, les clients, la concurrence, la propriété intellectuelle, l’équipe et le modèle économique.' },
+  { titre: 'Voyez tout en graphiques', texte: 'La trésorerie, les dépenses, les risques et le calendrier, sur un seul écran.' },
   { titre: 'Testez vos chiffres', texte: 'Trois ans de trésorerie, cinq cents simulations à la fois, et les décisions qui la remontent le plus.' },
   { titre: 'Cherchez de nouvelles idées', texte: 'Des usages, des clients et des partenaires proposés à partir de vos réponses, avec un premier essai pour chacun.' },
   { titre: 'Trouvez des aides et des contacts', texte: 'Les financements, les structures, les guides et les formations du site, triés pour votre projet.' },
@@ -26,31 +26,34 @@ const ETAPES = [
   gabarit={false}
 >
   <div class="page">
-    <section class="prive" aria-labelledby="t-prive">
-      <h2 id="t-prive">Votre projet reste privé</h2>
-      <p><b>LaValorisation.com ne reçoit rien de ce que vous écrivez.</b> Il n’y a ni compte, ni base de données. Votre projet est gardé dans votre navigateur, sur votre appareil, et vous pouvez l’effacer à tout moment.</p>
-      <p>Sur un ordinateur partagé, exportez votre projet puis supprimez-le avant de partir. Et si votre invention n’est pas encore protégée, décrivez-la sans ses détails techniques : l’outil n’en a pas besoin.</p>
-    </section>
-
     <section class="reprise" id="reprise" hidden aria-labelledby="t-reprise">
       <h2 id="t-reprise">Votre projet est ici</h2>
       <p><b id="reprise-nom"></b> est enregistré dans ce navigateur.</p>
       <a class="bouton bouton--primaire" href={A}>Reprendre mon projet</a>
     </section>
 
-    <section id="departs" aria-labelledby="t-depart">
-      <h2 id="t-depart">D’où partez-vous ?</h2>
-      <ul class="departs">
-        {DEPARTS.map((d) => (
-          <li><a class="presse" href={`${A}?depart=${d.depart}`}><b>{d.titre}</b><span>{d.texte}</span></a></li>
-        ))}
-      </ul>
+    <section id="departs" class="depart" aria-labelledby="t-depart">
+      <h2 id="t-depart">Commencez par donner un nom à votre projet</h2>
+      <p>Une question à la fois. Il n’y a pas de compte à créer et vous pouvez vous arrêter quand vous voulez : votre projet vous attend ici.</p>
+      <a class="bouton bouton--primaire" href={A}>Commencer mon projet</a>
     </section>
 
     <section aria-labelledby="t-usage">
-      <h2 id="t-usage">Comment s’en servir</h2>
-      <ol class="etapes">{ETAPES.map((e) => <li><b>{e.titre}</b><span>{e.texte}</span></li>)}</ol>
-      <p class="note">Vous pouvez commencer par n’importe quelle étape et laisser des cases vides. Le tableau de bord vous propose quoi faire ensuite et explique pourquoi.</p>
+      <h2 id="t-usage">Comment ça se passe</h2>
+      <ol class="etapes">{TEMPS.map((e) => <li><b>{e.titre}</b><span>{e.texte}</span></li>)}</ol>
+    </section>
+
+    <section class="prive" aria-labelledby="t-prive">
+      <h2 id="t-prive">Votre projet reste privé</h2>
+      <p><b>LaValorisation.com ne reçoit rien de ce que vous écrivez.</b> Il n’y a ni compte, ni base de données. Votre projet est gardé dans votre navigateur, sur votre appareil, et vous pouvez l’effacer à tout moment.</p>
+      <p>Sur un ordinateur partagé, exportez votre projet puis supprimez-le avant de partir. Et si votre invention n’est pas encore protégée, décrivez-la sans ses détails techniques : l’outil n’en a pas besoin.</p>
+    </section>
+
+    <section>
+      <details class="tout">
+        <summary>Tout ce que l’outil peut faire</summary>
+        <ul>{ETAPES.map((e) => <li><b>{e.titre}.</b> {e.texte}</li>)}</ul>
+      </details>
     </section>
 
     <section aria-labelledby="t-limites">
@@ -75,20 +78,18 @@ const ETAPES = [
 <style>
   .page { display: grid; gap: var(--e-12); padding-block: var(--e-8) var(--e-16); }
   h2 { font-family: var(--f-titre); font-size: var(--t-2xl); line-height: var(--i-titre); margin: 0 0 var(--e-4); }
-  .departs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--e-5); }
-  .departs a { height: 100%; padding: var(--e-5); display: grid; align-content: start; gap: var(--e-2); }
-  .departs b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }
-  .departs span { color: var(--n-700); }
+  .depart > p { margin: 0 0 var(--e-5); max-width: var(--mesure-prose); font-size: var(--t-md); }
   .prive { border: var(--trait) solid var(--encre); border-radius: var(--r-brut); background: var(--n-0); padding: var(--e-5) var(--e-6); }
   .prive h2 { font-size: var(--t-xl); margin-bottom: var(--e-2); }
   .prive p { margin: 0; max-width: var(--mesure-prose); }
   .prive p + p { margin-top: var(--e-2); color: var(--n-700); }
-  .note { margin: var(--e-4) 0 0; color: var(--n-700); }
   .reprise p { margin: 0 0 var(--e-4); }
-  .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--e-6); }
+  .etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--e-6); }
   .etapes li { counter-increment: etape; border-top: var(--trait) solid var(--encre); padding-top: var(--e-3); display: grid; align-content: start; gap: var(--e-1); }
   .etapes b { font-family: var(--f-titre); font-size: var(--t-lg); line-height: 1.25; }
   .etapes b::before { content: counter(etape) '. '; }
+  .tout summary { font-family: var(--f-titre); font-size: var(--t-xl); font-weight: 700; cursor: pointer; }
+  .tout ul { margin: var(--e-4) 0 0; padding-left: 1.25rem; display: grid; gap: var(--e-2); max-width: var(--mesure-prose); }
   .lien { color: var(--primaire-texte); }
   .limites { margin: 0; max-width: var(--mesure-prose); }
 </style>

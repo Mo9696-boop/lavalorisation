@@ -30,7 +30,8 @@ export type CleSource = keyof typeof SOURCES;
 
 export const DOMAINES = [
   'Santé et biotechnologies', 'Numérique et logiciel', 'Intelligence artificielle et données', 'Matériaux et chimie', 'Énergie', 'Environnement et eau',
-  'Agriculture et alimentation', 'Physique, optique et instrumentation', 'Électronique et quantique', 'Mécanique et procédés', 'Aéronautique et spatial', 'Sciences humaines et sociales', 'Autre domaine',
+  'Agriculture et alimentation', 'Physique, optique et instrumentation', 'Électronique et quantique', 'Mécanique et procédés', 'Aéronautique et spatial', 'Défense et sécurité',
+  'Tourisme, hôtellerie et restauration', 'Commerce et services', 'Bâtiment et immobilier', 'Transport et mobilité', 'Culture, éducation et loisirs', 'Sciences humaines et sociales', 'Autre domaine',
 ];
 /** `ben` : les bénéficiaires des fiches de financement que ce profil recouvre. */
 export const PORTEURS: { cle: string; nom: string; ben: string[] }[] = [
@@ -113,6 +114,13 @@ export const QUESTIONS_PI: { cle: 'origine' | 'plusieurs' | 'declaration' | 'pub
   { cle: 'titulaire', q: 'Savez-vous à qui appartiennent les droits ?', aide: 'Le titulaire est écrit sur le titre, le contrat ou la déclaration.' },
   { cle: 'licence', q: 'Envisagez-vous une licence entre le titulaire et l’entreprise ?', aide: 'Elle autorise l’entreprise à exploiter le résultat sans en devenir propriétaire.' },
   { cle: 'tiers', q: 'Utilisez-vous des éléments qui appartiennent à d’autres ?', aide: 'Brevets, logiciels, données ou matériel obtenus par un contrat.' },
+];
+/** Les mêmes réponses, demandées à un projet né hors d'un laboratoire. */
+export const QUESTIONS_PI_SIMPLES: typeof QUESTIONS_PI = [
+  { cle: 'titulaire', q: 'Savez-vous à qui appartiennent le nom, le code et les images ?', aide: 'Un associé, un prestataire ou un employeur peut en détenir une partie. Relisez vos contrats.' },
+  { cle: 'tiers', q: 'Utilisez-vous des éléments qui appartiennent à d’autres ?', aide: 'Logiciels, images, données ou modèles obtenus par un contrat ou une licence.' },
+  { cle: 'brevet', q: 'Existe-t-il un brevet, ou une demande de brevet ?', aide: 'Répondez non si votre projet n’en a pas besoin.' },
+  { cle: 'publication', q: 'Allez-vous bientôt présenter le projet en public ?', aide: 'Salon, concours, réseaux sociaux, presse…' },
 ];
 export const NOTIONS_PI: { nom: string; texte: string }[] = [
   { nom: 'Brevet', texte: 'Un titre qui permet d’interdire à d’autres d’exploiter une invention, pour une durée et des pays donnés, en échange de sa publication.' },
@@ -217,37 +225,43 @@ export const JALONS_PROPOSES: { titre: string; categorie: CategorieTache; preuve
 /* ------------------------------------------------------------------ */
 
 export type CleModule =
-  | 'tableau' | 'science' | 'besoin' | 'marche' | 'clients' | 'pi' | 'voie' | 'equipe' | 'modele'
+  | 'accueil' | 'guide' | 'tableau' | 'science' | 'besoin' | 'marche' | 'clients' | 'pi' | 'voie' | 'equipe' | 'modele'
   | 'pistes' | 'finances' | 'etsi' | 'analyses' | 'aides' | 'bibliotheque' | 'creation' | 'route' | 'risques' | 'visuel' | 'studio';
-export type Vue = 'projet' | 'simulations' | 'route' | 'ressources' | 'studio';
-export const VUES: { cle: Vue; nom: string; modules: CleModule[] }[] = [
-  { cle: 'projet', nom: 'Mon projet', modules: ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'pistes'] },
-  { cle: 'simulations', nom: 'Mes simulations', modules: ['finances', 'etsi', 'analyses'] },
-  { cle: 'route', nom: 'Ma feuille de route', modules: ['route', 'risques', 'creation'] },
-  { cle: 'ressources', nom: 'Aides et ressources', modules: ['aides', 'bibliotheque'] },
-  { cle: 'studio', nom: 'Studio de présentation', modules: ['visuel', 'studio'] },
+export type Vue = 'idee' | 'clients' | 'protection' | 'ventes' | 'argent' | 'aides' | 'planning' | 'dossier';
+/** Le menu : six entrées. Seule l'entrée ouverte montre ses écrans. « guide » n'y est pas : il prend tout l'écran. */
+export const VUES: { cle: Vue; nom: string; sert: string; modules: CleModule[] }[] = [
+  { cle: 'idee', nom: 'L’idée', sert: 'Dites ce que vous proposez et où vous en êtes.', modules: ['science', 'pistes'] },
+  { cle: 'clients', nom: 'Les clients', sert: 'Dites qui en a besoin, et comment ils font aujourd’hui.', modules: ['besoin', 'marche', 'clients'] },
+  { cle: 'protection', nom: 'La protection', sert: 'Vérifiez ce qui est à vous.', modules: ['pi', 'voie'] },
+  { cle: 'ventes', nom: 'Les ventes', sert: 'Dites ce que vous vendez, et à quel prix.', modules: ['modele'] },
+  { cle: 'argent', nom: 'L’argent', sert: 'Voyez combien de temps votre argent tient.', modules: ['tableau', 'finances', 'equipe', 'etsi', 'analyses'] },
+  { cle: 'aides', nom: 'Les aides', sert: 'Trouvez les aides et les structures de votre domaine.', modules: ['aides', 'bibliotheque'] },
+  { cle: 'planning', nom: 'Le planning', sert: 'Posez vos tâches sur un calendrier.', modules: ['route', 'creation', 'risques'] },
+  { cle: 'dossier', nom: 'Le dossier', sert: 'Téléchargez un document à montrer.', modules: ['studio', 'visuel'] },
 ];
 export const MODULES: Record<CleModule, { nom: string; intro: string }> = {
-  tableau: { nom: 'Tableau de bord', intro: 'Tout votre projet sur un écran : l’argent, l’équipe, les preuves, les risques et la suite. Chaque chiffre vient de vos réponses et ouvre l’écran où le modifier.' },
-  science: { nom: 'Votre projet scientifique', intro: 'Décrivez votre résultat de recherche et sa maturité, avec des mots qu’un non-spécialiste comprend. N’écrivez aucun secret technique.' },
-  besoin: { nom: 'Du laboratoire au besoin', intro: 'Dites qui rencontre le problème et ce que votre solution lui apporte. Vous pouvez décrire plusieurs groupes de clients et les comparer.' },
-  marche: { nom: 'Marché et concurrence', intro: 'Notez les solutions qui existent déjà et estimez la taille de votre marché à partir du nombre de clients.' },
+  accueil: { nom: 'Accueil', intro: 'Entrez dans une étape, répondez, puis revenez ici. Vous pouvez les prendre dans l’ordre que vous voulez.' },
+  guide: { nom: 'Questions de départ', intro: 'Une question à la fois.' },
+  tableau: { nom: 'Vue d’ensemble', intro: 'Changez un chiffre : les graphiques se redessinent aussitôt, sur trois ans.' },
+  science: { nom: 'Résultat de recherche', intro: 'Décrivez ce que vous avez trouvé, avec des mots qu’un non-spécialiste comprend. N’écrivez aucun secret technique.' },
+  besoin: { nom: 'Clients et besoin', intro: 'Dites qui rencontre le problème et ce que votre solution lui apporte. Un seul groupe de clients suffit pour commencer.' },
+  marche: { nom: 'Concurrence et marché', intro: 'Notez d’abord ce que vos clients utilisent aujourd’hui. Vous pourrez ensuite estimer la taille du marché.' },
   clients: { nom: 'Entretiens clients', intro: 'Gardez la trace de vos rencontres et voyez quelles hypothèses elles soutiennent ou contredisent.' },
   pi: { nom: 'Propriété intellectuelle', intro: 'Faites le point sur les droits attachés à votre résultat, avant d’en parler en public. Cet outil ne rend pas d’avis juridique.' },
-  voie: { nom: 'Voie de valorisation', intro: 'Comparez la start-up, la licence, le codéveloppement et la maturation. Vous pouvez changer d’avis à tout moment sans rien perdre.' },
-  equipe: { nom: 'Équipe et capital', intro: 'Composez l’équipe, prévoyez les recrutements et simulez la répartition du capital. Les coûts alimentent la simulation financière.' },
-  modele: { nom: 'Modèle économique', intro: 'Remplissez le canevas et décrivez vos sources de revenus. Les ventes prévues se calculent à partir de vos prix et de vos volumes.' },
-  pistes: { nom: 'Pistes et idées', intro: 'Cherchez de nouveaux usages, clients, partenaires et façons de vendre à partir de vos réponses. Gardez les idées qui vous parlent, notez-les, puis testez-les.' },
-  finances: { nom: 'Simulateur financier', intro: 'Saisissez vos dépenses et vos ressources : la trésorerie se calcule mois par mois sur trois ans.' },
+  voie: { nom: 'Start-up ou licence ?', intro: 'Comparez la start-up, la licence, le codéveloppement et la maturation. Vous pouvez changer d’avis à tout moment sans rien perdre.' },
+  equipe: { nom: 'Équipe et capital', intro: 'Ajoutez les personnes et les postes prévus. Leur coût entre tout seul dans vos comptes.' },
+  modele: { nom: 'Prix et ventes', intro: 'Dites ce que vous vendez, à quel prix et combien. Les ventes prévues se calculent toutes seules.' },
+  pistes: { nom: 'Nouvelles idées', intro: 'Cherchez de nouveaux usages, clients, partenaires et façons de vendre à partir de vos réponses. Gardez les idées qui vous parlent, notez-les, puis testez-les.' },
+  finances: { nom: 'Dépenses et trésorerie', intro: 'Saisissez ce que vous avez et ce que vous dépensez : l’outil calcule, mois par mois sur trois ans, combien de temps votre argent tient.' },
   etsi: { nom: 'Et si… ?', intro: 'Changez une hypothèse et voyez tout de suite ce qu’elle fait à votre trésorerie. Votre projet de référence ne bouge pas.' },
-  analyses: { nom: 'Analyses', intro: 'Voyez quelles hypothèses pèsent le plus, quelles décisions remontent votre trésorerie, et ce que donnent des centaines de scénarios à la fois.' },
+  analyses: { nom: 'Analyses avancées', intro: 'Voyez quelles hypothèses pèsent le plus, quelles décisions remontent votre trésorerie, et ce que donnent des centaines de scénarios à la fois.' },
   risques: { nom: 'Risques', intro: 'Notez ce qui peut mal tourner, placez chaque risque sur la matrice et décidez d’une réponse avant qu’il n’arrive.' },
-  bibliotheque: { nom: 'Bibliothèque', intro: 'Les structures, outils, contrats-types, formations et start-up recensés par LaValorisation.com. Gardez ce qui vous sert ou ajoutez-le à votre feuille de route.' },
+  bibliotheque: { nom: 'Contacts et ressources', intro: 'Les structures, outils, contrats-types, formations et start-up recensés par LaValorisation.com. Gardez ce qui vous sert ou ajoutez-le à votre planning.' },
   aides: { nom: 'Financements', intro: 'Les financements recensés par LaValorisation.com, triés selon votre projet. Une aide proposée n’est pas une aide accordée.' },
-  creation: { nom: 'Création et lancement', intro: 'Les démarches pour créer une société en France, avec leur source officielle. Ajoutez-les à votre feuille de route.' },
-  route: { nom: 'Feuille de route', intro: 'Vos tâches et vos jalons dans le temps. Si une tâche prend du retard, celles qui en dépendent se décalent.' },
-  visuel: { nom: 'Visualiser mon projet', intro: 'Votre projet en sept schémas, dessinés à partir de vos données.' },
-  studio: { nom: 'Mon dossier entreprise', intro: 'Composez, relisez et téléchargez vos documents : fiche, dossier complet, présentation ou feuille de route.' },
+  creation: { nom: 'Créer la société', intro: 'Les démarches pour créer une société en France, avec leur source officielle. Ajoutez-les à votre planning.' },
+  route: { nom: 'Mon planning', intro: 'Vos tâches sur une frise, un tableau, un calendrier ou une liste. Ajoutez, déplacez et cochez : l’avancement se calcule tout seul.' },
+  visuel: { nom: 'Mes schémas', intro: 'Votre projet en sept schémas, dessinés à partir de vos données.' },
+  studio: { nom: 'Mes documents', intro: 'Prenez un modèle : l’outil le remplit avec vos réponses. Relisez, corrigez, puis téléchargez.' },
 };
 
 /** Une ressource : officielle (SOURCES), page du site, ou outil du site (id de fiche). */

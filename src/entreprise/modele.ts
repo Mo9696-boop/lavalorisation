@@ -371,12 +371,17 @@ export interface RessourceGardee {
 /* Projet                                                               */
 /* ------------------------------------------------------------------ */
 
+/** D'où part le projet ; '' tant que le porteur n'a pas répondu. */
+export type NatureProjet = 'recherche' | 'logiciel' | 'idee' | 'besoin';
 export interface Projet {
   version: number;
   id: string;
   cree: string;
   maj: string;
   depart: '' | 'resultat' | 'idee' | 'en-cours';
+  nature: '' | NatureProjet;
+  /** Recherche et développement dans le projet, selon le porteur. */
+  rd: OuiNon;
   nom: string;
   nomEntreprise: string;
   domaine: string;
@@ -480,6 +485,8 @@ export function projetVide(depart: Projet['depart'] = ''): Projet {
     cree: maintenant,
     maj: maintenant,
     depart,
+    nature: '',
+    rd: '',
     nom: '',
     nomEntreprise: '',
     domaine: '',
@@ -655,6 +662,7 @@ export function lireProjet(v: unknown, avecDocuments = true): Lecture {
   const p = caler(projetVide(), v);
   p.version = VERSION_SCHEMA;
   if (!p.id) p.id = nouvelId('p');
+  if (!['recherche', 'logiciel', 'idee', 'besoin'].includes(p.nature)) p.nature = '';
   if (!/^data:image\/(png|jpeg|webp);base64,/.test(p.logo) || p.logo.length > 600_000) p.logo = '';
   if (typeof v.logo === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v.logo) && v.logo.length <= 600_000) p.logo = v.logo;
   if (p.resultat.trl !== null) p.resultat.trl = borne(p.resultat.trl, 1, 9);

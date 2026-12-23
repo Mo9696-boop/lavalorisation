@@ -3,10 +3,11 @@ import { useMemo, useState } from 'react';
 import { BLOCS_CANEVAS, lienSur, neuf, type Projet, type Voie } from './modele.ts';
 import { diluer, entreeDe, simuler, tailleMarche, ventes, verifierCapital, dateDuMois } from './finance.ts';
 import { propositionACompleter } from './documents.ts';
+import { deRecherche, horsRecherche, NATURES_PROJET, stadesPour } from './nature.ts';
 import { alertesPI, besoinsEquipe, suggestions, type Suggestion } from './regles.ts';
-import { BLOCS, DOMAINES, MODELES_REVENU, NOTIONS_PI, PORTEURS, QUESTIONS_PI, ROLES, STADES_PROJET, STATUTS_HYPOTHESE, STATUTS_MEMBRE, STATUTS_SEGMENT, TRL, TYPES_RESULTAT, VOIES, SOURCES, type CleModule } from './reference.ts';
+import { BLOCS, DOMAINES, MODELES_REVENU, NOTIONS_PI, PORTEURS, QUESTIONS_PI, QUESTIONS_PI_SIMPLES, ROLES, STATUTS_HYPOTHESE, STATUTS_MEMBRE, STATUTS_SEGMENT, TRL, TYPES_RESULTAT, VOIES, SOURCES, type CleModule } from './reference.ts';
 import { REGIONS } from '../lib/trouver.ts';
-import { Avis, Bloc, Case, Choix, Fiches, Grille, Lien, Mois, Nombre, ON, Reponses, Texte, Vide, Zone, titreOu, useAtelier } from './champs.tsx';
+import { Avis, Bloc, Case, Choix, Fiches, Grille, Lien, Mois, Nombre, Plus, ON, Reponses, Texte, Vide, Zone, titreOu, useAtelier } from './champs.tsx';
 import { CarteConcurrents } from './graphes-pilotage.tsx';
 import { Canevas, ComparaisonSegments, Organigramme, Trl } from './schemas.tsx';
 import { A_RENSEIGNER, dateCourte, dateLongue, euros, moisLong, nombre, pluriel, pourcent } from './format.ts';
@@ -32,7 +33,7 @@ export function Actions() {
   const ignorees = p.suggestionsIgnorees.filter((x) => !x.startsWith('piste:'));
   const vues = tout ? liste : liste.slice(0, 3);
   const planifiee = (s: Suggestion) => p.taches.some((t) => t.titre === s.tache.titre && t.statut !== 'fait');
-  if (!liste.length) return <Vide>Rien à signaler pour l’instant. Continuez votre feuille de route.</Vide>;
+  if (!liste.length) return <Vide>Rien à signaler pour l’instant. Continuez votre planning.</Vide>;
   return (
     <>
       <ol className="ate-actions">
@@ -46,14 +47,14 @@ export function Actions() {
             <div className="ate-boutons">
               {modif?.id === s.id ? (
                 <>
-                  <button type="button" className="ate-btn ate-btn--fort" disabled={!modif.titre.trim()} onClick={() => { maj((d) => ajouterTache(d, { ...s.tache, titre: modif.titre.trim() })); setModif(null); dire('Tâche ajoutée à la feuille de route.'); }}>Ajouter à la feuille de route</button>
+                  <button type="button" className="ate-btn ate-btn--fort" disabled={!modif.titre.trim()} onClick={() => { maj((d) => ajouterTache(d, { ...s.tache, titre: modif.titre.trim() })); setModif(null); dire('Tâche ajoutée au planning.'); }}>Ajouter au planning</button>
                   <button type="button" className="ate-btn" onClick={() => setModif(null)}>Annuler</button>
                 </>
               ) : (
                 <>
                   <button type="button" className="ate-btn ate-btn--fort" onClick={() => aller(s.module)}>Le faire maintenant</button>
-                  {planifiee(s) ? <span className="ate-fait">Dans votre feuille de route</span> : <>
-                    <button type="button" className="ate-btn" onClick={() => { maj((d) => ajouterTache(d, s.tache)); dire('Tâche ajoutée à la feuille de route.'); }}>En faire une tâche</button>
+                  {planifiee(s) ? <span className="ate-fait">Dans votre planning</span> : <>
+                    <button type="button" className="ate-btn" onClick={() => { maj((d) => ajouterTache(d, s.tache)); dire('Tâche ajoutée au planning.'); }}>En faire une tâche</button>
                     <button type="button" className="ate-btn" onClick={() => setModif({ id: s.id, titre: s.tache.titre })}>Modifier</button>
                   </>}
                   <button type="button" className="ate-btn" onClick={() => maj((d) => { d.suggestionsIgnorees.push(s.id); })}>Ignorer</button>
@@ -81,34 +82,41 @@ export function Science() {
   const R = (patch: Partial<Projet['resultat']>) => maj((d) => { Object.assign(d.resultat, patch); });
   const P = (patch: Partial<Projet>) => maj((d) => { Object.assign(d, patch); });
   const av: ['oui' | 'en-cours' | 'non', string][] = [['oui', 'Oui'], ['en-cours', 'En cours'], ['non', 'Non']];
+  const recherche = deRecherche(p); const hors = horsRecherche(p);
   return (
     <>
       <Bloc titre="L’identité du projet">
+        <Reponses l="D’où part votre projet ?" aide="Les mots, les étapes et les aides suivent votre réponse." v={p.nature} ch={(nature) => P({ nature })} options={NATURES_PROJET.map((n) => [n.cle, n.nom])} />
         <Grille>
-          <Texte l="Nom du projet" v={p.nom} ch={(nom) => P({ nom })} aide="Un nom de code suffit." max={120} />
-          <Texte l="Nom de l’entreprise envisagée" v={p.nomEntreprise} ch={(nomEntreprise) => P({ nomEntreprise })} max={120} />
+          <Texte l="Nom du projet" v={p.nom} ch={(nom) => P({ nom })} aide="Un nom provisoire suffit." max={120} />
           <Choix l="Domaine" v={p.domaine} ch={(domaine) => P({ domaine })} options={DOMAINES} vide="Choisir" />
           <Choix l="Région" v={p.region} ch={(region) => P({ region })} options={REGIONS.map((x) => (typeof x === 'string' ? x : (x as { nom: string }).nom))} vide="Choisir" />
           <Choix l="Vous êtes" v={p.porteur} ch={(porteur) => P({ porteur })} options={Object.fromEntries(PORTEURS.map((x) => [x.cle, x.nom]))} vide="Choisir" />
-          <Texte l="Établissement ou laboratoire" v={p.etablissement} ch={(etablissement) => P({ etablissement })} />
-          <Reponses l="L’entreprise est-elle déjà créée ?" v={p.entrepriseCreee} ch={(entrepriseCreee) => P({ entrepriseCreee })} options={ON.slice(0, 2)} />
-          <Nombre l="Montant recherché" unite="€" v={p.montantRecherche} ch={(montantRecherche) => P({ montantRecherche })} aide="Si vous le connaissez. Le simulateur calcule un besoin à part." />
         </Grille>
+        <Plus><Grille>
+          <Texte l="Nom de l’entreprise envisagée" v={p.nomEntreprise} ch={(nomEntreprise) => P({ nomEntreprise })} max={120} />
+          {(!hors || p.etablissement) && <Texte l="Établissement ou laboratoire" v={p.etablissement} ch={(etablissement) => P({ etablissement })} />}
+          <Reponses l="L’entreprise est-elle déjà créée ?" v={p.entrepriseCreee} ch={(entrepriseCreee) => P({ entrepriseCreee })} options={ON.slice(0, 2)} />
+          <Nombre l="Montant recherché" unite="€" v={p.montantRecherche} ch={(montantRecherche) => P({ montantRecherche })} aide="Si vous le connaissez. L’outil calcule votre besoin à part." />
+        </Grille></Plus>
       </Bloc>
-      <Bloc titre="Le résultat de recherche">
-        <Zone large l="Décrivez votre résultat en deux ou trois phrases" v={r.description} ch={(description) => R({ description })} aide="Restez général : ce texte peut apparaître dans vos documents." />
-        <Zone large l="Quel problème permet-il de résoudre ?" v={r.probleme} ch={(probleme) => R({ probleme })} />
-        <Zone large l="Quelle solution en tirez-vous ?" v={r.solution} ch={(solution) => R({ solution })} aide="Par exemple : « Un capteur qui mesure la salinité d’un sol en continu. »" />
+      <Bloc titre={recherche ? 'Le résultat de recherche' : 'Ce que vous proposez'}>
+        <Zone large l={recherche ? 'Décrivez votre résultat en deux ou trois phrases' : 'Décrivez votre projet en deux ou trois phrases'} v={r.description} ch={(description) => R({ description })} aide="Restez général : ce texte peut apparaître dans vos documents." />
+        <Zone large l="Quel problème permet-il de régler ?" v={r.probleme} ch={(probleme) => R({ probleme })} />
+        <Zone large l={recherche ? 'Quelle solution en tirez-vous ?' : 'Que vendrez-vous, concrètement ?'} v={r.solution} ch={(solution) => R({ solution })} aide={recherche ? 'Par exemple : « Un capteur qui mesure la salinité d’un sol en continu. »' : 'Par exemple : « Une application qui prévient l’équipe technique dès qu’une panne est signalée. »'} />
         <Grille>
           <Choix l="C’est un ou une…" v={r.type} ch={(type) => R({ type })} options={TYPES_RESULTAT} vide="Choisir" />
-          <Choix l="Votre stade" v={r.stade} ch={(stade) => R({ stade })} options={Object.fromEntries(STADES_PROJET.map((s) => [s.cle, `${s.n}. ${s.phrase}`]))} vide="Choisir" />
-          <Reponses l="Avez-vous une preuve de concept ?" v={r.preuveConcept} ch={(preuveConcept) => R({ preuveConcept })} options={av} />
-          <Reponses l="Avez-vous un prototype ?" v={r.prototype} ch={(prototype) => R({ prototype })} options={av} />
+          <Choix l="Votre stade" v={r.stade} ch={(stade) => R({ stade })} options={Object.fromEntries(stadesPour(p))} vide="Choisir" />
+          {!hors && <Reponses l="Avez-vous une preuve de concept ?" v={r.preuveConcept} ch={(preuveConcept) => R({ preuveConcept })} options={av} />}
+          {hors && <Reponses l="Développez-vous une technologie nouvelle ?" aide="Un procédé ou un calcul que personne ne propose encore. Assembler des outils existants n’en est pas une." v={p.rd} ch={(rd) => P({ rd })} options={ON.slice(0, 2)} />}
+          <Reponses l={hors ? 'Avez-vous une première version ?' : 'Avez-vous un prototype ?'} v={r.prototype} ch={(prototype) => R({ prototype })} options={av} />
         </Grille>
-        <Zone large l="Qu’est-ce qui est déjà démontré ?" v={r.demontre} ch={(demontre) => R({ demontre })} />
-        <Zone large l="Qu’est-ce qui reste incertain ?" v={r.incertitudes} ch={(incertitudes) => R({ incertitudes })} />
+        <Plus>
+          <Zone large l="Qu’est-ce qui est déjà démontré ?" v={r.demontre} ch={(demontre) => R({ demontre })} />
+          <Zone large l="Qu’est-ce qui reste incertain ?" v={r.incertitudes} ch={(incertitudes) => R({ incertitudes })} />
+        </Plus>
       </Bloc>
-      <Bloc titre="La maturité de la technologie (TRL)" intro="Le TRL va de 1, une idée observée, à 9, un système en service. Cliquez sur votre niveau.">
+      <Bloc titre="La maturité de la technologie (TRL)" repli={hors ? 'Seulement si un financeur vous le demande.' : undefined} intro="Le TRL va de 1, une idée observée, à 9, un système en service. Cliquez sur votre niveau.">
         <Trl p={p} choisir={(n) => R({ trl: r.trl === n ? null : n, trlInconnu: false })} />
         <Case l="Je ne connais pas mon niveau TRL" v={r.trlInconnu} ch={(trlInconnu) => R({ trlInconnu, trl: trlInconnu ? null : r.trl })} />
         <details className="ate-plus"><summary>Lire les neuf niveaux</summary>
@@ -116,7 +124,7 @@ export function Science() {
         </details>
         <p className="ate-note">Le TRL mesure la technologie seule. Un TRL élevé ne prouve pas que des clients existent.</p>
       </Bloc>
-      <Bloc titre="Votre fiche de synthèse">
+      <Bloc titre="Votre fiche de synthèse" repli="Relire en un coup d’œil ce que vous avez écrit.">
         <div className="ate-synthese">
           <p className="ate-sur">{[p.domaine, r.type].filter(Boolean).join(' · ') || 'Domaine à renseigner'}</p>
           <h4>{p.nom || 'Projet sans nom'}</h4>
@@ -140,36 +148,37 @@ export function Besoin() {
   const V = (k: keyof Projet['proposition']) => (v: string) => maj((d) => { d.proposition[k] = v; });
   return (
     <>
-      <Bloc titre="Vos groupes de clients" intro="Un segment, c’est un groupe de personnes ou d’organisations qui ont le même problème. Celui qui utilise n’est pas toujours celui qui paie.">
-        <Fiches items={p.segments} cle={(d) => d.segments} creer={neuf.segment} nom="ce segment" ajout="Ajouter un segment" vide="Aucun segment. Commencez par le groupe que vous connaissez le mieux."
-          titre={(s) => titreOu(s.nom, 'Segment sans nom')} dit={(s) => `${s.id === p.segmentPrincipal ? 'Principal · ' : ''}${STATUTS_SEGMENT[s.statut]}`}
+      <Bloc titre="Vos groupes de clients" intro="Des personnes ou des organisations qui ont le même problème. Commencez par le groupe que vous connaissez le mieux.">
+        <Fiches items={p.segments} cle={(d) => d.segments} creer={neuf.segment} nom="ce groupe" ajout="Ajouter un groupe de clients" vide="Aucun groupe de clients pour l’instant."
+          titre={(s) => titreOu(s.nom, 'Groupe sans nom')} dit={(s) => `${s.id === p.segmentPrincipal ? 'Principal · ' : ''}${STATUTS_SEGMENT[s.statut]}`}
           apresAjout={(d, s) => { if (!d.segmentPrincipal || !d.segments.some((x) => x.id === d.segmentPrincipal)) d.segmentPrincipal = s.id; }}
           champs={(s, M) => (
             <>
               <Grille>
-                <Texte l="Nom du segment" v={s.nom} ch={(nom) => M({ nom })} ph="Laboratoires de contrôle qualité" />
+                <Texte l="Nom du groupe" v={s.nom} ch={(nom) => M({ nom })} ph="Laboratoires de contrôle qualité" />
+                <Texte l="Acheteur" v={s.acheteur} ch={(acheteur) => M({ acheteur })} aide="La personne qui paie. Elle n’est pas toujours celle qui utilise." />
+              </Grille>
+              <Zone large lignes={2} l="De quoi ont-ils besoin ?" v={s.besoin} ch={(besoin) => M({ besoin })} />
+              <Zone large lignes={2} l="Que font-ils aujourd’hui ?" v={s.solutionActuelle} ch={(solutionActuelle) => M({ solutionActuelle })} />
+              <Plus>
+              <Zone large lignes={2} l="Dans quelle situation le problème apparaît-il ?" v={s.situation} ch={(situation) => M({ situation })} />
+              <Grille>
                 <Choix l="État" v={s.statut} ch={(statut) => M({ statut })} options={STATUTS_SEGMENT} />
                 <Texte l="Utilisateur final" v={s.utilisateur} ch={(utilisateur) => M({ utilisateur })} />
-                <Texte l="Acheteur" v={s.acheteur} ch={(acheteur) => M({ acheteur })} />
                 <Texte l="Décideur, si différent" v={s.decideur} ch={(decideur) => M({ decideur })} />
                 <Texte l="À quelle fréquence le problème arrive-t-il ?" v={s.frequence} ch={(frequence) => M({ frequence })} />
-              </Grille>
-              <Zone large lignes={2} l="Dans quelle situation le problème apparaît-il ?" v={s.situation} ch={(situation) => M({ situation })} />
-              <Zone large lignes={2} l="De quoi ont-ils besoin ?" v={s.besoin} ch={(besoin) => M({ besoin })} />
-              <Grille>
-                <Zone lignes={2} l="Que font-ils aujourd’hui ?" v={s.solutionActuelle} ch={(solutionActuelle) => M({ solutionActuelle })} />
                 <Zone lignes={2} l="Qu’est-ce qui ne va pas avec cette solution ?" v={s.limites} ch={(limites) => M({ limites })} />
                 <Zone lignes={2} l="Que se passe-t-il si rien ne change ?" v={s.consequence} ch={(consequence) => M({ consequence })} />
                 <Zone lignes={2} l="Que gagnent-ils avec vous ?" v={s.valeur} ch={(valeur) => M({ valeur })} />
                 <Texte l="D’où tenez-vous ces informations ?" v={s.source} ch={(source) => M({ source })} />
                 <Texte l="Preuve obtenue sur le terrain" v={s.preuve} ch={(preuve) => M({ preuve })} />
-              </Grille>
-              {s.statut === 'confirme' && !s.preuve && <Avis ton="attention">Vous indiquez ce segment comme confirmé, sans preuve notée. Écrivez ce qui l’a confirmé.</Avis>}
-              {s.id !== p.segmentPrincipal && <button type="button" className="ate-btn" onClick={() => maj((d) => { d.segmentPrincipal = s.id; })}>En faire le segment principal</button>}
+              </Grille></Plus>
+              {s.statut === 'confirme' && !s.preuve && <Avis ton="attention">Vous indiquez ce groupe comme confirmé, sans preuve notée. Écrivez ce qui l’a confirmé.</Avis>}
+              {s.id !== p.segmentPrincipal && <button type="button" className="ate-btn" onClick={() => maj((d) => { d.segmentPrincipal = s.id; })}>En faire le groupe principal</button>}
             </>
           )} />
       </Bloc>
-      {p.segments.length > 1 && <Bloc titre="Comparer les segments"><ComparaisonSegments p={p} /></Bloc>}
+      {p.segments.length > 1 && <Bloc titre="Comparer vos groupes de clients" repli="Les voir côte à côte."><ComparaisonSegments p={p} /></Bloc>}
       <Bloc titre="Votre proposition de valeur" intro="Quatre morceaux de phrase, que l’outil assemble.">
         <Grille>
           <Texte l="Pour…" v={p.proposition.segment} ch={V('segment')} ph="les laboratoires de contrôle" />
@@ -198,19 +207,22 @@ export function Marche() {
         <Fiches items={p.concurrents} cle={(d) => d.concurrents} creer={neuf.concurrent} nom="cette solution" ajout="Ajouter une solution" vide="Aucune solution notée. Demandez à vos clients ce qu’ils utilisent."
           titre={(c) => titreOu(c.nom, 'Solution sans nom')} dit={(c) => (c.type === 'concurrent' ? 'Concurrent' : 'Alternative')}
           champs={(c, U) => (
-            <Grille>
+            <><Grille>
               <Texte l="Nom" v={c.nom} ch={(nom) => U({ nom })} />
               <Choix l="Nature" v={c.type} ch={(type) => U({ type })} options={{ concurrent: 'Produit ou entreprise concurrente', alternative: 'Autre façon de faire' }} />
-              <Texte l="Prix" v={c.prix} ch={(prix) => U({ prix })} /><Texte l="Performance" v={c.performance} ch={(performance) => U({ performance })} />
-              <Texte l="Forces" v={c.forces} ch={(forces) => U({ forces })} /><Texte l="Limites" v={c.limites} ch={(limites) => U({ limites })} />
+              <Texte l="Prix" v={c.prix} ch={(prix) => U({ prix })} /><Texte l="Ce qui ne va pas avec elle" v={c.limites} ch={(limites) => U({ limites })} />
+            </Grille>
+            <Plus><Grille>
+              <Texte l="Performance" v={c.performance} ch={(performance) => U({ performance })} />
+              <Texte l="Forces" v={c.forces} ch={(forces) => U({ forces })} />
               <Texte l="Conditions d’adoption" v={c.adoption} ch={(adoption) => U({ adoption })} /><Texte l="Source" v={c.source} ch={(source) => U({ source })} />
               <Texte type="date" l="Source consultée le" v={c.consulte} ch={(consulte) => U({ consulte })} />
               <Nombre l={`Sur la carte : ${p.carte.axeX.toLowerCase()}, de 0 à 10`} max={10} v={c.cx} ch={(cx) => U({ cx })} /><Nombre l={`Sur la carte : ${p.carte.axeY.toLowerCase()}, de 0 à 10`} max={10} v={c.cy} ch={(cy) => U({ cy })} />
-            </Grille>
+            </Grille></Plus></>
           )} />
       </Bloc>
       {p.concurrents.length > 1 && (
-        <Bloc titre="Tableau de comparaison">
+        <Bloc titre="Tableau de comparaison" repli="Voir les solutions existantes côte à côte.">
           <div className="ate-defile"><table className="ate-table">
             <thead><tr><th scope="col">Critère</th>{p.concurrents.map((c) => <th key={c.id} scope="col">{c.nom || 'Sans nom'}</th>)}</tr></thead>
             <tbody>{([['Prix', 'prix'], ['Performance', 'performance'], ['Forces', 'forces'], ['Limites', 'limites'], ['Adoption', 'adoption'], ['Source', 'source']] as const).map(([n, k]) => (
@@ -219,7 +231,7 @@ export function Marche() {
           </table></div>
         </Bloc>
       )}
-      <Bloc titre="La carte de positionnement" intro="Nommez les deux critères qui comptent le plus pour vos clients, puis placez chaque solution de 0 à 10. L’espace libre montre où vous êtes différent.">
+      <Bloc titre="La carte de positionnement" repli="Montrer où vous êtes différent des autres." intro="Nommez les deux critères qui comptent le plus pour vos clients, puis placez chaque solution de 0 à 10. L’espace libre montre où vous êtes différent.">
         <Grille>
           <Texte l="Critère horizontal" v={p.carte.axeX} ch={(axeX) => maj((d) => { d.carte.axeX = axeX; })} max={40} /><Texte l="Critère vertical" v={p.carte.axeY} ch={(axeY) => maj((d) => { d.carte.axeY = axeY; })} max={40} />
           <Nombre l={`Votre projet : ${p.carte.axeX.toLowerCase()}, de 0 à 10`} max={10} v={p.carte.x} ch={(x) => maj((d) => { d.carte.x = x; })} /><Nombre l={`Votre projet : ${p.carte.axeY.toLowerCase()}, de 0 à 10`} max={10} v={p.carte.y} ch={(y) => maj((d) => { d.carte.y = y; })} />
@@ -227,7 +239,7 @@ export function Marche() {
         {p.carte.x !== null || p.concurrents.some((c) => c.cx !== null) ? <CarteConcurrents p={p} /> : <Vide>Placez votre projet et une solution existante : la carte se dessine ici.</Vide>}
         <p className="ate-note">Ces notes sont les vôtres. Appuyez-les sur vos entretiens et sur les sources notées plus haut.</p>
       </Bloc>
-      <Bloc titre="La taille du marché" intro="On part du bas : combien de clients, et combien chacun paierait par an. C’est votre estimation, pas une statistique officielle.">
+      <Bloc titre="La taille du marché" repli="L’estimer à partir du nombre de clients." intro="On part du bas : combien de clients, et combien chacun paierait par an. C’est votre estimation, pas une statistique officielle.">
         <Grille>
           <Nombre l="Clients qui ont ce problème" v={p.marche.clientsTotal} ch={(clientsTotal) => M({ clientsTotal })} />
           <Nombre l="Clients que vous pouvez atteindre" v={p.marche.clientsAccessibles} ch={(clientsAccessibles) => M({ clientsAccessibles })} aide="Par la langue, le pays, le réseau commercial." />
@@ -243,7 +255,7 @@ export function Marche() {
           ))}
         </ul>
       </Bloc>
-      <Bloc titre="Organisations à suivre" intro={<>Clients possibles, partenaires, fournisseurs. Pour vérifier une entreprise française, cherchez-la dans <Lien url={SOURCES.annuaire.url}>l’Annuaire des Entreprises</Lien>, puis notez-la ici.</>}>
+      <Bloc titre="Organisations à suivre" repli="Garder la liste des clients et partenaires possibles." intro={<>Clients possibles, partenaires, fournisseurs. Pour vérifier une entreprise française, cherchez-la dans <Lien url={SOURCES.annuaire.url}>l’Annuaire des Entreprises</Lien>, puis notez-la ici.</>}>
         <Fiches items={p.organisations} cle={(d) => d.organisations} creer={neuf.organisation} nom="cette organisation" ajout="Ajouter une organisation" vide="Aucune organisation notée."
           titre={(o) => titreOu(o.nom, 'Organisation sans nom')} dit={(o) => o.role}
           champs={(o, U) => (
@@ -265,7 +277,7 @@ export function Marche() {
 
 export function Clients() {
   const { p, maj } = useAtelier();
-  const seg = Object.fromEntries(p.segments.map((s) => [s.id, s.nom || 'Segment sans nom']));
+  const seg = Object.fromEntries(p.segments.map((s) => [s.id, s.nom || 'Groupe sans nom']));
   const compte = (id: string, effet: string) => p.entretiens.filter((e) => e.liens.some((l) => l.hypothese === id && l.effet === effet)).length;
   return (
     <>
@@ -275,7 +287,7 @@ export function Clients() {
           champs={(h, U) => (
             <>
               <Zone large lignes={2} l="Hypothèse" v={h.enonce} ch={(enonce) => U({ enonce })} />
-              <Grille><Choix l="Segment concerné" v={h.segment} ch={(segment) => U({ segment })} options={seg} vide="Aucun en particulier" /><Choix l="État" v={h.statut} ch={(statut) => U({ statut })} options={STATUTS_HYPOTHESE} aide="C’est vous qui le changez : l’outil ne conclut pas à votre place." /></Grille>
+              <Grille><Choix l="Groupe de clients concerné" v={h.segment} ch={(segment) => U({ segment })} options={seg} vide="Aucun en particulier" /><Choix l="État" v={h.statut} ch={(statut) => U({ statut })} options={STATUTS_HYPOTHESE} aide="C’est vous qui le changez : l’outil ne conclut pas à votre place." /></Grille>
               <p className="ate-note">Entretiens qui la soutiennent : {compte(h.id, 'soutient')}. Qui la contredisent : {compte(h.id, 'contredit')}.</p>
             </>
           )} />
@@ -288,7 +300,7 @@ export function Clients() {
             <>
               <Grille>
                 <Texte l="Fonction de la personne" v={e.fonction} ch={(fonction) => U({ fonction })} /><Texte l="Organisation (facultatif)" v={e.organisation} ch={(organisation) => U({ organisation })} />
-                <Texte type="date" l="Date" v={e.date} ch={(date) => U({ date })} /><Choix l="Segment" v={e.segment} ch={(segment) => U({ segment })} options={seg} vide="Choisir" />
+                <Texte type="date" l="Date" v={e.date} ch={(date) => U({ date })} /><Choix l="Groupe de clients" v={e.segment} ch={(segment) => U({ segment })} options={seg} vide="Choisir" />
               </Grille>
               <Zone large lignes={2} l="Questions posées" v={e.questions} ch={(questions) => U({ questions })} /><Zone large l="Ce que la personne a dit ou montré" v={e.observations} ch={(observations) => U({ observations })} />
               <Grille><Zone lignes={2} l="Ce qui confirme vos idées" v={e.confirme} ch={(confirme) => U({ confirme })} /><Zone lignes={2} l="Ce qui les contredit" v={e.infirme} ch={(infirme) => U({ infirme })} /></Grille>
@@ -301,7 +313,7 @@ export function Clients() {
             </>
           )} />
       </Bloc>
-      <Bloc titre="Votre guide d’entretien" intro="Faites raconter le passé plutôt qu’imaginer l’avenir : « la dernière fois » apprend plus que « achèteriez-vous ? ».">
+      <Bloc titre="Votre guide d’entretien" repli="Les questions à poser, prêtes à emporter." intro="Faites raconter le passé plutôt qu’imaginer l’avenir : « la dernière fois » apprend plus que « achèteriez-vous ? ».">
         <ol className="ate-guide">
           {p.guide.map((q, i) => <li key={i}><Texte large l={`Question ${i + 1}`} v={q} ch={(v) => maj((d) => { d.guide[i] = v; })} /><button type="button" className="ate-suppr" aria-label={`Supprimer la question ${i + 1}`} onClick={() => maj((d) => { d.guide.splice(i, 1); })}>Supprimer</button></li>)}
         </ol>
@@ -317,12 +329,12 @@ export function Clients() {
 
 export function Pi() {
   const { p, maj } = useAtelier();
-  const alertes = alertesPI(p);
+  const alertes = alertesPI(p); const hors = horsRecherche(p);
   return (
     <>
-      {alertes.length > 0 && <Bloc titre="Points d’attention">{alertes.map((a) => <Avis key={a.texte} ton={a.ton}>{a.texte}</Avis>)}<p className="ate-note">Ces points viennent de vos réponses. Ils ne remplacent pas l’avis de votre établissement ou d’un conseil en propriété industrielle.</p></Bloc>}
-      <Bloc titre="Huit questions pour faire le point">
-        <Grille>{QUESTIONS_PI.map((x) => <Reponses key={x.cle} l={x.q} aide={x.aide} v={p.pi[x.cle]} ch={(v) => maj((d) => { d.pi[x.cle] = v; })} options={ON} />)}</Grille>
+      {alertes.length > 0 && <Bloc titre="Points d’attention">{alertes.map((a) => <Avis key={a.texte} ton={a.ton}>{a.texte}</Avis>)}<p className="ate-note">Ces points viennent de vos réponses. Ils ne remplacent pas l’avis d’un conseil en propriété industrielle.</p></Bloc>}
+      <Bloc titre={hors ? 'Quatre questions pour faire le point' : 'Huit questions pour faire le point'}>
+        <Grille>{(hors ? QUESTIONS_PI_SIMPLES : QUESTIONS_PI).map((x) => <Reponses key={x.cle} l={x.q} aide={x.aide} v={p.pi[x.cle]} ch={(v) => maj((d) => { d.pi[x.cle] = v; })} options={ON} />)}</Grille>
         {p.pi.publication === 'oui' && <Texte type="date" l="Date prévue de la publication" v={p.pi.datePublication} ch={(v) => maj((d) => { d.pi.datePublication = v; })} />}
         <Zone large lignes={2} l="Notes" v={p.pi.notes} ch={(v) => maj((d) => { d.pi.notes = v; })} aide="N’écrivez pas le contenu de l’invention." />
       </Bloc>
@@ -374,24 +386,27 @@ export function Equipe() {
   const besoins = besoinsEquipe(p);
   return (
     <>
-      <Bloc titre="Les personnes et les postes" intro="Un nom de code suffit. Ajoutez aussi les rôles que personne ne tient encore.">
+      <Bloc titre="Les personnes et les postes" intro="Vous n’êtes pas obligé d’écrire les vrais noms. Ajoutez aussi les rôles que personne ne tient encore.">
         <Fiches items={p.equipe} cle={(d) => d.equipe} creer={neuf.membre} nom="cette personne ou ce poste" ajout="Ajouter une personne ou un poste" vide="Aucune personne. Commencez par vous."
           titre={(m) => [m.role, m.nom].filter(Boolean).join(' · ') || 'Poste sans nom'} dit={(m) => `${STATUTS_MEMBRE[m.statut]}${m.statut === 'prevu' ? ` en ${moisLong(dateDuMois(p.finance.debut, m.debut))}` : ''}`}
           champs={(m, U) => (
-            <Grille>
-              <Texte l="Rôle" v={m.role} ch={(role) => U({ role })} options={ROLES} /><Texte l="Nom ou pseudonyme" v={m.nom} ch={(nom) => U({ nom })} />
-              <Choix l="Situation" v={m.statut} ch={(statut) => U({ statut })} options={STATUTS_MEMBRE} /><Texte l="Compétences" v={m.competences} ch={(competences) => U({ competences })} />
+            <><Grille>
+              <Texte l="Rôle" v={m.role} ch={(role) => U({ role })} options={ROLES} />
+              <Choix l="Situation" v={m.statut} ch={(statut) => U({ statut })} options={STATUTS_MEMBRE} />
               {m.statut !== 'a-pourvoir' && <>
                 <Mois l={m.statut === 'present' ? 'Payé par l’entreprise à partir du' : 'Arrivée'} v={m.debut} ch={(debut) => U({ debut })} />
-                <Nombre l="Temps de travail" unite="%" max={100} v={m.temps} ch={(t) => U({ temps: t ?? 100 })} />
                 <Nombre l="Coût mensuel pour l’entreprise" unite="€" v={m.cout} ch={(cout) => U({ cout })} aide="Salaire et cotisations, pour le temps indiqué. 0 si la personne n’est pas payée." />
               </>}
+            </Grille>
+            <Plus><Grille>
+              <Texte l="Nom ou pseudonyme" v={m.nom} ch={(nom) => U({ nom })} /><Texte l="Compétences" v={m.competences} ch={(competences) => U({ competences })} />
+              {m.statut !== 'a-pourvoir' && <Nombre l="Temps de travail" unite="%" max={100} v={m.temps} ch={(t) => U({ temps: t ?? 100 })} />}
               <Nombre l="Part du capital" unite="%" max={100} v={m.part} ch={(part) => U({ part })} />
               <Choix l="Responsable" v={m.responsable} ch={(responsable) => U({ responsable })} vide="Aucun" options={Object.fromEntries(p.equipe.filter((x) => x.id !== m.id).map((x) => [x.id, [x.role, x.nom].filter(Boolean).join(' · ') || 'Sans nom']))} />
-            </Grille>
+            </Grille></Plus></>
           )} />
       </Bloc>
-      {p.equipe.length > 0 && <Bloc titre="Organigramme"><Organigramme p={p} /></Bloc>}
+      {p.equipe.length > 0 && <Bloc titre="Organigramme" repli="Voir qui travaille avec qui."><Organigramme p={p} /></Bloc>}
       {prevus.length > 0 && <Bloc titre="Déplacer les recrutements" intro="Faites glisser une arrivée : la trésorerie est recalculée aussitôt.">
         {prevus.map((m) => <label key={m.id} className="ch ch--curseur"><span>{m.role || m.nom || 'Poste'}</span><output>{moisLong(dateDuMois(p.finance.debut, m.debut))}</output>
           <input type="range" aria-label={`Mois d’arrivée : ${m.role || m.nom || 'poste'}`} min={1} max={36} value={m.debut} aria-valuetext={moisLong(dateDuMois(p.finance.debut, m.debut))} onChange={(e) => maj((d) => { d.equipe.find((x) => x.id === m.id)!.debut = Number(e.target.value); })} /></label>)}
@@ -404,7 +419,7 @@ export function Equipe() {
       <Bloc titre="Les rôles à couvrir" intro="Déduits de votre projet.">
         <ul className="ate-roles">{besoins.map((b) => <li key={b.role} className={b.couverte ? 'est-couvert' : ''}><b>{b.role}</b><span>{b.couverte ? 'Couvert' : 'Personne pour l’instant'}</span><small>{b.pourquoi}</small></li>)}</ul>
       </Bloc>
-      <Bloc titre="Répartition du capital" intro="Une hypothèse de travail. Faites relire tout accord entre associés par un avocat.">
+      <Bloc titre="Répartition du capital" repli="Simuler les parts de chacun et l’arrivée d’un investisseur." intro="Une hypothèse de travail. Faites relire tout accord entre associés par un avocat.">
         <Case l="La répartition est complète (elle doit faire 100 %)" v={p.capital.complet} ch={(v) => maj((d) => { d.capital.complet = v; })} />
         <Avis ton={cap.etat === 'depasse' || cap.etat === 'incomplet' ? 'attention' : 'info'}>{cap.message}</Avis>
         <Grille>
@@ -443,11 +458,13 @@ export function FichesRevenus() {
               {r.modele !== 'redevance' ? <Nombre l={m.prix} unite="€" v={r.prix} ch={(prix) => U({ prix })} /> : <Nombre l="Taux de redevance" unite="%" max={100} v={r.taux} ch={(taux) => U({ taux })} />}
               {r.modele === 'hybride' && <Nombre l="Mise en service, par nouveau client" unite="€" v={r.prixEntree} ch={(prixEntree) => U({ prixEntree })} />}
               <Nombre l={m.volume} v={r.volume} ch={(volume) => U({ volume })} />
-              <Choix l="Évolution" v={r.evolution} ch={(evolution) => U({ evolution })} options={{ unites: `Un nombre fixe en plus chaque mois (${m.unite})`, pct: 'Un pourcentage en plus chaque mois' }} />
               <Nombre l="En plus chaque mois" unite={r.evolution === 'pct' ? '%' : ''} min={-100} v={r.croissance} ch={(croissance) => U({ croissance })} />
+            </Grille>
+            <Plus><Grille>
+              <Choix l="Évolution" v={r.evolution} ch={(evolution) => U({ evolution })} options={{ unites: `Un nombre fixe en plus chaque mois (${m.unite})`, pct: 'Un pourcentage en plus chaque mois' }} />
               {r.modele !== 'redevance' && <Nombre l={r.modele === 'abonnement' || r.modele === 'hybride' ? 'Coût mensuel pour servir un client' : 'Coût pour produire une unité'} unite="€" v={r.coutUnitaire} ch={(coutUnitaire) => U({ coutUnitaire })} aide="Sans lui, le seuil de rentabilité ne peut pas être calculé." />}
               <Nombre l="Délai de paiement du client" unite="mois" max={12} v={r.delai} ch={(x) => U({ delai: Math.round(x ?? 0) })} />
-            </Grille>
+            </Grille></Plus>
             <p className="ate-calcul"><b>{m.formule}</b><br />Sur les douze premiers mois de vente : {euros(v12)} facturés.</p>
           </>
         );
@@ -460,12 +477,12 @@ export function Modele() {
   return (
     <>
       <Bloc titre="Comment l’entreprise gagne de l’argent" intro="Vos prix et vos volumes alimentent directement la simulation financière."><FichesRevenus /></Bloc>
-      <Bloc titre="Votre canevas" intro="Une idée par ligne. Un bloc laissé vide reprend vos segments et vos revenus quand ils existent.">
+      <Bloc titre="Votre canevas" repli="Résumer le modèle économique en neuf cases." intro="Une idée par ligne. Un bloc laissé vide reprend vos clients et vos revenus quand ils existent.">
         <Grille>
           {BLOCS_CANEVAS.map((b) => <Zone key={b} l={BLOCS[b].nom} aide={BLOCS[b].aide} lignes={3} v={p.canevas[b].join('\n')} ch={(v) => maj((d) => { d.canevas[b] = v ? v.split('\n').slice(0, 12) : []; })} />)}
         </Grille>
       </Bloc>
-      <Bloc titre="Vue d’ensemble"><Canevas p={p} /></Bloc>
+      <Bloc titre="Le canevas en image" repli="Le relire tel qu’il apparaît dans vos documents."><Canevas p={p} /></Bloc>
     </>
   );
 }

@@ -1,6 +1,6 @@
 // Parcours complets de l'atelier dans un vrai Chrome.
 //   node tests/entreprise/parcours.mjs [dist | http://localhost:3700] [groupe]
-// Groupes indépendants (à lancer en parallèle) : saisie, finances, pilotage, route, studio, donnees, acces.
+// Groupes indépendants (à lancer en parallèle) : depart, saisie, finances, pilotage, route, studio, donnees, acces.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { lancer } from './navigateur.mjs';
@@ -11,15 +11,77 @@ const CHOIX = process.argv[3];
 const URL_A = '/creer-votre-entreprise/atelier';
 const N = await lancer(SITE);
 let rates = 0;
-const MODULES = ['tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'pistes', 'finances', 'etsi', 'analyses', 'route', 'risques', 'creation', 'aides', 'bibliotheque', 'visuel', 'studio'];
-const CAS = { saisie: [], finances: [], pilotage: [], route: [], studio: [], donnees: [], acces: [] };
+const MODULES = ['accueil', 'guide', 'tableau', 'science', 'besoin', 'marche', 'clients', 'pi', 'voie', 'equipe', 'modele', 'pistes', 'finances', 'etsi', 'analyses', 'route', 'risques', 'creation', 'aides', 'bibliotheque', 'visuel', 'studio'];
+const CAS = { depart: [], saisie: [], finances: [], pilotage: [], route: [], studio: [], donnees: [], acces: [] };
 const cas = (g, nom, f) => CAS[g].push([nom, f]);
 const texte = (p, s) => p.ev(`document.querySelector(${JSON.stringify(s)})?.innerText.replace(/[\\u00a0\\u202f]/g,' ') ?? ''`);
 const stocke = (p, cle = 'lv-entreprise') => p.ev(`JSON.parse(localStorage.getItem(${JSON.stringify(cle)}))`);
 const enregistre = async (p) => { await p.attendre(500); await p.jusqua(`document.querySelector('.ate-projet span').textContent.startsWith('Enregistré')`, 'enregistrement'); };
 const vider = async (p) => { await p.aller('/mentions-legales'); await p.ev('localStorage.clear()'); };
-const ouvrir = async (p, q = '') => { await p.aller(URL_A + q); await p.jusqua(`document.querySelector('.ate-tete')`, 'atelier'); await p.attendre(150); };
+const ouvrir = async (p, q = '') => { await p.aller(URL_A + q); await p.jusqua(`document.querySelector('.ate-centre')`, 'atelier'); await p.attendre(150); };
+const carte = async (p, t) => { await p.ev(`[...document.querySelectorAll('.gui-cartes label')].find(x=>x.textContent.trim().startsWith(${JSON.stringify(t)})).querySelector('input').click()`); await p.attendre(120); };
+const suite = async (p, t = 'Continuer') => { await p.clic(t, '.gui-suite'); await p.attendre(120); };
+const question = (p) => texte(p, '.gui h2');
 const complet = async (p) => { await vider(p); await p.ev(`localStorage.setItem('lv-entreprise',${JSON.stringify(JSON.stringify(projetComplet()))})`); await ouvrir(p); };
+
+/* ---------- Départ ---------- */
+const etape = async (p, cle) => { await p.ev(`document.querySelector('.par-ligne a[href="#guide/${cle}"], .lig a[href="#guide/${cle}"]').click()`); await p.jusqua(`document.querySelector('.gui') && location.hash.startsWith('#guide/${cle}')`, 'étape ' + cle); await p.attendre(150); };
+const surLaLigne = (p) => p.jusqua(`document.querySelector('.par-ligne')`, 'la ligne');
+const carteDe = (p, cle) => texte(p, `.par-ligne a[href="#guide/${cle}"]`);
+cas('depart', 'projet neuf : la première question est le nom, seule à l’écran, même si l’adresse vise un autre écran', async (p) => {
+  await vider(p); await ouvrir(p); assert.match(await question(p), /Comment s’appelle votre projet/);
+  assert.equal(await p.ev(`document.querySelectorAll('.ate-nav').length`), 0, 'pas de ligne avant le nom');
+  await vider(p); await ouvrir(p, '#finances'); assert.match(await question(p), /Comment s’appelle votre projet/);
+});
+cas('depart', 'une fois nommé, le projet entier apparaît : huit étapes, on est à la première', async (p) => {
+  await p.remplir('Nom du projet', 'Projet Express'); assert.equal(await p.ev(`document.querySelectorAll('.ate-nav').length`), 0, 'la ligne ne surgit pas pendant la saisie'); await suite(p); await surLaLigne(p);
+  assert.equal(await p.ev(`document.querySelectorAll('.par-ligne li').length`), 8); assert.match(await texte(p, '.par-ligne .est-ici'), /L’idée[\s\S]*Vous êtes ici/); assert.equal(await p.ev(`!!document.querySelector('.par-essai')`), false, 'pas de curseurs sans chiffres');
+});
+cas('depart', 'entrer dans une étape, répondre, revenir : la carte se remplit et on avance', async (p) => {
+  await p.clic('Continuer cette étape', '.par'); assert.match(await question(p), /D’où part votre projet/); await carte(p, 'D’un résultat de recherche'); await suite(p); assert.match(await question(p), /Qu’avez-vous trouvé/);
+  await p.remplir('Votre projet en quelques mots', 'Un capteur souple.'); await suite(p); assert.match(await question(p), /Où en êtes-vous/);
+  await p.ev('history.back()'); await p.attendre(300); assert.match(await question(p), /Qu’avez-vous trouvé/); await suite(p); await carte(p, 'J’ai un prototype'); await suite(p); await surLaLigne(p);
+  assert.match(await carteDe(p, 'idee'), /Un capteur souple/); assert.match(await texte(p, '.par-ligne .est-ici'), /Les clients/); assert.match(await texte(p, '.par-suite'), /L’idée : étape remplie/);
+  await enregistre(p); await ouvrir(p); await surLaLigne(p); assert.match(await carteDe(p, 'idee'), /Un capteur souple/);
+  await etape(p, 'clients'); await p.remplir('Votre premier groupe', 'Les centres de rééducation'); await suite(p); await p.remplir('Le problème', 'La mesure prend une heure.'); await suite(p); await p.remplir('Ce qu’ils utilisent', 'Un mètre ruban'); await suite(p); await surLaLigne(p);
+  await etape(p, 'protection'); await p.ev(`document.querySelectorAll('.gui .ch--rep').forEach(x=>x.querySelector('input').click())`); await p.attendre(150); assert.match(await texte(p, '.gui-aussitot'), /service de valorisation/); await suite(p); await surLaLigne(p);
+  await enregistre(p); const d = await stocke(p); assert.equal(d.segments.length, 1); assert.equal(d.segmentPrincipal, d.segments[0].id); assert.equal(d.pi.publication, 'oui'); assert.deepEqual([d.concurrents.length, d.concurrents[0].nom], [1, 'Un mètre ruban']);
+});
+cas('depart', 'ventes, argent, aides, planning : la ligne montre les vrais résultats', async (p) => {
+  await etape(p, 'ventes'); await carte(p, 'Un abonnement'); await suite(p); await p.remplir('Abonnement mensuel', '300'); await p.remplir('Clients actifs', '2'); await p.remplir('De plus chaque mois', '1'); await suite(p); await surLaLigne(p); assert.match(await carteDe(p, 'ventes'), /300 €/);
+  await etape(p, 'argent'); await p.remplir('Argent disponible', '60 000'); await suite(p); await p.remplir('Salaires par mois', '5 000'); await p.remplir('Autres dépenses', '1 000'); assert.match(await texte(p, '.gui-aussitot'), /Votre argent suffit jusqu’à/); await suite(p); await surLaLigne(p); assert.match(await carteDe(p, 'argent'), /Votre argent suffit/);
+  await etape(p, 'aides'); await p.remplir('Domaine', 'Santé et biotechnologies'); await p.remplir('Région', 'Bretagne'); await p.jusqua(`document.querySelector('.gui-aussitot')`, 'aides trouvées'); await suite(p); await surLaLigne(p); assert.match(await carteDe(p, 'aides'), /aides? à regarder/);
+  await etape(p, 'planning'); await p.clic('Créer ce planning', '.gui'); await suite(p); await surLaLigne(p); assert.match(await carteDe(p, 'planning'), /0 sur \d+ terminés/); assert.match(await texte(p, '.par-ligne .est-ici'), /Le dossier/);
+  await enregistre(p); const d = await stocke(p);
+  assert.equal(d.finance.tresorerieInitiale, 60000); assert.equal(d.equipe.length, 1); assert.equal(d.equipe[0].cout, 5000); assert.equal(d.finance.depenses.length, 1); assert.equal(d.finance.depenses[0].montant, 1000);
+  assert.deepEqual([d.finance.revenus.length, d.finance.revenus[0].modele, d.finance.revenus[0].prix, d.finance.revenus[0].volume], [1, 'abonnement', 300, 2]); assert.ok(d.taches.length >= 8);
+});
+cas('depart', 'curseurs : la ligne suit, les chiffres du projet ne changent pas', async (p) => {
+  const avant = JSON.stringify((await stocke(p)).finance); const v = await texte(p, '.par-verdict'); const c = await carteDe(p, 'ventes');
+  await p.ev(`(()=>{const e=document.querySelector('.par-essai input[type=range]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'200');e.dispatchEvent(new Event('input',{bubbles:true}))})()`); await p.attendre(200);
+  assert.notEqual(await texte(p, '.par-verdict'), v); assert.notEqual(await carteDe(p, 'ventes'), c); await enregistre(p).catch(() => {}); assert.equal(JSON.stringify((await stocke(p)).finance), avant);
+  await p.clic('Revenir à mes chiffres', '.par-essai'); assert.equal(await texte(p, '.par-verdict'), v);
+});
+cas('depart', 'étape déjà remplie : résumé, modifier une réponse, étape suivante', async (p) => {
+  await etape(p, 'idee'); assert.match(await texte(p, '.gui-bilan'), /Un capteur souple/); await p.ev(`document.querySelectorAll('.gui-bilan button')[2].click()`); await p.attendre(250);
+  await p.remplir('Votre projet en quelques mots', 'Un capteur rigide.'); await suite(p, 'Valider'); assert.match(await texte(p, '.gui-bilan'), /Un capteur rigide/);
+  await p.clic('Étape suivante', '.gui-suite'); await p.attendre(200); assert.match(await question(p), /Les clients/); await p.clic('Revenir au parcours', '.gui-suite'); await surLaLigne(p); assert.match(await carteDe(p, 'idee'), /rigide/);
+});
+cas('depart', 'projet détaillé : ouvrir chaque question ne l’écrase pas', async (p) => {
+  await complet(p); const avant = JSON.stringify((await stocke(p)).finance);
+  for (const k of ['idee/3', 'clients', 'clients/3', 'protection/1', 'ventes/1', 'ventes/2', 'argent', 'argent/1', 'argent/2', 'aides', 'planning', 'planning/1', 'dossier', 'dossier/1', 'inconnu/9']) { await p.ev(`location.hash='guide/${k}'`); await p.attendre(250); assert.ok(await p.ev(`!!document.querySelector('.gui h2')`), k); assert.doesNotMatch(await texte(p, '.gui'), /undefined|NaN|\bnull\b/, k); }
+  assert.equal(JSON.stringify((await stocke(p)).finance), avant);
+});
+cas('depart', 'application pour un hôtel : ni mots de laboratoire, ni aides hors sujet', async (p) => {
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'Appli Hôtel'); await suite(p); await surLaLigne(p); await etape(p, 'idee'); await carte(p, 'D’un logiciel'); await suite(p);
+  assert.match(await question(p), /Que fait votre logiciel/); await p.remplir('Votre projet en quelques mots', 'Une application pour les équipes d’un hôtel.'); await suite(p); await carte(p, 'Ma première version marche'); await suite(p); await surLaLigne(p);
+  await etape(p, 'protection'); assert.match(await question(p), /Tout est-il bien à vous/); await suite(p, 'Passer'); await surLaLigne(p);
+  await etape(p, 'aides'); await p.remplir('Domaine', 'Tourisme, hôtellerie et restauration'); await p.remplir('Région', 'Auvergne-Rhône-Alpes'); await suite(p); await surLaLigne(p);
+  await p.module('aides'); await p.jusqua(`document.querySelector('.ate-aide')`, 'aides'); for (let k = 0; k < 3; k++) if (await p.ev(`[...document.querySelectorAll('.ate-centre button')].some(b=>b.textContent==='En voir plus')`)) await p.clic('En voir plus');
+  const noms = await p.ev(`[...document.querySelectorAll('.ate-aide h4')].map(x=>x.textContent).join(' | ')`); assert.match(noms, /honneur/i); assert.doesNotMatch(noms, /CNRS|INRAE|Inserm|agro|agri|food|cancer|défense/i); assert.doesNotMatch(await texte(p, '.ate-acteurs'), /SATT|Filiale de valorisation/);
+  for (const m of ['accueil', 'science', 'pi', 'creation']) { await p.module(m); assert.doesNotMatch(await texte(p, '.ate-centre'), /[Rr]ésultat de recherche(?!\n)|laboratoire|service de valorisation/, m === 'science' ? undefined : m); }
+  await p.module('pi'); assert.doesNotMatch(await texte(p, '.ate-nav'), /licence/i);
+});
 
 /* ---------- Saisie ---------- */
 cas('saisie', 'projet vide : aucun écran ne casse, « À renseigner » partout', async (p) => {
@@ -30,21 +92,21 @@ cas('saisie', 'projet vide : aucun écran ne casse, « À renseigner » partout'
     assert.doesNotMatch(t, /undefined|NaN|\bnull\b|\[object|Infinity/, m);
     assert.ok(t.length > 60, `${m} est vide`);
   }
-  await p.module('etsi'); await p.clic('Remplir le simulateur');
-  assert.match(await texte(p, '.ate-tete h2'), /Simulateur financier/);
-  await p.module('tableau');
-  assert.match(await texte(p, '.ate-cartes'), /À renseigner/);
+  await p.module('etsi'); await p.clic('Remplir mes chiffres');
+  assert.match(await texte(p, '.ate-tete h2'), /Dépenses et trésorerie/);
+  await p.ev(`location.hash='guide/idee'`); await p.attendre(300);
+  assert.match(await texte(p, '.gui'), /question|À renseigner/);
 });
 cas('saisie', 'projet créé à la main, retrouvé après rechargement', async (p) => {
-  await vider(p); await ouvrir(p, '?depart=resultat');
-  assert.match(await texte(p, '.ate-tete h2'), /projet scientifique/);
+  await vider(p); await ouvrir(p); await p.module('science');
+  assert.match(await texte(p, '.ate-tete h2'), /Description du projet/);
   await p.remplir('Nom du projet', 'Projet Hélice');
-  await p.remplir('Décrivez votre résultat', 'Un capteur souple qui mesure la pression.');
+  await p.remplir('Décrivez votre projet', 'Un capteur souple qui mesure la pression.');
   await p.remplir('Région', await p.ev(`[...document.querySelectorAll('.ate-centre option')].find(o=>o.textContent==='Bretagne').value`));
   await enregistre(p); await ouvrir(p);
   assert.match(await texte(p, '.ate-projet b'), /Projet Hélice/);
-  await p.module('tableau');
-  assert.match(await texte(p, '.ate-cartes'), /Bretagne/);
+  await p.module('science');
+  assert.ok(await p.ev(`[...document.querySelectorAll('.ate-centre option:checked')].some(o=>o.textContent==='Bretagne')`), 'région retrouvée à l’écran');
 });
 cas('saisie', 'segment, entretien et hypothèse : ajout, suppression, annulation', async (p) => {
   await p.module('besoin');
@@ -70,12 +132,12 @@ cas('saisie', 'nombre invalide signalé, sans perdre la valeur', async (p) => {
 cas('finances', 'un projet complet passe sous zéro ; un financement confirmé efface la rupture', async (p) => {
   await complet(p);
   await p.module('finances');
-  assert.match(await texte(p, '.ate-verdict'), /passe sous zéro en /);
+  assert.match(await texte(p, '.ate-verdict'), /il vous manque 67 500 €/i);
   assert.match(await texte(p, '.ate-verdict'), /77 500 €/);
   await p.clic('Subvention d’amorçage'); await p.remplir('Statut', 'confirme');
-  assert.match(await texte(p, '.ate-verdict'), /Aucune rupture de trésorerie sur la période simulée\./);
+  assert.match(await texte(p, '.ate-verdict'), /Votre argent suffit pour les trois ans|vous gagnez/);
   await p.remplir('Statut', 'envisage');
-  assert.match(await texte(p, '.ate-verdict'), /passe sous zéro/);
+  assert.match(await texte(p, '.ate-verdict'), /il vous manque/i);
 });
 cas('finances', 'décaler un recrutement change la trésorerie', async (p) => {
   await p.module('equipe');
@@ -106,27 +168,24 @@ cas('finances', 'aides : tri annoncé, ajout « non confirmé », pas de changem
 });
 
 /* ---------- Pilotage ---------- */
-cas('pilotage', 'départ express : huit réponses donnent un tableau de bord et de vraies données', async (p) => {
-  await vider(p); await ouvrir(p); await p.module('tableau');
-  await p.remplir('Nom du projet', 'Projet Express'); await p.remplir('Argent disponible', '60 000');
-  await p.remplir('Salaires par mois', '5 000'); await p.remplir('Autres dépenses', '1 000');
-  await p.remplir('Abonnement mensuel', '300'); await p.remplir('Clients actifs', '2'); await p.remplir('De plus chaque mois', '1');
-  await p.clic('Construire mon tableau de bord'); await enregistre(p);
-  const d = await stocke(p);
-  assert.equal(d.finance.tresorerieInitiale, 60000); assert.equal(d.equipe[0].cout, 5000); assert.equal(d.finance.depenses[0].montant, 1000);
-  assert.match(await texte(p, '.pil-hero'), /Votre argent suffit/);
-  assert.equal(await p.ev(`document.querySelectorAll('.pil-tuile').length`), 5);
-});
 cas('pilotage', 'tableau de bord : même date que le simulateur, filtres actifs, chaque chiffre ouvre son écran', async (p) => {
   await complet(p); await p.module('tableau');
   const hero = await texte(p, '.pil-hero');
-  const mois = hero.match(/sous zéro en ([^.]+)\./)[1];
-  assert.ok(await p.ev(`document.querySelectorAll('.pil svg').length`) >= 10);
+  const mois = hero.match(/suffit jusqu’à\s+([^\n]+)/)[1];
+  assert.ok(await p.ev(`document.querySelectorAll('.pil svg').length`) >= 9);
   await p.clic('Tous les financements', '.pil-filtres');
   assert.notEqual(await texte(p, '.pil-hero'), hero);
   await p.module('finances'); assert.ok((await texte(p, '.ate-verdict')).includes(mois), mois);
   await p.module('tableau'); await p.clic('Coût de l’équipe', '.pil-tuiles');
   assert.match(await texte(p, '.ate-tete h2'), /Équipe/);
+});
+cas('pilotage', 'mes chiffres : changer un nombre redessine tout ; gagner plus que dépenser se dit', async (p) => {
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'Comptes'); await enregistre(p); await p.module('tableau'); assert.match(await texte(p, '.pil-hero'), /Commencez par trois chiffres/);
+  await p.remplir('Argent disponible', '1 000'); await p.remplir('Autres dépenses', '700'); assert.match(await texte(p, '.pil-hero'), /Votre argent suffit jusqu’à/); assert.match(await texte(p, '.pil-hero'), /il vous manque/);
+  await p.remplir('Façon de vendre', 'vente'); await p.remplir('Prix', '250'); await p.ev(`(()=>{const l=[...document.querySelectorAll('.chi-reglages label')].at(-3);const e=document.getElementById(l.htmlFor);Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'20');e.dispatchEvent(new Event('input',{bubbles:true}))})()`); await p.remplir('Première vente', '1'); await p.attendre(150);
+  const h = await texte(p, '.pil-hero'); assert.match(h, /vous gagnez/); assert.doesNotMatch(h, /manque/); assert.equal(await p.ev(`document.querySelectorAll('.pil-tuile').length`), 5);
+  await enregistre(p); const f = (await stocke(p)).finance; assert.deepEqual([f.tresorerieInitiale, f.depenses.length, f.depenses[0].montant, f.revenus.length, f.revenus[0].volume], [1000, 1, 700, 1, 20]);
+  await complet(p);
 });
 cas('pilotage', 'analyses : une décision cochée devient un scénario', async (p) => {
   await p.module('analyses');
@@ -187,13 +246,37 @@ cas('pilotage', 'bibliothèque : six rayons remplis, recherche et ajout', async 
 /* ---------- Feuille de route ---------- */
 cas('route', 'un retard décale ce qui suit ; une boucle est refusée', async (p) => {
   await complet(p); await p.module('route');
-  const dates = () => p.ev(`[...document.querySelectorAll('.ate-fiche-tete')].find(x=>x.textContent.includes('Mener le premier pilote')).querySelector('span').textContent`);
+  await p.clic('Liste', '.pla-barre-vues');
+  const dates = () => p.ev(`[...document.querySelectorAll('.pla-liste li button')].find(x=>x.textContent.includes('Mener le premier pilote')).querySelector('span').textContent`);
   const avant = await dates();
-  await p.clic('Terminer la version installable', '.ate-fiches'); await p.remplir('Durée', 200);
+  await p.clic('Terminer la version installable', '.pla-vues'); await p.remplir('Durée', 200, '.ate-fenetre');
   assert.notEqual(await dates(), avant);
-  await p.ev(`(()=>{document.querySelector('.ate-fiche-corps details').open=true;const l=[...document.querySelectorAll('.ate-deps label')].find(x=>x.textContent.startsWith('Mener le premier pilote'));l.querySelector('input').click()})()`);
+  await p.ev(`(()=>{document.querySelector('.pla-editeur details').open=true;const l=[...document.querySelectorAll('.ate-deps label')].find(x=>x.textContent.startsWith('Mener le premier pilote'));l.querySelector('input').click()})()`);
   await p.attendre(150);
-  assert.match(await texte(p, '.ate-toast'), /s’attendraient l’une l’autre/);
+  assert.match(await texte(p, '.pla-editeur [role=alert]'), /s’attendraient l’une l’autre/); await p.clic('Fermer', '.ate-fenetre');
+});
+cas('route', 'planning : quatre vues, déplacer à la souris et au clavier, changer de colonne', async (p) => {
+  const n = (await stocke(p)).taches.length;
+  await p.clic('Frise', '.pla-barre-vues'); assert.equal(await p.ev(`document.querySelectorAll('.pla-barre').length`), n);
+  await p.clic('Par semaine', '.pla-outils'); await p.attendre(150);
+  const B = `[...document.querySelectorAll('.pla-barre:not(.est-jalon)')].at(-1)`;
+  const debut = async () => { await enregistre(p); return p.ev(`(()=>{const t=JSON.parse(localStorage.getItem('lv-entreprise')).taches;const n=${B}.closest('li').querySelector('.pla-nom').textContent;return t.find(x=>n.endsWith(x.titre)).debut})()`); };
+  await p.ev(`${B}.focus()`); await p.ev(`${B}.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))`); const d1 = await debut();
+  await p.ev(`${B}.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))`); const d2 = await debut(); assert.equal((Date.parse(d2) - Date.parse(d1)) / 864e5, 1, 'une flèche = un jour');
+  const r = await p.ev(`(()=>{const e=${B};e.scrollIntoView({block:'center',inline:'center'});const b=e.getBoundingClientRect();const g=e.closest('li').querySelector('.pla-nom').getBoundingClientRect().right;return [Math.max(b.left,g)+Math.min(b.width/2,20),b.top+b.height/2]})()`);
+  for (const [type, dx] of [['mousePressed', 0], ['mouseMoved', 40], ['mouseMoved', 90], ['mouseReleased', 90]]) await p.cdp('Input.dispatchMouseEvent', { type, x: r[0] + dx, y: r[1], button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
+  await p.attendre(200); assert.equal((Date.parse(await debut()) - Date.parse(d2)) / 864e5, 5, 'glisser de 90 px à 18 px par jour = 5 jours'); assert.equal(await p.ev(`!!document.querySelector('dialog[open]')`), false, 'glisser n’ouvre pas la tâche');
+  await p.clic('Tableau', '.pla-barre-vues'); const faits = await p.ev(`document.querySelectorAll('.pla-tableau section:last-child li').length`);
+  await p.ev(`(()=>{const e=document.querySelector('.pla-tableau section:first-child select');Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,'fait');e.dispatchEvent(new Event('change',{bubbles:true}))})()`); await p.attendre(150);
+  assert.equal(await p.ev(`document.querySelectorAll('.pla-tableau section:last-child li').length`), faits + 1);
+  await p.clic('Calendrier', '.pla-barre-vues'); assert.ok(await p.ev(`document.querySelectorAll('.pla-cal ol li').length`) >= 28);
+  await p.ev(`(()=>{const e=document.getElementById('pla-neuve');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'Appeler un client');e.dispatchEvent(new Event('input',{bubbles:true}))})()`); await p.clic('Ajouter', '.pla-ajout'); await enregistre(p);
+  assert.equal((await stocke(p)).taches.length, n + 1); assert.match(await texte(p, '.pla-cal .est-auj'), /Appeler un client/);
+});
+cas('route', 'planning vide : un clic pose les tâches, Annuler les retire', async (p) => {
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'Plan'); await enregistre(p); await p.module('route'); await p.clic('Créer mon planning'); await enregistre(p);
+  const t = (await stocke(p)).taches; assert.ok(t.length >= 8); assert.equal(await p.ev(`document.querySelectorAll('.pla-point li').length`), 4);
+  await p.clic('Annuler', '.ate-toast'); await enregistre(p); assert.equal((await stocke(p)).taches.length, 0); await complet(p);
 });
 cas('route', 'démarches de création : ajout groupé, sources officielles, avertissement réglementé', async (p) => {
   await p.module('creation');
@@ -202,11 +285,11 @@ cas('route', 'démarches de création : ajout groupé, sources officielles, aver
   await p.clic('Ajouter toutes les démarches'); await p.attendre(200);
   assert.ok(await p.ev(`document.querySelectorAll('.ate-demarches a[href^="https://"]').length`) >= 5);
   await p.module('route');
-  assert.ok(await p.ev(`document.querySelectorAll('.ate-fiches .ate-fiche').length`) > 20);
+  await p.clic('Liste', '.pla-barre-vues'); assert.ok(await p.ev(`document.querySelectorAll('.pla-liste li').length`) > 20);
   assert.equal(await p.ev(`document.querySelectorAll('.ate-avis--attention').length`), 0);
 });
 cas('route', 'suggestion transformée en tâche, puis ignorée', async (p) => {
-  await p.module('tableau');
+  await p.module('route'); await p.ev(`document.querySelectorAll('.ate-repli').forEach(x=>{x.open=true})`);
   const n = await p.ev(`document.querySelectorAll('.ate-actions li').length`);
   const premiere = await p.ev(`document.querySelector('.ate-actions li b').textContent`);
   assert.ok(n > 0); assert.match(await texte(p, '.ate-actions'), /Pourquoi/);
@@ -274,7 +357,7 @@ cas('studio', 'projet vide : la fiche dit ce qui manque, sans page blanche', asy
 
 /* ---------- Données ---------- */
 cas('donnees', 'export puis import : le même projet revient', async (p) => {
-  await vider(p); await ouvrir(p, '?depart=resultat'); await p.remplir('Nom du projet', 'Aller-retour'); await enregistre(p);
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'Aller-retour'); await enregistre(p);
   await p.ev(`window.__f=[];const u=URL.createObjectURL;URL.createObjectURL=(b)=>{window.__f.push(b);return u.call(URL,b)};HTMLAnchorElement.prototype.click=function(){};1`);
   await p.clic('Mon fichier'); await p.clic('Exporter mon projet', '.ate-fenetre');
   const json = await p.ev(`window.__f[0].text()`);
@@ -286,13 +369,13 @@ cas('donnees', 'export puis import : le même projet revient', async (p) => {
   await p.jusqua(`document.body.innerText.includes('Import impossible')`, 'refus expliqué');
   assert.match(await texte(p, '.ate-projet b'), /Importé/);
 });
-cas('donnees', 'page d’entrée : le projet commencé est proposé, sinon les trois départs', async (p) => {
+cas('donnees', 'page d’entrée : le projet commencé est proposé, sinon un seul bouton pour commencer', async (p) => {
   await enregistre(p); await p.aller('/creer-votre-entreprise');
   assert.match(await texte(p, '#reprise'), /Importé[\s\S]*Reprendre mon projet/);
   assert.equal(await p.ev(`document.getElementById('departs').checkVisibility()`), false);
   await p.ev('localStorage.clear()'); await p.aller('/creer-votre-entreprise');
   assert.equal(await p.ev(`document.getElementById('reprise').checkVisibility()`), false);
-  assert.equal(await p.ev(`document.querySelectorAll('#departs a').length`), 3);
+  assert.equal(await p.ev(`document.querySelectorAll('#departs a').length`), 1);
   assert.doesNotMatch(await texte(p, 'main'), /fictif|démonstration/i);
 });
 cas('donnees', 'sauvegarde abîmée : copie gardée, l’atelier s’ouvre quand même', async (p) => {
@@ -308,7 +391,7 @@ cas('donnees', 'mémoire pleine : l’erreur est dite, l’export proposé', asy
   assert.match(await texte(p, '.ate-projet'), /Non enregistré/);
 });
 cas('donnees', 'suppression confirmée, puis plus rien', async (p) => {
-  await vider(p); await ouvrir(p, '?depart=resultat'); await p.remplir('Nom du projet', 'À jeter'); await enregistre(p);
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'À jeter'); await enregistre(p);
   await p.clic('Mon fichier'); await p.clic('Supprimer mon projet', '.ate-fenetre');
   assert.equal((await stocke(p)).nom, 'À jeter', 'rien effacé avant la confirmation');
   await p.clic('Supprimer définitivement', '.ate-fenetre'); await p.attendre(600);
@@ -347,8 +430,8 @@ cas('acces', 'clavier : la fenêtre se ferme avec Échap, le focus revient', asy
   assert.equal(await p.ev(`document.activeElement.textContent`), 'Mon fichier');
 });
 cas('acces', 'retour arrière du navigateur entre deux étapes', async (p) => {
-  await p.module('science'); await p.clic('Marché et concurrence', '.ate-nav'); await p.ev('history.back()'); await p.attendre(300);
-  assert.match(await texte(p, '.ate-tete h2'), /projet scientifique/);
+  await p.module('besoin'); await p.clic('Concurrence et marché', '.ate-nav'); await p.ev('history.back()'); await p.attendre(300);
+  assert.match(await texte(p, '.ate-tete h2'), /Clients et besoin/);
 });
 for (const l of [320, 375, 768, 1024, 1210, 1366])
   cas('acces', `largeur ${l} px : rien ne déborde, le menu tient`, async (p) => {

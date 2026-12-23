@@ -23,7 +23,7 @@ export async function lancer(dist) {
   if (!distant) await new Promise((ok) => serveur.listen(0, ok));
   const base = distant ? dist : `http://localhost:${serveur.address().port}`;
   const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'lv-parcours-'));
-  const chrome = spawn(process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--force-prefers-reduced-motion', 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, ...(process.env.MOUVEMENT ? [] : ['--force-prefers-reduced-motion']), 'about:blank'], { stdio: 'ignore' });
   const portFichier = path.join(profil, 'DevToolsActivePort');
   for (let i = 0; i < 80 && !fs.existsSync(portFichier); i++) await attendre(150);
   await attendre(100);
@@ -49,6 +49,8 @@ export async function lancer(dist) {
     await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Network.enable');
     const taille = (L, H, M = mobile) => cdp('Emulation.setDeviceMetricsOverride', { width: L, height: H, deviceScaleFactor: 1, mobile: M });
     await taille(l, h);
+    // MOUVEMENT=1 : animations permises, même si l'ordinateur les refuse.
+    if (process.env.MOUVEMENT) await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     const ev = async (x) => {
       const r = await cdp('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true });
       if (r.exceptionDetails) throw new Error(`${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}\n  dans : ${x.slice(0, 200)}`);
@@ -59,7 +61,7 @@ export async function lancer(dist) {
     return {
       cdp, ev, erreurs, requetes, attendre, jusqua, taille, base,
       async aller(chemin) { await cdp('Page.navigate', { url: base + chemin }); await attendre(250); await jusqua(`location.href.startsWith('http')&&document.readyState!=='loading'`, `chargement de ${chemin}`, 25000); },
-      async module(m) { await ev(`location.hash=${J(m)}`); await jusqua(`document.querySelector('.ate-nav-groupe a[aria-current]')?.hash==='#'+${J(m)}`, `module ${m}`); await attendre(120); },
+      async module(m) { await ev(`location.hash=${J(m)}`); await jusqua(`document.querySelector('.ate')?.dataset.module===${J(m)}`, `module ${m}`); await attendre(120); },
       /** Clique le bouton ou lien visible dont le texte commence ainsi. */
       async clic(texte, dans = 'body') { await ev(`(()=>{const r=[...document.querySelectorAll(${J(dans)})].at(-1);const e=[...r.querySelectorAll('button,a,summary')].find(x=>x.offsetParent!==null&&x.textContent.trim().startsWith(${J(texte)}));if(!e)throw new Error('introuvable : '+${J(texte)});e.click()})()`); await attendre(120); },
       /** Remplit le champ dont l'étiquette commence ainsi. */

@@ -4,10 +4,12 @@ import { LEVIERS_NEUTRES, neuf, nouvelId, type Leviers, type Projet } from './mo
 import { appliquer, dateDuMois, entreeDe, simuler, versCsv, type Resultat } from './finance.ts';
 import { planAvecRetard } from './calendrier.ts';
 import { changements, LIMITES_MODELE, nomsCouts } from './documents.ts';
-import { correspond, type DispositifCourt } from './donnees.ts';
+import { correspond, structuresPour, type DispositifCourt } from './donnees.ts';
+import { horsRecherche } from './nature.ts';
+import { argentEnClair } from './parcours.ts';
 import { CATEGORIES_DEPENSE, STATUTS_FINANCEMENT, TYPES_FINANCEMENT } from './reference.ts';
 import { statutEnClair } from '../lib/echeances.ts';
-import { Avis, Bloc, Case, Choix, Curseur, Fiches, Grille, Lien, Mois, Nombre, Texte, Vide, titreOu, useAtelier } from './champs.tsx';
+import { Avis, Bloc, Case, Choix, Curseur, Fiches, Grille, Lien, Mois, Nombre, ON, Plus, Reponses, Texte, Vide, titreOu, useAtelier } from './champs.tsx';
 import { Barres, BarreEmpilee, Colonnes, Courbes, TEINTES, TIRETS } from './graphes.tsx';
 import { FichesRevenus, useSimulation } from './modules-projet.tsx';
 import { nomFichier, telecharger } from './stockage.ts';
@@ -51,12 +53,13 @@ export function GrapheFinancements({ p, r }: { p: Projet; r: Resultat }) {
 function Verdict({ p, sans, avec }: { p: Projet; sans: Resultat; avec: Resultat }) {
   const d = (m: number) => moisLong(dateDuMois(p.finance.debut, m));
   const nc = p.finance.financements.some((f) => f.statut !== 'confirme' && f.montant);
+  const a = argentEnClair(p, sans);
   return (
-    <div className={`ate-verdict${sans.rupture ? ' est-negatif' : ''}`} aria-live="polite">
-      <p className="ate-verdict-titre">{sans.rupture === null ? 'Aucune rupture de trésorerie sur la période simulée.' : `La trésorerie passe sous zéro en ${d(sans.rupture)}.`}</p>
-      <p>Ce résultat ne compte que les financements confirmés.{nc && ` ${avec.rupture === null ? 'En ajoutant ceux que vous demandez ou envisagez, elle reste positive.' : `En ajoutant ceux que vous demandez ou envisagez, elle passe sous zéro en ${d(avec.rupture)}.`}`}</p>
+    <div className={`ate-verdict${a.ton === 'attention' ? ' est-negatif' : ''}`} aria-live="polite">
+      <p className="ate-verdict-titre">{a.avant} {a.gros}.</p>
+      <p>{a.apres}{nc && ` Ce résultat ne compte que les financements confirmés. En ajoutant ceux que vous demandez ou envisagez, ${avec.rupture === null ? 'votre compte reste au-dessus de zéro.' : `votre compte passe sous zéro en ${d(avec.rupture)}.`}`}</p>
       <ul className="ate-chiffres">
-        <li><b>{euros(sans.besoin)}</b><span>besoin de financement{p.finance.reserve ? `, réserve de ${euros(p.finance.reserve)} comprise` : ''}</span></li>
+        <li><b>{euros(sans.besoin)}</b><span>argent à trouver{p.finance.reserve ? `, réserve de ${euros(p.finance.reserve)} comprise` : ''}</span></li>
         <li><b>{euros(sans.minimum)}</b><span>point le plus bas, en {d(sans.moisMinimum)}</span></li>
         <li><b>{euros(sans.mois[35].tresorerie)}</b><span>à la fin des 36 mois</span></li>
       </ul>
@@ -87,23 +90,27 @@ export function Finances() {
         <Grille>
           <Texte type="month" l="Premier mois de la simulation" v={p.finance.debut} ch={(debut) => /^\d{4}-(0[1-9]|1[0-2])$/.test(debut) && F({ debut })} />
           <Nombre l="Argent disponible au départ" unite="€" min={-1e9} v={p.finance.tresorerieInitiale} ch={(tresorerieInitiale) => F({ tresorerieInitiale })} aide="Ce qui est déjà sur le compte. Un apport déjà versé va ici, et pas dans les financements." />
+        </Grille>
+        <Plus><Grille>
           <Nombre l="Réserve de sécurité" unite="€" v={p.finance.reserve} ch={(reserve) => F({ reserve })} aide="Ajoutée au besoin de financement, si vous le souhaitez." />
           <Nombre l="Délai pour payer vos fournisseurs" unite="mois" max={12} v={p.finance.delaiFournisseurs} ch={(x) => F({ delaiFournisseurs: Math.round(x ?? 0) })} />
-        </Grille>
+        </Grille></Plus>
       </Bloc>
       <Bloc titre="Vos dépenses" intro="Hors taxes. Les salaires se règlent dans « Équipe et capital » : ne les ajoutez pas ici.">
         <Fiches items={p.finance.depenses} cle={(d) => d.finance.depenses} creer={neuf.depense} nom="cette dépense" ajout="Ajouter une dépense" vide="Aucune dépense."
           titre={(d) => titreOu(d.libelle, 'Dépense sans nom')} dit={(d) => `${euros(d.montant)}${d.nature === 'recurrente' ? ' par mois' : ', une fois'}`}
           champs={(d, U) => (
-            <Grille>
+            <><Grille>
               <Texte l="Nom" v={d.libelle} ch={(libelle) => U({ libelle })} /><Nombre l="Montant" unite="€" v={d.montant} ch={(montant) => U({ montant })} />
               <Choix l="Rythme" v={d.nature} ch={(nature) => U({ nature })} options={{ recurrente: 'Tous les mois', ponctuelle: 'Une seule fois' }} />
-              <Choix l="Catégorie" v={d.categorie} ch={(categorie) => U({ categorie })} options={CATEGORIES_DEPENSE} />
-              {d.tache && p.taches.some((t) => t.id === d.tache) ? <p className="ate-note">Le mois suit la tâche « {p.taches.find((t) => t.id === d.tache)!.titre} » de votre feuille de route.</p>
+              {d.tache && p.taches.some((t) => t.id === d.tache) ? <p className="ate-note">Le mois suit la tâche « {p.taches.find((t) => t.id === d.tache)!.titre} » de votre planning.</p>
                 : <Mois l={d.nature === 'recurrente' ? 'À partir du' : 'Mois de la dépense'} v={d.debut} ch={(debut) => U({ debut })} />}
+            </Grille>
+            <Plus><Grille>
+              <Choix l="Catégorie" v={d.categorie} ch={(categorie) => U({ categorie })} options={CATEGORIES_DEPENSE} />
               {d.nature === 'recurrente' && <Nombre l="Dernier mois (de 1 à 36)" min={1} max={36} v={d.fin} ch={(fin) => U({ fin })} aide="Laissez vide si elle continue." />}
               <Choix l="Nature du flux" v={d.flux} ch={(flux) => U({ flux })} options={{ operationnel: 'Fonctionnement courant', investissement: 'Investissement (matériel durable…)' }} />
-            </Grille>
+            </Grille></Plus></>
           )} />
       </Bloc>
       <Bloc titre="Vos revenus"><FichesRevenus /></Bloc>
@@ -120,10 +127,10 @@ export function Finances() {
           )} />
       </Bloc>
       {commence && <>
-        <Bloc titre="Les graphiques">
+        <Bloc titre="Les graphiques" repli="Ventes, équipe, dépenses et ressources sur trois ans.">
           <div className="ate-graphes"><GrapheRevenus r={sans} />{sans.totalEquipe > 0 && <GrapheEquipe r={sans} />}{nomsCouts(sans).length > 0 && <GrapheCouts r={sans} />}<GrapheFinancements p={p} r={sans} /></div>
         </Bloc>
-        <Bloc titre="Les tableaux" action={<button type="button" className="ate-btn" onClick={() => telecharger(`${nomFichier(p.nom)}-previsions.csv`, '\ufeff' + versCsv(sans, avec, 'Scénario de référence'), 'text/csv;charset=utf-8')}>Télécharger en CSV</button>}>
+        <Bloc titre="Les tableaux" repli="Tous les chiffres, par année ou par mois, à télécharger." action={<button type="button" className="ate-btn" onClick={() => telecharger(`${nomFichier(p.nom)}-previsions.csv`, '\ufeff' + versCsv(sans, avec, 'Scénario de référence'), 'text/csv;charset=utf-8')}>Télécharger en CSV</button>}>
           <div className="ate-onglets" role="group" aria-label="Période">{(['annees', 'mois'] as const).map((v) => <button key={v} type="button" aria-pressed={vue === v} onClick={() => setVue(v)}>{v === 'annees' ? 'Par année' : 'Par mois'}</button>)}</div>
           <div className="ate-defile" tabIndex={0} role="region" aria-label="Tableau des prévisions">
             {vue === 'mois' ? <table className="ate-table ate-table--nb"><thead><tr><th scope="col">En euros HT</th>{sans.mois.map((m) => <th key={m.m} scope="col">{moisCourt(m.date)}</th>)}</tr></thead>
@@ -134,7 +141,7 @@ export function Finances() {
           {sans.creances > 0 && <p className="ate-note">{euros(sans.creances)} de ventes facturées ne sont pas encore payées à la fin de la période.</p>}
         </Bloc>
       </>}
-      <Bloc titre="Comment c’est calculé">
+      <Bloc titre="Comment c’est calculé" repli="Les formules, et ce que la simulation ne compte pas.">
         <ul className="ate-liste"><li>Trésorerie de fin de mois = trésorerie de début + argent reçu − argent payé.</li><li>Besoin de financement = le point le plus bas sous zéro, plus votre réserve.</li><li>Seuil de rentabilité = coûts fixes de l’année ÷ marge sur chaque euro vendu. Il demande le coût de production de chaque revenu.</li></ul>
         <Avis>{LIMITES_MODELE} Faites relire vos chiffres par un expert-comptable.</Avis>
       </Bloc>
@@ -162,7 +169,7 @@ export function EtSi() {
     return { ref: simuler(e, mode), sc: new Map(p.scenarios.map((x) => [x.id, simuler(appliquer(e, x.leviers), mode)])) };
   }, [p, inclure]);
   const retard = useMemo(() => (s ? planAvecRetard(p, s.leviers.dureeDeveloppement) : null), [p, s]);
-  if (!calculs.ref.mois.some((m) => m.encaissements || m.decaissements)) return <Vide vers={['finances', 'Remplir le simulateur']}>Remplissez d’abord le simulateur financier : les scénarios partent de ses chiffres.</Vide>;
+  if (!calculs.ref.mois.some((m) => m.encaissements || m.decaissements)) return <Vide vers={['finances', 'Remplir mes chiffres']}>Remplissez d’abord vos dépenses et votre argent disponible : les scénarios partent de ces chiffres.</Vide>;
   const L = (patch: Partial<Leviers>) => maj((d) => { Object.assign(d.scenarios.find((x) => x.id === s!.id)!.leviers, patch); });
   const rs = s && calculs.sc.get(s.id)!;
   const affiches = p.scenarios.filter((x) => vus.includes(x.id) || x.id === s?.id);
@@ -211,8 +218,8 @@ export function EtSi() {
         <div className="ate-ecarts" aria-live="polite">
           <p><b>Ce que ce scénario change :</b> {changements(s.leviers, p).join(', ') || 'rien pour l’instant'}.</p>
           <p><b>Effet :</b> point le plus bas à {euros(rs.minimum)} au lieu de {euros(calculs.ref.minimum)} ; rupture : {d(rs).toLowerCase()}, contre {d(calculs.ref).toLowerCase()} dans la référence.</p>
-          {retard && retard.decales.length > 0 && <><p><b>Dans la feuille de route,</b> un développement plus long décalerait :</p><ul>{retard.decales.map((x) => <li key={x.titre}>{x.jalon ? 'Jalon : ' : ''}{x.titre}, {pluriel(Math.abs(x.jours), 'jour')} plus {x.jours > 0 ? 'tard' : 'tôt'}</li>)}</ul></>}
-          {s.leviers.dureeDeveloppement !== 0 && retard?.decales.length === 0 && <p className="ate-note">Aucune tâche « Technologie » en cours dans votre feuille de route : aucun jalon n’est décalé.</p>}
+          {retard && retard.decales.length > 0 && <><p><b>Dans le planning,</b> un développement plus long décalerait :</p><ul>{retard.decales.map((x) => <li key={x.titre}>{x.jalon ? 'Jalon : ' : ''}{x.titre}, {pluriel(Math.abs(x.jours), 'jour')} plus {x.jours > 0 ? 'tard' : 'tôt'}</li>)}</ul></>}
+          {s.leviers.dureeDeveloppement !== 0 && retard?.decales.length === 0 && <p className="ate-note">Aucune tâche « Technologie » en cours dans votre planning : aucun jalon n’est décalé.</p>}
         </div>
         <div className="ate-boutons">
           <button type="button" className="ate-btn" onClick={() => L({ ...LEVIERS_NEUTRES, recrutements: {} })}>Remettre à zéro</button>
@@ -259,7 +266,7 @@ function FicheAide({ d, raisons }: { d: DispositifCourt; raisons: string[] }) {
 }
 
 export function Aides() {
-  const { p, donnees, erreurDonnees, aller, garder } = useAtelier();
+  const { p, maj, donnees, erreurDonnees, aller, garder } = useAtelier();
   const { sans, avec } = useSimulation(p);
   const [cherche, setCherche] = useState('');
   const [tous, setTous] = useState(false);
@@ -270,9 +277,9 @@ export function Aides() {
       .filter((x) => (tous || x.retenu) && (!q || `${x.d.nom} ${x.d.resume} ${x.d.operateur}`.toLowerCase().includes(q)))
       .sort((a, b) => b.raisons.length - a.raisons.length || a.d.nom.localeCompare(b.d.nom, 'fr'));
   }, [donnees, p, cherche, tous]);
-  const acteurs = (donnees?.acteurs ?? []).filter((a) => a.groupe === 'accompagnement' && p.region && a.region === p.region);
+  const acteurs = useMemo(() => (donnees ? structuresPour(donnees, p) : []), [donnees, p]);
   const nc = p.finance.financements.filter((f) => f.statut !== 'confirme');
-  const manque = [!p.resultat.stade && 'votre stade', !p.region && 'votre région', !p.porteur && 'votre situation'].filter(Boolean).join(', ');
+  const manque = [!p.resultat.stade && 'votre stade', !p.domaine && 'votre domaine', !p.region && 'votre région', !p.porteur && !horsRecherche(p) && 'votre situation'].filter(Boolean).join(', ');
   if (erreurDonnees) return <Avis ton="attention">Les fiches de financement n’ont pas pu être chargées. Vérifiez votre connexion, puis rechargez la page. Votre projet est intact.</Avis>;
   if (!donnees) return <Vide>Chargement des fiches…</Vide>;
   return (
@@ -281,7 +288,8 @@ export function Aides() {
         <ul className="ate-chiffres"><li><b>{euros(sans.minimum)}</b><span>trésorerie la plus basse, sans {nc.length > 1 ? `les ${nc.length} financements non confirmés` : 'le financement non confirmé'}</span></li><li><b>{euros(avec.minimum)}</b><span>trésorerie la plus basse, avec {nc.length > 1 ? 'eux' : 'lui'}</span></li></ul>
         <GrapheTresorerie sans={sans} avec={avec} />
       </Bloc>}
-      <Bloc titre="Financements potentiellement pertinents" intro="Le tri compare votre stade, votre région et votre situation à ce que dit chaque fiche. Il ne vérifie pas toutes les conditions.">
+      <Bloc titre="Financements potentiellement pertinents" intro="Le tri compare votre domaine, votre stade, votre région et votre situation à ce que dit chaque fiche. Il ne vérifie pas toutes les conditions.">
+        {horsRecherche(p) && <Reponses l="Développez-vous une technologie nouvelle ?" aide="Un procédé ou un calcul que personne ne propose encore. Si oui, les aides à la recherche et développement s’ajoutent à la liste." v={p.rd} ch={(rd) => maj((d) => { d.rd = rd; })} options={ON.slice(0, 2)} />}
         {manque && <Avis>Pour un tri plus juste, renseignez {manque}. <button type="button" className="ate-lien" onClick={() => aller('science')}>Compléter</button></Avis>}
         <Grille><Texte l="Chercher un mot" v={cherche} ch={(v) => { setCherche(v); setN(8); }} /><Case l="Montrer aussi les financements hors de vos critères" v={tous} ch={setTous} /></Grille>
         <p aria-live="polite"><b>{pluriel(liste.length, 'financement')}</b></p>
@@ -290,7 +298,7 @@ export function Aides() {
         {liste.length > n && <button type="button" className="ate-btn" onClick={() => setN(n + 12)}>En voir plus</button>}
       </Bloc>
       <Bloc titre={p.region ? `Qui peut vous aider en ${p.region}` : 'Qui peut vous aider dans votre région'}>
-        {!p.region ? <Vide vers={['science', 'Choisir ma région']}>Indiquez votre région dans la fiche scientifique.</Vide> : !acteurs.length ? <Vide>Aucune structure recensée dans cette région.</Vide> : (
+        {!p.region ? <Vide vers={['science', 'Choisir ma région']}>Indiquez votre région dans la description de votre projet.</Vide> : !acteurs.length ? <Vide>Aucune structure recensée dans cette région.</Vide> : (
           <ul className="ate-acteurs">{acteurs.map((a) => <li key={a.id}><Lien url={a.page}>{a.nom}</Lien><span>{a.type}{a.ville ? `, ${a.ville}` : ''}</span><button type="button" className="ate-lien" onClick={() => garder({ titre: a.nom, url: a.page, type: 'acteur' })}>Garder</button></li>)}</ul>
         )}
       </Bloc>

@@ -6,6 +6,8 @@
  * faits sur un marché : aucune ne contient de chiffre qui ne vienne pas du
  * projet. Une piste devient une idée du projet quand le porteur la garde.
  */
+import { SECTEURS, type Secteur } from './secteurs.ts';
+import { deRecherche, horsRecherche } from './nature.ts';
 import type { FamilleIdee, Idee, ModeleRevenu, Projet } from './modele.ts';
 import type { ActeurCourt } from './donnees.ts';
 import { hasard } from './analyse.ts';
@@ -26,26 +28,8 @@ export const FAMILLES: Record<FamilleIdee, { nom: string; question: string }> = 
 /* Secteurs d'application                                               */
 /* ------------------------------------------------------------------ */
 
-/** `cherche` : retrouve les pôles, Carnot, IRT et centres du site dont les domaines correspondent. */
-export interface Secteur { cle: string; nom: string; gens: string; essai: string; cherche: RegExp; domaines: string[] }
-export const SECTEURS: Secteur[] = [
-  { cle: 'sante', nom: 'Santé', gens: 'les hôpitaux, les laboratoires d’analyses et les fabricants de dispositifs médicaux', essai: 'Montrer votre résultat à un soignant, puis à un fabricant de dispositifs. Noter ce que chacun demande en premier.', cherche: /sant[ée]|m[ée]dic|biotech|pharma/i, domaines: ['Santé et biotechnologies'] },
-  { cle: 'agri', nom: 'Agriculture et alimentation', gens: 'les exploitations agricoles, les coopératives et les industriels de l’alimentation', essai: 'Passer une demi-journée dans une exploitation ou une coopérative et noter ce qui y est encore fait à la main.', cherche: /agri|aliment|agro|[ée]levage|aquacult/i, domaines: ['Agriculture et alimentation'] },
-  { cle: 'energie', nom: 'Énergie', gens: 'les producteurs d’énergie, les gestionnaires de réseaux et les sites industriels', essai: 'Demander à un responsable de maintenance quelle panne ou quelle mesure lui coûte le plus de temps.', cherche: /[ée]nerg|nucl[ée]aire|d[ée]carbon|hydrog/i, domaines: ['Énergie'] },
-  { cle: 'eau', nom: 'Eau et environnement', gens: 'les services des eaux, les bureaux d’études et les collectivités', essai: 'Appeler un service des eaux ou un bureau d’études : que contrôlent-ils, et à quelle fréquence ?', cherche: /\beau\b|environnement|d[ée]pollution|d[ée]chets|circulaire/i, domaines: ['Environnement et eau'] },
-  { cle: 'batiment', nom: 'Bâtiment et ouvrages', gens: 'les entreprises de construction, les bureaux de contrôle et les gestionnaires d’ouvrages', essai: 'Accompagner une visite de contrôle et repérer l’étape la plus longue.', cherche: /construction|b[âa]timent|ferroviaire|infrastructures?$/i, domaines: [] },
-  { cle: 'transport', nom: 'Automobile et mobilité', gens: 'les constructeurs, les équipementiers et les exploitants de transport', essai: 'Demander à un équipementier quel essai il refait à chaque nouveau modèle.', cherche: /automobile|mobilit|transport|ferroviaire/i, domaines: [] },
-  { cle: 'aero', nom: 'Aéronautique et spatial', gens: 'les constructeurs, les ateliers de maintenance et les opérateurs de satellites', essai: 'Demander à un atelier de maintenance quelle inspection immobilise le plus longtemps un appareil.', cherche: /a[ée]ronaut|spatial|espace|drone/i, domaines: ['Aéronautique et spatial'] },
-  { cle: 'defense', nom: 'Défense et sécurité', gens: 'les industriels de la défense, les secours et les exploitants de sites sensibles', essai: 'Demander à un exploitant de site sensible ce qu’il surveille aujourd’hui sans outil adapté.', cherche: /d[ée]fense|s[ée]curit|s[ûu]ret/i, domaines: [] },
-  { cle: 'chimie', nom: 'Chimie et matériaux', gens: 'les fabricants de matériaux, de peintures, de plastiques ou de composites', essai: 'Proposer à un fabricant d’essayer votre résultat sur un seul de ses échantillons.', cherche: /chimi|mat[ée]riau|c[ée]ramiq|composite|extractive/i, domaines: ['Matériaux et chimie'] },
-  { cle: 'usine', nom: 'Usines et fabrication', gens: 'les responsables de production, de maintenance et de contrôle qualité', essai: 'Visiter une ligne de production et demander où partent les pièces rebutées.', cherche: /manufactur|industrie du futur|proc[ée]d|m[ée]cani|robot/i, domaines: ['Mécanique et procédés'] },
-  { cle: 'electronique', nom: 'Électronique et optique', gens: 'les fabricants de composants, de capteurs et d’instruments', essai: 'Montrer votre résultat à un fabricant de capteurs. Lui demander dans quel produit il l’imaginerait.', cherche: /[ée]lectroni|photoni|optique|laser|embarqu/i, domaines: ['Électronique et quantique', 'Physique, optique et instrumentation'] },
-  { cle: 'numerique', nom: 'Numérique', gens: 'les éditeurs de logiciels et les services informatiques des grandes organisations', essai: 'Décrire votre résultat à un éditeur en deux phrases. Voir s’il cite un client qui en aurait besoin.', cherche: /num[ée]riqu|logiciel|donn[ée]es|intelligence artificielle/i, domaines: ['Numérique et logiciel', 'Intelligence artificielle et données'] },
-  { cle: 'cosmetique', nom: 'Cosmétique', gens: 'les marques de soin, les fabricants à façon et les laboratoires de test', essai: 'Demander à un laboratoire de test quel essai ses clients trouvent trop long.', cherche: /cosm[ée]ti|parfum/i, domaines: [] },
-  { cle: 'mer', nom: 'Mer et littoral', gens: 'les ports, les chantiers navals et les exploitants en mer', essai: 'Demander à un port ou à un chantier naval ce qu’il inspecte sous l’eau, et comment.', cherche: /\bmer\b|naval|marin|maritime|aquacult/i, domaines: [] },
-  { cle: 'mode', nom: 'Textile et luxe', gens: 'les ateliers, les tisseurs et les maisons de mode', essai: 'Apporter un exemple de votre résultat dans un atelier et noter ce que l’on vous en dit.', cherche: /mode|luxe|textile/i, domaines: [] },
-];
-
+export { SECTEURS, type Secteur };
+const PROCHES = ['commerce', 'tourisme', 'sante', 'culture', 'batiment', 'numerique', 'transport', 'mode'];
 /** Les structures du site qui citent ce secteur : la région du porteur d'abord. */
 export function acteursDe(s: Secteur, acteurs: ActeurCourt[], region: string, n = 3): ActeurCourt[] {
   return acteurs
@@ -119,9 +103,11 @@ export function pistes(p: Projet, acteurs: ActeurCourt[] = [], graine = 1): Pist
   /* 1. Nouveaux usages : le même résultat, ailleurs. */
   if (objet) {
     const h = hasard(graine * 977);
-    const autres = SECTEURS.filter((s) => !s.domaines.includes(p.domaine)).map((s) => ({ s, a: acteursDe(s, acteurs, p.region), k: h() }));
+    const autres = SECTEURS.filter((s) => !s.domaines.includes(p.domaine) && (!horsRecherche(p) || s.services)).map((s) => ({ s, a: acteursDe(s, acteurs, p.region), k: h() }));
     /* D'abord les secteurs où le site connaît quelqu'un à qui en parler dans la région. */
     autres.sort((x, y) => Number(y.a.some((a) => a.region === p.region)) - Number(x.a.some((a) => a.region === p.region)) || x.k - y.k);
+    /* Un logiciel ou un service : d'abord les secteurs qui tiennent des lieux et accueillent du public. */
+    if (horsRecherche(p)) autres.sort((x, y) => PROCHES.indexOf(x.s.cle) - PROCHES.indexOf(y.s.cle));
     const choix = graine === 1 ? autres.slice(0, 4) : [...autres].sort((x, y) => x.k - y.k).slice(0, 4);
     for (const { s, a } of choix)
       add(`usage-${s.cle}`, 'usage', `Et si cela servait dans le secteur « ${s.nom} » ?`, `Le même besoin existe peut-être chez ${s.gens}.`, s.essai, a);
@@ -156,20 +142,20 @@ export function pistes(p: Projet, acteurs: ActeurCourt[] = [], graine = 1): Pist
     if (a.length) add('partenaire-pole', 'partenaire', 'Présenter le projet à un pôle ou un centre de votre domaine', `Ces structures citent le domaine « ${mien.nom} » dans leur fiche. Elles réunissent des entreprises qui peuvent devenir clientes ou partenaires.`, 'Demander un premier échange et le nom de deux entreprises concernées par votre problème.', a);
   }
   const con = p.concurrents.find((c) => c.type === 'concurrent' && c.nom);
-  if (con) add(`partenaire-${con.id}`, 'partenaire', `Et si ${cite(con.nom, 60)} devenait un partenaire ?`, con.limites ? `Vous avez noté sa limite : ${cite(con.limites, 100)} Votre résultat peut la combler, et cette entreprise a déjà les clients.` : 'Cette entreprise a déjà les clients. Votre résultat peut compléter son offre.', 'Regarder si elle a déjà noué des partenariats techniques, puis demander l’avis du service de valorisation avant tout échange.');
+  if (con) add(`partenaire-${con.id}`, 'partenaire', `Et si ${cite(con.nom, 60)} devenait un partenaire ?`, con.limites ? `Vous avez noté sa limite : ${cite(con.limites, 100)} Votre résultat peut la combler, et cette entreprise a déjà les clients.` : 'Cette entreprise a déjà les clients. Votre résultat peut compléter son offre.', 'Regarder si elle a déjà noué des partenariats techniques, puis préparer un accord de confidentialité avant tout échange.');
   if (p.voie !== 'licence' && p.pi.brevet === 'oui') add('partenaire-licence', 'partenaire', 'Accorder une licence pour les usages que vous ne viserez pas', 'Vous déclarez un brevet ou une demande. Un usage laissé de côté peut intéresser une autre entreprise.', 'Lister vos usages, garder le premier, et parler des autres au titulaire des droits.');
 
   /* 5. Financement. */
   if (!p.finance.financements.some((f) => f.type === 'subvention')) add('fin-subvention', 'financement', 'Chercher une aide avant d’ouvrir le capital', 'Aucune subvention n’est notée dans votre projet. Une subvention ne prend pas de part de l’entreprise.', 'Ouvrir « Financements » et garder deux aides ouvertes à votre stade.');
   if (p.finance.revenus.some((x) => x.delai > 0)) add('fin-acompte', 'financement', 'Demander un acompte à la commande', `Vous prévoyez d’être payé ${Math.max(...p.finance.revenus.map((x) => x.delai))} mois après la facture. Un acompte finance une partie du travail.`, 'Proposer un acompte au prochain client et noter sa réponse.');
-  if (p.equipe.some((m) => m.statut === 'prevu')) add('fin-these', 'financement', 'Partager un recrutement avec un laboratoire', 'Vous prévoyez une embauche. Une thèse CIFRE ou un projet commun peut associer une entreprise et un laboratoire autour du même travail.', 'Demander au laboratoire si un sujet commun l’intéresse.');
+  if (deRecherche(p) && p.equipe.some((m) => m.statut === 'prevu')) add('fin-these', 'financement', 'Partager un recrutement avec un laboratoire', 'Vous prévoyez une embauche. Une thèse CIFRE ou un projet commun peut associer une entreprise et un laboratoire autour du même travail.', 'Demander au laboratoire si un sujet commun l’intéresse.');
 
   /* 6. Risques. */
   for (const [i, x] of r.incertitudes.split(/[.\n;]+/).map((t) => t.trim()).filter((t) => t.length > 8).slice(0, 2).entries())
     add(`risque-i${i}`, 'risque', `Un essai court pour lever un doute : ${cite(x, 70)}`, 'Vous avez écrit cette incertitude. Tant qu’elle reste ouverte, chaque lecteur du dossier posera la question.', 'Écrire l’essai, le résultat qui vous ferait changer d’avis, et la date à laquelle vous saurez.');
   if (p.segments.length === 1) add('risque-segment', 'risque', 'Décrire un deuxième groupe de clients', 'Tout le projet repose sur un seul groupe. S’il dit non, il n’y a pas de suite prévue.', 'Reprendre une piste « Nouveaux usages » et mener deux entretiens.');
   if (r.trl !== null && r.trl <= 4) add('risque-terrain', 'risque', 'Sortir du laboratoire plus tôt', `Vous situez la technologie au TRL ${r.trl}. Un essai imparfait chez un utilisateur apprend souvent ce qu’un essai de plus au laboratoire ne montre pas.`, 'Trouver un utilisateur qui accepte de voir une version incomplète.');
-  if (p.equipe.length === 1) add('risque-seul', 'risque', 'Chercher un ou une associée', 'Une seule personne est notée dans l’équipe. Si elle s’arrête, le projet s’arrête.', 'Lister les compétences qui manquent, puis en parler à votre incubateur ou à votre service de valorisation.');
+  if (p.equipe.length === 1) add('risque-seul', 'risque', 'Chercher un ou une associée', 'Une seule personne est notée dans l’équipe. Si elle s’arrête, le projet s’arrête.', 'Lister les compétences qui manquent, puis en parler autour de vous et à un incubateur.');
 
   const gardees = new Set(p.idees.map((i) => i.titre));
   return l.filter((x) => !gardees.has(x.titre));
@@ -213,7 +199,7 @@ export function demandeIA(p: Projet, demande: Demande, champs: Record<ChampIA, b
     champs.equipe && l('Équipe', p.equipe.map((m) => m.role)),
   ].filter(Boolean);
   return [
-    'Je prépare la création d’une entreprise à partir d’un résultat de recherche, en France.', '',
+    `Je prépare la création d’une entreprise${deRecherche(p) ? ' à partir d’un résultat de recherche' : ''}, en France.`, '',
     ...(infos.length ? ['Mon projet :', ...infos.map((x) => `- ${x}`), ''] : []),
     DEMANDES[demande].texte, '',
     'Règles : n’invente aucun chiffre, aucune étude et aucun nom d’entreprise. Écris en français simple.',

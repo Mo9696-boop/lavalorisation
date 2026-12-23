@@ -79,7 +79,7 @@ export function syntheseSvg(c: Contexte, police = ''): string {
     const ligne = (v: number[]) => v.map((y, i) => `${i ? 'L' : 'M'}${PX(i).toFixed(1)} ${PY(y).toFixed(1)}`).join('');
     if (vb.some((v, i) => Math.abs(v - va[i]) > 0.5)) s.push(`<path d="${ligne(vb)}" fill="none" stroke="#85356e" stroke-width="3" stroke-dasharray="9 6"/><path d="M620 632h34" stroke="#85356e" stroke-width="3" stroke-dasharray="9 6"/>`, texte('avec financements non confirmés', 662, 638, 17));
     s.push(`<path d="${ligne(va)}" fill="none" stroke="#2256bb" stroke-width="4"/><path d="M${M + 110} 632h34" stroke="#2256bb" stroke-width="4"/>`, texte('financements confirmés seulement', M + 152, 638, 17));
-  } else s.push(texte('À renseigner dans le simulateur financier.', M + 24, 640, 20, { coul: '#665f52' }));
+  } else s.push(texte('À renseigner dans « Dépenses et trésorerie ».', M + 24, 640, 20, { coul: '#665f52' }));
 
   /* Équipe et suite. */
   s.push(cadre(988, 560, L - M - 988, 390, 'Équipe'));

@@ -50,7 +50,7 @@ function FichePiste({ x }: { x: Piste }) {
       {x.acteurs && <div className="pil-qui"><b>À qui en parler</b><ul>{x.acteurs.map((a) => <li key={a.id}><Lien url={a.page}>{a.nom}</Lien><span>{a.type}{a.region ? `, ${a.region}` : ''}</span><button type="button" className="ate-lien" onClick={() => garder({ titre: a.nom, url: a.page, type: 'acteur' })}>Garder</button></li>)}</ul></div>}
       <div className="ate-boutons">
         <button type="button" className="ate-btn" onClick={() => { garde(); dire('Idée gardée. Notez-la plus bas.'); }}>Garder l’idée</button>
-        {fait === 'tache' ? <span className="ate-fait">Essai ajouté</span> : <button type="button" className="ate-btn" onClick={() => { maj((d) => ajouterTache(d, { titre: x.test.slice(0, 160), description: `Pour tester : ${x.titre}`, categorie: CAT[x.famille], duree: 14 })); setFait('tache'); dire('Essai ajouté à la feuille de route.'); }}>Planifier l’essai</button>}
+        {fait === 'tache' ? <span className="ate-fait">Essai ajouté</span> : <button type="button" className="ate-btn" onClick={() => { maj((d) => ajouterTache(d, { titre: x.test.slice(0, 160), description: `Pour tester : ${x.titre}`, categorie: CAT[x.famille], duree: 14 })); setFait('tache'); dire('Essai ajouté au planning.'); }}>Planifier l’essai</button>}
         {secteur && <button type="button" className="ate-btn" onClick={() => { garde((d) => { d.segments.push({ ...neuf.segment(), nom: secteur.nom, situation: `Piste à étudier chez ${secteur.gens}` }); if (!d.segmentPrincipal) d.segmentPrincipal = d.segments[0].id; }); dire('Groupe de clients créé dans « Du laboratoire au besoin ».'); }}>Créer ce groupe de clients</button>}
         {modele && <button type="button" className="ate-btn" onClick={() => { garde((d) => { d.finance.revenus.push({ ...neuf.revenu(), libelle: MODELES_REVENU[modele].nom, modele, debut: 12, evolution: modele === 'usage' || modele === 'redevance' ? 'pct' : 'unites' }); }); dire('Revenu créé. Donnez-lui un prix dans « Modèle économique ».'); }}>Ajouter à mes revenus</button>}
         <button type="button" className="ate-lien" onClick={() => maj((d) => { d.suggestionsIgnorees.push(`piste:${x.id}`); })}>Ignorer</button>
@@ -152,7 +152,7 @@ export function Pistes() {
                 <Choix l="Intérêt" v={String(x.attrait ?? '')} ch={(v) => U({ attrait: v ? Number(v) : null })} options={NOTES} /><Choix l="Facilité" v={String(x.faisabilite ?? '')} ch={(v) => U({ faisabilite: v ? Number(v) : null })} options={NOTES} />
                 <Choix l="Genre" v={x.famille} ch={(famille) => U({ famille })} options={Object.fromEntries(FAMILLES_IDEE.map((f) => [f, FAMILLES[f].nom]))} /><Choix l="Où en est-elle ?" v={x.statut} ch={(statut) => U({ statut })} options={STATUTS_IDEE} />
               </Grille>
-              {x.test && <button type="button" className="ate-btn" onClick={() => { maj((d) => { ajouterTache(d, { titre: x.test.slice(0, 160), description: `Pour tester : ${x.titre}`, categorie: CAT[x.famille], duree: 14 }); d.idees.find((y) => y.id === x.id)!.statut = 'en-test'; }); dire('Essai ajouté à la feuille de route.'); }}>Planifier l’essai</button>}
+              {x.test && <button type="button" className="ate-btn" onClick={() => { maj((d) => { ajouterTache(d, { titre: x.test.slice(0, 160), description: `Pour tester : ${x.titre}`, categorie: CAT[x.famille], duree: 14 }); d.idees.find((y) => y.id === x.id)!.statut = 'en-test'; }); dire('Essai ajouté au planning.'); }}>Planifier l’essai</button>}
             </>
           )} />
       </Bloc>
@@ -192,7 +192,7 @@ function Item({ titre, url, sur, children, type, tache }: { titre: string; url: 
       {children}
       <div className="ate-boutons">
         {deja ? <span className="ate-fait">Gardé</span> : <button type="button" className="ate-lien" onClick={() => garder({ titre, url, type })}>Garder</button>}
-        {tache && <button type="button" className="ate-lien" onClick={() => { maj((d) => { ajouterTache(d, { titre: tache, description: url.startsWith('/') ? `https://lavalorisation.com${url}` : url, categorie: 'autre', duree: 7 }); }); dire('Ajouté à la feuille de route.'); }}>En faire une tâche</button>}
+        {tache && <button type="button" className="ate-lien" onClick={() => { maj((d) => { ajouterTache(d, { titre: tache, description: url.startsWith('/') ? `https://lavalorisation.com${url}` : url, categorie: 'autre', duree: 7 }); }); dire('Ajouté au planning.'); }}>En faire une tâche</button>}
       </div>
     </li>
   );

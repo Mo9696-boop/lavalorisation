@@ -1,0 +1,252 @@
+/**
+ * Une étape de la ligne : une question à l'écran, avec tout de suite ce que la
+ * réponse apporte. Après la dernière, on revient sur la ligne. Une étape déjà
+ * remplie s'ouvre sur son résumé. Chaque réponse s'écrit dans le vrai projet. La
+ * place est dans l'adresse (#guide/clients/2) : le « retour » du navigateur marche.
+ */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { neuf, type ModeleRevenu, type NatureProjet, type Projet } from './modele.ts';
+import { dateDuMois, entreeDe, simuler, ventes } from './finance.ts';
+import { aidesPour, structuresPour } from './donnees.ts';
+import { introModule, NATURES_PROJET, nomModule, stadesPour } from './nature.ts';
+import { planifier, versIso } from './calendrier.ts';
+import { aVenir } from './planning.ts';
+import { planDepart } from './plans.ts';
+import { suggestions } from './regles.ts';
+import { DOMAINES, MODELES_REVENU, QUESTIONS_PI_SIMPLES, type CleModule } from './reference.ts';
+import { REGIONS } from '../lib/trouver.ts';
+import { argentEnClair, etapeIci, etapes, poserDepense, poserSalaire, poserVente, reponseA, titreQuestion, type CleQuestion, type Etape } from './parcours.ts';
+import { Choix, Grille, Mois, Nombre, ON, Reponses, Texte, useAtelier, Zone } from './champs.tsx';
+import { Courbes, TEINTES } from './graphes.tsx';
+import { A_RENSEIGNER, dateCourte, euros, moisLong, pluriel } from './format.ts';
+
+const FACONS: [ModeleRevenu, string, string][] = [
+  ['vente', 'Vendre un produit', 'Le client paie chaque unité.'],
+  ['abonnement', 'Un abonnement', 'Le client paie tous les mois.'],
+  ['prestation', 'Un service', 'Le client paie une mission ou une analyse.'],
+  ['licence', 'Une licence', 'Une entreprise paie pour utiliser votre technologie.'],
+  ['usage', 'À l’utilisation', 'Le client paie chaque fois qu’il s’en sert.'],
+];
+
+/** De grandes réponses à cliquer : un vrai groupe de boutons radio. */
+function Cartes({ legende, v, ch, options }: { legende: string; v: string; ch: (v: string) => void; options: [string, string, string?][] }) {
+  return (
+    <fieldset className="gui-cartes">
+      <legend className="ate-cache">{legende}</legend>
+      {options.map(([k, titre, texte]) => (
+        <label key={k} className={v === k ? 'est-choisi' : ''}>
+          <input type="radio" name="gui-cartes" checked={v === k} onChange={() => ch(k)} />
+          <span><b>{titre}</b>{texte && <small>{texte}</small>}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+/** Ce que la réponse donne, dit aussitôt. */
+const Aussitot = ({ children, ton = '' }: { children: ReactNode; ton?: '' | 'attention' }) => <div className={`gui-aussitot${ton ? ` gui-aussitot--${ton}` : ''}`} role="status">{children}</div>;
+/** Le porteur a déjà détaillé ce point ailleurs : on ne l'écrase pas avec une réponse rapide. */
+function DejaDetaille({ children, module, bouton }: { children: ReactNode; module: CleModule; bouton: string }) {
+  const { aller } = useAtelier();
+  return <div className="gui-aussitot"><p>{children}</p><button type="button" className="ate-lien" onClick={() => aller(module)}>{bouton}</button></div>;
+}
+
+function Resultat({ courbe = false }: { courbe?: boolean }) {
+  const { p } = useAtelier();
+  const r = useMemo(() => simuler(entreeDe(p), 'confirmes'), [p]);
+  const a = argentEnClair(p, r);
+  return <Aussitot><p>{a.avant} <b>{a.gros}</b>. {a.apres}</p>{courbe && <Courbes titre="Votre argent, mois par mois" hauteur={190} dates={r.mois.map((m) => m.date)} series={[{ nom: 'Trésorerie', valeurs: r.mois.map((m) => m.tresorerie), couleur: TEINTES[0], tirets: '', epaisseur: 3 }]} />}</Aussitot>;
+}
+
+function Corps({ q }: { q: CleQuestion }) {
+  const { p, maj, donnees, aller, retirer } = useAtelier();
+  const f = p.finance;
+  const seg = p.segments.find((s) => s.id === p.segmentPrincipal) ?? p.segments[0];
+  switch (q) {
+    case 'nom':
+      return <Texte l="Nom du projet" v={p.nom} ch={(nom) => maj((d) => { d.nom = nom; })} max={120} />;
+    case 'nature':
+      return <Cartes legende="D’où part votre projet" v={p.nature} ch={(v) => maj((d) => { d.nature = v as NatureProjet; })} options={NATURES_PROJET.map((n) => [n.cle, n.nom, n.dit])} />;
+    case 'resultat':
+      return <Zone large lignes={4} l="Votre projet en quelques mots" v={p.resultat.description} ch={(v) => maj((d) => { d.resultat.description = v; })} ph={p.nature === 'recherche' ? 'Un capteur qui mesure la salinité d’un sol en continu.' : 'Une application qui prévient l’équipe technique dès qu’une panne est signalée.'} />;
+    case 'stade':
+      return <Cartes legende="Votre stade" v={p.resultat.stade} ch={(v) => maj((d) => { d.resultat.stade = v; })} options={stadesPour(p)} />;
+    case 'lieu': {
+      const aides = donnees && p.region ? aidesPour(donnees, p).length : 0;
+      const pres = donnees && p.region ? structuresPour(donnees, p).length : 0;
+      return (
+        <>
+          <Grille>
+            <Choix l="Domaine" v={p.domaine} ch={(v) => maj((d) => { d.domaine = v; })} options={DOMAINES} vide="Choisir" />
+            <Choix l="Région" v={p.region} ch={(v) => maj((d) => { d.region = v; })} options={[...REGIONS]} vide="Choisir" />
+          </Grille>
+          {(aides > 0 || pres > 0) && <Aussitot><p>Déjà trouvé pour vous : <b>{pluriel(aides, 'aide')}</b> à regarder et <b>{pluriel(pres, 'structure')}</b> dans votre région. Vous les retrouverez dans cette étape.</p></Aussitot>}
+        </>
+      );
+    }
+    case 'droits':
+      return (
+        <>
+          <Reponses l="Le résultat vient-il d’un établissement public (université, organisme de recherche, hôpital) ?" v={p.pi.origine} ch={(v) => maj((d) => { d.pi.origine = v; })} options={ON} />
+          <Reponses l="Allez-vous bientôt le publier ou le présenter en public ?" v={p.pi.publication} ch={(v) => maj((d) => { d.pi.publication = v; })} options={ON} />
+          {p.pi.publication === 'oui' && <Aussitot ton="attention"><p><b>Contactez d’abord le service de valorisation de votre établissement.</b> Une présentation publique peut empêcher un dépôt de brevet.</p></Aussitot>}
+          {p.pi.publication !== 'oui' && p.pi.origine === 'oui' && <Aussitot><p>Un résultat né dans un établissement public lui appartient souvent, seul ou avec d’autres. Vous ferez le point plus tard, dans cette étape.</p></Aussitot>}
+        </>
+      );
+    case 'client':
+      return <Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => {
+        const s = d.segments.find((x) => x.id === d.segmentPrincipal) ?? d.segments[0];
+        if (s) s.nom = nom; else { const n = { ...neuf.segment(), nom }; d.segments.push(n); d.segmentPrincipal = n.id; }
+      })} />;
+    case 'probleme':
+      return <Zone large lignes={4} l="Le problème de vos clients" v={p.resultat.probleme} ch={(v) => maj((d) => { d.resultat.probleme = v; })} ph="Ils perdent une journée à rassembler leurs mesures avant chaque audit." />;
+    case 'actuel':
+      if (p.concurrents.length > 1) return <DejaDetaille module="marche" bouton="Modifier la liste">Vous avez déjà noté {pluriel(p.concurrents.length, 'solution')}.</DejaDetaille>;
+      return <Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => { if (d.concurrents[0]) d.concurrents[0].nom = nom; else d.concurrents.push({ ...neuf.concurrent(), type: 'alternative', nom }); })} />;
+    case 'propriete':
+      return <>{QUESTIONS_PI_SIMPLES.slice(0, 2).map((x) => <Reponses key={x.cle} l={x.q} aide={x.aide} v={p.pi[x.cle] as Projet['pi']['origine']} ch={(v) => maj((d) => { (d.pi as unknown as Record<string, string>)[x.cle] = v; })} options={ON} />)}</>;
+    case 'planning': {
+      if (p.taches.length) return <Aussitot><p>Votre planning contient <b>{pluriel(p.taches.length, 'tâche ou jalon', 'tâches et jalons')}</b>. Revenez au parcours, ou ouvrez-le pour changer les dates.</p><button type="button" className="ate-btn" onClick={() => aller('route')}>Ouvrir mon planning</button></Aussitot>;
+      const l = planDepart(p);
+      return (
+        <>
+          <ol className="gui-taches">{l.map((t) => <li key={t.id}>{t.titre}<span>{dateCourte(t.debut)}</span></li>)}</ol>
+          <p className="ate-note">Les durées sont des suppositions. Vous changerez les dates ensuite.</p>
+          <div className="ate-boutons"><button type="button" className="ate-btn ate-btn--fort" onClick={() => retirer('Planning créé.', (d) => { d.taches.push(...l); })}>Créer ce planning</button><button type="button" className="ate-lien" onClick={() => aller('route')}>Partir de zéro</button></div>
+        </>
+      );
+    }
+    case 'document':
+      return (
+        <ul className="acc-cadres">{([['studio', 'Un document à envoyer', 'Une fiche d’une page, un dossier ou une présentation. En PDF ou en PowerPoint.'], ['visuel', 'Un schéma', 'Votre projet en une image, à montrer ou à glisser dans un message.']] as [CleModule, string, string][]).map(([m, n, t]) => <li key={m}><button type="button" onClick={() => aller(m)}><b>{n}</b><span>{t}</span></button></li>)}</ul>
+      );
+    case 'caisse':
+      return <Nombre l="Argent disponible aujourd’hui" unite="€" min={-1e9} v={f.tresorerieInitiale} ch={(v) => maj((d) => { d.finance.tresorerieInitiale = v; })} />;
+    case 'depenses': {
+      const plusieurs = p.equipe.length > 1; const autres = f.depenses.length > 1 || f.depenses[0]?.nature === 'ponctuelle';
+      return (
+        <>
+          <Grille>
+            {plusieurs ? <DejaDetaille module="equipe" bouton="Modifier l’équipe">Vous avez déjà décrit {pluriel(p.equipe.length, 'personne ou poste', 'personnes ou postes')}.</DejaDetaille>
+              : <Nombre l="Salaires par mois, cotisations comprises" unite="€" v={p.equipe[0]?.cout ?? null} aide="0 si personne n’est payé au départ." ch={(cout) => maj((d) => poserSalaire(d, cout))} />}
+            {autres ? <DejaDetaille module="finances" bouton="Modifier les dépenses">Vous avez déjà détaillé vos dépenses.</DejaDetaille>
+              : <Nombre l="Autres dépenses par mois" unite="€" v={f.depenses[0]?.montant ?? null} aide="Matériel, locaux, déplacements, prestataires." ch={(montant) => maj((d) => poserDepense(d, montant))} />}
+          </Grille>
+          {f.tresorerieInitiale !== null && (p.equipe.some((m) => m.cout) || f.depenses.some((d) => d.montant)) && <Resultat />}
+        </>
+      );
+    }
+    case 'vente': {
+      const r = f.revenus[0];
+      if (f.revenus.length > 1 || r?.modele === 'redevance' || r?.modele === 'hybride') return <DejaDetaille module="modele" bouton="Modifier les ventes">Vous avez déjà décrit {pluriel(f.revenus.length, 'source')} de revenus.</DejaDetaille>;
+      return (
+        <>
+          <Cartes legende="Votre façon de vendre" v={r?.modele ?? ''} options={FACONS} ch={(v) => maj((d) => poserVente(d, v as ModeleRevenu))} />
+          {r && <Mois l="Première vente prévue" v={r.debut} ch={(debut) => maj((d) => { d.finance.revenus[0].debut = debut; })} />}
+        </>
+      );
+    }
+    case 'prix': {
+      const r = f.revenus[0];
+      if (f.revenus.length > 1 || r.modele === 'redevance' || r.modele === 'hybride') return <DejaDetaille module="modele" bouton="Modifier les ventes">Vos prix et vos volumes sont déjà détaillés.</DejaDetaille>;
+      const m = MODELES_REVENU[r.modele];
+      const an = Array.from({ length: 12 }, (_, i) => ventes(r, r.debut + i).montant).reduce((a, b) => a + b, 0);
+      const U = (patch: Partial<Projet['finance']['revenus'][number]>) => maj((d) => { Object.assign(d.finance.revenus[0], patch); });
+      return (
+        <>
+          <Grille>
+            <Nombre l={m.prix} unite="€" v={r.prix} ch={(prix) => U({ prix })} />
+            <Nombre l={m.volume} v={r.volume} ch={(volume) => U({ volume })} />
+            <Nombre l="De plus chaque mois" v={r.croissance} ch={(croissance) => U({ croissance })} aide={r.evolution === 'pct' ? 'En pourcentage.' : `En ${m.unite}. 0 si les ventes restent stables.`} />
+          </Grille>
+          {an > 0 && <><Aussitot><p>Cela ferait <b>{euros(an)}</b> de ventes sur les douze premiers mois, à partir de {moisLong(dateDuMois(f.debut, r.debut))}.</p></Aussitot>{f.tresorerieInitiale !== null && <Resultat courbe />}</>}
+        </>
+      );
+    }
+  }
+}
+
+/** L'étape dont on revient : sa carte s'anime sur la ligne. */
+export const retour: { cle: string } = { cle: '' };
+
+/** « clients/2 » : la deuxième question de l'étape. Sans numéro : la première sans réponse, ou le résumé. */
+function ou(p: Projet, suite: string) {
+  const [cle, n] = suite.split('/'); const l = etapes(p);
+  const e = l.find((x) => x.cle === cle) ?? etapeIci(p) ?? l[0];
+  const k = Number(n) - 1; const manque = e.questions.findIndex((q) => !q.repondu(p));
+  return { cle: e.cle, i: Number.isInteger(k) && e.questions[k] ? k : manque };
+}
+
+/** Ce que l'étape donne, une fois remplie. */
+function Fruit({ e }: { e: Etape }) {
+  const { p, aller, donnees } = useAtelier();
+  const aides = useMemo(() => (donnees && e.cle === 'aides' ? aidesPour(donnees, p) : []), [donnees, p, e.cle]);
+  const plan = useMemo(() => planifier(p.taches, p.finance.debut), [p]);
+  if (e.cle === 'argent' || e.cle === 'ventes') return p.finance.tresorerieInitiale !== null || p.finance.revenus.length ? <Resultat courbe /> : null;
+  if (e.cle === 'aides') return <>
+    <ul className="pil-lignes gui-fruit">{aides.slice(0, 5).map((x) => <li key={x.d.id}><b>{x.d.nom}</b><span>{x.d.operateur}</span></li>)}</ul>
+    <button type="button" className="ate-btn" onClick={() => aller('aides')}>{aides.length ? `Voir ${pluriel(aides.length, 'aide')} et ${pluriel(donnees ? structuresPour(donnees, p).length : 0, 'structure')}` : 'Chercher une aide'}</button></>;
+  if (e.cle === 'planning') return <>
+    <ul className="pil-lignes gui-fruit">{aVenir(plan, 5).map((x) => <li key={x.tache.id}><b>{x.tache.titre || 'Sans titre'}</b><span>{dateCourte(versIso(x.debut))} au {dateCourte(versIso(x.fin))}</span></li>)}</ul>
+    <button type="button" className="ate-btn" onClick={() => aller('route')}>Ouvrir mon planning</button></>;
+  if (e.cle === 'dossier') return <button type="button" className="ate-btn" onClick={() => aller('studio')}>Ouvrir mes documents</button>;
+  return null;
+}
+
+/** L'étape remplie : les réponses, ce qu'elles donnent, et de quoi aller plus loin. */
+function Resume({ e }: { e: Etape }) {
+  const { p, aller } = useAtelier();
+  const conseils = useMemo(() => suggestions(p).filter((s) => e.modules.includes(s.module)).slice(0, 2), [p, e.modules]);
+  return (
+    <>
+      <dl className="gui-bilan">{e.questions.map((q, k) => { const v = reponseA(q.cle, p); return (
+        <div key={q.cle}><dt>{titreQuestion(q, p)}</dt><dd className={v ? '' : 'sc-vide'}>{v || A_RENSEIGNER}</dd><dd><button type="button" className="ate-lien" aria-label={`Modifier : ${titreQuestion(q, p)}`} onClick={() => (q.cle === 'planning' ? aller('route') : q.cle === 'document' ? aller('studio') : aller('guide', `${e.cle}/${k + 1}`))}>Modifier</button></dd></div>); })}</dl>
+      <Fruit e={e} />
+      {conseils.length > 0 && <section className="gui-plus"><h3>À faire dans cette étape</h3><ul className="pil-lignes">{conseils.map((s) => <li key={s.id}><b>{s.titre}</b><span>{s.pourquoi}</span><button type="button" className="ate-lien" onClick={() => aller(s.module)}>Le faire</button></li>)}</ul></section>}
+      <section className="gui-plus"><h3>Pour détailler</h3><ul className="acc-cadres">{e.modules.map((m) => <li key={m}><button type="button" onClick={() => aller(m)}><b>{nomModule(m, p)}</b><span>{introModule(m, p)}</span></button></li>)}</ul></section>
+    </>
+  );
+}
+
+export function Guide({ suite }: { suite: string }) {
+  const { p, aller, dire } = useAtelier();
+  /* L'écran est remonté à chaque question : la place est fixée à l'arrivée, pas pendant qu'on écrit. */
+  const [{ cle, i }] = useState(() => ou(p, suite));
+  const l = etapes(p); const e = l.find((x) => x.cle === cle)!;
+  const [avant] = useState({ finie: e.finie, seul: !p.nom.trim() });
+  const q = i < 0 ? null : e.questions[Math.min(i, e.questions.length - 1)];
+  const apres = l[l.indexOf(e) + 1];
+  const zone = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    /* Au clavier d'ordinateur, on écrit tout de suite. Sur téléphone, le clavier cacherait la question. */
+    const champ = matchMedia('(pointer: fine)').matches ? zone.current?.querySelector<HTMLElement>('.gui-corps :is(input[type=text], textarea)') : null;
+    (champ ?? zone.current?.querySelector<HTMLElement>('h2'))?.focus({ preventScroll: true });
+    /* On ne bouge la page que si le haut de la question n'est plus en vue. */
+    const haut = zone.current?.getBoundingClientRect().top ?? 0;
+    if (haut < 60 || haut > innerHeight / 2) zone.current?.closest('.ate')?.scrollIntoView({ block: 'start' });
+  }, []);
+  const ligne = () => { if (e.finie && !avant.finie) { retour.cle = e.cle; dire(`Étape remplie : ${e.nom.toLowerCase()}.`); } aller('accueil'); };
+  const valider = () => {
+    if (!q) return apres ? aller('guide', apres.cle) : aller('accueil');
+    if (avant.finie) return aller('guide', e.cle);
+    if (q.cle === 'nom' && avant.seul) return aller('accueil');
+    const n = e.questions.findIndex((x, k) => k > i && !x.repondu(p));
+    if (n < 0) ligne(); else aller('guide', `${e.cle}/${n + 1}`);
+  };
+  const repondu = !!q?.repondu(p);
+  return (
+    <form className={`gui ate-centre${q ? '' : ' gui--resume'}`} ref={zone} style={{ viewTransitionName: 'etape-' + e.cle }} onSubmit={(x) => { x.preventDefault(); valider(); }}>
+      <header>
+        <p className="ate-sur">{q ? `${e.nom}${e.questions.length > 1 ? `, question ${i + 1} sur ${e.questions.length}` : ''}` : `Étape ${l.indexOf(e) + 1} sur ${l.length}`}</p>
+        <h2 tabIndex={-1}>{q ? titreQuestion(q, p) : e.nom}</h2>
+        {q && <p className="gui-aide">{q.aide}</p>}
+      </header>
+      <div className="gui-corps">{q ? <Corps q={q.cle} /> : <Resume e={e} />}</div>
+      <div className="gui-suite">
+        {q && i > 0 && !avant.finie && <button type="button" className="ate-btn" onClick={() => aller('guide', `${e.cle}/${i}`)}>Retour</button>}
+        {!q && <button type="button" className="ate-btn ate-btn--fort" onClick={ligne}>Revenir au parcours</button>}
+        {(q || apres) && <button type="submit" className={`ate-btn${q && repondu ? ' ate-btn--fort' : ''}`}>{!q ? `Étape suivante : ${apres.nom.toLowerCase()}` : avant.finie ? 'Valider' : repondu ? 'Continuer' : 'Passer'}</button>}
+      </div>
+      {avant.seul && <p className="ate-note">Ce que vous écrivez reste sur votre appareil. Nous ne recevons rien.</p>}
+    </form>
+  );
+}

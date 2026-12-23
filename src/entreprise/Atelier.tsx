@@ -4,29 +4,35 @@
  * navigateur, sauf la lecture de /creer-votre-entreprise/donnees.json.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import './atelier.css';
 import './documents.css';
 import { lireFichier, nouvelId, projetVide, type Projet } from './modele.ts';
-import { MODULES, RESSOURCES, VUES, type CleModule } from './reference.ts';
+import { RESSOURCES, type CleModule } from './reference.ts';
+import { introModule, nomModule, vuesPour } from './nature.ts';
+import { etapes, estVierge, QUESTIONS } from './parcours.ts';
 import { charger, CLE_ILLISIBLE, CLE_PROJET, effacer, enregistrer, nomFichier, telecharger } from './stockage.ts';
 import type { DonneesAtelier } from './donnees.ts';
 import { messageContact, type ChoixContact } from './contact.ts';
-import { Contexte, Case, Lien, useAtelier, type Atelier as TAtelier } from './champs.tsx';
+import { Contexte, Case, Fenetre, Lien, useAtelier, type Atelier as TAtelier } from './champs.tsx';
 import { Besoin, Clients, Equipe, Marche, Modele, Pi, Science, Voies } from './modules-projet.tsx';
+import { Accueil } from './modules-accueil.tsx';
+import { Guide } from './guide.tsx';
 import { Tableau } from './modules-tableau.tsx';
 import { Analyses, Risques } from './modules-analyses.tsx';
 import { Bibliotheque, Pistes } from './modules-pistes.tsx';
 import { Aides, EtSi, Finances } from './modules-simulation.tsx';
-import { Creation, Route } from './modules-route.tsx';
+import { Creation } from './modules-route.tsx';
+import { Route } from './modules-planning.tsx';
 import { Studio, Visuel } from './modules-studio.tsx';
 
-const ECRANS: Record<CleModule, () => ReactNode> = {
-  tableau: Tableau, science: Science, besoin: Besoin, marche: Marche, clients: Clients, pi: Pi, voie: Voies, equipe: Equipe, modele: Modele, pistes: Pistes,
+const ECRANS: Record<CleModule, (o: { suite: string }) => ReactNode> = {
+  accueil: Accueil, guide: Guide, tableau: Tableau, science: Science, besoin: Besoin, marche: Marche, clients: Clients, pi: Pi, voie: Voies, equipe: Equipe, modele: Modele, pistes: Pistes,
   finances: Finances, etsi: EtSi, analyses: Analyses, aides: Aides, bibliotheque: Bibliotheque, route: Route, risques: Risques, creation: Creation, visuel: Visuel, studio: Studio,
 };
-/** Ces écrans prennent toute la largeur : les ressources passent en dessous. */
-const LARGES = new Set<CleModule>(['tableau', 'analyses', 'pistes', 'bibliotheque', 'risques']);
-const moduleDuHash = (): CleModule | null => { const h = location.hash.slice(1); return h in ECRANS ? (h as CleModule) : null; };
+/** « #guide/clients/2 » : la deuxième question de l'étape « clients ». */
+interface Lieu { module: CleModule; suite: string }
+const lieuDuHash = (): Lieu | null => { const [h, ...s] = location.hash.slice(1).split('/'); return h in ECRANS ? { module: h as CleModule, suite: s.join('/') } : null; };
 
 /** Lu une seule fois, à l'ouverture : la case du navigateur et l'adresse. */
 function ouverture() {
@@ -42,19 +48,11 @@ function ouverture() {
     if (c.etat === 'illisible') avis = `${c.erreur} Une copie est gardée : ouvrez « Mon fichier » pour la télécharger.`;
     if (c.etat === 'bloque') avis = 'Ce navigateur refuse l’enregistrement. Exportez votre projet avant de fermer la page.';
   }
-  const premier: CleModule = c.etat === 'ok' ? 'tableau' : depart === 'idee' ? 'besoin' : depart === 'en-cours' ? 'tableau' : 'science';
-  if (location.search) history.replaceState(history.state, '', location.pathname + location.hash);
-  return { p, avis, module: moduleDuHash() ?? premier };
-}
-
-function Fenetre({ titre, fermer, children }: { titre: string; fermer: () => void; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { ref.current?.showModal(); }, []);
-  return (
-    <dialog ref={ref} className="ate-fenetre" aria-label={titre} onClose={fermer} onClick={(e) => e.target === ref.current && ref.current?.close()}>
-      <div><header><h2>{titre}</h2><button type="button" className="ate-btn" onClick={() => ref.current?.close()}>Fermer</button></header>{children}</div>
-    </dialog>
-  );
+  /* Un projet neuf commence par les questions ; un projet connu, par la ligne. */
+  const vierge = estVierge(p);
+  const lieu: Lieu = vierge ? { module: 'guide', suite: 'idee/1' } : lieuDuHash() ?? { module: 'accueil', suite: '' };
+  history.replaceState(history.state, '', `${location.pathname}#${lieu.module}${lieu.suite && `/${lieu.suite}`}`);
+  return { p, avis, lieu };
 }
 
 function Contact({ p }: { p: Projet }) {
@@ -80,8 +78,8 @@ function PanneauRessources({ module, ouvrirContact }: { module: CleModule; ouvri
   const liste = RESSOURCES[module] ?? [];
   return (
     <aside className="ate-ressources" aria-label="Ressources pour cette étape">
-      <details open>
-        <summary>Ressources pour cette étape</summary>
+      <details>
+        <summary>Pour aller plus loin : {liste.length ? `${liste.length > 1 ? `${liste.length} pages utiles` : 'une page utile'} et ` : ''}un message de contact</summary>
         <ul>{liste.map((r) => (
           <li key={r.url}><Lien url={r.url}>{r.titre}</Lien><p>{r.sert}</p><p className="ate-note">{r.quand} Publié par : {r.editeur}. Accès libre.</p>
             {p.ressources.some((x) => x.url === r.url) ? <span className="ate-fait">Gardée</span> : <button type="button" className="ate-lien" onClick={() => garder({ titre: r.titre, url: r.url, type: r.url.startsWith('/') ? 'outil' : 'officiel' })}>Garder</button>}</li>
@@ -96,7 +94,7 @@ function PanneauRessources({ module, ouvrirContact }: { module: CleModule; ouvri
 export default function Atelier() {
   const [debut] = useState(ouverture);
   const [p, setP] = useState<Projet>(debut.p);
-  const [module, setModule] = useState<CleModule>(debut.module);
+  const [{ module, suite }, setLieu] = useState<Lieu>(debut.lieu);
   const [avis, setAvis] = useState(debut.avis);
   const [toast, setToast] = useState<{ texte: string; avant?: Projet; n: number } | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -125,7 +123,7 @@ export default function Atelier() {
   }, [p, ecrire]);
   useEffect(() => {
     const cache = () => document.visibilityState === 'hidden' && ecrire();
-    const hash = () => { const m = moduleDuHash(); if (m) setModule(m); };
+    const hash = () => { const m = lieuDuHash(); if (m) setLieu(m); };
     /* Le même projet modifié dans un autre onglet : on prévient, on n'écrase pas. */
     const st = (e: StorageEvent) => { if (e.key === CLE_PROJET && e.newValue) setAutre(true); };
     addEventListener('pagehide', ecrire); document.addEventListener('visibilitychange', cache); addEventListener('hashchange', hash); addEventListener('storage', st);
@@ -138,13 +136,16 @@ export default function Atelier() {
 
   const maj = useCallback((f: (d: Projet) => void) => setP((x) => { const d = structuredClone(x); f(d); d.maj = new Date().toISOString(); sale.current = true; return d; }), []);
   const dire = useCallback((texte: string) => setToast({ texte, n: Date.now() }), []);
-  const aller = useCallback((m: CleModule) => {
-    if (location.hash !== `#${m}`) history.pushState(null, '', `#${m}`);
-    setModule(m);
+  const aller = useCallback((m: CleModule, suite?: string) => {
+    const h = suite ? `#${m}/${suite}` : `#${m}`;
+    if (location.hash !== h) history.pushState(null, '', h);
+    const poser = () => setLieu({ module: m, suite: suite ?? '' });
+    /* La carte de l'étape s'agrandit en écran, et l'inverse au retour. Sans animation si l'appareil les refuse. */
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => flushSync(poser)).ready.catch(() => {}); else poser();
     requestAnimationFrame(() => { titre.current?.focus({ preventScroll: true }); titre.current?.scrollIntoView({ block: 'start' }); });
   }, []);
-  useEffect(() => { const retour = () => { const m = moduleDuHash(); if (m) setModule(m); }; addEventListener('popstate', retour); return () => removeEventListener('popstate', retour); }, []);
-  const remplacer = useCallback((x: Projet, m: CleModule = 'tableau') => { ecrire(); setP(x); sale.current = true; setAutre(false); setFenetre(null); setAvis(''); aller(m); }, [aller, ecrire]);
+  useEffect(() => { const retour = () => { const m = lieuDuHash(); if (m) setLieu(m); }; addEventListener('popstate', retour); return () => removeEventListener('popstate', retour); }, []);
+  const remplacer = useCallback((x: Projet, m: CleModule = 'accueil') => { ecrire(); setP(x); sale.current = true; setAutre(false); setFenetre(null); setAvis(''); aller(m); }, [aller, ecrire]);
 
   const atelier: TAtelier = useMemo(() => ({
     p, maj, dire, aller, donnees, erreurDonnees,
@@ -163,30 +164,41 @@ export default function Atelier() {
   const exporter = () => telecharger(`${nomFichier(p.nom || 'projet')}-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(p, null, 1), 'application/json');
   const copieIllisible = (() => { try { return localStorage.getItem(CLE_ILLISIBLE); } catch { return null; } })();
   const Ecran = ECRANS[module];
-  const vue = VUES.find((v) => v.modules.includes(module))!;
+  const vues = vuesPour(p, module);
+  const ligne = etapes(p);
+  const cle = module === 'guide' ? suite.split('/')[0] : vues.find((v) => v.modules.includes(module))?.cle;
+  const rang = ligne.findIndex((e) => e.cle === cle);
+  const voisins = vues[rang]?.modules ?? [];
+  const suivant = voisins[voisins.indexOf(module) + 1];
+  const apres = ligne[rang + 1];
+  /* La toute première question est seule à l'écran : la ligne apparaît une fois le projet nommé. */
+  const seul = module === 'guide' && suite === 'idee/1' && !QUESTIONS.some((q) => q.cle !== 'nom' && q.repondu(p));
 
   return (
     <Contexte.Provider value={atelier}>
-      <div className="ate">
+      <div className="ate" data-module={module}>
         <div className="ate-barre">
-          <p className="ate-projet"><b>{p.nom || 'Projet sans nom'}</b><span role="status">{erreur ? 'Non enregistré' : etat === 'attente' ? 'Enregistrement…' : etat === 'ok' ? 'Enregistré sur votre appareil. Nous ne recevons rien.' : 'Privé : gardé sur votre appareil. Nous ne recevons rien.'}</span></p>
+          <p className="ate-projet"><b>{p.nom || (module === 'guide' ? 'Nouveau projet' : 'Projet sans nom')}</b><span role="status">{erreur ? 'Non enregistré' : etat === 'attente' ? 'Enregistrement…' : etat === 'ok' ? 'Enregistré sur votre appareil. Nous ne recevons rien.' : 'Privé : gardé sur votre appareil. Nous ne recevons rien.'}</span></p>
           <div className="ate-boutons"><button type="button" className="ate-btn" onClick={() => setFenetre('fichier')}>Mon fichier</button><button type="button" className="ate-btn" onClick={() => setFenetre('donnees')}>Où vont mes données ?</button></div>
         </div>
         {erreur && <div className="ate-avis ate-avis--attention" role="alert">{erreur} <button type="button" className="ate-btn" onClick={exporter}>Exporter mon projet</button></div>}
         {autre && <div className="ate-avis ate-avis--attention" role="alert">Ce projet a été modifié dans un autre onglet. <button type="button" className="ate-btn" onClick={() => { const c = charger(); if (c.etat === 'ok') { sale.current = false; setP(c.projet); } setAutre(false); }}>Charger cette version</button> <button type="button" className="ate-lien" onClick={() => setAutre(false)}>Garder celle-ci</button></div>}
         {avis && <div className="ate-avis ate-avis--info" role="status">{avis} <button type="button" className="ate-lien" onClick={() => setAvis('')}>Fermer</button></div>}
-        <div className={`ate-corps${LARGES.has(module) ? ' ate-corps--large' : ''}`}>
-          <nav className="ate-nav" aria-label="Étapes de l’atelier">
-            <div className="ate-nav-vues">{VUES.map((v) => <button key={v.cle} type="button" aria-current={v === vue ? 'true' : undefined} onClick={() => aller(v.modules[0])}>{v.nom}</button>)}</div>
-            <label className="ate-nav-choix"><span className="ate-cache">Étape</span><select value={module} onChange={(e) => aller(e.target.value as CleModule)}>{vue.modules.map((m) => <option key={m} value={m}>{MODULES[m].nom}</option>)}</select></label>
-            {VUES.map((v) => <div key={v.cle} className="ate-nav-groupe"><p>{v.nom}</p><ul>{v.modules.map((m) => <li key={m}><a href={`#${m}`} aria-current={m === module ? 'page' : undefined} onClick={(e) => { e.preventDefault(); aller(m); }}>{MODULES[m].nom}</a></li>)}</ul></div>)}
-          </nav>
-          <div className="ate-centre">
-            <header className="ate-tete"><h2 ref={titre} tabIndex={-1}>{MODULES[module].nom}</h2><p>{MODULES[module].intro}</p></header>
-            <Ecran key={`${module}-${p.id}`} />
-            {(() => { const l = VUES.flatMap((v) => v.modules); const s = l[l.indexOf(module) + 1]; return s && <button type="button" className="ate-suivant" onClick={() => aller(s)}><span>Ensuite</span><b>{MODULES[s].nom}</b></button>; })()}
-          </div>
-          <PanneauRessources module={module} ouvrirContact={() => setFenetre('contact')} />
+        <div className="ate-corps">
+          {module !== 'accueil' && !seul && <nav className="ate-nav" aria-label="Votre parcours">
+            <button type="button" className="ate-btn lig-retour" onClick={() => aller('accueil')}><span aria-hidden="true">← </span>Tout le parcours</button>
+            <ol className="lig">{ligne.map((e, k) => (
+              <li key={e.cle} className={`${e.finie ? 'est-finie' : e.faites ? 'est-commencee' : ''}${k === rang ? ' est-ici' : ''}`}><a href={`#guide/${e.cle}`} aria-current={k === rang ? 'step' : undefined} onClick={(x) => { x.preventDefault(); aller('guide', e.cle); }}><i aria-hidden="true">{k + 1}</i><span>{e.nom}</span></a></li>
+            ))}</ol>
+            {module !== 'guide' && <ul className="lig-onglets"><li><a href={`#guide/${cle}`} onClick={(x) => { x.preventDefault(); aller('guide', cle); }}>Résumé de l’étape</a></li>{voisins.map((m) => <li key={m}><a href={`#${m}`} aria-current={m === module ? 'page' : undefined} onClick={(x) => { x.preventDefault(); aller(m); }}>{nomModule(m, p)}</a></li>)}</ul>}
+          </nav>}
+          {module === 'guide' ? <Guide key={`${suite}-${p.id}`} suite={suite} /> : <div className="ate-centre">
+            <header className="ate-tete"><h2 ref={titre} tabIndex={-1}>{module === 'accueil' ? 'Votre parcours' : nomModule(module, p)}</h2><p>{introModule(module, p)}</p></header>
+            <Ecran key={`${module}-${p.id}`} suite={suite} />
+            {module !== 'accueil' && <div className="ate-bas"><button type="button" className="ate-btn" onClick={() => aller('accueil')}>Revenir au parcours</button>
+              {suivant ? <button type="button" className="ate-suivant" onClick={() => aller(suivant)}><span>Dans la même étape</span><b>{nomModule(suivant, p)}</b></button> : apres && <button type="button" className="ate-suivant" onClick={() => aller('guide', apres.cle)}><span>Étape suivante</span><b>{apres.nom}</b></button>}</div>}
+          </div>}
+          {module !== 'guide' && <PanneauRessources module={module} ouvrirContact={() => setFenetre('contact')} />}
         </div>
         {toast && <div className="ate-toast" role="status" key={toast.n}>{toast.texte}{toast.avant && <button type="button" onClick={() => { sale.current = true; setP(toast.avant!); setToast(null); }}>Annuler</button>}</div>}
         {fenetre === 'fichier' && <Fenetre titre="Mon fichier" fermer={() => setFenetre(null)}>
@@ -200,7 +212,7 @@ export default function Atelier() {
         </Fenetre>}
         {(fenetre === 'effacer' || fenetre === 'nouveau') && <Fenetre titre={fenetre === 'effacer' ? 'Supprimer mon projet ?' : 'Commencer un autre projet ?'} fermer={() => setFenetre(null)}>
           <p>« {p.nom || 'Projet sans nom'} » sera effacé de ce navigateur. Sans export, personne ne pourra le retrouver, même nous.</p>
-          <div className="ate-boutons"><button type="button" className="ate-btn ate-btn--fort" onClick={exporter}>Exporter d’abord</button><button type="button" className="ate-btn" onClick={() => { sale.current = false; effacer(); setP(projetVide()); setEtat(''); setErreur(null); setFenetre(null); aller('science'); }}>{fenetre === 'effacer' ? 'Supprimer définitivement' : 'Effacer et recommencer'}</button></div>
+          <div className="ate-boutons"><button type="button" className="ate-btn ate-btn--fort" onClick={exporter}>Exporter d’abord</button><button type="button" className="ate-btn" onClick={() => { sale.current = false; effacer(); setP(projetVide()); setEtat(''); setErreur(null); setFenetre(null); aller('guide', 'idee/1'); }}>{fenetre === 'effacer' ? 'Supprimer définitivement' : 'Effacer et recommencer'}</button></div>
         </Fenetre>}
         {fenetre === 'donnees' && <Fenetre titre="Où vont mes données ?" fermer={() => setFenetre(null)}>
           <ul className="ate-liste"><li><b>Elles restent dans ce navigateur, sur cet appareil.</b> Rien n’est envoyé à LaValorisation.com ni à un autre site, et vos réponses n’entrent pas dans nos statistiques de visite.</li><li>Une personne qui utilise la même session de cet ordinateur peut les lire.</li><li>Elles disparaissent si vous effacez les données du navigateur, et souvent en navigation privée. Exportez votre projet régulièrement.</li><li>Un fichier exporté ou un PDF n’est pas chiffré : choisissez à qui vous l’envoyez.</li></ul>
