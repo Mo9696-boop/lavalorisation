@@ -53,7 +53,7 @@ function Enseigne({ nom }: { nom: string }) {
 export function Scene({ p, l, ici, neuve, ouvrir }: { p: Projet; l: Etape[]; ici?: CleEtape; neuve?: CleEtape; ouvrir: (cle: CleEtape) => void }) {
   const labo = p.nature === 'recherche'; const lieu = labo ? 'laboratoire' : 'boutique';
   const n = l.filter((e) => e.finie).length;
-  const dit = n === l.length ? `Votre ${lieu} est ${labo ? 'ouvert' : 'ouverte'}.` : `Chaque étape remplie colorie votre ${lieu}.`;
+  const dit = n === l.length ? `Votre ${lieu} est ${labo ? 'ouvert' : 'ouverte'}.` : '';
   return (
     <figure className="scene">
       <svg viewBox="36 0 620 256" width="310" height="128" role="img" aria-label={`Votre ${lieu} : ${n} ${n < 2 ? 'partie coloriée' : 'parties coloriées'} sur ${l.length}`}>
@@ -64,7 +64,7 @@ export function Scene({ p, l, ici, neuve, ouvrir }: { p: Projet; l: Etape[]; ici
             {cle === 'dossier' ? <Enseigne nom={p.nom} /> : cle === 'idee' || cle === 'ventes' ? (labo ? LABO : BOUTIQUE)[cle] : COMMUN[cle]}
           </g>); })}
       </svg>
-      <figcaption>{dit}</figcaption>
+      {dit && <figcaption>{dit}</figcaption>}
     </figure>
   );
 }
