@@ -72,13 +72,21 @@ cas('depart', 'étape déjà remplie : résumé, modifier une réponse, étape s
 });
 cas('depart', 'aller plus loin : les questions s’enchaînent, se cliquent, se passent, et arrivent dans le dossier', async (p) => {
   const puce = async (t) => { await p.clic(t, '.puces'); await p.attendre(100); };
-  await etape(p, 'clients'); assert.match(await texte(p, '.gui-reste'), /Quand ce problème arrive-t-il/); await p.clic('Quand ce problème', '.gui-reste'); await p.attendre(200);
-  assert.match(await texte(p, '.gui .ate-sur'), /pour enrichir vos documents : 1 sur 8/); await puce('Tous les jours'); await suite(p);
-  assert.match(await question(p), /ce qui ne va pas/); assert.match(await texte(p, '.puces legend'), /mètre ruban/); await puce('Trop lent'); await puce('Source d’erreurs'); await p.remplir('Autre réponse', 'Pas de suivi'); await suite(p);
-  assert.match(await question(p), /si rien ne change/); await suite(p, 'Passer'); await p.remplir('Notre solution permet', 'de mesurer en une minute'); await p.remplir('grâce à', 'un capteur souple'); assert.match(await texte(p, '.gui-aussitot'), /Pour les centres de rééducation, notre solution permet de mesurer en une minute/); await suite(p);
-  assert.match(await question(p), /qui paie/); await surLaLigne(p);
-  await enregistre(p); const d = await stocke(p); assert.deepEqual([d.segments[0].frequence, d.segments[0].limites, d.segments[0].solutionActuelle, d.concurrents[0].limites], ['Tous les jours', 'Trop lent, source d’erreurs, pas de suivi', 'Un mètre ruban', 'Trop lent, source d’erreurs, pas de suivi']);
-  assert.match(await carteDe(p, 'clients'), /5 détails à ajouter/); await etape(p, 'dossier'); assert.match(await texte(p, '.riche'), /Les clients[\s\S]*6 sur 11/);
+  await etape(p, 'clients'); assert.match(await texte(p, '.ri-fiche .est-plein'), /Votre client\s*Les centres de rééducation/); await p.clic('Quand ce problème', '.ri-fiche'); await p.attendre(200);
+  assert.match(await texte(p, '.gui .ate-sur'), /pour aller plus loin/); const c = await texte(p, '.ri-conseil p'); await puce('Tous les jours'); assert.notEqual(await texte(p, '.ri-conseil p'), c, 'le conseil suit la réponse'); assert.match(await texte(p, '.ri-rythme'), /365 fois/); assert.match(await texte(p, '.ri-portrait'), /4 sur 11[\s\S]*Fréquence : Tous les jours/); await suite(p);
+  assert.match(await question(p), /ce qui ne va pas/); assert.match(await texte(p, '.puces legend'), /mètre ruban/); await puce('Trop lent'); await puce('Source d’erreurs'); await puce('Autre réponse'); await p.remplir('Votre réponse', 'Pas de suivi'); assert.match(await texte(p, '.ri-conseil p'), /récit de la dernière erreur/); await suite(p);
+  assert.match(await question(p), /si rien ne change/); await suite(p, 'Passer'); await p.remplir('Notre solution permet', 'de mesurer en une minute'); await p.remplir('grâce à', 'un capteur souple'); assert.match(await texte(p, '.ri-phrase'), /Pour les centres de rééducation, notre solution permet de mesurer en une minute/); await suite(p);
+  assert.match(await question(p), /qui paie/); await p.remplir('La personne qui s’en sert', 'Le kiné'); await p.clic('La même personne', '.gui-corps'); await surLaLigne(p);
+  await enregistre(p); const d = await stocke(p); assert.equal(d.segments[0].decideur, 'Le kiné'); assert.deepEqual([d.segments[0].frequence, d.segments[0].limites, d.segments[0].solutionActuelle, d.concurrents[0].limites], ['Tous les jours', 'Trop lent, source d’erreurs, pas de suivi', 'Un mètre ruban', 'Trop lent, source d’erreurs, pas de suivi']);
+  assert.match(await carteDe(p, 'clients'), /4 détails à ajouter/); await etape(p, 'dossier'); assert.match(await texte(p, '.riche'), /Les clients[\s\S]*7 sur 11/);
+});
+cas('depart', 'réponses en images : cliquer remplit, un texte déjà écrit se récupère', async (p) => {
+  await vider(p); await ouvrir(p); await p.remplir('Nom du projet', 'Images'); await suite(p); await surLaLigne(p); await etape(p, 'clients');
+  const v = () => p.ev(`document.querySelector('.gui-corps input[type=text]').value`);
+  await p.clic('Des commerces', '.puces'); assert.equal(await v(), 'Des commerces'); assert.match(await texte(p, '.ri-conseil p'), /cinq près de chez vous/); await p.clic('Des laboratoires', '.puces'); assert.equal(await v(), 'Des laboratoires');
+  await p.remplir('Votre premier groupe', 'Les boulangeries de Lyon'); await p.clic('Des commerces', '.puces'); assert.equal(await v(), 'Des commerces'); await p.clic('Annuler'); await p.attendre(150); assert.equal(await v(), 'Les boulangeries de Lyon', 'Annuler rend le texte');
+  await suite(p); await p.clic('Ils perdent trop de temps', '.puces'); await suite(p); await p.clic('Un cahier', '.puces'); await suite(p); assert.match(await question(p), /Quand ce problème/);
+  assert.ok(await p.ev(`[...document.querySelectorAll('.ri-voir a')].every(a=>a.target==='_blank'&&/^https:/.test(a.href)||a.getAttribute('href').startsWith('/'))`)); await p.ev(`document.querySelectorAll('.ri-portrait button')[0].click()`); await p.attendre(250); assert.match(await question(p), /Qui en a besoin/);
 });
 cas('depart', 'chaque question facultative s’ouvre, sur un projet vide comme sur un projet complet', async (p) => {
   const tout = async (nom) => { for (const [k, n] of [['idee', 9], ['clients', 11], ['protection', 5], ['ventes', 6], ['argent', 6], ['aides', 3], ['planning', 3]]) for (let i = 1; i <= n; i++) { await p.ev(`location.hash='guide/${k}/${i}'`); await p.attendre(90); const t = await texte(p, '.gui'); assert.ok(t.length > 60, `${nom} ${k}/${i}`); assert.doesNotMatch(t, /undefined|NaN|\bnull\b|\[object/, `${nom} ${k}/${i}`); assert.ok(await p.ev(`document.documentElement.scrollWidth<=innerWidth`), `${nom} ${k}/${i} déborde`); } };

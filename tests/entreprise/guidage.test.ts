@@ -44,6 +44,14 @@ test('pas assez d’argent pour le premier mois : dit en clair', () => {
   assert.match(a.apres, /108.000.€/);
 });
 
+/* ---------- Ce que chaque question apprend ---------- */
+test('les clients : chaque question a son conseil, et chaque image cliquable le sien', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../../src/entreprise/riche.tsx', import.meta.url), 'utf8');
+  const bloc = src.slice(src.indexOf('export const RICHES'), src.indexOf('const premier'));
+  for (const q of [...QUESTIONS, ...PLUS].filter((x) => x.etape === 'clients')) assert.match(bloc, new RegExp(`\\n  ${q.cle}: \\{`), q.cle);
+  for (const l of ['CLIENTS', 'PROBLEMES', 'ACTUELS', 'RYTHMES', 'LIMITES', 'CONSEQUENCES', 'BENEFICES']) for (const [, t] of src.match(new RegExp(`const ${l}: Image\\[\\] = (.*);`))![1].matchAll(/\['([^']+)'/g)) assert.ok(bloc.includes(`'${t}':`), t);
+});
+
 /* ---------- Les questions facultatives ---------- */
 test('questions facultatives : elles n’empêchent jamais une étape d’être remplie', () => {
   const p = projetVide(''); Object.assign(p, { nom: 'P', nature: 'logiciel' }); p.resultat.description = 'Une application'; p.resultat.stade = 'maturation';

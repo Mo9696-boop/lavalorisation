@@ -25,7 +25,14 @@ export const SOURCES = {
   icorps: { titre: 'NSF I-Corps, équipes nationales', editeur: 'National Science Foundation (États-Unis)', url: 'https://www.nsf.gov/funding/initiatives/i-corps/national-teams-applicants' },
   cambridge: { titre: 'The journey of a University idea', editeur: 'Cambridge Enterprise (Royaume-Uni)', url: 'https://www.enterprise.cam.ac.uk/pioneering-research-innovations/develop-a-commercial-opportunity/the-journey-of-an-university-idea/' },
   cnil: { titre: 'Minimiser les données collectées', editeur: 'CNIL', url: 'https://www.cnil.fr/fr/minimiser-les-donnees-collectees' },
+  etudeMarche: { titre: '4 étapes pour bien réaliser votre étude de marché', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/letude-marche/comment-faire-son-etude-marche/4-etapes-bien-realiser-votre-etude-marche' },
+  entretiens: { titre: 'Mener des entretiens dans le cadre de son étude de marché', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/letude-marche/etapes/mener-entretiens-cadre-son-etude-marche' },
+  questionnaire: { titre: 'Réaliser un questionnaire dans le cadre de votre étude de marché', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/letude-marche/comment-faire-son-etude-marche/realiser-questionnaire-cadre-votre-etude' },
+  prix: { titre: 'Comment fixer ses prix dans un projet de création d’entreprise ?', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/letude-marche/determiner-sa-strategie/comment-fixer-ses-prix-projet-creation' },
+  inseeSecteurs: { titre: 'Caractéristiques des secteurs marchands selon le secteur d’activité', editeur: 'Insee', url: 'https://www.insee.fr/fr/statistiques/2498421' },
 } as const;
+/** Nombre d'entreprises en 2024, Insee, Ésane (page `inseeSecteurs`, parue le 02/12/2026). */
+export const INSEE_SECTEURS: [string, number][] = [['Commerce', 749018], ['Construction', 600157], ['Industrie', 340656], ['Hébergement et restauration', 303462], ['Information et communication', 238216]];
 export type CleSource = keyof typeof SOURCES;
 
 export const DOMAINES = [

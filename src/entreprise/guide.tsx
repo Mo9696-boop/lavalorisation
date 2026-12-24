@@ -20,6 +20,7 @@ import { Choix, Grille, Mois, Nombre, ON, Reponses, Texte, useAtelier, Zone } fr
 import { Dessin } from './dessins.tsx';
 import { Aussitot, Cartes, DejaDetaille, Resultat } from './guide-outils.tsx';
 import { CorpsPlus, Richesse } from './details.tsx';
+import { ACTUELS, AllerVoir, Amorces, CLIENTS, Conseil, Portrait, PortraitCartes, PROBLEMES, RICHES } from './riche.tsx';
 import { A_RENSEIGNER, dateCourte, euros, moisLong, pluriel } from './format.ts';
 
 const FACONS: [ModeleRevenu, string, string][] = [
@@ -66,12 +67,12 @@ function Corps({ q }: { q: CleQuestion }) {
         </>
       );
     case 'client':
-      return <Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => { assurerSegment(d).nom = nom; })} />;
+      return <Amorces l="Plutôt…" v={seg?.nom ?? ''} poser={(d, x) => { assurerSegment(d).nom = x; }} options={CLIENTS}><Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => { assurerSegment(d).nom = nom; })} /></Amorces>;
     case 'probleme':
-      return <Zone large lignes={4} l="Le problème de vos clients" v={p.resultat.probleme} ch={(v) => maj((d) => { d.resultat.probleme = v; })} ph="Ils perdent une journée à rassembler leurs mesures avant chaque audit." />;
+      return <Amorces l="Aujourd’hui…" v={p.resultat.probleme} poser={(d, x) => { d.resultat.probleme = x; }} options={PROBLEMES}><Zone large lignes={2} l="Le problème de vos clients, avec vos mots" v={p.resultat.probleme} ch={(v) => maj((d) => { d.resultat.probleme = v; })} ph="Ils perdent une journée à rassembler leurs mesures avant chaque audit." /></Amorces>;
     case 'actuel':
       if (p.concurrents.length > 1) return <DejaDetaille module="marche" bouton="Modifier la liste">Vous avez déjà noté {pluriel(p.concurrents.length, 'solution')}.</DejaDetaille>;
-      return <Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => poserActuel(d, nom))} />;
+      return <Amorces l="Avec…" v={p.concurrents[0]?.nom ?? ''} poser={poserActuel} options={ACTUELS}><Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => poserActuel(d, nom))} /></Amorces>;
     case 'propriete':
       return <>{QUESTIONS_PI_SIMPLES.slice(0, 2).map((x) => <Reponses key={x.cle} l={x.q} aide={x.aide} v={p.pi[x.cle] as Projet['pi']['origine']} ch={(v) => maj((d) => { (d.pi as unknown as Record<string, string>)[x.cle] = v; })} options={ON} />)}</>;
     case 'planning': {
@@ -173,9 +174,9 @@ function Resume({ e }: { e: Etape }) {
   const l = toutes(e); const reste = l.map((q, k) => ({ q, k })).filter(({ q, k }) => k >= e.questions.length && !q.repondu(p));
   return (
     <>
-      <dl className="gui-bilan">{l.map((q, k) => { const v = reponseA(q.cle, p); return (k < e.questions.length || q.repondu(p)) && (
+      {e.cle === 'clients' ? <PortraitCartes /> : <><dl className="gui-bilan">{l.map((q, k) => { const v = reponseA(q.cle, p); return (k < e.questions.length || q.repondu(p)) && (
         <div key={q.cle}><dt>{titreQuestion(q, p)}</dt><dd className={v ? '' : 'sc-vide'}>{v || A_RENSEIGNER}</dd><dd><button type="button" className="ate-lien" aria-label={`Modifier : ${titreQuestion(q, p)}`} onClick={() => (q.cle === 'planning' ? aller('route') : q.cle === 'document' ? aller('studio') : aller('guide', `${e.cle}/${k + 1}`))}>Modifier</button></dd></div>); })}</dl>
-      {reste.length > 0 && <section className="gui-plus"><h3>Pour enrichir vos documents</h3><ul className="gui-reste">{reste.map(({ q, k }) => <li key={q.cle}><button type="button" onClick={() => aller('guide', `${e.cle}/${k + 1}`)}>{titreQuestion(q, p)}</button></li>)}</ul></section>}
+      {reste.length > 0 && <section className="gui-plus"><h3>Pour enrichir vos documents</h3><ul className="gui-reste">{reste.map(({ q, k }) => <li key={q.cle}><button type="button" onClick={() => aller('guide', `${e.cle}/${k + 1}`)}>{titreQuestion(q, p)}</button></li>)}</ul></section>}</>}
       <Fruit e={e} />
       {conseils.length > 0 && <section className="gui-plus"><h3>À faire dans cette étape</h3><ul className="pil-lignes">{conseils.map((s) => <li key={s.id}><b>{s.titre}</b><span>{s.pourquoi}</span><button type="button" className="ate-lien" onClick={() => aller(s.module)}>Le faire</button></li>)}</ul></section>}
       <section className="gui-plus"><h3>Pour détailler</h3><ul className="acc-cadres">{e.modules.map((m) => <li key={m}><button type="button" onClick={() => aller(m)}><b>{nomModule(m, p)}</b><span>{introModule(m, p)}</span></button></li>)}</ul></section>
@@ -211,22 +212,24 @@ export function Guide({ suite }: { suite: string }) {
     const n = l1.findIndex((x, k) => k > i && !x.repondu(p) && (k < e.questions.length || e.finie));
     if (n < 0) aller('accueil'); else aller('guide', `${e.cle}/${n + 1}`);
   };
-  const repondu = !!q?.repondu(p);
+  const repondu = !!q?.repondu(p); const riche = !!q && !!RICHES[q.cle];
   return (
-    <form className={`gui ate-centre${q ? '' : ' gui--resume'}`} ref={zone} style={{ viewTransitionName: 'etape-' + e.cle }} onSubmit={(x) => { x.preventDefault(); valider(); }}>
+    <form className={`gui ate-centre${q ? '' : ' gui--resume'}${riche ? ' gui--riche' : ''}`} ref={zone} style={{ viewTransitionName: 'etape-' + e.cle }} onSubmit={(x) => { x.preventDefault(); valider(); }}>
       <header>
         <Dessin e={e.cle} />
-        <p className="ate-sur">{q && plus ? `${e.nom}, pour enrichir vos documents : ${i - e.questions.length + 1} sur ${e.plus.length}` : q ? `${e.nom}${e.questions.length > 1 ? `, question ${i + 1} sur ${e.questions.length}` : ''}` : `Étape ${l.indexOf(e) + 1} sur ${l.length}`}</p>
+        <p className="ate-sur">{q && riche && plus ? `${e.nom}, pour aller plus loin` : q && plus ? `${e.nom}, pour enrichir vos documents : ${i - e.questions.length + 1} sur ${e.plus.length}` : q ? `${e.nom}${e.questions.length > 1 ? `, question ${i + 1} sur ${e.questions.length}` : ''}` : `Étape ${l.indexOf(e) + 1} sur ${l.length}`}</p>
         <h2 tabIndex={-1}>{q ? titreQuestion(q, p) : e.nom}</h2>
         {q && <p className="gui-aide">{q.aide}</p>}
-        {plus && <i className="ate-jauge" aria-hidden="true"><i style={{ width: `${((i - e.questions.length + 1) / e.plus.length) * 100}%` }} /></i>}
+        {plus && !riche && <i className="ate-jauge" aria-hidden="true"><i style={{ width: `${((i - e.questions.length + 1) / e.plus.length) * 100}%` }} /></i>}
       </header>
       <div className="gui-corps">{q ? <Corps q={q.cle} /> : <Resume e={e} />}</div>
+      {riche && <Conseil q={q.cle} />}
       <div className="gui-suite">
         {q && i > 0 && !avant.modif && !plus && <button type="button" className="ate-btn" onClick={() => aller('guide', `${e.cle}/${i}`)}>Retour</button>}
         {(!q || plus) && <button type="button" className={`ate-btn${q ? '' : ' ate-btn--fort'}`} onClick={() => aller('accueil')}>Revenir au parcours</button>}
         {(q || apres) && <button type="submit" className={`ate-btn${q && repondu ? ' ate-btn--fort' : ''}`}>{!q ? `Étape suivante : ${apres.nom.toLowerCase()}` : avant.modif ? 'Valider' : repondu ? 'Continuer' : 'Passer'}</button>}
       </div>
+      {riche && <div className="ri-bas"><Portrait ici={q.cle} /><AllerVoir q={q.cle} /></div>}
       {avant.seul && <p className="ate-note">Ce que vous écrivez reste sur votre appareil. Nous ne recevons rien.</p>}
     </form>
   );

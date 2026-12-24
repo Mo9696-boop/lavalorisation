@@ -2,7 +2,7 @@
  * Les questions « pour aller plus loin » d'une étape : facultatives, une par écran,
  * et le plus souvent une réponse à cliquer. Chacune remplit une partie des documents.
  */
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { neuf, type Projet, type Segment, type Voie } from './modele.ts';
 import { entreeDe, simuler, tailleMarche } from './finance.ts';
 import { aidesPour } from './donnees.ts';
@@ -10,31 +10,11 @@ import { propositionACompleter } from './documents.ts';
 import { horsRecherche } from './nature.ts';
 import { PORTEURS, QUESTIONS_PI, QUESTIONS_PI_SIMPLES, ROLES, STATUTS_FINANCEMENT, STATUTS_MEMBRE, TYPES_FINANCEMENT, TYPES_RESULTAT, VOIES } from './reference.ts';
 import { assurerSegment, dePuces, enPuces, etapes, poserLimites, richesse, titreQuestion, type ClePlus } from './parcours.ts';
-import { Choix, Fiches, Grille, Mois, Nombre, ON, Reponses, Texte, titreOu, useAtelier, Zone } from './champs.tsx';
+import { Choix, Curseur, Fiches, Grille, Mois, Nombre, ON, Plus, Reponses, Texte, titreOu, useAtelier, Zone } from './champs.tsx';
 import { Aussitot, Cartes, DejaDetaille, Resultat } from './guide-outils.tsx';
+import { Picto } from './dessins.tsx';
+import { Amorces, BENEFICES, CONSEQUENCES, Entonnoir, Insee, LIMITES, Puces, Questions, Rythme, RYTHMES } from './riche.tsx';
 import { dateCourte, euros, pluriel } from './format.ts';
-
-/** Des réponses à cliquer, plusieurs à la fois, et une case pour écrire la sienne. */
-function Puces({ l, v, ch, options, seule = false }: { l: string; v: string[]; ch: (v: string[]) => void; options: string[]; seule?: boolean }) {
-  const [autre, setAutre] = useState('');
-  /* La réponse écrite est gardée à chaque lettre ; `base` : les réponses d'avant, tant qu'on écrit. */
-  const [base, setBase] = useState<string[] | null>(null);
-  const pareil = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
-  const mises = v.filter((x) => x.trim());
-  const liste = [...options, ...mises.filter((x) => !options.some((o) => pareil(o, x)) && !(base && pareil(x, autre.trim())))];
-  const finir = () => { setAutre(''); setBase(null); };
-  const basculer = (x: string) => { finir(); ch(mises.some((y) => pareil(x, y)) ? mises.filter((y) => !pareil(x, y)) : seule ? [x] : [...mises, x]); };
-  const ecrire = (texte: string) => { const b = base ?? mises; const t = texte.trim(); setBase(b); setAutre(texte); ch(!t || b.some((y) => pareil(t, y)) ? b : seule ? [t] : [...b, t]); };
-  return (
-    <fieldset className="puces">
-      <legend>{l}</legend>
-      <div>{liste.map((x) => { const oui = mises.some((y) => pareil(x, y)); return <button key={x} type="button" aria-pressed={oui} onClick={() => basculer(x)}>{x}</button>; })}</div>
-      <label><span>Autre réponse</span>
-        <input type="text" value={autre} maxLength={120} onChange={(e) => ecrire(e.target.value)} onBlur={finir} onKeyDown={(e) => { if (e.key === 'Enter' && autre.trim()) { e.preventDefault(); finir(); } }} />
-      </label>
-    </fieldset>
-  );
-}
 
 const RISQUES: [string, Projet['risques'][number]['domaine']][] = [
   ['Un retard technique', 'technologie'], ['Un financement refusé', 'financement'], ['Un client important qui se retire', 'marche'],
@@ -69,35 +49,47 @@ export function CorpsPlus({ q }: { q: ClePlus }): ReactNode {
         <Reponses l="Est-elle déjà créée ?" v={p.entrepriseCreee} ch={(v) => maj((d) => { d.entrepriseCreee = v; })} options={ON.slice(0, 2)} /></>;
 
     case 'moment':
-      return <><Puces seule l="À quelle fréquence ?" v={s.frequence ? [s.frequence] : []} ch={(v) => S({ frequence: v[0] ?? '' })} options={['Plusieurs fois par jour', 'Tous les jours', 'Chaque semaine', 'Chaque mois', 'Quelques fois par an']} />
-        <Texte l="Dans quelle situation ?" v={s.situation ?? ''} ch={(situation) => S({ situation })} ph="Au changement d’équipe, le matin" /></>;
+      return <><Puces seule l="À quelle fréquence ?" v={s.frequence ? [s.frequence] : []} ch={(v) => S({ frequence: v[0] ?? '' })} options={RYTHMES} />
+        <Rythme f={s.frequence ?? ''} /><Texte l="Dans quelle situation ? (facultatif)" v={s.situation ?? ''} ch={(situation) => S({ situation })} ph="Au changement d’équipe, le matin" /></>;
     case 'limites':
-      return <Puces l={p.concurrents.length === 1 && p.concurrents[0].nom ? `Avec « ${p.concurrents[0].nom} », c’est…` : 'Leur façon de faire est…'} v={enPuces(s.limites ?? '')} ch={(v) => maj((d) => poserLimites(d, dePuces(v)))} options={['Trop lent', 'Trop cher', 'Trop compliqué', 'Source d’erreurs', 'Pas assez précis', 'Difficile à partager']} />;
+      return <Puces l={p.concurrents.length === 1 && p.concurrents[0].nom ? `Avec « ${p.concurrents[0].nom} », c’est…` : 'Leur façon de faire est…'} v={enPuces(s.limites ?? '')} ch={(v) => maj((d) => poserLimites(d, dePuces(v)))} options={LIMITES} />;
     case 'consequence':
-      return <Puces l="Sans solution, il y a…" v={enPuces(s.consequence ?? '')} ch={(v) => S({ consequence: dePuces(v) })} options={['Du temps perdu', 'De l’argent perdu', 'Des erreurs', 'Des clients mécontents', 'Des décisions tardives', 'Un risque pour la sécurité']} />;
+      return <Puces l="Sans solution, il y a…" v={enPuces(s.consequence ?? '')} ch={(v) => S({ consequence: dePuces(v) })} options={CONSEQUENCES} />;
     case 'promesse': {
       const V = (k: 'benefice' | 'approche' | 'preuve') => (v: string) => maj((d) => { d.proposition[k] = v; });
-      return <><Texte l="Notre solution permet…" v={p.proposition.benefice} ch={V('benefice')} ph="de retrouver une mesure en une recherche" /><Texte l="grâce à…" v={p.proposition.approche} ch={V('approche')} ph="un suivi partagé par toute l’équipe" />
-        <Texte l="Notre preuve (facultatif)" v={p.proposition.preuve} ch={V('preuve')} ph="un essai dans deux établissements" />
-        {(p.proposition.benefice || p.proposition.approche) && <Aussitot><p>{propositionACompleter(p)}</p></Aussitot>}</>;
+      return <>{(p.proposition.benefice || p.proposition.approche) && <blockquote className="ri-phrase" role="status">{propositionACompleter(p).replace(/, avec comme preuve actuelle \[[^\]]*\]/, '').replace(/\[[^\]]*\]/g, '…').replace('….', '…')}</blockquote>}
+        <Amorces l="Notre solution permet…" v={p.proposition.benefice} poser={(d, x) => { d.proposition.benefice = x; }} options={BENEFICES}><Texte l="Notre solution permet, avec vos mots" v={p.proposition.benefice} ch={V('benefice')} ph="de retrouver une mesure en une recherche" /></Amorces>
+        <Texte l="grâce à…" v={p.proposition.approche} ch={V('approche')} ph="un suivi partagé par toute l’équipe" />
+        <Plus titre="Ajouter une preuve"><Texte l="Notre preuve" v={p.proposition.preuve} ch={V('preuve')} ph="un essai dans deux établissements" /></Plus></>;
     }
-    case 'decide':
-      return <Grille><Texte l="La personne qui s’en sert" v={s.utilisateur ?? ''} ch={(utilisateur) => S({ utilisateur })} ph="Le technicien" /><Texte l="Celle qui paie" v={s.acheteur ?? ''} ch={(acheteur) => S({ acheteur })} ph="Le service achats" /><Texte l="Celle qui décide" v={s.decideur ?? ''} ch={(decideur) => S({ decideur })} ph="La direction" /></Grille>;
+    case 'decide': {
+      const roles: ['utilisateur' | 'acheteur' | 'decideur', string, string, string][] = [['utilisateur', 'La personne qui s’en sert', 'Le technicien', 'main'], ['acheteur', 'Celle qui paie', 'Le service achats', 'argent'], ['decideur', 'Celle qui décide', 'La direction', 'personne']];
+      const u = s.utilisateur?.trim();
+      return <><div className="ri-roles">{roles.map(([k, l, ph, n]) => <div key={k} className={s[k]?.trim() ? 'est-plein' : ''}><Picto n={n} /><Texte l={l} v={s[k] ?? ''} ch={(v) => S({ [k]: v })} ph={ph} /></div>)}</div>
+        {u && !s.acheteur && !s.decideur && <button type="button" className="ate-btn" onClick={() => S({ acheteur: s.utilisateur, decideur: s.utilisateur })}>La même personne fait les trois</button>}</>;
+    }
     case 'autres':
       return <Fiches items={p.concurrents} cle={(d) => d.concurrents} creer={neuf.concurrent} nom="cette solution" ajout="Ajouter une solution" vide="Ajoutez un produit, un prestataire ou une habitude."
         titre={(c) => titreOu(c.nom, 'Solution sans nom')} dit={(c) => c.prix} champs={(c, U) => <Grille><Texte l="Nom" v={c.nom} ch={(nom) => U({ nom })} /><Texte l="Prix" v={c.prix} ch={(prix) => U({ prix })} ph="Gratuit, ou 40 € par mois" /><Texte l="Ce qu’elle fait bien" v={c.forces} ch={(forces) => U({ forces })} /><Texte l="Ce qu’elle fait mal" v={c.limites} ch={(limites) => U({ limites })} /></Grille>} />;
     case 'taille': {
-      const t = tailleMarche(p);
+      const t = tailleMarche(p); const m = p.marche; const n = (x: number) => x.toLocaleString('fr-FR', { maximumFractionDigits: 0 });
+      const l: [string, string][] = [];
+      if (m.clientsTotal !== null) l.push(['ont ce problème', n(m.clientsTotal)]);
+      if (m.clientsAccessibles !== null) l.push(['peuvent être atteints', n(m.clientsAccessibles) + (t.accessible === null ? '' : `, soit ${euros(t.accessible)} par an`)]);
+      if (m.clientsAccessibles !== null && m.partVisee !== null) l.push(['deviennent vos clients', n((m.clientsAccessibles * m.partVisee) / 100) + (t.vise === null ? '' : `, soit ${euros(t.vise)} par an`)]);
       return <><Grille>
-        <Nombre l="Clients qui ont ce problème" v={p.marche.clientsTotal} ch={(clientsTotal) => M({ clientsTotal })} /><Nombre l="Ceux que vous pouvez atteindre" v={p.marche.clientsAccessibles} ch={(clientsAccessibles) => M({ clientsAccessibles })} />
-        <Nombre l="Ce que chacun paierait par an" unite="€" v={p.marche.revenuAnnuel} ch={(revenuAnnuel) => M({ revenuAnnuel })} /><Nombre l="Part que vous visez" unite="%" max={100} v={p.marche.partVisee} ch={(partVisee) => M({ partVisee })} />
-      </Grille><Texte l="D’où viennent ces nombres ?" v={p.marche.source} ch={(source) => M({ source })} ph="Un annuaire professionnel, une fédération, mon estimation" />
-        {t.accessible !== null && <Aussitot><p>Les clients que vous pouvez atteindre représentent <b>{euros(t.accessible)}</b> par an.{t.vise !== null && <> Vous en visez <b>{euros(t.vise)}</b>.</>} C’est votre estimation.</p></Aussitot>}</>;
+        <Nombre l="Clients qui ont ce problème" v={m.clientsTotal} ch={(clientsTotal) => M({ clientsTotal })} /><Nombre l="Ceux que vous pouvez atteindre" v={m.clientsAccessibles} ch={(clientsAccessibles) => M({ clientsAccessibles })} />
+        <Nombre l="Ce que chacun paierait par an" unite="€" v={m.revenuAnnuel} ch={(revenuAnnuel) => M({ revenuAnnuel })} />
+      </Grille>
+        <Curseur l="Part que vous visez" min={0} max={100} v={m.partVisee ?? 0} ch={(partVisee) => M({ partVisee })} dit={(v) => (m.partVisee === null ? 'Faites glisser' : `${v} %`)} />
+        {l.length > 0 && <Entonnoir lignes={l} />}
+        <Plus titre="Dire d’où viennent ces nombres"><Texte l="Source" v={m.source} ch={(source) => M({ source })} ph="Un annuaire professionnel, une fédération, mon estimation" /></Plus>
+        <Insee /></>;
     }
     case 'terrain':
-      return <Fiches items={p.entretiens} cle={(d) => d.entretiens} creer={() => ({ ...neuf.entretien(), segment: s.id ?? '', date: new Date().toISOString().slice(0, 10) })} nom="cet échange" ajout="Ajouter un échange" vide="Un seul échange suffit pour commencer."
+      return <><Questions /><Fiches items={p.entretiens} cle={(d) => d.entretiens} creer={() => ({ ...neuf.entretien(), segment: s.id ?? '', date: new Date().toISOString().slice(0, 10) })} nom="cet échange" ajout="Ajouter un échange" vide="Un seul échange suffit pour commencer."
         titre={(e) => [e.fonction, e.organisation].filter(Boolean).join(', ') || 'Échange sans titre'} dit={(e) => dateCourte(e.date)}
-        champs={(e, U) => <><Grille><Texte l="Fonction de la personne" v={e.fonction} ch={(fonction) => U({ fonction })} aide="Son nom n’est pas utile." /><Texte type="date" l="Date" v={e.date} ch={(date) => U({ date })} /></Grille><Zone large lignes={3} l="Ce qu’elle vous a dit" v={e.observations} ch={(observations) => U({ observations })} /></>} />;
+        champs={(e, U) => <><Grille><Texte l="Fonction de la personne" v={e.fonction} ch={(fonction) => U({ fonction })} aide="Son nom n’est pas utile." /><Texte type="date" l="Date" v={e.date} ch={(date) => U({ date })} /></Grille><Zone large lignes={3} l="Ce qu’elle vous a dit" v={e.observations} ch={(observations) => U({ observations })} /></>} /></>;
 
     case 'titres': return <>{pi(hors ? ['brevet', 'publication'] : ['brevet', 'declaration', 'plusieurs'])}</>;
     case 'accords': return <>{pi(['titulaire', 'licence', 'tiers'])}</>;
