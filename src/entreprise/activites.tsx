@@ -3,9 +3,10 @@
  * glisser une date, feuilleter son dossier. Chacune part des vraies réponses, et rien
  * n'est enregistré sans un geste du porteur.
  */
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { neuf, type Projet } from './modele.ts';
-import { dateDuMois, entreeDe, simuler } from './finance.ts';
+import { dateDuMois, entreeDe, simuler, ventes } from './finance.ts';
+import { nomOffre } from './parcours.ts';
 import { planifier, versIso, versJour } from './calendrier.ts';
 import { JALONS_PROPOSES, MODELES_REVENU, SOURCES, VOIES, type CleSource } from './reference.ts';
 import { CARTE_HAUTEUR, CARTE_LARGEUR, REGIONS_CARTE } from '../lib/carte-regions.ts';
@@ -66,10 +67,37 @@ export function Voie({ cle }: { cle: string }) {
 
 /* ---------- Les ventes ---------- */
 const rond = (n: number) => { const k = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1); return Math.max(1, Math.round(n / k) * k); };
+type Vente = Projet['finance']['revenus'][number];
+/** Une façon de vendre, avec son dessin et son nom dès qu'il y en a plusieurs. */
+export const Offre = ({ r, seule, children }: { r: Vente; seule: boolean; children: ReactNode }) => (seule ? <>{children}</> : <fieldset className="act-offre"><legend><Picto n={r.modele} />{nomOffre(r)}</legend>{children}</fieldset>);
+/** Ce que chaque façon de vendre rapporte, sur les douze mois qui suivent la première vente. */
+export function Parts() {
+  const { p } = useAtelier(); const l = p.finance.revenus;
+  const debut = Math.min(...l.map((r) => r.debut));
+  const parts = l.map((r) => ({ r, n: Array.from({ length: 12 }, (_, i) => ventes(r, debut + i).montant).reduce((a, b) => a + b, 0) }));
+  const total = parts.reduce((s, x) => s + x.n, 0); if (!total) return null;
+  return (
+    <section className="act-parts" role="status">
+      <p>Cela ferait <b>{euros(total)}</b> de ventes sur les douze premiers mois, à partir de {moisLong(dateDuMois(p.finance.debut, debut))}.</p>
+      {l.length > 1 && <ul>{parts.map(({ r, n }) => <li key={r.id}><span>{nomOffre(r)}</span><i aria-hidden="true"><i style={{ width: `${(n / total) * 100}%` }} /></i><b>{euros(n)}</b></li>)}</ul>}
+    </section>
+  );
+}
+/** Avec plusieurs façons de vendre, on essaie le prix de l'une d'elles. */
+export function EssaiPrix() {
+  const { p } = useAtelier(); const l = p.finance.revenus.filter((r) => r.modele !== 'redevance' && r.modele !== 'hybride');
+  const [id, setId] = useState(''); const r = l.find((x) => x.id === id) ?? l[0]; if (!r) return null;
+  return (
+    <section className="act-prix"><h3>Et si vous changiez le prix ?</h3>
+      {l.length > 1 && <fieldset className="puces"><legend>Le prix de…</legend><div>{l.map((x) => <button key={x.id} type="button" aria-pressed={x.id === r.id} onClick={() => setId(x.id)}>{nomOffre(x)}</button>)}</div></fieldset>}
+      <PrixOuNombre key={r.id} r={r} seule={p.finance.revenus.length === 1} />
+    </section>
+  );
+}
 /** On bouge le prix : on voit combien de ventes il faut chaque mois pour couvrir ses dépenses. */
-export function PrixOuNombre() {
+function PrixOuNombre({ r, seule }: { r: Vente; seule: boolean }) {
   const { p, maj } = useAtelier();
-  const r = p.finance.revenus[0]; const m = MODELES_REVENU[r.modele];
+  const m = MODELES_REVENU[r.modele];
   const [base] = useState(() => r.prix || 100);
   const [essai, setEssai] = useState<number | null>(null);
   const depenses = p.equipe.reduce((s, x) => s + (x.cout ?? 0), 0) + p.finance.depenses.filter((d) => d.nature === 'recurrente').reduce((s, d) => s + (d.montant ?? 0), 0);
@@ -77,13 +105,13 @@ export function PrixOuNombre() {
   const prix = essai ?? r.prix ?? base; const marge = prix - (r.coutUnitaire ?? 0);
   const n = marge > 0 ? Math.ceil(but / marge) : 0;
   return (
-    <section className="act-prix"><h3>Et si vous changiez le prix ?</h3>
+    <>
       <Curseur l="Prix à l’essai" v={prix} ch={(v) => setEssai(rond(v))} min={Math.max(1, rond(base / 5))} max={Math.max(rond(base * 4), prix)} pas={Math.max(1, rond(base / 50))} dit={(v) => euros(v)} />
       <Curseur l={depenses ? 'À couvrir chaque mois' : 'À gagner chaque mois'} v={but} ch={setBut} min={100} max={30000} pas={100} dit={(v) => euros(v)} />
-      <p role="status">{n ? <>Il vous faut <b>{nombre(n)} {n < 2 ? m.unite.replace(/s\b/g, '') : m.unite}</b> par mois.</> : 'À ce prix, chaque vente vous coûte plus qu’elle ne rapporte.'}</p>
+      <p role="status">{n ? <>Il vous faut <b>{nombre(n)} {n < 2 ? m.unite.replace(/s\b/g, '') : m.unite}</b> par mois{seule ? '' : ', avec cette seule façon de vendre'}.</> : 'À ce prix, chaque vente vous coûte plus qu’elle ne rapporte.'}</p>
       <div className="act-points" aria-hidden="true">{Array.from({ length: Math.min(n, 120) }, (_, i) => <i key={i} />)}{n > 120 && <span>et {nombre(n - 120)} de plus</span>}</div>
-      {essai !== null && essai !== r.prix && <button type="button" className="ate-btn" onClick={() => { maj((d) => { d.finance.revenus[0].prix = essai; }); setEssai(null); }}>Garder {euros(essai)}</button>}
-    </section>
+      {essai !== null && essai !== r.prix && <button type="button" className="ate-btn" onClick={() => { maj((d) => { d.finance.revenus.find((x) => x.id === r.id)!.prix = essai; }); setEssai(null); }}>Garder {euros(essai)}</button>}
+    </>
   );
 }
 

@@ -6,8 +6,8 @@
 import { useState, type ReactNode } from 'react';
 import type { Projet } from './modele.ts';
 import { INSEE_SECTEURS } from './reference.ts';
-import { etapes, PLUS, QUESTIONS, reponseA, titreQuestion, type CleEtape, type CleQuestion } from './parcours.ts';
-import { conseil, pagesDe, pareil, PORTRAITS, RICHES, type Image } from './conseils.ts';
+import { basculerPhrase, basculerSuite, enSuite, etapes, PLUS, QUESTIONS, reponseA, titreQuestion, type CleEtape, type CleQuestion } from './parcours.ts';
+import { conseil, pagesDe, pareil, PORTRAITS, presentes, RICHES, type Image } from './conseils.ts';
 import { Lien, useAtelier } from './champs.tsx';
 import { Picto } from './dessins.tsx';
 import { dateCourte } from './format.ts';
@@ -15,6 +15,7 @@ import { dateCourte } from './format.ts';
 /** La ponctuation française reste collée au mot qui la précède. */
 const colle = (t: string) => t.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 
+const Plusieurs = () => <small> Plusieurs réponses possibles</small>;
 /** Des réponses à cliquer, avec ou sans image, et la sienne derrière un bouton. */
 export function Puces({ l, v, ch, options, seule = false, libre = true }: { l: string; v: string[]; ch: (v: string[]) => void; options: (string | Image)[]; seule?: boolean; /** Peut-on écrire sa propre réponse ? */ libre?: boolean }) {
   const [autre, setAutre] = useState('');
@@ -30,7 +31,7 @@ export function Puces({ l, v, ch, options, seule = false, libre = true }: { l: s
   const ecrire = (texte: string) => { const b = base ?? mises; const t = texte.trim(); setBase(b); setAutre(texte); ch(!t || b.some((y) => pareil(t, y)) ? b : seule ? [t] : [...b, t]); };
   return (
     <fieldset className={`puces${image.size ? ' puces--images' : ''}`}>
-      <legend>{l}</legend>
+      <legend>{l}{!seule && <Plusieurs />}</legend>
       <div>{liste.map((x) => <button key={x} type="button" aria-pressed={mises.some((y) => pareil(x, y))} onClick={() => basculer(x)}>{image.size > 0 && <Picto n={image.get(x) ?? 'ecrit'} />}{x}</button>)}</div>
       {!libre ? null : ouvert ? <label><span>Votre réponse</span>
         <input type="text" autoFocus value={autre} maxLength={120} onChange={(e) => ecrire(e.target.value)} onBlur={finir} onKeyDown={(e) => { if (e.key === 'Enter' && autre.trim()) { e.preventDefault(); finir(); } }} />
@@ -39,18 +40,15 @@ export function Puces({ l, v, ch, options, seule = false, libre = true }: { l: s
   );
 }
 
-/** Une réponse toute faite à cliquer, puis un champ pour la préciser. Un texte déjà écrit n'est remplacé qu'avec « Annuler ». */
-export function Amorces({ l, v, poser, options, children }: { l: string; v: string; poser: (d: Projet, texte: string) => void; options: Image[]; children: ReactNode }) {
-  const { maj, retirer } = useAtelier();
-  const cliquer = (x: string) => {
-    if (v.trim() && !options.some(([o]) => o === v)) retirer('Votre texte a été remplacé.', (d) => poser(d, x));
-    else maj((d) => poser(d, v === x ? '' : x));
-  };
+/** Des réponses toutes faites, puis un champ pour préciser. Chaque clic ajoute ou retire sa phrase ; le texte du porteur reste. */
+export function Amorces({ l, v, poser, options, children, suite = false }: { l: string; v: string; poser: (d: Projet, texte: string) => void; options: Image[]; children: ReactNode; /** « de…, de… et de… » plutôt que des phrases. */ suite?: boolean }) {
+  const { maj } = useAtelier();
+  const mises = suite ? enSuite(v) : presentes(options, v);
   return (
     <>
       <fieldset className="puces puces--images">
-        <legend>{l}</legend>
-        <div>{options.map(([x, n]) => <button key={x} type="button" aria-pressed={v === x} onClick={() => cliquer(x)}><Picto n={n} />{x.replace(/\.$/, '')}</button>)}</div>
+        <legend>{l}<Plusieurs /></legend>
+        <div>{options.map(([x, n]) => <button key={x} type="button" aria-pressed={mises.includes(x)} onClick={() => maj((d) => poser(d, (suite ? basculerSuite : basculerPhrase)(v, x)))}><Picto n={n} />{x.replace(/\.$/, '')}</button>)}</div>
       </fieldset>
       {children}
     </>

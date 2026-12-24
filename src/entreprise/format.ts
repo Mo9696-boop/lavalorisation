@@ -24,6 +24,8 @@ export const dateCourte = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDate
 export const jourMois = (iso: string) => dateLongue(iso).replace(/ \d{4}$/, '');
 export const moisLong = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
 export const moisCourt = (iso: string) => (valide(iso) ? dUtc(iso).toLocaleDateString('fr-FR', { month: 'short', year: '2-digit', timeZone: 'UTC' }) : '');
+/** « Logiciel, dispositif » dans une phrase : « logiciel et dispositif ». */
+export const typeDit = (t: string) => t.toLowerCase().replace(/, (?=[^,]*$)/, ' et ');
 export const pluriel = (n: number, un: string, plusieurs = `${un}s`) => `${nombre(n)}\u00a0${Math.abs(n) < 2 ? un : plusieurs}`;
 export const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

@@ -6,7 +6,6 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type CategorieTache, type ModeleRevenu, type NatureProjet, type Projet } from './modele.ts';
-import { dateDuMois, ventes } from './finance.ts';
 import { aidesPour, structuresPour } from './donnees.ts';
 import { introModule, NATURES_PROJET, nomModule, stadesPour } from './nature.ts';
 import { planifier, versIso } from './calendrier.ts';
@@ -15,15 +14,15 @@ import { planDepart } from './plans.ts';
 import { suggestions } from './regles.ts';
 import { DOMAINES, MODELES_REVENU, QUESTIONS_PI_SIMPLES, type CleModule } from './reference.ts';
 import { REGIONS } from '../lib/trouver.ts';
-import { assurerSegment, etapeIci, etapes, poserActuel, poserDepense, poserSalaire, poserVente, titreQuestion, type ClePlus, type CleQuestion, type Etape } from './parcours.ts';
+import { assurerSegment, basculerActuel, basculerClient, basculerVente, changerActuel, etapeIci, etapes, nomOffre, poserActuel, poserDepense, poserSalaire, titreQuestion, type ClePlus, type CleQuestion, type Etape } from './parcours.ts';
 import { Choix, Grille, Mois, Nombre, ON, Reponses, Texte, useAtelier, Zone } from './champs.tsx';
 import { Dessin, Picto } from './dessins.tsx';
 import { Aussitot, Cartes, DejaDetaille, Resultat } from './guide-outils.tsx';
 import { CorpsPlus, Richesse } from './details.tsx';
-import { AllerVoir, Amorces, Conseil, Portrait, PortraitCartes } from './riche.tsx';
+import { AllerVoir, Amorces, Conseil, Portrait, PortraitCartes, Puces } from './riche.tsx';
 import { ACTUELS, CLIENTS, PROBLEMES } from './conseils.ts';
-import { CarteFrance, Chemin, FlouClair, Livret, Montants, PrixOuNombre, Reservoir, VraiFaux } from './activites.tsx';
-import { dateCourte, euros, moisLong, pluriel } from './format.ts';
+import { CarteFrance, Chemin, FlouClair, EssaiPrix, Livret, Montants, Offre, Parts, Reservoir, VraiFaux } from './activites.tsx';
+import { dateCourte, pluriel } from './format.ts';
 
 const FACONS: [ModeleRevenu, string, string][] = [
   ['vente', 'Vendre un produit', 'Le client paie chaque unité.'],
@@ -39,6 +38,11 @@ function Corps({ q }: { q: CleQuestion }) {
   const { p, maj, donnees, aller, retirer } = useAtelier();
   const f = p.finance;
   const seg = p.segments.find((s) => s.id === p.segmentPrincipal) ?? p.segments[0];
+  /* Cliquer ajoute ; recliquer retire, avec « Annuler » : une fiche peut contenir d'autres réponses. */
+  const bascule = (apres: string[], avant: string[], f: (d: Projet, x: string) => void) => {
+    const plus = apres.find((x) => !avant.includes(x)); const moins = avant.find((x) => x.trim() && !apres.includes(x));
+    if (plus) maj((d) => f(d, plus)); else if (moins) retirer(`« ${moins} » supprimé.`, (d) => f(d, moins));
+  };
   switch (q) {
     case 'nom':
       return <Texte l="Nom du projet" v={p.nom} ch={(nom) => maj((d) => { d.nom = nom; })} max={120} />;
@@ -74,12 +78,15 @@ function Corps({ q }: { q: CleQuestion }) {
         </>
       );
     case 'client':
-      return <Amorces l="Plutôt…" v={seg?.nom ?? ''} poser={(d, x) => { assurerSegment(d).nom = x; }} options={CLIENTS}><Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => { assurerSegment(d).nom = nom; })} /></Amorces>;
+      return <><Puces libre={false} l="Plutôt…" v={p.segments.map((s) => s.nom)} options={CLIENTS} ch={(v) => bascule(v, p.segments.map((s) => s.nom), basculerClient)} />
+        <Texte l="Votre premier groupe de clients" v={seg?.nom ?? ''} ph="Les laboratoires de contrôle qualité" ch={(nom) => maj((d) => { assurerSegment(d).nom = nom; })} />
+        {p.segments.filter((s) => s !== seg).map((s, k) => <Texte key={s.id} l={`Groupe de clients n° ${k + 2}`} v={s.nom} ch={(nom) => maj((d) => { d.segments.find((x) => x.id === s.id)!.nom = nom; })} />)}</>;
     case 'probleme':
       return <Amorces l="Aujourd’hui…" v={p.resultat.probleme} poser={(d, x) => { d.resultat.probleme = x; }} options={PROBLEMES}><Zone large lignes={2} l="Le problème de vos clients, avec vos mots" v={p.resultat.probleme} ch={(v) => maj((d) => { d.resultat.probleme = v; })} ph="Ils perdent une journée à rassembler leurs mesures avant chaque audit." /></Amorces>;
     case 'actuel':
-      if (p.concurrents.length > 1) return <DejaDetaille module="marche" bouton="Modifier la liste">Vous avez déjà noté {pluriel(p.concurrents.length, 'solution')}.</DejaDetaille>;
-      return <Amorces l="Avec…" v={p.concurrents[0]?.nom ?? ''} poser={poserActuel} options={ACTUELS}><Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => poserActuel(d, nom))} /></Amorces>;
+      return <><Puces libre={false} l="Avec…" v={p.concurrents.map((c) => c.nom)} options={ACTUELS} ch={(v) => bascule(v, p.concurrents.map((c) => c.nom), basculerActuel)} />
+        <Texte l="Ce qu’ils utilisent aujourd’hui" v={p.concurrents[0]?.nom ?? ''} ph="Un cahier à la réception" ch={(nom) => maj((d) => poserActuel(d, nom))} />
+        {p.concurrents.slice(1).map((c, k) => <Texte key={c.id} l={`Solution n° ${k + 2}`} v={c.nom} ch={(nom) => maj((d) => changerActuel(d, (l) => { l.find((x) => x.id === c.id)!.nom = nom; }))} />)}</>;
     case 'propriete':
       return <>{QUESTIONS_PI_SIMPLES.slice(0, 2).map((x) => <Reponses key={x.cle} l={x.q} aide={x.aide} v={p.pi[x.cle] as Projet['pi']['origine']} ch={(v) => maj((d) => { (d.pi as unknown as Record<string, string>)[x.cle] = v; })} options={ON} />)}<VraiFaux cles={['prestataire', 'logiciel']} /></>;
     case 'planning': {
@@ -117,33 +124,32 @@ function Corps({ q }: { q: CleQuestion }) {
       );
     }
     case 'vente': {
-      const r = f.revenus[0];
-      if (f.revenus.length > 1 || r?.modele === 'redevance' || r?.modele === 'hybride') return <DejaDetaille module="modele" bouton="Modifier les ventes">Vous avez déjà décrit {pluriel(f.revenus.length, 'source')} de revenus.</DejaDetaille>;
+      const pris = f.revenus.map((r) => r.modele);
+      const options = [...FACONS, ...(['redevance', 'hybride'] as const).filter((k) => pris.includes(k)).map((k): [ModeleRevenu, string, string] => [k, MODELES_REVENU[k].nom, `${MODELES_REVENU[k].formule}.`])];
+      const cocher = (k: ModeleRevenu) => { const n = pris.filter((x) => x === k).length; if (n) retirer(n > 1 ? `${n} offres supprimées.` : `« ${options.find(([x]) => x === k)![1]} » supprimé.`, (d) => basculerVente(d, k)); else maj((d) => basculerVente(d, k)); };
       return (
         <>
-          <Cartes images legende="Votre façon de vendre" v={r?.modele ?? ''} options={FACONS} ch={(v) => maj((d) => poserVente(d, v as ModeleRevenu))} />
-          {r && <Mois l="Première vente prévue" v={r.debut} ch={(debut) => maj((d) => { d.finance.revenus[0].debut = debut; })} />}
+          <Cartes images legende="Vos façons de vendre" v={pris} options={options} ch={(v) => cocher(v as ModeleRevenu)} />
+          {f.revenus.length > 0 && <Grille>{f.revenus.map((r) => <Mois key={r.id} l={f.revenus.length > 1 ? `${nomOffre(r)} : première vente` : 'Première vente prévue'} v={r.debut} ch={(debut) => maj((d) => { d.finance.revenus.find((x) => x.id === r.id)!.debut = debut; })} />)}</Grille>}
         </>
       );
     }
-    case 'prix': {
-      const r = f.revenus[0];
-      if (f.revenus.length > 1 || r.modele === 'redevance' || r.modele === 'hybride') return <DejaDetaille module="modele" bouton="Modifier les ventes">Vos prix et vos volumes sont déjà détaillés.</DejaDetaille>;
-      const m = MODELES_REVENU[r.modele];
-      const an = Array.from({ length: 12 }, (_, i) => ventes(r, r.debut + i).montant).reduce((a, b) => a + b, 0);
-      const U = (patch: Partial<Projet['finance']['revenus'][number]>) => maj((d) => { Object.assign(d.finance.revenus[0], patch); });
+    case 'prix':
       return (
         <>
-          <Grille>
-            <Nombre l={m.prix} unite="€" v={r.prix} ch={(prix) => U({ prix })} />
-            <Nombre l={m.volume} v={r.volume} ch={(volume) => U({ volume })} />
-            <Nombre l="De plus chaque mois" v={r.croissance} ch={(croissance) => U({ croissance })} aide={r.evolution === 'pct' ? 'En pourcentage.' : `En ${m.unite}. 0 si les ventes restent stables.`} />
-          </Grille>
-          {an > 0 && <Aussitot><p>Cela ferait <b>{euros(an)}</b> de ventes sur les douze premiers mois, à partir de {moisLong(dateDuMois(f.debut, r.debut))}.</p></Aussitot>}
-          <PrixOuNombre />
+          {f.revenus.map((r) => {
+            const m = MODELES_REVENU[r.modele]; const U = (patch: Partial<typeof r>) => maj((d) => { Object.assign(d.finance.revenus.find((x) => x.id === r.id)!, patch); });
+            return <Offre key={r.id} r={r} seule={f.revenus.length === 1}><Grille>
+              {r.modele === 'redevance' ? <Nombre l="Taux de redevance" unite="%" max={100} v={r.taux} ch={(taux) => U({ taux })} /> : <Nombre l={m.prix} unite="€" v={r.prix} ch={(prix) => U({ prix })} />}
+              {r.modele === 'hybride' && <Nombre l="Mise en service, par nouveau client" unite="€" v={r.prixEntree} ch={(prixEntree) => U({ prixEntree })} />}
+              <Nombre l={m.volume} v={r.volume} ch={(volume) => U({ volume })} />
+              <Nombre l="De plus chaque mois" min={-100} v={r.croissance} ch={(croissance) => U({ croissance })} aide={r.evolution === 'pct' ? 'En pourcentage.' : `En ${m.unite}. 0 si les ventes restent stables.`} />
+            </Grille></Offre>;
+          })}
+          <Parts />
+          <EssaiPrix />
         </>
       );
-    }
     default: return <CorpsPlus q={q as ClePlus} />;
   }
 }

@@ -6,7 +6,7 @@
 import type { Projet } from './modele.ts';
 import { SOURCES, type CleSource } from './reference.ts';
 import { horsRecherche } from './nature.ts';
-import { enPuces, type CleEtape, type CleQuestion } from './parcours.ts';
+import { enPuces, enSuite, type CleEtape, type CleQuestion } from './parcours.ts';
 
 export type Image = [reponse: string, picto: string];
 export const pareil = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
@@ -243,7 +243,7 @@ export const RICHES: Record<CleQuestion, Riche> = {
 
   /* Les ventes */
   vente: {
-    ligne: 'Façon de vendre', picto: 'commerce', retenir: 'Prenez la façon la plus simple à expliquer. Vous pourrez en changer après les premières ventes.',
+    ligne: 'Façon de vendre', picto: 'commerce', retenir: 'Plusieurs façons peuvent se compléter. Commencez par vendre la plus simple à expliquer.',
     selon: {
       vente: 'Chaque vente est à refaire. Demandez-vous ce que le même client pourrait racheter.',
       abonnement: 'L’argent rentre lentement au début, puis s’ajoute mois après mois. Surveillez combien de clients partent.',
@@ -365,6 +365,8 @@ export const RICHES: Record<CleQuestion, Riche> = {
 export const PORTRAITS: Record<CleEtape, string> = { idee: 'La carte de votre projet', clients: 'Le portrait de votre client', protection: 'Votre protection', ventes: 'Vos ventes', argent: 'Votre argent', aides: 'Votre profil pour les aides', planning: 'Votre calendrier', dossier: 'Votre dossier' };
 export const pagesDe = (q: CleQuestion, p: Projet) => (RICHES[q].pages ?? []).filter((x) => !x.labo || !horsRecherche(p));
 
+/** Les réponses toutes faites présentes dans un texte, dans l'ordre où elles y sont. */
+export const presentes = (l: Image[], texte: string) => l.map(([x]) => x).filter((x) => texte.includes(x)).sort((a, b) => texte.indexOf(a) - texte.indexOf(b));
 /** Les réponses données, de la première à la dernière, telles que `selon` les nomme. */
 function dites(q: CleQuestion, p: Projet): string[] {
   const s = p.segments.find((x) => x.id === p.segmentPrincipal) ?? p.segments[0];
@@ -372,24 +374,24 @@ function dites(q: CleQuestion, p: Projet): string[] {
   switch (q) {
     case 'nature': return [p.nature];
     case 'stade': return [p.resultat.stade];
-    case 'vendre': return [p.resultat.solution];
-    case 'forme': return [p.resultat.type];
-    case 'prouve': return [p.resultat.demontre];
-    case 'incertain': return [p.resultat.incertitudes];
+    case 'vendre': return presentes(RECUS, p.resultat.solution);
+    case 'forme': return enPuces(p.resultat.type);
+    case 'prouve': return presentes(PREUVES, p.resultat.demontre);
+    case 'incertain': return presentes(DOUTES, p.resultat.incertitudes);
     case 'entreprise': return [p.entrepriseCreee];
-    case 'client': return [s?.nom ?? ''];
-    case 'probleme': return [p.resultat.probleme];
-    case 'actuel': return [p.concurrents[0]?.nom ?? ''];
+    case 'client': return [s?.nom ?? '', ...p.segments.filter((x) => x !== s).map((x) => x.nom)];
+    case 'probleme': return presentes(PROBLEMES, p.resultat.probleme);
+    case 'actuel': return p.concurrents.map((c) => c.nom);
     case 'moment': return [s?.frequence ?? ''];
     case 'limites': return enPuces(s?.limites ?? '');
     case 'consequence': return enPuces(s?.consequence ?? '');
-    case 'promesse': return [p.proposition.benefice];
+    case 'promesse': return enSuite(p.proposition.benefice);
     case 'droits': return pi('origine', 'publication');
     case 'propriete': return pi('titulaire', 'tiers');
     case 'titres': return pi('brevet', 'publication');
     case 'voie': return [p.voie];
     case 'regles': return [p.secteurReglemente];
-    case 'vente': return p.finance.revenus.slice(0, 1).map((r) => r.modele);
+    case 'vente': return p.finance.revenus.map((r) => r.modele);
     case 'canaux': return [...p.canevas.canaux];
     case 'partenaires': return [...p.canevas.partenaires];
     case 'equipe': return p.equipe.map((m) => m.role);

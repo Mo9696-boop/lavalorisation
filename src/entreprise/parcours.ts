@@ -5,7 +5,7 @@
  * dans le projet.
  */
 import { MODELES_REVENU, PORTEURS, STATUTS_FINANCEMENT, VOIES, type CleModule, type Vue } from './reference.ts';
-import { neuf, type ModeleRevenu, type OuiNon, type Projet, type Segment } from './modele.ts';
+import { neuf, type Concurrent, type ModeleRevenu, type OuiNon, type Projet, type Segment } from './modele.ts';
 import { deRecherche, horsRecherche, NATURES_PROJET, phraseStade, vuesPour } from './nature.ts';
 import { indicateurs } from './analyse.ts';
 import { dateDuMois, tailleMarche, type Resultat } from './finance.ts';
@@ -21,18 +21,21 @@ const principal = (p: Projet) => p.segments.find((s) => s.id === p.segmentPrinci
 /** Le rôle provisoire, tant que le porteur n'a donné qu'un total de salaires. */
 const DEPART = 'Équipe de départ';
 const nbDocuments = (p: Projet) => Object.values(p.documents).filter((d) => d.instantane !== null).length;
+const chiffree = (r: Projet['finance']['revenus'][number]) => r.volume !== null && (r.prix !== null || r.taux !== null);
+/** Le nom d'une façon de vendre, tel que le porteur l'a écrit. */
+export const nomOffre = (r: { libelle: string; modele: ModeleRevenu }) => r.libelle.trim() || MODELES_REVENU[r.modele].nom;
 export const QUESTIONS: Question[] = [
   { cle: 'nom', etape: 'idee', titre: 'Comment s’appelle votre projet ?', aide: 'Un nom provisoire suffit, par exemple « Projet Capteur ». Vous pourrez le changer quand vous voulez.', repondu: (p) => !!p.nom.trim() },
   { cle: 'nature', etape: 'idee', titre: 'D’où part votre projet ?', aide: 'La suite s’adapte à votre réponse : les mots, les étapes et les aides proposées.', repondu: (p) => !!p.nature },
   { cle: 'resultat', etape: 'idee', titre: 'Que voulez-vous proposer ?', aide: 'Une ou deux phrases, comme si vous l’expliquiez à un ami. Pas de secret technique.', repondu: (p) => !!(p.resultat.description.trim() || p.resultat.solution.trim()) },
   { cle: 'stade', etape: 'idee', titre: 'Où en êtes-vous ?', aide: 'Prenez la phrase la plus proche de votre situation.', repondu: (p) => !!p.resultat.stade },
-  { cle: 'client', etape: 'clients', titre: 'Qui en a besoin ?', aide: 'Un seul groupe pour commencer : des personnes ou des organisations qui ont le même problème.', repondu: (p) => !!principal(p)?.nom.trim() },
+  { cle: 'client', etape: 'clients', titre: 'Qui en a besoin ?', aide: 'Cliquez tous ceux qui ont ce problème. Le premier sera votre client principal.', repondu: (p) => !!principal(p)?.nom.trim() },
   { cle: 'probleme', etape: 'clients', titre: 'Quel problème réglez-vous pour eux ?', aide: 'Dites ce qui leur coûte du temps, de l’argent ou des erreurs aujourd’hui.', repondu: (p) => !!p.resultat.probleme.trim() },
   { cle: 'actuel', etape: 'clients', titre: 'Comment font-ils aujourd’hui ?', aide: 'Un cahier, un tableur, un autre produit. C’est ce que vous devez remplacer.', repondu: (p) => p.concurrents.some((c) => !!c.nom.trim()) },
   { cle: 'droits', etape: 'protection', titre: 'À qui appartient ce résultat ?', aide: 'Deux questions pour éviter l’erreur la plus coûteuse : publier trop tôt.', repondu: (p) => !!p.pi.origine && !!p.pi.publication },
   { cle: 'propriete', etape: 'protection', titre: 'Tout est-il bien à vous ?', aide: 'Le nom, le code, les images. Deux questions pour éviter une mauvaise surprise.', repondu: (p) => !!p.pi.titulaire && !!p.pi.tiers },
-  { cle: 'vente', etape: 'ventes', titre: 'Comment gagnerez-vous de l’argent ?', aide: 'Prenez la façon la plus probable. Vous pourrez en ajouter d’autres.', repondu: (p) => p.finance.revenus.length > 0 },
-  { cle: 'prix', etape: 'ventes', titre: 'À quel prix, et combien au départ ?', aide: 'Vos premières estimations. Vous les corrigerez après vos premiers entretiens.', repondu: (p) => p.finance.revenus.some((r) => r.volume !== null && (r.prix !== null || r.taux !== null)) },
+  { cle: 'vente', etape: 'ventes', titre: 'Comment gagnerez-vous de l’argent ?', aide: 'Cochez toutes les façons que vous envisagez. Chacune aura son prix.', repondu: (p) => p.finance.revenus.length > 0 },
+  { cle: 'prix', etape: 'ventes', titre: 'À quel prix, et combien au départ ?', aide: 'Vos premières estimations. Vous les corrigerez après vos premiers entretiens.', repondu: (p) => p.finance.revenus.length > 0 && p.finance.revenus.every(chiffree) },
   { cle: 'caisse', etape: 'argent', titre: 'De combien d’argent disposez-vous aujourd’hui ?', aide: 'Ce qui est déjà sur le compte pour ce projet. Écrivez 0 s’il n’y a rien.', repondu: (p) => p.finance.tresorerieInitiale !== null },
   { cle: 'depenses', etape: 'argent', titre: 'Combien allez-vous dépenser chaque mois ?', aide: 'Un ordre de grandeur suffit pour commencer.', repondu: (p) => p.equipe.some((m) => m.cout !== null) || p.finance.depenses.some((d) => d.montant !== null) },
   { cle: 'lieu', etape: 'aides', titre: 'Dans quel domaine, et dans quelle région ?', aide: 'Prenez le domaine de vos clients. L’outil ne montrera que les aides et les structures qui vont avec.', repondu: (p) => !!p.domaine && !!p.region },
@@ -74,7 +77,7 @@ export const PLUS: Question[] = [
   { cle: 'risques', etape: 'planning', titre: 'Qu’est-ce qui pourrait vous ralentir ?', aide: 'Cliquez les risques possibles, puis dites en quelques mots votre réponse.', repondu: (p) => p.risques.some((r) => plein(r.titre)) },
 ];
 const RECHERCHE: CleQuestion[] = ['accords', 'voie', 'situation'];
-export const plusPour = (p: Projet) => PLUS.filter((q) => (q.cle === 'cout' ? p.finance.revenus.length > 0 : q.cle === 'nouveaute' ? horsRecherche(p) : RECHERCHE.includes(q.cle) ? !horsRecherche(p) : true));
+export const plusPour = (p: Projet) => PLUS.filter((q) => (q.cle === 'cout' ? p.finance.revenus.some((r) => r.modele !== 'redevance') : q.cle === 'nouveaute' ? horsRecherche(p) : RECHERCHE.includes(q.cle) ? !horsRecherche(p) : true));
 /** Rien d'écrit encore : l'atelier s'ouvre sur la question du nom, quelle que soit l'adresse. */
 export const estVierge = (p: Projet) => !p.nom.trim() && !p.resultat.description.trim() && !p.resultat.solution.trim() && !p.segments.length && p.finance.tresorerieInitiale === null && !p.equipe.length && !p.taches.length;
 /** Sans façon de vendre, demander un prix n'a pas de sens. */
@@ -111,13 +114,13 @@ export function reponseA(q: CleQuestion, p: Projet): string {
     case 'nature': return NATURES_PROJET.find((n) => n.cle === p.nature)?.nom ?? '';
     case 'resultat': return p.resultat.description || p.resultat.solution;
     case 'stade': return phraseStade(p);
-    case 'client': return principal(p)?.nom ?? '';
+    case 'client': return enListe([s?.nom ?? '', ...p.segments.filter((x) => x !== s).map((x) => x.nom)].slice(0, 4));
     case 'probleme': return p.resultat.probleme;
-    case 'actuel': return p.concurrents.map((c) => c.nom).filter(Boolean).slice(0, 3).join(', ');
+    case 'actuel': return enListe(p.concurrents.map((c) => c.nom).slice(0, 4));
     case 'droits': return [dit('Établissement public', p.pi.origine), dit('Présentation publique prévue', p.pi.publication)].filter(Boolean).join(' ');
     case 'propriete': return [dit('Droits clairs', p.pi.titulaire), dit('Éléments d’autres personnes', p.pi.tiers)].filter(Boolean).join(' ');
     case 'vente': return [...new Set(f.revenus.map((x) => MODELES_REVENU[x.modele].nom))].join(', ');
-    case 'prix': return f.revenus.length > 1 ? pluriel(f.revenus.length, 'offre') : r && r.prix !== null && r.volume !== null ? `${euros(r.prix)} × ${nombre(r.volume)} par mois au départ` : r && r.volume !== null ? 'Détaillé dans « Prix et ventes »' : '';
+    case 'prix': return f.revenus.length > 1 ? f.revenus.filter(chiffree).slice(0, 3).map((x) => `${nomOffre(x)} : ${x.prix === null ? `${nombre(x.taux!)} %` : `${euros(x.prix)} × ${nombre(x.volume!)}`}`).join(' ; ') : r && r.prix !== null && r.volume !== null ? `${euros(r.prix)} × ${nombre(r.volume)} par mois au départ` : r && r.volume !== null ? 'Détaillé dans « Prix et ventes »' : '';
     case 'caisse': return f.tresorerieInitiale === null ? '' : euros(f.tresorerieInitiale);
     case 'depenses': { const n = p.equipe.reduce((s, m) => s + (m.cout ?? 0), 0) + f.depenses.filter((d) => d.nature === 'recurrente').reduce((s, d) => s + (d.montant ?? 0), 0); return n ? `${euros(n)} par mois${p.equipe.length > 1 ? ', une fois toute l’équipe en place' : ''}` : p.equipe.length || f.depenses.length ? euros(0) : ''; }
     case 'lieu': return [p.domaine, p.region].filter(Boolean).join(', ');
@@ -197,12 +200,32 @@ export function assurerSegment(d: Projet): Segment {
   const x = principal(d); if (x) return x;
   const n = neuf.segment(); d.segments.push(n); d.segmentPrincipal = n.id; return n;
 }
-/** Ce qu'ils utilisent aujourd'hui : la solution existante, et la même réponse dans la fiche du groupe de clients. */
-export function poserActuel(d: Projet, nom: string) {
-  const avant = d.concurrents[0]?.nom ?? '';
-  if (d.concurrents[0]) d.concurrents[0].nom = nom; else d.concurrents.push({ ...neuf.concurrent(), type: 'alternative', nom });
-  const s = principal(d); if (s && (!s.solutionActuelle || s.solutionActuelle === avant)) s.solutionActuelle = nom;
+/** « Des laboratoires, des commerces » : seul l'article perd sa majuscule, pas un nom de marque. */
+export const enListe = (l: string[]) => l.map((x) => x.trim()).filter(Boolean).map((x, i) => (i && /^(Un|Une|Des|De|Du|Le|La|Les) |^[LD]’/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x)).join(', ');
+/** Ajouter ou retirer un groupe de clients. Le principal porte les autres réponses de l'étape : on les garde s'il change. */
+export function basculerClient(d: Projet, nom: string) {
+  const x = d.segments.find((s) => s.nom.trim().toLowerCase() === nom.toLowerCase()); const s = principal(d);
+  if (!x) { const vide = d.segments.find((y) => !y.nom.trim()); if (vide) vide.nom = nom; else if (s) d.segments.push({ ...neuf.segment(), nom }); else assurerSegment(d).nom = nom; return; }
+  if (x !== s) { oterSegment(d, x, ''); return; }
+  const suivant = d.segments.find((y) => y !== x && y.nom.trim());
+  if (!suivant) x.nom = ''; else { x.nom = suivant.nom; oterSegment(d, suivant, x.id); }
 }
+function oterSegment(d: Projet, x: Segment, vers: string) {
+  for (const y of [...d.entretiens, ...d.hypotheses]) if (y.segment === x.id) y.segment = vers;
+  d.segments = d.segments.filter((y) => y !== x);
+}
+/** Ce qu'ils utilisent aujourd'hui : les solutions existantes, et la même réponse dans la fiche du groupe de clients. */
+export function changerActuel(d: Projet, f: (l: Concurrent[]) => Concurrent[] | void) {
+  const dits = () => enListe(d.concurrents.map((c) => c.nom)); const avant = dits();
+  d.concurrents = f(d.concurrents) ?? d.concurrents;
+  const s = principal(d); if (s && (!s.solutionActuelle || s.solutionActuelle === avant)) s.solutionActuelle = dits();
+}
+const nouvelActuel = (d: Projet, nom: string): Concurrent => ({ ...neuf.concurrent(), type: 'alternative', nom, limites: d.concurrents.length ? '' : principal(d)?.limites ?? '' });
+export const poserActuel = (d: Projet, nom: string) => changerActuel(d, (l) => { if (l[0]) l[0].nom = nom; else l.push(nouvelActuel(d, nom)); });
+export const basculerActuel = (d: Projet, nom: string) => changerActuel(d, (l) => {
+  if (l.some((c) => c.nom.trim().toLowerCase() === nom.toLowerCase())) return l.filter((c) => c.nom.trim().toLowerCase() !== nom.toLowerCase());
+  const vide = l.find((c) => !c.nom.trim()); if (vide) vide.nom = nom; else l.push(nouvelActuel(d, nom));
+});
 export function poserLimites(d: Projet, limites: string) {
   const s = assurerSegment(d); const c = d.concurrents.length === 1 ? d.concurrents[0] : null;
   if (c && (!c.limites || c.limites === s.limites)) c.limites = limites;
@@ -211,6 +234,19 @@ export function poserLimites(d: Projet, limites: string) {
 /** « Trop lent, trop cher » : une phrase dans le document, des réponses à cliquer à l'écran. */
 export const enPuces = (t: string) => t.split(', ').map((x) => x.trim()).filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1));
 export const dePuces = (l: string[]) => l.map((x, i) => (i && /^[A-ZÀ-Ý][a-zà-ÿ’]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x)).join(', ');
+
+/** Des phrases entières : la réponse cliquée s'ajoute au texte, ou en sort. Ce que le porteur a écrit reste. */
+export function basculerPhrase(texte: string, x: string) {
+  const t = texte.trim();
+  if (t.includes(x)) return t.replace(x, '').replace(/ {2,}/g, ' ').trim();
+  return t ? `${t}${/[.!?…]$/.test(t) ? '' : '.'} ${x}` : x;
+}
+/** « de gagner du temps, de dépenser moins et de décider plus vite » */
+export const enSuite = (t: string) => t.trim().split(/, (?=d(?:e |’))| et (?=d(?:e |’))/).filter(Boolean);
+export function basculerSuite(texte: string, x: string) {
+  const l = enSuite(texte); const n = l.includes(x) ? l.filter((y) => y !== x) : [...l, x];
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} et ${n[n.length - 1]}` : n[0] ?? '';
+}
 
 /** Un seul salaire, une seule dépense : la réponse rapide s'écrit dans la vraie fiche. */
 export function poserSalaire(d: Projet, cout: number | null) {
@@ -221,5 +257,12 @@ export function poserDepense(d: Projet, montant: number | null) {
 }
 export function poserVente(d: Projet, modele: ModeleRevenu) {
   const x = d.finance.revenus[0];
-  if (x) x.modele = modele; else d.finance.revenus.push({ ...neuf.revenu(), libelle: 'Première offre', modele, evolution: 'unites', croissance: 0, debut: 9 });
+  if (!x) return ajouterVente(d, modele);
+  if (x.libelle === MODELES_REVENU[x.modele].nom) x.libelle = MODELES_REVENU[modele].nom;
+  x.modele = modele;
+}
+const ajouterVente = (d: Projet, modele: ModeleRevenu) => { d.finance.revenus.push({ ...neuf.revenu(), libelle: MODELES_REVENU[modele].nom, modele, evolution: 'unites', croissance: 0, debut: d.finance.revenus[0]?.debut ?? 9 }); };
+/** Une façon de vendre de plus, ou de moins. Les autres gardent leurs prix. */
+export function basculerVente(d: Projet, modele: ModeleRevenu) {
+  if (d.finance.revenus.some((r) => r.modele === modele)) d.finance.revenus = d.finance.revenus.filter((r) => r.modele !== modele); else ajouterVente(d, modele);
 }

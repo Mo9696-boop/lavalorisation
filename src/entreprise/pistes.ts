@@ -9,6 +9,8 @@
 import { SECTEURS, type Secteur } from './secteurs.ts';
 import { deRecherche, horsRecherche } from './nature.ts';
 import type { FamilleIdee, Idee, ModeleRevenu, Projet } from './modele.ts';
+import { enPuces } from './parcours.ts';
+import { typeDit } from './format.ts';
 import type { ActeurCourt } from './donnees.ts';
 import { hasard } from './analyse.ts';
 
@@ -112,8 +114,9 @@ export function pistes(p: Projet, acteurs: ActeurCourt[] = [], graine = 1): Pist
     for (const { s, a } of choix)
       add(`usage-${s.cle}`, 'usage', `Et si cela servait dans le secteur « ${s.nom} » ?`, `Le même besoin existe peut-être chez ${s.gens}.`, s.essai, a);
   }
-  if (r.type && r.type !== 'Service scientifique' && r.type !== 'Autre')
-    add('usage-morceau', 'usage', 'Et si une seule partie de votre résultat suffisait ?', `Un ${r.type.toLowerCase()} complet demande du temps. Une fonction, une mesure ou un module peut se vendre avant le reste.`, 'Demander à un client quelle partie il utiliserait dès demain, même sans les autres.');
+  const types = enPuces(r.type); const objetSeul = types.find((t) => t !== 'Service scientifique' && t !== 'Autre');
+  if (objetSeul)
+    add('usage-morceau', 'usage', 'Et si une seule partie de votre résultat suffisait ?', `Un ${objetSeul.toLowerCase()} complet demande du temps. Une fonction, une mesure ou un module peut se vendre avant le reste.`, 'Demander à un client quelle partie il utiliserait dès demain, même sans les autres.');
 
   /* 2. Clients. */
   if (seg) {
@@ -130,8 +133,8 @@ export function pistes(p: Projet, acteurs: ActeurCourt[] = [], graine = 1): Pist
   /* 3. Revenus. */
   const pris = new Set(p.finance.revenus.map((x) => x.modele));
   if (pris.has('hybride')) pris.add('abonnement');
-  for (const o of (OFFRES[r.type] ?? []).filter((x) => !pris.has(x.modele)).slice(0, 3))
-    add(`revenu-${o.modele}`, 'revenu', o.titre, `Votre résultat est de type « ${r.type.toLowerCase()} » et ${p.finance.revenus.length ? 'cette façon de vendre n’est pas dans votre simulation.' : 'aucun revenu n’est encore décrit.'}`, o.test);
+  for (const o of types.flatMap((t) => OFFRES[t] ?? []).filter((x, i, l) => !pris.has(x.modele) && l.findIndex((y) => y.modele === x.modele) === i).slice(0, 3))
+    add(`revenu-${o.modele}`, 'revenu', o.titre, `Votre résultat est de type « ${typeDit(r.type)} » et ${p.finance.revenus.length ? 'cette façon de vendre n’est pas dans votre simulation.' : 'aucun revenu n’est encore décrit.'}`, o.test);
   if (seg && !p.finance.revenus.some((x) => /pilote|essai/i.test(x.libelle)))
     add('revenu-pilote', 'revenu', 'Faire payer le premier pilote, même peu', 'Un client qui paie un essai prouve plus qu’un client qui le trouve intéressant. L’argent arrive aussi avant le produit fini.', 'Écrire une offre de pilote d’une page : durée, résultat attendu, prix.');
 
@@ -151,7 +154,7 @@ export function pistes(p: Projet, acteurs: ActeurCourt[] = [], graine = 1): Pist
   if (deRecherche(p) && p.equipe.some((m) => m.statut === 'prevu')) add('fin-these', 'financement', 'Partager un recrutement avec un laboratoire', 'Vous prévoyez une embauche. Une thèse CIFRE ou un projet commun peut associer une entreprise et un laboratoire autour du même travail.', 'Demander au laboratoire si un sujet commun l’intéresse.');
 
   /* 6. Risques. */
-  for (const [i, x] of r.incertitudes.split(/[.\n;]+/).map((t) => t.trim()).filter((t) => t.length > 8).slice(0, 2).entries())
+  for (const [i, x] of r.incertitudes.split(/[.\n;]+|(?<=\?)\s+/).map((t) => t.trim()).filter((t) => t.length > 8).slice(0, 2).entries())
     add(`risque-i${i}`, 'risque', `Un essai court pour lever un doute : ${cite(x, 70)}`, 'Vous avez écrit cette incertitude. Tant qu’elle reste ouverte, chaque lecteur du dossier posera la question.', 'Écrire l’essai, le résultat qui vous ferait changer d’avis, et la date à laquelle vous saurez.');
   if (p.segments.length === 1) add('risque-segment', 'risque', 'Décrire un deuxième groupe de clients', 'Tout le projet repose sur un seul groupe. S’il dit non, il n’y a pas de suite prévue.', 'Reprendre une piste « Nouveaux usages » et mener deux entretiens.');
   if (r.trl !== null && r.trl <= 4) add('risque-terrain', 'risque', 'Sortir du laboratoire plus tôt', `Vous situez la technologie au TRL ${r.trl}. Un essai imparfait chez un utilisateur apprend souvent ce qu’un essai de plus au laboratoire ne montre pas.`, 'Trouver un utilisateur qui accepte de voir une version incomplète.');

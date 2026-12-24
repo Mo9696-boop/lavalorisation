@@ -16,7 +16,7 @@ import { planifier, versIso, type Plan } from './calendrier.ts';
 import { CATEGORIES_DEPENSE, CATEGORIES_TACHE, LU_LE, MODELES_REVENU, SOURCES, STADES_PROJET, STATUTS_FINANCEMENT, STATUTS_HYPOTHESE, STATUTS_MEMBRE, STATUTS_SEGMENT, STATUTS_TACHE, TRL, TYPES_FINANCEMENT, VOIES } from './reference.ts';
 import { dateDuMois } from './finance.ts';
 import { tornade } from './analyse.ts';
-import { dateCourte, dateLongue, euros, majuscule, moisLong, nombre, pluriel, pourcent } from './format.ts';
+import { dateCourte, dateLongue, euros, majuscule, moisLong, nombre, pluriel, pourcent, typeDit } from './format.ts';
 
 export type Nature = 'declare' | 'documente' | 'hypothese' | 'prevision';
 export const NATURES: Record<Nature, string> = {
@@ -130,7 +130,7 @@ const pres = {
     p.nom && `${p.nom} est un projet${p.domaine ? ` du domaine « ${p.domaine} »` : ''}${p.region ? `, situé en région ${p.region}` : ''}.`,
     p.etablissement && `Il s’appuie sur des travaux menés dans l’établissement ou le laboratoire suivant : ${sansPoint(p.etablissement)}.`,
     p.entrepriseCreee === 'oui' ? `L’entreprise${p.nomEntreprise ? ` ${sansPoint(p.nomEntreprise)}` : ''} est déjà créée.` : p.nomEntreprise && `L’entreprise envisagée s’appelle ${sansPoint(p.nomEntreprise)}.`,
-    p.resultat.type && p.resultat.description ? `${deRecherche(p) ? 'Le résultat scientifique' : 'Le projet'} est de type « ${p.resultat.type.toLowerCase()} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
+    p.resultat.type && p.resultat.description ? `${deRecherche(p) ? 'Le résultat scientifique' : 'Le projet'} est de type « ${typeDit(p.resultat.type)} ». ${phrase(p.resultat.description)}` : phrase(p.resultat.description),
   ),
   probleme: (p: Projet) => phrase(p.resultat.probleme),
   solution: (p: Projet) => phrase(p.resultat.solution),
@@ -203,7 +203,8 @@ const pres = {
       ...r.map((x) => {
         const m = MODELES_REVENU[x.modele];
         const prix = x.modele === 'redevance' ? (x.taux !== null ? `au taux de ${pourcent(x.taux, 2)}` : '') : x.prix !== null ? `au prix de ${euros(x.prix)} hors taxes${x.modele === 'abonnement' || x.modele === 'hybride' ? ' par mois' : ''}${x.modele === 'hybride' && x.prixEntree ? `, plus ${euros(x.prixEntree)} de mise en service` : ''}` : '';
-        return `${majuscule(sansPoint(x.libelle) || m.nom)} : ${m.nom.toLowerCase()} ${prix}, à partir de ${auMois(p.finance.debut, x.debut)}.`.replace(' ,', ',');
+        const nom = majuscule(sansPoint(x.libelle) || m.nom);
+        return `${nom}${nom === m.nom ? '' : ` : ${m.nom.toLowerCase()}`} ${prix}, à partir de ${auMois(p.finance.debut, x.debut)}.`.replace(' ,', ',');
       }),
     );
   },

@@ -105,7 +105,7 @@ export function Science() {
         <Zone large l="Quel problème permet-il de régler ?" v={r.probleme} ch={(probleme) => R({ probleme })} />
         <Zone large l={recherche ? 'Quelle solution en tirez-vous ?' : 'Que vendrez-vous, concrètement ?'} v={r.solution} ch={(solution) => R({ solution })} aide={recherche ? 'Par exemple : « Un capteur qui mesure la salinité d’un sol en continu. »' : 'Par exemple : « Une application qui prévient l’équipe technique dès qu’une panne est signalée. »'} />
         <Grille>
-          <Choix l="C’est un ou une…" v={r.type} ch={(type) => R({ type })} options={TYPES_RESULTAT} vide="Choisir" />
+          <Choix l="C’est un ou une…" v={r.type} ch={(type) => R({ type })} options={!r.type || TYPES_RESULTAT.includes(r.type) ? TYPES_RESULTAT : [r.type, ...TYPES_RESULTAT]} vide="Choisir" />
           <Choix l="Votre stade" v={r.stade} ch={(stade) => R({ stade })} options={Object.fromEntries(stadesPour(p))} vide="Choisir" />
           {!hors && <Reponses l="Avez-vous une preuve de concept ?" v={r.preuveConcept} ch={(preuveConcept) => R({ preuveConcept })} options={av} />}
           {hors && <Reponses l="Développez-vous une technologie nouvelle ?" aide="Un procédé ou un calcul que personne ne propose encore. Assembler des outils existants n’en est pas une." v={p.rd} ch={(rd) => P({ rd })} options={ON.slice(0, 2)} />}

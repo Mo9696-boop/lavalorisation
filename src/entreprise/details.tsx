@@ -11,11 +11,11 @@ import { horsRecherche } from './nature.ts';
 import { PORTEURS, QUESTIONS_PI, QUESTIONS_PI_SIMPLES, ROLES, STATUTS_FINANCEMENT, STATUTS_MEMBRE, TYPES_FINANCEMENT, VOIES } from './reference.ts';
 import { assurerSegment, dePuces, enPuces, etapes, poserLimites, richesse, titreQuestion, type ClePlus } from './parcours.ts';
 import { Choix, Curseur, Fiches, Grille, Mois, Nombre, ON, Plus, Reponses, Texte, titreOu, useAtelier, Zone } from './champs.tsx';
-import { Aussitot, Cartes, DejaDetaille, Resultat } from './guide-outils.tsx';
+import { Aussitot, Cartes, Resultat } from './guide-outils.tsx';
 import { Picto } from './dessins.tsx';
 import { Amorces, Entonnoir, Insee, Puces, Questions, Rythme } from './riche.tsx';
 import { ACHATS, ACTIVITES, BENEFICES, CANAUX, CONSEQUENCES, DOUTES, FONDS, FORMES, LIMITES, METIERS, MOYENS, PARTENAIRES, PREUVES, RECUS, RISQUES, RYTHMES } from './conseils.ts';
-import { DatesCles, Montants, Voie as DitVoie, VraiFaux } from './activites.tsx';
+import { DatesCles, Montants, Offre, Voie as DitVoie, VraiFaux } from './activites.tsx';
 import { dateCourte, euros, pluriel } from './format.ts';
 
 const PICTOS_PORTEURS = { doctorant: 'chapeau', postdoc: 'loupe', chercheur: 'recherche', equipe: 'groupe', entrepreneur: 'entreprise', autre: 'personne' };
@@ -35,7 +35,7 @@ export function CorpsPlus({ q }: { q: ClePlus }): ReactNode {
     case 'forme': {
       const av: ['oui' | 'en-cours' | 'non', string][] = [['oui', 'Oui'], ['en-cours', 'En cours'], ['non', 'Pas encore']];
       return <>
-        <Puces seule l="C’est un ou une…" v={p.resultat.type ? [p.resultat.type] : []} ch={(v) => R({ type: v[0] ?? '' })} options={hors ? FORMES.slice(0, 4) : FORMES} />
+        <Puces l="C’est un ou une…" v={enPuces(p.resultat.type)} ch={(v) => R({ type: dePuces(v) })} options={hors ? FORMES.slice(0, 4) : FORMES} />
         {!hors && <Reponses l="Avez-vous une preuve de concept ?" aide="Un premier essai qui montre que le principe marche." v={p.resultat.preuveConcept} ch={(preuveConcept) => R({ preuveConcept })} options={av} />}
         <Reponses l={hors ? 'Avez-vous une première version ?' : 'Avez-vous un prototype ?'} v={p.resultat.prototype} ch={(prototype) => R({ prototype })} options={av} />
       </>;
@@ -58,7 +58,7 @@ export function CorpsPlus({ q }: { q: ClePlus }): ReactNode {
     case 'promesse': {
       const V = (k: 'benefice' | 'approche' | 'preuve') => (v: string) => maj((d) => { d.proposition[k] = v; });
       return <>{(p.proposition.benefice || p.proposition.approche) && <blockquote className="ri-phrase" role="status">{propositionACompleter(p).replace(/, avec comme preuve actuelle \[[^\]]*\]/, '').replace(/\[[^\]]*\]/g, '…').replace('….', '…')}</blockquote>}
-        <Amorces l="Notre solution permet…" v={p.proposition.benefice} poser={(d, x) => { d.proposition.benefice = x; }} options={BENEFICES}><Texte l="Notre solution permet, avec vos mots" v={p.proposition.benefice} ch={V('benefice')} ph="de retrouver une mesure en une recherche" /></Amorces>
+        <Amorces suite l="Notre solution permet…" v={p.proposition.benefice} poser={(d, x) => { d.proposition.benefice = x; }} options={BENEFICES}><Texte l="Notre solution permet, avec vos mots" v={p.proposition.benefice} ch={V('benefice')} ph="de retrouver une mesure en une recherche" /></Amorces>
         <Texte l="grâce à…" v={p.proposition.approche} ch={V('approche')} ph="un suivi partagé par toute l’équipe" />
         <Plus titre="Ajouter une preuve"><Texte l="Notre preuve" v={p.proposition.preuve} ch={V('preuve')} ph="un essai dans deux établissements" /></Plus></>;
     }
@@ -100,12 +100,11 @@ export function CorpsPlus({ q }: { q: ClePlus }): ReactNode {
 
     case 'canaux': return <Puces l="Je les trouverai par…" v={p.canevas.canaux} ch={(v) => maj((d) => { d.canevas.canaux = v; })} options={CANAUX} />;
     case 'cout': {
-      const r = p.finance.revenus[0];
-      if (p.finance.revenus.length !== 1) return <DejaDetaille module="modele" bouton="Modifier les ventes">Vous avez décrit plusieurs offres : leurs coûts se règlent une par une.</DejaDetaille>;
-      return <><Grille>
-        <Nombre l={r.modele === 'abonnement' || r.modele === 'hybride' ? 'Coût d’un client, par mois' : 'Coût d’une vente'} unite="€" v={r.coutUnitaire} ch={(v) => maj((d) => { d.finance.revenus[0].coutUnitaire = v; })} aide="Matières, hébergement, livraison. Sans les salaires. 0 s’il n’y en a pas." />
-        <Nombre l="Mois avant d’être payé" max={12} v={r.delai} ch={(v) => maj((d) => { d.finance.revenus[0].delai = Math.round(v ?? 0); })} aide="Entre la facture et l’argent reçu." />
-      </Grille>{p.finance.tresorerieInitiale !== null && <Resultat />}</>;
+      const l = p.finance.revenus.filter((r) => r.modele !== 'redevance');
+      return <>{l.map((r) => { const U = (patch: Partial<typeof r>) => maj((d) => { Object.assign(d.finance.revenus.find((x) => x.id === r.id)!, patch); }); return <Offre key={r.id} r={r} seule={l.length === 1}><Grille>
+        <Nombre l={r.modele === 'abonnement' || r.modele === 'hybride' ? 'Coût d’un client, par mois' : 'Coût d’une vente'} unite="€" v={r.coutUnitaire} ch={(coutUnitaire) => U({ coutUnitaire })} aide="Matières, hébergement, livraison. Sans les salaires. 0 s’il n’y en a pas." />
+        <Nombre l="Mois avant d’être payé" max={12} v={r.delai} ch={(v) => U({ delai: Math.round(v ?? 0) })} aide="Entre la facture et l’argent reçu." />
+      </Grille></Offre>; })}{p.finance.tresorerieInitiale !== null && <Resultat />}</>;
     }
     case 'partenaires': return <Puces l="J’ai besoin de…" v={p.canevas.partenaires} ch={(v) => maj((d) => { d.canevas.partenaires = v; })} options={PARTENAIRES} />;
     case 'moyens': return <>

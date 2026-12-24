@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { projetVide, neuf } from '../../src/entreprise/modele.ts';
 import { entreeDe, simuler } from '../../src/entreprise/finance.ts';
-import { argentEnClair, estVierge, etapeIci, etapes, PLUS, plusPour, poserActuel, poserLimites, dePuces, enPuces, QUESTIONS, questionsPour, reponseA, richesse } from '../../src/entreprise/parcours.ts';
+import { argentEnClair, estVierge, etapeIci, etapes, PLUS, plusPour, basculerActuel, basculerClient, basculerPhrase, basculerSuite, basculerVente, poserActuel, poserLimites, dePuces, enPuces, QUESTIONS, questionsPour, reponseA, richesse } from '../../src/entreprise/parcours.ts';
 import { contexte, sections } from '../../src/entreprise/documents.ts';
 import { projetComplet } from './projet-complet.ts';
 import fs from 'node:fs';
@@ -65,6 +65,26 @@ test('le conseil suit la réponse ; hors recherche, aucun lien de laboratoire', 
   const p = projetVide(''); assert.equal(conseil('stade', p), RICHES.stade.retenir); p.resultat.stade = 'maturation'; assert.equal(conseil('stade', p), RICHES.stade.selon!.maturation);
   p.canevas.canaux = ['Mon réseau', 'Un site internet', 'Ma tante']; assert.equal(conseil('canaux', p), RICHES.canaux.selon!['Un site internet']);
   p.nature = 'logiciel'; for (const q of [...QUESTIONS, ...PLUS]) assert.ok(pagesDe(q.cle, p).every((x) => !x.labo), q.cle); p.nature = 'recherche'; assert.ok(pagesDe('stade', p).length);
+});
+test('plusieurs façons de vendre : chacune a son prix, et toutes comptent', () => {
+  const p = projetVide(''); p.nature = 'logiciel'; basculerVente(p, 'abonnement'); basculerVente(p, 'prestation');
+  const [a, b] = p.finance.revenus; Object.assign(a, { prix: 100, volume: 10, debut: 1 });
+  const prix = QUESTIONS.find((q) => q.cle === 'prix')!; assert.ok(!prix.repondu(p), 'il manque le prix de la deuxième'); Object.assign(b, { prix: 500, volume: 2, debut: 1 }); assert.ok(prix.repondu(p));
+  assert.equal(simuler(entreeDe(p), 'confirmes').mois[0].facture, 2000); assert.equal(reponseA('vente', p), 'Abonnement, Prestation'); assert.match(reponseA('prix', p), /Abonnement : 100.€ × 10 ; Prestation : 500.€ × 2/);
+  const t = JSON.stringify(sections('dossier', contexte(p, p.documents.dossier))); assert.match(t, /2 sources de revenus/); assert.match(t, /Prestation au prix de 500.€/);
+  assert.equal(conseil('vente', p), RICHES.vente.selon!.prestation); basculerVente(p, 'abonnement'); assert.deepEqual(p.finance.revenus.map((r) => [r.modele, r.prix]), [['prestation', 500]], 'l’autre garde son prix');
+});
+test('plusieurs clients : le premier est le principal, et ses réponses restent si on l’enlève', () => {
+  const p = projetVide(''); basculerClient(p, 'Des commerces'); basculerClient(p, 'Des laboratoires'); assert.equal(p.segments.length, 2); assert.equal(reponseA('client', p), 'Des commerces, des laboratoires');
+  p.segments[0].frequence = 'Tous les jours'; p.entretiens.push({ ...neuf.entretien(), segment: p.segments[1].id }); basculerClient(p, 'Des commerces');
+  assert.deepEqual(p.segments.map((s) => [s.id === p.segmentPrincipal, s.nom, s.frequence]), [[true, 'Des laboratoires', 'Tous les jours']]); assert.equal(p.entretiens[0].segment, p.segments[0].id);
+  basculerClient(p, 'Des laboratoires'); assert.equal(reponseA('client', p), '');
+});
+test('plusieurs solutions actuelles, plusieurs phrases', () => {
+  const p = projetVide(''); basculerClient(p, 'Des commerces'); basculerActuel(p, 'Un cahier'); basculerActuel(p, 'Un tableur'); assert.equal(p.segments[0].solutionActuelle, 'Un cahier, un tableur'); basculerActuel(p, 'Un cahier'); assert.deepEqual([p.concurrents.length, p.segments[0].solutionActuelle], [1, 'Un tableur']);
+  let t = basculerPhrase('Mon texte', 'Un rapport.'); assert.equal(t, 'Mon texte. Un rapport.'); t = basculerPhrase(t, 'Une formation.'); assert.equal(basculerPhrase(t, 'Un rapport.'), 'Mon texte. Une formation.');
+  let s = ''; for (const x of ['de gagner du temps', 'de dépenser moins', 'de décider plus vite']) s = basculerSuite(s, x); assert.equal(s, 'de gagner du temps, de dépenser moins et de décider plus vite'); assert.equal(basculerSuite(s, 'de dépenser moins'), 'de gagner du temps et de décider plus vite');
+  p.resultat.type = 'Logiciel, dispositif'; p.resultat.description = 'Un boîtier.'; assert.match(JSON.stringify(sections('dossier', contexte(p, p.documents.dossier))), /de type « logiciel et dispositif »/);
 });
 test('chaque dessin demandé existe', () => {
   const src = fs.readFileSync(new URL('../../src/entreprise/dessins.tsx', import.meta.url), 'utf8'); const a = (n: string) => new RegExp(`\\n  '?${n}'?: <`).test(src);
