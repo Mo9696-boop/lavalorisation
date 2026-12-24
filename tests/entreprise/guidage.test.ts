@@ -5,6 +5,13 @@ import { entreeDe, simuler } from '../../src/entreprise/finance.ts';
 import { argentEnClair, estVierge, etapeIci, etapes, PLUS, plusPour, poserActuel, poserLimites, dePuces, enPuces, QUESTIONS, questionsPour, reponseA, richesse } from '../../src/entreprise/parcours.ts';
 import { contexte, sections } from '../../src/entreprise/documents.ts';
 import { projetComplet } from './projet-complet.ts';
+import fs from 'node:fs';
+import * as C from '../../src/entreprise/conseils.ts';
+import { NATURES_PROJET } from '../../src/entreprise/nature.ts';
+import { JALONS_PROPOSES, PORTEURS, ROLES, STADES_PROJET, TYPES_RESULTAT, VOIES } from '../../src/entreprise/reference.ts';
+import { REGIONS_CARTE } from '../../src/lib/carte-regions.ts';
+import { REGIONS } from '../../src/lib/trouver.ts';
+const { RICHES, conseil, pagesDe } = C;
 
 test('huit étapes ; les questions sur les droits suivent l’origine du projet', () => {
   assert.deepEqual(QUESTIONS.slice(0, 2).map((q) => q.cle), ['nom', 'nature']);
@@ -45,12 +52,27 @@ test('pas assez d’argent pour le premier mois : dit en clair', () => {
 });
 
 /* ---------- Ce que chaque question apprend ---------- */
-test('les clients : chaque question a son conseil, et chaque image cliquable le sien', async () => {
-  const src = (await import('node:fs')).readFileSync(new URL('../../src/entreprise/riche.tsx', import.meta.url), 'utf8');
-  const bloc = src.slice(src.indexOf('export const RICHES'), src.indexOf('const premier'));
-  for (const q of [...QUESTIONS, ...PLUS].filter((x) => x.etape === 'clients')) assert.match(bloc, new RegExp(`\\n  ${q.cle}: \\{`), q.cle);
-  for (const l of ['CLIENTS', 'PROBLEMES', 'ACTUELS', 'RYTHMES', 'LIMITES', 'CONSEQUENCES', 'BENEFICES']) for (const [, t] of src.match(new RegExp(`const ${l}: Image\\[\\] = (.*);`))![1].matchAll(/\['([^']+)'/g)) assert.ok(bloc.includes(`'${t}':`), t);
+test('chaque question a son conseil, et chaque réponse cliquable le sien', () => {
+  const toutes = [...QUESTIONS, ...PLUS].map((q) => q.cle); assert.deepEqual(Object.keys(RICHES).sort(), [...toutes].sort());
+  const dit = (q: keyof typeof RICHES, l: string[]) => { for (const x of l) assert.ok(RICHES[q].selon?.[x], `${q} : ${x}`); };
+  const noms = (l: (readonly [string, ...string[]])[]) => l.map(([x]) => x);
+  dit('client', noms(C.CLIENTS)); dit('probleme', noms(C.PROBLEMES)); dit('actuel', noms(C.ACTUELS)); dit('moment', noms(C.RYTHMES)); dit('limites', noms(C.LIMITES)); dit('consequence', noms(C.CONSEQUENCES)); dit('promesse', noms(C.BENEFICES));
+  dit('vendre', noms(C.RECUS)); dit('forme', noms(C.FORMES)); dit('prouve', noms(C.PREUVES)); dit('incertain', noms(C.DOUTES)); dit('canaux', noms(C.CANAUX)); dit('partenaires', noms(C.PARTENAIRES)); dit('equipe', noms(C.METIERS)); dit('risques', noms(C.RISQUES)); dit('fonds', C.FONDS.map((x) => x[2]));
+  dit('jalons', JALONS_PROPOSES.map((x) => x.titre)); dit('voie', VOIES.map((v) => v.cle)); dit('stade', STADES_PROJET.map((x) => x.cle)); dit('nature', NATURES_PROJET.map((x) => x.cle)); dit('situation', PORTEURS.map((x) => x.cle).filter((x) => x !== 'autre'));
+  assert.ok(C.FORMES.every(([x]) => TYPES_RESULTAT.includes(x)), 'les formes restent celles du reste de l’outil'); assert.ok(C.METIERS.every(([x]) => ROLES.includes(x)));
 });
+test('le conseil suit la réponse ; hors recherche, aucun lien de laboratoire', () => {
+  const p = projetVide(''); assert.equal(conseil('stade', p), RICHES.stade.retenir); p.resultat.stade = 'maturation'; assert.equal(conseil('stade', p), RICHES.stade.selon!.maturation);
+  p.canevas.canaux = ['Mon réseau', 'Un site internet', 'Ma tante']; assert.equal(conseil('canaux', p), RICHES.canaux.selon!['Un site internet']);
+  p.nature = 'logiciel'; for (const q of [...QUESTIONS, ...PLUS]) assert.ok(pagesDe(q.cle, p).every((x) => !x.labo), q.cle); p.nature = 'recherche'; assert.ok(pagesDe('stade', p).length);
+});
+test('chaque dessin demandé existe', () => {
+  const src = fs.readFileSync(new URL('../../src/entreprise/dessins.tsx', import.meta.url), 'utf8'); const a = (n: string) => new RegExp(`\\n  '?${n}'?: <`).test(src);
+  for (const r of Object.values(RICHES)) assert.ok(a(r.picto), r.picto);
+  for (const l of [C.CLIENTS, C.PROBLEMES, C.ACTUELS, C.RYTHMES, C.LIMITES, C.CONSEQUENCES, C.BENEFICES, C.RECUS, C.FORMES, C.PREUVES, C.DOUTES, C.CANAUX, C.PARTENAIRES, C.ACTIVITES, C.MOYENS, C.METIERS, C.ACHATS, C.FONDS, C.RISQUES]) for (const x of l) assert.ok(a(x[1]), x[1]);
+  for (const s of STADES_PROJET) assert.ok(a(s.cle), s.cle);
+});
+test('la carte de France porte les noms de la liste des régions', () => { assert.deepEqual(REGIONS_CARTE.map((r) => r.nom).sort(), [...REGIONS].sort()); });
 
 /* ---------- Les questions facultatives ---------- */
 test('questions facultatives : elles n’empêchent jamais une étape d’être remplie', () => {

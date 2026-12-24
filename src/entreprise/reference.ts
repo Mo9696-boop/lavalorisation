@@ -30,6 +30,21 @@ export const SOURCES = {
   questionnaire: { titre: 'Réaliser un questionnaire dans le cadre de votre étude de marché', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/letude-marche/comment-faire-son-etude-marche/realiser-questionnaire-cadre-votre-etude' },
   prix: { titre: 'Comment fixer ses prix dans un projet de création d’entreprise ?', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/letude-marche/determiner-sa-strategie/comment-fixer-ses-prix-projet-creation' },
   inseeSecteurs: { titre: 'Caractéristiques des secteurs marchands selon le secteur d’activité', editeur: 'Insee', url: 'https://www.insee.fr/fr/statistiques/2498421' },
+  /* Les pages « Pour aller voir », lues le 24 décembre 2026. */
+  inpiCriteres: { titre: 'Les critères de brevetabilité', editeur: 'INPI', url: 'https://www.inpi.fr/realiser-demarches/propriete-intellectuelle/criteres-de-brevetabilite' },
+  inpiMarque: { titre: 'Les conditions de validité d’une marque', editeur: 'INPI', url: 'https://www.inpi.fr/realiser-demarches/propriete-intellectuelle/conditions-de-validite-dune-marque' },
+  inpiSecret: { titre: '12 conseils aux PME pour protéger leur innovation technique', editeur: 'INPI', url: 'https://www.inpi.fr/actualites/dossiers-thematiques/12-conseils-aux-pme-pour-proteger-leur-innovation-technique' },
+  logicielDroit: { titre: 'La protection juridique d’un logiciel', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/trouver-proteger-tester-son-idee/proteger-son-idee/protection-juridique-dun-logiciel' },
+  premiersClients: { titre: 'Comment trouver les clients de mon entreprise ?', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/moments-de-vie/comment-trouver-clients-mon-entreprise' },
+  evoluer: { titre: 'Comment faire évoluer mon business model ?', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/moment-de-vie/comment-faire-evoluer-mon-business-model' },
+  delaiPaiement: { titre: 'Délais de paiement entre professionnels', editeur: 'Service Public Entreprendre', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F23211' },
+  reglementee: { titre: 'Vérifier si l’activité envisagée est réglementée', editeur: 'Service Public Entreprendre', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F35897' },
+  cir: { titre: 'Crédit d’impôt recherche', editeur: 'Service Public Entreprendre', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F23533' },
+  urssaf: { titre: 'Salaire brut / net : le convertisseur', editeur: 'Urssaf', url: 'https://mon-entreprise.urssaf.fr/simulateurs/salaire-brut-net' },
+  associes: { titre: 'Bien choisir ses associés', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/moments-de-vie/bien-choisir-ses-associes-lorsquon-cree-entreprise' },
+  planFinancement: { titre: 'Le plan de financement initial', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/previsions-financieres/plan-financement-initial' },
+  financer: { titre: '5 conseils pour bien financer votre projet', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/moment-de-vie/5-conseils-bien-financer-votre-projet-creation-dentreprise' },
+  resume: { titre: 'Rédiger un executive summary de business plan', editeur: 'Bpifrance Création', url: 'https://bpifrance-creation.fr/encyclopedie/previsions-financieres-business-plan/business-plan/rediger-executive-summary-business' },
 } as const;
 /** Nombre d'entreprises en 2024, Insee, Ésane (page `inseeSecteurs`, parue le 02/12/2026). */
 export const INSEE_SECTEURS: [string, number][] = [['Commerce', 749018], ['Construction', 600157], ['Industrie', 340656], ['Hébergement et restauration', 303462], ['Information et communication', 238216]];

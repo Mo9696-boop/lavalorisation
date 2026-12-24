@@ -113,6 +113,18 @@ const PICTOS: Record<string, ReactNode> = {
   fusee: <><path d="M17 31C15 18 24 7 41 6c0 17-10 26-24 25z" fill={V} /><path d="M18 22l-9 3 5 6M26 30l-3 9-6-5M10 38l-4 4" /><circle cx="30" cy="17" r="3.500" fill={P} /></>,
   balance: <><path d="M24 7v34M14 41h20M8 14h32" /><path d="M2 28l6-14 7 14a7 6 0 0 1-13 0zM33 28l7-14 6 14a7 6 0 0 1-13 0z" fill={T} /></>,
   bulles: <><path d="M5 6h24a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H15l-7 6v-6H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill={V} /><path d="M36 17h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2v6l-7-6H22a2 2 0 0 1-2-2v-3" fill={P} /></>,
+  globe: <><circle cx="24" cy="24" r="18" fill={V} /><path d="M6 24h36M24 6c-14 11-14 25 0 36M24 6c14 11 14 25 0 36" /></>,
+  megaphone: <><path d="M6 19v10h8l20 10V9L14 19z" fill={O} /><path d="M14 29l3 12h6l-3-9M40 18c3 3 3 9 0 12" /></>,
+  camion: <><path d="M3 12h25v23H3z" fill={T} /><path d="M28 20h9l8 8v7H28z" fill={P} /><circle cx="13" cy="36" r="5" fill={P} /><circle cx="36" cy="36" r="5" fill={P} /></>,
+  engrenage: <><path d="M21 5h6l1 5 5 2 4-3 4 4-3 4 2 5 5 1v6l-5 1-2 5 3 4-4 4-4-3-5 2-1 5h-6l-1-5-5-2-4 3-4-4 3-4-2-5-5-1v-6l5-1 2-5-3-4 4-4 4 3 5-2z" transform="translate(1.5 -.5) scale(.94)" fill={M} /><circle cx="24" cy="24" r="6" fill={P} /></>,
+  chapeau: <><path d="M12 22v11c6 6 18 6 24 0V22" fill={P} /><path d="M24 9L2 20l22 11 22-11z" fill={V} /><path d="M41 23v12" /></>,
+  cle: <><circle cx="15" cy="17" r="10" fill={J} /><circle cx="15" cy="17" r="3" fill={P} /><path d="M22 24l19 18M33 34l5-5M38 39l5-5" /></>,
+  drapeau: <><path d="M11 6h28l-7 9 7 9H11z" fill={O} /><path d="M11 4v40M5 44h12" /></>,
+  'detection-protection': <><path d="M24 5l17 6v13c0 10-7 16-17 20C14 40 7 34 7 24V11z" fill={T} /><path d="M16 24l6 6 11-13" /></>,
+  maturation: <><path d="M20 24C8 25 5 17 5 9c10 0 16 5 15 15zM24 20c0-9 7-14 18-14 0 11-7 17-18 14z" fill={T} /><path d="M22 42V22M11 42h24" /></>,
+  incubation: <><path d="M24 5l17 9v20l-17 9-17-9V14z" fill={O} /><path d="M7 14l17 9 17-9M24 23v20" /></>,
+  'creation-amorcage': <><path d="M9 20h30v22H9z" fill={P} /><path d="M10 7h28l5 13H5z" fill={V} /><path d="M18 7l-3 13M30 7l3 13M20 42V29h8v13" /></>,
+  industrialisation: <><path d="M5 42V22l12 7v-7l12 7V8h9l3 34z" fill={M} /><path d="M3 42h42M13 35h3M22 35h3M31 35h3" /></>,
   ecrit: <><path d="M9 39l3-10L33 8l7 7-21 21z" fill={P} /><path d="M28 13l7 7" /></>,
 };
 export const Picto = ({ n }: { n: string }) => (PICTOS[n] ? <svg className="picto" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="#17120c" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">{PICTOS[n]}</svg> : null);

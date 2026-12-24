@@ -8,7 +8,7 @@ import { Picto } from './dessins.tsx';
 import { Courbes, TEINTES } from './graphes.tsx';
 
 /** De grandes réponses à cliquer : un vrai groupe de boutons radio. */
-export function Cartes({ legende, v, ch, options, images = false }: { images?: boolean; legende: string; v: string; ch: (v: string) => void; options: [string, string, string?][] }) {
+export function Cartes({ legende, v, ch, options, images = false }: { /** Vrai : l’image porte le nom de la réponse. Sinon, le nom de chaque image. */ images?: boolean | Record<string, string>; legende: string; v: string; ch: (v: string) => void; options: [string, string, string?][] }) {
   return (
     <fieldset className={`gui-cartes${images ? ' gui-cartes--images' : ''}`}>
       <legend className="ate-cache">{legende}</legend>
@@ -16,7 +16,7 @@ export function Cartes({ legende, v, ch, options, images = false }: { images?: b
         <label key={k} className={v === k ? 'est-choisi' : ''}>
           <input type="radio" name="gui-cartes" checked={v === k} onChange={() => ch(k)} />
           <span><b>{titre}</b>{texte && <small>{texte}</small>}</span>
-          {images && <Picto n={k} />}
+          {images && <Picto n={images === true ? k : images[k] ?? 'ecrit'} />}
         </label>
       ))}
     </fieldset>
