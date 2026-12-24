@@ -213,9 +213,10 @@ export function Entonnoir({ lignes }: { lignes: [string, string][] }) {
 export function Insee() {
   const max = Math.max(...INSEE_SECTEURS.map(([, n]) => n));
   return (
-    <figure className="ri-insee"><figcaption>Pour vous repérer : entreprises en France, en 2024</figcaption>
+    <figure className="ri-insee"><figcaption>Combien d’entreprises y a-t-il en France{'\u00a0'}?</figcaption>
+      <p>Si vos clients sont des entreprises, partez du nombre de leur secteur, puis gardez seulement celles qui ont le problème.</p>
       <ul>{INSEE_SECTEURS.map(([nom, n]) => <li key={nom}><span>{nom}</span><i style={{ width: `${(n / max) * 100}%` }} aria-hidden="true" /><b>{n.toLocaleString('fr-FR')}</b></li>)}</ul>
-      <p className="ate-note">Source : Insee, Ésane, secteurs marchands non agricoles et non financiers. Page lue le {dateCourte('2026-12-24')}.</p></figure>
+      <p className="ate-note">Chiffres de l’Insee pour l’année 2024, publiés le {dateCourte('2026-12-02')}. Hors agriculture et finance.</p></figure>
   );
 }
 const A_POSER: [string, string][] = [
