@@ -24,13 +24,28 @@ eligibilite: >-
   ; dépôt au moins six mois avant son arrivée.
 calendrier:
   type: vagues
-  note: >-
-    Dépôts par relèves, après échanges préalables avec les services de la Région ; une relève est annoncée en novembre 2026.
+  note: "Deux relèves en 2027 : 5 mars 2027 (vote en septembre 2027) et 29 octobre 2027 (vote en mai 2028) ; dépôt au moins 6 mois avant l'arrivée du chercheur."
+  prochain_appel: "5 mars 2027"
 echeances:
 - type: cloture
-  date: '2026-11-04'
+  date: '2027-03-05'
   precision: jour
-  libelle: Prochaine relève
+  libelle: "Relève de la première vague 2027"
+  source: https://www.paysdelaloire.fr/les-aides/appel-projets-connect-talent
+- type: resultats
+  date: '2027-09-01'
+  precision: mois
+  libelle: "Vote du soutien (première vague 2027)"
+  source: https://www.paysdelaloire.fr/les-aides/appel-projets-connect-talent
+- type: cloture
+  date: '2027-10-29'
+  precision: jour
+  libelle: "Relève de la deuxième vague 2027"
+  source: https://www.paysdelaloire.fr/les-aides/appel-projets-connect-talent
+- type: resultats
+  date: '2028-05-01'
+  precision: mois
+  libelle: "Vote du soutien (deuxième vague 2027)"
   source: https://www.paysdelaloire.fr/les-aides/appel-projets-connect-talent
 site_web: https://www.paysdelaloire.fr
 page_officielle: https://www.paysdelaloire.fr/les-aides/appel-projets-connect-talent
@@ -43,8 +58,8 @@ sources:
 - url: https://www.paysdelaloire.fr/les-aides/appel-projets-connect-talent
   document: null
   titre: Appel à projets « Connect Talent » — Région Pays de la Loire
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-24'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Région Pays de la Loire

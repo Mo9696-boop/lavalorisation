@@ -22,7 +22,8 @@ eligibilite: >-
   Établissements d'enseignement supérieur et organismes de recherche ; projet d'un coût total de 150 000 € à 1 000 000 € HT.
 calendrier:
   type: date-limite
-  note: L'appel 2026 a été ouvert d'avril à mai 2026 ; aucune édition suivante n'est annoncée.
+  note: "Appel annuel ; l'édition 2027 sera ouverte du 1er avril au 14 mai 2027 à minuit."
+  prochain_appel: "1er avril 2027"
 site_web: https://www.paysdelaloire.fr
 page_officielle: https://www.paysdelaloire.fr/les-aides/soutien-aux-infrastructures-de-recherche
 statut: clos
@@ -30,8 +31,8 @@ sources:
 - url: https://www.paysdelaloire.fr/les-aides/soutien-aux-infrastructures-de-recherche
   document: null
   titre: Soutien aux infrastructures de recherche — Région Pays de la Loire
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-24'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Région Pays de la Loire
@@ -42,14 +43,14 @@ resume: Investissement dans les infrastructures de recherche des établissements
 region: Pays de la Loire
 echeances:
 - type: ouverture
-  date: '2026-04-07'
+  date: '2027-04-01'
   precision: jour
-  libelle: Appel 2026
+  libelle: "Appel 2027"
   source: https://www.paysdelaloire.fr/les-aides/soutien-aux-infrastructures-de-recherche
 - type: cloture
-  date: '2026-05-22'
+  date: '2027-05-14'
   precision: jour
-  libelle: Appel 2026 (minuit)
+  libelle: "Appel 2027 (minuit)"
   source: https://www.paysdelaloire.fr/les-aides/soutien-aux-infrastructures-de-recherche
 depenses:
 - equipement
