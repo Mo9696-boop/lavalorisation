@@ -44,6 +44,12 @@ echeances:
   libelle: Étape 1 (pré-proposition)
   source: >-
     https://anr.fr/fr/detail/call/pre-annonce-era4health-2027-nanotechnologies-et-technologies-cles-generiques-pour-le-developpeme/
+- type: cloture
+  date: '2027-06-09'
+  precision: jour
+  libelle: "Étape 2 : propositions détaillées (projets retenus, 12 h)"
+  source: >-
+    https://anr.fr/fr/detail/call/era4health-2027-nanodiagncd-nanotechnologies-et-technologies-cles-generiques-pour-le-developpement-doutils-de-diagnostic-visant-a-ameliorer-la-detection-et-la-prise-en-charge-clinique-des-maladies-non-transmissibles/
 taux_reussite: null
 delai_decision: null
 site_web: https://era4health.eu/
@@ -60,8 +66,8 @@ sources:
     https://anr.fr/fr/detail/call/era4health-2027-nanodiagncd-nanotechnologies-et-technologies-cles-generiques-pour-le-developpement-doutils-de-diagnostic-visant-a-ameliorer-la-detection-et-la-prise-en-charge-clinique-des-maladies-non-transmissibles/
   document: null
   titre: ERA4Health 2027 NanoDiagNCD — ANR
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-14'
+  consulte_le: '2026-12-24'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: ANR

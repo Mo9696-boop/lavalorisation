@@ -23,9 +23,7 @@ eligibilite: >-
   tête d'un réseau national de laboratoires sur une thématique prioritaire.
 calendrier:
   type: date-limite
-  note: >-
-    Appel 2026 : dépôt sur le site de l'ANR du 10 novembre 2026 au 2 février 2027 à 11 h (CET). Le site de dépôt et la
-    trame du document administratif et financier sont annoncés « à venir » sur la page de l'appel.
+  note: "Appel 2026 : dépôt sur le site de l'ANR du 10 novembre 2026 au 2 février 2027 à 11 h (CET). Le texte de l'appel et la trame du document scientifique ont été mis à jour le 15 décembre 2026."
   prochain_appel: null
 echeances:
 - type: ouverture
@@ -51,12 +49,12 @@ sources:
     https://anr.fr/fr/france-2030/france2030/call/france-2030-laboratoires-dexcellence-labex-2030-appel-a-projets-2026/
   document: null
   titre: France 2030 - Laboratoires d'excellence « LabEx 2030 » - Appel à projets – 2026 — ANR
-  consulte_le: '2026-12-14'
+  consulte_le: '2026-12-24'
 - url: https://anr.fr/fileadmin/aap/2026/france2030-aap-labex-2030-2026.pdf
   document: null
   titre: Texte de l'appel à projets LabEx 2030 (France 2030, ANR)
   consulte_le: '2026-11-12'
-derniere_verification: '2026-12-14'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Agence nationale de la recherche

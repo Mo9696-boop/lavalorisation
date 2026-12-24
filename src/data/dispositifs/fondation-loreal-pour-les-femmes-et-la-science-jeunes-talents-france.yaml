@@ -24,7 +24,7 @@ eligibilite: >-
   en France.
 calendrier:
   type: date-limite
-  note: Programme annuel ; l'édition 2026 a clos le 23 mars 2026.
+  note: "Programme annuel ; l'édition 2027 ouvrira le 26 janvier 2027, candidatures jusqu'au 9 mars 2027, sélection finale le 30 juin 2027."
 delai_decision:
   mois: 3
   libelle: >-
@@ -33,14 +33,20 @@ delai_decision:
   source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
   consulte_le: '2026-10-08'
 site_web: https://www.forwomeninscience.com
-page_officielle: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+page_officielle: >-
+  https://www.forwomeninscience.com/program/france
 statut: clos
 sources:
+- url: >-
+    https://www.forwomeninscience.com/program/france
+  document: null
+  titre: "France Program 2027 — For Women in Science"
+  consulte_le: '2026-12-24'
 - url: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
   document: null
   titre: Règlement Prix France 2026 — Programme L'Oréal-UNESCO Pour les Femmes et la Science
   consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Fondation L'Oréal
@@ -50,20 +56,20 @@ resume: Dotations de 15 000 € (doctorantes) ou 20 000 € (post-doctorantes) p
 region: null
 echeances:
 - type: ouverture
-  date: '2026-02-11'
+  date: '2027-01-26'
   precision: jour
-  libelle: Lancement de l'appel 2026
-  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+  libelle: "Lancement de l'appel 2027"
+  source: https://www.forwomeninscience.com/program/france
 - type: cloture
-  date: '2026-03-23'
+  date: '2027-03-09'
   precision: jour
-  libelle: Clôture des candidatures 2026
-  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+  libelle: "Clôture des candidatures 2027"
+  source: https://www.forwomeninscience.com/program/france
 - type: resultats
-  date: '2026-06-18'
+  date: '2027-06-30'
   precision: jour
-  libelle: Sélection finale par le jury
-  source: https://www.forwomeninscience.com/statics/filemanager/France/2026/Reglement_FWIS_Prix%20France_2026.pdf
+  libelle: "Sélection finale 2027"
+  source: https://www.forwomeninscience.com/program/france
 depenses:
 - equipement
 - mobilite

@@ -22,35 +22,18 @@ eligibilite: >-
   Équipes de recherche sur le cancer ; labellisation de 5 ans pour une première fois, de 3 ans pour un renouvellement.
 calendrier:
   type: date-limite
-  note: >-
-    Appel annuel en deux étapes ; pour l'édition 2026, lettres d'intention closes le 16 février et dossiers complets le 8
-    septembre 2026.
+  note: "Appel annuel en deux étapes ; l'édition 2027 est annoncée du 4 janvier au 16 février 2027 (les autres dates ne sont pas encore publiées sur la page)."
 echeances:
-- type: resultats
-  date: '2026-12-18'
-  precision: jour
-  libelle: 'Édition 2026 : résultats officiels'
-  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
 - type: ouverture
-  date: '2026-01-02'
+  date: '2027-01-04'
   precision: jour
-  libelle: Édition 2026, ouverture de l'appel
-  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+  libelle: "Édition 2027, ouverture"
+  source: https://www.ligue-cancer.net/espace-chercheur
 - type: cloture
-  date: '2026-02-16'
+  date: '2027-02-16'
   precision: jour
-  libelle: Édition 2026, lettres d'intention
-  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
-- type: resultats
-  date: '2026-05-22'
-  precision: jour
-  libelle: Édition 2026, résultats des lettres d'intention
-  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
-- type: cloture
-  date: '2026-09-08'
-  precision: jour
-  libelle: Édition 2026, dossiers complets
-  source: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
+  libelle: "Édition 2027, fin de la période de dépôt affichée"
+  source: https://www.ligue-cancer.net/espace-chercheur
 delai_decision:
   mois: 3
   libelle: >-
@@ -65,12 +48,12 @@ sources:
 - url: https://www.ligue-cancer.net/espace-chercheur
   document: null
   titre: Espace chercheur — Ligue contre le cancer
-  consulte_le: '2026-12-14'
+  consulte_le: '2026-12-24'
 - url: https://www.ligue-cancer.net/sites/default/files/call-to-projects/2026-01/equipes-labellisees.pdf
   document: null
   titre: Appel à projets 2026 — Équipes labellisées 2027 — Ligue contre le cancer
   consulte_le: '2026-10-08'
-derniere_verification: '2026-12-14'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Ligue nationale contre le cancer

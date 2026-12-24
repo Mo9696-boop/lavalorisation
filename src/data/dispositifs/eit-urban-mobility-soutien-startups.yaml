@@ -30,9 +30,7 @@ eligibilite: >-
   de 50 M€ au plus.
 calendrier:
   type: vagues
-  note: >-
-    Dépôt continu avec plusieurs dates de relève par an, jusqu'en mars 2028 ; prochaine date de relève le 11 janvier 2027
-    (17 h CET).
+  note: "Dépôt continu avec plusieurs dates de relève par an, jusqu'en mars 2028 ; prochaine date de relève le 25 janvier 2027 (17 h CET), prolongée du 11 janvier."
   prochain_appel: null
 echeances:
 - type: cloture
@@ -56,9 +54,9 @@ echeances:
   libelle: Date de relève 3
   source: https://www.eit.europa.eu/our-activities/opportunities/financial-support-startups-open-call-2026
 - type: cloture
-  date: '2027-01-11'
+  date: '2027-01-25'
   precision: jour
-  libelle: Date de relève 5 (17 h CET)
+  libelle: Date de relève 5, prolongée (17 h CET)
   source: https://www.eiturbanmobility.eu/call-for-proposals/financial-support-to-startups-open-call-3/
 - type: cloture
   date: '2027-04-12'
@@ -98,8 +96,8 @@ sources:
 - url: https://www.eiturbanmobility.eu/call-for-proposals/financial-support-to-startups-open-call-3/
   document: null
   titre: Financial Support to Startups Open Call — EIT Urban Mobility
-  consulte_le: '2026-12-15'
-derniere_verification: '2026-12-15'
+  consulte_le: '2026-12-24'
+derniere_verification: '2026-12-24'
 statut_donnees: incomplet
 tier: 1
 conditions:

@@ -1,0 +1,95 @@
+# Proposition routine 2026-12-24, page officielle de l'ANR lue le 2026-12-24 (liste « Appels en cours et à venir », puis page de l'appel).
+# Le texte de l'appel (PDF) et la trame de lettre d'intention n'ont pas été ouverts.
+# La page ne donne ni montant, ni taux, ni durée, ni date de résultats. Elle ne dit pas si le projet complet est réservé
+# aux lettres d'intention retenues : la 2e date n'est donc pas marquée « étape 2 ».
+id: anr-ecophyto-maturation
+nom: Ecophyto Maturation (ECOM)
+nom_complet: Appel à projets Ecophyto Maturation — ECOM 2027
+categorie: subvention
+niveau: national
+operateur: financeur-anr
+financeurs:
+- financeur-anr
+stades:
+- maturation
+beneficiaires:
+- laboratoire
+- pme
+- eti
+- grande-entreprise
+domaines:
+- agriculture
+- agroécologie
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: >-
+  Consortium avec au moins un organisme de recherche (ou assimilé) et au moins un acteur socio-économique (entreprise,
+  centre ou institut technique, organisme professionnel, chambre consulaire, association), pour amener jusqu'à un stade
+  d'appropriation une solution qui réduit l'usage et l'impact des produits phytopharmaceutiques, à partir d'une preuve de
+  concept déjà établie.
+calendrier:
+  type: date-limite
+  note: >-
+    Appel en deux temps : lettre d'intention (étape 1), puis projet complet. Deux volets : innovations techniques ou
+    technologiques, et innovations sociales, organisationnelles et de politiques publiques. Appel lancé par les ministères
+    chargés de la recherche, de l'agriculture, de la transition écologique et de la santé, dans le cadre de la stratégie
+    Ecophyto 2030, opéré par l'ANR et cofinancé par l'OFB.
+  prochain_appel: null
+echeances:
+- type: ouverture
+  date: '2026-12-17'
+  precision: jour
+  libelle: ECOM 2027
+  source: https://anr.fr/fr/detail/call/appel-a-projets-ecophyto-maturation-ecom-2027/
+- type: cloture
+  date: '2027-03-17'
+  precision: jour
+  libelle: "ECOM 2027 : lettres d'intention, étape 1 (16 h CET)"
+  source: https://anr.fr/fr/detail/call/appel-a-projets-ecophyto-maturation-ecom-2027/
+- type: cloture
+  date: '2027-06-16'
+  precision: jour
+  libelle: "ECOM 2027 : projets complets (16 h CEST)"
+  source: https://anr.fr/fr/detail/call/appel-a-projets-ecophyto-maturation-ecom-2027/
+taux_reussite: null
+delai_decision: null
+site_web: https://anr.fr
+page_officielle: https://anr.fr/fr/detail/call/appel-a-projets-ecophyto-maturation-ecom-2027/
+statut: actif
+sources:
+- url: https://anr.fr/fr/detail/call/appel-a-projets-ecophyto-maturation-ecom-2027/
+  document: null
+  titre: Appel à projets Ecophyto Maturation — ECOM 2027 — ANR
+  consulte_le: '2026-12-24'
+- url: https://anr.fr/fr/appels/
+  document: null
+  titre: Appels en cours et à venir — ANR
+  consulte_le: '2026-12-24'
+derniere_verification: '2026-12-24'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ANR
+financeurs_noms:
+- ANR
+- Office français de la biodiversité (OFB)
+resume: Amène jusqu'à l'usage réel une solution issue de la recherche qui réduit l'emploi des pesticides.
+region: null
+conditions:
+- Consortium avec au moins un organisme de recherche ou assimilé
+- Au moins un acteur socio-économique (entreprise, centre ou institut technique, organisme professionnel, chambre consulaire, association)
+- Projet qui part d'une preuve de concept déjà établie
+- Démontrer l'opérationnalité de la solution en conditions réelles, pour des utilisateurs finaux identifiés
+- Solution qui réduit l'usage et l'impact des produits phytopharmaceutiques (stratégie Ecophyto 2030)
+selection:
+  etapes:
+  - etape: pre-proposition
+    libelle: Lettre d'intention (étape 1)
+    delai: null
+  - etape: dossier
+    libelle: Projet complet
+    delai: null
+  audition: null
+  source: https://anr.fr/fr/detail/call/appel-a-projets-ecophyto-maturation-ecom-2027/
+  consulte_le: '2026-12-24'
