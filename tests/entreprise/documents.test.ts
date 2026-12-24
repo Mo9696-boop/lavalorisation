@@ -2,12 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { docVide, empreinte, neuf, projetVide, type Format, type Projet } from '../../src/entreprise/modele.ts';
-import { contexte, sections, sectionsChoisies, texteDe, proposition, propositionACompleter, type Bloc } from '../../src/entreprise/documents.ts';
+import { contexte, sections, sectionsChoisies, sujetsAbsents, texteDe, proposition, propositionACompleter, type Bloc } from '../../src/entreprise/documents.ts';
 import { projetComplet } from './projet-complet.ts';
 import { euros } from '../../src/entreprise/format.ts';
 
 const FORMATS: Format[] = ['fiche', 'dossier', 'presentation', 'feuille'];
-const plat = (b: Bloc): string => (b.t === 'table' ? [...b.colonnes, ...b.lignes.flat()].join(' ') : b.t === 'liste' ? b.items.join(' ') : b.t === 'chiffres' ? b.items.map((i) => `${i.v} ${i.l}`).join(' ') : 'texte' in b ? b.texte : '');
+const plat = (b: Bloc): string => (b.t === 'table' ? [...b.colonnes, ...b.lignes.flat()].join(' ') : b.t === 'liste' ? b.items.join(' ') : b.t === 'chiffres' ? b.items.map((i) => `${i.v} ${i.l}`).join(' ') : b.t === 'cartes' ? b.items.map((i) => [i.sur, i.titre, i.gros, i.texte, ...(i.lignes ?? [])].filter(Boolean).join(' ')).join('\n') : b.t === 'dates' ? b.items.map((i) => `${i.titre} ${i.dit}`).join('\n') : b.t === 'parts' ? b.items.map((i) => `${i.nom} ${euros(i.v)}`).join(' ') : 'texte' in b ? b.texte : '');
 const texte = (p: Projet, f: Format, cfg = docVide()) => sections(f, contexte(p, cfg)).flatMap((s) => [s.titre, ...s.blocs.map(plat)]).join('\n');
 
 test('aucun « undefined », « null », double ponctuation ni crochet dans aucun document', () => {
@@ -89,4 +89,11 @@ test('présentation : dix à douze diapositives pour un projet complet (couvertu
   const n = l.filter((s) => !s.id.startsWith('annexe-')).length + 1;
   assert.equal(l.length + 1 - n, 2);
   assert.ok(n >= 10 && n <= 12, String(n));
+});
+
+test('ce qui n’a pas de réponse n’apparaît pas dans un document', () => {
+  const p = projetVide(''); Object.assign(p, { nom: 'Essai', nature: 'logiciel' }); p.resultat.probleme = 'Un problème.'; p.segments = [Object.assign(neuf.segment(), { nom: 'Des hôtels' })]; p.concurrents = [Object.assign(neuf.concurrent(), { nom: 'Un cahier' })];
+  p.equipe = [Object.assign(neuf.membre(), { role: 'Direction' })]; p.finance.revenus = [Object.assign(neuf.revenu(), { prix: 90, volume: 2 })]; p.risques = [Object.assign(neuf.risque(), { titre: 'Un retard' })];
+  for (const x of [p, projetVide(''), projetComplet()]) for (const f of FORMATS) assert.doesNotMatch(texte(x, f), /renseign|À décider|n’est pas décrit|aucune tâche/i, f);
+  assert.ok(sujetsAbsents(p).includes('le planning')); assert.deepEqual(sections('dossier', contexte(projetVide(''), docVide())), []);
 });

@@ -200,12 +200,14 @@ export function Livret() {
   const s = l[Math.min(n, l.length) - 1];
   const bloc = (b: Bloc, i: number) => {
     switch (b.t) {
-      case 'p': return <p key={i}>{texteDe(c.cfg, b.cle, b.texte).texte}</p>;
+      case 'p': return <p key={i}>{texteDe(c.cfg, `dossier.${b.cle}`, b.texte).texte}</p>;
       case 'h': return <h5 key={i}>{b.texte}</h5>;
       case 'liste': return <ul key={i}>{b.items.slice(0, 5).map((x, k) => <li key={k}>{x}</li>)}</ul>;
       case 'chiffres': return <dl key={i}>{b.items.map((x) => <div key={x.l}><dd>{x.v}</dd><dt>{x.l}</dt></div>)}</dl>;
       case 'table': return <table key={i}><thead><tr>{b.colonnes.slice(0, 2).map((x, k) => <th key={k}>{x}</th>)}</tr></thead><tbody>{b.lignes.slice(0, 5).map((x, k) => <tr key={k}>{x.slice(0, 2).map((y, j) => <td key={j}>{y}</td>)}</tr>)}</tbody></table>;
-      case 'manque': return <p key={i} className="act-vide">{b.texte}</p>;
+      case 'cartes': return <ul key={i} className="act-cartes">{b.items.map((x, k) => <li key={k}>{x.n && <Picto n={x.n} />}<div>{x.titre && <h5>{x.titre}</h5>}{x.gros && <b>{x.gros}</b>}{x.texte && <p>{x.cle ? texteDe(c.cfg, `dossier.${x.cle}`, x.texte).texte : x.texte}</p>}{x.lignes?.map((y) => <p key={y}>{y}</p>)}</div></li>)}</ul>;
+      case 'dates': return <ol key={i} className="act-dates">{b.items.map((x, k) => <li key={k}><b>{x.titre}</b> {x.dit}</li>)}</ol>;
+      case 'parts': return <dl key={i}>{b.items.map((x) => <div key={x.nom}><dd>{euros(x.v)}</dd><dt>{x.nom}</dt></div>)}</dl>;
       case 'note': return null;
       default: return <p key={i} className="act-dessin"><Picto n="tableur" />{DESSINS[b.t]}</p>;
     }

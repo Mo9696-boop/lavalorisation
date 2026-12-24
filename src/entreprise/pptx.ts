@@ -134,6 +134,9 @@ export function fabriquerPptx(diapos: Diapo[], titre: string, date = new Date())
 /* Relevé des pages affichées                                           */
 /* ------------------------------------------------------------------ */
 
+/** La taille affichée d'un texte, agrandissement de la diapositive compris. */
+const corps = (e: Element, s: CSSStyleDeclaration) => parseFloat(s.fontSize) * ((e as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1);
+
 function hexa(c: string): string | null {
   const m = c.match(/rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+))?/);
   if (!m || m[4] === '0') return null;
@@ -147,6 +150,8 @@ async function enPng(e: Element, l: number, h: number, police: string): Promise<
     const avant = [...e.querySelectorAll('*')]; const apres = [...copie.querySelectorAll('*')];
     /* Hors de la page, l'image ne voit plus la feuille de style : on écrit le style des textes dedans. */
     avant.forEach((x, i) => { if (/^(text|tspan)$/.test(x.tagName)) { const s = getComputedStyle(x); apres[i].setAttribute('style', `font:${s.fontWeight} ${s.fontSize} Archivo,Arial,sans-serif;fill:${s.fill}`); } });
+    /* Les couleurs de la couverture viennent aussi de la feuille de style. */
+    if (e.closest('.scene')) avant.forEach((x, i) => { if (/^(path|rect|circle)$/.test(x.tagName)) { const s = getComputedStyle(x); apres[i].setAttribute('style', `fill:${s.fill};stroke:${s.stroke};stroke-width:${s.strokeWidth};stroke-linejoin:round;stroke-linecap:round`); } else if (x.tagName === 'text') (apres[i] as SVGTextElement).setAttribute('text-anchor', 'middle'); });
     copie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     copie.setAttribute('width', String(l)); copie.setAttribute('height', String(h));
     copie.insertAdjacentHTML('afterbegin', `<style>${police}</style>`);
@@ -210,7 +215,7 @@ export async function lireDiapos(racine: HTMLElement): Promise<Diapo[]> {
           if (n.nodeType === 3) {
             const t = n.textContent!.replace(/[ \t\r\n]+/g, ' ');
             const q = getComputedStyle(n.parentElement!);
-            if (t) bouts.push({ texte: t, gras: Number(q.fontWeight) >= 600, couleur: hexa(q.color) ?? '17130C', taille: parseFloat(q.fontSize), serif: /serif 4/i.test(q.fontFamily.split(',')[0]) });
+            if (t) bouts.push({ texte: t, gras: Number(q.fontWeight) >= 600, couleur: hexa(q.color) ?? '17130C', taille: corps(n.parentElement!, q), serif: /serif 4/i.test(q.fontFamily.split(',')[0]) });
           } else if (n instanceof Element && getComputedStyle(n).display !== 'none') {
             /* La pastille d'une légende : un carré de couleur sans texte. */
             const q = getComputedStyle(n);
@@ -229,7 +234,7 @@ export async function lireDiapos(racine: HTMLElement): Promise<Diapo[]> {
         const dernier = [...e.childNodes].find((n) => n.nodeType === 3 ? n.textContent!.trim() : n.textContent!.trim());
         if (dernier) portee.setStartBefore(dernier);
         const v = portee.getBoundingClientRect();
-        const ligne = v.height < parseFloat(s.fontSize) * 2;
+        const ligne = v.height < corps(e, s) * 2;
         const aligne = s.textAlign === 'right' ? 'r' : s.textAlign === 'center' ? 'ctr' : 'l';
         const b = aligne === 'l' ? { ...boite(v), l: ligne && !puce ? v.width : r.right - parseFloat(s.paddingRight) - v.left } : { ...boite(r), y: v.top - o.top, h: v.height };
         if (puce) { b.x -= puce; b.l += puce; }

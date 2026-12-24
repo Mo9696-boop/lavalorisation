@@ -50,6 +50,17 @@ function Enseigne({ nom }: { nom: string }) {
   return <><path className="l" d="M456 28V6" /><path style={f('#c0b6e4')} d="M456 6l28 9-28 10z" /><rect style={f('#6b5bb0')} x="240" y="86" width="200" height="32" rx="4" /><text x="340" y="109" fontSize={Math.min(21, 184 / (t.length * 0.58))}>{t}</text></>;
 }
 
+/** La même image, toute en couleurs et sans clic : la couverture des documents. */
+export function SceneFixe({ p }: { p: Projet }) {
+  const labo = p.nature === 'recherche' || (!p.nature && p.resultat.trl !== null);
+  return (
+    <div className="scene doc-scene"><svg viewBox="36 0 620 256" width="620" height="256" role="img" aria-label={labo ? 'Dessin d’un laboratoire' : 'Dessin d’une boutique'}>
+      <path className="sol" d="M44 246H648" />
+      {ORDRE.map((cle) => <g key={cle} className="est-pleine">{cle === 'dossier' ? <Enseigne nom={p.nom} /> : cle === 'idee' || cle === 'ventes' ? (labo ? LABO : BOUTIQUE)[cle] : COMMUN[cle]}</g>)}
+    </svg></div>
+  );
+}
+
 export function Scene({ p, l, ici, neuve, ouvrir }: { p: Projet; l: Etape[]; ici?: CleEtape; neuve?: CleEtape; ouvrir: (cle: CleEtape) => void }) {
   const labo = p.nature === 'recherche'; const lieu = labo ? 'laboratoire' : 'boutique';
   const n = l.filter((e) => e.finie).length;

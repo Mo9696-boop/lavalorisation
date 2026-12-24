@@ -25,10 +25,10 @@ export function GrapheTresorerie({ sans, avec, largeur, hauteur }: { sans: Resul
     series={[{ ...CONF, valeurs: sans.mois.map((m) => m.tresorerie) }, ...(diff ? [{ ...TOUS, valeurs: avec.mois.map((m) => m.tresorerie) }] : [])]} />;
 }
 const trimestres = (r: Resultat) => Array.from({ length: 12 }, (_, i) => r.mois.slice(i * 3, i * 3 + 3));
-export function GrapheRevenus({ r, largeur }: { r: Resultat; largeur?: number }) {
+export function GrapheRevenus({ r, largeur, hauteur }: { r: Resultat; largeur?: number; hauteur?: number }) {
   const T = trimestres(r);
   const s = (f: (m: Resultat['mois'][number]) => number) => T.map((l) => l.reduce((x, m) => x + f(m), 0));
-  return <Colonnes titre="Ventes encaissées et dépenses" unite="en euros, par trimestre" largeur={largeur} noms={T.map((l) => moisCourt(l[0].date))}
+  return <Colonnes titre="Ventes encaissées et dépenses" unite="en euros, par trimestre" largeur={largeur} hauteur={hauteur} noms={T.map((l) => moisCourt(l[0].date))}
     series={[{ nom: 'Ventes encaissées', valeurs: s((m) => m.encaisse), couleur: TEINTES[0] }, { nom: 'Dépenses payées', valeurs: s((m) => m.decaissements), couleur: TEINTES[1] }]} />;
 }
 export function GrapheCouts({ r, largeur }: { r: Resultat; largeur?: number }) {

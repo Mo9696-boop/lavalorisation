@@ -71,7 +71,7 @@ test('plusieurs façons de vendre : chacune a son prix, et toutes comptent', () 
   const [a, b] = p.finance.revenus; Object.assign(a, { prix: 100, volume: 10, debut: 1 });
   const prix = QUESTIONS.find((q) => q.cle === 'prix')!; assert.ok(!prix.repondu(p), 'il manque le prix de la deuxième'); Object.assign(b, { prix: 500, volume: 2, debut: 1 }); assert.ok(prix.repondu(p));
   assert.equal(simuler(entreeDe(p), 'confirmes').mois[0].facture, 2000); assert.equal(reponseA('vente', p), 'Abonnement, Prestation'); assert.match(reponseA('prix', p), /Abonnement : 100.€ × 10 ; Prestation : 500.€ × 2/);
-  const t = JSON.stringify(sections('dossier', contexte(p, p.documents.dossier))); assert.match(t, /2 sources de revenus/); assert.match(t, /Prestation au prix de 500.€/);
+  const t = JSON.stringify(sections('dossier', contexte(p, p.documents.dossier))); assert.match(t, /2 sources de revenus/); assert.match(t, /"titre":"Prestation","gros":"500.€"/);
   assert.equal(conseil('vente', p), RICHES.vente.selon!.prestation); basculerVente(p, 'abonnement'); assert.deepEqual(p.finance.revenus.map((r) => [r.modele, r.prix]), [['prestation', 500]], 'l’autre garde son prix');
 });
 test('plusieurs clients : le premier est le principal, et ses réponses restent si on l’enlève', () => {
@@ -112,7 +112,7 @@ test('les réponses facultatives arrivent dans le dossier', () => {
   const s = { ...neuf.segment(), nom: 'Les hôtels de 50 chambres', frequence: 'Tous les jours', consequence: 'Du temps perdu', acheteur: 'La direction' }; p.segments.push(s); poserActuel(p, 'Un cahier'); poserLimites(p, 'Trop lent');
   p.proposition.benefice = 'de suivre chaque panne'; p.proposition.approche = 'une application partagée'; p.canevas.canaux = ['Mon réseau', 'Un site internet']; p.risques.push({ ...neuf.risque(), titre: 'Un retard technique', reponse: 'Réduire la première version' });
   const t = JSON.stringify(sections('dossier', contexte(p, p.documents.dossier)));
-  for (const x of ['Vigie SAS', 'tous les jours', 'du temps perdu', 'Acheteur : la direction', 'Un cahier', 'Trop lent', 'Pour les hôtels de 50 chambres, notre solution permet de suivre chaque panne', 'mon réseau et un site internet', 'Un retard technique', 'Réduire la première version']) assert.ok(t.includes(x), x);
+  for (const x of ['Vigie SAS', 'Tous les jours', 'Du temps perdu', 'Acheteur : la direction', 'Un cahier', 'Trop lent', 'Pour les hôtels de 50 chambres, notre solution permet de suivre chaque panne', 'mon réseau et un site internet', 'Un retard technique', 'Réduire la première version']) assert.ok(t.includes(x), x);
 });
 
 /* ---------- L'argent : la phrase suit les chiffres saisis ---------- */

@@ -1,7 +1,7 @@
 /** Vue « Studio de présentation » : schémas du projet, documents, versions. */
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { docVide, donneesSeules, empreinte, nouvelId, type DocConfig, type Format, type Projet } from './modele.ts';
-import { contexte, FORMATS, sousTitreDe, sections, sectionsChoisies, texteDe } from './documents.ts';
+import { contexte, FORMATS, sousTitreDe, sections, sectionsChoisies, reecrivables, sujetsAbsents, texteDe } from './documents.ts';
 import { Avis, Bloc, Case, Choix, Texte, Vide, useAtelier } from './champs.tsx';
 import { Canevas, Chemin, Gantt, Maturite, Organigramme, Trl } from './schemas.tsx';
 import { useLargeur } from './graphes.tsx';
@@ -107,8 +107,9 @@ export function Studio() {
   const toutes = c ? sections(format, c) : [];
   const ordre = c ? [...sectionsChoisies(format, { ...c, cfg: { ...cfg, masquees: [] } })] : [];
   const bouger = (id: string, s: -1 | 1) => C((x) => { const l = ordre.map((y) => y.id); const i = l.indexOf(id); const j = i + s; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; x.ordre = l; });
-  const textes = c ? sectionsChoisies(format, c).flatMap((s) => s.blocs.flatMap((b) => (b.t === 'p' ? [{ s: s.titre, cle: `${format}.${b.cle}`, genere: b.texte }] : []))) : [];
+  const textes = c ? sectionsChoisies(format, c).flatMap((s) => reecrivables(s).map((b) => ({ s: b.dit ?? s.titre, cle: `${format}.${b.cle}`, genere: b.texte }))) : [];
   const perimes = textes.filter((t) => texteDe(cfg, t.cle, t.genere).perime);
+  const absents = c && format !== 'feuille' ? sujetsAbsents(c.p) : [];
   const versions = p.versions.filter((v) => v.format === format);
   return (
     <>
@@ -125,6 +126,7 @@ export function Studio() {
         <>
           <Bloc titre={`${FORMATS[format].nom}, version ${inst.numero}`} intro={`Données du ${dateLongue(inst.date)}. ${n ? pluriel(n, estDiapo(format) ? 'diapositive' : 'page') : ''}`}>
             {change && <Avis ton="attention"><b>Vos données ont changé depuis cette version.</b> Le document garde les anciennes jusqu’à ce que vous l’actualisiez. Vos textes réécrits seront conservés. <button type="button" className="ate-btn" onClick={figer}>Actualiser le document</button></Avis>}
+            {absents.length > 0 && <Avis>Le document ne parle que de ce que vous avez rempli. Vous pouvez encore y ajouter : {absents.join(', ')}.</Avis>}
             {perimes.length > 0 && <Avis ton="attention">{pluriel(perimes.length, 'texte réécrit ne correspond', 'textes réécrits ne correspondent')} plus aux données : {perimes.map((t) => t.s).join(', ')}. Relisez dans « Textes ».</Avis>}
             <div className="ate-boutons">
               <button type="button" className="ate-btn ate-btn--fort" disabled={!n || toutes.length === 0} onClick={() => zone.current && imprimer(zone.current, format, `${p.nom || 'Projet'} - ${FORMATS[format].nom} - v${inst.numero}`)}>Télécharger le PDF</button>

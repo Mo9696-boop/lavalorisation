@@ -13,10 +13,12 @@ import { A_RENSEIGNER, dateCourte, euros, moisCourt, moisLong, pluriel } from '.
 export type Aller = (m: CleModule) => void;
 const court = (t: string, n = 150) => (t.length > n ? `${t.slice(0, n).replace(/\s+\S*$/, '')}…` : t);
 
-export function Chemin({ p, aller }: { p: Projet; aller?: Aller }) {
+/** `doc` : dans un document, ce qui n'a pas de réponse n'est pas montré. */
+export function Chemin({ p, aller, doc = false }: { p: Projet; aller?: Aller; doc?: boolean }) {
+  const l = etapesPour(p).filter((e) => !doc || e.texte);
   return (
-    <ol className="sc-chemin">
-      {etapesPour(p).map((e, i) => {
+    <ol className="sc-chemin" style={doc ? { gridTemplateColumns: `repeat(${l.length}, minmax(0, 1fr))` } : undefined}>
+      {l.map((e, i) => {
         const corps = (<><span className="sc-n">{i + 1}</span><b>{e.titre}</b><span className={e.texte ? '' : 'sc-vide'}>{e.texte ? court(e.texte) : A_RENSEIGNER}</span></>);
         return <li key={e.titre} className={e.texte ? 'est-plein' : ''}>{aller ? <button type="button" onClick={() => aller(e.module)}>{corps}</button> : <div>{corps}</div>}</li>;
       })}
@@ -58,16 +60,16 @@ export function dimensions(p: Projet): { nom: string; niveau: 0 | 1 | 2; dit: st
     },
     {
       nom: 'Finances', module: 'finances', niveau: conf > 0 && p.finance.tresorerieInitiale !== null ? 2 : p.finance.financements.length || p.finance.depenses.length ? 1 : 0,
-      dit: p.finance.financements.length || p.finance.depenses.length ? `${pluriel(conf, 'financement confirmé', 'financements confirmés')}, ${pluriel(autres, 'non confirmé', 'non confirmés')}.` : '',
+      dit: !p.finance.financements.length && p.finance.depenses.length ? 'Dépenses chiffrées, aucun financement noté.' : p.finance.financements.length ? `${pluriel(conf, 'financement confirmé', 'financements confirmés')}, ${pluriel(autres, 'non confirmé', 'non confirmés')}.` : '',
       reste: p.finance.tresorerieInitiale === null ? 'La trésorerie de départ.' : conf === 0 ? 'Une première réponse de financeur.' : '',
     },
   ];
 }
 const NIVEAUX = ['Non renseigné', 'Commencé', 'Documenté'];
-export function Maturite({ p, aller }: { p: Projet; aller?: Aller }) {
+export function Maturite({ p, aller, doc = false }: { p: Projet; aller?: Aller; doc?: boolean }) {
   return (
     <ul className="sc-maturite">
-      {dimensions(p).map((d) => (
+      {dimensions(p).filter((d) => !doc || d.niveau > 0).map((d) => (
         <li key={d.nom}>
           <div className="sc-mat-tete">
             {aller ? <button type="button" className="ate-lien" onClick={() => aller(d.module)}>{d.nom}</button> : <b>{d.nom}</b>}
@@ -107,8 +109,8 @@ function Carte({ m, debut }: { m: Membre; debut: string }) {
   return (
     <div className={`sc-membre sc-membre--${m.statut}`}>
       <b>{m.role || 'Rôle à préciser'}</b>
-      <span>{m.statut === 'a-pourvoir' ? 'Non attribué' : m.nom || (m.statut === 'prevu' ? 'Recrutement prévu' : 'Nom non renseigné')}</span>
-      <small>{m.statut === 'prevu' ? `À partir de ${moisLong(dateDuMois(debut, m.debut))}` : STATUTS_MEMBRE[m.statut]}{m.temps < 100 && m.statut !== 'a-pourvoir' ? ` · ${m.temps} %` : ''}</small>
+      <span>{m.statut === 'a-pourvoir' ? 'Non attribué' : m.nom || (m.statut === 'prevu' ? 'Recrutement prévu' : 'Personne en place')}</span>
+      <small>{m.statut === 'prevu' ? `À partir de ${moisLong(dateDuMois(debut, m.debut))}` : STATUTS_MEMBRE[m.statut]}{m.temps < 100 && m.statut !== 'a-pourvoir' ? ` · ${m.temps} %` : ''}</small>
     </div>
   );
 }
@@ -143,12 +145,13 @@ export function blocsCanevas(p: Projet): Record<(typeof BLOCS_CANEVAS)[number], 
   if (!c.valeur.length && p.proposition.benefice) c.valeur = [p.proposition.benefice];
   return c;
 }
-export function Canevas({ p }: { p: Projet }) {
+export function Canevas({ p, doc = false }: { p: Projet; doc?: boolean }) {
   const c = blocsCanevas(p);
+  const libre = doc && BLOCS_CANEVAS.some((b) => !c[b].length);
   return (
-    <div className="sc-canevas">
-      {BLOCS_CANEVAS.map((b) => (
-        <div key={b} style={{ gridArea: b }}>
+    <div className={`sc-canevas${libre ? ' sc-canevas--libre' : ''}`}>
+      {BLOCS_CANEVAS.filter((b) => !libre || c[b].length).map((b) => (
+        <div key={b} style={libre ? undefined : { gridArea: b }}>
           <b>{BLOCS[b].nom}</b>
           {c[b].length ? <ul>{c[b].map((t, i) => <li key={i}>{t}</li>)}</ul> : <p className="sc-vide">{A_RENSEIGNER}</p>}
         </div>
