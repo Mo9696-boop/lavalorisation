@@ -682,3 +682,10 @@
 .par-riche .ate-jauge { width: 8rem; flex: none; background: var(--n-700); }
 .par-riche .ate-jauge i { background: var(--n-0); }
 .par-suite .ate-lien { color: var(--n-0); }
+
+/* Le nom du projet : le titre de l'atelier, au milieu, souligné */
+.ate-barre { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--e-4); padding-bottom: var(--e-5, 1.5rem); }
+.ate-projet { display: grid; justify-items: center; gap: var(--e-3); max-width: 100%; text-align: center; }
+.ate-projet b { font: 800 clamp(2rem, 5cqi, 3rem) / 1.2 var(--f-titre); letter-spacing: -0.02em; text-wrap: balance; text-decoration: underline; text-decoration-color: var(--primaire); text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.ate-projet span { font-size: 1rem; }
+.ate-boutons { justify-content: center; }
