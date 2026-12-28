@@ -171,7 +171,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   /* Se former, Comparer les aides : pages .astro sans paramètre. */
   ajouter('carriere/se-former', { titre: 'Se former à la valorisation', section: titreMenu('carriere') });
-  ajouter('financement/comparer', { titre: 'Comparer les aides', section: financement.titre });
+  ajouter('financement/comparer', { titre: 'Comparer des aides', section: financement.titre });
 
   /* À propos (src/pages/a-propos.astro). */
   ajouter('a-propos', { titre: 'À propos', chapo: 'Mohamad Al Hajj, docteur en oncologie, à l’origine de LaValorisation.com.' });
