@@ -6,7 +6,7 @@
  * Règle zéro : la date et le lieu sont ceux du site officiel de
  * l'organisateur, ouvert le 28 décembre 2026. Un événement dont le site
  * officiel n'affiche pas encore les dates 2027 n'est pas dans la liste
- * (European Deeptech Week, VivaTech, Rendez-vous Carnot, congrès du Réseau
+ * (European Deeptech Week, Rendez-vous Carnot, congrès du Réseau
  * C.U.R.I.E. : pages lues ou refusées ce jour-là, sans date 2027).
  * Les événements passés disparaissent seuls dans le navigateur.
  */
@@ -16,8 +16,9 @@ export const LU_LE = '28 décembre 2026';
 export const THEMES = {
   deeptech: 'Deeptech et création d’entreprise',
   sante: 'Santé et biotechnologies',
+  numerique: 'Numérique et IA',
   industrie: 'Industrie et matériaux',
-  environnement: 'Environnement et mer',
+  environnement: 'Énergie et environnement',
   metier: 'Transfert de technologie',
 } as const;
 export type Theme = keyof typeof THEMES;
@@ -39,16 +40,70 @@ export interface Evenement {
 
 export const EVENEMENTS: Evenement[] = [
   {
+    id: 'blue-day-algues-2027', nom: 'Blue Day : les algues là où on ne les attend pas', debut: '2027-01-08', fin: '2027-01-08',
+    lieu: 'Rennes', ville: 'Rennes', theme: 'environnement',
+    ce: 'Une journée du Pôle Mer Bretagne Atlantique consacrée aux usages inattendus des algues.',
+    site: 'https://www.pole-mer-bretagne-atlantique.com/',
+  },
+  {
+    id: 'sival-2027', nom: 'SIVAL', debut: '2027-01-12', fin: '2027-01-14',
+    lieu: 'Parc des Expositions', ville: 'Angers', theme: 'environnement',
+    ce: 'Le salon international des techniques de productions végétales.',
+    site: 'https://www.sival-angers.com/',
+  },
+  {
+    id: 'forum-atlantique-2027', nom: 'Forum stratégique de l’Atlantique', debut: '2027-01-15', fin: '2027-01-15',
+    lieu: 'Le Quartz', ville: 'Brest', theme: 'environnement',
+    ce: 'Une rencontre organisée par les Pôles Mer, la FMES et Le Télégramme.',
+    site: 'https://www.pole-mer-bretagne-atlantique.com/',
+  },
+  {
     id: 'deeptech-tour-nantes-2027', nom: 'Deeptech Tour, étape de Nantes', debut: '2027-01-19', fin: '2027-01-19',
     lieu: 'Halle 6, Nantes Université', ville: 'Nantes', theme: 'deeptech',
     ce: 'La tournée de Bpifrance réunit chercheurs, start-up, industriels et investisseurs d’un territoire. Huit étapes sont prévues jusqu’en décembre 2027.',
     site: 'https://evenements.bpifrance.fr/e/deeptech-tour-2026',
   },
   {
+    id: 'atelier-mer-sete-2027', nom: 'Atelier : financer son innovation en Occitanie', debut: '2027-01-19', fin: '2027-01-19',
+    lieu: 'Sète', ville: 'Sète', theme: 'environnement',
+    ce: 'Un après-midi du Pôle Mer Méditerranée sur les aides à l’innovation dans la région.',
+    site: 'https://polemermediterranee.com/evenements/',
+  },
+  {
+    id: 'hyvolution-2027', nom: 'Hyvolution Paris', debut: '2027-01-19', fin: '2027-01-21',
+    lieu: 'Paris Expo, Porte de Versailles', ville: 'Paris', theme: 'environnement',
+    ce: 'Le salon international de l’hydrogène, organisé avec France Hydrogène.',
+    site: 'https://paris.hyvolution.com/fr',
+  },
+  {
     id: 'atlanpole-collaborer-2027', nom: 'Oser collaborer avec la recherche en 2027', debut: '2027-01-22', fin: '2027-01-22',
     lieu: 'Atelier d’Atlanpole', ville: 'Nantes', theme: 'metier',
     ce: 'Un atelier où des chercheurs, des entrepreneurs et des acteurs de la valorisation croisent leurs regards.',
     site: 'https://www.atlanpole.fr/evenements/',
+  },
+  {
+    id: 'forum-innovation-sante-2027', nom: 'Forum d’innovation en santé', debut: '2027-01-22', fin: '2027-01-22',
+    lieu: 'PariSanté Campus', ville: 'Paris', theme: 'sante',
+    ce: 'Une conférence de France Biotech sur la souveraineté sanitaire européenne et le numérique.',
+    site: 'https://france-biotech.fr/agenda/23947/',
+  },
+  {
+    id: 'atelier-mer-la-seyne-2027', nom: 'Atelier : les bases de la levée de fonds', debut: '2027-01-26', fin: '2027-01-26',
+    lieu: 'Base Ifremer, Brégaillon', ville: 'La Seyne-sur-Mer', theme: 'environnement',
+    ce: 'Un après-midi du Pôle Mer Méditerranée sur le financement privé.',
+    site: 'https://polemermediterranee.com/evenements/',
+  },
+  {
+    id: 'pharmapack-2027', nom: 'Pharmapack Europe', debut: '2027-01-27', fin: '2027-01-28',
+    lieu: 'Paris Expo, Porte de Versailles', ville: 'Paris', theme: 'sante',
+    ce: 'Le salon européen de l’emballage pharmaceutique et de l’administration des médicaments.',
+    site: 'https://www.pharmapackeurope.com/',
+  },
+  {
+    id: 'photonics-west-2027', nom: 'SPIE Photonics West', debut: '2027-01-30', fin: '2027-02-04',
+    lieu: 'San Francisco', ville: 'San Francisco', pays: 'États-Unis', theme: 'industrie',
+    ce: 'Congrès et exposition d’optique et de photonique.',
+    site: 'https://spie.org/',
   },
   {
     id: 'tech-fest-2027', nom: 'tech&fest', debut: '2027-02-03', fin: '2027-02-04',
@@ -63,10 +118,46 @@ export const EVENEMENTS: Evenement[] = [
     site: 'https://www.oceanbtob.com/',
   },
   {
+    id: 'autm-2027', nom: 'Congrès annuel de l’AUTM', debut: '2027-02-21', fin: '2027-02-24',
+    lieu: 'San Diego', ville: 'San Diego', pays: 'États-Unis', theme: 'metier',
+    ce: 'La rencontre annuelle de l’association américaine des professionnels du transfert de technologie.',
+    site: 'https://autm.net/',
+  },
+  {
+    id: 'salon-agriculture-2027', nom: 'Salon International de l’Agriculture', debut: '2027-02-27', fin: '2027-03-07',
+    lieu: 'Paris Expo, Porte de Versailles', ville: 'Paris', theme: 'environnement',
+    ce: 'Neuf jours de rencontres avec le monde agricole.',
+    site: 'https://www.salon-agriculture.com/fr-FR',
+  },
+  {
+    id: '4yfn-2027', nom: '4YFN', debut: '2027-03-01', fin: '2027-03-04',
+    lieu: 'Fira Gran Via', ville: 'Barcelone', pays: 'Espagne', theme: 'deeptech',
+    ce: 'Le rendez-vous des start-up et des investisseurs, au même endroit et aux mêmes dates que le congrès mondial du mobile.',
+    site: 'https://www.4yfn.com/',
+  },
+  {
     id: 'jec-world-2027', nom: 'JEC World', debut: '2027-03-02', fin: '2027-03-04',
     lieu: 'Paris Nord Villepinte', ville: 'Villepinte', theme: 'industrie',
     ce: 'Le salon international des matériaux composites, de l’aéronautique au bâtiment.',
     site: 'https://www.jec-world.events/',
+  },
+  {
+    id: 'incyber-2027', nom: 'Forum INCYBER Europe', debut: '2027-03-09', fin: '2027-03-11',
+    lieu: 'Lille Grand Palais', ville: 'Lille', theme: 'numerique',
+    ce: 'Le forum européen de la cybersécurité.',
+    site: 'https://europe.forum-incyber.com/',
+  },
+  {
+    id: 'seanergy-2027', nom: 'Seanergy', debut: '2027-03-10', fin: '2027-03-11',
+    lieu: 'Montpellier', ville: 'Montpellier', theme: 'environnement',
+    ce: 'Éolien en mer, houle, courants et solaire flottant : le forum des énergies marines.',
+    site: 'https://www.seanergy-forum.com/',
+  },
+  {
+    id: 'minalogic-2027', nom: 'Minalogic Business Meetings', debut: '2027-03-11', fin: '2027-03-11',
+    lieu: 'Grenoble', ville: 'Grenoble', theme: 'numerique',
+    ce: 'La convention d’affaires du pôle du numérique en Auvergne-Rhône-Alpes.',
+    site: 'https://www.minalogic.com/',
   },
   {
     id: 'global-industrie-2027', nom: 'Global Industrie', debut: '2027-03-15', fin: '2027-03-18',
@@ -75,10 +166,52 @@ export const EVENEMENTS: Evenement[] = [
     site: 'https://www.global-industrie.com/',
   },
   {
+    id: 'cim-2027', nom: 'Congrès International de Métrologie', debut: '2027-03-15', fin: '2027-03-18',
+    lieu: 'Lyon', ville: 'Lyon', theme: 'industrie',
+    ce: 'Quatre jours sur la mesure et ses usages dans l’industrie et la recherche.',
+    site: 'https://www.cfmetrologie.com/fr/',
+  },
+  {
+    id: 'dataquitaine-2027', nom: 'Dataquitaine', debut: '2027-03-17', fin: '2027-03-18',
+    lieu: 'Université de Bordeaux le 17, Kedge à Talence le 18', ville: 'Bordeaux', theme: 'numerique',
+    ce: 'Dixième édition de la rencontre régionale sur les données et l’intelligence artificielle.',
+    site: 'https://www.dataquitaine.org/',
+  },
+  {
     id: 'forum-labo-paris-2027', nom: 'Forum LABO Paris', debut: '2027-03-23', fin: '2027-03-25',
     lieu: 'Paris Expo, Porte de Versailles', ville: 'Paris', theme: 'sante',
     ce: 'Le salon de la filière du laboratoire. Ses Trophées de l’Innovation récompensent des produits et des services utiles à la recherche et à l’analyse.',
     site: 'https://www.forumlabo.com/',
+  },
+  {
+    id: 'techinnov-2027', nom: 'Techinnov', debut: '2027-03-23', fin: '2027-03-23',
+    lieu: 'Parc Floral de Paris', ville: 'Paris', theme: 'deeptech',
+    ce: 'Une journée de rendez-vous d’affaires planifiés autour de l’innovation.',
+    site: 'https://www.techinnov.events/',
+  },
+  {
+    id: 'west-data-festival-2027', nom: 'West Data Festival', debut: '2027-03-23', fin: '2027-03-25',
+    lieu: 'Laval', ville: 'Laval', theme: 'numerique',
+    ce: 'Conférences, ateliers et retours d’expérience sur les données et l’intelligence artificielle.',
+    site: 'https://www.westdatafestival.fr/',
+  },
+  {
+    id: 'dijinnov-2027', nom: 'Dij’Innov Connect', debut: '2027-03-31', fin: '2027-03-31',
+    lieu: 'Dijon', ville: 'Dijon', theme: 'metier',
+    ce: 'Le rendez-vous des coopérations de recherche et développement, annoncé par la SATT Sayens.',
+    site: 'https://www.sayens.fr/',
+  },
+  {
+    id: 'paris-space-week-2027', nom: 'Paris Space Week', debut: '2027-03-31', fin: '2027-04-01',
+    lieu: 'Paris', ville: 'Paris', theme: 'industrie',
+    ce: 'Le rendez-vous d’affaires de la filière spatiale.',
+    site: 'https://www.paris-space-week.com/',
+  },
+  {
+    id: 'bepositive-2027', nom: 'BePOSITIVE', debut: '2027-03-31', fin: '2027-04-02',
+    lieu: 'Eurexpo Lyon', ville: 'Lyon', theme: 'environnement',
+    ce: 'Le salon de la transition énergétique.',
+    site: 'https://www.bepositive-events.com/',
   },
   {
     id: 'bio-europe-spring-2027', nom: 'BIO-Europe Spring', debut: '2027-04-05', fin: '2027-04-07',
@@ -87,10 +220,52 @@ export const EVENEMENTS: Evenement[] = [
     site: 'https://informaconnect.com/bioeurope-spring/',
   },
   {
+    id: 'hannover-messe-2027', nom: 'Hannover Messe', debut: '2027-04-05', fin: '2027-04-08',
+    lieu: 'Hanovre', ville: 'Hanovre', pays: 'Allemagne', theme: 'industrie',
+    ce: 'Le grand salon allemand de l’industrie.',
+    site: 'https://www.hannovermesse.de/en/',
+  },
+  {
+    id: 'b-to-health-2027', nom: 'B to Health', debut: '2027-04-06', fin: '2027-04-06',
+    lieu: 'Stade Gaston-Gérard', ville: 'Dijon', theme: 'sante',
+    ce: 'Rendez-vous d’affaires, conférences et présentations de start-up en santé.',
+    site: 'https://btohealth.fr/',
+  },
+  {
+    id: 'investival-2027', nom: 'LSX Investival Europe', debut: '2027-04-06', fin: '2027-04-08',
+    lieu: 'Eurexpo Lyon', ville: 'Lyon', theme: 'sante',
+    ce: 'Levée de fonds et investissement en biotechnologie. Le 6 avril est réservé aux entreprises des sciences de la vie.',
+    site: 'https://informaconnect.com/investival-europe/',
+  },
+  {
     id: 'forum-atlanpole-2027', nom: 'Forum Atlanpole', debut: '2027-04-15', fin: '2027-04-15',
     lieu: 'Saint-Herblain', ville: 'Saint-Herblain', theme: 'deeptech',
     ce: 'Le rendez-vous annuel de la technopole Atlanpole, près de Nantes.',
     site: 'https://www.atlanpole.fr/evenements/',
+  },
+  {
+    id: 'forum-clara-2027', nom: 'Forum de la recherche en cancérologie', debut: '2027-04-20', fin: '2027-04-21',
+    lieu: 'Isara, Agrapole', ville: 'Lyon', theme: 'sante',
+    ce: 'Le Cancéropôle CLARA réunit chercheurs, soignants et acteurs de l’innovation et de la valorisation.',
+    site: 'https://www.canceropole-clara.com/',
+  },
+  {
+    id: 'skin-summit-2027', nom: 'Skin Summit', debut: '2027-04-22', fin: '2027-04-23',
+    lieu: 'Antibes', ville: 'Antibes', theme: 'sante',
+    ce: 'Deux jours d’Eurobiomed sur l’immuno-dermatologie.',
+    site: 'https://www.eurobiomed.org/communaute/evenements/',
+  },
+  {
+    id: 'changenow-2027', nom: 'ChangeNOW', debut: '2027-04-26', fin: '2027-04-28',
+    lieu: 'Grand Palais', ville: 'Paris', theme: 'environnement',
+    ce: 'Un sommet qui présente des solutions pour la planète à des investisseurs et à des entreprises.',
+    site: 'https://www.changenow.world/join-changenow-2027/',
+  },
+  {
+    id: 'go-entrepreneurs-paris-2027', nom: 'Go Entrepreneurs Paris', debut: '2027-04-28', fin: '2027-04-29',
+    lieu: 'Plenitude Arena', ville: 'Paris', theme: 'deeptech',
+    ce: 'L’ancien Salon des Entrepreneurs, pour créer et développer une entreprise.',
+    site: 'https://www.go-entrepreneurs.com/',
   },
   {
     id: 'astp-2027', nom: 'Conférence annuelle de l’ASTP', debut: '2027-05-19', fin: '2027-05-21',
@@ -111,16 +286,112 @@ export const EVENEMENTS: Evenement[] = [
     site: 'https://hello-tomorrow.org/',
   },
   {
+    id: 'south-summit-2027', nom: 'South Summit', debut: '2027-06-02', fin: '2027-06-04',
+    lieu: 'Madrid', ville: 'Madrid', pays: 'Espagne', theme: 'deeptech',
+    ce: 'Une rencontre entre start-up, investisseurs et grandes entreprises.',
+    site: 'https://www.southsummit.io/',
+  },
+  {
+    id: 'expobiogaz-2027', nom: 'Expobiogaz', debut: '2027-06-02', fin: '2027-06-03',
+    lieu: 'Reims Expo', ville: 'Reims', theme: 'environnement',
+    ce: 'Le salon du biogaz et du gaz renouvelable.',
+    site: 'https://www.expobiogaz.com/fr',
+  },
+  {
+    id: 'bio-convention-2027', nom: 'BIO International Convention', debut: '2027-06-07', fin: '2027-06-10',
+    lieu: 'Philadelphie', ville: 'Philadelphie', pays: 'États-Unis', theme: 'sante',
+    ce: 'Le grand congrès américain des biotechnologies.',
+    site: 'https://convention.bio.org/',
+  },
+  {
+    id: 'eacr-2027', nom: 'Congrès de l’EACR', debut: '2027-06-14', fin: '2027-06-17',
+    lieu: 'Bilbao', ville: 'Bilbao', pays: 'Espagne', theme: 'sante',
+    ce: 'Le congrès de l’association européenne de recherche sur le cancer.',
+    site: 'https://www.eacr.org/congress',
+  },
+  {
+    id: 'siae-2027', nom: 'Salon du Bourget', debut: '2027-06-14', fin: '2027-06-20',
+    lieu: 'Parc des Expositions', ville: 'Le Bourget', theme: 'industrie',
+    ce: 'Aéronautique et espace. Les quatre premiers jours sont réservés aux professionnels.',
+    site: 'https://www.siae.fr/infos-pratiques/',
+  },
+  {
+    id: 'france-quantum-2027', nom: 'France Quantum', debut: '2027-06-15', fin: '2027-06-15',
+    lieu: 'Station F', ville: 'Paris', theme: 'deeptech',
+    ce: 'Laboratoires, start-up et industriels de l’écosystème quantique français réunis pendant une journée.',
+    site: 'https://www.francequantum.fr/',
+  },
+  {
+    id: 'vivatech-2027', nom: 'VivaTech', debut: '2027-06-16', fin: '2027-06-19',
+    lieu: 'Paris Expo, Porte de Versailles', ville: 'Paris', theme: 'deeptech',
+    ce: 'Start-up, grandes entreprises et investisseurs, avec des défis et des prix pour les start-up.',
+    site: 'https://vivatech.com/',
+  },
+  {
+    id: 'laser-photonics-2027', nom: 'Laser World of Photonics', debut: '2027-06-22', fin: '2027-06-25',
+    lieu: 'Munich', ville: 'Munich', pays: 'Allemagne', theme: 'industrie',
+    ce: 'Le salon de la photonique, avec un espace consacré aux technologies quantiques.',
+    site: 'https://world-of-photonics.com/en/',
+  },
+  {
+    id: 'sifer-2027', nom: 'SIFER', debut: '2027-06-22', fin: '2027-06-24',
+    lieu: 'Lille Grand Palais', ville: 'Lille', theme: 'industrie',
+    ce: 'Le salon de l’industrie ferroviaire.',
+    site: 'https://www.sifer-expo.com/',
+  },
+  {
+    id: 'medinov-2027', nom: 'Medi’Nov Connection', debut: '2027-06-30', fin: '2027-07-01',
+    lieu: 'Centre de Congrès', ville: 'Lyon', theme: 'sante',
+    ce: 'Le rendez-vous des acteurs du dispositif médical, avec exposition et conférences.',
+    site: 'https://www.medinov-connection.com/',
+  },
+  {
+    id: 'techbbq-2027', nom: 'TechBBQ', debut: '2027-09-08', fin: '2027-09-09',
+    lieu: 'Bella Center', ville: 'Copenhague', pays: 'Danemark', theme: 'deeptech',
+    ce: 'Un rassemblement de fondateurs et de start-up technologiques.',
+    site: 'https://techbbq.dk/',
+  },
+  {
+    id: 'space-2027', nom: 'SPACE', debut: '2027-09-14', fin: '2027-09-16',
+    lieu: 'Parc Expo', ville: 'Rennes', theme: 'environnement',
+    ce: 'Le salon international de l’élevage.',
+    site: 'https://www.space.fr/',
+  },
+  {
     id: 'sido-lyon-2027', nom: 'SIDO Lyon', debut: '2027-09-15', fin: '2027-09-16',
     lieu: 'Eurexpo Lyon', ville: 'Lyon', theme: 'industrie',
     ce: 'Un salon sur les objets connectés, l’intelligence artificielle, la robotique et la réalité étendue au service des entreprises.',
     site: 'https://www.sido-lyon.com/',
   },
   {
+    id: '3d-print-2027', nom: '3D PRINT Lyon', debut: '2027-09-15', fin: '2027-09-16',
+    lieu: 'Eurexpo Lyon', ville: 'Lyon', theme: 'industrie',
+    ce: 'L’impression 3D et la fabrication additive, avec un concours de start-up.',
+    site: 'https://www.3dprint-exhibition-lyon.com/',
+  },
+  {
+    id: 'go-entrepreneurs-lyon-2027', nom: 'Go Entrepreneurs Lyon', debut: '2027-09-23', fin: '2027-09-23',
+    lieu: 'La Sucrière', ville: 'Lyon', theme: 'deeptech',
+    ce: 'L’étape lyonnaise de l’ancien Salon des Entrepreneurs.',
+    site: 'https://www.go-entrepreneurs.com/',
+  },
+  {
+    id: 'big-data-ai-2027', nom: 'Big Data & AI Paris', debut: '2027-09-29', fin: '2027-09-30',
+    lieu: 'Paris Expo, Porte de Versailles', ville: 'Paris', theme: 'numerique',
+    ce: 'Le salon professionnel des données et de l’intelligence artificielle.',
+    site: 'https://www.bigdataparis.com/',
+  },
+  {
     id: 'big-2027', nom: 'BIG', debut: '2027-10-05', fin: '2027-10-05',
     lieu: 'Accor Arena', ville: 'Paris', theme: 'deeptech',
     ce: 'Le grand rassemblement des entrepreneurs organisé par Bpifrance, avec des centaines d’ateliers et de conférences.',
     site: 'https://big.bpifrance.fr/',
+  },
+  {
+    id: 'sommet-elevage-2027', nom: 'Sommet de l’Élevage', debut: '2027-10-05', fin: '2027-10-08',
+    lieu: 'Clermont-Ferrand', ville: 'Clermont-Ferrand', theme: 'environnement',
+    ce: 'Le salon de l’élevage durable, ouvert aux visiteurs professionnels du monde entier.',
+    site: 'https://www.sommet-elevage.fr/',
   },
   {
     id: 'pollutec-2027', nom: 'Pollutec', debut: '2027-10-12', fin: '2027-10-15',
@@ -135,6 +406,36 @@ export const EVENEMENTS: Evenement[] = [
     site: 'https://www.cosmetic-360.com/',
   },
   {
+    id: 'produrable-2027', nom: 'Produrable', debut: '2027-10-13', fin: '2027-10-14',
+    lieu: 'Palais des Congrès', ville: 'Paris', theme: 'environnement',
+    ce: 'La rencontre des acteurs de l’économie durable, avec un pavillon de start-up.',
+    site: 'https://www.produrable.com/',
+  },
+  {
+    id: 'bio-europe-2027', nom: 'BIO-Europe', debut: '2027-10-25', fin: '2027-10-27',
+    lieu: 'Stockholmsmässan', ville: 'Stockholm', pays: 'Suède', theme: 'sante',
+    ce: 'Des rendez-vous de partenariat entre biotechs, laboratoires pharmaceutiques et investisseurs.',
+    site: 'https://informaconnect.com/bioeurope/',
+  },
+  {
+    id: 'web-summit-2027', nom: 'Web Summit', debut: '2027-11-08', fin: '2027-11-11',
+    lieu: 'Lisbonne', ville: 'Lisbonne', pays: 'Portugal', theme: 'numerique',
+    ce: 'Une grande conférence technologique, avec start-up et investisseurs.',
+    site: 'https://websummit.com/',
+  },
+  {
+    id: 'cphi-2027', nom: 'CPHI Frankfurt', debut: '2027-11-09', fin: '2027-11-11',
+    lieu: 'Messe Frankfurt', ville: 'Francfort', pays: 'Allemagne', theme: 'sante',
+    ce: 'Le salon mondial de l’industrie pharmaceutique.',
+    site: 'https://www.cphi.com/europe/',
+  },
+  {
+    id: 'medica-2027', nom: 'MEDICA et COMPAMED', debut: '2027-11-15', fin: '2027-11-18',
+    lieu: 'Düsseldorf', ville: 'Düsseldorf', pays: 'Allemagne', theme: 'sante',
+    ce: 'Deux salons en même temps : les technologies médicales, et les composants pour les fabriquer.',
+    site: 'https://www.medica-tradefair.com/',
+  },
+  {
     id: 'biofit-2027', nom: 'BioFIT', debut: '2027-11-30', fin: '2027-12-01',
     lieu: 'Lille', ville: 'Lille', theme: 'sante',
     ce: 'Des rendez-vous entre recherche publique et industrie des sciences de la vie : partenariats et financements de premiers stades.',
@@ -145,6 +446,18 @@ export const EVENEMENTS: Evenement[] = [
     lieu: 'Lille', ville: 'Lille', theme: 'sante',
     ce: 'Partenariats et investissements dans les dispositifs médicaux, le diagnostic et la santé numérique.',
     site: 'https://www.medfit-event.com/',
+  },
+  {
+    id: 'wne-2027', nom: 'World Nuclear Exhibition', debut: '2027-12-07', fin: '2027-12-09',
+    lieu: 'Paris Nord Villepinte', ville: 'Villepinte', theme: 'environnement',
+    ce: 'Le salon mondial du nucléaire civil.',
+    site: 'https://www.world-nuclear-exhibition.com/',
+  },
+  {
+    id: 'energaia-2027', nom: 'EnerGaïa', debut: '2027-12-14', fin: '2027-12-15',
+    lieu: 'Parc des Expositions', ville: 'Montpellier', theme: 'environnement',
+    ce: 'Le forum professionnel des énergies renouvelables.',
+    site: 'https://www.energaia.fr/',
   },
 ];
 

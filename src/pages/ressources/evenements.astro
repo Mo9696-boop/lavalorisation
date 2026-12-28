@@ -39,6 +39,12 @@ const abonnements = [
         <label><input type="radio" name="theme" value="" checked /><span>Tous</span></label>
         {themes.map((t) => (<label><input type="radio" name="theme" value={t} /><span>{THEMES[t]}</span></label>))}
       </fieldset>
+      <fieldset>
+        <legend>Pays</legend>
+        <label><input type="radio" name="pays" value="" checked /><span>Tous</span></label>
+        <label><input type="radio" name="pays" value="fr" /><span>France</span></label>
+        <label><input type="radio" name="pays" value="autre" /><span>Autres pays</span></label>
+      </fieldset>
     </form>
     <p class="evt__nb donnee" id="evt-nb" aria-live="polite">{liste.length} événements à venir</p>
 
@@ -50,7 +56,7 @@ const abonnements = [
             {m.liste.map((e) => {
               const ag = agendaDe(e);
               return (
-                <li class="evt__carte" id={e.id} data-theme={e.theme} data-date-fin={e.fin} data-si-passee="retirer">
+                <li class="evt__carte" id={e.id} data-theme={e.theme} data-pays={e.pays ? 'autre' : 'fr'} data-date-fin={e.fin} data-si-passee="retirer">
                   <p class="evt__date"><time datetime={e.debut}>{joursDe(e)}</time></p>
                   <div class="evt__corps">
                     <h3 class="evt__nom">{e.nom}</h3>
@@ -101,16 +107,18 @@ const abonnements = [
   if (form && nb) {
     form.hidden = false;
     const filtrer = () => {
-      const theme = String(new FormData(form).get('theme') ?? '');
+      const f = new FormData(form);
+      const theme = String(f.get('theme') ?? '');
+      const pays = String(f.get('pays') ?? '');
       let n = 0;
       document.querySelectorAll<HTMLElement>('.evt__carte').forEach((c) => {
-        c.hidden = theme !== '' && c.dataset.theme !== theme;
+        c.hidden = (theme !== '' && c.dataset.theme !== theme) || (pays !== '' && c.dataset.pays !== pays);
         if (!c.hidden) n += 1;
       });
       document.querySelectorAll<HTMLElement>('[data-mois]').forEach((m) => {
         m.hidden = !m.querySelector('.evt__carte:not([hidden])');
       });
-      nb.textContent = `${n} événement${n > 1 ? 's' : ''} à venir`;
+      nb.textContent = n === 0 ? 'Aucun événement avec ces choix. Changez de thème ou de pays.' : `${n} événement${n > 1 ? 's' : ''} à venir`;
     };
     form.addEventListener('change', filtrer);
     window.addEventListener('pageshow', filtrer);
@@ -128,6 +136,10 @@ const abonnements = [
   .evt__carte[hidden],
   .evt__mois[hidden] {
     display: none;
+  }
+  .evt__filtres {
+    display: grid;
+    gap: var(--e-4);
   }
   .evt__filtres fieldset {
     display: flex;

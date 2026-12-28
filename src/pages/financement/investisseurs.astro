@@ -7,19 +7,20 @@
  */
 import SectionPage from '../../layouts/SectionPage.astro';
 import { ARCHITECTURE } from '../../lib/architecture';
-import { LU_LE, NATIONAUX, NB_INVESTISSEURS, REGIONAUX, REGIONS_COUVERTES, SECTEURS, STADES_INVEST } from '../../lib/investisseurs';
+import { LU_LE, NATIONAUX, NB_INVESTISSEURS, REGIONAUX, REGIONS_COUVERTES, RESEAUX, SECTEURS, STADES_INVEST } from '../../lib/investisseurs';
 
 const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
 const cat = menu.categories.find((c) => c.slug === 'investisseurs')!;
 const groupes = [
   { cle: 'regionaux', titre: 'Fonds régionaux', intro: 'Ils investissent dans les entreprises installées dans leur région.', liste: REGIONAUX },
   { cle: 'nationaux', titre: 'Fonds sans limite de région', intro: 'Leur page officielle ne les limite pas à une région française.', liste: NATIONAUX },
+  { cle: 'reseaux', titre: 'Réseaux de business angels', intro: 'Des particuliers qui investissent leur propre argent, en groupe, au tout début de l’entreprise.', liste: RESEAUX },
 ];
 ---
 
 <SectionPage
   titre={cat.titre}
-  description={`${NB_INVESTISSEURS} fonds qui entrent au capital de jeunes entreprises innovantes. Pour chacun : ce qu’il finance, à quel moment, et le montant quand il le publie.`}
+  description={`${NB_INVESTISSEURS} fonds et réseaux qui entrent au capital de jeunes entreprises innovantes. Pour chacun : ce qu’il finance, à quel moment, et le montant quand il le publie.`}
   fil={[{ href: '/financement', label: menu.titre }]}
   vt="vt-investisseurs"
   gabarit={false}
@@ -31,6 +32,10 @@ const groupes = [
     </p>
 
     <form class="inv__filtres" id="inv-filtres" aria-label="Filtrer les investisseurs" hidden>
+      <label class="inv__cherche">
+        <span>Nom ou mot-clé</span>
+        <input type="search" name="mot" autocomplete="off" />
+      </label>
       <label>
         <span>Domaine</span>
         <select name="secteur">
@@ -91,12 +96,12 @@ const groupes = [
         </section>
       ))
     }
-    <p class="inv__vide" id="inv-vide" hidden>Aucun fonds de la liste ne réunit ces critères. Retirez un filtre pour élargir.</p>
+    <p class="inv__vide" id="inv-vide" hidden>Aucun investisseur de la liste ne réunit ces critères. Retirez un filtre pour élargir.</p>
 
     <section class="inv__groupe" aria-labelledby="inv-aussi">
       <h2 class="titre-bloc" id="inv-aussi">Aussi pour entrer au capital</h2>
       <ul class="inv__aussi">
-        <li><a href="/financement/dispositif/france-angels-business-angels">Les business angels</a> : des particuliers qui investissent leur argent, souvent en groupe.</li>
+        <li><a href="/financement/dispositif/france-angels-business-angels">Les business angels</a> : comment les approcher, et le réseau de votre région.</li>
         <li><a href="/financement/dispositif/bpifrance-oc-french-tech-seed">French Tech Seed</a> : Bpifrance complète un premier tour déjà apporté par des investisseurs privés.</li>
         <li><a href="/organisation/investisseur-eic-fund">EIC Fund</a> : le fonds du Conseil européen de l’innovation.</li>
         <li><a href="/creer-votre-entreprise">Créer votre entreprise</a> : préparer un dossier et une présentation avant de les contacter.</li>
@@ -118,12 +123,15 @@ const groupes = [
     form.hidden = false;
     const cartes = [...document.querySelectorAll<HTMLElement>('.inv__carte')];
     const groupes = [...document.querySelectorAll<HTMLElement>('[data-groupe]')];
+    const simple = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const textes = new Map(cartes.map((c) => [c, simple(c.textContent ?? '')]));
     const filtrer = () => {
       const f = new FormData(form);
       const secteur = String(f.get('secteur') ?? '');
       const stade = String(f.get('stade') ?? '');
       const region = String(f.get('region') ?? '');
       const recherche = f.get('recherche') !== null;
+      const mots = simple(String(f.get('mot') ?? '')).split(/\s+/).filter(Boolean);
       let n = 0;
       for (const c of cartes) {
         const d = c.dataset;
@@ -131,7 +139,8 @@ const groupes = [
           (!secteur || d.secteurs === '*' || (d.secteurs ?? '').split(' ').includes(secteur)) &&
           (!stade || (d.stades ?? '').split(' ').includes(stade)) &&
           (!region || !d.regions || d.regions.split('|').includes(region)) &&
-          (!recherche || d.recherche === '1');
+          (!recherche || d.recherche === '1') &&
+          mots.every((m) => textes.get(c)!.includes(m));
         c.hidden = !ok;
         if (ok) n += 1;
       }
@@ -140,6 +149,7 @@ const groupes = [
       vide.hidden = n > 0;
     };
     form.addEventListener('change', filtrer);
+    form.addEventListener('input', filtrer);
     form.addEventListener('submit', (e) => e.preventDefault());
     /* Au retour arrière, le navigateur peut remettre les anciens choix. */
     window.addEventListener('pageshow', filtrer);
@@ -179,6 +189,7 @@ const groupes = [
     gap: var(--e-1);
     font-weight: 700;
   }
+  .inv__filtres input[type='search'],
   .inv__filtres select {
     width: 100%;
     min-height: 44px;
