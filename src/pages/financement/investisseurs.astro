@@ -1,0 +1,300 @@
+---
+/**
+ * /financement/investisseurs — les fonds qui entrent au capital d'une jeune
+ * entreprise issue de la recherche (2026-12-28, demande du propriétaire).
+ * Données et règle de choix : src/lib/investisseurs.ts. Toutes les fiches sont
+ * dans la page ; le script ne fait que filtrer, donc tout se lit sans lui.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { ARCHITECTURE } from '../../lib/architecture';
+import { LU_LE, NATIONAUX, NB_INVESTISSEURS, REGIONAUX, REGIONS_COUVERTES, SECTEURS, STADES_INVEST } from '../../lib/investisseurs';
+
+const menu = ARCHITECTURE.find((m) => m.slug === 'financement')!;
+const cat = menu.categories.find((c) => c.slug === 'investisseurs')!;
+const groupes = [
+  { cle: 'regionaux', titre: 'Fonds régionaux', intro: 'Ils investissent dans les entreprises installées dans leur région.', liste: REGIONAUX },
+  { cle: 'nationaux', titre: 'Fonds sans limite de région', intro: 'Leur page officielle ne les limite pas à une région française.', liste: NATIONAUX },
+];
+---
+
+<SectionPage
+  titre={cat.titre}
+  description={`${NB_INVESTISSEURS} fonds qui entrent au capital de jeunes entreprises innovantes. Pour chacun : ce qu’il finance, à quel moment, et le montant quand il le publie.`}
+  fil={[{ href: '/financement', label: menu.titre }]}
+  vt="vt-investisseurs"
+  gabarit={false}
+>
+  <div class="inv" data-pagefind-body>
+    <p class="inv__rappel">
+      Un investisseur ne prête pas : il achète une part de votre entreprise et devient votre associé. L’<b>amorçage</b> est
+      le premier tour de financement ; la <b>série A</b> vient ensuite, quand le produit a ses premiers clients ou ses premiers résultats.
+    </p>
+
+    <form class="inv__filtres" id="inv-filtres" aria-label="Filtrer les investisseurs" hidden>
+      <label>
+        <span>Domaine</span>
+        <select name="secteur">
+          <option value="">Tous les domaines</option>
+          {Object.entries(SECTEURS).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Moment</span>
+        <select name="stade">
+          <option value="">Tous les moments</option>
+          {Object.entries(STADES_INVEST).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>Région de l’entreprise</span>
+        <select name="region">
+          <option value="">Toutes les régions</option>
+          {REGIONS_COUVERTES.map((r) => <option value={r}>{r}</option>)}
+        </select>
+      </label>
+      <label class="inv__case">
+        <input type="checkbox" name="recherche" />
+        <span>Crée des sociétés avec des laboratoires, ou travaille avec eux</span>
+      </label>
+    </form>
+    <p class="inv__nb donnee" id="inv-nb" aria-live="polite">{NB_INVESTISSEURS} investisseurs</p>
+
+    {
+      groupes.map((g) => (
+        <section class="inv__groupe" data-groupe aria-labelledby={`inv-${g.cle}`}>
+          <h2 class="titre-bloc" id={`inv-${g.cle}`}>{g.titre}</h2>
+          <p class="inv__intro">{g.intro}</p>
+          <ul class="inv__liste">
+            {g.liste.map((i) => (
+              <li
+                class="inv__carte"
+                id={i.id}
+                data-secteurs={i.tousSecteurs ? '*' : i.secteurs.join(' ')}
+                data-stades={i.stades.join(' ')}
+                data-regions={i.regions.join('|')}
+                data-recherche={i.recherche ? '1' : undefined}
+              >
+                <h3 class="inv__nom">{i.nom}</h3>
+                <p class="inv__ce">{i.ce}</p>
+                <dl class="inv__faits">
+                  {i.ticket && (<div><dt>Montant</dt><dd>{i.ticket}</dd></div>)}
+                  {i.stades.length > 0 && (<div><dt>Moment</dt><dd>{i.stades.map((s) => STADES_INVEST[s]).join(', ')}</dd></div>)}
+                  {(i.tousSecteurs || i.secteurs.length > 0) && (<div><dt>Domaines</dt><dd>{i.tousSecteurs ? 'Sans domaine imposé' : i.secteurs.map((s) => SECTEURS[s]).join(', ')}</dd></div>)}
+                  {i.regions.length > 0 && (<div><dt>Région</dt><dd>{i.regions.join(', ')}</dd></div>)}
+                </dl>
+                <p class="inv__liens">
+                  <a href={i.source} target="_blank" rel="noopener">Voir la page officielle<span class="sr-only"> de {i.nom} (nouvel onglet)</span></a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="inv__vide" id="inv-vide" hidden>Aucun fonds de la liste ne réunit ces critères. Retirez un filtre pour élargir.</p>
+
+    <section class="inv__groupe" aria-labelledby="inv-aussi">
+      <h2 class="titre-bloc" id="inv-aussi">Aussi pour entrer au capital</h2>
+      <ul class="inv__aussi">
+        <li><a href="/financement/dispositif/france-angels-business-angels">Les business angels</a> : des particuliers qui investissent leur argent, souvent en groupe.</li>
+        <li><a href="/financement/dispositif/bpifrance-oc-french-tech-seed">French Tech Seed</a> : Bpifrance complète un premier tour déjà apporté par des investisseurs privés.</li>
+        <li><a href="/organisation/investisseur-eic-fund">EIC Fund</a> : le fonds du Conseil européen de l’innovation.</li>
+        <li><a href="/creer-votre-entreprise">Créer votre entreprise</a> : préparer un dossier et une présentation avant de les contacter.</li>
+      </ul>
+    </section>
+
+    <p class="inv__verif donnee">
+      Informations lues sur les pages officielles le {LU_LE}. Quand un fonds ne publie pas son montant, ses domaines ou le moment où il investit,
+      la ligne est absente. Être dans cette liste n’est ni une recommandation ni un conseil d’investissement.
+    </p>
+  </div>
+</SectionPage>
+
+<script>
+  const form = document.getElementById('inv-filtres') as HTMLFormElement | null;
+  const nb = document.getElementById('inv-nb');
+  const vide = document.getElementById('inv-vide');
+  if (form && nb && vide) {
+    form.hidden = false;
+    const cartes = [...document.querySelectorAll<HTMLElement>('.inv__carte')];
+    const groupes = [...document.querySelectorAll<HTMLElement>('[data-groupe]')];
+    const filtrer = () => {
+      const f = new FormData(form);
+      const secteur = String(f.get('secteur') ?? '');
+      const stade = String(f.get('stade') ?? '');
+      const region = String(f.get('region') ?? '');
+      const recherche = f.get('recherche') !== null;
+      let n = 0;
+      for (const c of cartes) {
+        const d = c.dataset;
+        const ok =
+          (!secteur || d.secteurs === '*' || (d.secteurs ?? '').split(' ').includes(secteur)) &&
+          (!stade || (d.stades ?? '').split(' ').includes(stade)) &&
+          (!region || !d.regions || d.regions.split('|').includes(region)) &&
+          (!recherche || d.recherche === '1');
+        c.hidden = !ok;
+        if (ok) n += 1;
+      }
+      for (const g of groupes) g.hidden = !g.querySelector('.inv__carte:not([hidden])');
+      nb.textContent = `${n} investisseur${n > 1 ? 's' : ''}`;
+      vide.hidden = n > 0;
+    };
+    form.addEventListener('change', filtrer);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    /* Au retour arrière, le navigateur peut remettre les anciens choix. */
+    window.addEventListener('pageshow', filtrer);
+    filtrer();
+  }
+</script>
+
+<style>
+  .inv {
+    padding-block: var(--e-6) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .inv__rappel {
+    max-width: 72ch;
+    margin: 0 0 var(--e-8);
+    padding: var(--e-4) var(--e-5);
+    border-left: var(--trait) solid var(--encre);
+    background: var(--n-50);
+    line-height: var(--i-prose);
+  }
+  .inv__filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--e-4);
+    padding: var(--e-5);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .inv__filtres[hidden],
+  .inv__carte[hidden],
+  .inv__groupe[hidden] {
+    display: none;
+  }
+  .inv__filtres label {
+    display: grid;
+    gap: var(--e-1);
+    font-weight: 700;
+  }
+  .inv__filtres select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 var(--e-3);
+    border: 1.5px solid var(--bordure-champ);
+    border-radius: var(--r-1, 4px);
+    background: var(--n-0);
+    color: var(--texte);
+    font: inherit;
+    font-weight: 400;
+  }
+  .inv__filtres .inv__case {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
+    min-height: 44px;
+    font-weight: 400;
+  }
+  .inv__case input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+  .inv__nb {
+    margin: var(--e-4) 0 0;
+  }
+  .inv__groupe .titre-bloc {
+    margin: var(--e-10) 0 var(--e-2);
+  }
+  .inv__intro {
+    margin: 0 0 var(--e-5);
+    color: var(--texte-2);
+    line-height: var(--i-prose);
+  }
+  .inv__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--e-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .inv__carte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-3);
+    padding: var(--e-5);
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    scroll-margin-top: 6rem;
+  }
+  .inv__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .inv__ce {
+    margin: 0;
+    line-height: var(--i-prose);
+  }
+  .inv__faits {
+    display: grid;
+    gap: var(--e-2);
+    margin: 0;
+    padding-top: var(--e-3);
+    border-top: 1px solid var(--n-300);
+    font-size: var(--t-sm);
+  }
+  .inv__faits div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--e-2);
+  }
+  .inv__faits dt {
+    color: var(--texte-2);
+  }
+  .inv__faits dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .inv__liens {
+    margin: auto 0 0;
+  }
+  .inv__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-family: var(--f-titre);
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .inv__vide {
+    margin: var(--e-6) 0 0;
+  }
+  .inv__aussi {
+    display: grid;
+    gap: var(--e-3);
+    max-width: 72ch;
+    margin: var(--e-4) 0 0;
+    padding: 0;
+    list-style: none;
+    line-height: var(--i-prose);
+  }
+  .inv__aussi a {
+    font-weight: 700;
+    color: var(--primaire-texte);
+  }
+  .inv__verif {
+    max-width: 80ch;
+    margin: var(--e-10) 0 0;
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+    line-height: var(--i-prose);
+  }
+</style>

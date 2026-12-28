@@ -402,6 +402,14 @@ export const ARCHITECTURE: Menu[] = [
         page: true,
       },
       {
+        slug: 'investisseurs',
+        titre: 'Investisseurs',
+        chapo: 'Les fonds qui entrent au capital d’une jeune entreprise, par domaine, moment et région.',
+        accent: S5,
+        sous: [],
+        page: true,
+      },
+      {
         slug: 'theses',
         titre: 'Financer une thèse',
         chapo: 'Les financements qui paient une thèse, rangés par organisme.',
@@ -560,6 +568,7 @@ export const ARCHITECTURE: Menu[] = [
       { slug: 'prime-inventeur', titre: 'Combien touche l’inventeur ?', chapo: 'Simulateur de la prime d’intéressement et de la prime au brevet d’un agent public inventeur.', accent: RES, sous: [], lien: '/ressources/prime-inventeur' },
       { slug: 'start-up-de-la-recherche', titre: 'Start-up de la recherche', chapo: 'La liste du ministère, par établissement, région, résultat transféré et état.', accent: RES, sous: [], lien: '/ressources/start-up-de-la-recherche' },
       { slug: 'trouver-un-partenaire', titre: 'Trouver un partenaire', chapo: 'Une entreprise en Europe, une technologie issue d’un laboratoire, ou une équipe pour un projet de recherche.', accent: RES, sous: [], lien: '/ressources/trouver-un-partenaire' },
+      { slug: 'evenements', titre: 'Événements', chapo: 'Les salons, congrès et ateliers pour rencontrer une entreprise, un investisseur ou un professionnel du transfert.', accent: RES, sous: [], lien: '/ressources/evenements' },
       { slug: 'contrats-types', titre: 'Contrats-types', chapo: 'Les modèles officiels pour collaborer avec une entreprise, protéger un échange, concéder une licence ou monter un consortium.', accent: RES, sous: [], lien: '/ressources/contrats-types' },
       { slug: 'formation', titre: 'Se former', chapo: 'Les cours gratuits de l’Académie de l’OMPI et les formations du Réseau C.U.R.I.E.', accent: RES, sous: [], page: true },
     ],

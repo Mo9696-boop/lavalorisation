@@ -18,6 +18,7 @@ import LigneRessource from './LigneRessource.astro';
 import ChaineRessources from './ChaineRessources.astro';
 import { famillesPeuplees, toutesLesRessources, urlFamille } from '../../lib/ressources';
 import { NB_CONTRATS } from '../../lib/contrats-types';
+import { aVenirDe } from '../../lib/evenements';
 import { NB_PISTES } from '../../lib/partenaires';
 import { readFileSync } from 'node:fs';
 /* Le nombre affiché vient du fichier de l'annuaire (outils-routine/startups.mjs). */
@@ -73,6 +74,15 @@ const peuplees = await famillesPeuplees();
                   </svg>
                   <span class="choix__question">Quelles start-up sont nées de la recherche ?</span>
                   <span class="choix__nb donnee">{NB_STARTUPS.toLocaleString('fr-FR')}<span class="sr-only"> start-up</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="choix__q" href="/ressources/evenements">
+                  <svg class="choix__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M13 14h3" />
+                  </svg>
+                  <span class="choix__question">Quels salons et congrès arrivent bientôt ?</span>
+                  <span class="choix__nb donnee">{aVenirDe(new Date()).length}<span class="sr-only"> événements</span></span>
                 </a>
               </li>
               <li>

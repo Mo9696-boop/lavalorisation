@@ -1,0 +1,295 @@
+---
+/**
+ * /ressources/evenements — l'agenda des salons, congrès et rencontres de la
+ * valorisation (2026-12-28, demande du propriétaire). Données et règle de
+ * choix : src/lib/evenements.ts. Un événement passé est retiré dans le
+ * navigateur (`data-date-fin`), sans attendre la prochaine publication.
+ */
+import SectionPage from '../../layouts/SectionPage.astro';
+import { agendaDe, aVenirDe, joursDe, lieuDe, LU_LE, moisDe, THEMES, type Theme } from '../../lib/evenements';
+
+const liste = aVenirDe(new Date());
+const mois = [...new Set(liste.map((e) => e.debut.slice(0, 7)))].map((m) => ({
+  cle: m,
+  titre: moisDe(`${m}-01`),
+  liste: liste.filter((e) => e.debut.startsWith(m)),
+}));
+const themes = (Object.keys(THEMES) as Theme[]).filter((t) => liste.some((e) => e.theme === t));
+const HTTPS = 'https://lavalorisation.com/evenements.ics';
+const WEBCAL = 'webcal://lavalorisation.com/evenements.ics';
+const NOM = 'Événements de la valorisation — LaValorisation.com';
+const abonnements = [
+  { nom: 'Google Agenda', href: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(WEBCAL)}` },
+  { nom: 'Outlook.com', href: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(HTTPS)}&name=${encodeURIComponent(NOM)}` },
+  { nom: 'Outlook professionnel', href: `https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(HTTPS)}&name=${encodeURIComponent(NOM)}` },
+  { nom: 'Apple Calendrier', href: WEBCAL },
+];
+---
+
+<SectionPage
+  titre="Événements"
+  description="Les salons, congrès et ateliers où un chercheur peut rencontrer une entreprise, un investisseur ou un professionnel du transfert. Filtrez par thème et ajoutez les dates utiles à votre agenda."
+  fil={[{ href: '/ressources', label: 'Ressources' }]}
+  gabarit={false}
+>
+  <div class="evt" data-pagefind-body>
+    <form class="evt__filtres" id="evt-filtres" hidden>
+      <fieldset>
+        <legend>Thème</legend>
+        <label><input type="radio" name="theme" value="" checked /><span>Tous</span></label>
+        {themes.map((t) => (<label><input type="radio" name="theme" value={t} /><span>{THEMES[t]}</span></label>))}
+      </fieldset>
+    </form>
+    <p class="evt__nb donnee" id="evt-nb" aria-live="polite">{liste.length} événements à venir</p>
+
+    {
+      mois.map((m) => (
+        <section class="evt__mois" data-mois aria-labelledby={`evt-${m.cle}`}>
+          <h2 class="evt__mois-titre" id={`evt-${m.cle}`}>{m.titre}</h2>
+          <ul class="evt__liste">
+            {m.liste.map((e) => {
+              const ag = agendaDe(e);
+              return (
+                <li class="evt__carte" id={e.id} data-theme={e.theme} data-date-fin={e.fin} data-si-passee="retirer">
+                  <p class="evt__date"><time datetime={e.debut}>{joursDe(e)}</time></p>
+                  <div class="evt__corps">
+                    <h3 class="evt__nom">{e.nom}</h3>
+                    <p class="evt__lieu">{lieuDe(e)}</p>
+                    <p class="evt__ce">{e.ce}</p>
+                    <p class="evt__liens">
+                      <a class="evt__site" href={e.site} target="_blank" rel="noopener">Site officiel<span class="sr-only"> : {e.nom} (nouvel onglet)</span></a>
+                      <a href={ag.google} target="_blank" rel="noopener">Ajouter à Google Agenda<span class="sr-only"> : {e.nom} (nouvel onglet)</span></a>
+                      <a href={ag.outlook} target="_blank" rel="noopener">Ajouter à Outlook<span class="sr-only"> : {e.nom} (nouvel onglet)</span></a>
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+
+    <section class="evt__abo" aria-labelledby="evt-abo">
+      <h2 id="evt-abo">Toutes ces dates dans votre agenda</h2>
+      <p>Abonnez votre agenda à cette liste : les événements ajoutés ou corrigés sur le site y arrivent seuls.</p>
+      <ul>
+        {abonnements.map((l) => (
+          <li>
+            <a class="presse evt__bouton" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+              {l.nom}{l.href.startsWith('http') && <span class="sr-only"> (nouvel onglet)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Pour les dates limites des aides, voyez le <a href="/financement/calendrier">calendrier des appels</a>.
+      </p>
+    </section>
+
+    <p class="evt__verif donnee">
+      Dates et lieux lus sur les sites officiels le {LU_LE}. Un organisateur peut les modifier : relisez son site avant de réserver un billet.
+    </p>
+  </div>
+</SectionPage>
+
+<script>
+  import { masquerDatesPassees } from '../../scripts/dates-passees';
+  masquerDatesPassees();
+  const form = document.getElementById('evt-filtres') as HTMLFormElement | null;
+  const nb = document.getElementById('evt-nb');
+  if (form && nb) {
+    form.hidden = false;
+    const filtrer = () => {
+      const theme = String(new FormData(form).get('theme') ?? '');
+      let n = 0;
+      document.querySelectorAll<HTMLElement>('.evt__carte').forEach((c) => {
+        c.hidden = theme !== '' && c.dataset.theme !== theme;
+        if (!c.hidden) n += 1;
+      });
+      document.querySelectorAll<HTMLElement>('[data-mois]').forEach((m) => {
+        m.hidden = !m.querySelector('.evt__carte:not([hidden])');
+      });
+      nb.textContent = `${n} événement${n > 1 ? 's' : ''} à venir`;
+    };
+    form.addEventListener('change', filtrer);
+    window.addEventListener('pageshow', filtrer);
+    filtrer();
+  }
+</script>
+
+<style>
+  .evt {
+    max-width: 60rem;
+    padding-block: var(--e-6) var(--e-16);
+    font-family: var(--f-texte);
+  }
+  .evt__filtres[hidden],
+  .evt__carte[hidden],
+  .evt__mois[hidden] {
+    display: none;
+  }
+  .evt__filtres fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .evt__filtres legend {
+    margin-bottom: var(--e-2);
+    font-weight: 700;
+  }
+  .evt__filtres label {
+    position: relative;
+    cursor: pointer;
+  }
+  .evt__filtres input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .evt__filtres label span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--e-4);
+    border: 1.5px solid var(--encre);
+    border-radius: 999px;
+    background: var(--n-0);
+  }
+  .evt__filtres input:checked + span {
+    background: var(--encre);
+    color: var(--n-0);
+  }
+  .evt__filtres input:focus-visible + span {
+    outline: 3px solid var(--primaire);
+    outline-offset: 2px;
+  }
+  .evt__nb {
+    margin: var(--e-4) 0 0;
+  }
+  .evt__mois-titre {
+    margin: var(--e-10) 0 var(--e-4);
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+  }
+  .evt__mois-titre::first-letter {
+    text-transform: uppercase;
+  }
+  .evt__liste {
+    display: grid;
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .evt__carte {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    border: 1.5px solid var(--n-300);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    overflow: hidden;
+    scroll-margin-top: 6rem;
+  }
+  .evt__date {
+    margin: 0;
+    padding: var(--e-5) var(--e-4);
+    background: var(--n-50);
+    border-right: 1.5px solid var(--n-300);
+    font-family: var(--f-titre);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .evt__corps {
+    display: grid;
+    gap: var(--e-2);
+    padding: var(--e-5);
+  }
+  .evt__corps p {
+    margin: 0;
+  }
+  .evt__nom {
+    margin: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-lg);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .evt__lieu {
+    color: var(--texte-2);
+  }
+  .evt__ce {
+    line-height: var(--i-prose);
+  }
+  .evt__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-1) var(--e-5);
+  }
+  .evt__liens a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--primaire-texte);
+  }
+  .evt__site {
+    font-weight: 700;
+  }
+  .evt__abo {
+    display: grid;
+    gap: var(--e-3);
+    margin-top: var(--e-12);
+    padding: var(--e-6);
+    border: var(--trait) solid var(--encre);
+    border-radius: var(--r-2);
+    background: var(--n-0);
+  }
+  .evt__abo h2,
+  .evt__abo p {
+    margin: 0;
+    line-height: var(--i-prose);
+  }
+  .evt__abo h2 {
+    font-family: var(--f-titre);
+    font-size: var(--t-xl);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .evt__abo ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .evt__bouton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--e-2) var(--e-4);
+    font-family: var(--f-titre);
+    font-weight: 700;
+  }
+  .evt__verif {
+    margin: var(--e-6) 0 0;
+    font-size: var(--t-sm);
+    color: var(--texte-2);
+    line-height: var(--i-prose);
+  }
+  @media (max-width: 40rem) {
+    .evt__carte {
+      grid-template-columns: 1fr;
+    }
+    .evt__date {
+      padding: var(--e-3) var(--e-5);
+      border-right: 0;
+      border-bottom: 1.5px solid var(--n-300);
+    }
+  }
+</style>

@@ -105,6 +105,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
   /* Les pages-outils de Financement : leur titre est celui de l'arborescence. */
   for (const slug of ['trouver', 'calendrier', 'theses', 'parcours'])
     ajouter(`financement/${slug}`, { titre: titreCat(slug), section: financement.titre });
+  for (const slug of ['programmes-des-organismes', 'investisseurs'])
+    ajouter(`financement/${slug}`, { titre: titreCat(slug), section: financement.titre, chapo: financement.categories.find((c) => c.slug === slug)!.chapo });
+
+  /* Les pages de Ressources qui ne sont pas des fiches d'outil (contrats-types,
+     événements, chiffres…) : celles que l'arborescence déclare avec `lien`. */
+  const ressources = ARCHITECTURE.find((m) => m.slug === 'ressources')!;
+  for (const c of ressources.categories)
+    if (c.lien?.startsWith('/ressources/')) ajouter(c.lien.slice(1), { titre: c.titre, section: ressources.titre, chapo: c.chapo });
 
   /* Les dispositifs : nom et stades couverts. */
   for (const e of await getCollection('dispositifs')) {
@@ -160,6 +168,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
   /* Créer votre entreprise (src/pages/creer-votre-entreprise.astro). */
   ajouter('creer-votre-entreprise', { titre: 'Créer votre entreprise', chapo: 'Construisez votre projet, explorez vos scénarios et préparez votre dossier.' });
   ajouter('creer-votre-entreprise/atelier', { titre: 'Créer votre entreprise', chapo: 'L’atelier : projet, simulations, feuille de route et documents.' });
+
+  /* Se former, Comparer les aides : pages .astro sans paramètre. */
+  ajouter('carriere/se-former', { titre: 'Se former à la valorisation', section: titreMenu('carriere') });
+  ajouter('financement/comparer', { titre: 'Comparer les aides', section: financement.titre });
 
   /* À propos (src/pages/a-propos.astro). */
   ajouter('a-propos', { titre: 'À propos', chapo: 'Mohamad Al Hajj, docteur en oncologie, à l’origine de LaValorisation.com.' });
