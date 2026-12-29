@@ -51,11 +51,3 @@ export const PICTOS: Record<string, string> = {
   'animation-nationale':
     '<path class="l" d="M32.0 10.0L32 32M51.1 21.0L32 32M51.1 43.0L32 32M32.0 54.0L32 32M12.9 43.0L32 32M12.9 21.0L32 32"/><path class="l" d="M32.0 10.0 L51.1 21.0 L51.1 43.0 L32.0 54.0 L12.9 43.0 L12.9 21.0z" stroke-dasharray="2 3"/><circle cx="32.0" cy="10.0" r="3.6"/><circle cx="51.1" cy="21.0" r="3.6"/><circle cx="51.1" cy="43.0" r="3.6"/><circle cx="32.0" cy="54.0" r="3.6"/><circle cx="12.9" cy="43.0" r="3.6"/><circle cx="12.9" cy="21.0" r="3.6"/><circle cx="32" cy="32" r="8"/><path class="p" d="M32 25.5 34.2 32 32 38.5 29.8 32z"/>',
 };
-
-/**
- * L'objet en papier d'une famille, sur la page Écosystème (les dessins au trait
- * restent à l'accueil). Images produites par scripts/objets-ecosysteme/.
- */
-export function objetFamille(slug: string): string | null {
-  return slug in PICTOS ? `/media/ecosysteme/${slug}.webp` : null;
-}

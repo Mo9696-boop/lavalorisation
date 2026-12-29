@@ -51,8 +51,6 @@ interface Props {
   couleur?: string | null;
   /** Le dessin d'une famille (contenu SVG, viewBox 64), posé devant le titre. */
   picto?: string | null;
-  /** L'objet en papier d'une famille (480 × 403) : il prend la place du dessin. */
-  image?: string | null;
 }
 const {
   href,
@@ -67,7 +65,6 @@ const {
   grand = false,
   couleur = null,
   picto = null,
-  image = null,
 } = Astro.props;
 
 const teinte = stade
@@ -81,7 +78,7 @@ const teinte = stade
   class:list={[
     'bouton-nav',
     vide ? 'bouton-nav--vide' : 'presse presse--haut',
-    { 'bouton-nav--grand': grand, 'bouton-nav--teinte': couleur && !vide, 'bouton-nav--picto': picto, 'bouton-nav--image': image },
+    { 'bouton-nav--grand': grand, 'bouton-nav--teinte': couleur && !vide, 'bouton-nav--picto': picto },
   ]}
   href={href}
   style={teinte}
@@ -116,7 +113,6 @@ const teinte = stade
       )
     }
   </span>
-  {image && <img class="bouton-nav__image" src={image} width="480" height="403" alt="" decoding="async" />}
   <span class="bouton-nav__fleche" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 12h13M13 6l6 6-6 6" />
@@ -290,49 +286,6 @@ const teinte = stade
   .bouton-nav--grand .bouton-nav__fleche svg {
     width: 30px;
     height: 30px;
-  }
-
-  /* L'objet en papier d'une famille : à droite du texte ; au-dessus quand la
-     carte est étroite. */
-  .bouton-nav--image {
-    grid-template-columns: 10px minmax(0, 1fr) 208px auto;
-    gap: var(--e-3);
-  }
-  .bouton-nav__image {
-    display: block;
-    width: 208px;
-    height: auto;
-    margin: -6px 0;
-  }
-  /* Deux cartes par ligne sur un écran encore étroit : objet plus petit. */
-  @media (min-width: 60rem) and (max-width: 72rem) {
-    .bouton-nav--image {
-      grid-template-columns: 10px minmax(0, 1fr) 150px auto;
-    }
-    .bouton-nav__image {
-      width: 150px;
-    }
-  }
-  @media (max-width: 40rem) {
-    .bouton-nav--image {
-      grid-template-columns: 10px minmax(0, 1fr) auto;
-      grid-template-rows: auto 1fr;
-    }
-    .bouton-nav--image .bouton-nav__barre {
-      grid-row: 1 / 3;
-    }
-    .bouton-nav__image {
-      grid-area: 1 / 2;
-      width: 150px;
-      margin: var(--e-2) 0 calc(-1 * var(--e-5)) calc(-1 * var(--e-3));
-    }
-    .bouton-nav--image .bouton-nav__corps {
-      grid-area: 2 / 2;
-      align-self: start;
-    }
-    .bouton-nav--image .bouton-nav__fleche {
-      grid-area: 1 / 3 / 3 / 4;
-    }
   }
 
   @media (max-width: 40rem) {
