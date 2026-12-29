@@ -1,12 +1,12 @@
 # Cabinet de conseil — repris de la cartographie des cabinets transmise par le propriétaire du site.
-# Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
+# Complété le 2026-12-29 depuis le site officiel. Revérifié le 2026-10-03 (lot cab2) : site officiel ouvert, registre consulté ; seules les valeurs vues sur une source citée sont renseignées.
 id: cabinet-conseil-zaz-ventures
 nom: "Zaz Ventures"
 nom_complet: "Zaz Ventures AG"
 sigle: null
 type: cabinet-conseil
-expertise: []
-secteur: []
+expertise: [financement-public]
+secteur: [deeptech]
 section: innovation
 statut: active
 siren: null
@@ -15,27 +15,33 @@ date_creation: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "Hansmatt 32, 6370 Stans, Suisse"
 chef_de_file: null
 rattachement: null
 nature: "Société anonyme de droit suisse, IDE CHE-341.039.998, siège à Stans"
-ville: []
+ville:
+  - "Stans (Suisse)"
+  - "Bruxelles (Belgique)"
+  - "Londres (Royaume-Uni)"
+  - "Singapour"
 site_web: "https://www.zazventures.com/"
-page_utile: null
+page_utile: "https://www.zazventures.com/services"
 email: null
-telephone: null
+telephone: "+41 31 519 01 09"
 linkedin: null
 perimetre:
   - "EIC Accelerator, Transition, Pathfinder"
   - "Horizon Europe"
+  - "Fonds pour l’innovation (Innovation Fund)"
+  - "Levée de fonds privés"
   - "Deeptech"
   - "Santé et biotech"
-mission: null
+mission: "Aide les start-up, les PME, les centres de recherche et les grands groupes de la deeptech à obtenir des financements publics européens et à lever des fonds privés : choix des guichets, rédaction du dossier, préparation des entretiens et négociation."
 ecosysteme: null
 voies_valorisation: []
 stades: []
 domaines:
-  - "Innovation / investissement"
+  - "Financement de l’innovation"
 effectif: null
 label: null
 label_valide_jusqu_a: null
@@ -47,12 +53,15 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.zazventures.com/
     titre: "Site officiel — Zaz Ventures"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
+  - url: https://www.zazventures.com/contact
+    titre: "Bureaux et coordonnées — Zaz Ventures"
+    consulte_le: 2026-12-29
   - url: https://nw.chregister.ch/cr-portal/auszug/auszug.xhtml?uid=CHE-341.039.998
     titre: "Registre du commerce du canton de Nidwald (Suisse), via Zefix — Zaz Ventures AG, CHE-341.039.998"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
-notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Société suisse, sans entité inscrite au registre français."
-note_publique: "Société suisse, sans entité inscrite au registre français."
+notes: "Complétée le 2026-12-29 (accueil, services, contact). Cabinet de conseil, pas un investisseur : absent de la page Investisseurs. Fiche revérifiée le 2026-10-03 sur le site officiel. Société suisse, sans entité inscrite au registre français."
+note_publique: "Société suisse, sans entité inscrite au registre français. Elle conseille et n’est payée qu’en cas de financement obtenu. Elle déclare avoir obtenu 2 milliards d’euros de financements publics pour ses clients depuis 2014 et présente parmi eux les entreprises Pasqal, C12 et Sonio."
