@@ -336,15 +336,11 @@ const hoteDe = (url: string) => new URL(url).hostname;
           {
             o.statut !== 'active' && (
               <p class="disparue">
-                {o.statut === 'fusionnee' ? 'Structure absorbée' : 'Structure fermée'}
-                {successeur && (
+                {o.statut === 'fusionnee' ? 'Structure absorbée' : 'Structure fermée'}{successeur && (
                   <>
                     {o.statut === 'fusionnee' ? ' par ' : ' ; voir '}
                     <a href={`/organisation/${successeur.id}`}>
-                      {successeur.nom ?? successeur.nom_complet ?? successeur.id}
-                    </a>
-                  </>
-                )}.
+                      {successeur.nom ?? successeur.nom_complet ?? successeur.id}</a></>)}.
               </p>
             )
           }
