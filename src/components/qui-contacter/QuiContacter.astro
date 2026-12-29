@@ -21,7 +21,7 @@ import ResultatQC from './ResultatQC.astro';
 import RechercheSite from './RechercheSite.astro';
 import BullesMots from './BullesMots.astro';
 import { outilQuiContacter } from '../../lib/qui-contacter';
-import { REGIONS_CARTE, CARTE_LARGEUR, CARTE_HAUTEUR } from '../../lib/carte-regions';
+import { REGIONS_RELIEF, RELIEF_LARGEUR, RELIEF_HAUTEUR } from '../../lib/carte-relief';
 
 const outil = await outilQuiContacter();
 const parCle = new Map(outil.questions.map((q) => [q.cle, q]));
@@ -38,7 +38,7 @@ for (const s of outil.situations)
           if (!idsParRegion.has(reg)) idsParRegion.set(reg, new Set());
           idsParRegion.get(reg)!.add(t.id);
         }
-const structuresParRegion = Object.fromEntries(REGIONS_CARTE.map((reg) => [reg.cle, idsParRegion.get(reg.cle)?.size ?? 0]));
+const structuresParRegion = Object.fromEntries(REGIONS_RELIEF.map((reg) => [reg.cle, idsParRegion.get(reg.cle)?.size ?? 0]));
 
 /* Ce que le script doit savoir, et rien de plus. */
 const config = {
@@ -73,12 +73,16 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
         de l'outil qui s'y trouvent. Parcours sans région : « toute la France ».
       */}
       <figure class="qc-carte" data-carte data-etat="neutre" aria-hidden="true">
-        <svg class="qc-carte__svg" viewBox={`0 0 ${CARTE_LARGEUR} ${CARTE_HAUTEUR}`} width={CARTE_LARGEUR} height={CARTE_HAUTEUR} focusable="false">
+        <svg class="qc-carte__svg" viewBox={`0 0 ${RELIEF_LARGEUR} ${RELIEF_HAUTEUR}`} width={RELIEF_LARGEUR} height={RELIEF_HAUTEUR} focusable="false">
+          <image href="/media/carte-france-relief.webp" width={RELIEF_LARGEUR} height={RELIEF_HAUTEUR} />
+          {REGIONS_RELIEF.map((reg) => <path class="qc-carte__region" data-region={reg.cle} data-nom={reg.nom} d={reg.d} />)}
           {
-            REGIONS_CARTE.map((reg) => (
-              <g>
-                {reg.cadre && <rect class="qc-carte__cadre" x={reg.cadre[0]} y={reg.cadre[1]} width={reg.cadre[2]} height={reg.cadre[3]} />}
-                <path class="qc-carte__region" data-region={reg.cle} data-nom={reg.nom} d={reg.d} />
+            REGIONS_RELIEF.map((reg) => (
+              <g class:list={['qc-carte__etiquette', { 'est-dehors': reg.dehors }]} data-etiquette={reg.cle}>
+                <text class="qc-carte__nombre" x={reg.nombre[0]} y={reg.nombre[1]}>{structuresParRegion[reg.cle]}</text>
+                {reg.lignes.map((ligne, k) => (
+                  <text class="qc-carte__libelle" x={reg.texte[0]} y={reg.texte[1] + k * 29}>{ligne}</text>
+                ))}
               </g>
             ))
           }
@@ -86,7 +90,7 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
         <figcaption class="qc-carte__legende">
           <span class="qc-carte__nom" data-carte-nom></span>
           <span class="qc-carte__detail" data-carte-detail></span>
-          <span class="qc-carte__source">Contours&nbsp;: IGN, Admin Express (Licence ouverte). Outre-mer à d’autres échelles.</span>
+          <span class="qc-carte__source">Nombre et hauteur&nbsp;: structures de l’outil dans la région. Contours&nbsp;: IGN, Admin Express (Licence ouverte). Outre-mer à d’autres échelles.</span>
         </figcaption>
       </figure>
       <div class="qc__flux">
@@ -571,6 +575,7 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
     /* ---------- La carte des régions ---------- */
     const carte = racine.querySelector<HTMLElement>('[data-carte]');
     const zones = Array.from(carte?.querySelectorAll<SVGPathElement>('[data-region]') ?? []);
+    const etiquettes = Array.from(carte?.querySelectorAll<SVGGElement>('[data-etiquette]') ?? []);
     const carteNom = carte?.querySelector<HTMLElement>('[data-carte-nom]');
     const carteDetail = carte?.querySelector<HTMLElement>('[data-carte-detail]');
     const structures = (n: number) => `${n} structure${n > 1 ? 's' : ''}`;
@@ -616,6 +621,10 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
       zones.forEach((z) => {
         z.classList.toggle('est-choisie', avecRegion && z.dataset.region === r.region);
         z.classList.toggle('est-survolee', !!survol && z.dataset.region === survol);
+      });
+      etiquettes.forEach((e) => {
+        e.classList.toggle('est-choisie', avecRegion && e.dataset.etiquette === r.region);
+        e.classList.toggle('est-survolee', !!survol && e.dataset.etiquette === survol);
       });
       carteNom.textContent = survol && survol !== r.region ? libelle('region', survol) : nom;
       carteDetail.textContent =
@@ -801,35 +810,61 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
     height: auto;
     overflow: visible;
   }
+  /* L'image porte le relief ; ces zones, par-dessus, ne servent qu'à montrer
+     et à choisir une région. */
   .qc-carte__region {
-    fill: var(--n-100);
-    stroke: var(--encre-2);
-    stroke-width: 1;
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
-  .qc-carte__cadre {
-    fill: none;
-    stroke: var(--encre-4);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
+  .qc-carte__etiquette {
+    pointer-events: none;
+    fill: var(--encre-1);
+    font-family: var(--f-titre);
+    text-anchor: middle;
   }
-  /* Parcours sans région : toute la France, d'un même ton. */
-  .qc-carte[data-etat='national'] .qc-carte__region {
-    fill: var(--n-200);
+  .qc-carte__etiquette.est-dehors {
+    text-anchor: start;
   }
-  /* Une région choisie : elle seule en couleur, les autres s'effacent. */
+  .qc-carte__nombre {
+    font-size: 46px;
+    font-weight: 700;
+  }
+  .est-dehors .qc-carte__nombre {
+    font-size: 36px;
+  }
+  .qc-carte__libelle {
+    font-size: 29px;
+    font-weight: 500;
+  }
+  /* Île-de-France : petite et bleu foncé, donc en blanc et plus serré. */
+  .qc-carte__etiquette[data-etiquette='ile-de-france'] {
+    fill: #fff;
+  }
+  .qc-carte__etiquette[data-etiquette='ile-de-france'] .qc-carte__libelle {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  /* Une région choisie : les autres s'effacent. */
   .qc-carte[data-etat='region'] .qc-carte__region {
     fill: var(--n-50);
-    stroke: var(--encre-4);
+    fill-opacity: 0.66;
+  }
+  .qc-carte[data-etat='region'] .qc-carte__etiquette:not(.est-choisie, .est-survolee) {
+    fill: var(--encre-3);
   }
   .qc-carte .qc-carte__region.est-survolee {
-    fill: var(--n-300);
-    stroke: var(--encre-2);
+    fill: #fff;
+    fill-opacity: 0.22;
+    stroke: var(--encre-1);
   }
   .qc-carte .qc-carte__region.est-choisie {
     fill: var(--primaire);
+    fill-opacity: 0.16;
     stroke: var(--encre-1);
+    stroke-width: 2.5;
   }
   .qc-carte.est-cliquable .qc-carte__region {
     cursor: pointer;
@@ -837,6 +872,7 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
   :global(html.mouvement) .qc-carte__region {
     transition:
       fill 0.25s ease,
+      fill-opacity 0.25s ease,
       stroke 0.25s ease;
   }
   .qc-carte__legende {
@@ -869,6 +905,15 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
     .qc-carte__svg {
       max-height: 32svh;
     }
+    /* Trop petit pour les noms : les nombres seuls ; le nom de la région
+       choisie s'écrit sous la carte. */
+    .qc-carte__libelle {
+      display: none;
+    }
+    .qc-carte__nombre,
+    .est-dehors .qc-carte__nombre {
+      font-size: 64px;
+    }
   }
   /* Ordinateur : la carte, grande, à gauche ; les questions à droite.
      La carte reste centrée dans l'écran pendant qu'on avance. */
@@ -882,14 +927,14 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
       gap: var(--e-8);
       align-items: start;
     }
-    /* Hauteur de la carte = 3/5 de la largeur (colonne) × 600/726 (son dessin),
-       soit 0,496 × (largeur − écart), plus sa légende (≈ 7rem) : elle sert à
+    /* Hauteur de la carte = 3/5 de la largeur (colonne) × 1136/1698 (son
+       dessin), soit 0,401 × (largeur − écart), plus sa légende (≈ 7rem) : elle sert à
        la centrer dans l'écran. */
     .qc-carte {
       position: sticky;
       top: max(
         calc(var(--entete-decalage, 0px) + var(--e-4)),
-        calc(50svh + var(--entete-decalage, 0px) / 2 - (100cqi - var(--e-8)) * 0.248 - 3.5rem)
+        calc(50svh + var(--entete-decalage, 0px) / 2 - (100cqi - var(--e-8)) * 0.2 - 3.5rem)
       );
     }
     .qc-carte__svg {
