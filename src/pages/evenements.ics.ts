@@ -41,19 +41,19 @@ export const GET: APIRoute = () => {
     'X-WR-TIMEZONE:Europe/Paris',
     'REFRESH-INTERVAL;VALUE=DURATION:P1D',
     'X-PUBLISHED-TTL:P1D',
-    ...aVenirDe(auj).flatMap((e) => [
+    ...aVenirDe(auj).flatMap((e) => (e.seances ?? [null]).flatMap((s) => [
       'BEGIN:VEVENT',
-      `UID:${e.id}@lavalorisation.com`,
+      `UID:${e.id}${s ? `-${s}` : ''}@lavalorisation.com`,
       `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${e.debut.replace(/-/g, '')}`,
-      `DTEND;VALUE=DATE:${lendemain(e.fin).replace(/-/g, '')}`,
+      `DTSTART;VALUE=DATE:${(s ?? e.debut).replace(/-/g, '')}`,
+      `DTEND;VALUE=DATE:${lendemain(s ?? e.fin).replace(/-/g, '')}`,
       `SUMMARY:${echapper(e.nom)}`,
       `LOCATION:${echapper(lieuDe(e))}`,
       `DESCRIPTION:${echapper(`${e.ce}\nSite officiel : ${e.site}`)}`,
       `URL:${e.site}`,
       'TRANSP:TRANSPARENT',
       'END:VEVENT',
-    ]),
+    ])),
     'END:VCALENDAR',
   ];
   return new Response(lignes.map(plier).join('\r\n') + '\r\n', {

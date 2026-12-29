@@ -6,7 +6,9 @@
  * navigateur (`data-date-fin`), sans attendre la prochaine publication.
  */
 import SectionPage from '../../layouts/SectionPage.astro';
-import { agendaDe, aVenirDe, joursDe, lieuDe, LU_LE, moisDe, THEMES, type Theme } from '../../lib/evenements';
+import { agendaDe, aVenirDe, joursDe, FORUMS_DOCTEURS, lieuDe, LU_LE, moisDe, THEMES, type Theme } from '../../lib/evenements';
+import { motifDe } from '../../lib/motifs-evenements';
+import { VISUELS } from '../../lib/visuels-evenements';
 
 const liste = aVenirDe(new Date());
 const mois = [...new Set(liste.map((e) => e.debut.slice(0, 7)))].map((m) => ({
@@ -28,7 +30,7 @@ const abonnements = [
 
 <SectionPage
   titre="Événements"
-  description="Les salons, congrès et ateliers où un chercheur peut rencontrer une entreprise, un investisseur ou un professionnel du transfert. Filtrez par thème et ajoutez les dates utiles à votre agenda."
+  description="Les salons, congrès, ateliers et forums où un chercheur peut rencontrer une entreprise, un recruteur, un investisseur ou un professionnel du transfert. Filtrez par thème et ajoutez les dates utiles à votre agenda."
   fil={[{ href: '/ressources', label: 'Ressources' }]}
   gabarit={false}
 >
@@ -55,10 +57,20 @@ const abonnements = [
           <ul class="evt__liste">
             {m.liste.map((e) => {
               const ag = agendaDe(e);
+              const v = VISUELS[e.id];
               return (
                 <li class="evt__carte" id={e.id} data-theme={e.theme} data-pays={e.pays ? 'autre' : 'fr'} data-date-fin={e.fin} data-si-passee="retirer">
-                  <p class="evt__date"><time datetime={e.debut}>{joursDe(e)}</time></p>
+                  {v ? (
+                    <div class:list={['evt__visuel', { 'evt__visuel--photo': v.photo }]}>
+                      <img src={`/visuels-evenements/${v.fichier}`} width={v.l} height={v.h} alt={`Visuel officiel : ${e.nom}`} loading="lazy" decoding="async" />
+                    </div>
+                  ) : (
+                    <div class="evt__visuel evt__affiche">
+                      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false" set:html={motifDe(e)} />
+                    </div>
+                  )}
                   <div class="evt__corps">
+                    <p class="evt__date"><time datetime={e.debut}>{joursDe(e)}</time></p>
                     <h3 class="evt__nom">{e.nom}</h3>
                     <p class="evt__lieu">{lieuDe(e)}</p>
                     <p class="evt__ce">{e.ce}</p>
@@ -75,6 +87,20 @@ const abonnements = [
         </section>
       ))
     }
+
+    <section class="evt__forums" id="forums-docteurs" aria-labelledby="evt-forums">
+      <h2 class="evt__mois-titre" id="evt-forums">Les forums pour docteurs à suivre</h2>
+      <p>Ces organisateurs annoncent leurs dates sur leur propre site. Voici leur dernière édition, pour savoir à quelle période les guetter.</p>
+      <ul>
+        {FORUMS_DOCTEURS.map((f) => (
+          <li>
+            <h3><a href={f.site} target="_blank" rel="noopener">{f.nom}<span class="sr-only"> (nouvel onglet)</span></a></h3>
+            <p>{f.ce}</p>
+            <p class="evt__derniere">Dernière édition : {f.derniere}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section class="evt__abo" aria-labelledby="evt-abo">
       <h2 id="evt-abo">Toutes ces dates dans votre agenda</h2>
@@ -94,7 +120,10 @@ const abonnements = [
     </section>
 
     <p class="evt__verif donnee">
-      Dates et lieux lus sur les sites officiels le {LU_LE}. Un organisateur peut les modifier : relisez son site avant de réserver un billet.
+      Dates et lieux lus sur les sites officiels les {LU_LE}. Un organisateur peut les modifier : relisez son site avant de réserver un billet.
+    </p>
+    <p class="evt__verif donnee">
+      Les visuels appartiennent aux organisateurs et viennent de leur site officiel. Vous organisez un événement ? <a href="mailto:contact@lavalorisation.com?subject=%C3%89v%C3%A9nement%20%C3%A0%20ajouter%20ou%20corriger">Écrivez-nous</a> pour l’ajouter, ou pour changer ou retirer une image.
     </p>
   </div>
 </SectionPage>
@@ -201,19 +230,68 @@ const abonnements = [
   }
   .evt__carte {
     display: grid;
-    grid-template-columns: 9.5rem 1fr;
+    grid-template-columns: 21rem 1fr;
     border: 1.5px solid var(--n-300);
     border-radius: var(--r-2);
     background: var(--n-0);
     overflow: hidden;
     scroll-margin-top: 6rem;
   }
+  .evt__visuel {
+    display: grid;
+    place-items: center;
+    min-height: 11rem;
+    background: #fff;
+    border-right: 1.5px solid var(--n-300);
+  }
+  .evt__visuel img {
+    display: block;
+    max-width: 100%;
+    max-height: 15rem;
+    width: auto;
+    height: auto;
+    padding: var(--e-2);
+  }
+  .evt__visuel--photo {
+    position: relative;
+  }
+  .evt__visuel--photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    object-fit: cover;
+  }
+  /* Sans visuel officiel : une couleur par thème, un dessin par sujet. */
+  .evt__affiche {
+    --fond-affiche: #341b9c;
+    background: var(--fond-affiche);
+    color: var(--n-0);
+  }
+  [data-theme='sante'] .evt__affiche { --fond-affiche: #00706c; }
+  [data-theme='numerique'] .evt__affiche { --fond-affiche: #005485; }
+  [data-theme='industrie'] .evt__affiche { --fond-affiche: #93480f; }
+  [data-theme='environnement'] .evt__affiche { --fond-affiche: #2c6e26; }
+  [data-theme='metier'] .evt__affiche { --fond-affiche: #6b5b00; }
+  [data-theme='docteurs'] .evt__affiche { --fond-affiche: #85356e; }
+  .evt__affiche svg {
+    width: 7rem;
+    height: 7rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .evt__affiche :global(.p) {
+    fill: currentColor;
+  }
   .evt__date {
     margin: 0;
-    padding: var(--e-5) var(--e-4);
-    background: var(--n-50);
-    border-right: 1.5px solid var(--n-300);
     font-family: var(--f-titre);
+    font-size: var(--t-lg);
     font-weight: 800;
     line-height: var(--i-titre);
   }
@@ -250,6 +328,46 @@ const abonnements = [
     color: var(--primaire-texte);
   }
   .evt__site {
+    font-weight: 700;
+  }
+  .evt__forums > p {
+    margin: 0 0 var(--e-4);
+    line-height: var(--i-prose);
+  }
+  .evt__forums ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--e-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .evt__forums li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e-2);
+    padding: var(--e-4);
+    border: 1.5px solid var(--n-300);
+    border-top: 6px solid #85356e;
+    border-radius: var(--r-2);
+    background: var(--n-0);
+    line-height: var(--i-prose);
+  }
+  .evt__forums h3,
+  .evt__forums li p {
+    margin: 0;
+  }
+  .evt__forums h3 {
+    font-family: var(--f-titre);
+    font-size: var(--t-md);
+    font-weight: 800;
+    line-height: var(--i-titre);
+  }
+  .evt__forums h3 a {
+    color: var(--primaire-texte);
+  }
+  .evt__derniere {
+    margin-top: auto !important;
     font-weight: 700;
   }
   .evt__abo {
@@ -294,14 +412,19 @@ const abonnements = [
     color: var(--texte-2);
     line-height: var(--i-prose);
   }
-  @media (max-width: 40rem) {
+  @media (max-width: 52rem) {
     .evt__carte {
       grid-template-columns: 1fr;
     }
-    .evt__date {
-      padding: var(--e-3) var(--e-5);
+    .evt__visuel {
       border-right: 0;
       border-bottom: 1.5px solid var(--n-300);
+    }
+    .evt__visuel--photo {
+      min-height: 13rem;
+    }
+    .evt__affiche {
+      min-height: 9rem;
     }
   }
 </style>

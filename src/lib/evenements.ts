@@ -11,7 +11,7 @@
  * Les événements passés disparaissent seuls dans le navigateur.
  */
 
-export const LU_LE = '28 décembre 2026';
+export const LU_LE = '28 et 29 décembre 2026';
 
 export const THEMES = {
   deeptech: 'Deeptech et création d’entreprise',
@@ -20,6 +20,7 @@ export const THEMES = {
   industrie: 'Industrie et matériaux',
   environnement: 'Énergie et environnement',
   metier: 'Transfert de technologie',
+  docteurs: 'Docteurs et doctorants',
 } as const;
 export type Theme = keyof typeof THEMES;
 
@@ -29,6 +30,8 @@ export interface Evenement {
   /** AAAA-MM-JJ, premier et dernier jour. */
   debut: string;
   fin: string;
+  /** Jours précis, quand les séances ne se suivent pas. */
+  seances?: string[];
   lieu: string;
   ville: string;
   /** Pays, seulement hors de France. */
@@ -459,6 +462,158 @@ export const EVENEMENTS: Evenement[] = [
     ce: 'Le forum professionnel des énergies renouvelables.',
     site: 'https://www.energaia.fr/',
   },
+  /* --- Docteurs et doctorants (ajout du 29 décembre 2026) --- */
+  {
+    id: 'bootcamp-phd-provence-2027', nom: 'Bootcamp PhD Provence', debut: '2027-01-11', fin: '2027-01-25',
+    seances: ['2027-01-11', '2027-01-18', '2027-01-25'],
+    lieu: 'Îlot Bernard du Bois, campus centre', ville: 'Marseille', theme: 'docteurs',
+    ce: 'Trois lundis pour passer de la recherche au projet d’entreprise, avec un pitch final devant un jury. Ouvert aux doctorants et aux docteurs depuis moins de cinq ans d’un établissement du PUI Provence, 20 places.',
+    site: 'https://pepiteprovence.fr/bootcamp-phd-provence-3/',
+  },
+  {
+    id: 'pepite-deeptech-montpellier-2027', nom: 'PEPITE Deeptech à Montpellier : dernier jour pour candidater', debut: '2027-01-11', fin: '2027-01-11',
+    lieu: 'Université de Montpellier', ville: 'Montpellier', theme: 'docteurs',
+    ce: 'Le programme dure du 26 janvier au 15 juin, un jour par semaine, pour les projets « Nourrir, Soigner, Protéger » issus du Pôle universitaire d’innovation de Montpellier.',
+    site: 'https://www.icgm.fr/programme-pepite-deeptech-2027-incubateur-initium-um/',
+  },
+  {
+    id: 'lille-recherche-usages-2027', nom: 'De la recherche aux usages', debut: '2027-01-19', fin: '2027-01-19',
+    lieu: 'Université de Lille', ville: 'Lille', theme: 'docteurs',
+    ce: 'Une formation du Collège doctoral de Lille pour trouver des applications à ses travaux et découvrir la valorisation à partir de cas concrets.',
+    site: 'https://pui-lille.univ-lille.fr/actions-pui/entrepreneuriat-pourquoi-pas',
+  },
+  {
+    id: 'mystartup-sorbonne-2027', nom: 'myStartup Program : dernier jour pour candidater', debut: '2027-01-25', fin: '2027-01-25',
+    lieu: 'Alliance Sorbonne Université', ville: 'Paris', theme: 'docteurs',
+    ce: 'De mars à juin, 15 ateliers et des séances individuelles pour les chercheurs, doctorants et post-doctorants de l’Alliance qui veulent créer leur entreprise.',
+    site: 'https://www.sorbonne-universite.fr/actualites/10e-appel-candidatures-mystartup-program-pui-alliance-sorbonne-universite',
+  },
+  {
+    id: 'doctinnov-nantes-janvier-2027', nom: 'Doctinnov’ Nantes, session en anglais', debut: '2027-01-26', fin: '2027-01-26',
+    lieu: 'Bias 2', ville: 'Nantes', theme: 'docteurs',
+    ce: 'De 8 h 30 à 18 h 30, une journée d’initiation à l’entrepreneuriat en équipe, réservée aux doctorants des Pays de la Loire.',
+    site: 'https://www.pepite-pdl.fr/je-suis-doctorant-e-jeune-chercheur/',
+  },
+  {
+    id: 'phd-impact-dijon-2027', nom: 'PhD Impact Transfert, Dijon', debut: '2027-01-29', fin: '2027-01-29',
+    lieu: 'Maison Régionale de l’Innovation', ville: 'Dijon', theme: 'docteurs',
+    ce: 'La SATT Sayens et l’incubateur DECA BFC aident doctorants et jeunes chercheurs à transformer leurs résultats en projet : propriété intellectuelle, marché, proposition de valeur.',
+    site: 'https://www.sayens.fr/evenements/chercheurs/phd-impact-transfert-dijon-2/',
+  },
+  {
+    id: 'phd-impact-besancon-2027', nom: 'PhD Impact Transfert, Besançon', debut: '2027-02-05', fin: '2027-02-05',
+    lieu: 'Témis Innovation', ville: 'Besançon', theme: 'docteurs',
+    ce: 'La SATT Sayens et l’incubateur DECA BFC aident doctorants et jeunes chercheurs à transformer leurs résultats en projet : propriété intellectuelle, marché, proposition de valeur.',
+    site: 'https://www.sayens.fr/evenements/chercheurs/phd-impact-transfert-besancon-2/',
+  },
+  {
+    id: 'doctinnov-angers-2027', nom: 'Doctinnov’ Angers', debut: '2027-02-11', fin: '2027-02-11',
+    lieu: 'Angers', ville: 'Angers', theme: 'docteurs',
+    ce: 'De 8 h 30 à 18 h 30, une journée d’initiation à l’entrepreneuriat en équipe, réservée aux doctorants des Pays de la Loire.',
+    site: 'https://www.pepite-pdl.fr/evenement/angers-doctinnov-2027/',
+  },
+  {
+    id: 'doctinnov-nantes-mars-2027', nom: 'Doctinnov’ Nantes', debut: '2027-03-16', fin: '2027-03-16',
+    lieu: 'Bias 2', ville: 'Nantes', theme: 'docteurs',
+    ce: 'De 8 h 30 à 18 h 30, une journée d’initiation à l’entrepreneuriat en équipe, réservée aux doctorants des Pays de la Loire.',
+    site: 'https://www.pepite-pdl.fr/evenement/nantes-doctinnov-2027/',
+  },
+  {
+    id: 'lille-projet-entrepreneurial-2027', nom: 'Construire un projet entrepreneurial', debut: '2027-04-01', fin: '2027-04-02',
+    lieu: 'Université de Lille', ville: 'Lille', theme: 'docteurs',
+    ce: 'Deux jours du Collège doctoral de Lille : opportunités, prototype, modèle économique et pitch. La même formation a lieu en anglais les 30 et 31 mars.',
+    site: 'https://pui-lille.univ-lille.fr/actions-pui/entrepreneuriat-pourquoi-pas',
+  },
+  {
+    id: 'doctinnov-le-mans-2027', nom: 'Doctinnov’ Le Mans', debut: '2027-04-15', fin: '2027-04-15',
+    lieu: 'Le Mans', ville: 'Le Mans', theme: 'docteurs',
+    ce: 'De 8 h 30 à 18 h 30, une journée d’initiation à l’entrepreneuriat en équipe, réservée aux doctorants des Pays de la Loire.',
+    site: 'https://www.pepite-pdl.fr/evenement/le-mans-doctinnov-2027/',
+  },
+  {
+    id: 'doctoriales-pdl-2027', nom: 'Les Doctoriales des Pays de la Loire', debut: '2027-05-31', fin: '2027-06-03',
+    lieu: 'Chauché, en Vendée', ville: 'Chauché', theme: 'docteurs',
+    ce: 'Quatre jours en immersion et en équipe pour les doctorants de la région, avec le challenge Starthèse.',
+    site: 'https://www.pepite-pdl.fr/evenement/les-doctoriales/',
+  },
+  {
+    id: 'deeptech-connect-2027', nom: 'Deeptech Connect', debut: '2027-11-16', fin: '2027-11-16',
+    lieu: 'France', ville: 'France', theme: 'deeptech',
+    ce: 'Tous les deux ans, le Réseau SATT réunit start-up issues de la recherche publique, industriels et investisseurs. L’édition 2025 s’est tenue au Centquatre, à Paris.',
+    site: 'https://www.erganeo.com/evenements/',
+  },
+  {
+    id: 'webinaire-doctorat-janvier-2027', nom: 'Webinaire : la plateforme nationale du doctorat', debut: '2027-01-14', fin: '2027-01-14',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'De 13 h à 14 h. Le ministère et les collèges doctoraux présentent la plateforme, le réseau des ambassadeurs du doctorat et la Journée européenne du doctorat.',
+    site: 'https://doctorat.gouv.fr/actualite/cycle-de-webinaires-doctoratgouvfr/',
+  },
+  {
+    id: 'webinaire-doctorat-cifre-2027', nom: 'Webinaire : Cifre, Cofra et thèses en partenariat', debut: '2027-02-11', fin: '2027-02-11',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'De 13 h à 14 h. Comment et pourquoi préparer une thèse avec une entreprise ou une administration, avec un intervenant de l’ANRT.',
+    site: 'https://doctorat.gouv.fr/actualite/cycle-de-webinaires-doctoratgouvfr/',
+  },
+  {
+    id: 'webinaire-doctorat-cotutelle-2027', nom: 'Webinaire : la cotutelle internationale de thèse', debut: '2027-03-11', fin: '2027-03-11',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'De 13 h à 14 h. La cotutelle et les autres façons de donner une dimension internationale à sa thèse, avec Campus France.',
+    site: 'https://doctorat.gouv.fr/actualite/cycle-de-webinaires-doctoratgouvfr/',
+  },
+  {
+    id: 'webinaire-doctorat-competences-2027', nom: 'Webinaire : les compétences des docteurs', debut: '2027-04-08', fin: '2027-04-08',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'De 13 h à 14 h. Pourquoi et comment préparer un doctorat après plusieurs années d’expérience professionnelle.',
+    site: 'https://doctorat.gouv.fr/actualite/cycle-de-webinaires-doctoratgouvfr/',
+  },
+  {
+    id: 'starthese-brest-2027', nom: 'Starthèse Brest', debut: '2027-05-11', fin: '2027-05-12',
+    lieu: 'Pôle numérique Brest Iroise', ville: 'Plouzané', theme: 'docteurs',
+    ce: 'Un jour et demi en équipe pour imaginer un projet à partir de ses recherches, proposé aux doctorants et jeunes chercheurs par le Pépite Bretagne et Blue Box.',
+    site: 'https://www.doctorat-bretagne.fr/',
+  },
+  {
+    id: 'jed-2027', nom: 'Journée européenne du doctorat', debut: '2027-05-13', fin: '2027-05-13',
+    lieu: 'Partout en Europe', ville: 'Partout en Europe', theme: 'docteurs',
+    ce: 'Des événements sur le doctorat le même jour dans toute l’Europe, ou dans la semaine du 13 au 17 mai. En 2026, Adoc Talent Management, l’ANDès, l’Apec, l’ANRT et le Réseau Biotechno en ont organisé un ensemble.',
+    site: 'https://doctorat.gouv.fr/actualite/prenez-date-jed-2027/',
+  },
+  {
+    id: 'webinaire-doctorat-metiers-2027', nom: 'Webinaire : les métiers de l’enseignement supérieur et de la recherche', debut: '2027-06-10', fin: '2027-06-10',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'De 13 h à 14 h. Une table ronde sur l’accès à ces métiers et les évolutions de carrière.',
+    site: 'https://doctorat.gouv.fr/actualite/cycle-de-webinaires-doctoratgouvfr/',
+  },
+  {
+    id: 'webinaire-doctorat-entrepreneuriat-2027', nom: 'Webinaire : doctorat et entrepreneuriat', debut: '2027-07-08', fin: '2027-07-08',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'De 13 h à 14 h. Missions complémentaires, statut de doctorant entrepreneur, Starthèse, i-PhD et i-Lab, avec des témoignages.',
+    site: 'https://doctorat.gouv.fr/actualite/cycle-de-webinaires-doctoratgouvfr/',
+  },
+];
+
+export interface ForumDocteurs {
+  nom: string;
+  ce: string;
+  derniere: string;
+  site: string;
+}
+
+/**
+ * Les forums de docteurs dont le site officiel n'affiche pas de date 2027 au
+ * 29 décembre 2026 : la page donne leur dernière édition, jamais une date
+ * supposée. Une date publiée fait passer le forum dans EVENEMENTS.
+ */
+export const FORUMS_DOCTEURS: ForumDocteurs[] = [
+  { nom: 'PhDTalent Career Fair', ce: 'Un forum de recrutement réservé aux doctorants et aux docteurs, toutes disciplines confondues.', derniere: '3 novembre 2026, Paris', site: 'https://careerfair.phdtalent.fr/' },
+  { nom: 'Forum Biotechno Sud', ce: 'Une journée du Réseau Biotechno sur les carrières en sciences de la vie : tables rondes, ateliers, relecture de CV.', derniere: '9 décembre 2026, Marseille', site: 'https://www.reseau-biotechno.com/forum-sud/' },
+  { nom: 'Bioweek Paris', ce: 'La soirée parisienne du Réseau Biotechno.', derniere: '30 novembre 2026, Le Kremlin-Bicêtre', site: 'https://www.reseau-biotechno.com/' },
+  { nom: 'Forum Biotechno Ouest', ce: 'Le rendez-vous nantais du Réseau Biotechno.', derniere: '9 décembre 2025, Nantes', site: 'https://www.reseau-biotechno.com/forum-ouest/' },
+  { nom: 'Forum Biotechno Est', ce: 'Le rendez-vous alsacien du Réseau Biotechno.', derniere: '25 novembre 2025, Strasbourg', site: 'https://www.reseau-biotechno.com/forum-est/' },
+  { nom: 'Tremplin', ce: 'Le forum carrière du doctorat de l’Université Paris-Saclay, lancé en 2026.', derniere: '6 octobre 2026, Orsay', site: 'https://www.universite-paris-saclay.fr/actualites/tremplin-le-forum-carriere-du-doctorat' },
+  { nom: 'Forum Entreprises et Mathématiques', ce: 'L’ABG y organise des entretiens courts pour les docteurs en mathématiques et en informatique.', derniere: '17 novembre 2026, Paris', site: 'https://abg.asso.fr/2026/08/31/labg-au-forum-emploi-maths-2026-vous-donne-rendez-vous-le-17-11-26-a-paris-inscrivez-vous-des-maintenant/' },
+  { nom: 'Forum Horizon Chimie', ce: 'Des entreprises de la chimie y rencontrent étudiants, ingénieurs et jeunes diplômés.', derniere: '12 octobre 2026, Paris', site: 'https://www.forumhorizonchimie.com/' },
+  { nom: 'Ma thèse en 180 secondes', ce: 'Un concours où chaque doctorant présente sa thèse en trois minutes. Les inscriptions 2027 se font auprès de son université.', derniere: 'finale nationale le 28 mai 2026, Lille', site: 'https://mt180.fr/' },
 ];
 
 export const lendemain = (iso: string): string => {
@@ -477,9 +632,13 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 
 export const moisDe = (iso: string) => `${MOIS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 
 /** « 3 et 4 février », « du 2 au 4 mars », « 30 novembre et 1er décembre ». */
-export function joursDe(e: Pick<Evenement, 'debut' | 'fin'>): string {
+export function joursDe(e: Pick<Evenement, 'debut' | 'fin' | 'seances'>): string {
   const j = (iso: string) => { const n = Number(iso.slice(8)); return n === 1 ? '1er' : String(n); };
   const m = (iso: string) => MOIS[Number(iso.slice(5, 7)) - 1];
+  if (e.seances) {
+    const s = e.seances.map((x, i, l) => (l[i + 1]?.slice(0, 7) === x.slice(0, 7) ? j(x) : `${j(x)} ${m(x)}`));
+    return `${s.slice(0, -1).join(', ')} et ${s.at(-1)}`;
+  }
   if (e.debut === e.fin) return `${j(e.debut)} ${m(e.debut)}`;
   const memeMois = e.debut.slice(0, 7) === e.fin.slice(0, 7);
   const suite = lendemain(e.debut) === e.fin;
@@ -492,8 +651,9 @@ export const lieuDe = (e: Evenement): string =>
   [e.lieu, e.lieu.includes(e.ville) ? null : e.ville, e.pays ?? null].filter(Boolean).join(', ');
 
 export function agendaDe(e: Evenement): { google: string; outlook: string } {
-  const fin = lendemain(e.fin);
-  const texte = `${e.ce} Site officiel : ${e.site}`;
+  /* Séances séparées : le lien pose la première et le texte donne toutes les dates. */
+  const fin = lendemain(e.seances ? e.debut : e.fin);
+  const texte = `${e.seances ? `Dates : ${joursDe(e)}. ` : ''}${e.ce} Site officiel : ${e.site}`;
   const g = new URLSearchParams({
     action: 'TEMPLATE', text: e.nom, dates: `${e.debut.replace(/-/g, '')}/${fin.replace(/-/g, '')}`, details: texte, location: lieuDe(e),
   });
