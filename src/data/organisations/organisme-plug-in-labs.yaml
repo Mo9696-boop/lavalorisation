@@ -20,7 +20,7 @@ adresse: "Plug in labs c/o Bretagne Next, 1C-1D avenue de Belle Fontaine, 35510 
 chef_de_file: "Bretagne Next (agence de développement économique de Bretagne ; association, SIREN 532239472)"
 rattachement: null
 nature: "Plateforme web portée par l'agence Bretagne Next (éditeur du site selon les mentions légales)"
-ville: []
+ville: ["Cesson-Sévigné"]
 site_web: "https://www.pluginlabs.fr/"
 page_utile: "https://www.pluginlabs.fr/a-propos/"
 email: null

@@ -114,6 +114,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
   for (const c of ressources.categories)
     if (c.lien?.startsWith('/ressources/')) ajouter(c.lien.slice(1), { titre: c.titre, section: ressources.titre, chapo: c.chapo });
 
+  /* L'annuaire complet, sous Écosystème. */
+  const ecosysteme = ARCHITECTURE.find((m) => m.slug === 'ecosysteme')!;
+  const toutes = ecosysteme.categories.find((c) => c.slug === 'organisations')!;
+  ajouter('ecosysteme/organisations', { titre: toutes.titre, section: ecosysteme.titre, chapo: toutes.chapo });
+
   /* Les dispositifs : nom et stades couverts. */
   for (const e of await getCollection('dispositifs')) {
     const d = e.data as Dispositif;

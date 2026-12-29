@@ -15,11 +15,11 @@ date_creation: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "885 avenue du Docteur Julien Lefebvre, 06270 Villeneuve-Loubet"
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Villeneuve-Loubet"]
 site_web: "https://www.coopteo.fr/"
 page_utile: null
 email: "contact@coopteo.fr"
@@ -40,6 +40,9 @@ label_valide_jusqu_a: null
 chiffres: []
 direction: []
 sources:
+  - url: https://www.coopteo.fr/page/informations-legales
+    titre: "Informations légales, Coopteo"
+    consulte_le: 2026-12-29
   - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
     titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 33"
     consulte_le: 2026-09-14

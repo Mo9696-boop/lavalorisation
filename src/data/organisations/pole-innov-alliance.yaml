@@ -15,11 +15,11 @@ siret: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "100 rue Pierre Bayle, 84140 Avignon"
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Avignon"]
 site_web: https://pole-innovalliance.com/fr/
 page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/innovalliance
 email: null
@@ -55,7 +55,7 @@ sources:
     consulte_le: "2026-09-29"
   - url: https://pole-innovalliance.com/fr/
     titre: Site officiel — Innov'Alliance
-    consulte_le: "2026-09-29"
+    consulte_le: 2026-12-29
   - url: https://pole-innovalliance.com/fr/mentions-legales
     titre: Mentions légales du site officiel
     consulte_le: "2026-09-29"

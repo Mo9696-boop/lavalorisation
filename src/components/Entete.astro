@@ -35,7 +35,7 @@ import Logotype from './Logotype.astro';
 import { ARCHITECTURE, urlCategorie, urlSous } from '../lib/architecture';
 import { FAMILLES as FAMILLES_CONSEIL } from '../lib/familles-conseil';
 import { FAMILLES_RECRUTEMENT } from '../lib/recrutement';
-import { compterParTypes } from '../lib/organisations';
+import { chiffresGlobaux, compterParTypes } from '../lib/organisations';
 import { NOMBRE_METIERS } from '../lib/metiers';
 import { STADES } from '../content.config';
 import { cheminPropre } from '../lib/chemin';
@@ -78,6 +78,8 @@ const menusAvecComptes = await Promise.all(
         /* Métiers et parcours : le nombre de métiers, compté dans lib/metiers.ts. */
         compte: c.metiers
           ? NOMBRE_METIERS
+          : c.slug === 'organisations'
+            ? (await chiffresGlobaux()).total
           : c.sous.length > 0
             ? await compterParTypes(c.sous.flatMap((s) => s.types))
             : null,

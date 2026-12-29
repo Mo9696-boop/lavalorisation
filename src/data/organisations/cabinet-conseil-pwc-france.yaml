@@ -15,11 +15,11 @@ date_creation: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "63 rue de Villiers, 92200 Neuilly-sur-Seine"
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Neuilly-sur-Seine"]
 site_web: "https://www.pwc.fr/"
 page_utile: "https://www.pwc.fr/fr/industries/sante.html"
 email: null
@@ -48,7 +48,7 @@ sources:
     consulte_le: 2026-12-29
   - url: https://www.pwc.fr/fr/legal/informations-legales.html
     titre: "Site officiel — PwC France, mentions légales"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.pwc.fr/fr/industries/sante.html
     titre: "Site officiel — PwC France, secteur santé"
     consulte_le: 2026-10-03

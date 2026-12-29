@@ -30,7 +30,7 @@ import BoutonNav from '../components/BoutonNav.astro';
 import CetteSemaine from '../components/CetteSemaine.astro';
 import { ARCHITECTURE, type SousCategorie } from '../lib/architecture';
 const menuFinancement = ARCHITECTURE.find((m) => m.slug === 'financement')!;
-import { compterParTypes } from '../lib/organisations';
+import { chiffresGlobaux, compterParTypes } from '../lib/organisations';
 import { PICTOS } from '../lib/ecosysteme-visuel';
 
 const description =
@@ -91,6 +91,7 @@ const categoriesEcosysteme = await Promise.all(
  * jamais écrite en dur : une valeur recopiée à la main serait juste le jour où
  * on l'écrit et fausse au premier ajout de fiche.
  */
+const totalOrganisations = (await chiffresGlobaux()).total;
 const totalEcosysteme = categoriesEcosysteme.reduce((somme, { compte }) => somme + compte, 0);
 
 
@@ -423,6 +424,9 @@ const compteConseil = await compterParTypes(typesConseil);
       </ul>
 
       <p class="ecosysteme__cloture">
+        <a class="ecosysteme__tout" href="/ecosysteme/organisations">
+          Voir les {totalOrganisations} organisations <span aria-hidden="true">→</span>
+        </a>
         <a class="ecosysteme__tout" href="/ecosysteme">
           Voir tout l'écosystème <span aria-hidden="true">→</span>
         </a>
@@ -1581,6 +1585,9 @@ const compteConseil = await compterParTypes(typesConseil);
 
   /* --- La clôture ------------------------------------------------------ */
   .ecosysteme__cloture {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e-3) var(--e-8);
     margin: var(--e-10) 0 0;
     font-family: var(--f-texte);
     font-size: var(--t-lg);

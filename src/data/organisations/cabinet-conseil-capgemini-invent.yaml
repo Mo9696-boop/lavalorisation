@@ -15,11 +15,11 @@ date_creation: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "147 quai du Président Roosevelt, 92130 Issy-les-Moulineaux"
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Issy-les-Moulineaux"]
 site_web: "https://www.capgemini.com/fr-fr/notre-groupe/nous-connaitre/nos-marques/capgemini-invent/"
 page_utile: null
 email: null
@@ -41,6 +41,9 @@ label_valide_jusqu_a: null
 chiffres: []
 direction: []
 sources:
+  - url: https://www.capgemini.com/fr-fr/nous-contacter/
+    titre: "Nous contacter, Capgemini"
+    consulte_le: 2026-12-29
   - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
     titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 29"
     consulte_le: 2026-09-14

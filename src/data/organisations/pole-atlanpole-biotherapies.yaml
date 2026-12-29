@@ -15,11 +15,11 @@ siret: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "Château de la Chantrerie, 95 route de Gachet, 44307 Nantes"
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Nantes"]
 site_web: https://www.atlanpolebiotherapies.com/
 page_utile: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/atlanpole-biotherapies
 email: null
@@ -41,6 +41,9 @@ label_valide_jusqu_a: "2026"
 chiffres: []
 direction: []
 sources:
+  - url: https://www.atlanpolebiotherapies.com/contact/
+    titre: "Contact, Atlanpole Biotherapies"
+    consulte_le: 2026-12-29
   - url: https://www.entreprises.gouv.fr/espace-entreprises/etre-accompagne/annuaire-poles-competitivite/atlanpole-biotherapies
     titre: "DGE — Annuaire des pôles de compétitivité : fiche Atlanpole Biotherapies"
     consulte_le: "2026-09-29"

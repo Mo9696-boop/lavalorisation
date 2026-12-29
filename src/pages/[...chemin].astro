@@ -37,7 +37,7 @@ import {
   type Menu,
   type SousCategorie,
 } from '../lib/architecture';
-import { boutonsParTypes, compterParTypes, estRecensee, type Bouton } from '../lib/organisations';
+import { boutonsParTypes, chiffresGlobaux, compterParTypes, estRecensee, type Bouton } from '../lib/organisations';
 import { FAMILLES, familleDuDomaine } from '../lib/familles-conseil';
 import { FAMILLES_RECRUTEMENT } from '../lib/recrutement';
 import { ZONES, zoneDe } from '../lib/incubateurs';
@@ -241,6 +241,8 @@ if (menu?.slug === 'ecosysteme' && categorie && CATEGORIES_ECOSYSTEME[categorie.
     sources: ex.sources ?? [],
   };
 }
+
+const totalOrganisations = (await chiffresGlobaux()).total;
 
 /* Les comptes en clair des portes de /financement, calculés depuis les données. */
 const mesures: Record<string, string> = {};
@@ -675,6 +677,13 @@ const teinteGroupe =
             legende="Le chemin d’une invention, du laboratoire au marché."
           />
         </CestQuoi>
+      )}
+      {genre === 'menu' && menu!.slug === 'ecosysteme' && (
+        <p class="eco-toutes">
+          <a class="bouton bouton--primaire" href="/ecosysteme/organisations">
+            Voir les {totalOrganisations} organisations sur la carte
+          </a>
+        </p>
       )}
       {genre === 'menu' && menu!.slug !== 'financement' &&
         (categoriesAvecCompte.length > 0 ? (
@@ -1119,6 +1128,9 @@ const teinteGroupe =
     }
   }
   /* Carrière : deux portes alignées en haut, pas centrées. */
+  .eco-toutes {
+    margin: var(--e-8) 0;
+  }
   .pile--haut :global(.bouton-nav) {
     align-items: start;
   }

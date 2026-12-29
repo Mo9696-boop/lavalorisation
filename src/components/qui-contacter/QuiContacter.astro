@@ -78,10 +78,10 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
           {REGIONS_RELIEF.map((reg) => <path class="qc-carte__region" data-region={reg.cle} data-nom={reg.nom} d={reg.d} />)}
           {
             REGIONS_RELIEF.map((reg) => (
-              <g class:list={['qc-carte__etiquette', { 'est-dehors': reg.dehors }]} data-etiquette={reg.cle}>
+              <g class:list={['qc-carte__etiquette', { 'est-dehors': reg.dehors }]} data-etiquette={reg.cle} style={`--n:${reg.tailles[0]}px;--t:${reg.tailles[1]}px;--tn:${reg.telephone[2]}px;--dx:${reg.telephone[0] - reg.nombre[0]}px;--dy:${reg.telephone[1] - reg.nombre[1]}px`}>
                 <text class="qc-carte__nombre" x={reg.nombre[0]} y={reg.nombre[1]}>{structuresParRegion[reg.cle]}</text>
                 {reg.lignes.map((ligne, k) => (
-                  <text class="qc-carte__libelle" x={reg.texte[0]} y={reg.texte[1] + k * 29}>{ligne}</text>
+                  <text class="qc-carte__libelle" x={reg.texte[0]} y={reg.texte[1] + k * reg.tailles[1]}>{ligne}</text>
                 ))}
               </g>
             ))
@@ -829,14 +829,11 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
     text-anchor: start;
   }
   .qc-carte__nombre {
-    font-size: 46px;
+    font-size: var(--n);
     font-weight: 700;
   }
-  .est-dehors .qc-carte__nombre {
-    font-size: 36px;
-  }
   .qc-carte__libelle {
-    font-size: 29px;
+    font-size: var(--t);
     font-weight: 500;
   }
   /* Île-de-France : petite et bleu foncé, donc en blanc et plus serré. */
@@ -844,7 +841,6 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
     fill: #fff;
   }
   .qc-carte__etiquette[data-etiquette='ile-de-france'] .qc-carte__libelle {
-    font-size: 24px;
     font-weight: 600;
   }
   /* Une région choisie : les autres s'effacent. */
@@ -910,9 +906,9 @@ const sujetErreur = encodeURIComponent('Qui contacter ? — erreur sur https://l
     .qc-carte__libelle {
       display: none;
     }
-    .qc-carte__nombre,
-    .est-dehors .qc-carte__nombre {
-      font-size: 64px;
+    .qc-carte__nombre {
+      font-size: var(--tn);
+      transform: translate(var(--dx), var(--dy));
     }
   }
   /* Ordinateur : la carte, grande, à gauche ; les questions à droite.

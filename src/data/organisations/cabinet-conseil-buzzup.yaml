@@ -19,7 +19,7 @@ adresse: null
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Ceyrat"]
 site_web: "https://www.buzzup.fr/"
 page_utile: null
 email: "contact@buzzup.fr"

@@ -15,11 +15,11 @@ date_creation: null
 remplace_par: null
 region: null
 departement: null
-adresse: null
+adresse: "8 place Hubert Mounier, 69002 Lyon"
 chef_de_file: null
 rattachement: null
 nature: null
-ville: []
+ville: ["Lyon", "Bordeaux", "Montpellier", "Nantes", "Paris", "Valbonne"]
 site_web: "https://www.inextenso-innovation.fr/"
 page_utile: null
 email: null
@@ -42,6 +42,9 @@ label_valide_jusqu_a: null
 chiffres: []
 direction: []
 sources:
+  - url: https://www.inextenso-innovation.fr/bureaux/
+    titre: "Nos bureaux, In Extenso Innovation Croissance"
+    consulte_le: 2026-12-29
   - document: "cartographie_exhaustive_cabinets_conseil_sciences_biotech_innovation_france_2026.docx"
     titre: "Cartographie des cabinets de conseil en France — liste alphabetique, entree n 54"
     consulte_le: 2026-09-14
