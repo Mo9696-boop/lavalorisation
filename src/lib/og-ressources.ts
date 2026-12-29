@@ -11,6 +11,8 @@
  * la fiche.
  */
 import { GESTES, fr, type Ressource } from './ressources';
+import { couperALaLargeur, largeurGras } from './largeur-texte';
+import { sigleSvg } from './sigle';
 
 const PAPIER = '#f3ede2';
 const ENCRE = '#17130c';
@@ -55,17 +57,16 @@ const trame = `
   <rect width="1200" height="630" fill="url(#p)" opacity="0.55"/>`;
 
 const marque = (y = 70) => `
-  <text x="64" y="${y}" font-family="${MONO}" font-size="22" letter-spacing="1.5" fill="${ENCRE}">LAVALORISATION.COM · RESSOURCES</text>`;
+  ${sigleSvg(64, y - 36, 50)}
+  <text x="130" y="${y}" font-family="${MONO}" font-size="22" letter-spacing="1.5" fill="${ENCRE}">LAVALORISATION.COM · RESSOURCES</text>`;
 
 /** L’image d’une fiche : la question, l’outil, ses gestes. */
 export function svgRessource(r: Ressource): string {
   const question = fr(r.question ?? `Comment utiliser ${r.titre}`);
-  let taille = 80;
-  let lignes = couper(question, 24, 3);
-  if (lignes.length > 2) {
-    taille = 62;
-    lignes = couper(question, 31, 3);
-  }
+  /* La plus grande taille où la question tient : deux lignes, sinon trois. */
+  const tient = ([t, n]: readonly [number, number]) => couperALaLargeur(question, t, 1072, -1.5).length <= n;
+  const [taille] = ([[80, 2], [62, 3], [54, 3], [46, 3]] as const).find(tient) ?? [46];
+  const lignes = couperALaLargeur(question, taille, 1072, -1.5).slice(0, 3);
   const yQ = 196;
   const q = lignes
     .map(
@@ -76,7 +77,7 @@ export function svgRessource(r: Ressource): string {
 
   /* Le nom de l’outil, en pastille à ombre dure, au-dessus de la question. */
   const nom = r.titre.length > 40 ? `${r.titre.slice(0, 39)}…` : r.titre;
-  const largeurNom = Math.min(1072, 48 + nom.length * 17);
+  const largeurNom = Math.min(1072, 48 + largeurGras(nom, 28));
   const yNom = 104;
   const outil = `
     <rect x="70" y="${yNom + 6}" width="${largeurNom}" height="54" rx="7" fill="${ENCRE}"/>
@@ -126,8 +127,8 @@ export function svgHub(questions: string[], total: number): string {
     .map((q, i) => {
       const y = 330 + i * 64;
       return `
-        <rect x="72" y="${y - 38}" width="${Math.min(1060, 52 + q.length * 17.5)}" height="52" rx="6" fill="${ENCRE}"/>
-        <rect x="64" y="${y - 46}" width="${Math.min(1060, 52 + q.length * 17.5)}" height="52" rx="6" fill="${BLANC}" stroke="${ENCRE}" stroke-width="2.5"/>
+        <rect x="72" y="${y - 38}" width="${Math.min(1072, 44 + largeurGras(q, 29))}" height="52" rx="6" fill="${ENCRE}"/>
+        <rect x="64" y="${y - 46}" width="${Math.min(1072, 44 + largeurGras(q, 29))}" height="52" rx="6" fill="${BLANC}" stroke="${ENCRE}" stroke-width="2.5"/>
         <text x="86" y="${y - 11}" font-family="${POLICE}" font-weight="700" font-size="29" fill="${ENCRE}">${echapper(q)}</text>`;
     })
     .join('');

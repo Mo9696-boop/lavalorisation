@@ -17,6 +17,7 @@
  * sans JavaScript, tout reste déplié.
  */
 import Logotype from './Logotype.astro';
+import Sigle from './Sigle.astro';
 import { ARCHITECTURE, urlCategorie } from '../lib/architecture';
 import { compterParTypes } from '../lib/organisations';
 const annee = new Date().getFullYear();
@@ -45,6 +46,7 @@ const sansCategorie = ARCHITECTURE.filter((menu) => menu.categories.length === 0
 <footer class="pied">
   <div class="enveloppe pied__contenu">
     <div class="pied__marque">
+      <Sigle hauteur={88} />
       <Logotype hauteur={32} decoratif />
       <ul class="pied__site">
         {sansCategorie.map((m) => <li><a href={m.href}>{m.titre}</a></li>)}

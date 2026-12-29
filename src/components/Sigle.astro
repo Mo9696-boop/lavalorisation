@@ -1,0 +1,28 @@
+---
+/** Le sigle LV, décoratif : le nom du site est toujours écrit à côté. */
+import { SIGLE } from '../lib/sigle';
+interface Props {
+  hauteur?: number;
+}
+const { hauteur = 72 } = Astro.props;
+---
+
+<svg
+  class="sigle"
+  viewBox={`0 0 ${SIGLE.l} ${SIGLE.h}`}
+  width={Math.round((hauteur * SIGLE.l) / SIGLE.h)}
+  height={hauteur}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={SIGLE.L} fill="var(--lv-bleu)"></path>
+  <path d={SIGLE.V} fill="var(--logo-neutre)"></path>
+  <circle {...SIGLE.point} fill="var(--lv-rouge)"></circle>
+</svg>
+
+<style>
+  .sigle {
+    display: block;
+    margin-bottom: var(--e-4);
+  }
+</style>

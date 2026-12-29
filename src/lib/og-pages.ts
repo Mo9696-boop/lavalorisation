@@ -12,6 +12,8 @@
  * les pages ; Base.astro calcule l'adresse de l'image avec `cheminOg`.
  */
 import { couper } from './og-ressources';
+import { couperALaLargeur, largeurGras } from './largeur-texte';
+import { sigleSvg } from './sigle';
 
 const PAPIER = '#f3ede2';
 const ENCRE = '#17130c';
@@ -47,7 +49,7 @@ export interface FicheOg {
   nomStade?: string | null;
   /** L'adresse de la page, sans le domaine (« financement/maturation »). */
   adresse?: string;
-  /** L'accueil : le logotype en grand. */
+  /** L'accueil : le sigle et le logotype en grand. */
   accueil?: boolean;
 }
 
@@ -69,9 +71,6 @@ export function typo(t: string): string {
 
 const echapper = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** Largeur approchée d'un texte gras (Arial/Segoe) : assez pour dimensionner une pastille. */
-const largeurTexte = (t: string, taille: number) => t.length * taille * 0.58;
 
 const trame = `
   <defs>
@@ -116,7 +115,7 @@ export function svgPage(f: FicheOg): string {
   const avecEchelle = stades.length > 0;
 
   /* En tête : le logotype, et la rubrique à droite. */
-  let tete = f.accueil ? '' : logotype(64, 92, 40);
+  let tete = f.accueil ? '' : sigleSvg(64, 46, 60) + logotype(142, 92, 40);
   if (section && !f.accueil) {
     tete += `<text x="1136" y="88" text-anchor="end" font-family="${MONO}" font-size="22" letter-spacing="1.5" fill="${GRIS}">${echapper(section)}</text>`;
   }
@@ -124,19 +123,20 @@ export function svgPage(f: FicheOg): string {
   /* Le bas : un bandeau d'encre, l'adresse de la page. */
   const yBande = 566;
   const adresse = `lavalorisation.com${f.adresse ? `/${f.adresse}` : ''}`;
-  const adresseCourte = adresse.length > 74 ? `${adresse.slice(0, 73)}…` : adresse;
+  const adresseCourte = adresse.length > 72 ? `${adresse.slice(0, 71)}…` : adresse;
   const bande = `<rect x="0" y="${yBande}" width="1200" height="${630 - yBande}" fill="${ENCRE}"/>
     <text x="64" y="${yBande + 41}" font-family="${MONO}" font-size="22" letter-spacing="1.5" fill="${BLANC}">${echapper(adresseCourte)}</text>`;
 
   if (f.accueil) {
     const chapo = f.chapo ? couper(typo(f.chapo), 44, 3) : [];
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${trame}
-      ${logotype(64, 270, 128)}
-      <rect x="64" y="304" width="320" height="12" fill="${ENCRE}"/>
+      ${sigleSvg(64, 60, 200)}
+      ${logotype(64, 384, 100)}
+      <rect x="64" y="416" width="320" height="12" fill="${ENCRE}"/>
       ${chapo
         .map(
           (l, i) =>
-            `<text x="64" y="${388 + i * 46}" font-family="${POLICE}" font-weight="600" font-size="36" fill="${GRIS}">${echapper(l)}</text>`,
+            `<text x="64" y="${486 + i * 46}" font-family="${POLICE}" font-weight="600" font-size="36" fill="${GRIS}">${echapper(l)}</text>`,
         )
         .join('')}
       ${bande}</svg>`;
@@ -150,24 +150,17 @@ export function svgPage(f: FicheOg): string {
   const chapoLignes = f.chapo ? couper(typo(f.chapo), 64, 2) : [];
   const hChapo = chapoLignes.length ? 34 + 30 + (chapoLignes.length - 1) * 40 : 0;
 
-  /* Le titre : quatre tailles selon sa longueur, trois lignes au plus. */
+  /* Le titre : la plus grande taille où il tient, trois lignes au plus. */
   const titre = typo(f.titre);
   const place = bas - haut - hEtiquette - hChapo - 44;
-  const tailles = [
-    [84, 23],
-    [70, 28],
-    [58, 34],
-    [48, 41],
-  ] as const;
-  let [taille, max]: readonly [number, number] = tailles[tailles.length - 1];
-  for (const [t, m] of tailles) {
-    if (couper(titre, m, 99).length * t * 1.08 <= place) {
-      taille = t;
-      max = m;
-      break;
-    }
-  }
-  const lignes = couper(titre, max, 3);
+  const enLignes = (t: number) => couperALaLargeur(titre, t, 1072, -t * 0.018);
+  const tient = (t: number) => {
+    const l = enLignes(t);
+    return l.length <= 3 && l.length * t * 1.08 <= place && l.every((x) => largeurGras(x, t, -t * 0.018) <= 1072);
+  };
+  const taille = [84, 70, 58, 48, 42, 36].find(tient) ?? 36;
+  let lignes = enLignes(taille);
+  if (lignes.length > 3) lignes = [...lignes.slice(0, 2), `${lignes[2].replace(/[\s,;:.!?]+$/, '')}…`];
   const interligne = taille * 1.08;
   const hTitre = lignes.length * interligne + 10 + 10;
 
@@ -177,7 +170,7 @@ export function svgPage(f: FicheOg): string {
   let etiquette = '';
   if (f.etiquette) {
     const e = typo(f.etiquette.length > 56 ? `${f.etiquette.slice(0, 55)}…` : f.etiquette);
-    const l = Math.min(1072, 60 + largeurTexte(e, 26));
+    const l = Math.min(1072, 48 + largeurGras(e, 26));
     etiquette = `
       <rect x="70" y="${y + 6}" width="${l}" height="50" rx="7" fill="${ENCRE}"/>
       <rect x="64" y="${y}" width="${l}" height="50" rx="7" fill="${BLANC}" stroke="${ENCRE}" stroke-width="3"/>
