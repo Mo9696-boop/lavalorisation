@@ -1,10 +1,7 @@
 """Assemble la carte en relief du site : image détourée + zones cliquables + étiquettes.
 
 python scripts/carte-relief/assemble.py DOSSIER
-python scripts/carte-relief/assemble.py DOSSIER --annuaire
-La même, pour /ecosysteme/organisations : brut3.png, masque3.png et formes3.json
-(les nombres de toutes les organisations). Ajouter --police FICHIER : la police
-Archivo, pour mesurer les textes.
+--police FICHIER : la police Archivo, pour mesurer les textes.
 
 DOSSIER contient brut2.png et masque.png (rendus par carte.py, sans et avec --masque)
 et formes2.json (les formes de formes.py, avec les nombres de l'outil).
@@ -13,15 +10,10 @@ import sys, json, cv2, numpy as np
 from PIL import Image
 
 D = sys.argv[1]
-AN = '--annuaire' in sys.argv
-N, M = ('3', '3') if AN else ('2', '')
-NOM = 'carte-relief-annuaire' if AN else 'carte-relief'
-WEBP = 'carte-france-relief-annuaire' if AN else 'carte-france-relief'
-PAGE, QUOI = ('« Toutes les organisations »', "d'organisations du site") if AN else ('« Qui contacter ? »', "de structures dans l'outil")
 X0, Y0, X1, Y1 = 92, 122, 1790, 1258
-R = json.load(open(D + f'/formes{N}.json', encoding='utf8'))
-a = cv2.imread(D + f'/brut{N}.png')[:, :, ::-1].astype(float)
-m = cv2.imread(D + f'/masque{M}.png', 0)
+R = json.load(open(D + '/formes2.json', encoding='utf8'))
+a = cv2.imread(D + '/brut2.png')[:, :, ::-1].astype(float)
+m = cv2.imread(D + '/masque.png', 0)
 K = np.rint(m / 12).astype(int)
 
 # Le papier du fond devient transparent, l'ombre reste.
@@ -36,7 +28,7 @@ rgb = np.where((K > 0)[..., None], a, om)
 pres = cv2.dilate((K > 0).astype(np.uint8), np.ones((3, 3))) > 0
 rgb = np.where((pres & (K == 0))[..., None], a * 0.9, rgb)
 img = np.dstack([rgb, al * 255]).round().astype(np.uint8)[Y0:Y1, X0:X1]
-Image.fromarray(img, 'RGBA').save(f'public/media/{WEBP}.webp', quality=86, method=6)
+Image.fromarray(img, 'RGBA').save('public/media/carte-france-relief.webp', quality=86, method=6)
 
 # ---------- Étiquettes ----------
 # Chaque nombre et chaque nom sont placés DANS le dessus plat de leur région,
@@ -193,12 +185,12 @@ for i, r in enumerate(R):
     e |= {'nombre': pn, 'lignes': l, 'texte': pl, 'tailles': [tn, tl], 'telephone': [u, round(v + h / 2), tt], 'dehors': False}
     out.append(e)
 
-open(f'src/lib/{NOM}.ts', 'w', encoding='utf8', newline='\n').write(f"""/*
- * La carte de France en relief de {PAGE} : zones cliquables et
- * étiquettes, posées sur public/media/{WEBP}.webp.
+open('src/lib/carte-relief.ts', 'w', encoding='utf8', newline='\n').write(f"""/*
+ * La carte de France en relief de « Qui contacter ? » : zones cliquables et
+ * étiquettes, posées sur public/media/carte-france-relief.webp.
  * Fichier GÉNÉRÉ par scripts/carte-relief/assemble.py : ne pas modifier à la main.
  * Contours : src/lib/carte-regions.ts (IGN). La hauteur de chaque région est son
- * nombre {QUOI} au moment du rendu (2026-12-29) ; les
+ * nombre de structures dans l'outil au moment du rendu (2026-12-29) ; les
  * nombres écrits, eux, sont recalculés à chaque build.
  */
 export interface RegionRelief {{

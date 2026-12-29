@@ -147,15 +147,6 @@ export const ARCHITECTURE: Menu[] = [
       'Les organismes qui aident à transformer un résultat de laboratoire en produit, en licence ou en entreprise. Ils sont rangés par famille ; chacun a sa fiche, avec son adresse et son site.',
     accent: S2,
     categories: [
-      /* L'annuaire complet : src/pages/ecosysteme/organisations.astro. */
-      {
-        slug: 'organisations',
-        titre: 'Toutes les organisations',
-        chapo: 'La carte et la liste complète, à filtrer par nom, région, type ou domaine.',
-        accent: S2,
-        sous: [],
-        page: true,
-      },
       {
         slug: 'acteurs-regionaux',
         titre: "Acteurs régionaux et d'établissement",
