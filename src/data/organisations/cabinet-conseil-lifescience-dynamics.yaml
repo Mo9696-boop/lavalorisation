@@ -22,7 +22,7 @@ nature: "Société de droit anglais (private limited company), Companies House n
 ville: []
 site_web: "https://www.lifesciencedynamics.com/"
 page_utile: null
-email: null
+email: "info@lifesciencedynamics.com"
 telephone: null
 linkedin: null
 perimetre:
@@ -30,7 +30,7 @@ perimetre:
   - "Veille concurrentielle"
   - "Accès au marché"
   - "Biopharma"
-mission: null
+mission: "Réalise des études de marché, de la veille concurrentielle et des analyses de prix, de remboursement et d’accès au marché pour les industriels du médicament, des biotechs et du diagnostic."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.lifesciencedynamics.com/
     titre: "Site officiel — Lifescience Dynamics"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.lifesciencedynamics.com/terms-conditions/
     titre: "Site officiel — Lifescience Dynamics, mentions légales"
     consulte_le: 2026-10-03
   - url: https://find-and-update.company-information.service.gov.uk/company/05214740
     titre: "Companies House (Royaume-Uni) — LIFESCIENCE DYNAMICS LIMITED, n° 05214740"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Société britannique, sans entité inscrite au registre français. Bureaux listés sur le site : Londres, Toronto, Vancouver, Boston, New York, San Francisco, Cracovie. Date de création : date d’immatriculation à Companies House."

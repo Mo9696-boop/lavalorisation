@@ -30,7 +30,7 @@ perimetre:
   - "Life Sciences (de la R&D à la mise sur le marché)"
   - "Pharma et biotech"
   - "Santé"
-mission: null
+mission: "Groupe international de conseil en management et en intelligence artificielle. Il intervient aussi auprès des acteurs sanitaires et médico-sociaux."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,7 +47,7 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.sia-partners.com/fr
     titre: "Site officiel — Sia Partners"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.sia-partners.com/fr/mentions-legales
     titre: "Site officiel — Sia Partners, mentions légales"
     consulte_le: 2026-10-03
@@ -57,7 +57,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/423507730
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 423507730, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

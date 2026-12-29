@@ -28,7 +28,7 @@ telephone: null
 linkedin: null
 perimetre:
   - "Financement et accélération"
-mission: null
+mission: "Cherche des financements publics et privés pour les entreprises et suit leurs démarches avec un expert. Son site donne un accès gratuit à un moteur de recherche d’aides financières."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,8 +45,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://dldevel.com/bpa/
     titre: "Site officiel — BUSINESS PERFORMANCE ACCELERATOR"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Adresse à Rouen indiquée en pied de page du site officiel. Le site indique que BPA a intégré le groupe D.L Développement en 2025 ; l’ancienne adresse bpaccelerator.com redirige vers la page BPA de dldevel.com."

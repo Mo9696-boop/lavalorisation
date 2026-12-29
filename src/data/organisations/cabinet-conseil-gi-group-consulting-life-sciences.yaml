@@ -30,7 +30,7 @@ perimetre:
   - "Conseil scientifique et technique"
   - "Projets R&D et industrie"
   - "Life Sciences"
-mission: null
+mission: "Met des consultants scientifiques et techniques à la disposition des entreprises de la santé, de la recherche à la mise sur le marché. Ils rejoignent les équipes du client ou pilotent une prestation complète."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,11 +47,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://fr.gigroup.com/solutions-entreprises/consulting-life-sciences/
     titre: "Site officiel — Gi Group Consulting Life Sciences"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/311305650
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 311305650, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Gi Group Consulting se présente comme l’entité de Gi Life Sciences dédiée au conseil scientifique et technique (site officiel). « Gi Life Sciences » est un nom commercial de Gi Services France au registre ; le pied de page du site cite Gi Services France, RCS Nanterre 311 305 650. Date de création non reprise : le registre affiche une date conventionnelle (1er janvier 1977)."

@@ -30,7 +30,7 @@ perimetre:
   - "Management de l’innovation et transfert de technologies"
   - "Aides et subventions à l’innovation"
   - "Fiscalité de l’innovation et crédits d’impôt"
-mission: null
+mission: "Accompagne entreprises et organisations sur trois sujets : la stratégie d’innovation, le financement et la transition écologique."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.inextenso-innovation.fr/
     titre: "Site officiel — In Extenso Innovation Croissance"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.inextenso-innovation.fr/mentions-legales/
     titre: "Site officiel — In Extenso Innovation Croissance, mentions légales"
     consulte_le: 2026-10-03
   - url: https://www.inextenso-innovation.fr/qui-sommes-nous/
     titre: "Site officiel — In Extenso Innovation Croissance, qui sommes-nous"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Le site est édité par In Extenso Opérationnel (RCS Lyon 792 354 268), société du groupe In Extenso. Le site date de 2001 la création d’« Aprim consultants – innovation croissance », origine du cabinet."

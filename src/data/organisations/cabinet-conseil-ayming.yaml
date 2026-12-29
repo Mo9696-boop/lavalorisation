@@ -28,7 +28,7 @@ telephone: null
 linkedin: null
 perimetre:
   - "CIR/CII"
-mission: null
+mission: "Intervient de la stratégie d’innovation à son financement et à la valorisation des résultats. Le groupe conseille aussi les entreprises en ressources humaines, en finance et en fiscalité."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.ayming.fr/
     titre: "Site officiel — AYMING"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.ayming.fr/mentions-legales-cgu/
     titre: "Mentions légales du site — AYMING"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/414119735
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : numéro RCS donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

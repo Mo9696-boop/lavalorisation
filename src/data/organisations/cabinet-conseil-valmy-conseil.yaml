@@ -23,14 +23,14 @@ ville:
   - "Paris"
 site_web: "https://www.valmyconseil.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/504289984"
-email: null
+email: "contact@valmyconseil.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "Financement de l’innovation"
   - "Conseil en innovation"
   - "Stratégie et valorisation de l’innovation"
-mission: null
+mission: "Conseille les entreprises sur leur stratégie d’innovation, son financement et le renforcement de leurs fonds propres."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.valmyconseil.fr/
     titre: "Site officiel — Valmy Conseil"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.valmyconseil.fr/mentions-legales.htm
     titre: "Site officiel — Valmy Conseil, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/504289984
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 504289984, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Le site présente ensemble les sociétés Valmy Conseil et Valmy Innovation."

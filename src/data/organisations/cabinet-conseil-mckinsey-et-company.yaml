@@ -28,7 +28,7 @@ telephone: null
 linkedin: null
 perimetre:
   - "Stratégie et innovation"
-mission: null
+mission: "Cabinet international de conseil en stratégie, présent en France depuis 1964. L’industrie pharmaceutique, les dispositifs médicaux et les systèmes de santé font partie de ses pôles sectoriels."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,11 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.mckinsey.com/fr
     titre: "Site officiel — McKinsey & Company"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.mckinsey.com/fr/contact-us
     titre: "Site officiel — McKinsey & Company France, contacts"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+  - url: "https://www.mckinsey.com/fr/our-work"
+    titre: "Notre métier — McKinsey France"
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Adresse : bureau de Paris (site officiel, contacts). Le site ne publie pas de numéro d’immatriculation en France."

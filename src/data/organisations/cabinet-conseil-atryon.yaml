@@ -23,7 +23,7 @@ ville:
   - "Écully"
 site_web: "https://atryon-group.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/843944562"
-email: null
+email: "contact@atryon-group.com"
 telephone: null
 linkedin: null
 perimetre:
@@ -31,7 +31,7 @@ perimetre:
   - "biotech"
   - "qualité"
   - "production"
-mission: null
+mission: "Cabinet lyonnais qui travaille avec les industries pharmaceutiques, biotechnologiques et chimiques sur la performance des opérations, la qualité et la conformité réglementaire. Il dispose d’une cellule consacrée à l’innovation et à l’IA."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,14 +48,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://atryon-group.com/
     titre: "Site officiel — Atryon"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://atryon-group.com/mentions-legales
     titre: "Mentions légales du site — Atryon"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/843944562
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIREN donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

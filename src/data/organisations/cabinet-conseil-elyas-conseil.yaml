@@ -23,12 +23,12 @@ ville:
   - "Paris"
 site_web: "https://elyas-conseil.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/792161069"
-email: null
+email: "contact@elyas-conseil.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "financement"
-mission: null
+mission: "Monte les dossiers de subvention et de crédit d’impôt, prépare les levées de fonds et conseille les entreprises en management de l’innovation."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://elyas-conseil.fr/
     titre: "Site officiel — ELYAS Conseil"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://elyas-conseil.fr/mentions-legales
     titre: "Mentions légales du site — ELYAS Conseil"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/792161069
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIRET donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

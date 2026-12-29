@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "Territoire : Martinique"
   - "Dispositifs d'aides de la Collectivité, dont aides aux entreprises numériques"
-mission: null
+mission: "Exerce les compétences d’une région en Martinique. Son site réunit ses dispositifs d’aide, dont ceux destinés aux entreprises, et ses appels à projets."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -42,7 +42,7 @@ direction: []
 sources:
   - url: "https://www.collectivitedemartinique.mq/"
     titre: "Collectivité Territoriale de Martinique — Site officiel (accueil)"
-    consulte_le: "2026-10-05"
+    consulte_le: 2026-12-29
   - url: "https://www.collectivitedemartinique.mq/mentions-legales/"
     titre: "Collectivité Territoriale de Martinique — Mentions légales"
     consulte_le: "2026-10-05"
@@ -52,7 +52,7 @@ sources:
   - url: "https://recherche-entreprises.api.gouv.fr/search?q=200055507"
     titre: "Registre (recherche-entreprises.api.gouv.fr) — COLLECTIVITE TERRITORIALE DE MARTINIQUE, SIREN 200055507, actif"
     consulte_le: "2026-10-05"
-derniere_verification: "2026-10-05"
+derniere_verification: 2026-12-29
 statut_donnees: "incomplet"
 tier: 1
 notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. La Collectivité Territoriale de Martinique exerce les compétences d'une région."

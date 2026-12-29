@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "innovation"
   - "transfert"
-mission: null
+mission: "Conseille entreprises et investisseurs sur leur stratégie, leur organisation et leurs acquisitions. En innovation, il conçoit de nouvelles offres jusqu’au prototype, seul avec le client ou avec des start-up."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,17 +46,17 @@ sources:
     consulte_le: 2026-09-14
   - url: https://cmi-strategies.com/
     titre: "Site officiel — CMI Strategies"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://cmi-strategies.com/type-expertise/innovation/
     titre: "Site officiel — CMI Strategies, page consultée"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://cmi-strategies.com/mentions-legales/
     titre: "Mentions légales du site — CMI Strategies"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/337952915
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : numéro RCS donné par les mentions légales du site (au registre : CM International). Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

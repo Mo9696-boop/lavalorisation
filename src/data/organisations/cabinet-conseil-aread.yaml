@@ -23,13 +23,13 @@ ville:
   - "Schiltigheim"
 site_web: "https://www.aread.eu/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/449375294"
-email: null
+email: "info@aread.eu"
 telephone: null
 linkedin: null
 perimetre:
   - "Conseil innovation"
   - "financement"
-mission: null
+mission: "Installé à Schiltigheim, près de Strasbourg, il aide les PME, ETI et start-up industrielles ou technologiques à obtenir et à sécuriser le CIR, le CII, le statut JEI, les subventions et les aides de France 2030."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.aread.eu/
     titre: "Site officiel — AREAD"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.aread.eu/mentions-legales/
     titre: "Mentions légales du site — AREAD"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/449375294
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : adresse affichée sur le site (30 rue de Lattre de Tassigny, Schiltigheim) identique au siège inscrit au registre. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

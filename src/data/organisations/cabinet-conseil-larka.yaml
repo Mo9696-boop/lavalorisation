@@ -23,7 +23,7 @@ ville:
   - "Paris"
 site_web: "https://www.larka.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/391982188"
-email: null
+email: "contact@larka.com"
 telephone: null
 linkedin: null
 perimetre:
@@ -31,7 +31,7 @@ perimetre:
   - "Due diligence"
   - "Innovation"
   - "Pharma, biotech, medtech"
-mission: null
+mission: "Conseille les industriels du médicament et des technologies médicales, leurs sous-traitants et leurs fournisseurs : stratégie, choix des innovations à développer, finance et acquisitions."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,14 +48,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.larka.com/
     titre: "Site officiel — Larka"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.larka.com/contact/
     titre: "Site officiel — Larka, contact"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/391982188
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 391982188, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Bureau de Paris au 49 rue de Ponthieu (site officiel, contact), adresse du siège au registre."

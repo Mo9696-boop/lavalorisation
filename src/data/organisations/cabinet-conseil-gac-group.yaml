@@ -23,7 +23,7 @@ ville:
   - "Issy-les-Moulineaux"
 site_web: "https://group-gac.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/509820502"
-email: null
+email: "contact@group-gac.com"
 telephone: null
 linkedin: null
 perimetre:
@@ -32,7 +32,7 @@ perimetre:
   - "Aides et subventions"
   - "Stratégie d’innovation"
   - "Projets européens"
-mission: null
+mission: "Conseille entreprises et territoires sur leur stratégie d’innovation, le financement de leur R&D, la fiscalité de la propriété intellectuelle et la performance durable."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -49,14 +49,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://group-gac.com/
     titre: "Site officiel — G.A.C. Group"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://group-gac.com/mentions-legales/
     titre: "Site officiel — G.A.C. Group, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/509820502
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 509820502, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Dénomination au registre : GAC. Nom « G.A.C. Group » repris des mentions légales du site."

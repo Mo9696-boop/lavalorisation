@@ -30,7 +30,7 @@ perimetre:
   - "CRO/CDMO"
   - "stratégie"
   - "M&A"
-mission: null
+mission: "Conseille en stratégie et en opérations les laboratoires, les sociétés de recherche sous contrat (CRO), les sous-traitants de développement et de production (CDMO), leurs fournisseurs et les investisseurs qui étudient ces marchés."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,8 +47,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.antaria-consulting.com/fr/page-dacceuil
     titre: "Site officiel — Antaria"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Implantation à Lyon indiquée sur le site officiel."

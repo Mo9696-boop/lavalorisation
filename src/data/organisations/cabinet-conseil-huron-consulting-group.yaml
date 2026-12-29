@@ -29,7 +29,7 @@ perimetre:
   - "Life Sciences et Medtech"
   - "Recherche"
   - "Santé"
-mission: null
+mission: "Groupe international de services professionnels. Il travaille avec les établissements de santé, l’enseignement supérieur et les entreprises sur la stratégie, les opérations, la technologie et les ressources humaines."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,11 +46,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.huronconsultinggroup.com/en
     titre: "Site officiel — Huron Consulting Group"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.huronconsultinggroup.com/en/industry/life-sciences-medtech
     titre: "Site officiel — Huron, Life Sciences and Medtech"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Groupe international. Le site du groupe ne publie ni adresse ni numéro d’immatriculation en France."

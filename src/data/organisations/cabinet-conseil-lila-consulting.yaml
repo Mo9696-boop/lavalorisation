@@ -23,14 +23,14 @@ ville:
   - "Charenton-le-Pont"
 site_web: "https://www.lilacg.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/527470645"
-email: null
+email: "contact@lilacg.com"
 telephone: null
 linkedin: null
 perimetre:
   - "Crédits d’impôts"
   - "Subventions"
   - "Statut JEI"
-mission: null
+mission: "Obtient pour ses clients des crédits d’impôt, des subventions et des aides à l’innovation, français et européens. Il remet une documentation complète pour justifier les montants en cas de contrôle."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.lilacg.com/
     titre: "Site officiel — LILA Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.lilacg.com/mentions-legales
     titre: "Site officiel — LILA Consulting, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/527470645
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 527470645, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

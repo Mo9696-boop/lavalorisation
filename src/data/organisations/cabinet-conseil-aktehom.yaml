@@ -33,7 +33,7 @@ perimetre:
   - "qualité"
   - "procédés"
   - "industrialisation"
-mission: null
+mission: "Accompagne les industriels du médicament sur leurs produits et leurs procédés : transfert technologique, qualification et validation, gestion des risques, intégrité des données et veille réglementaire. Propose aussi des formations."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -50,14 +50,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://aktehom.com/
     titre: "Site officiel — Aktehom"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://aktehom.com/mentions-legales/
     titre: "Mentions légales du site — Aktehom"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/480609635
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : numéro RCS donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

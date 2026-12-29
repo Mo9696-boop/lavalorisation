@@ -23,12 +23,12 @@ ville:
   - "Tours"
 site_web: "https://www.abfdecisions.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/444979280"
-email: null
+email: "contact@abfdecisions.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "projets R&D"
-mission: null
+mission: "Repère les aides publiques adaptées à un projet, monte les dossiers et suit leur instruction jusqu’à l’obtention. Le cabinet appartient depuis 2023 au Tinexta Innovation Hub, du groupe italien Tinexta."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.abfdecisions.fr/
     titre: "Site officiel — ABF Décisions"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.abfdecisions.fr/mentions-legales/
     titre: "Mentions légales du site — ABF Décisions"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/444979280
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : nom, siège et numéro RCS donnés par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

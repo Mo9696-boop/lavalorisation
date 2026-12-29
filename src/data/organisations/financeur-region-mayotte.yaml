@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "Aides aux entreprises : création, développement, transmission ou reprise d'activité"
   - "Territoire : Mayotte"
-mission: null
+mission: "Soutient la création, le développement et la reprise d’entreprises à Mayotte. Les demandes de subvention se font en ligne et le site publie les appels à projets en cours."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -42,14 +42,14 @@ direction: []
 sources:
   - url: "https://www.mayotte.fr/"
     titre: "Département-Région de Mayotte — Site officiel (accueil)"
-    consulte_le: "2026-10-05"
+    consulte_le: 2026-12-29
   - url: "https://www.mayotte.fr/contacts/informations-pratiques/mentions-legales"
     titre: "Département-Région de Mayotte — Mentions légales"
     consulte_le: "2026-10-05"
   - url: "https://www.mayotte.fr/economie/developpement-economique/aides-aux-entreprises"
     titre: "Département-Région de Mayotte — Aides aux entreprises"
     consulte_le: "2026-10-05"
-derniere_verification: "2026-10-05"
+derniere_verification: 2026-12-29
 statut_donnees: "incomplet"
 tier: 1
 notes: "Nom officiel affiché par le site : Département-Région de Mayotte. Adresse reprise des mentions légales du site."

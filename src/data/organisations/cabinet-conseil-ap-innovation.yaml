@@ -23,12 +23,12 @@ ville:
   - "Paris"
 site_web: "https://www.apinnovation.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/797799806"
-email: null
+email: "contact@apinnovation.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "CIR/CII"
-mission: null
+mission: "Apporte un appui technique aux équipes de R&D pour mettre en place le CIR, le CII ou le crédit d’impôt métiers d’art, avec le concours d’un avocat fiscaliste pour les questions d’impôt."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.apinnovation.fr/
     titre: "Site officiel — AP’INNOVATION"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: http://www.apinnovation.fr/mentions-legales/
     titre: "Mentions légales du site — AP’INNOVATION"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/797799806
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIRET donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

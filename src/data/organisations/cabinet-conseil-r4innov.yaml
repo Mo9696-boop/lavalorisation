@@ -30,7 +30,7 @@ perimetre:
   - "CIR, CII"
   - "JEI"
   - "Financement de l’innovation"
-mission: null
+mission: "Finance les projets de R&D avec la fiscalité de l’innovation, les subventions publiques, le financement bancaire et l’IP Box. Le cabinet NÉVA l’a rejoint en 2025."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.r4innov.com/
     titre: "Site officiel — R4INNOV"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.r4innov.com/mentions-legales
     titre: "Site officiel — R4INNOV, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/844191809
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 844191809, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Siège au registre : 20 boulevard Montmartre. Les mentions légales du site indiquent le 23 boulevard Poissonnière, 75002 Paris."

@@ -22,13 +22,13 @@ nature: null
 ville: []
 site_web: "https://www.zs.com/"
 page_utile: null
-email: null
+email: "info@zs.com"
 telephone: null
 linkedin: null
 perimetre:
   - "Conseil en management et technologie"
   - "R&D en sciences de la vie"
-mission: null
+mission: "Cabinet international de conseil en management et en technologie. Il travaille avec les entreprises de la santé et des sciences de la vie sur leurs données, leurs outils d’IA et leurs opérations commerciales."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,8 +45,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.zs.com/
     titre: "Site officiel — ZS"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Groupe international (ZS Associates, Inc.). Le site ne publie pas d’adresse en France."

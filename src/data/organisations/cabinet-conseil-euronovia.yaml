@@ -23,13 +23,13 @@ ville:
   - "Paris"
 site_web: "https://euronovia.eu/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/800294241"
-email: null
+email: "contact@euronovia.eu"
 telephone: null
 linkedin: null
 perimetre:
   - "Projets européens"
   - "financement"
-mission: null
+mission: "Aide les acteurs de la recherche à obtenir des financements européens : choix du programme, montage du projet, accord de consortium, puis communication et diffusion des résultats. Climat, énergie, environnement et santé sont ses domaines."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://euronovia.eu/
     titre: "Site officiel — EURONOVIA"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://euronovia.eu/mentions-legales/
     titre: "Mentions légales du site — EURONOVIA"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/800294241
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIRET donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

@@ -23,14 +23,14 @@ ville:
   - "Paris"
 site_web: "https://www.digitalpharmalab.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/831267315"
-email: null
+email: "contact@digitalpharmalab.com"
 telephone: null
 linkedin: null
 perimetre:
   - "IA"
   - "innovation"
   - "partenariats"
-mission: null
+mission: "Aide les laboratoires pharmaceutiques, les entreprises de technologies médicales et les start-up de la santé à utiliser l’IA, de la stratégie au déploiement auprès des équipes médicales, réglementaires, commerciales et de R&D."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.digitalpharmalab.com/
     titre: "Site officiel — Digital Pharma Lab"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.digitalpharmalab.com/mentions-legales
     titre: "Mentions légales du site — Digital Pharma Lab"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/831267315
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : les mentions légales indiquent que le site est édité par la société D2A, dont « Digital Pharma Lab » est la marque, et donnent son numéro RCS. Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03). « Digital Pharma Lab » est une marque de la société D2A (mentions légales du site)."

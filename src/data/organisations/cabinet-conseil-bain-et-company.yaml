@@ -27,7 +27,7 @@ telephone: null
 linkedin: null
 perimetre:
   - "stratégie"
-mission: null
+mission: "Cabinet international de conseil en stratégie et en management. La santé et les sciences de la vie font partie de ses secteurs d’intervention."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -44,11 +44,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.bain.com/
     titre: "Site officiel — Bain & Company"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.bain.com/offices/paris/
     titre: "Site officiel — Bain & Company, page consultée"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."

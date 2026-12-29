@@ -28,7 +28,7 @@ telephone: null
 linkedin: null
 perimetre:
   - "Financement et développement de projets"
-mission: null
+mission: "Suit les projets innovants dès l’idée : recherche de financements publics et européens, montage des demandes, gestion des fonds obtenus et pilotage de la trésorerie."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,11 +45,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.axess-dvpt.com/
     titre: "Site officiel — AXESS Développement"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.axess-dvpt.com/contactez-nous/
     titre: "Site officiel — AXESS Développement, page consultée"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Adresse de contact à Aix-en-Provence (Domaine du Petit Arbois) indiquée sur le site officiel."

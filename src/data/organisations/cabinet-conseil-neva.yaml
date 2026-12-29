@@ -30,7 +30,7 @@ perimetre:
   - "Crédit d’impôt recherche"
   - "CII"
   - "JEI"
-mission: null
+mission: "A rejoint R4Innov en 2025, selon son site. Les missions sur le CIR, le CII et le statut de jeune entreprise innovante sont désormais suivies par les équipes de R4Innov."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.neva-net.com/
     titre: "Site officiel — NEVA"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.neva-net.com/mentions-legales/
     titre: "Site officiel — NEVA, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/402284376
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 402284376, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

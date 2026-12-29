@@ -23,14 +23,14 @@ ville:
   - "La Seyne-sur-Mer"
 site_web: "https://www.toplink-innovation.fr/fr"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/482021466"
-email: null
+email: "contact@toplink-innovation.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "Développement stratégique"
   - "Management de l’innovation"
   - "Valorisation industrielle"
-mission: null
+mission: "Suit les entreprises de haute technologie dans la durée : mise en œuvre et financement des projets de R&D en consortium, partenariats industriels et commerciaux, cession ou acquisition."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.toplink-innovation.fr/fr
     titre: "Site officiel — Toplink Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.toplink-innovation.fr/fr/mentions-legales
     titre: "Site officiel — Toplink Innovation, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/482021466
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 482021466, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Siège au registre : 134 allée de Paris. Les mentions légales du site indiquent le 837 bis allée de Paris (même commune)."

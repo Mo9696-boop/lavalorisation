@@ -30,7 +30,7 @@ perimetre:
   - "Conseil en sciences de la vie"
   - "Stratégie R&D et clinique"
   - "Biopharma"
-mission: null
+mission: "Activité de conseil en sciences de la vie de Syneos Health, groupe international qui conduit aussi des essais cliniques et accompagne la commercialisation des médicaments."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,11 +47,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.syneoshealth.com/solutions/consulting
     titre: "Site officiel — Syneos Health Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.syneoshealth.com/office-locations
     titre: "Site officiel — Syneos Health, implantations"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Adresse du bureau de Paris reprise de la page des implantations du site. Trois sociétés Syneos Health actives sont inscrites au registre à cette adresse ; le site ne dit pas laquelle porte l’activité de conseil, d’où l’absence de SIREN."

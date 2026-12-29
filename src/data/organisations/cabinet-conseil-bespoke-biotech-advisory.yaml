@@ -23,12 +23,12 @@ ville:
   - "Sienne (Italie)"
 site_web: "https://www.bespokebiotech.com/"
 page_utile: null
-email: null
+email: "info@bespokebiotech.com"
 telephone: null
 linkedin: null
 perimetre:
   - "Biotech"
-mission: null
+mission: "Conseille les entreprises des sciences de la vie en management et les aide à intégrer les technologies numériques dans la recherche et le développement de leurs produits."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,11 +45,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.bespokebiotech.com/
     titre: "Site officiel — Bespoke Biotech Advisory"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/01438860528
     titre: "Commission européenne — VIES, validation du numéro de TVA"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Société italienne : numéro de TVA affiché sur le site, déclaré valide par le système VIES de la Commission européenne (2026-10-03)."

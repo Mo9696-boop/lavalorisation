@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "Santé"
   - "Sciences de la vie"
-mission: null
+mission: "Réseau international d’audit, de conseil, de droit et fiscalité et d’expertise comptable. Une équipe suit les acteurs de la santé et des sciences de la vie."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://kpmg.com/fr/fr/secteurs/sante.html
     titre: "Site officiel — KPMG"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://kpmg.com/fr/fr/misc/legal/mentions.html
     titre: "Site officiel — KPMG, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/775726417
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 775726417, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création non reprise : le registre affiche une date conventionnelle (1900-01-01)."

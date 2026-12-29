@@ -30,7 +30,7 @@ perimetre:
   - "Développement vaccinal et antiviral"
   - "Stratégie de développement clinique"
   - "Conseil biotech et CRO"
-mission: null
+mission: "Conseille biotechs, laboratoires et CRO sur le développement de vaccins et d’antiviraux, et sur les essais de challenge humain, où des volontaires sont exposés à un agent infectieux sous contrôle médical."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,8 +47,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://noulinbioconsulting.com/fr
     titre: "Site officiel — Noulin BioConsulting"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Cabinet de conseil de Nicolas Noulin, PhD (site officiel). Le site ne publie ni adresse ni numéro d’immatriculation."

@@ -24,13 +24,13 @@ ville:
   - "Paris"
 site_web: "https://www.astalia.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/494882285"
-email: null
+email: "contact@astalia.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "CIR/CII"
   - "aides innovation"
-mission: null
+mission: "Aide les entreprises à obtenir et à sécuriser le CIR, le CII et les autres aides liées à l’investissement, à l’environnement ou au développement international."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.astalia.fr/
     titre: "Site officiel — ASTALIA Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.astalia.fr/mentions-legales/
     titre: "Mentions légales du site — ASTALIA Innovation"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/494882285
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : adresse des mentions légales du site (23 rue La Boétie, Paris) identique à un établissement actif de la société ASTALIA au registre. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

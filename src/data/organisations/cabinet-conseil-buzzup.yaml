@@ -22,7 +22,7 @@ nature: null
 ville: []
 site_web: "https://www.buzzup.fr/"
 page_utile: null
-email: null
+email: "contact@buzzup.fr"
 telephone: null
 linkedin: null
 perimetre:
@@ -30,7 +30,7 @@ perimetre:
   - "CRO"
   - "healthtech"
   - "stratégie et marketing innovation"
-mission: null
+mission: "Accompagne les dirigeants de CRO, de CDMO, de laboratoires de services, de producteurs d’ingrédients et de start-up de la santé : stratégie, marketing de l’innovation et développement commercial entre entreprises."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,11 +47,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.buzzup.fr/
     titre: "Site officiel — buzzUP"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.buzzup.fr/mentions-legales-politique-de-confidentialite
     titre: "Mentions légales du site — buzzUP"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Entreprise individuelle."

@@ -23,13 +23,13 @@ ville:
   - "Ajaccio"
 site_web: "https://www.isula.corsica/"
 page_utile: null
-email: null
+email: "contact@isula.corsica"
 telephone: null
 linkedin: null
 perimetre:
   - "Territoire : Corse"
   - "Agence de développement économique de la Corse (ADEC) parmi les agences et offices de la Collectivité"
-mission: null
+mission: "Exerce les compétences d’une région. Son agence de développement économique, l’ADEC, reçoit les demandes de soutien des entreprises : elle déclare 10,2 M€ d’aides accordées en 2025."
 ecosysteme: "Le site de la Collectivité renvoie vers l'Agence de développement économique de la Corse (adec.corsica)."
 voies_valorisation: []
 stades: []
@@ -42,14 +42,17 @@ direction: []
 sources:
   - url: "https://www.isula.corsica/"
     titre: "Collectivité de Corse — Site officiel (accueil)"
-    consulte_le: "2026-10-05"
+    consulte_le: 2026-12-29
   - url: "https://www.isula.corsica/Menzione-legale_a35.html"
     titre: "Collectivité de Corse — Mentions légales"
     consulte_le: "2026-10-05"
   - url: "https://recherche-entreprises.api.gouv.fr/search?q=200076958"
     titre: "Registre (recherche-entreprises.api.gouv.fr) — COLLECTIVITE DE CORSE, SIREN 200076958, actif"
     consulte_le: "2026-10-05"
-derniere_verification: "2026-10-05"
+  - url: "https://adec.corsica/"
+    titre: "ADEC, « Notre action 2025 en chiffres »"
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: "incomplet"
 tier: 1
 notes: "SIREN et SIRET du siège repris du registre : dénomination et adresse du siège identiques à celles publiées par le site officiel. La Collectivité de Corse exerce les compétences d'une région."

@@ -23,7 +23,7 @@ ville:
   - "Mauguio"
 site_web: "https://www.myriagone-conseil.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/814236758"
-email: null
+email: "contact@myriagone-conseil.fr"
 telephone: null
 linkedin: null
 perimetre:
@@ -31,7 +31,7 @@ perimetre:
   - "Innovation"
   - "Financement"
   - "Santé, biotech et cosmétique"
-mission: null
+mission: "Accompagne dirigeants, entreprises et organisations publiques : stratégie, conduite du changement, pilotage de l’innovation et financement."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,14 +48,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.myriagone-conseil.fr/
     titre: "Site officiel — Myriagone Conseil"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.myriagone-conseil.fr/mentions-legales/
     titre: "Site officiel — Myriagone Conseil, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/814236758
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 814236758, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

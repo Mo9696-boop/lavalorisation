@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "CIR/CII"
   - "R&D"
-mission: null
+mission: "Trouve et mobilise les financements publics de la R&D, de l’investissement productif et de la transition écologique. Il forme aussi les organisations au management de l’innovation."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.dixseptembre.fr/
     titre: "Site officiel — DIX SEPTEMBRE"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.dixseptembre.fr/mentions-legales/
     titre: "Mentions légales du site — DIX SEPTEMBRE"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/519965453
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIRET donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

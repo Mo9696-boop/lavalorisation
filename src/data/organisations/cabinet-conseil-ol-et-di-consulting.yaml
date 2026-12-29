@@ -23,7 +23,7 @@ ville:
   - "Paris"
 site_web: "https://oldiconsulting.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/799889951"
-email: null
+email: "contact@oldi.fr"
 telephone: null
 linkedin: null
 perimetre:
@@ -32,7 +32,7 @@ perimetre:
   - "C3IV"
   - "JEI"
   - "Subventions"
-mission: null
+mission: "Réunit des ingénieurs et des docteurs qui préparent et sécurisent les demandes de CIR, de CII, de C3IV et de subventions, ainsi que le statut JEI. Un test d’éligibilité gratuit est proposé en ligne."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -49,14 +49,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://oldiconsulting.fr/
     titre: "Site officiel — OL&DI Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://oldiconsulting.fr/contact/
     titre: "Site officiel — OL&DI Consulting, contact"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/799889951
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 799889951, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Le site publie l’adresse (21 boulevard Haussmann) mais pas de numéro SIREN ; le SIREN est celui de la société OL & DI CONSULTING inscrite à cette adresse au registre. Une autre société, OL&DI CONSULTING SAS (SIREN 931910103, 7 rue Meyerbeer, Paris), est aussi inscrite."

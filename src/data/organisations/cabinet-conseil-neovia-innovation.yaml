@@ -29,7 +29,7 @@ perimetre:
   - "Projets de recherche français et européens"
   - "Calcul scientifique, HPC, IA"
   - "Rédaction et coordination de projets"
-mission: null
+mission: "Spécialisé dans le calcul scientifique, le calcul haute performance et l’IA. Il travaille avec des organismes de recherche et des entreprises sur des projets européens comme FAIR-EASE, ODISSEE et SPECTRUM."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,8 +46,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://neovia-innovation.eu/
     titre: "Site officiel — Neovia Innovation"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Active depuis 2013 selon le site officiel. Le site ne publie ni adresse ni numéro d’immatriculation."

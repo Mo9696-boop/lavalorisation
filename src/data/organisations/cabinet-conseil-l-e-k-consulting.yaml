@@ -30,7 +30,7 @@ perimetre:
   - "Life sciences et pharma"
   - "Biotech"
   - "Prix et accès au marché pharmaceutique"
-mission: null
+mission: "Cabinet international de conseil en stratégie. En santé, il couvre le médicament, les biotechs, les technologies médicales et les services de soins, avec des travaux sur les prix et l’accès au marché."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,7 +47,7 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.lek.com/
     titre: "Site officiel — L.E.K. Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.lek.com/global-offices
     titre: "Site officiel — L.E.K. Consulting, bureaux"
     consulte_le: 2026-10-03
@@ -57,7 +57,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/405369539
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 405369539, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Groupe international. SIREN et date : ceux de la société française LEK CONSULTING, inscrite au registre au 2-4-6 rue Paul Cézanne, adresse du bureau de Paris sur le site."

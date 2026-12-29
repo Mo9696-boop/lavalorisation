@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "CIR/CII"
   - "aides"
-mission: null
+mission: "Conseille les entreprises sur le financement de leur R&D et de leur innovation depuis 1991. Il propose aussi un service de recrutement pour ces métiers et a publié un ouvrage de droit fiscal sur le CIR."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.f-initiatives.com/
     titre: "Site officiel — F.INITIATIVES"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.f-initiatives.com/mentions-legales
     titre: "Mentions légales du site — F.INITIATIVES"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/499154557
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : numéro RCS donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

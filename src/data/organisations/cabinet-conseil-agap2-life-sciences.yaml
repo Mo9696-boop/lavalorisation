@@ -31,7 +31,7 @@ perimetre:
   - "biotech"
   - "R&D"
   - "industrialisation"
-mission: null
+mission: "Société de conseil en ingénierie présente dans plusieurs secteurs. Ses équipes interviennent chez les industriels de la santé pour concevoir les installations, conduire les essais et le démarrage, et numériser les opérations."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,7 +48,7 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.agap2.fr/
     titre: "Site officiel — agap2 Life Sciences"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.agap2.fr/secteur-life-sciences
     titre: "Site officiel — agap2 Life Sciences, page consultée"
     consulte_le: 2026-10-03
@@ -58,7 +58,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/488404823
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIRET donné par les mentions légales du site agap2.fr ; « agap2 Life Sciences » est le nom employé par agap2 pour son secteur Life Sciences (actualités du site). Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03). Secteur Life Sciences d’agap2, dont la société porte au registre la dénomination Moongy."

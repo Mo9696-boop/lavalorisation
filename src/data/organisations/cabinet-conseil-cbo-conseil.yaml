@@ -23,12 +23,12 @@ ville:
   - "Bruxelles (Belgique)"
 site_web: "https://www.cbo-consulting.eu/"
 page_utile: null
-email: null
+email: "info@cbo-consulting.eu"
 telephone: null
 linkedin: null
 perimetre:
   - "innovation"
-mission: null
+mission: "Guide depuis Bruxelles les start-up et PME du numérique : stratégie, accès aux financements européens de l’innovation et mise sur le marché."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.cbo-consulting.eu/
     titre: "Site officiel — CBO Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.cbo-consulting.eu/fr/mentions-legales
     titre: "Mentions légales du site — CBO Consulting"
     consulte_le: 2026-10-03
   - url: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/0502345182
     titre: "Commission européenne — VIES, validation du numéro de TVA"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Société belge : numéro d’entreprise affiché sur le site, déclaré valide par le système VIES de la Commission européenne (2026-10-03)."

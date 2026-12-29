@@ -23,14 +23,14 @@ ville:
   - "Rueil-Malmaison"
 site_web: "https://www.vauban128.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/951252444"
-email: null
+email: "info@vauban128.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "Innovation ouverte"
   - "Intelligence technologique"
   - "Valorisation d’actifs"
-mission: null
+mission: "Conseille en innovation ouverte, en intelligence technologique et en valorisation d’actifs scientifiques, dans les matériaux et procédés, les énergies et les systèmes intelligents. Il s’appuie sur un réseau d’experts."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.vauban128.fr/
     titre: "Site officiel — Vauban 128"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.vauban128.fr/contact-vauban-128
     titre: "Site officiel — Vauban 128, contact"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/951252444
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 951252444, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "Innovation"
   - "fiscalité"
-mission: null
+mission: "Groupe européen de conseil et de services. Il traite le financement de l’innovation et les subventions, ainsi que les achats, les charges sociales et fiscales, la transformation et les enjeux environnementaux."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,7 +46,7 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.epsa.com/fr/
     titre: "Site officiel — EPSA"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.epsa.com/fr/financer-votre-innovation/
     titre: "Site officiel — EPSA, page consultée"
     consulte_le: 2026-10-03
@@ -56,7 +56,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/852389865
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : les mentions légales identifient l’éditeur EPSA Dev et donnent son numéro RCS. Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

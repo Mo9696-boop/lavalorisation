@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "Innovation"
   - "technologie"
-mission: null
+mission: "Cabinet de conseil international qui relie stratégie, technologie et innovation. Il associe à ses missions un réseau d’experts, de start-up, d’investisseurs et d’établissements académiques."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -50,7 +50,10 @@ sources:
   - url: https://www.adlittle.com/en/country/france
     titre: "Site officiel — Arthur D. Little, page consultée"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+  - url: "https://www.adlittle.com/en/about"
+    titre: "About Arthur D. Little"
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Bureau de Paris présenté sur le site officiel."

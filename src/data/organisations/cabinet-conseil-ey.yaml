@@ -30,7 +30,7 @@ perimetre:
   - "innovation"
   - "transactions"
   - "santé"
-mission: null
+mission: "Réseau international d’audit, de conseil, de fiscalité et de transactions. Une équipe est consacrée aux sciences de la vie et le cabinet publie le Panorama France HealthTech, sur le financement des entreprises françaises de la santé."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,8 +47,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.ey.com/fr_fr/industries/life-sciences
     titre: "Site officiel — EY"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."

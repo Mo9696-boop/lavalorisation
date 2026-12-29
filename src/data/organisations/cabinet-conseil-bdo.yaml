@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "CIR/CII"
   - "entreprises innovantes"
-mission: null
+mission: "Réseau d’audit, de conseil et d’expertise comptable, présent aussi en droit, en fiscalité et en ressources humaines. Il s’adresse aux entreprises de toutes tailles, de la TPE au grand groupe."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,7 +46,7 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.bdo.fr/
     titre: "Site officiel — BDO"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.bdo.fr/fr-fr/services/conseil-comptable/pilotage/financement/innovation
     titre: "Site officiel — BDO, page consultée"
     consulte_le: 2026-10-03
@@ -56,7 +56,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/500492004
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : numéro RCS donné par les mentions légales du site. Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

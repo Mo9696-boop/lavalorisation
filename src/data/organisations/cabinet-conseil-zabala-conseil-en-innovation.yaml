@@ -31,7 +31,7 @@ perimetre:
   - "Financement européen"
   - "Crédit d’impôt recherche"
   - "France 2030"
-mission: null
+mission: "Aide à rédiger les propositions de projets et participe à la gestion des projets européens de R&D. Il traite aussi le CIR, le CII, les agréments et le statut JEI."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,14 +48,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.zabala.fr/
     titre: "Site officiel — Zabala Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.zabala.fr/avis-juridique/
     titre: "Site officiel — Zabala Innovation, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/818995649
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 818995649, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Filiale française du groupe espagnol Zabala Innovation. SIREN, siège et date : ceux de la société française (avis juridique du site et registre)."

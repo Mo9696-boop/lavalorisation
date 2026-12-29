@@ -23,7 +23,7 @@ ville:
   - "Saint-Genis-Laval"
 site_web: "https://across-consulting.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/941713265"
-email: null
+email: "contact@across-consulting.com"
 telephone: null
 linkedin: null
 perimetre:
@@ -33,7 +33,7 @@ perimetre:
   - "due diligence"
   - "licensing"
   - "fundraising"
-mission: null
+mission: "Conseille les entreprises pharmaceutiques, les biotechs et leurs investisseurs : audits avant acquisition, accords de licence, levées de fonds, développement pharmaceutique et sous-traitance de la fabrication."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -50,14 +50,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://across-consulting.com/
     titre: "Site officiel — Across Science Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://across-consulting.com/legal-notice/
     titre: "Mentions légales du site — Across Science Consulting"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/941713265
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : SIREN et siège donnés par les mentions légales (legal notice) du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

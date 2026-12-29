@@ -28,7 +28,7 @@ linkedin: null
 perimetre:
   - "Industrie pharmaceutique"
   - "Stratégie (Strategy&)"
-mission: null
+mission: "Réseau d’audit, de conseil et d’expertise juridique et fiscale, au service d’entreprises et d’acteurs publics de toutes tailles. Les industries de santé font partie de ses secteurs."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.pwc.fr/
     titre: "Site officiel — PwC France"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.pwc.fr/fr/legal/informations-legales.html
     titre: "Site officiel — PwC France, mentions légales"
     consulte_le: 2026-10-03
   - url: https://www.pwc.fr/fr/industries/sante.html
     titre: "Site officiel — PwC France, secteur santé"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Le site est édité par l’Association PricewaterhouseCoopers France et Maghreb (63 rue de Villiers, Neuilly-sur-Seine). Les activités sont portées par plusieurs sociétés du réseau ; aucune n’est désignée pour le conseil en santé, d’où l’absence de SIREN."

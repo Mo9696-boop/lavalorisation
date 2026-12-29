@@ -30,7 +30,7 @@ perimetre:
   - "Financement de projets innovants"
   - "Crédit d’impôt recherche"
   - "Innovation en santé"
-mission: null
+mission: "Fait partie de TGS France, groupe d’expertise comptable, d’audit et de conseil qui travaille avec des TPE, PME, ETI et entités publiques. Il traite le crédit d’impôt recherche et le financement de projets innovants."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,7 +47,7 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.tgs-france.fr/
     titre: "Site officiel — TGS France Consultants"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.tgs-france.fr/mentions-legales/
     titre: "Site officiel — TGS France Consultants, mentions légales"
     consulte_le: 2026-10-03
@@ -57,7 +57,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/399802677
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 399802677, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Le site est édité par Groupe TGS France (même adresse, Beaucouzé). Le SIREN est celui de la société TGS FRANCE CONSULTANTS inscrite au registre à cette adresse."

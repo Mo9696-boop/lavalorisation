@@ -30,7 +30,7 @@ perimetre:
   - "Essais cliniques"
   - "R&D"
   - "Données et technologie pour les sciences de la vie"
-mission: null
+mission: "Groupe international qui conduit des essais cliniques pour les industriels du médicament et leur fournit données de santé, technologies, analyses et services de laboratoire."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,11 +47,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.iqvia.com/
     titre: "Site officiel — IQVIA"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.iqvia.com/fr-fr/locations/france
     titre: "Site officiel — IQVIA France"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Adresse d’IQVIA France reprise de la page France du site officiel. Plusieurs sociétés IQVIA actives sont inscrites au registre à cette adresse ; le site ne dit pas laquelle porte l’activité de conseil, d’où l’absence de SIREN."

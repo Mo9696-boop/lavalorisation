@@ -23,13 +23,13 @@ ville:
   - "Paris"
 site_web: "https://arsene-innovation.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/834056822"
-email: null
+email: "contact@arsene-innovation.com"
 telephone: null
 linkedin: null
 perimetre:
   - "CIR/CII"
   - "financement R&D"
-mission: null
+mission: "Créé par le cabinet d’avocats Arsene, il travaille sur le financement public de la R&D, l’organisation des fonctions R&D et innovation, et la transformation numérique des métiers du conseil."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://arsene-innovation.com/
     titre: "Site officiel — ARSENE Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://arsene-innovation.com/mentions-legales-et-conditions-generales-dutilisation/
     titre: "Mentions légales du site — ARSENE Innovation"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/834056822
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : dénomination, siège et numéro de TVA (qui contient le SIREN) donnés par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

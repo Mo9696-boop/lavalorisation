@@ -31,7 +31,7 @@ perimetre:
   - "IP Box"
   - "Subventions françaises"
   - "Projets européens"
-mission: null
+mission: "Construit un plan de financement selon la maturité du projet : fiscalité de l’innovation, subventions françaises et financements européens, du repérage des aides au dépôt des candidatures."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,14 +48,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.fvconseilinnovation.fr/
     titre: "Site officiel — FV Conseil Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.fvconseilinnovation.fr/mentions-legales/
     titre: "Site officiel — FV Conseil Innovation, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/403219892
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 403219892, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Ancien nom : FV Marketing (site officiel, accueil ; le registre porte « FV Marketing » en nom commercial). Les mentions légales citent le siège de Rueil-Malmaison, et aussi une adresse à Puteaux (100 terrasse Boieldieu)."

@@ -23,12 +23,12 @@ ville:
   - "Ath (Belgique)"
 site_web: "https://agatheon.com/"
 page_utile: null
-email: null
+email: "contact@agatheon.com"
 telephone: null
 linkedin: null
 perimetre:
   - "Stratégie d’innovation santé naturelle"
-mission: null
+mission: "Conseille les entreprises de la santé naturelle et du bien-être sur leur stratégie d’innovation."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -45,14 +45,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://agatheon.com/
     titre: "Site officiel — Agatheon Advisory"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://agatheon.com/mentions-legales/
     titre: "Mentions légales du site — Agatheon Advisory"
     consulte_le: 2026-10-03
   - url: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/BE/vat/1025024437
     titre: "Commission européenne — VIES, validation du numéro de TVA"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Société belge : numéro BCE donné par les mentions légales du site, numéro de TVA déclaré valide par le système VIES de la Commission européenne (2026-10-03)."

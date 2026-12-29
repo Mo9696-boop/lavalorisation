@@ -23,7 +23,7 @@ ville:
   - "Trets"
 site_web: "https://www.neto-innovation.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/905313235"
-email: null
+email: "info@neto-innovation.com"
 telephone: null
 linkedin: null
 perimetre:
@@ -31,7 +31,7 @@ perimetre:
   - "EIC (Pathfinder, Transition, Accelerator)"
   - "Financements Bpifrance et ADEME"
   - "Gestion de projets de R&D"
-mission: null
+mission: "Rédige les demandes de financement et gère les projets de R&D. Son équipe couvre les matériaux, la chimie, la santé et l’électronique, ainsi que le marketing et la finance."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -48,14 +48,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.neto-innovation.com/
     titre: "Site officiel — NETO Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.neto-innovation.com/about-neto-innovation
     titre: "Site officiel — NETO Innovation, about us"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/905313235
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 905313235, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

@@ -29,7 +29,7 @@ linkedin: null
 perimetre:
   - "Pharma"
   - "innovation"
-mission: null
+mission: "Cabinet international de conseil en stratégie. En santé, il travaille avec les industriels, les établissements de soins et les assureurs sur leur organisation, leurs coûts et l’usage de l’IA."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,14 +46,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.bcg.com/
     titre: "Site officiel — Boston Consulting Group"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.bcg.com/offices/paris
     titre: "Site officiel — Boston Consulting Group, page consultée"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/722055738
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : adresse du bureau de Paris publiée par BCG (75 avenue de la Grande Armée) identique au siège de la société The Boston Consulting Group et Cie au registre. Dénomination, siège, SIRET, département et région et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

@@ -32,7 +32,7 @@ perimetre:
   - "Pharmacovigilance"
   - "Assurance qualité"
   - "Recrutement"
-mission: null
+mission: "Cabinet de conseil et de recrutement pour le médicament, les dispositifs médicaux et les biotechs. Il intervient de la recherche clinique à la mise sur le marché, dans toute la France."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -49,8 +49,8 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.trust-ls.fr/
     titre: "Site officiel — TRUST Life Sciences"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel. Cabinet de conseil et de recrutement situé à Paris, au Trocadéro (site officiel). Le site ne publie pas de numéro d’immatriculation."

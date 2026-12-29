@@ -23,13 +23,13 @@ ville:
   - "Lyon"
 site_web: "https://akteo-conseil.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/817882491"
-email: null
+email: "contact@akteo-conseil.com"
 telephone: null
 linkedin: null
 perimetre:
   - "CIR/CII"
   - "fiscalité R&D"
-mission: null
+mission: "Traite les volets scientifique, financier et fiscal du CIR et du CII, pour les entreprises qui déclarent comme pour les prestataires agréés. Prépare aussi les demandes de rescrit."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,11 +46,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://akteo-conseil.fr/
     titre: "Site officiel — AKTEO"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/817882491
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : adresse affichée sur le site (99 rue de Gerland, Lyon) identique au siège inscrit au registre. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

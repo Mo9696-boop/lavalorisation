@@ -30,7 +30,7 @@ perimetre:
   - "Santé et industrie pharmaceutique"
   - "Accès au marché"
   - "Pricing"
-mission: null
+mission: "Cabinet international fondé en Allemagne en 1985. En santé, il travaille avec les laboratoires, les fabricants de dispositifs médicaux et les prestataires de soins sur leurs prix et leur accès au marché."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.simon-kucher.com/fr/industries/sante-et-industrie-pharmaceutique
     titre: "Site officiel — Simon-Kucher"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.simon-kucher.com/en/legal-notice
     titre: "Site officiel — Simon-Kucher, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/428668313
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 428668313, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Groupe international. SIREN de la société française SIMON-KUCHER & PARTNERS S.A.S.U., cité par son numéro de TVA (FR00428668313) dans les mentions légales du site."

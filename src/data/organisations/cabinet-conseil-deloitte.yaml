@@ -30,7 +30,7 @@ perimetre:
   - "biotech"
   - "santé"
   - "transformation"
-mission: null
+mission: "Réseau international d’audit et de conseil. Son équipe santé travaille avec les industriels du médicament, les biotechs, les fabricants de dispositifs médicaux, les laboratoires de diagnostic et les organisations de santé."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,11 +47,11 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.deloitte.com/fr/fr/Industries/life-sciences-health-care/about.html
     titre: "Site officiel — Deloitte"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.deloitte.com/fr/fr/legal/legal.html
     titre: "Mentions légales du site — Deloitte"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Cabinet membre d’un réseau international ; son site ne désigne pas la société française qui l’exploite."

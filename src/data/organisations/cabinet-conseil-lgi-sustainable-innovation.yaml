@@ -23,14 +23,14 @@ ville:
   - "Paris"
 site_web: "https://www.lgi.earth/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/485241368"
-email: null
+email: "contact@lgi.earth"
 telephone: null
 linkedin: null
 perimetre:
   - "Projets européens"
   - "Stratégie d’innovation"
   - "Financement de l’innovation et gestion de projets"
-mission: null
+mission: "Travaille sur l’innovation durable : stratégie, financement et gestion de projets, communication. Il participe à des projets européens, dont LEAP Energy, entre l’Europe et l’Afrique."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.lgi.earth/
     titre: "Site officiel — LGI Sustainable Innovation"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.lgi.earth/contact
     titre: "Site officiel — LGI, contact"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/485241368
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 485241368, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."

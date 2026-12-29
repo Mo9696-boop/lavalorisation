@@ -32,7 +32,7 @@ perimetre:
   - "biotech"
   - "pharma"
   - "santé"
-mission: null
+mission: "Accompagne les entreprises dans leurs projets d’innovation et leur entrée sur de nouveaux marchés : exploration de technologies, recherche de partenaires scientifiques, création d’offres et marketing stratégique."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -49,14 +49,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.alcimed.com/fr/
     titre: "Site officiel — ALCIMED"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.alcimed.com/fr/mentions-legales/
     titre: "Mentions légales du site — ALCIMED"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/393334222
     titre: "Annuaire des Entreprises (INSEE/INPI), données du registre via recherche-entreprises.api.gouv.fr"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Identification au registre : numéro RCS donné par les mentions légales du site. Dénomination, siège, SIRET, département et région, date de création et forme juridique repris du registre (recherche-entreprises.api.gouv.fr, 2026-10-03)."

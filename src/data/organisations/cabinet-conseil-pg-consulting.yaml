@@ -30,7 +30,7 @@ perimetre:
   - "Conseil scientifique et stratégique"
   - "Valorisation d’innovations scientifiques"
   - "Pharma et biotech"
-mission: null
+mission: "Consultant indépendant qui aide à analyser, développer et valoriser des innovations en pharmacie et en biotechnologie, sur les plans scientifique, réglementaire et médical."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.pgconsultingpharma.com/
     titre: "Site officiel — PG Consulting"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.pgconsultingpharma.com/mentions-legales/
     titre: "Site officiel — PG Consulting, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/852881242
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 852881242, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE. Consultant indépendant (entreprise individuelle de Philippe Gentine), SIRET publié dans les mentions légales."

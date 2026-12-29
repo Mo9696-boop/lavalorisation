@@ -23,14 +23,14 @@ ville:
   - "Asnières-sur-Seine"
 site_web: "https://www.talaspartners.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/822077814"
-email: null
+email: "contact@talaspartners.fr"
 telephone: null
 linkedin: null
 perimetre:
   - "CIR"
   - "JEI"
   - "Financements Bpifrance"
-mission: null
+mission: "Combine CIR, CII, statut JEI, aides de Bpifrance, subventions, dette et levée de fonds dans un même plan de financement pour les start-up et PME technologiques."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -47,14 +47,14 @@ sources:
     consulte_le: 2026-09-14
   - url: https://www.talaspartners.fr/
     titre: "Site officiel — Talas Partners"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: https://www.talaspartners.fr/mentions-legales/
     titre: "Site officiel — Talas Partners, mentions légales"
     consulte_le: 2026-10-03
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/822077814
     titre: "Annuaire des Entreprises (INSEE/INPI) — SIREN 822077814, unité légale active"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 3
 notes: "Fiche revérifiée le 2026-10-03 sur le site officiel et au registre (recherche-entreprises.api.gouv.fr). Date de création : date d’immatriculation de l’unité légale au répertoire SIRENE."
