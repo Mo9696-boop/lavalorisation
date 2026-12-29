@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Comptait plus de 1 800 essais cliniques en cours en 2022. Sa Direction de la recherche clinique et de l’innovation porte des projets avec les scientifiques et les entreprises du territoire."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-montpellier.fr/fr/recherche-et-innovation"
     titre: "Recherche et innovation — CHU de Montpellier"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/263400160"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-montpellier.fr/fr/informations-pratiques/mentions-legales"
     titre: "Mentions légales — CHU de Montpellier"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE MONTPELLIER »."

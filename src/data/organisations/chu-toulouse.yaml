@@ -25,11 +25,11 @@ ville:
   - "Toulouse"
 site_web: "https://www.chu-toulouse.fr/"
 page_utile: "https://www.chu-toulouse.fr/direction-de-la-recherche-et-de-l-innovation-dri"
-email: null
+email: "DRI.SEC@chu-toulouse.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa Direction de la recherche et de l’innovation accompagne les projets du montage à la valorisation. Une cellule est consacrée à l’innovation industrielle et numérique, une autre à l’innovation interne."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-toulouse.fr/direction-de-la-recherche-et-de-l-innovation-dri"
     titre: "Direction de la recherche et de l’innovation (DRI) — CHU de Toulouse"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/263100125"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-toulouse.fr/mentions-legales"
     titre: "Mentions légales — CHU de Toulouse"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE TOULOUSE »."

@@ -25,11 +25,11 @@ ville:
   - "Dijon"
 site_web: "https://www.chu-dijon.fr/"
 page_utile: "https://www.chu-dijon.fr/accueil-recherche-clinique-et-innovation"
-email: null
+email: "recherche@chu-dijon.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Ouvre aux laboratoires et aux industriels son entrepôt de données de santé, EREBIA, et son centre de ressources biologiques. Son dispositif REALISTIC accompagne les innovations en rééducation et réadaptation, de l’idée à l’accès au marché."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-dijon.fr/accueil-recherche-clinique-et-innovation"
     titre: "Accueil Recherche Clinique et Innovation — CHU Dijon"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/262100076"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-dijon.fr/le-chu-dijon-bourgogne"
     titre: "Le CHU Dijon Bourgogne — CHU Dijon"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE DIJON »."

@@ -25,11 +25,11 @@ ville:
   - "Poitiers"
 site_web: "https://www.chu-poitiers.fr/"
 page_utile: "https://www.chu-poitiers.fr/direction-de-la-recherche-et-de-linnovation-dri/"
-email: null
+email: "recherche.clinique@chu-poitiers.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa Direction de la recherche et de l’innovation conçoit la politique de recherche de l’hôpital et assure la promotion de ses études cliniques. Le site liste les études de promoteurs académiques ou industriels ouvertes aux patients."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-poitiers.fr/direction-de-la-recherche-et-de-linnovation-dri/"
     titre: "Direction de la recherche et de l’innovation (DRI) — CHU de Poitiers"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/200055358"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-poitiers.fr/informations-legales/"
     titre: "Informations légales — CHU de Poitiers"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Le registre porte aussi une entité homonyme cessée (200033728) ; seule l’entité active est retenue. Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE POITIERS »."

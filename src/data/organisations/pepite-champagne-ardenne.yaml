@@ -18,9 +18,10 @@ ville:
   - "Charleville-Mézières"
 site_web: https://www.pepite-champagne-ardenne.fr/
 page_utile: null
-email: null
+email: "pepite.champagne-ardenne@univ-reims.fr"
 telephone: null
 linkedin: null
+mission: "Aide les étudiants à découvrir l’entrepreneuriat, à tester un projet et à créer leur activité. Une page s’adresse aux doctorants qui veulent entreprendre pendant leur thèse."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -41,8 +42,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://www.pepite-champagne-ardenne.fr/"
     titre: "Site officiel — Pépite Champagne-Ardenne"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Sites de l’Université de Reims Champagne-Ardenne à Reims et à Charleville-Mézières (Pépite France)."

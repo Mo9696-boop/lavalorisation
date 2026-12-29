@@ -24,12 +24,12 @@ adresse: "55 BOULEVARD DIDEROT 75012 PARIS"
 nature: "Établissement d'hospitalisation (catégorie juridique 7364 au répertoire SIRENE)"
 ville: ["Paris"]
 site_web: "https://www.aphp.fr/"
-page_utile: "https://recherche.aphp.fr/la-delegation-a-la-recherche-clinique-a-linnovation-de-lap-hp/"
+page_utile: "https://www.aphp.fr/recherche-et-innovation"
 email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Pilote la recherche des 38 hôpitaux de l’AP-HP : 2 800 études promues par l’AP-HP, 2 145 projets à promotion industrielle et 880 brevets actifs en 2025. Son pôle Transfert de technologie et innovation s’occupe des inventions et des partenariats."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction dédiée
@@ -59,7 +59,10 @@ sources:
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/267500452"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+  - url: "https://www.aphp.fr/recherche-et-innovation"
+    titre: "Recherche et innovation — AP-HP"
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "La page officielle nomme la direction « Direction de la Recherche Clinique, de l’Innovation, des relations avec les universités et les organismes de recherche (DRCI) », chargée de piloter et de suivre les projets de recherche et d’innovation de l’AP-HP. La DRCI n’a pas de personnalité juridique propre : SIREN, SIRET et adresse sont ceux de l’AP-HP (libellé au registre : « ASSISTANCE PUBLIQUE HOPITAUX DE PARIS (AP-HP) »)."

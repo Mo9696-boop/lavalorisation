@@ -20,6 +20,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Réunit dix établissements de l’ouest et du nord de Paris. Il propose des ateliers, des cours en ligne et un suivi d’un an par un tuteur."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -40,8 +41,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://www.pepite-pon.fr/"
     titre: "Site officiel — Pépite PON"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Établissements membres listés par Pépite France, dont l’Université Paris Nanterre et l’Université Paris 8."

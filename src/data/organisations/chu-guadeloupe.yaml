@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Hôpital universitaire de la Guadeloupe, aux Abymes, membre du groupement de recherche clinique Sud-Ouest outre-mer (GIRCI SOHO)."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -52,6 +52,9 @@ sources:
   - url: "https://www.chu-guadeloupe.fr/portal/mentions-legales/mentions-legales-10-322.html"
     titre: "Mentions légales — CHU de la Guadeloupe"
     consulte_le: 2026-09-28
+  - url: "https://www.girci-soho.fr/content/structuration-du-girci-soho"
+    titre: "Structuration du GIRCI SOHO : établissements membres"
+    consulte_le: 2026-12-29
 derniere_verification: 2026-09-28
 statut_donnees: incomplet
 tier: 1

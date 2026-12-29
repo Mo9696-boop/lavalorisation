@@ -25,11 +25,11 @@ ville:
   - "Orléans"
 site_web: "https://www.chu-orleans.fr/"
 page_utile: "https://www.chu-orleans.fr/recherche/dri/"
-email: null
+email: "drci@chu-orleans.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa délégation à la recherche clinique et à l’innovation, créée en février 2025, aide les chercheurs du CHU et du territoire : biostatistiques, gestion de données et de projets. Une cellule s’occupe de la valorisation et des partenariats."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-orleans.fr/recherche/dri/"
     titre: "La DRCI — CHU d’Orléans"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/264500091"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-orleans.fr/mentions-legales/"
     titre: "Mentions légales — CHU d'Orléans (informations du site)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Fiche du Réseau des CHU encore publiée sous l’adresse « chr-orleans » ; le registre et le site portent le nom de CHU d’Orléans. Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE D ORLEANS »."

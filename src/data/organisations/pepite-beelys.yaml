@@ -18,9 +18,10 @@ ville:
   - "Saint-Étienne"
 site_web: "https://centre-entrepreneuriat.universite-lyon.fr/"
 page_utile: null
-email: null
+email: "centre-entrepreneuriat@universite-lyon.fr"
 telephone: null
 linkedin: null
+mission: "Propose aux étudiants et diplômés de Lyon et de Saint-Étienne des programmes adaptés à l’avancement de leur projet, de la préincubation à l’incubation. Ouvert à partir du bac, sans limite d’âge."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -45,8 +46,8 @@ sources:
     consulte_le: 2026-09-15
   - url: https://centre-entrepreneuriat.universite-lyon.fr/
     titre: "Site officiel — Pépite Université de Lyon"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Appelé « Pépite BeeLYS » par Pépite France. L’ancienne adresse beelys.org renvoie vers le site de Pépite Université de Lyon."

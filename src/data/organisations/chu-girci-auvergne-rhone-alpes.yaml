@@ -28,7 +28,7 @@ telephone: "04 72 40 68 52"
 linkedin: null
 perimetre:
   - "Auvergne-Rhône-Alpes"
-mission: null
+mission: "Interlocuteur des établissements de santé qui font de la recherche clinique en Auvergne-Rhône-Alpes : il relie les équipes de la région, anime des groupes de travail et diffuse des annonces de collaboration entre centres."
 ecosysteme: "Selon son site, le GIRCI AURA réunit 4 CHU et 2 centres de lutte contre le cancer de la région : CHU de Clermont-Ferrand, CHU de Grenoble, CHU de Saint-Étienne, Hospices Civils de Lyon, Centre Jean Perrin et Centre Léon Bérard."
 voies_valorisation: []
 # Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
@@ -53,11 +53,11 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.girci-aura.fr/page-girci-presentation.php"
     titre: "Présentation — GIRCI AURA"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://www.girci-aura.fr/page-mentionslegales.php"
     titre: "Mentions légales — GIRCI AURA"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Le site du GIRCI AURA est édité par les Hospices Civils de Lyon, à l'adresse de leur siège ; aucune entité propre au GIRCI n'a été trouvée au registre, d'où l'absence de SIREN. Date de création : le site indique que CHU et CLCC de la région se sont réunis en GIRCI AURA « depuis l'année 2012 »."

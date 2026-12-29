@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Organise sa recherche en quatre axes (neurologie et locomotion, immunologie et infectiologie, cardiovasculaire et hémostase, cancer), avec l’École des Mines de Saint-Étienne et l’Institut régional de médecine et d’ingénierie du sport."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,11 +51,11 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-st-etienne.fr/Professionnels/Recherche/Presentation_DRCI/Pro_Generalites.asp"
     titre: "Professionnels — Recherche clinique — CHU de Saint-Étienne"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/264200304"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE »."

@@ -19,9 +19,10 @@ ville:
   - "Le Havre"
 site_web: "https://www.pepite-normandie.fr/"
 page_utile: null
-email: null
+email: "pepite-normandie@normandie-univ.fr"
 telephone: null
 linkedin: null
+mission: "Accompagne gratuitement les étudiants normands qui ont le statut d’étudiant-entrepreneur, de la première année au doctorat, pour un projet commercial, technologique, social ou associatif."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -46,8 +47,8 @@ sources:
     consulte_le: 2026-09-15
   - url: "https://www.pepite-normandie.fr/"
     titre: "Site officiel — Pépite Normandie"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Sites de Caen, de Rouen et du Havre (Pépite France)."

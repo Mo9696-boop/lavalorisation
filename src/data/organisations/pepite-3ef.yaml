@@ -19,6 +19,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants et jeunes diplômés de l’est parisien qui créent une activité, avec un référent dans chaque établissement, des mentors, des incubateurs partenaires et des espaces de travail partagés."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -39,8 +40,8 @@ sources:
     consulte_le: 2026-10-03
   - url: https://pepite-3ef.pepitizy.fr/fr
     titre: "Site officiel — Pépite 3EF"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Établissements membres listés par Pépite France : Université Paris-Est Créteil (UPEC), Université Gustave Eiffel, École des Ponts ParisTech, École nationale vétérinaire d’Alfort, ESIEE Paris, ESTP, EIVP, ENSG-Géomatique, ENSA Paris-Belleville, ICAM Grand Paris Sud."

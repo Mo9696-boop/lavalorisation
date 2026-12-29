@@ -17,9 +17,10 @@ ville:
   - "Paris"
 site_web: "https://pepite-psl.pepitizy.fr/fr"
 page_utile: "https://www.psl.eu/"
-email: null
+email: "psl-pepite@psl.eu"
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants et jeunes diplômés des établissements de l’Université PSL, avec des mentors et un réseau de référents."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -44,11 +45,11 @@ sources:
     consulte_le: 2026-09-15
   - url: https://pepite-psl.pepitizy.fr/fr
     titre: "Site officiel — Pépite PSL"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: "https://www.psl.eu/"
     titre: "Université PSL"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Pôle de l’Université PSL et de ses établissements (Pépite France)."

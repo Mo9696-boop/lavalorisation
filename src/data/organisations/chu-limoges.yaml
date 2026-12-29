@@ -25,11 +25,11 @@ ville:
   - "Limoges"
 site_web: "https://www.chu-limoges.fr/"
 page_utile: "https://www.chu-limoges.fr/recherche-et-innovation/delegation-a-la-recherche-clinique-et-a-linnovation-drci/"
-email: null
+email: "drci@chu-limoges.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa délégation à la recherche clinique et à l’innovation est la porte d’entrée des projets de l’hôpital : promotion, vigilance, méthodologie et traitement des données. Elle est certifiée ISO 9001 depuis octobre 2026."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-limoges.fr/recherche-et-innovation/delegation-a-la-recherche-clinique-et-a-linnovation-drci/"
     titre: "Délégation à la Recherche Clinique et à l’Innovation (DRCI) — CHU Limoges"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/268708518"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-limoges.fr/mentions-legales/"
     titre: "Mentions légales — CHU de Limoges"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER ET UNIVERSITAIRE DE LIMOGES »."

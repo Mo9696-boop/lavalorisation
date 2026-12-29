@@ -16,9 +16,10 @@ departement: null
 ville: []
 site_web: "https://www.cnam-entreprises.fr/pepite-hesam-entreprendre/"
 page_utile: "https://pepite-hesam.pepitizy.fr/fr"
-email: null
+email: "pepite-hesam-entreprendre@cnam.fr"
 telephone: null
 linkedin: null
+mission: "Forme et accompagne les étudiants et jeunes diplômés, de la découverte de l’entrepreneuriat au lancement, avec le diplôme d’étudiant-entrepreneur du Cnam, des programmes d’accélération et des incubateurs partenaires."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -46,8 +47,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://www.cnam-entreprises.fr/pepite-hesam-entreprendre/"
     titre: "Cnam entreprises, « Pépite HESAM Entreprendre »"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Sa page de présentation est hébergée par le Conservatoire national des arts et métiers (Cnam), l’un de ses établissements membres (Pépite France)."

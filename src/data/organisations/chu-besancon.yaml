@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa recherche suit cinq axes prioritaires, chacun relié à une unité de recherche de l’université Marie et Louis Pasteur. Elle s’appuie sur un centre d’investigation clinique et un entrepôt de données de santé."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-besancon.fr/la-recherche.html"
     titre: "La recherche — CHU Besançon Franche-Comté"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/262501760"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-besancon.fr/mentions-legales.html"
     titre: "Mentions légales — CHU de Besançon"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CHU BESANCON »."

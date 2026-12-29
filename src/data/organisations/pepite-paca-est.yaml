@@ -19,6 +19,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants, doctorants et jeunes chercheurs de plus de 15 établissements entre Nice et Toulon : suivi sur mesure, aménagement des études et financements dédiés."
 perimetre:
   - "Étudiants, entrepreneuriat"
 stades: 
@@ -40,8 +41,8 @@ sources:
     consulte_le: 2026-09-15
   - url: https://pepite-mediterranee.pepitizy.fr/fr
     titre: "Site officiel — Pépite Méditerranée"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Ancien nom : Pépite PACA Est ; l'adresse pepite-pacaest.pepitizy.fr redirige vers le site de Pépite Méditerranée (constaté le 2026-10-03). Coordonné par Université Côte d'Azur et l'Université de Toulon (site officiel)."

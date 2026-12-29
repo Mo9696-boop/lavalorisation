@@ -17,9 +17,10 @@ ville:
   - "Paris"
 site_web: "https://pepite.sorbonne-universite.fr/"
 page_utile: null
-email: null
+email: "pepite@sorbonne-universite.fr"
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants, doctorants et jeunes diplômés de l’Alliance Sorbonne Université qui portent un projet d’entreprise, innovant ou associatif."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -44,8 +45,8 @@ sources:
     consulte_le: 2026-09-15
   - url: https://pepite.sorbonne-universite.fr/
     titre: "Site officiel — Pépite Sorbonne Université"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Pôle de Sorbonne Université et d’établissements associés (Pépite France)."

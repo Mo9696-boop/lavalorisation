@@ -30,7 +30,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Mène des recherches sur les maladies infectieuses et tropicales et la santé publique, avec sa délégation à la recherche clinique et à l’innovation et un centre de ressources biologiques, le CRB Amazonie."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -52,11 +52,11 @@ sources:
     consulte_le: 2026-10-02
   - url: "https://chu-guyane.fr/nos-recherches"
     titre: "Nos recherches & innovation — CHU Guyane"
-    consulte_le: 2026-10-02
+    consulte_le: 2026-12-29
   - url: "https://www.chu-guyane.fr/mentions-legales"
     titre: "Mentions légales — CHU de Guyane"
     consulte_le: 2026-10-02
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Nom complet, adresse et département : mentions légales du site officiel."

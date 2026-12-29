@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa Direction de la recherche et de l’innovation pilote « Angers Projets Innovants – CHU », un dispositif ouvert aux personnels et aux partenaires qui portent une innovation technologique, numérique ou organisationnelle répondant à un besoin non satisfait."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-angers.fr/recherche-et-innovation-sante/"
     titre: "Recherche et innovation santé — CHU d’Angers"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/264900036"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://convergences.chu-angers.fr/"
     titre: "CHU Convergences — centre hospitalier universitaire d'Angers (site du CHU)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE D'ANGERS »."

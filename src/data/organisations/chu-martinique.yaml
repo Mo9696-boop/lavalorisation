@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa délégation à la recherche clinique accompagne les porteurs de projets du montage à la publication, avec le centre d’investigation clinique Antilles-Guyane, dans une Maison de la recherche ouverte en 2017."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,11 +51,11 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-martinique.fr/recherche/"
     titre: "Recherche — CHU de Martinique"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/200034528"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE LA MARTINIQUE »."

@@ -20,6 +20,7 @@ page_utile: https://www.univ-toulouse.fr/innover-et-entreprendre/entrepreneuriat
 email: null
 telephone: null
 linkedin: null
+mission: "Met les étudiants toulousains en lien avec les acteurs de la création d’entreprise, y compris pour une reprise, une profession libérale ou un projet social, et délivre un diplôme d’étudiant-entrepreneur."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -40,8 +41,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://www.univ-toulouse.fr/innover-et-entreprendre/entrepreneuriat-etudiant"
     titre: "Université de Toulouse, « L’entrepreneuriat étudiant »"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Présenté sur le site de l’Université de Toulouse."

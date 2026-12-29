@@ -40,7 +40,7 @@ perimetre:
   - "Occitanie"
   - "Martinique"
   - "La Réunion"
-mission: null
+mission: "Anime la recherche clinique en Nouvelle-Aquitaine, en Occitanie et en outre-mer. Il rassemble 13 établissements dotés d’une direction de la recherche clinique et de l’innovation."
 ecosysteme: "Selon son site, l'assemblée générale du GCS SOHO réunit 10 établissements hospitaliers et 3 centres régionaux de lutte contre le cancer."
 voies_valorisation: []
 # Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
@@ -62,10 +62,10 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.girci-soho.fr/content/structuration-du-girci-soho"
     titre: "Structuration du GIRCI SOHO"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://www.girci-soho.fr/content/structuration-du-girci-soho"
     titre: "Structuration du GIRCI SOHO (CHU de Poitiers, Institut Bergonié, CHU de Martinique)"
-    consulte_le: 2026-10-19
+    consulte_le: 2026-12-29
   - url: "https://www.girci-soho.fr/"
     titre: "Accueil — GIRCI SOHO (CH de Nouvelle-Aquitaine et d'Occitanie, CHU de la Réunion)"
     consulte_le: 2026-10-19
@@ -75,7 +75,7 @@ sources:
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/130023559"
     titre: "Annuaire des Entreprises (INSEE/INPI) — GCS SOHO"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "SIREN retenu : le site indique que le GIRCI SOHO est constitué en GCS de droit public, le GCS SOHO ; le registre porte « Groupement de coopération sanitaire Sud Ouest Outre Mer Hospitalier (GCS SOHO) », siège CHU de Bordeaux, 12 rue Dubernat à Talence, créé au registre le 2017-07-20. La liste des membres publiée sur la page de structuration paraît ancienne : elle n'est pas reprise."

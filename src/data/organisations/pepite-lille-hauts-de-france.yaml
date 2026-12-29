@@ -20,6 +20,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Propose des visioconférences mensuelles, du coaching et un suivi individuel. Un comité examine les demandes de statut d’étudiant-entrepreneur tous les deux mois."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -40,8 +41,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://pepite-hautsdefrance.univ-lille.fr/"
     titre: "Site officiel — Pépite Hauts-de-France"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Pôle de l’Université de Lille (Pépite France)."

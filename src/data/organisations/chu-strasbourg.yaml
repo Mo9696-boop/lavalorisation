@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa Direction de la recherche clinique et de l’innovation gère les études menées à l’hôpital et oriente les partenaires privés ou publics qui veulent y réaliser un projet. Elle est certifiée ISO 9001 depuis 2021."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chru-strasbourg.fr/recherche-et-innovation/"
     titre: "Recherche et Innovation — Les Hôpitaux Universitaires de Strasbourg"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/266700574"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chru-strasbourg.fr/mentions-legales/"
     titre: "Mentions légales — Hôpitaux Universitaires de Strasbourg"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « LES HOPITAUX UNIVERSITAIRES DE STRASBOURG »."

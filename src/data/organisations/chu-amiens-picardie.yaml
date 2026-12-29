@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Son département de la recherche réunit la Direction de la recherche clinique, un Centre de recherche clinique et la Biobanque de Picardie. Il aide les investigateurs à monter leurs projets et gère les partenariats avec les promoteurs institutionnels ou industriels."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-amiens.fr/chercheurs/la-drci/"
     titre: "La Direction de la Recherche Clinique et de l’Innovation — CHU Amiens-Picardie"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/268000148"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-amiens.fr/mentions-legales/"
     titre: "Mentions légales — CHU Amiens-Picardie"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE »."

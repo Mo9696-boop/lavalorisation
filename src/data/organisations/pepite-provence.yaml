@@ -17,9 +17,10 @@ ville:
   - "Marseille"
 site_web: https://pepiteprovence.fr/
 page_utile: null
-email: null
+email: "pepite-provence-etudiants@univ-amu.fr"
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants, doctorants et jeunes docteurs des Bouches-du-Rhône et du Vaucluse qui veulent découvrir l’entrepreneuriat ou créer leur entreprise."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -40,8 +41,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://pepiteprovence.fr/"
     titre: "Site officiel — Pépite Provence"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Établissement listé par Pépite France : Aix-Marseille Université."

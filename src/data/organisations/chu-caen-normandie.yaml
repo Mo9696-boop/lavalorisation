@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa Direction de la recherche et de l’innovation soutient la recherche clinique et l’innovation thérapeutique. Elle dispose d’un guichet « Innovations et Partenariats » et d’un entrepôt de données de santé."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-caen.fr/recherche-et-innovation/"
     titre: "Recherche et innovation — CHU Caen Normandie"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/261400931"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-caen.fr/mentions-legales/"
     titre: "Mentions légales — CHU Caen Normandie"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE CAEN NORMANDIE »."

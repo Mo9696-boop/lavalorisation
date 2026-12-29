@@ -25,11 +25,11 @@ ville:
   - "Grenoble"
 site_web: "https://www.chu-grenoble.fr/"
 page_utile: "https://www.chu-grenoble.fr/patients-et-accompagnants/la-recherche-au-chuga"
-email: null
+email: "drci@chu-grenoble.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Mène sa recherche sur cinq axes, dont un consacré aux technologies pour la santé, avec un centre d’investigation clinique qui possède un module d’innovation technologique et un centre de ressources biologiques."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-grenoble.fr/patients-et-accompagnants/la-recherche-au-chuga"
     titre: "La recherche au CHUGA — CHU Grenoble Alpes"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/263800302"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-grenoble.fr/mentions-legales"
     titre: "Mentions légales — CHU Grenoble Alpes"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Siège au registre : La Tronche. Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE GRENOBLE ALPES »."

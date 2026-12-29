@@ -25,11 +25,11 @@ ville:
   - "Saint-Denis"
 site_web: "https://www.chu-reunion.fr/"
 page_utile: "https://www.chu-reunion.fr/je-suis-professionnel-de-sante/la-recherche-une-mission-fondamentale-du-chu/"
-email: null
+email: "drci@chu-reunion.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Organise la recherche en santé à La Réunion et dans la zone océan Indien. Sa délégation à la recherche clinique sert de guichet unique, et une page du site s’adresse aux entreprises et aux promoteurs."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,11 +51,11 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-reunion.fr/je-suis-professionnel-de-sante/la-recherche-une-mission-fondamentale-du-chu/"
     titre: "La recherche, une mission fondamentale du CHU — CHU de La Réunion"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/200030013"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE LA REUNION »."

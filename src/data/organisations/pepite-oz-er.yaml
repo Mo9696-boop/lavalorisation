@@ -17,9 +17,10 @@ ville:
   - "Grenoble"
 site_web: https://www.ozer-entrepreneuriat.fr/
 page_utile: null
-email: null
+email: "contact@ozer-entrepreneuriat.fr"
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants et jeunes diplômés de Grenoble et des Savoie : mentors, témoignages d’entrepreneurs chaque mois et certification des compétences entrepreneuriales."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades:
@@ -44,8 +45,8 @@ sources:
     consulte_le: 2026-09-15
   - url: https://www.ozer-entrepreneuriat.fr/
     titre: "Site officiel — Pépite oZer"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Pôle de l’Université Grenoble Alpes ; l’Université Savoie Mont Blanc en est aussi membre (Pépite France)."

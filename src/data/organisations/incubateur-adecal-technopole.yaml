@@ -22,11 +22,11 @@ nature: Association loi de 1901 (selon ses mentions légales)
 ville: []
 site_web: https://www.technopole.nc/fr
 page_utile: null
-email: null
+email: "contact.technopole@technopole.nc"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Association qui fait émerger des projets et des filières innovants en Nouvelle-Calédonie, notamment à partir des ressources biologiques marines et terrestres."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -43,11 +43,11 @@ sources:
     consulte_le: "2026-09-15"
   - url: https://www.technopole.nc/fr
     titre: Site officiel — ADECAL-Technopole
-    consulte_le: "2026-10-03"
+    consulte_le: 2026-12-29
   - url: https://www.technopole.nc/fr/content/mentions-legales-0
     titre: Mentions légales du site officiel
     consulte_le: "2026-09-29"
-derniere_verification: "2026-10-03"
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Vérifiée le 2026-09-29. Mission non renseignée : aucune présentation suffisamment explicite relevée sur le site officiel lors de la vérification. Technopole de Nouvelle-Calédonie. SIREN sans objet : les entreprises calédoniennes sont immatriculées au RIDET, non au répertoire SIRENE ; aucun numéro RIDET n'est affiché dans les mentions légales. Ville non renseignée : l'adresse des mentions légales (1 bis rue Berthelot, BP 4702) n'indique pas la commune."

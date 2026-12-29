@@ -20,6 +20,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Suit chaque étudiant-entrepreneur avec deux tuteurs, un enseignant et un professionnel. Le stage de fin d’année peut être remplacé par du temps consacré au projet."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -44,8 +45,8 @@ sources:
     consulte_le: 2026-09-15
   - url: "https://entrepreneuriat.uca.fr/"
     titre: "Université Clermont Auvergne & Associés — Entrepreneuriat étudiant"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Site rattaché à l’Université Clermont Auvergne."

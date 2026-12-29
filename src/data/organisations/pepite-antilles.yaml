@@ -16,9 +16,10 @@ departement: null
 ville: []
 site_web: "https://pepite-antilles.pepitizy.fr/fr"
 page_utile: null
-email: null
+email: "pepiteag@univ-antilles.fr"
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants et jeunes diplômés de Guadeloupe et de Martinique qui ont une idée ou un projet d’entreprise, et recherche des mentors pour les suivre."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -39,8 +40,8 @@ sources:
     consulte_le: 2026-10-03
   - url: https://pepite-antilles.pepitizy.fr/fr
     titre: "Site officiel — Pépite Antilles"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Pôles en Guadeloupe et en Martinique (Pépite France)."

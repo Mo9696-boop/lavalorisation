@@ -19,6 +19,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "S’adresse à tous les étudiants et jeunes diplômés de la région, quels que soient leur établissement et la maturité de leur projet. Porté par l’Université de Tours avec l’Université d’Orléans et l’INSA Centre-Val de Loire."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -39,8 +40,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://www.pepite-centre.fr/"
     titre: "Site officiel — Pépite Centre-Val de Loire"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: null

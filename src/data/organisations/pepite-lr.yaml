@@ -18,9 +18,10 @@ ville:
   - "Perpignan"
 site_web: https://www.pepite-lr.fr/
 page_utile: null
-email: null
+email: "contact@pepite-lr.fr"
 telephone: null
 linkedin: null
+mission: "Aide les étudiants et jeunes diplômés de l’ancien Languedoc-Roussillon à tester une idée et à lancer leur projet, avec des coachs universitaires et professionnels."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades:
@@ -45,8 +46,8 @@ sources:
     consulte_le: 2026-09-15
   - url: "https://www.pepite-lr.fr/"
     titre: "Site officiel — Pépite LR (adresses de Montpellier et de Perpignan)"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: null

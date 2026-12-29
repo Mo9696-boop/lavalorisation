@@ -27,7 +27,7 @@ telephone: null
 linkedin: null
 perimetre:
   - "Île-de-France"
-mission: null
+mission: "Réunit les établissements de santé d’Île-de-France qui font de la recherche, pour mutualiser les missions d’animation et de soutien qu’un hôpital ne peut pas assurer seul."
 ecosysteme: "Selon son site, ses membres fondateurs sont l'AP-HP, deux centres de lutte contre le cancer (Gustave Roussy, Institut Curie), six établissements privés d'intérêt collectif et neuf centres hospitaliers ; il compte désormais plus de 30 membres."
 voies_valorisation: []
 # Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
@@ -49,11 +49,11 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://girci-idf.fr/fonctionnement/"
     titre: "Fonctionnement — GIRCI IDF"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://girci-idf.fr/composition/"
     titre: "Composition — GIRCI IDF"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Le site souligne que le GIRCI IDF a un territoire régional, et non interrégional comme les six autres GIRCI."

@@ -30,7 +30,7 @@ telephone: "+33 4 92 03 22 52"
 linkedin: "https://www.linkedin.com/company/girci-m%C3%A9diterran%C3%A9e"
 perimetre:
   - "PACA et Corse"
-mission: null
+mission: "Oriente les porteurs de projets et appuie la recherche appliquée en santé en Provence-Alpes-Côte d’Azur et en Corse, avec des appels à projets consacrés notamment aux soins primaires et aux professions paramédicales."
 ecosysteme: "Selon ses mentions légales, le GIRCI Méditerranée fédère l'AP-HM, le CHU de Nice, le Centre Antoine-Lacassagne, l'Institut Paoli-Calmettes, le CHITS (Toulon-La Seyne), les centres hospitaliers d'Avignon, d'Ajaccio et de Bastia, ainsi que l'ICAP."
 voies_valorisation: []
 # Stade « recherche » : la DGOS décrit les GIRCI comme des structures d'appui à la
@@ -52,7 +52,7 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://gircimediterranee.fr/presentation"
     titre: "Présentation — GIRCI Méditerranée"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://gircimediterranee.fr/instances-gcs-girci-mediterranee"
     titre: "Instances du GCS GIRCI Méditerranée"
     consulte_le: 2026-09-28
@@ -62,7 +62,7 @@ sources:
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/834391070"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "SIREN retenu : libellé « GIRCI Méditerranée » au registre, siège 33 avenue de Valombrose à Nice, même adresse que les mentions légales du site ; entité créée au registre le 2017-11-29. La page de la DGOS donne un autre courriel de contact (girci-med@chu-nice.fr) que celui des mentions légales du site, retenu ici."

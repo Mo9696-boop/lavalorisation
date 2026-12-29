@@ -30,7 +30,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Une plateforme dédiée accompagne ses équipes de recherche depuis 2008. Depuis 2025, sa Direction de l’innovation reçoit aussi les entreprises et les universités qui veulent collaborer, tester ou expérimenter à l’hôpital."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -52,14 +52,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://chr-metz-thionville.fr/a-propos/recherche-clinique/"
     titre: "Recherche clinique — CHR Metz-Thionville"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/265702803"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://chr-metz-thionville.fr/a-propos/histoire-du-chr/"
     titre: "Histoire des hôpitaux de Metz et Thionville — CHR Metz-Thionville (nom de l'organisation déclaré par le site)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Membre du Réseau des CHU (il figure parmi ses 33 établissements), mais ce n’est pas un CHU : c’est un centre hospitalier régional (CHR), non universitaire. Il se nomme lui-même « Centre Hospitalier Régional Metz-Thionville », et son libellé au registre (« CENTRE HOSPITAL REGION METZ THIONVILLE ») ne comporte pas le mot « universitaire ». Il est rangé avec les structures hospitalières parce qu’il appartient au Réseau des CHU. Siège au registre : hôpital de Mercy, Ars-Laquenexy."

@@ -21,6 +21,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Développe la culture entrepreneuriale à l’Université de Lorraine. Sa mission est d’abord pédagogique, à la différence d’un incubateur : cours crédités, mise en pratique et diplôme d’étudiant-entrepreneur."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -41,8 +42,8 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://peel.univ-lorraine.fr/"
     titre: "Site officiel — Le PeeL, Pôle entrepreneuriat étudiant de Lorraine"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Pôle de l’Université de Lorraine."

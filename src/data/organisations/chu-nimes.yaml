@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa délégation à la recherche clinique et à l’innovation accompagne les équipes, de la réponse aux appels à projets jusqu’à la valorisation des résultats, et repère les innovations nées à l’hôpital."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-nimes.fr/recherche-innovation/decouvrir-recherche-linnovation-au-chu-nimes"
     titre: "Découvrir la recherche et l’innovation au CHU de Nîmes"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/263000036"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-nimes.fr/mentions-legales"
     titre: "Mentions légales — CHU de Nîmes"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE DE NIMES »."

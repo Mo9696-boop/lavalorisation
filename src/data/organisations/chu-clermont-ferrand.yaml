@@ -29,7 +29,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Mène des recherches sur plus de 150 thématiques avec l’université Clermont Auvergne, à l’aide d’un centre d’investigation clinique, d’un centre de ressources biologiques, d’un centre de recherche en nutrition humaine et de plateformes d’imagerie."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://www.chu-clermontferrand.fr/liste-services/direction-de-la-recherche-clinique-et-de-linnovation-drci"
     titre: "Direction de la recherche clinique et de l’innovation (DRCI) — CHU Clermont-Ferrand"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/266307461"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - url: "https://www.chu-clermontferrand.fr/sites/default/files/media/2022-01/Rapport%20d'activit%C3%A9%202017.pdf"
     titre: "Rapport d'activité 2017 — Centre hospitalier universitaire de Clermont-Ferrand (publié sur le site du CHU)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Libellé au registre : « CENTRE HOSPITALIER UNIVERSITAIRE »."

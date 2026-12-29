@@ -20,6 +20,7 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
+mission: "Accompagne les étudiants et jeunes diplômés de La Réunion, de toutes les filières, dans la création ou la reprise d’une entreprise, avec des espaces de travail réservés aux étudiants-entrepreneurs."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -40,11 +41,11 @@ sources:
     consulte_le: 2026-10-03
   - url: "https://s2er.univ-reunion.fr/"
     titre: "Université de La Réunion, « S2ER - Pépite Réunion » (adresse : campus du Moufia, Saint-Denis)"
-    consulte_le: 2026-10-03
+    consulte_le: 2026-12-29
   - url: "https://www.univ-reunion.fr/choisir-sa-formation/personnaliser-sa-formation/entrepreneuriat/"
     titre: "Université de La Réunion, « Entrepreneuriat » (label PEPITE)"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: "Pépite Réunion est porté par l’Université de La Réunion, au sein de sa structure d’entrepreneuriat étudiant (S2ER)."

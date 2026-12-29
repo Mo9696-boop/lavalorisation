@@ -27,7 +27,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Incubateur de Montpellier Méditerranée Métropole : accompagnement individuel des entreprises innovantes, programmes par secteur, espaces de travail et hébergement."
 ecosysteme: null
 voies_valorisation: []
 stades: []
@@ -46,11 +46,11 @@ sources:
     consulte_le: "2026-09-15"
   - url: https://www.bic-montpellier.com/
     titre: Site officiel — BIC de Montpellier
-    consulte_le: "2026-10-03"
+    consulte_le: 2026-12-29
   - url: https://www.bic-montpellier.com/mentions-legales-et-confidentialite-des-donnees
     titre: Mentions légales du site officiel
     consulte_le: "2026-09-29"
-derniere_verification: "2026-10-03"
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 3
 notes: "Vérifiée le 2026-09-29. Nom précédent dans la fiche : « BIC Montpellier ». Mission non renseignée : aucune présentation suffisamment explicite relevée sur le site officiel lors de la vérification. Pas de personnalité juridique propre : selon ses mentions légales, le site du BIC est édité par le pôle Attractivité, Développement économique, Emploi de Montpellier Méditerranée Métropole (50 place Zeus) ; le SIREN est donc laissé vide. Fusion du 2026-09-29 : la fiche incubateur-bioincubateur-ceei-biomedical (« BioIncubateur / CEEI BioMedical ») pointait le même site officiel ; aucune structure distincte de ce nom n'apparaît sur le site du BIC (page des hébergements consultée : Cap Alpha, « pépinière historique du BIC » dans l'écosystème MedVallée). Historique : Fusion du 2026-09-28 : la fiche en double incubateur-bic-montpellier-greentech decrivait la meme organisation (meme site officiel ; la cartographie la citait sous plusieurs rubriques). Ses domaines et sources ont été réunis ici ; l’ancienne adresse redirige vers cette fiche."

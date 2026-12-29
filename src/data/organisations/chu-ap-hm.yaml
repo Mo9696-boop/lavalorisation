@@ -25,11 +25,11 @@ ville:
   - "Marseille"
 site_web: "https://fr.ap-hm.fr/"
 page_utile: "https://fr.ap-hm.fr/recherche-clinique-et-innovation"
-email: null
+email: "drci@ap-hm.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Sa Direction de la recherche santé organise la recherche clinique et accueille les études des promoteurs industriels, institutionnels ou académiques. Une cellule de valorisation protège les inventions de l’AP-HM et les concède sous licence."
 ecosysteme: null
 voies_valorisation: []
 # Stade « recherche » : l'établissement présente sur son site une direction ou une
@@ -51,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: "https://fr.ap-hm.fr/recherche-clinique-et-innovation"
     titre: "Recherche clinique et innovation — AP-HM"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: "https://fr.ap-hm.fr/mentions-legales"
     titre: "Mentions légales — AP-HM"
     consulte_le: 2026-09-28
   - url: "https://annuaire-entreprises.data.gouv.fr/entreprise/261300081"
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "SIREN confirmé par le numéro de SIRET (26130008100484) que l’AP-HM publie dans ses mentions légales ; au registre, l’établissement porte le libellé « Centre hospitalier régional de Marseille »."

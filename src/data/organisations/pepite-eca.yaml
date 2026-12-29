@@ -18,9 +18,10 @@ ville:
   - "La Rochelle"
 site_web: "https://pepite-eca.fr/"
 page_utile: null
-email: null
+email: "snee@pepite-eca.fr"
 telephone: null
 linkedin: null
+mission: "Présent en Gironde, en Charente-Maritime, dans les Landes, le Lot-et-Garonne et les Pyrénées-Atlantiques, il offre un suivi individuel, des ateliers et des espaces de travail partagés."
 perimetre:
   - "Entrepreneuriat des étudiants et jeunes diplômés : sensibilisation, formation, accompagnement, statut national d’étudiant-entrepreneur"
 stades: 
@@ -45,8 +46,8 @@ sources:
     consulte_le: 2026-09-15
   - url: https://pepite-eca.fr/
     titre: "Site officiel — Pépite ECA"
-    consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: complet
 tier: 2
 notes: null
