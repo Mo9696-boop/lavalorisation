@@ -54,7 +54,7 @@ import ParcoursTypes from '../components/ParcoursTypes.astro';
 /* Rubrique Carrière seulement : l'explication « C'est quoi ? » et des listes
    aérées à la place des grilles de tuiles (retour du propriétaire, 2026-10-09). */
 import CestQuoi from '../components/carriere/CestQuoi.astro';
-import { PICTOS, couleurFamille, couleurGroupe } from '../lib/ecosysteme-visuel';
+import { couleurFamille, couleurGroupe, objetFamille } from '../lib/ecosysteme-visuel';
 import Chemin from '../components/carriere/Chemin.astro';
 import SchemaCarriere from '../components/carriere/SchemaCarriere.astro';
 import ListePepite from '../components/carriere/ListePepite.astro';
@@ -694,7 +694,7 @@ const teinteGroupe =
                 mesure={mesures[c.slug] ?? null}
                 vt={vtDe(c.slug)}
                 couleur={menu!.slug === 'ecosysteme' ? couleurFamille(c.slug) : null}
-                picto={menu!.slug === 'ecosysteme' ? (PICTOS[c.slug] ?? null) : null}
+                image={menu!.slug === 'ecosysteme' ? objetFamille(c.slug) : null}
               />
             ))}
           </div>
