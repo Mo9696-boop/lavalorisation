@@ -344,8 +344,7 @@ const hoteDe = (url: string) => new URL(url).hostname;
                       {successeur.nom ?? successeur.nom_complet ?? successeur.id}
                     </a>
                   </>
-                )}
-                .
+                )}.
               </p>
             )
           }
@@ -413,7 +412,7 @@ const hoteDe = (url: string) => new URL(url).hostname;
                           </button>
                         </dd>
                       ) : lien ? (
-                        <dd><a href={lien}>{valeur}</a></dd>
+                        <dd><a class="ligne__contact" href={lien}>{valeur}</a></dd>
                       ) : (
                         <dd>{typeof valeur === 'string' ? <TexteLie texte={valeur} sauf={o.id} /> : valeur}</dd>
                       )}
@@ -813,6 +812,11 @@ const hoteDe = (url: string) => new URL(url).hostname;
   .voir-aussi a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .ligne__contact {
+    color: var(--primaire-texte);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
   }
   .voir-aussi__ville {
     font-family: var(--f-donnee);
