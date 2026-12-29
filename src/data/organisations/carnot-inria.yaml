@@ -24,11 +24,11 @@ ville:
   - "Le Chesnay"
 site_web: "https://www.inria.fr/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/inria
-email: null
+email: "ici@inria.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "L’institut Carnot du centre de recherche Inria, consacré aux sciences et technologies du numérique : il relie les équipes de recherche aux entreprises et à la création de start-up."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Inria."
 voies_valorisation: []
 stades:
@@ -50,7 +50,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/inria
     titre: "Fiche de l’institut Carnot Inria — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -62,8 +62,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.inria.fr/
     titre: "Site officiel — Inria"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Labellisé en 2020 pour une période probatoire de 18 mois (communiqué du 7 février 2020). L’issue de la réévaluation n’a pas été trouvée ; l’institut reste listé parmi les 39 par la tête de réseau. Le site inria.fr est protégé par un filtre anti-robot (Anubis) qui a refusé la consultation automatisée le 2026-09-28 : adresse déclarée par la tête de réseau, domaine actif, contenu non relu."

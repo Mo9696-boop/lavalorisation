@@ -26,8 +26,11 @@ page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/845019231"
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Éolien en mer"
+  - "Projets de recherche multipartenaires"
+  - "Services aux bureaux d’études"
+mission: "Centre de recherche privé consacré à l’éolien en mer : il monte et pilote des projets à plusieurs partenaires, et en tire des logiciels, des standards et des méthodes pour la filière."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -45,14 +48,14 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.france-energies-marines.org/
     titre: "Site officiel — France Energies Marines"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.france-energies-marines.org/mentions-legales/
     titre: "Mentions légales du site officiel"
     consulte_le: 2026-09-28
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/845019231
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). SIREN 845 019 231 confirmé par les mentions légales. La date de création au registre (2019-01-01) est celle de la SAS actuelle."

@@ -25,8 +25,12 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Modules et systèmes pour applications émergentes"
+  - "Intégration aux réseaux et stockage"
+  - "Fiabilité, durée de vie et recyclage"
+  - "Formation"
+mission: "Porté par le CEA, il travaille à créer en France une filière industrielle de l’intégration du solaire photovoltaïque : bâtiments, véhicules, routes et centrales."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -44,8 +48,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.ines-solaire.org/ines-2s/
     titre: "Site officiel — INES.2S"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-10-03
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). La page INES.2S du site de l’INES indique un ITE lancé en 2019, « porté par le CEA », reconnu par l’État et aidé au titre du PIA (ANR-10-IEED-0014-01), et le situe en Savoie. Aucune entité INES.2S au registre le 2026-09-28 ; la ville (Le Bourget-du-Lac, adresse de l’INES) n’est pas reprise comme siège."

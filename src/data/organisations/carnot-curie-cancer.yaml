@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Ouvre aux industriels les équipes de l’Institut Curie pour développer des traitements contre les cancers, de la cible thérapeutique à la validation clinique."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Centre National de la Recherche Scientifique, Inserm, Institut Curie, Sorbonne Université, Université Paris Descartes, Université Paris Sud."
 voies_valorisation: []
 stades:
@@ -45,7 +45,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/curie-cancer
     titre: "Fiche de l’institut Carnot Curie Cancer — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -57,8 +57,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://curie.fr/le-transfert-de-technologies-linstitut-curie
     titre: "Site officiel — Curie Cancer"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Le lien déclaré par la tête de réseau (techtransfer.institut-curie.org) présentait un certificat expiré le 2026-09-28 : on retient la page « Le transfert de technologies à l’Institut Curie » de curie.fr, qui mentionne le label Carnot Curie Cancer."

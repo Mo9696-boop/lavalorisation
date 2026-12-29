@@ -23,11 +23,15 @@ ville:
   - "Versailles"
 site_web: "https://www.vedecom.fr/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/524979853"
-email: null
+email: "contact@vedecom.fr"
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Études de faisabilité et évaluation"
+  - "Prototypage et intégration"
+  - "Plateformes d’essai"
+  - "Formations"
+mission: "Fondation partenariale à but non lucratif qui réunit industriels, laboratoires et collectivités autour des mobilités durables et intelligentes."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -45,11 +49,11 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.vedecom.fr/
     titre: "Site officiel — VEDECOM"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/524979853
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). Le registre conserve la dénomination « IEED VEDECOM », trace de l’ancienne appellation IEED."

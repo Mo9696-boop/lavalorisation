@@ -25,11 +25,11 @@ ville:
   - "Toulouse"
 site_web: "https://carnot-chimie-balard-cirimat.fr/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/chimie-balard-cirimat
-email: null
+email: "contact@carnot-chimie-balard-cirimat.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Accompagne les projets de R&D des entreprises en chimie, matériaux et procédés, pour l’énergie, la santé, la cosmétique et les transports, avec 4 plateformes technologiques."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Centre National de la Recherche Scientifique, Ecole Nationale Supérieure de Chimie de Montpellier, Institut National Polytechnique de Toulouse, Université de Montpellier, Université Toulouse 3 - Paul Sabatier."
 voies_valorisation: []
 stades:
@@ -50,7 +50,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/chimie-balard-cirimat
     titre: "Fiche de l’institut Carnot Chimie Balard Cirimat — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -62,8 +62,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://carnot-chimie-balard-cirimat.fr/
     titre: "Site officiel — Chimie Balard Cirimat"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Le lien déclaré par la tête de réseau (http://www.carnot-chimie-balard-cirimat.fr/) répond 404 ; le site retenu est la même adresse sans « www », qui fonctionne. Adresse de contact double : ENSCM à Montpellier et CIRIMAT à Toulouse."

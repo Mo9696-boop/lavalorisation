@@ -24,11 +24,11 @@ ville:
   - "Talence"
 site_web: "https://www.institut-cognition.com/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/cognition
-email: null
+email: "direction@institut-cognition.com"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Aide les entreprises à concevoir des produits et des services qui tiennent compte du fonctionnement humain : perception, attention, mémoire, décision, langage, émotions."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Aix-Marseille Université, Centre National de la Recherche Scientifique, Ecole des Hautes Études en Sciences Sociales, Ecole Nationale Supérieure des Arts Décoratifs, Ecole Normale Supérieure, Ecole Pratique des Hautes Études, ENS Paris Saclay, Institut Français des Sciences et Technologies des Transports, de l'Aménagement et des Réseaux, Institut National Polytechnique de Bordeaux, Institut National Polytechnique de Grenoble, Institut National Polytechnique de Toulouse, Université d'Avignon et des Pays de Vaucluse, Université de Bordeaux, Université de Bourgogne, Université de Lille, Université de Poitiers, Université de Savoie Mont-Blanc, Université de Technologie de Compiègne, Université de Tours, Université Grenoble Alpes, Université Paris 8, Université Paris Descartes, Université Toulouse 2, Université Toulouse 3, Université Toulouse Capitole."
 voies_valorisation: []
 stades:
@@ -47,7 +47,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/cognition
     titre: "Fiche de l’institut Carnot Cognition — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -59,8 +59,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.institut-cognition.com/
     titre: "Site officiel — Cognition"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année."

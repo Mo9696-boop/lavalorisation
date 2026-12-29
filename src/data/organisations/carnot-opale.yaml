@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Partenaire des industriels de la santé pour le diagnostic, le traitement et le suivi des patients atteints de leucémies et de maladies apparentées."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Acute Leukemia French Association, University of Aix-Marseille, CEA The Knowledge Factory Research Division, CHRU de Lille, DRCI Assistance Publique-Hôpitaux de Paris, DRCI CHU de Nice, Établissement Français du Sang Bourgogne Franche-Comté, France Intergroupe des Syndromes Myéloprolifératifs, French Innovative Leukemia Organization, Group for Research on ALL, Groupe Francophone des Myélodysplasies, Inserm, Institut Paoli-Calmettes, Société Française de Lutte Contre les Cancers de l'Enfant et de l'Adolescent, Sorbonne Université, Université Côte d'Azur, Université de Bordeaux, Université de Franche-Comté, Université de Lille, Université de Paris, Université de Tours, Université Toulouse 3 - Paul Sabatier, Université Versailles-Saint-Quentin-en-Yvelines."
 voies_valorisation: []
 stades:
@@ -44,7 +44,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/opale
     titre: "Fiche de l’institut Carnot OPALE — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -56,8 +56,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.opale.org/fr/
     titre: "Site officiel — OPALE"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Sur la page de la tête de réseau, le lien du CHRU de Lille pointe vers cnrs.fr (erreur de lien de la source)."

@@ -24,11 +24,11 @@ ville:
   - "Paris"
 site_web: "https://plant2pro.fr/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/plant2pro
-email: null
+email: "plant2pro@instituts-carnot.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Accompagne les entreprises des productions végétales, du laboratoire au champ : nouvelles variétés, santé des cultures, systèmes de culture, numérique et agroéquipement."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Agrocampus Ouest, AgroParisTech, AgroSup Dijon, Arvalis - Institut du Végétal, Centre National de la Recherche Scientifique, Institut Français de la Vigne et du Vin, Institut National de Recherche pour l’Agriculture, l’Alimentation et l’Environnement, Montpellier SupAgro, Terres Inovia."
 voies_valorisation: []
 stades:
@@ -44,7 +44,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/plant2pro
     titre: "Fiche de l’institut Carnot Plant2Pro — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -56,8 +56,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://plant2pro.fr/
     titre: "Site officiel — Plant2Pro"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année."

@@ -8,7 +8,7 @@ type: irt
 expertise: []
 secteur: []
 section: valorisation
-statut: active
+statut: dissoute
 siren: "751183526"
 siret: "75118352600035"
 date_creation: "2012-02-15"
@@ -27,7 +27,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Institut de recherche technologique en microbiologie et maladies infectieuses, créé à Lyon en 2012."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -53,7 +53,11 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/751183526
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+  - url: https://www.bioaster.org/fin-dactivite-et-dissolution-de-bioaster-institut-de-recherche-technologique-en-microbiologie-et-maladies-infectieuses/
+    titre: "Fin d’activité et dissolution de BIOASTER — site officiel"
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). La source précédemment citée (fit-instituts.fr) a été remplacée par french-institutes-technology.fr. Appartenance à FIT : la page FIT (french-institutes-technology.fr/les-irt-ite/) et la page FIT du site de l’IRT Jules Verne (irt-jules-verne.fr/en/fit/) listent toutes deux 8 IRT, dont BIOASTER (2026-09-28)."
+note_publique: "Le conseil d’administration a approuvé le 7 juillet 2025 la fermeture de l’institut et la dissolution de la fondation. Son site officiel indique que l’État et les fondateurs n’ont pas engagé de nouveau financement."

@@ -25,8 +25,10 @@ page_utile: null
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Développement de technologies à plusieurs partenaires"
+  - "Diffusion vers les entreprises"
+mission: "Consortium public-privé de la nanoélectronique, à Grenoble, coordonné par le CEA : il développe et diffuse des technologies pour aider les entreprises de l’électronique à créer de la valeur."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -49,7 +51,13 @@ sources:
   - url: https://irtnanoelec.fr/credits-et-mentions-legales/
     titre: "Mentions légales du site officiel"
     consulte_le: 2026-09-28
-derniere_verification: 2026-10-03
+  - url: https://anr.fr/ProjetIA-10-AIRT-0005
+    titre: "Projet NANOELEC (2012-2029), coordonné par le CEA — ANR"
+    consulte_le: 2026-12-29
+  - url: https://date25.date-conference.com/company-profile/irt-nanoelec-0
+    titre: "Présentation de l’IRT Nanoelec — conférence DATE 2025"
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). Aucune entité « Nanoelec » trouvée au registre le 2026-09-28 ; les mentions légales désignent le CEA comme éditeur (RCS 775 685 019). Ville non renseignée."

@@ -23,11 +23,16 @@ ville:
   - "Paris"
 site_web: "https://www.ctcpa.org/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/775691744"
-email: null
+email: "contact@ctcpa.org"
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Développement de produits"
+  - "Sécurité sanitaire des aliments"
+  - "Performance des procédés et énergie"
+  - "Emballages"
+  - "Formations"
+mission: "Centre technique agroalimentaire : il accompagne les entreprises de la conception du produit à la ligne de production."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -44,14 +49,14 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.ctcpa.org/
     titre: "Site officiel — CTCPA"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.ctcpa.org/ctcpa-page/ctcpa-cti-centre-technique-industriel-agroalimentaire/
     titre: "CTCPA — « CTI, le CTCPA, centre technique industriel dédié à l’agroalimentaire »"
     consulte_le: 2026-09-28
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/775691744
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Fiche créée le 2026-09-28. Siège, SIREN et SIRET repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). Date de création laissée vide : le registre affiche une date conventionnelle, pas la date de création du centre. Département non renseigné (le déduire du code postal serait une inférence). Rangé sous le type `critt` : c’est ce type qu’affiche la sous-catégorie « CRITT et centres techniques industriels » de /ecosysteme ; aucun type `cti` n’existe dans le schéma. Absent de la liste DGE des « CTI liés à l’industrie » (16 juillet 2024), mais présent dans l’annuaire du Réseau CTI et se présentant lui-même comme centre technique industriel. Sa tutelle n’a pas été vérifiée (texte de création non consulté). Établissement de rattachement du Carnot Qualiment."

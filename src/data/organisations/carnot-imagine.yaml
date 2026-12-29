@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Réunit à l’hôpital Necker-Enfants malades des médecins et des chercheurs spécialistes des maladies génétiques, pour mettre au point diagnostics et traitements avec les industriels de la santé."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : AP-HP, Assistance publique - Hôpitaux de Paris, Fondation de Coopération Scientifique Imagine, Inserm, Université Paris Descartes."
 voies_valorisation: []
 stades:
@@ -44,7 +44,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/imagine
     titre: "Fiche de l’institut Carnot Imagine — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -56,8 +56,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://techtransfer.institutimagine.org/
     titre: "Site officiel — Imagine"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Personne morale candidate au portage : « Imagine Institut des maladies génétiques Necker Enfants malades », fondation (catégorie juridique 9300), SIREN 499166510, 24 boulevard du Montparnasse, 75015 Paris (recherche-entreprises.api.gouv.fr, 2026-09-28). La tête de réseau cite la « Fondation de coopération scientifique Imagine » parmi quatre établissements de rattachement sans désigner de porteur : ce SIREN n’est pas celui du label et n’est pas reporté en chef de file."

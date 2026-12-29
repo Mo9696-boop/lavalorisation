@@ -23,11 +23,18 @@ ville:
   - "La Rochelle"
 site_web: "https://crittiaa.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/353771801"
-email: null
+email: "info@crittiaa.com"
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "R&D, produits et procédés"
+  - "Qualité et sécurité des aliments"
+  - "Nutrition et santé"
+  - "Emballages"
+  - "Performance industrielle"
+  - "Environnement"
+  - "Financement de projets"
+mission: "Conseille et accompagne les entreprises agroalimentaires dans leurs projets de développement et d’innovation."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -42,14 +49,14 @@ direction: []
 sources:
   - url: https://crittiaa.com/
     titre: "Site officiel — CRITT Agro-Alimentaire"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://crittiaa.com/mentions-legales/
     titre: "Mentions légales du site officiel (éditeur : CRITT Agro-Alimentaire, La Rochelle)"
     consulte_le: 2026-09-28
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/353771801
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Le site mentionne le soutien de la Région Nouvelle-Aquitaine et l’adresse d’éditeur 1 rue Marie-Aline Dusseau, ZA Technocéan, La Rochelle, identique au siège du registre, où l’association porte encore sa dénomination Poitou-Charentes. Date de création et SIRET du siège repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). Label CRT (ministère) non vérifié : la liste ministérielle 2026 est un scan non lisible. Distinct de critt-agroalimentaire-sud (Avignon) ; voir aussi critt-agroalimentaire, fiche ambiguë conservée."

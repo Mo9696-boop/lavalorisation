@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Mène des recherches en ingénierie avec les entreprises qui veulent innover et réussir leur transition écologique, avec 23 laboratoires et 18 implantations régionales."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : AM Valor, Arts et Metiers ParisTech, Centre National de la Recherche Scientifique, Conservatoire National des Arts et Métiers, Ecole Centrale de Lille, Ecole Nationale d'Ingénieurs de Brest, École Nationale Supérieure de Création Industrielle, Ecole Navale, ENSTA Bretagne, ESTIA, Georgia-Tech Lorraine, Institut National Polytechnique de Bordeaux, Junia, Université de Bordeaux, Université de Bourgogne, Université de Bretagne Occidentale, Université de Bretagne Sud, Université de Lille, Université de Lorraine, Université de Technologie Belfort Montbéliard, Université polytechnique Hauts-de-France."
 voies_valorisation: []
 stades:
@@ -50,7 +50,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/arts
     titre: "Fiche de l’institut Carnot ARTS — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -62,8 +62,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.ic-arts.eu/
     titre: "Site officiel — ARTS"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année."

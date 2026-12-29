@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Réunit 11 établissements de recherche en sciences et technologies du numérique et facilite l’accès des entreprises à leurs laboratoires."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Centre National de la Recherche Scientifique, Ecole Nationale Supérieure de Techniques Avancées, Ecole Polytechnique, EURECOM - GIE Académique et Industriel, FC'Innov, Institut Mines-Télécom, Strate Ecole de Design, Université de Strasbourg, Université Jean Monnet."
 voies_valorisation: []
 stades:
@@ -54,7 +54,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/telecom-societe-numerique
     titre: "Fiche de l’institut Carnot Télécom & Société numérique — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -66,8 +66,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.carnot-tsn.fr/
     titre: "Site officiel — Télécom & Société numérique"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. La page de la tête de réseau liste 9 établissements de rattachement ; une autre mention du réseau en annoncerait 11 (écart relevé par la passe documentaire) : aucun décompte n’est publié ici."

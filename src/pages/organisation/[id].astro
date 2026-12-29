@@ -135,7 +135,7 @@ const successeur = o.remplace_par
  * `copie` : le numéro se copie d'un geste (SIREN, SIRET), parce qu'on le
  * recopie presque toujours dans un registre.
  */
-type Champ = { label: string; valeur: string | null; copie?: boolean };
+type Champ = { label: string; valeur: string | null; copie?: boolean; lien?: string };
 const GROUPES: { titre: string; champs: Champ[] }[] = [
   {
     titre: 'Identité',
@@ -162,6 +162,13 @@ const GROUPES: { titre: string; champs: Champ[] }[] = [
       { label: 'Ville', valeur: o.ville.length ? sansDoublons(o.ville).join(' · ') : null },
       { label: 'Région', valeur: o.region },
       { label: 'Siège social', valeur: adresseLisible(o.adresse) },
+    ],
+  },
+  {
+    titre: 'Contact',
+    champs: [
+      { label: 'Courriel', valeur: o.email, lien: `mailto:${o.email}` },
+      { label: 'Téléphone', valeur: o.telephone, lien: `tel:${(o.telephone ?? '').replace('(0)', '').replace(/[^+\d]/g, '')}` },
     ],
   },
   {
@@ -387,7 +394,7 @@ const hoteDe = (url: string) => new URL(url).hostname;
               <>
                 <h3 class="groupe-champs">{g.titre}</h3>
                 <dl class="lignes">
-                  {g.champs.map(({ label, valeur, copie }) => (
+                  {g.champs.map(({ label, valeur, copie, lien }) => (
                     <div class="ligne">
                       <dt>{label}</dt>
                       {copie ? (
@@ -405,6 +412,8 @@ const hoteDe = (url: string) => new URL(url).hostname;
                             </span>
                           </button>
                         </dd>
+                      ) : lien ? (
+                        <dd><a href={lien}>{valeur}</a></dd>
                       ) : (
                         <dd>{typeof valeur === 'string' ? <TexteLie texte={valeur} sauf={o.id} /> : valeur}</dd>
                       )}

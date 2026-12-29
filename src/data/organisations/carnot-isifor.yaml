@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Réunit 11 laboratoires du Grand Sud-Ouest qui travaillent avec les entreprises, de la start-up au grand groupe, sur l’usage durable des ressources du sous-sol et la transition énergétique."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : ADERA, Centre National de la Recherche Scientifique, Centre National d'Etudes Spatiales Toulouse, Institut de Recherche pour le Développement, Institut National Polytechnique de Bordeaux, Institut National Polytechnique de Toulouse, Université Bordeaux Montaigne, Université de Pau et des Pays de l'Adour, Université Toulouse 3 - Paul Sabatier."
 voies_valorisation: []
 stades:
@@ -48,7 +48,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/isifor
     titre: "Fiche de l’institut Carnot ISIFoR — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -60,8 +60,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.carnot-isifor.eu/
     titre: "Site officiel — ISIFoR"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Écart relevé par la passe documentaire sur l’effectif (865 ETP contre « près de 800 ») : aucun effectif n’est publié ici."

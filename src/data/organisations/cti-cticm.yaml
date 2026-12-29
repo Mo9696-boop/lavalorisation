@@ -26,8 +26,12 @@ page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/775728785"
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Construction métallique"
+  - "Construction mixte acier-béton"
+  - "Sécurité incendie"
+  - "Formations"
+mission: "Centre technique de la construction métallique : il fournit aux entreprises et aux concepteurs une expertise, un appui au calcul et des formations."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -47,11 +51,11 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.cticm.com/
     titre: "Site officiel — CTICM"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/775728785
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Nom complet repris de la liste DGE. Siège, SIREN et SIRET repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03). Date de création laissée vide : le registre affiche une date conventionnelle, pas la date de création du centre. Rangé sous le type `critt` : c’est ce type qu’affiche la sous-catégorie « CRITT et centres techniques industriels » de /ecosysteme. L’annuaire du Réseau CTI indique aussi une implantation à Saint-Aubin (Espace technologique de L’Orme des Merisiers)."

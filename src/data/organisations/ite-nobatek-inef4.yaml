@@ -26,8 +26,12 @@ page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/451931208"
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Conception, modélisation et essais de produits"
+  - "Performance énergétique et environnementale"
+  - "Économie circulaire"
+  - "Développement logiciel"
+mission: "Société coopérative de 80 personnes qui accompagne les acteurs du bâtiment et des territoires dans leurs projets de transition, d’innovation et de résilience."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -45,11 +49,11 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.nobatek.com/
     titre: "Site officiel — NOBATEK/INEF4"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/451931208
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-10-03
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, relu le 2026-10-03) : l’entité « NOBATEK » y est inscrite au nom et à l’adresse que donne le site (67 rue de Mirambeau, Anglet). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent d’autres noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, distinctes des ITE actuels. Le statut d’ITE repose sur la liste FIT (« NOBATEK/INEF4 »)."

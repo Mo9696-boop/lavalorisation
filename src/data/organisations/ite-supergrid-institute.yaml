@@ -26,8 +26,12 @@ page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/799482153"
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Transfert de technologies et licences"
+  - "Plateformes d’essais"
+  - "Expertise et conseil"
+  - "Formations"
+mission: "Centre de recherche et d’innovation indépendant sur le courant continu, pour les futurs réseaux de transport et de distribution d’électricité."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -45,14 +49,14 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.supergrid-institute.com/
     titre: "Site officiel — SuperGrid Institute"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://supergrid-institute.com/legal-notice/
     titre: "Mentions légales du site officiel"
     consulte_le: 2026-09-28
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/799482153
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). L’appellation ITE a remplacé celle d’IEED (Instituts d’excellence en matière d’énergies décarbonées), selon FIT. Les anciennes listes ANR comportent davantage de noms (IDEEL, PIVERT, IFMAS, Géodénergies) : générations antérieures du PIA, à ne pas confondre avec les ITE actuels. La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). SIRET 799 482 153 00035 confirmé par les mentions légales."

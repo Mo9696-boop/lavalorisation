@@ -28,7 +28,7 @@ email: null
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Réunit 8 laboratoires normands de chimie pour aider les entreprises en synthèse, en analyse et en formulation, avec un axe sur la chimie durable, la santé et le bien-être."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -46,7 +46,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/i2c-innovation-chimie-carnot
     titre: "Fiche de l’institut Carnot I2C — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -58,8 +58,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://carnot-i2c.fr/
     titre: "Site officiel — I2C"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. La page de la tête de réseau ne liste aucun établissement de rattachement ; elle indique 8 laboratoires normands et une adresse de contact à Normandie Université (Caen)."

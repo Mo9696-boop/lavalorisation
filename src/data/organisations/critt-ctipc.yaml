@@ -29,8 +29,12 @@ page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/353969348"
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Économie circulaire des plastiques et composites"
+  - "Impression 3D et industrie du futur"
+  - "Produits à haute valeur ajoutée"
+  - "Expertise de défaillance"
+mission: "Centre technique industriel de la plasturgie et des composites : il aide les entreprises du secteur par la R&D, l’innovation et le transfert de technologies."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -47,14 +51,14 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.ct-ipc.com/
     titre: "Site officiel — IPC, Centre technique industriel plasturgie et composites"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/353969348
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
   - document: "cartographie_valorisation_recherche_france.pdf"
     titre: "Cartographie écosystémique de la valorisation de la recherche en France"
     consulte_le: 2026-09-04
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Reclassement : le document de synthèse citait « CTIPC » comme CRITT ; c’est IPC, centre technique industriel de la plasturgie et des composites, présent sur la liste DGE sous le nom « Centre technique industriel des plastiques et composites (IPC) ». Nom complet repris du registre. Le type reste `critt`, celui qu’affiche la sous-catégorie « CRITT et centres techniques industriels » de /ecosysteme (pas de type `cti` au schéma) ; l’identifiant critt-ctipc est conservé pour ne pas casser les liens. Siège, SIREN et SIRET repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28) ; date de création laissée vide ; département non renseigné. Le registre connaît aussi une filiale « IPC Valorisation » (SAS, SIREN 433702297) à la même adresse."

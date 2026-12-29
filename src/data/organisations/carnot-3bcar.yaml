@@ -24,11 +24,11 @@ ville:
   - "Paris"
 site_web: "https://3bcar.fr/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/3bcar
-email: null
+email: "3bcar@instituts-carnot.eu"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Met les biotechnologies et la chimie verte au service des entreprises, de la production de biomasse aux bioénergies, biomolécules et matériaux biosourcés."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Institut National de Recherche pour l’Agriculture, l’Alimentation et l’Environnement (INRAE), INRAE Transfert SAS (INRAE Transfert), Centre National de la Recherche Scientifique (CNRS), Commissariat à l'Énergie Atomique et aux Énergies Alternatives (CEA), Centre de Ressources Technologiques - CRT Agroressources (CATAR), Institut National des Sciences Appliquées de Toulouse (INSA Toulouse), Institut National Polytechnique de Toulouse (INPT), Université Toulouse 3 - Paul Sabatier (UPS), Montpellier SupAgro, Université de Montpellier (UM), Institut National Polytechnique de Bordeaux (Bordeaux INP), Université de Bordeaux, AgroParisTech, Aix-Marseille Université (AMU), Université de Reims Champagne-Ardenne (URCA)."
 voies_valorisation: []
 stades:
@@ -48,7 +48,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/3bcar
     titre: "Fiche de l’institut Carnot 3BCAR — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -60,8 +60,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://3bcar.fr/
     titre: "Site officiel — 3BCAR"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année."

@@ -24,11 +24,11 @@ ville:
   - "Aix-en-Provence"
 site_web: "https://carnot-eau-environnement.fr/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/eau-environnement
-email: null
+email: "carnot-eauetenvironnement@inrae.fr"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Réunit 11 unités de recherche et l’Institut de la filtration et des techniques séparatives (IFTS) pour répondre aux besoins de R&D sur la gestion durable de l’eau."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Aix-Marseille Université, Centre National de la Recherche Scientifique, Institut de la Filtration et des Techniques Séparatives, Institut de Recherche pour le Développement, Institut National de Recherche pour l’Agriculture, l’Alimentation et l’Environnement, Institut National des Sciences Appliquées de Lyon, Université de Montpellier, Université de Savoie Mont-Blanc."
 voies_valorisation: []
 stades:
@@ -46,7 +46,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/eau-environnement
     titre: "Fiche de l’institut Carnot Eau & Environnement — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -58,8 +58,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://carnot-eau-environnement.fr/
     titre: "Site officiel — Eau & Environnement"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année. Labellisé en 2020 pour une période probatoire de 18 mois (communiqué du 7 février 2020). L’issue de la réévaluation n’a pas été trouvée ; l’institut reste listé parmi les 39 par la tête de réseau."

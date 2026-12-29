@@ -23,11 +23,15 @@ ville:
   - "Famars"
 site_web: "https://railenium.eu/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/790060024"
-email: null
+email: "contact@railenium.eu"
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Facteurs organisationnels et humains"
+  - "Sécurité des systèmes à base d’intelligence artificielle"
+  - "Gestion et stockage de l’énergie"
+  - "Maintenance prédictive"
+mission: "Institut de recherche de la filière ferroviaire : ses travaux suivent la feuille de route définie avec les industriels du rail."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -46,14 +50,14 @@ sources:
     consulte_le: 2026-09-28
   - url: https://railenium.eu/
     titre: "Site officiel — IRT Railenium"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://railenium.eu/mentions-legales/
     titre: "Mentions légales du site officiel"
     consulte_le: 2026-09-28
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/790060024
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-10-03
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence). SIREN 790 060 024 donné aussi par les mentions légales. Adresse : siège au registre (Famars)."

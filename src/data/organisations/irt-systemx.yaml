@@ -26,8 +26,12 @@ page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/753408962"
 email: null
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Intelligence artificielle de confiance"
+  - "Cybersécurité"
+  - "Jumeaux numériques"
+  - "Plateformes de recherche et de simulation"
+mission: "Développe et déploie des technologies numériques avec des start-up, des PME, des grands groupes et des laboratoires, jusqu’à la préindustrialisation."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -46,14 +50,14 @@ sources:
     consulte_le: 2026-09-28
   - url: https://www.irt-systemx.fr/
     titre: "Site officiel — IRT SystemX"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.irt-systemx.fr/mentions-legales-et-credits/
     titre: "Mentions légales du site officiel"
     consulte_le: 2026-09-28
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/753408962
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Siège, SIREN, SIRET, date de création, région et ville repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). La source précédemment citée (fit-instituts.fr) ne répond plus : remplacée par french-institutes-technology.fr. Département non renseigné (le déduire du code postal serait une inférence)."

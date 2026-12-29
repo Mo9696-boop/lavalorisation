@@ -24,11 +24,11 @@ ville:
   - "Nantes"
 site_web: "https://carnot-mers.com/"
 page_utile: https://www.lereseaudescarnot.fr/fr/institut-carnot/mers
-email: null
+email: "innovation@carnot-mers.com"
 telephone: null
 linkedin: null
 perimetre: []
-mission: null
+mission: "Accompagne les entreprises de la filière mer : performance des structures en mer, effets des constructions sur les milieux marins et nouvelles activités liées à l’océan."
 ecosysteme: "Établissements de rattachement déclarés au Réseau des Carnot : Centre National de la Recherche Scientifique, Ecole Centrale de Nantes, Ifremer, Université de Bretagne Occidentale, Université de Bretagne Sud, Université de Nantes."
 voies_valorisation: []
 stades:
@@ -45,7 +45,7 @@ direction: []
 sources:
   - url: https://www.lereseaudescarnot.fr/fr/institut-carnot/mers
     titre: "Fiche de l’institut Carnot MERS — Le réseau des Carnot"
-    consulte_le: 2026-09-28
+    consulte_le: 2026-12-29
   - url: https://www.lereseaudescarnot.fr/fr/les-39-instituts-carnot
     titre: "Les 39 instituts Carnot — Le réseau des Carnot"
     consulte_le: 2026-09-28
@@ -57,8 +57,8 @@ sources:
     consulte_le: 2026-09-28
   - url: https://carnot-mers.com/
     titre: "Site officiel — MERS"
-    consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+    consulte_le: 2026-12-29
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 1
 notes: "Carnot est un label, sans personnalité morale propre : pas de SIREN. Ville = adresse de contact indiquée par la tête de réseau. Établissements de rattachement repris tels que la tête de réseau les liste (certaines appellations sont antérieures aux fusions d’établissements). Labellisé en 2020 « pour 4 ans » (Carnot 4) ; l’institut reste listé parmi les 39 par la tête de réseau. Appel Carnot 2026 clos le 9 avril 2026 : l’ANR n’a publié que la liste des consortiums recevables (29 mai 2026), pas les résultats — label et échéance à mettre à jour à leur publication. Domaines = secteurs économiques principaux déclarés à la tête de réseau. Chiffres clés de la page non repris : la source ne donne pas leur année."

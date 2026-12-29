@@ -23,11 +23,14 @@ ville:
   - "Avignon"
 site_web: "https://critt-iaa-paca.com/"
 page_utile: "https://annuaire-entreprises.data.gouv.fr/entreprise/377631312"
-email: null
+email: "critt@critt-iaa-paca.com"
 telephone: null
 linkedin: null
-perimetre: []
-mission: null
+perimetre:
+  - "Procédés"
+  - "Produits"
+  - "Méthodes et organisation"
+mission: "Accompagne les entreprises agroalimentaires de Provence-Alpes-Côte d’Azur par l’innovation et le transfert de technologies, sur leurs procédés, leurs produits et leur organisation. Créé en 1989 par des industriels de la région."
 ecosysteme: null
 voies_valorisation: []
 stades:
@@ -46,7 +49,7 @@ sources:
   - url: https://annuaire-entreprises.data.gouv.fr/entreprise/377631312
     titre: "Annuaire des Entreprises (INSEE/INPI)"
     consulte_le: 2026-09-28
-derniere_verification: 2026-09-28
+derniere_verification: 2026-12-29
 statut_donnees: incomplet
 tier: 2
 notes: "Dénomination au registre : « Centre rég innov transfert techno agroalimentaire Sud Provence Alpes Côte d’Azur (CRITT Agro Alim Sud) » ; le site se présente comme « CRITT Agroalimentaire PACA », bâtiment Food’in, 885 chemin de la Forêt, Avignon (code postal 84140 sur le site, 84000 au registre). Siège, SIRET et date de création repris du registre (recherche-entreprises.api.gouv.fr, 2026-09-28). Label CRT (ministère) non vérifié. Distinct de critt-agroalimentaire-nouvelle-aquitaine (La Rochelle) ; voir aussi critt-agroalimentaire, fiche ambiguë conservée."
