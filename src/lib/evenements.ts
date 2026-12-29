@@ -43,6 +43,55 @@ export interface Evenement {
 
 export const EVENEMENTS: Evenement[] = [
   {
+    id: 'first-ticket-2027', nom: 'First Ticket : dernier jour pour candidater', debut: '2027-01-05', fin: '2027-01-05',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'La première édition d’un concours pour les étudiants, jeunes diplômés, doctorants et post-doctorants qui montent leur start-up, organisé par le fonds Campus Fund.',
+    site: 'https://pepite-normandie.pepitizy.fr/fr/events/projects/details/1183',
+  },
+  {
+    id: 'lille-webinaire-programme-2027', nom: 'Webinaire : « Entrepreneuriat, pourquoi pas ? »', debut: '2027-01-06', fin: '2027-01-06',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'docteurs',
+    ce: 'À 13 h, le Collège doctoral de Lille présente son programme de formation à l’entrepreneuriat pour les doctorants : calendrier et inscriptions.',
+    site: 'https://pui-lille.univ-lille.fr/actions-pui/entrepreneuriat-pourquoi-pas',
+  },
+  {
+    id: 'parcours-valorisation-saclay-2027', nom: 'Parcours Valorisation de Paris-Saclay', debut: '2027-01-12', fin: '2027-03-09',
+    seances: ['2027-01-12', '2027-01-19', '2027-02-02', '2027-02-03', '2027-03-03', '2027-03-08', '2027-03-09'],
+    lieu: 'Bâtiment 660, avenue des Sciences', ville: 'Gif-sur-Yvette', theme: 'docteurs',
+    ce: 'Six modules : brevets, marketing de l’innovation, contrats, transfert et création d’entreprise. Ouvert aux doctorants et aux personnels de recherche ; payant pour les personnels extérieurs. Le dernier module existe en anglais les 19 et 20 avril.',
+    site: 'https://sciencessociete.universite-paris-saclay.fr/agenda/parcours-valorisation-nouvelle-edition-2027/',
+  },
+  {
+    id: 'phd-impact-nancy-2027', nom: 'PhD Impact Transfert, Nancy', debut: '2027-01-22', fin: '2027-01-22',
+    lieu: 'Bâtiment CNRS/INIST, technopôle de Brabois', ville: 'Vandœuvre-lès-Nancy', theme: 'docteurs',
+    ce: 'Une matinée pour comprendre le concours i-PhD : témoignages de lauréats, propriété intellectuelle, marché, puis un entretien individuel pour bâtir son dossier. Inscription obligatoire.',
+    site: 'https://doctorat.univ-lorraine.fr/fr/actualites/phd-impact-transfert-2027',
+  },
+  {
+    id: 'pepites-des-pepite-2027', nom: 'Pépites des Pépite : dernier jour pour candidater', debut: '2027-02-05', fin: '2027-02-05',
+    lieu: 'En ligne', ville: 'En ligne', theme: 'deeptech',
+    ce: 'Un concours pour les anciens étudiants-entrepreneurs d’un Pépite. Les candidatures ouvrent le 4 janvier et ferment le 5 février à midi ; le grand oral a lieu le 30 mars.',
+    site: 'https://pepite-normandie.pepitizy.fr/fr/events/projects/details/1229',
+  },
+  {
+    id: 'compedoc-lille-2027', nom: 'CompéDoc, lancement du programme', debut: '2027-02-17', fin: '2027-02-17',
+    lieu: 'Collège doctoral de Lille', ville: 'Lille', theme: 'docteurs',
+    ce: 'Jusqu’en juin, les doctorants lillois construisent leur portfolio de compétences avec un référent, et peuvent suivre deux ateliers de l’Apec. Cette demi-journée est obligatoire.',
+    site: 'https://doctorat.univ-lille.fr/college-doctoral/formations/compedoc/',
+  },
+  {
+    id: 'lille-entrepreneurial-project-2027', nom: 'Entrepreneurial project, formation en anglais', debut: '2027-03-30', fin: '2027-03-31',
+    lieu: 'Université de Lille', ville: 'Lille', theme: 'docteurs',
+    ce: 'Deux jours en anglais pour les doctorants : repérer un marché, tester un prototype, construire un modèle économique et présenter son projet.',
+    site: 'https://pui-lille.univ-lille.fr/actions-pui/entrepreneuriat-pourquoi-pas',
+  },
+  {
+    id: 'lille-orienter-creer-2027', nom: 'S’orienter pour créer une entreprise', debut: '2027-05-18', fin: '2027-05-18',
+    lieu: 'Université de Lille', ville: 'Lille', theme: 'docteurs',
+    ce: 'Une formation du Collège doctoral de Lille pour connaître les structures qui aident à créer une entreprise issue de la recherche, et choisir la sienne.',
+    site: 'https://doctorat.univ-lille.fr/college-doctoral/formations/innovation-entrepreneuriat/',
+  },
+  {
     id: 'blue-day-algues-2027', nom: 'Blue Day : les algues là où on ne les attend pas', debut: '2027-01-08', fin: '2027-01-08',
     lieu: 'Rennes', ville: 'Rennes', theme: 'environnement',
     ce: 'Une journée du Pôle Mer Bretagne Atlantique consacrée aux usages inattendus des algues.',
@@ -605,6 +654,7 @@ export interface ForumDocteurs {
  * supposée. Une date publiée fait passer le forum dans EVENEMENTS.
  */
 export const FORUMS_DOCTEURS: ForumDocteurs[] = [
+  { nom: 'PhD Job Day', ce: 'Le salon de l’emploi des docteurs dans les Hauts-de-France : rencontres avec des entreprises, aide au CV, conférences. L’organisateur prévoit une édition en mars 2027.', derniere: '16 mars 2026, Villeneuve-d’Ascq', site: 'https://phdjobday.eu/' },
   { nom: 'PhDTalent Career Fair', ce: 'Un forum de recrutement réservé aux doctorants et aux docteurs, toutes disciplines confondues.', derniere: '3 novembre 2026, Paris', site: 'https://careerfair.phdtalent.fr/' },
   { nom: 'Forum Biotechno Sud', ce: 'Une journée du Réseau Biotechno sur les carrières en sciences de la vie : tables rondes, ateliers, relecture de CV.', derniere: '9 décembre 2026, Marseille', site: 'https://www.reseau-biotechno.com/forum-sud/' },
   { nom: 'Bioweek Paris', ce: 'La soirée parisienne du Réseau Biotechno.', derniere: '30 novembre 2026, Le Kremlin-Bicêtre', site: 'https://www.reseau-biotechno.com/' },
@@ -636,8 +686,9 @@ export function joursDe(e: Pick<Evenement, 'debut' | 'fin' | 'seances'>): string
   const j = (iso: string) => { const n = Number(iso.slice(8)); return n === 1 ? '1er' : String(n); };
   const m = (iso: string) => MOIS[Number(iso.slice(5, 7)) - 1];
   if (e.seances) {
-    const s = e.seances.map((x, i, l) => (l[i + 1]?.slice(0, 7) === x.slice(0, 7) ? j(x) : `${j(x)} ${m(x)}`));
-    return `${s.slice(0, -1).join(', ')} et ${s.at(-1)}`;
+    const et = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} et ${l.at(-1)}` : l[0]);
+    const s = [...new Set(e.seances.map((x) => x.slice(0, 7)))].map((k) => { const l = e.seances!.filter((x) => x.startsWith(k)); return `${et(l.map(j))} ${m(l[0])}`; });
+    return s.length > 1 ? `${s.slice(0, -1).join(', ')}, puis ${s.at(-1)}` : s[0];
   }
   if (e.debut === e.fin) return `${j(e.debut)} ${m(e.debut)}`;
   const memeMois = e.debut.slice(0, 7) === e.fin.slice(0, 7);

@@ -15,6 +15,14 @@ export interface Visuel {
 }
 
 export const VISUELS: Record<string, Visuel> = {
+  'phd-impact-nancy-2027': { fichier: 'phd-impact-nancy.webp', l: 720, h: 414, photo: false, source: 'https://doctorat.univ-lorraine.fr/sites/default/files/user/global/PhD-impact-transfert-v2-1024x589.png' },
+  'lille-webinaire-programme-2027': { fichier: 'lille-programme.webp', l: 300, h: 333, photo: false, source: 'https://pui-lille.univ-lille.fr/fileadmin/_processed_/e/1/csm_Visuels_-_Programme_CD_PUI_Lille_3__01ba2b5b7b.png' },
+  'lille-recherche-usages-2027': { fichier: 'lille-programme.webp', l: 300, h: 333, photo: false, source: 'https://pui-lille.univ-lille.fr/fileadmin/_processed_/e/1/csm_Visuels_-_Programme_CD_PUI_Lille_3__01ba2b5b7b.png' },
+  'lille-projet-entrepreneurial-2027': { fichier: 'lille-programme.webp', l: 300, h: 333, photo: false, source: 'https://pui-lille.univ-lille.fr/fileadmin/_processed_/e/1/csm_Visuels_-_Programme_CD_PUI_Lille_3__01ba2b5b7b.png' },
+  'lille-entrepreneurial-project-2027': { fichier: 'lille-programme.webp', l: 300, h: 333, photo: false, source: 'https://pui-lille.univ-lille.fr/fileadmin/_processed_/e/1/csm_Visuels_-_Programme_CD_PUI_Lille_3__01ba2b5b7b.png' },
+  'lille-orienter-creer-2027': { fichier: 'lille-programme.webp', l: 300, h: 333, photo: false, source: 'https://pui-lille.univ-lille.fr/fileadmin/_processed_/e/1/csm_Visuels_-_Programme_CD_PUI_Lille_3__01ba2b5b7b.png' },
+  'parcours-valorisation-saclay-2027': { fichier: 'parcours-valorisation-saclay.webp', l: 533, h: 467, photo: true, source: 'https://sciencessociete.universite-paris-saclay.fr/content/uploads/2026/11/961be1d2bd624fe98ab516380acb0d0a.base_.image_-533x467.jpg' },
+  'pepites-des-pepite-2027': { fichier: 'pepites-des-pepite.webp', l: 720, h: 405, photo: false, source: 'https://pepite-normandie.pepitizy.fr/storage/upload/images/calls_for_projects/6218b0617ccfc.png' },
   '4yfn-2027': { fichier: '4yfn.webp', l: 720, h: 378, photo: false, source: 'https://event-assets.gsma.com/4YFN/logos/_1200x630_crop_center-center_82_none/4yfn-logo-card-800x533.jpg?mtime=1750066362' },
   'astp-2027': { fichier: 'astp.webp', l: 720, h: 288, photo: false, source: 'https://astp4kt.eu/assets/images/news/AC27%20Open%20for%20registrations.png' },
   'atelier-mer-la-seyne-2027': { fichier: 'atelier-mer-sete.webp', l: 576, h: 407, photo: false, source: 'https://polemermediterranee.com/app/uploads/2023/10/pole-mer-med-png-1-1-9.png-9.png' },

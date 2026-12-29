@@ -77,6 +77,7 @@ const PAR_EVENEMENT: Record<string, Motif> = {
   'bootcamp-phd-provence-2027': 'fusee', 'pepite-deeptech-montpellier-2027': 'pousse', 'lille-recherche-usages-2027': 'fiole', 'mystartup-sorbonne-2027': 'fusee',
   'doctinnov-nantes-janvier-2027': 'idees', 'doctinnov-angers-2027': 'idees', 'doctinnov-nantes-mars-2027': 'idees', 'doctinnov-le-mans-2027': 'idees',
   'phd-impact-dijon-2027': 'echange', 'phd-impact-besancon-2027': 'echange', 'lille-projet-entrepreneurial-2027': 'ampoule',
+  'first-ticket-2027': 'fusee', 'compedoc-lille-2027': 'toque',
   'doctoriales-pdl-2027': 'toque', 'deeptech-connect-2027': 'reseau',
 };
 
