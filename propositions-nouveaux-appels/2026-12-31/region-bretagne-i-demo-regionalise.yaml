@@ -1,0 +1,61 @@
+# Proposition de la routine du 2026-12-31 : appel régional absent du site, page officielle lue le 2026-12-31.
+id: region-bretagne-i-demo-regionalise
+nom: I-Démo régionalisé (Bretagne)
+nom_complet: France 2030 — Projets collaboratifs i-Démo régionalisé (Bretagne)
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs: []
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: 'Consortium de 2 à 5 partenaires : au moins deux entreprises dont une PME ou ETI, et un partenaire
+  de recherche académique ; dépenses de 1 à 4 M€.'
+calendrier:
+  type: vagues
+  note: Relèves publiées par la page ; la prochaine est le 1er juin 2027. Le dépôt peut être clos plus tôt si les
+    crédits sont épuisés.
+site_web: https://inno-avenir.bretagne.bzh
+page_officielle: https://inno-avenir.bretagne.bzh/i-Demo-regionalise/
+statut: actif
+sources:
+- url: https://inno-avenir.bretagne.bzh/i-Demo-regionalise/
+  document: null
+  titre: Appel à projets i-Démo régionalisé — Bretagne
+  consulte_le: '2026-12-31'
+derniere_verification: '2026-12-31'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Bretagne
+resume: Subventions aux projets de R&D menés par des entreprises et des laboratoires, en Bretagne.
+region: Bretagne
+echeances:
+- type: ouverture
+  date: '2022-06-20'
+  precision: jour
+  libelle: Ouverture de l'appel
+  source: https://inno-avenir.bretagne.bzh/i-Demo-regionalise/
+- type: cloture
+  date: '2027-06-01'
+  precision: jour
+  libelle: Relève du 1er juin 2027
+  source: https://inno-avenir.bretagne.bzh/i-Demo-regionalise/
+conditions:
+- Au moins deux entreprises, dont une PME ou une ETI
+- Au moins un partenaire de recherche académique
+- Au plus 5 partenaires
+- Dépenses du projet comprises entre 1 et 4 millions d’euros
+- Aucune dépense engagée avant le dépôt du dossier
+- 'Entreprises : 50 % au plus ; recherche : 50 % des coûts complets ou 80 % des coûts marginaux au plus'

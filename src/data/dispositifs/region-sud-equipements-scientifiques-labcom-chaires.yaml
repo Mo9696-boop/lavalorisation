@@ -23,13 +23,19 @@ eligibilite: >-
 calendrier:
   type: date-limite
   note: >-
-    Prise de contact préalable avec le service Innovation Recherche et Enseignement supérieur de la Région ; dates de dépôt
-    calées sur les calendriers ANR LabCom et Chaires industrielles.
+    Ouvert du 1er janvier 2027 au 31 décembre 2028, sous réserve des disponibilités budgétaires ; relèves prévisionnelles
+    les 15 juillet et 15 décembre ; prise de contact préalable avec le service Innovation Recherche et Enseignement
+    supérieur de la Région.
 echeances:
-- type: cloture
-  date: '2026-12-31'
+- type: ouverture
+  date: '2027-01-01'
   precision: jour
-  libelle: Date limite de dépôt
+  libelle: Ouverture des demandes (période 2027-2028)
+  source: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
+- type: cloture
+  date: '2028-12-31'
+  precision: jour
+  libelle: Date limite de dépôt (période 2027-2028)
   source: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
 site_web: https://www.maregionsud.fr
 page_officielle: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
@@ -38,8 +44,8 @@ sources:
 - url: https://www.maregionsud.fr/vos-aides/detail/financement-des-equipements-scientifiques-des-organismes-publics-de-recherche-et-denseignement-superieur
   document: null
   titre: Financement des équipements scientifiques des organismes publics de recherche et d'enseignement supérieur — Région Sud
-  consulte_le: '2026-11-23'
-derniere_verification: '2026-11-23'
+  consulte_le: '2026-12-31'
+derniere_verification: '2026-12-31'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Région Provence-Alpes-Côte d'Azur

@@ -1,0 +1,62 @@
+# Proposition de la routine du 2026-12-31 : nouvel appel, page officielle lue le 2026-12-31.
+id: ademe-apred
+nom: APRED
+nom_complet: APRED — Appel à projets de recherche Énergie durable (ADEME), 8e édition
+categorie: subvention
+niveau: national
+operateur: financeur-ademe
+financeurs:
+- financeur-ademe
+stades:
+- recherche
+beneficiaires:
+- laboratoire
+domaines:
+- énergie
+- transition écologique
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: Projets de R&D sur la production, la gestion et l’usage efficaces de l’énergie, planification et gouvernance
+  des systèmes comprises.
+calendrier:
+  type: date-limite
+  note: La 8e édition est ouverte du 10 décembre 2026 au 10 mars 2027. L’édition 2025 plafonnait l’aide à 300 000
+    € par projet et la durée à moins de 36 mois.
+site_web: https://recherche.ademe.fr
+page_officielle: https://recherche.ademe.fr/index.php/8e-edition-apred-lancee-le-10-decembre-2026
+statut: actif
+sources:
+- url: https://recherche.ademe.fr/index.php/8e-edition-apred-lancee-le-10-decembre-2026
+  document: null
+  titre: 8e édition APRED lancée le 10 décembre 2026 — ADEME
+  consulte_le: '2026-12-31'
+- url: https://recherche.ademe.fr/index.php/programmes-de-recherche/apr-apred
+  document: null
+  titre: APR APRED — ADEME
+  consulte_le: '2026-12-31'
+- url: https://recherche.ademe.fr/appel/3-DSP000769
+  document: null
+  titre: APRED, 7e édition (2025) — ADEME
+  consulte_le: '2026-12-31'
+derniere_verification: '2026-12-31'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: ADEME
+financeurs_noms:
+- ADEME
+resume: 'Recherche appliquée sur l’énergie durable : technologies, réseaux, planification et gouvernance.'
+region: null
+echeances:
+- type: ouverture
+  date: '2026-12-10'
+  precision: jour
+  libelle: APRED 8e édition, lancement
+  source: https://recherche.ademe.fr/index.php/8e-edition-apred-lancee-le-10-decembre-2026
+- type: cloture
+  date: '2027-03-10'
+  precision: jour
+  libelle: APRED 8e édition, limite de dépôt
+  source: https://recherche.ademe.fr/index.php/8e-edition-apred-lancee-le-10-decembre-2026
+conditions: []

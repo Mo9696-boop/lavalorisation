@@ -1,0 +1,62 @@
+# Proposition de la routine du 2026-12-31 : appel régional absent du site, page officielle lue le 2026-12-31.
+id: region-guadeloupe-i-demo-regionalise
+nom: I-Démo régionalisé (Guadeloupe)
+nom_complet: France 2030 — Projets collaboratifs i-Démo régionalisé (Guadeloupe)
+categorie: subvention
+niveau: regional
+operateur: organisme-bpifrance
+financeurs:
+- financeur-region-guadeloupe
+stades:
+- industrialisation
+beneficiaires:
+- pme
+- eti
+- grande-entreprise
+- laboratoire
+domaines: []
+montant_min: null
+montant_max: null
+taux_financement: null
+duree_mois: null
+eligibilite: 'Consortium de 2 à 5 partenaires : au moins deux entreprises dont une PME ou ETI, et un partenaire
+  de recherche académique ; dépenses de 1 à 4 M€. Les grandes entreprises financent elles-mêmes leur part.'
+calendrier:
+  type: vagues
+  note: 'Dernières relèves publiées : 30 novembre 2026 (passée) et 1er juin 2027 ; fin anticipée possible sur décision
+    du comité régional.'
+site_web: https://france2030.regionguadeloupe.fr
+page_officielle: https://france2030.regionguadeloupe.fr/projets-d-avenir-i-demo/
+statut: actif
+sources:
+- url: https://france2030.regionguadeloupe.fr/projets-d-avenir-i-demo/
+  document: null
+  titre: Projets d'Avenir I-Démo — Guadeloupe
+  consulte_le: '2026-12-31'
+derniere_verification: '2026-12-31'
+statut_donnees: incomplet
+tier: 1
+operateur_nom: Bpifrance
+financeurs_noms:
+- État (France 2030)
+- Région Guadeloupe
+resume: Subventions aux projets de R&D menés par des entreprises et des laboratoires, en Guadeloupe.
+region: Guadeloupe
+echeances:
+- type: ouverture
+  date: '2023-12-04'
+  precision: jour
+  libelle: Ouverture de l'appel
+  source: https://france2030.regionguadeloupe.fr/projets-d-avenir-i-demo/
+- type: cloture
+  date: '2027-06-01'
+  precision: jour
+  libelle: Relève du 1er juin 2027
+  source: https://france2030.regionguadeloupe.fr/projets-d-avenir-i-demo/
+conditions:
+- Au moins deux entreprises, dont une PME ou une ETI
+- Au moins un partenaire de recherche académique
+- Au plus 5 partenaires
+- Dépenses du projet comprises entre 1 et 4 millions d’euros
+- Aucune dépense engagée avant le dépôt du dossier
+- 'Entreprises : 60 % au plus ; recherche : 50 % des coûts complets ou 100 % des coûts marginaux au plus'

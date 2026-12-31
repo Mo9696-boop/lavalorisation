@@ -52,12 +52,12 @@ sources:
 - url: https://anr.fr/fr/france-2030/programmes-et-equipements-prioritaires-de-recherche-pepr/
   document: null
   titre: Programmes et équipements prioritaires de recherche (PEPR) — ANR
-  consulte_le: '2026-12-24'
+  consulte_le: '2026-12-31'
 - url: https://anr.fr/fr/frise-appels-a-projets/
   document: null
   titre: Frise des appels à projets — ANR
-  consulte_le: '2026-12-14'
-derniere_verification: '2026-12-24'
+  consulte_le: '2026-12-31'
+derniere_verification: '2026-12-31'
 statut_donnees: incomplet
 tier: 1
 operateur_nom: Agence nationale de la recherche (ANR)
