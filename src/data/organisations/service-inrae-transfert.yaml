@@ -29,7 +29,8 @@ rattachement: "Institut national de recherche pour l'agriculture, l'alimentation
 nature: "Filiale (société par actions simplifiée), détenue par INRAE"
 ville:
   - "Paris"
-site_web: "https://www.inrae-transfert.fr/"
+# 2027-01-01 : le domaine inrae-transfert.fr est détourné (jeux d'argent) ; page d'inrae.fr à la place.
+site_web: "https://www.inrae.fr/collaborer/partenariat-innovation"
 page_utile: null
 email: null
 telephone: null
@@ -69,7 +70,7 @@ sources:
     titre: "Réseau C.U.R.I.E. — organisation de la valorisation"
     consulte_le: 2026-09-02
   - url: "https://www.inrae.fr/sites/default/files/pdf/cp_convention_bpi_inrae_vf.pdf"
-    titre: "Communiqué de presse INRAE/Bpifrance (mentionne www.inrae-transfert.fr)"
+    titre: "Communiqué de presse INRAE/Bpifrance"
     consulte_le: 2026-09-24
   - url: "https://www.hceres.fr"
     titre: "Rapport d'évaluation INRAE, octobre 2022"
